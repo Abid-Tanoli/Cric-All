@@ -133,6 +133,14 @@ describe("sitemap pages for crawlers", () => {
     }
   });
 
+  it("gives /news, /cricket-news and /blogs their own titles (three different pages)", () => {
+    expect(metaKeyForPath("/news")).toBe("news");
+    expect(metaKeyForPath("/cricket-news")).toBe("cricketNews");
+    expect(metaKeyForPath("/blogs")).toBe("blogs");
+    const titles = ["news", "cricketNews", "blogs"].map((key) => PAGE_META[key]?.title);
+    expect(new Set(titles).size).toBe(3);
+  });
+
   it("keeps every title at 30-59 characters and every description at 110-154 (Ahrefs: too short / too long)", () => {
     for (const [key, meta] of Object.entries(PAGE_META)) {
       expect(meta.title.length, key).toBeGreaterThanOrEqual(30);
