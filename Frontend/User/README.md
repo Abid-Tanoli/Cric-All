@@ -61,13 +61,21 @@ loads no script and has no performance cost. In AdSense, choose **Verify** using
 the meta tag. `public/serve.json` serves both `ads.txt` and `robots.txt` as
 `text/plain` with `max-age=3600` (robots allows `Mediapartners-Google`).
 
+### Ahrefs Web Analytics
+
+Production builds add one async `<script src="https://analytics.ahrefs.com/analytics.js" data-key="…">`
+to the `<head>` (`scripts/ahrefsAnalytics.mjs`). It sets no cookies and collects no
+personal data. Dev servers and test runs never load it. `VITE_AHREFS_ANALYTICS_KEY`
+overrides the site key; `VITE_AHREFS_ANALYTICS_KEY=off` builds without it. After a
+deploy, use **Recheck installation** in Ahrefs.
+
 ### Security headers
 
 The User app/Nginx config has **no CSP** today. If you add one on the VPS, allow
-these hosts or ads and the consent message will be blocked:
+these hosts or ads, the consent message and analytics will be blocked:
 
-- `script-src`: `https://pagead2.googlesyndication.com https://fundingchoicesmessages.google.com`
-- `connect-src`: `https://googleads.g.doubleclick.net https://pagead2.googlesyndication.com https://tpc.googlesyndication.com`
+- `script-src`: `https://pagead2.googlesyndication.com https://fundingchoicesmessages.google.com https://analytics.ahrefs.com`
+- `connect-src`: `https://googleads.g.doubleclick.net https://pagead2.googlesyndication.com https://tpc.googlesyndication.com https://analytics.ahrefs.com`
 - `img-src`: `https://googleads.g.doubleclick.net https://pagead2.googlesyndication.com https://tpc.googlesyndication.com`
 - `frame-src`: `https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://fundingchoicesmessages.google.com`
 - `style-src`: `'unsafe-inline'` (AdSense injects inline styles)
