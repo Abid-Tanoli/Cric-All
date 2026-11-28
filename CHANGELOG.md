@@ -12,6 +12,9 @@ Groups: **Added** (new), **Changed** (behaviour changed), **Fixed** (bug), **Sec
 ### Added
 - Sign-in and password pages, the account, `/my-players`, `/dashboard`, everything under `/organization`, `/community/new` and the OBS overlay get `<meta name="robots" content="noindex">` and no canonical, both in the HTML the server sends (`dist/noindex.html`, routed by `serve.json`) and in the app, so search engines leave private pages out (T5.2)
 
+### Changed
+- Matches, Players, Rankings, Tournaments and Teams filter by level with one row of big chips (All, Local clubs, Registered clubs, Schools, Colleges, Universities, Companies) instead of the small "Organization type" select; same `?orgType=` links. Shown with the simple UI flag (T8.1, T8.2) ([#117](https://github.com/Abid-Tanoli/Cric-All/pull/117))
+
 ### Fixed
 - `/news` (CricAll's own stories) and `/cricket-news` (curated headlines) have their own titles and descriptions instead of sharing the Blogs page's (T5.2)
 - Every public page is canonical to itself instead of the home page (Ahrefs Site Audit: 17 pages "not indexable", 9 "non-canonical page in sitemap"). The build writes each of the 10 sitemap routes as its own HTML (`dist/live/index.html` and so on) with that page's title, description, canonical, `og:*` and X card tags; every other route gets `dist/app.html`, which has no canonical, and the app sets one per route. The User container runs `serve` without `-s` so `serve.json` can route the pages. Also: Organization JSON-LD, titles of 30–59 and descriptions of 110–154 characters, and crawler links to `/rankings` and `/blogs` (T5.2) ([#110](https://github.com/Abid-Tanoli/Cric-All/pull/110))
