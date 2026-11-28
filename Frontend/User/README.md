@@ -73,6 +73,12 @@ container runs `serve dist` **without `-s`** (`-s` would send every route to
 `index.html` first). Adding a sitemap route means adding its `PAGE_META` entry
 and its `serve.json` rewrite; `src/test/seoPages.test.js` fails until both exist.
 
+Private pages (sign-in, account, owner dashboard, overlay: `NOINDEX_ROUTES` in
+`src/seo/pageMeta.js`) are served `dist/noindex.html`, the shell with
+`<meta name="robots" content="noindex">`, and the app sets the same tag. A new
+private route goes into `NOINDEX_ROUTES` and `serve.json`; the same test checks
+that the two lists match.
+
 ### Ahrefs Web Analytics
 
 Production builds add one async `<script src="https://analytics.ahrefs.com/analytics.js" data-key="…">`
