@@ -191,6 +191,11 @@ try {
     'other SPA routes fall back to the app shell, which has no canonical',
     /<div id="root">/.test(shellPage) && !/rel="canonical"/.test(shellPage),
   )
+  const loginPage = await (await fetch(`${baseUrl}/login`)).text()
+  check(
+    'private routes get the noindex shell',
+    /<div id="root">/.test(loginPage) && loginPage.includes('<meta name="robots" content="noindex" />'),
+  )
 
   // ── Browser level ──────────────────────────────────────────────────────────
   browser = await chromium.launch(executablePath ? { executablePath } : {})

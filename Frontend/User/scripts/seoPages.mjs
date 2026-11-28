@@ -9,16 +9,20 @@
 //     src/seo/pageMeta.js: dist/index.html for "/", dist/<route>/index.html
 //     for the others;
 //   - dist/app.html, the shell for every other path: home texts and no
-//     canonical, so a match or player page never points at the home page.
-// public/serve.json sends each route to its file and everything else to
-// app.html. src/test/seoPages.test.js keeps the sitemap, PAGE_META and
-// serve.json in step.
+//     canonical, so a match or player page never points at the home page;
+//   - dist/noindex.html, the same shell plus <meta name="robots"
+//     content="noindex">, for private pages (NOINDEX_ROUTES: sign-in, account,
+//     owner dashboard, overlay).
+// public/serve.json sends each sitemap route to its file, private routes to
+// noindex.html and everything else to app.html. src/test/seoPages.test.js
+// keeps the sitemap, PAGE_META, NOINDEX_ROUTES and serve.json in step.
 
 import fs from "node:fs";
 import path from "node:path";
 import { PAGE_META, SITE_URL, canonicalUrl, metaKeyForPath } from "../src/seo/pageMeta.js";
 
 export const APP_SHELL_FILE = "app.html";
+export const NOINDEX_SHELL_FILE = "noindex.html";
 
 export function escapeHtml(value) {
   return String(value)
@@ -58,9 +62,12 @@ const metaTag = (attr, name) => new RegExp(`<meta ${attr}="${name}" content="[^"
 /**
  * The built index.html with one page's title, description and social tags.
  * With a url it also gets the canonical link and og:url; without one (the app
- * shell) it gets neither.
+ * shells) it gets neither. With robots it gets that robots meta tag.
  */
-export function renderPageHtml(html, { title, description, url }) {
+export function renderPageHtml(html, { title, description, url, robots }) {
+  if (/<meta\b[^>]*name="robots"/i.test(html)) {
+    throw new Error("seo-pages: index.html must not have a static robots meta tag; the build adds it to noindex.html");
+  }
   if (/<link\b[^>]*rel="canonical"/i.test(html)) {
     throw new Error("seo-pages: index.html must not have a static canonical link; the build adds one per page");
   }
@@ -71,6 +78,8 @@ export function renderPageHtml(html, { title, description, url }) {
   const d = escapeHtml(description);
   const u = url ? escapeHtml(url) : "";
   const newLine = html.includes("\r\n") ? "\r\n    " : "\n    ";
+  const robotsTag = robots ? `${newLine}<meta name="robots" content="${escapeHtml(robots)}" />` : "";
+  const canonicalTag = u ? `${newLine}<link rel="canonical" href="${u}" />` : "";
 
   let out = html;
   out = replaceTag(out, /<title>[^<]*<\/title>/, "<title>", `<title>${t}</title>`);
@@ -78,7 +87,7 @@ export function renderPageHtml(html, { title, description, url }) {
     out,
     metaTag("name", "description"),
     "meta description",
-    `<meta name="description" content="${d}" />${u ? `${newLine}<link rel="canonical" href="${u}" />` : ""}`,
+    `<meta name="description" content="${d}" />${robotsTag}${canonicalTag}`,
   );
   out = replaceTag(out, metaTag("property", "og:title"), "og:title", `<meta property="og:title" content="${t}" />`);
   out = replaceTag(
@@ -116,6 +125,11 @@ export function seoPages() {
       const routes = sitemapRoutes(fs.readFileSync(sitemapFile, "utf8"));
 
       this.emitFile({ type: "asset", fileName: APP_SHELL_FILE, source: renderPageHtml(template, PAGE_META.home) });
+      this.emitFile({
+        type: "asset",
+        fileName: NOINDEX_SHELL_FILE,
+        source: renderPageHtml(template, { ...PAGE_META.home, robots: "noindex" }),
+      });
       for (const route of routes) {
         const meta = PAGE_META[metaKeyForPath(route)];
         if (!meta) this.error(`seo-pages: sitemap route ${route} has no entry in PAGE_META (src/seo/pageMeta.js)`);

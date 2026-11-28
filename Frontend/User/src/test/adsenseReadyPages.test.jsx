@@ -85,6 +85,21 @@ describe("usePageMeta", () => {
     expect(document.querySelectorAll('link[rel="canonical"]')).toHaveLength(1);
   });
 
+  it("marks private pages noindex without a canonical, and clears that on public pages", () => {
+    const robots = () => document.querySelector('meta[name="robots"]')?.getAttribute("content");
+    const { rerender } = render(<MetaProbe path="/login" />);
+    expect(robots()).toBe("noindex");
+    expect(canonicalHref()).toBeUndefined();
+
+    rerender(<MetaProbe path="/organization/o1/series/s1" />);
+    expect(document.querySelectorAll('meta[name="robots"]')).toHaveLength(1);
+    expect(robots()).toBe("noindex");
+
+    rerender(<MetaProbe path="/live" />);
+    expect(robots()).toBeUndefined();
+    expect(canonicalHref()).toBe("https://cricall.online/live");
+  });
+
   it("gives routes without their own metadata a self canonical and keeps their title", () => {
     render(<MetaProbe path="/players/abc" />);
     expect(canonicalHref()).toBe("https://cricall.online/players/abc");

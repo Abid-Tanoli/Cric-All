@@ -12,6 +12,20 @@
     { "source": "/contact", "destination": "/contact/index.html" },
     { "source": "/privacy", "destination": "/privacy/index.html" },
     { "source": "/terms", "destination": "/terms/index.html" },
+    { "source": "/login", "destination": "/noindex.html" },
+    { "source": "/register", "destination": "/noindex.html" },
+    { "source": "/auth", "destination": "/noindex.html" },
+    { "source": "/forgot-password", "destination": "/noindex.html" },
+    { "source": "/reset-password/**", "destination": "/noindex.html" },
+    { "source": "/change-password", "destination": "/noindex.html" },
+    { "source": "/verify-email/**", "destination": "/noindex.html" },
+    { "source": "/verify-phone", "destination": "/noindex.html" },
+    { "source": "/account", "destination": "/noindex.html" },
+    { "source": "/my-players", "destination": "/noindex.html" },
+    { "source": "/dashboard", "destination": "/noindex.html" },
+    { "source": "/organization/**", "destination": "/noindex.html" },
+    { "source": "/community/new", "destination": "/noindex.html" },
+    { "source": "/overlay/**", "destination": "/noindex.html" },
     { "source": "!**/*.html", "destination": "/app.html" }
   ],
   "headers": [
@@ -31,15 +45,7 @@
       ]
     },
     {
-      "source": "**/index.html",
-      "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
-    },
-    {
-      "source": "**/app.html",
-      "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
-    },
-    {
-      "source": "**/offline.html",
+      "source": "**/*.html",
       "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
     },
     {
