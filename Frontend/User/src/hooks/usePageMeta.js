@@ -20,7 +20,8 @@ export function setMetaAttribute(selector, attribute, selectorCreate, content) {
  * points at the home page), the title and meta description for routes in
  * PAGE_META, and hides the static crawler fallback once the React app mounts.
  * Pages that load their own data (club profiles) may set a more specific
- * canonical afterwards.
+ * canonical afterwards. `pathname` defaults to the current URL, read on every
+ * render; RouteMeta in App.jsx re-renders on each navigation.
  */
 export default function usePageMeta(key, pathname = window.location.pathname) {
   useEffect(() => {
