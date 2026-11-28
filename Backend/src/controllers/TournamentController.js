@@ -1,5 +1,6 @@
 import Tournament from "../models/Tournament.js";
 import Match from "../models/Match.js";
+import { deleteMatchData } from "../services/matchData.js";
 import Team from "../models/Team.js";
 import Player from "../models/Player.js";
 import { getIO } from "../socket/socket.js";
@@ -35,7 +36,7 @@ import {
 import { invalidateTournamentStatsCache } from "../services/tournamentStats.js";
 import {
   CONTROLLER_MATCH_CATEGORY,
-  OVER_BY_FORMAT,
+  fixtureOvers,
   normalizeMatchType,
   findManualFixtureConflict,
   STAGE_VALUES,
@@ -391,9 +392,39 @@ export const getTournament = async (req, res) => {
   }
 };
 
+const BALL_TYPES = ["hard", "tape", "tennis"];
+
+/**
+ * T1.3: overs and ball type for a tournament create/update. A "Custom" format
+ * needs its overs (1-50); any other format takes them from the format, so
+ * `totalOvers` is refused there. Returns { totalOvers, ballType } or { error }.
+ */
+function resolveTournamentOvers(body = {}, current = {}) {
+  const format = body.format !== undefined ? body.format : current.format;
+  const given = body.totalOvers !== undefined && body.totalOvers !== null && body.totalOvers !== "";
+  if (given && format !== "Custom") return { error: "Overs can be set only with the Custom format" };
+
+  let totalOvers = null;
+  if (format === "Custom") {
+    totalOvers = Number(given ? body.totalOvers : current.totalOvers);
+    if (!Number.isInteger(totalOvers) || totalOvers < 1 || totalOvers > 50) {
+      return { error: "A Custom tournament needs its number of overs (1-50)" };
+    }
+  }
+
+  let ballType = current.ballType ?? null;
+  if (body.ballType !== undefined) {
+    if (body.ballType && !BALL_TYPES.includes(body.ballType)) return { error: "Ball type must be hard, tape or tennis" };
+    ballType = body.ballType || null;
+  }
+  return { totalOvers, ballType };
+}
+
 export const createTournament = async (req, res) => {
   try {
     const { name, shortName, type, startDate, endDate, teams, venue, format, status } = req.body;
+    const overs = resolveTournamentOvers(req.body);
+    if (overs.error) return res.status(400).json({ message: overs.error });
 
     if (!name || !String(name).trim()) {
       return res.status(400).json({ message: "Tournament name is required" });
@@ -435,6 +466,8 @@ export const createTournament = async (req, res) => {
       teams: teamIds,
       venue: venue || "",
       format: format || "T20",
+      totalOvers: overs.totalOvers,
+      ballType: overs.ballType,
       pointsConfig: parsePointsConfig(req.body),
       rules: { twelfthManEnabled: req.body?.rules?.twelfthManEnabled === true },
       pointsTable: teamIds.map(pointsRow),
@@ -490,6 +523,11 @@ export const updateTournament = async (req, res) => {
 
     const { name, shortName, type, startDate, endDate, teams, venue, format, status } = req.body;
 
+    // T1.3: overs and ball type follow the (possibly new) format.
+    const touchesOvers = format !== undefined || req.body.totalOvers !== undefined || req.body.ballType !== undefined;
+    const overs = touchesOvers ? resolveTournamentOvers(req.body, tournament) : null;
+    if (overs?.error) return res.status(400).json({ message: overs.error });
+
     // Team edits must still satisfy the count / existence rules.
     if (teams !== undefined) {
       const teamIds = uniqueTeamIds(teams);
@@ -521,6 +559,10 @@ export const updateTournament = async (req, res) => {
     if (endDate !== undefined) tournament.endDate = endDate;
     if (venue !== undefined) tournament.venue = venue;
     if (format !== undefined) tournament.format = format;
+    if (overs) {
+      tournament.totalOvers = overs.totalOvers;
+      tournament.ballType = overs.ballType;
+    }
     if (status !== undefined) tournament.status = status;
     if (req.body.pointsConfig !== undefined) tournament.pointsConfig = parsePointsConfig(req.body);
     if (req.body.rules && "twelfthManEnabled" in req.body.rules) {
@@ -543,26 +585,34 @@ export const updateTournament = async (req, res) => {
     }
 
     await tournament.save();
-    await tournament.populate("teams", "name shortName logo");
+
+    // T1.4: new points per result rebuild the standings straight away, so the
+    // table matches the numbers the owner just saved.
+    let saved = tournament;
+    if (req.body.pointsConfig !== undefined) {
+      await recomputeTournamentPoints(tournament._id);
+      saved = (await Tournament.findById(tournament._id)) || tournament;
+    }
+    await saved.populate("teams", "name shortName logo");
 
     recordAudit({
       req,
       action: "tournament.updated",
       targetType: "tournament",
-      targetId: tournament._id,
-      targetLabel: tournament.name,
+      targetId: saved._id,
+      targetLabel: saved.name,
       metadata: { fields: Object.keys(req.body || {}) },
     });
 
     try {
       const io = getIO();
-      io.emit("tournament:updated", tournament);
+      io.emit("tournament:updated", saved);
     } catch (socketError) {
       console.log("Socket not available:", socketError.message);
     }
 
     res.status(200).json({
-      tournament,
+      tournament: saved,
       message: "Tournament updated successfully"
     });
   } catch (error) {
@@ -585,6 +635,8 @@ export const deleteTournament = async (req, res) => {
     // Delete all associated matches
     if (tournament.matches && tournament.matches.length > 0) {
       await Match.deleteMany({ _id: { $in: tournament.matches } });
+      // Their balls and other per-match rows go with them (B16).
+      await deleteMatchData(tournament.matches);
     }
 
     // Remove hub artefacts (media rows + local photo files, articles) so
@@ -1276,6 +1328,8 @@ export const previewTournamentFixtures = async (req, res) => {
       startAt: req.body.startAt,
       gapHours: req.body.gapHours,
       venue: req.body.venue,
+      legs: req.body.legs,
+      withFinal: req.body.withFinal,
     });
 
     res.status(200).json({ preview: plan, message: "Fixture preview generated" });
@@ -1298,17 +1352,23 @@ export const applyTournamentFixtures = async (req, res) => {
       startAt: req.body.startAt,
       gapHours: req.body.gapHours,
       venue: req.body.venue,
+      legs: req.body.legs,
+      withFinal: req.body.withFinal,
     });
 
-    // Any existing fixture with the same unordered pair blocks regeneration for
-    // that pair, whatever its status — so live/completed matches are never
-    // duplicated and never touched.
+    // A pair's existing fixtures, whatever their stage or status, cover that
+    // many of its planned meetings: the k-th planned meeting is created only if
+    // the pair has fewer than k already. So a re-apply never duplicates,
+    // live/completed matches are never touched, and a double round (T1.5) can
+    // add the second leg.
     const existingMatches = await Match.find({ tournament: id }).select("teams").lean();
-    const existingPairs = new Set(
-      existingMatches
-        .filter((m) => Array.isArray(m.teams) && m.teams.length >= 2)
-        .map((m) => fixturePairKey(m.teams[0], m.teams[1])),
-    );
+    const existingCount = new Map();
+    for (const m of existingMatches) {
+      if (!Array.isArray(m.teams) || m.teams.length < 2) continue;
+      const pairKey = fixturePairKey(m.teams[0], m.teams[1]);
+      existingCount.set(pairKey, (existingCount.get(pairKey) || 0) + 1);
+    }
+    const plannedCount = new Map();
 
     const resolvedMatchType = normalizeMatchType(tournament.format || "T20");
     const created = [];
@@ -1317,7 +1377,9 @@ export const applyTournamentFixtures = async (req, res) => {
     for (const planned of plan.matches || []) {
       if (planned.isTbd || planned.bye) continue;
       const key = fixturePairKey(planned.team1, planned.team2);
-      if (existingPairs.has(key)) {
+      const meeting = (plannedCount.get(key) || 0) + 1;
+      plannedCount.set(key, meeting);
+      if ((existingCount.get(key) || 0) >= meeting) {
         skipped.push({
           matchNumber: planned.matchNumber,
           team1: planned.team1,
@@ -1334,7 +1396,8 @@ export const applyTournamentFixtures = async (req, res) => {
         matchNumber: planned.matchNumber,
         venue: planned.venue || tournament.venue,
         matchType: resolvedMatchType,
-        totalOvers: OVER_BY_FORMAT[resolvedMatchType] || 20,
+        totalOvers: fixtureOvers(tournament, resolvedMatchType),
+        ballType: tournament.ballType || null,
         matchCategory: CONTROLLER_MATCH_CATEGORY,
         matchSubcategory: tournament.name,
         round: planned.round,
@@ -1351,7 +1414,6 @@ export const applyTournamentFixtures = async (req, res) => {
         organizationRef: tournament.organizationRef || null,
       });
       await match.save();
-      existingPairs.add(key);
       created.push(match._id);
     }
 
@@ -1366,7 +1428,7 @@ export const applyTournamentFixtures = async (req, res) => {
       targetType: "tournament",
       targetId: tournament._id,
       targetLabel: tournament.name,
-      metadata: { created: created.length, skipped: skipped.length, format: plan.format },
+      metadata: { created: created.length, skipped: skipped.length, format: plan.format, legs: plan.legs || 1 },
     });
 
     try {
