@@ -45,6 +45,16 @@ export const PAGE_META = {
     description:
       "Read cricket blogs, match stories and updates from local clubs and tournaments across Pakistan, published on CricAll for players and fans.",
   },
+  news: {
+    title: "Cricket News & Match Reports | CricAll",
+    description:
+      "Read the latest stories on CricAll: official reports, press releases, match analysis and behind-the-scenes news from local leagues and tournaments.",
+  },
+  cricketNews: {
+    title: "Cricket News Headlines | CricAll",
+    description:
+      "Catch up on the latest cricket news headlines, curated for CricAll readers, and follow the link on any story to read it in full.",
+  },
   about: {
     title: "About CricAll | Local Cricket in Pakistan",
     description:
@@ -76,7 +86,9 @@ export function metaKeyForPath(pathname) {
   if (path === "/teams" || path.startsWith("/teams/")) return "teams";
   if (path === "/tournaments" || path === "/series" || path.startsWith("/series/")) return "tournaments";
   if (path === "/rankings") return "rankings";
-  if (["/blogs", "/news", "/cricket-news"].includes(path)) return "blogs";
+  if (path === "/blogs") return "blogs";
+  if (path === "/news") return "news";
+  if (path === "/cricket-news") return "cricketNews";
   if (path === "/about") return "about";
   if (path === "/contact") return "contact";
   if (path === "/privacy") return "privacy";
