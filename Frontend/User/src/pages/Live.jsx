@@ -3,7 +3,8 @@ import { api } from "../services/api";
 import { Link, useSearchParams } from "react-router-dom";
 import LiveNavbar from "../components/LiveNavbar";
 import LocationFilters, { locationQueryFromSearchParams } from "../components/LocationFilters";
-import OrgTypeFilter, { orgTypeFromSearchParams } from "../components/OrgTypeFilter";
+import { orgTypeFromSearchParams } from "../components/OrgTypeFilter";
+import LevelFilter from "../components/LevelFilter";
 import { initSocket } from "../services/socket";
 import LiveMatchesSection from "../components/cricapi/LiveMatchesSection";
 import LoadingWithTimeout from "../components/LoadingWithTimeout";
@@ -169,7 +170,7 @@ export default function Live() {
       {/* Content */}
       <div className="max-w-7xl mx-auto px-4 pt-6">
         <div className="mb-4 grid gap-3 sm:grid-cols-2">
-          <OrgTypeFilter />
+          <LevelFilter />
           <LocationFilters />
         </div>
       </div>
