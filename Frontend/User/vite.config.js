@@ -8,6 +8,7 @@ import process from 'node:process'
 import { loadBrand } from '../Shared/branding/brand-config.mjs'
 import { brandHtmlPlugin } from '../Shared/branding/vite-plugin.mjs'
 import { ahrefsAnalytics } from './scripts/ahrefsAnalytics.mjs'
+import { seoPages } from './scripts/seoPages.mjs'
 
 // Keep %VITE_ADSENSE_CLIENT% in index.html defined (as an empty string) when a
 // build has no client id, so Vite does not emit an "undefined env" warning.
@@ -121,6 +122,9 @@ export default defineConfig(({ mode }) => {
           globIgnores: ['**/*.map'],
         },
       }),
+      // Last: copies the final index.html into one page per sitemap route (own
+      // title, description, canonical) plus app.html for every other route.
+      seoPages(),
     ],
     resolve: {
       alias: {

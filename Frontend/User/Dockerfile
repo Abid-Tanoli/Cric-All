@@ -65,11 +65,16 @@ RUN npm install --global serve@14.2.4
 WORKDIR /app
 COPY --from=build /workspace/User/dist ./dist
 # dist/serve.json (source: public/serve.json) is picked up automatically by
-# `serve`: no-cache for sw.js / index.html / the manifest and immutable caching
-# for hashed assets, so a deploy is picked up on the next visit.
-RUN test -s dist/index.html
+# `serve`: no-cache for sw.js / the HTML pages / the manifest and immutable
+# caching for hashed assets, so a deploy is picked up on the next visit.
+# Its rewrites send each sitemap route to its own page (dist/live/index.html
+# has the Live page's title and canonical) and every other path to
+# dist/app.html, the SPA shell. No `-s`: --single puts its own
+# "everything -> index.html" rewrite in front of serve.json, so every route
+# would get the home page again.
+RUN test -s dist/index.html && test -s dist/app.html && test -s dist/live/index.html
 
 ENV PORT=3000
 EXPOSE 3000
 
-CMD ["sh", "-c", "serve -s dist -l tcp://0.0.0.0:${PORT:-3000}"]
+CMD ["sh", "-c", "serve dist -l tcp://0.0.0.0:${PORT:-3000}"]

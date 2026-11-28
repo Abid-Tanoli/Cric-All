@@ -66,7 +66,9 @@ async function waitForServer(timeoutMs = 30000) {
   return false
 }
 
-const serveArgs = `--yes serve@14.2.4 -s dist -l ${port}`
+// Same as the production container (Dockerfile): no -s, so dist/serve.json's
+// rewrites decide which page a route gets.
+const serveArgs = `--yes serve@14.2.4 dist -l ${port}`
 const server = process.platform === 'win32'
   ? spawn(`npx ${serveArgs}`, { cwd: projectRoot, shell: true, stdio: 'ignore' })
   : spawn('npx', serveArgs.split(' '), { cwd: projectRoot, stdio: 'ignore' })
@@ -179,7 +181,16 @@ try {
       /name="theme-color"/.test(html) &&
       /viewport-fit=cover/.test(html),
   )
-  check('SPA route falls back to index.html', /<div id="root">/.test(await (await fetch(`${baseUrl}/live`)).text()))
+  const livePage = await (await fetch(`${baseUrl}/live`)).text()
+  check(
+    'sitemap route gets its own page with its canonical',
+    /<div id="root">/.test(livePage) && livePage.includes('<link rel="canonical" href="https://cricall.online/live" />'),
+  )
+  const shellPage = await (await fetch(`${baseUrl}/match/pwa-verify`)).text()
+  check(
+    'other SPA routes fall back to the app shell, which has no canonical',
+    /<div id="root">/.test(shellPage) && !/rel="canonical"/.test(shellPage),
+  )
 
   // ── Browser level ──────────────────────────────────────────────────────────
   browser = await chromium.launch(executablePath ? { executablePath } : {})
