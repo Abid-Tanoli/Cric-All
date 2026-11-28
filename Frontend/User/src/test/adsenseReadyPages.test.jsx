@@ -16,9 +16,11 @@ vi.mock("../hooks/useCricketProviderStatus", () => ({
 vi.mock("../components/InstallAppButton", () => ({ default: () => null }));
 
 function MetaProbe({ path }) {
-  usePageMeta(metaKeyForPath(path));
+  usePageMeta(metaKeyForPath(path), path);
   return null;
 }
+
+const canonicalHref = () => document.querySelector('link[rel="canonical"]')?.getAttribute("href");
 
 describe("AdSense trust pages", () => {
   it.each([
@@ -68,6 +70,25 @@ describe("usePageMeta", () => {
       PAGE_META.about.description,
     );
     expect(document.getElementById("seo-fallback")).toHaveAttribute("hidden");
+  });
+
+  it("points the canonical at this route on the public site, not at the home page", () => {
+    document.head.innerHTML = '<meta name="description" content="" />';
+    const { rerender } = render(<MetaProbe path="/about/" />);
+    expect(document.querySelectorAll('link[rel="canonical"]')).toHaveLength(1);
+    expect(canonicalHref()).toBe("https://cricall.online/about");
+
+    rerender(<MetaProbe path="/" />);
+    expect(canonicalHref()).toBe("https://cricall.online/");
+    rerender(<MetaProbe path="/series" />);
+    expect(canonicalHref()).toBe("https://cricall.online/tournaments");
+    expect(document.querySelectorAll('link[rel="canonical"]')).toHaveLength(1);
+  });
+
+  it("gives routes without their own metadata a self canonical and keeps their title", () => {
+    render(<MetaProbe path="/players/abc" />);
+    expect(canonicalHref()).toBe("https://cricall.online/players/abc");
+    expect(document.title).toBe("Old title");
   });
 
   it("maps dynamic match paths and keeps metadata short and unique", () => {

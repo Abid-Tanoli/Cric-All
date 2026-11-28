@@ -61,6 +61,18 @@ loads no script and has no performance cost. In AdSense, choose **Verify** using
 the meta tag. `public/serve.json` serves both `ads.txt` and `robots.txt` as
 `text/plain` with `max-age=3600` (robots allows `Mediapartners-Google`).
 
+### Static pages for crawlers (titles, canonical)
+
+`scripts/seoPages.mjs` (wired in `vite.config.js`) writes every route in
+`public/sitemap.xml` as its own HTML: `dist/index.html` for `/`,
+`dist/<route>/index.html` for the others, each with that page's title,
+description, canonical, `og:*` and X card tags from `src/seo/pageMeta.js`.
+Every other route is served `dist/app.html`, which has no canonical; the app
+sets one per route (`usePageMeta`). `public/serve.json` maps the routes, so the
+container runs `serve dist` **without `-s`** (`-s` would send every route to
+`index.html` first). Adding a sitemap route means adding its `PAGE_META` entry
+and its `serve.json` rewrite; `src/test/seoPages.test.js` fails until both exist.
+
 ### Ahrefs Web Analytics
 
 Production builds add one async `<script src="https://analytics.ahrefs.com/analytics.js" data-key="…">`

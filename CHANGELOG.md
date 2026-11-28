@@ -9,7 +9,8 @@ Groups: **Added** (new), **Changed** (behaviour changed), **Fixed** (bug), **Sec
 
 ## [Unreleased]
 
-Nothing merged after `6d36538` (PR #108) yet. Work in progress is tracked in [docs/product/05-IMPLEMENTATION-PLAN.md](docs/product/05-IMPLEMENTATION-PLAN.md).
+### Fixed
+- Every public page is canonical to itself instead of the home page (Ahrefs Site Audit: 17 pages "not indexable", 9 "non-canonical page in sitemap"). The build writes each of the 10 sitemap routes as its own HTML (`dist/live/index.html` and so on) with that page's title, description, canonical, `og:*` and X card tags; every other route gets `dist/app.html`, which has no canonical, and the app sets one per route. The User container runs `serve` without `-s` so `serve.json` can route the pages. Also: Organization JSON-LD, titles of 30–59 and descriptions of 110–154 characters, and crawler links to `/rankings` and `/blogs` (T5.2)
 
 ## 2026-11-28
 

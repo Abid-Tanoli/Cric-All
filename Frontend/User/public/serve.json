@@ -1,5 +1,19 @@
 {
   "cleanUrls": false,
+  "directoryListing": false,
+  "rewrites": [
+    { "source": "/", "destination": "/index.html" },
+    { "source": "/live", "destination": "/live/index.html" },
+    { "source": "/teams", "destination": "/teams/index.html" },
+    { "source": "/tournaments", "destination": "/tournaments/index.html" },
+    { "source": "/rankings", "destination": "/rankings/index.html" },
+    { "source": "/blogs", "destination": "/blogs/index.html" },
+    { "source": "/about", "destination": "/about/index.html" },
+    { "source": "/contact", "destination": "/contact/index.html" },
+    { "source": "/privacy", "destination": "/privacy/index.html" },
+    { "source": "/terms", "destination": "/terms/index.html" },
+    { "source": "!**/*.html", "destination": "/app.html" }
+  ],
   "headers": [
     {
       "source": "**/sw.js",
@@ -18,6 +32,10 @@
     },
     {
       "source": "**/index.html",
+      "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
+    },
+    {
+      "source": "**/app.html",
       "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
     },
     {

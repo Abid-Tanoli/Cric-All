@@ -142,7 +142,7 @@ function RouteAds() {
 
 function RouteMeta() {
   const { pathname } = useLocation();
-  usePageMeta(metaKeyForPath(pathname));
+  usePageMeta(metaKeyForPath(pathname), pathname);
   return null;
 }
 
