@@ -1,5 +1,6 @@
 import Tournament from "../models/Tournament.js";
 import Match from "../models/Match.js";
+import { deleteMatchData } from "../services/matchData.js";
 import Team from "../models/Team.js";
 import Player from "../models/Player.js";
 import { getIO } from "../socket/socket.js";
@@ -543,26 +544,34 @@ export const updateTournament = async (req, res) => {
     }
 
     await tournament.save();
-    await tournament.populate("teams", "name shortName logo");
+
+    // T1.4: new points per result rebuild the standings straight away, so the
+    // table matches the numbers the owner just saved.
+    let saved = tournament;
+    if (req.body.pointsConfig !== undefined) {
+      await recomputeTournamentPoints(tournament._id);
+      saved = (await Tournament.findById(tournament._id)) || tournament;
+    }
+    await saved.populate("teams", "name shortName logo");
 
     recordAudit({
       req,
       action: "tournament.updated",
       targetType: "tournament",
-      targetId: tournament._id,
-      targetLabel: tournament.name,
+      targetId: saved._id,
+      targetLabel: saved.name,
       metadata: { fields: Object.keys(req.body || {}) },
     });
 
     try {
       const io = getIO();
-      io.emit("tournament:updated", tournament);
+      io.emit("tournament:updated", saved);
     } catch (socketError) {
       console.log("Socket not available:", socketError.message);
     }
 
     res.status(200).json({
-      tournament,
+      tournament: saved,
       message: "Tournament updated successfully"
     });
   } catch (error) {
@@ -585,6 +594,8 @@ export const deleteTournament = async (req, res) => {
     // Delete all associated matches
     if (tournament.matches && tournament.matches.length > 0) {
       await Match.deleteMany({ _id: { $in: tournament.matches } });
+      // Their balls and other per-match rows go with them (B16).
+      await deleteMatchData(tournament.matches);
     }
 
     // Remove hub artefacts (media rows + local photo files, articles) so
