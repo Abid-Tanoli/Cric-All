@@ -45,6 +45,16 @@ export const PAGE_META = {
     description:
       "Read cricket blogs, match stories and updates from local clubs and tournaments across Pakistan, published on CricAll for players and fans.",
   },
+  news: {
+    title: "Cricket News & Match Reports | CricAll",
+    description:
+      "Read the latest stories on CricAll: official reports, press releases, match analysis and behind-the-scenes news from local leagues and tournaments.",
+  },
+  cricketNews: {
+    title: "Cricket News Headlines | CricAll",
+    description:
+      "Catch up on the latest cricket news headlines, curated for CricAll readers, and follow the link on any story to read it in full.",
+  },
   about: {
     title: "About CricAll | Local Cricket in Pakistan",
     description:
@@ -76,7 +86,9 @@ export function metaKeyForPath(pathname) {
   if (path === "/teams" || path.startsWith("/teams/")) return "teams";
   if (path === "/tournaments" || path === "/series" || path.startsWith("/series/")) return "tournaments";
   if (path === "/rankings") return "rankings";
-  if (["/blogs", "/news", "/cricket-news"].includes(path)) return "blogs";
+  if (path === "/blogs") return "blogs";
+  if (path === "/news") return "news";
+  if (path === "/cricket-news") return "cricketNews";
   if (path === "/about") return "about";
   if (path === "/contact") return "contact";
   if (path === "/privacy") return "privacy";
@@ -103,4 +115,36 @@ export function canonicalUrl(pathname) {
     }
   }
   return `${SITE_URL}${path}`;
+}
+
+// Pages that are private or only make sense for a signed-in user: sign-in and
+// password flows, the account, the owner dashboard, the OBS overlay. They get
+// <meta name="robots" content="noindex"> and no canonical. "/x/**" means /x
+// and everything below it, the same as the matching rule in public/serve.json
+// (src/test/seoPages.test.js checks that serve.json lists exactly these).
+export const NOINDEX_ROUTES = [
+  "/login",
+  "/register",
+  "/auth",
+  "/forgot-password",
+  "/reset-password/**",
+  "/change-password",
+  "/verify-email/**",
+  "/verify-phone",
+  "/account",
+  "/my-players",
+  "/dashboard",
+  "/organization/**",
+  "/community/new",
+  "/overlay/**",
+];
+
+/** Whether a path must not be indexed (see NOINDEX_ROUTES). */
+export function isNoindexPath(pathname) {
+  const path = String(pathname || "").split(/[?#]/)[0].replace(/\/+$/, "") || "/";
+  return NOINDEX_ROUTES.some((route) => {
+    if (!route.endsWith("/**")) return path === route;
+    const base = route.slice(0, -3);
+    return path === base || path.startsWith(`${base}/`);
+  });
 }

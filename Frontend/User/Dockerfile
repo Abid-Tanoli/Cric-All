@@ -69,10 +69,11 @@ COPY --from=build /workspace/User/dist ./dist
 # caching for hashed assets, so a deploy is picked up on the next visit.
 # Its rewrites send each sitemap route to its own page (dist/live/index.html
 # has the Live page's title and canonical) and every other path to
-# dist/app.html, the SPA shell. No `-s`: --single puts its own
-# "everything -> index.html" rewrite in front of serve.json, so every route
-# would get the home page again.
-RUN test -s dist/index.html && test -s dist/app.html && test -s dist/live/index.html
+# dist/app.html, the SPA shell; sign-in, account and owner pages get
+# dist/noindex.html (the shell with robots noindex). No `-s`: --single puts its
+# own "everything -> index.html" rewrite in front of serve.json, so every
+# route would get the home page again.
+RUN test -s dist/index.html && test -s dist/app.html && test -s dist/noindex.html && test -s dist/live/index.html
 
 ENV PORT=3000
 EXPOSE 3000

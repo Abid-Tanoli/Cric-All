@@ -3,9 +3,10 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { PAGE_META, SITE_URL, canonicalUrl, metaKeyForPath } from "../seo/pageMeta.js";
+import { NOINDEX_ROUTES, PAGE_META, SITE_URL, canonicalUrl, isNoindexPath, metaKeyForPath } from "../seo/pageMeta.js";
 import {
   APP_SHELL_FILE,
+  NOINDEX_SHELL_FILE,
   escapeHtml,
   pageFileName,
   renderPageHtml,
@@ -60,6 +61,18 @@ describe("renderPageHtml", () => {
     expect(html).not.toContain('rel="canonical"');
     expect(html).not.toContain("og:url");
     expect(html).toContain("<title>Series &amp; Tournaments | CricAll</title>");
+  });
+
+  it("adds a robots meta tag when asked (the noindex shell)", () => {
+    const html = renderPageHtml(template, { title: page.title, description: page.description, robots: "noindex" });
+    expect(html.match(/<meta name="robots"[^>]*>/g)).toEqual(['<meta name="robots" content="noindex" />']);
+    expect(html).not.toContain('rel="canonical"');
+    expect(renderPageHtml(template, page)).not.toContain('name="robots"');
+  });
+
+  it("refuses a template that already has a robots meta tag", () => {
+    const withRobots = template.replace("</head>", '<meta name="robots" content="index" /></head>');
+    expect(() => renderPageHtml(withRobots, page)).toThrow(/robots/);
   });
 
   it("refuses a template that already has a canonical or og:url", () => {
@@ -120,6 +133,14 @@ describe("sitemap pages for crawlers", () => {
     }
   });
 
+  it("gives /news, /cricket-news and /blogs their own titles (three different pages)", () => {
+    expect(metaKeyForPath("/news")).toBe("news");
+    expect(metaKeyForPath("/cricket-news")).toBe("cricketNews");
+    expect(metaKeyForPath("/blogs")).toBe("blogs");
+    const titles = ["news", "cricketNews", "blogs"].map((key) => PAGE_META[key]?.title);
+    expect(new Set(titles).size).toBe(3);
+  });
+
   it("keeps every title at 30-59 characters and every description at 110-154 (Ahrefs: too short / too long)", () => {
     for (const [key, meta] of Object.entries(PAGE_META)) {
       expect(meta.title.length, key).toBeGreaterThanOrEqual(30);
@@ -129,16 +150,18 @@ describe("sitemap pages for crawlers", () => {
     }
   });
 
-  it("serve.json maps each sitemap route to its own file and every other path to the app shell", () => {
+  it("serve.json maps sitemap routes to their files, private routes to the noindex shell, the rest to the app shell", () => {
     const config = JSON.parse(read("public/serve.json"));
     expect(config.rewrites).toEqual([
       ...routes.map((route) => ({ source: route, destination: `/${pageFileName(route)}` })),
+      ...NOINDEX_ROUTES.map((route) => ({ source: route, destination: `/${NOINDEX_SHELL_FILE}` })),
       { source: "!**/*.html", destination: `/${APP_SHELL_FILE}` },
     ]);
     expect(config.cleanUrls).toBe(false);
     expect(config.directoryListing).toBe(false);
-    const appShellHeaders = config.headers.find((rule) => rule.source === `**/${APP_SHELL_FILE}`);
-    expect(appShellHeaders?.headers).toEqual([{ key: "Cache-Control", value: "no-cache" }]);
+    // Every HTML page (index, route pages, both shells, offline) is revalidated on each visit.
+    const htmlHeaders = config.headers.find((rule) => rule.source === "**/*.html");
+    expect(htmlHeaders?.headers).toEqual([{ key: "Cache-Control", value: "no-cache" }]);
   });
 
   it("runs serve without --single, which would rewrite every route to index.html before serve.json", () => {
@@ -152,10 +175,53 @@ describe("sitemap pages for crawlers", () => {
   });
 });
 
+describe("noindex for private pages", () => {
+  it.each([
+    "/login",
+    "/login/",
+    "/register",
+    "/auth",
+    "/forgot-password",
+    "/reset-password",
+    "/reset-password/abc.def",
+    "/change-password",
+    "/verify-email",
+    "/verify-email/tok.en",
+    "/verify-phone",
+    "/account",
+    "/my-players",
+    "/dashboard",
+    "/organization",
+    "/organization/new",
+    "/organization/invitations/xyz",
+    "/organization/o1/matches/m1/score/batting",
+    "/community/new",
+    "/overlay/123",
+  ])("%s is noindex", (pathname) => {
+    expect(isNoindexPath(pathname)).toBe(true);
+  });
+
+  it.each(["/", "/live", "/players", "/players/abc", "/organizations", "/community", "/community/post/1", "/match/1", "/club/x"])(
+    "%s stays indexable",
+    (pathname) => {
+      expect(isNoindexPath(pathname)).toBe(false);
+    },
+  );
+
+  it("lists only routes that exist in the User router and no sitemap route", () => {
+    const routerSource = read("src/App.jsx");
+    for (const route of NOINDEX_ROUTES) {
+      expect(routerSource, route).toContain(`path="${route.replace(/\/\*\*$/, "")}`);
+    }
+    expect(routes.filter((route) => isNoindexPath(route))).toEqual([]);
+  });
+});
+
 describe("index.html head", () => {
-  it("has no static canonical or og:url, so the SPA shell never points a route at the home page", () => {
+  it("has no static canonical, og:url or robots tag, so the SPA shell never points a route at the home page", () => {
     expect(indexHtml).not.toMatch(/rel="canonical"/);
     expect(indexHtml).not.toMatch(/property="og:url"/);
+    expect(indexHtml).not.toMatch(/name="robots"/);
   });
 
   it("starts with the home page title and description", () => {
