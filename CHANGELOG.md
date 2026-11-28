@@ -9,24 +9,43 @@ Groups: **Added** (new), **Changed** (behaviour changed), **Fixed** (bug), **Sec
 
 ## [Unreleased]
 
-Nothing merged after `1708a5b` (PR #85) yet. Work in progress is tracked in [docs/product/05-IMPLEMENTATION-PLAN.md](docs/product/05-IMPLEMENTATION-PLAN.md) (T0.1–T0.4).
+Nothing merged after `6d36538` (PR #108) yet. Work in progress is tracked in [docs/product/05-IMPLEMENTATION-PLAN.md](docs/product/05-IMPLEMENTATION-PLAN.md).
 
-### Fixed
-- The player-of-the-match audit entry is written before the answer is sent; the `tournamentAwards` audit test no longer fails now and then (B22)
-- A ball or undo the scorer app sends again after a lost answer is recorded once, not twice (`clientBallId` / `clientActionId`, B6, T1.2)
-- `/live` lists a match that finished today under Results, newest first; Results used to show yesterday's matches only (B10, T0.5)
-- The Players directory lists every player (it loads every page, not only the first 100) and its role filter reads the saved playing role, with "All-Rounder" covering the batting and bowling all-rounders; player cards show that role (B11, T0.8)
-- Deleting a player with cricket records (matches, balls, squads, awards) is refused with 409 and a merge hint; deleting a match, or the event or tournament that holds it, also removes its balls, deliveries and other per-match rows; Admin shows the refusal instead of failing silently or reporting success (B16, T0.7)
+## 2026-11-28
 
 ### Added
-- Readable UI tokens (4.5:1 colours, 16px text, 48px+ targets) and opt-in `BigButton`, `Card`, `Sheet`, `Field` components in `Frontend/Shared/ui`; nothing uses them yet (T2.2, B24)
-- Club owners set the points for a win, a tie and a no result on a tournament's Points tab; saving recomputes the points table straight away (T1.4)
-- Fixture generation can play every league or group pair twice (double round), and a league's preview can end with its final as 1st v 2nd on the points table; "Create the final" adds that match once every league match is finished. Applying again still never duplicates a fixture (T1.5)
-- Custom overs: a fixture or a tournament can be "Custom" with 1–50 overs, plus a ball type (hard, tape, tennis) and an optional bowler quota; overs are accepted only with "Custom", so a T20 cannot be shortened; the engine ends a Custom innings at its own overs (B17, T1.3)
-- Ahrefs Web Analytics (cookieless, no personal data) on the public site: one async script in the `<head>` of production builds; `VITE_AHREFS_ANALYTICS_KEY=off` builds without it
+- Readable UI tokens (4.5:1 colours, 16px text, 48px+ targets) and opt-in `BigButton`, `Card`, `Sheet`, `Field` components in `Frontend/Shared/ui`; nothing uses them yet (T2.2, B24) ([#96](https://github.com/Abid-Tanoli/Cric-All/pull/96))
+- Club owners set the points for a win, a tie and a no result on a tournament's Points tab; saving recomputes the points table straight away (T1.4) ([#102](https://github.com/Abid-Tanoli/Cric-All/pull/102))
+- Fixture generation can play every league or group pair twice (double round), and a league's preview can end with its final as 1st v 2nd on the points table; "Create the final" adds that match once every league match is finished. Applying again still never duplicates a fixture (T1.5) ([#105](https://github.com/Abid-Tanoli/Cric-All/pull/105))
+- Custom overs: a fixture or a tournament can be "Custom" with 1–50 overs, plus a ball type (hard, tape, tennis) and an optional bowler quota; overs are accepted only with "Custom", so a T20 cannot be shortened; the engine ends a Custom innings at its own overs (B17, T1.3) ([#103](https://github.com/Abid-Tanoli/Cric-All/pull/103))
+- Ahrefs Web Analytics (cookieless, no personal data) on the public site: one async script in the `<head>` of production builds; `VITE_AHREFS_ANALYTICS_KEY=off` builds without it ([#108](https://github.com/Abid-Tanoli/Cric-All/pull/108))
+
+### Fixed
+- The player-of-the-match audit entry is written before the answer is sent; the `tournamentAwards` audit test no longer fails now and then (B22) ([#107](https://github.com/Abid-Tanoli/Cric-All/pull/107))
+- A ball or undo the scorer app sends again after a lost answer is recorded once, not twice (`clientBallId` / `clientActionId`, B6, T1.2) ([#97](https://github.com/Abid-Tanoli/Cric-All/pull/97))
+- `/live` lists a match that finished today under Results, newest first; Results used to show yesterday's matches only (B10, T0.5) ([#99](https://github.com/Abid-Tanoli/Cric-All/pull/99))
+- The Players directory lists every player (it loads every page, not only the first 100) and its role filter reads the saved playing role, with "All-Rounder" covering the batting and bowling all-rounders; player cards show that role (B11, T0.8) ([#101](https://github.com/Abid-Tanoli/Cric-All/pull/101))
+- Deleting a player with cricket records (matches, balls, squads, awards) is refused with 409 and a merge hint; deleting a match, or the event or tournament that holds it, also removes its balls, deliveries and other per-match rows; Admin shows the refusal instead of failing silently or reporting success (B16, T0.7) ([#100](https://github.com/Abid-Tanoli/Cric-All/pull/100))
+- Home and match views name each innings after the team that batted it, so a live score sits next to the right team (B8, T0.5) ([#92](https://github.com/Abid-Tanoli/Cric-All/pull/92))
+- Player merge also moves official awards, custom awards and replaced-bowler blocks (B15, T0.7) ([#94](https://github.com/Abid-Tanoli/Cric-All/pull/94))
+- Updating a team or a player no longer resets fields the form did not send: a hidden team stays hidden, a location is kept (B4, T0.2) ([#87](https://github.com/Abid-Tanoli/Cric-All/pull/87))
+- Public site: leftover copy removed, and `/live` shows a live match whose date has passed (B9, T0.3) ([#88](https://github.com/Abid-Tanoli/Cric-All/pull/88))
+- Net run rate uses the balls actually faced (a side bowled out is charged its full quota) and has the right sign when the second-listed team bats first; an abandoned match gives both sides their no-result points (B1–B3, T1.1) ([#90](https://github.com/Abid-Tanoli/Cric-All/pull/90))
 
 ### Security
-- Scorers can no longer reset an innings or a match: the Reset buttons are hidden from them, and the reset API now needs the owner, admin or manager role (`create_match`) and answers 403 to a score handler (B19, T1.6)
+- Scorers can no longer reset an innings or a match: the Reset buttons are hidden from them, and the reset API now needs the owner, admin or manager role (`create_match`) and answers 403 to a score handler (B19, T1.6) ([#98](https://github.com/Abid-Tanoli/Cric-All/pull/98))
+- An anonymous socket can no longer broadcast `match:updateList`, and an empty join no longer crashes the server; unused DLS code removed (B12, B13, T0.4) ([#89](https://github.com/Abid-Tanoli/Cric-All/pull/89))
+
+### Documentation
+- Product plan in `docs/product/` ([#91](https://github.com/Abid-Tanoli/Cric-All/pull/91)); test-data cleanup takes its backup on the host ([#93](https://github.com/Abid-Tanoli/Cric-All/pull/93)); plan status for 27 and 28 Nov ([#95](https://github.com/Abid-Tanoli/Cric-All/pull/95), [#106](https://github.com/Abid-Tanoli/Cric-All/pull/106)); TRD §5.3.1: the scoring engine runs in the browser (T3.2) ([#104](https://github.com/Abid-Tanoli/Cric-All/pull/104))
+
+## 2026-11-26
+
+### Fixed
+- Updating a club no longer wipes fields the form did not send, and the club page shows its live match and working links (B4, B14, T0.1) ([#86](https://github.com/Abid-Tanoli/Cric-All/pull/86))
+
+### Security
+- Private club fields are no longer returned without login on `/organizations/roots`, `/tree`, `/:id/children` and `/:id/chain` (B5, T0.1) ([#86](https://github.com/Abid-Tanoli/Cric-All/pull/86))
 
 ## 2026-11-25
 

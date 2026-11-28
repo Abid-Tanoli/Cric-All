@@ -25,7 +25,8 @@ Ek task ka kuch hissa reh jaye to woh hissa naye ID ke saath 05 mein rahe, aur m
 
 | ID | Kaam | Mukammal tareekh | PR | Commit | Deploy | Kaise dekha |
 |---|---|---|---|---|---|---|
-| — | Abhi koi nahi | | | | | |
+| T1.1 | NRR, abandoned points, ek helper (B1–B3) | 28 Nov 2026 | #90 | `fb2526e` | 28 Nov tak (VPS `6d36538`) | `stats:recompute` dry run: 7 match `ok`, Final mein sirf career 4s/6s; backup 17:14; `-- --apply`: 102 player records, ranking positions dobara (Abid ke saath, 28 Nov) |
+| T3.2 | Engine browser mein chal sakta hai? (jaanch) | 28 Nov 2026 | #104 | `2ed643d` | docs, 28 Nov | Jawab TRD §5.3.1: esbuild browser bundle (32.9 KB) bina error; V8 sandbox (bina Node globals) mein balls aur undo sahi |
 
 ## Jaanch mukammal
 
@@ -37,7 +38,8 @@ Ek task ka kuch hissa reh jaye to woh hissa naye ID ke saath 05 mein rahe, aur m
 
 | ID | Masla | Theek tareekh | PR | Kaise dekha |
 |---|---|---|---|---|
-| — | Abhi koi nahi | | | |
+| B5 | Idaray ki private fields bina login (`/organizations/roots`, `/tree`, `/:id/children`, `/:id/chain`) | 26 Nov 2026 | #86 | Live API, 27 Nov: `/organizations/roots` sirf public fields deta hai |
+| B22 | `tournamentAwards` ka audit test kabhi kabhi fail | 28 Nov 2026 | #107 | Wajah: `setMOM` ka audit `await` nahi tha; fix ke baad agle 12 PRs ka CI hara |
 
 ## Plan se pehle mukammal
 `docs/club-owner-journey-audit.md` ke yeh hissay live hain (tafseel CHANGELOG mein):
