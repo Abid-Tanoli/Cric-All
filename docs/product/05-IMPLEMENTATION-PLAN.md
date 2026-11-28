@@ -101,8 +101,8 @@ Sponsor org/overlay + report · Pro flags · AdSense sirf public (scoring aur mi
 ### M8 Local browse (Cricinfo se seekh, [10-LOCAL-BROWSE.md](10-LOCAL-BROWSE.md))
 | ID | Kaam | Mukammal jab | Size | Depend |
 |---|---|---|---|---|
-| T8.1 | `LevelChips`: level ka chip filter (`?orgType=`) Matches, Players, Rankings par | `<select>` ki jagah 48px chips, URL se share | S | T2.3 |
-| T8.2 | Tournaments aur Teams par level chips | Backend `orgType` pehle se | S | T8.1 |
+| T8.1 | `LevelChips`: level ka chip filter (`?orgType=`) Matches, Players, Rankings par. **PR #117** (29 Nov) | `<select>` ki jagah 48px chips, URL se share | S | T2.3 |
+| T8.2 | Tournaments aur Teams par level chips. **PR #117** (29 Nov) | Backend `orgType` pehle se | S | T8.1 |
 | T8.3 | Umar ke chips (Under-19 waghera) | Backend `ageGroup` filter + chips | M | T8.1 |
 | T8.4 | Home: tournament chips aur score patti | 10 §3.1 #1–#3 | M | T2.3 |
 | T8.5 | Rankings level ke hisaab se, rating formula | 10 §3.5 | M | T8.1 |
