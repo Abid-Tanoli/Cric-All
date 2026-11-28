@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url'
 import process from 'node:process'
 import { loadBrand } from '../Shared/branding/brand-config.mjs'
 import { brandHtmlPlugin } from '../Shared/branding/vite-plugin.mjs'
+import { ahrefsAnalytics } from './scripts/ahrefsAnalytics.mjs'
 
 // Keep %VITE_ADSENSE_CLIENT% in index.html defined (as an empty string) when a
 // build has no client id, so Vite does not emit an "undefined env" warning.
@@ -55,6 +56,8 @@ export default defineConfig(({ mode }) => {
       brandHtmlPlugin('user'),
       adsenseVerificationMeta(env.VITE_ADSENSE_CLIENT),
       adsenseDisabledBuild(env.VITE_ADS_ENABLED === 'true'),
+      // Cookieless site analytics in production builds; VITE_AHREFS_ANALYTICS_KEY=off removes it.
+      ahrefsAnalytics(env.VITE_AHREFS_ANALYTICS_KEY),
       react(),
       tailwindcss(),
       VitePWA({

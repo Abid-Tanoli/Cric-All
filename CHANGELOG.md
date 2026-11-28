@@ -23,6 +23,7 @@ Nothing merged after `1708a5b` (PR #85) yet. Work in progress is tracked in [doc
 - Club owners set the points for a win, a tie and a no result on a tournament's Points tab; saving recomputes the points table straight away (T1.4)
 - Fixture generation can play every league or group pair twice (double round), and a league's preview can end with its final as 1st v 2nd on the points table; "Create the final" adds that match once every league match is finished. Applying again still never duplicates a fixture (T1.5)
 - Custom overs: a fixture or a tournament can be "Custom" with 1–50 overs, plus a ball type (hard, tape, tennis) and an optional bowler quota; overs are accepted only with "Custom", so a T20 cannot be shortened; the engine ends a Custom innings at its own overs (B17, T1.3)
+- Ahrefs Web Analytics (cookieless, no personal data) on the public site: one async script in the `<head>` of production builds; `VITE_AHREFS_ANALYTICS_KEY=off` builds without it
 
 ### Security
 - Scorers can no longer reset an innings or a match: the Reset buttons are hidden from them, and the reset API now needs the owner, admin or manager role (`create_match`) and answers 403 to a score handler (B19, T1.6)
