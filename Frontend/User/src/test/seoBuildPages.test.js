@@ -7,7 +7,7 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { PAGE_META, canonicalUrl, metaKeyForPath } from "../seo/pageMeta.js";
-import { APP_SHELL_FILE, escapeHtml, pageFileName, sitemapRoutes } from "../../scripts/seoPages.mjs";
+import { APP_SHELL_FILE, NOINDEX_SHELL_FILE, escapeHtml, pageFileName, sitemapRoutes } from "../../scripts/seoPages.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const routes = sitemapRoutes(readFileSync(path.join(root, "public/sitemap.xml"), "utf8"));
@@ -54,6 +54,7 @@ describe("production build: static HTML per sitemap route", () => {
     expect(html).toContain(`<meta property="og:title" content="${title}" />`);
     expect(html).toContain(`<meta name="twitter:title" content="${title}" />`);
     expect(html).toContain(`<meta name="twitter:description" content="${description}" />`);
+    expect(html).not.toContain('name="robots"');
   });
 
   it("serves the same app as the home page on every route page", () => {
@@ -64,13 +65,24 @@ describe("production build: static HTML per sitemap route", () => {
       expect(appParts(builtPage(pageFileName(route))), route).toEqual(home);
     }
     expect(appParts(builtPage(APP_SHELL_FILE))).toEqual(home);
+    expect(appParts(builtPage(NOINDEX_SHELL_FILE))).toEqual(home);
   });
 
   it("writes an app shell with no canonical or og:url for every other route", () => {
     const html = builtPage(APP_SHELL_FILE);
     expect(html).not.toContain('rel="canonical"');
     expect(html).not.toContain('property="og:url"');
+    expect(html).not.toContain('name="robots"');
     expect(html).toContain(`<title>${escapeHtml(PAGE_META.home.title)}</title>`);
+    expect(html).toContain('<div id="root"></div>');
+  });
+
+  it("writes a noindex shell for login, account and organization pages", () => {
+    const html = builtPage(NOINDEX_SHELL_FILE);
+    expect(count(html, /name="robots"/g)).toBe(1);
+    expect(html).toContain('<meta name="robots" content="noindex" />');
+    expect(html).not.toContain('rel="canonical"');
+    expect(html).not.toContain('property="og:url"');
     expect(html).toContain('<div id="root"></div>');
   });
 });

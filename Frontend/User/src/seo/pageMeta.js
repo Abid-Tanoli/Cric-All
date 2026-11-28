@@ -104,3 +104,35 @@ export function canonicalUrl(pathname) {
   }
   return `${SITE_URL}${path}`;
 }
+
+// Pages that are private or only make sense for a signed-in user: sign-in and
+// password flows, the account, the owner dashboard, the OBS overlay. They get
+// <meta name="robots" content="noindex"> and no canonical. "/x/**" means /x
+// and everything below it, the same as the matching rule in public/serve.json
+// (src/test/seoPages.test.js checks that serve.json lists exactly these).
+export const NOINDEX_ROUTES = [
+  "/login",
+  "/register",
+  "/auth",
+  "/forgot-password",
+  "/reset-password/**",
+  "/change-password",
+  "/verify-email/**",
+  "/verify-phone",
+  "/account",
+  "/my-players",
+  "/dashboard",
+  "/organization/**",
+  "/community/new",
+  "/overlay/**",
+];
+
+/** Whether a path must not be indexed (see NOINDEX_ROUTES). */
+export function isNoindexPath(pathname) {
+  const path = String(pathname || "").split(/[?#]/)[0].replace(/\/+$/, "") || "/";
+  return NOINDEX_ROUTES.some((route) => {
+    if (!route.endsWith("/**")) return path === route;
+    const base = route.slice(0, -3);
+    return path === base || path.startsWith(`${base}/`);
+  });
+}
