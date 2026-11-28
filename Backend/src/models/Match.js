@@ -60,7 +60,11 @@ const ballSchema = new mongoose.Schema({
   pitchLength: { type: String, default: "" },
   pitchShotType: { type: String, default: "" },
   pitchX: { type: Number, default: null },
-  pitchY: { type: Number, default: null }
+  pitchY: { type: Number, default: null },
+  // The scorer app's id for this ball. A retry with the same id is answered
+  // from what is stored instead of being recorded again (B6). Absent on balls
+  // from older clients.
+  clientBallId: { type: String }
 });
 
 const overSchema = new mongoose.Schema({
@@ -168,6 +172,9 @@ const inningsSchema = new mongoose.Schema({
     player: { type: mongoose.Schema.Types.ObjectId, ref: "Player", default: null },
   },
   oversHistory: [overSchema],
+  // clientActionId of the last undos applied to this innings, newest last, so
+  // a retried undo does not take back a second ball. Kept short on purpose.
+  revertedActionIds: { type: [String], default: undefined },
   batting: [batsmanStatsSchema],
   bowling: [bowlerStatsSchema],
   fallOfWickets: [{
@@ -212,7 +219,8 @@ const matchSchema = new mongoose.Schema(
     },
     matchType: {
       type: String,
-      enum: ["6 Overs", "8 Overs", "T10", "T20", "ODI", "Test", "Tape Ball", "Super Over"],
+      // "Custom" (T1.3): the overs are whatever `totalOvers` says (1-50).
+      enum: ["6 Overs", "8 Overs", "T10", "T20", "ODI", "Test", "Tape Ball", "Super Over", "Custom"],
       default: "T20"
     },
     matchCategory: {
@@ -327,6 +335,12 @@ const matchSchema = new mongoose.Schema(
     // "use the format default, then ceil(totalOvers / 5)".
     maxBowlerOvers: {
       type: Number,
+      default: null,
+    },
+    // T1.3: what the match is played with. Null = not said.
+    ballType: {
+      type: String,
+      enum: ["hard", "tape", "tennis", null],
       default: null,
     },
     startAt: {
@@ -562,6 +576,10 @@ matchSchema.pre('save', function () {
       case 'Test': this.totalOvers = 90; break;
       case 'Tape Ball': this.totalOvers = 8; break;
       case 'Super Over': this.totalOvers = 1; break;
+      // T1.3: a Custom match keeps the overs it was given.
+      case 'Custom':
+        if (!Number.isInteger(this.totalOvers) || this.totalOvers < 1 || this.totalOvers > 50) this.totalOvers = 20;
+        break;
       default: this.totalOvers = 20;
     }
     if (this.matchType === 'T20' || this.matchType === 'ODI') {
