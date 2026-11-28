@@ -56,7 +56,7 @@ export default function InstallAppBanner({ delayMs = 2500 }) {
     <div
       role="region"
       aria-label="Install CricAll"
-      className="pwa-safe-bottom fixed inset-x-0 bottom-0 z-[90] border-t border-cric-border bg-cric-card/95 px-4 pt-3 shadow-2xl backdrop-blur"
+      className="pwa-safe-bottom fixed inset-x-0 bottom-[var(--cric-bottom-nav,0px)] z-[90] border-t border-cric-border bg-cric-card/95 px-4 pt-3 shadow-2xl backdrop-blur"
     >
       <div className="mx-auto flex max-w-3xl items-center gap-3 pb-1">
         <div className="min-w-0 flex-1">
