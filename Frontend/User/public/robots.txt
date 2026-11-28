@@ -6,3 +6,5 @@ User-agent: *
 Allow: /
 
 Sitemap: https://cricall.online/sitemap.xml
+# Public club, team, tournament and match pages, built by the API (T5.2).
+Sitemap: https://api.cricall.online/api/seo/sitemap.xml
