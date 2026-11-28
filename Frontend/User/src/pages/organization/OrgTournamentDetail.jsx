@@ -704,8 +704,74 @@ function GroupsTab({ orgId, tournamentId, detail, canManage, onSaved, onError })
   );
 }
 
-function FixturesTab({ orgId, tournamentId, detail, fixtures, canManage, canFixture, onSaved, onError }) {
-  const [options, setOptions] = useState({ format: "round-robin", startAt: "", gapHours: 2, venue: "" });
+// T1.5: the final of a league is 1st v 2nd on the points table, so it can only
+// be created once every league match is over.
+const FINISHED_STATUSES = new Set(["completed", "abandoned"]);
+
+function leagueFinal(detail, fixtures) {
+  const league = (fixtures || []).filter((f) => !f.stage);
+  const hasFinal = (fixtures || []).some((f) => f.stage === "final");
+  const leagueDone = league.length > 0 && league.every((f) => FINISHED_STATUSES.has(f.status));
+  const top = [...(detail.pointsTable || [])]
+    .filter((row) => idOf(row.team))
+    .sort((a, b) => (b.points || 0) - (a.points || 0) || (b.netRunRate || 0) - (a.netRunRate || 0))
+    .slice(0, 2);
+  let blocked = "";
+  if (hasFinal) blocked = "The final is already in the fixtures.";
+  else if (!leagueDone) blocked = "Every league match must be finished first.";
+  else if (top.length < 2) blocked = "The points table needs two teams. Recompute it from the Points tab.";
+  return { top, blocked };
+}
+
+function CreateFinal({ orgId, tournamentId, detail, fixtures, onSaved, onError }) {
+  const [startTime, setStartTime] = useState("");
+  const [busy, setBusy] = useState(false);
+  const { top, blocked } = leagueFinal(detail, fixtures);
+
+  const create = async () => {
+    setBusy(true);
+    onError("");
+    try {
+      await createOrgTournamentMatch(orgId, tournamentId, {
+        team1: idOf(top[0].team),
+        team2: idOf(top[1].team),
+        ...(startTime ? { startTime: new Date(startTime).toISOString() } : {}),
+        stage: "final",
+        stageLabel: "Final",
+      });
+      onSaved("Final added: 1st v 2nd on the points table.");
+    } catch (error) {
+      onError(competitionErrorMessage(error, "Could not add the final."));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <div className={card}>
+      <p className={eyebrow}>League final</p>
+      <h3 className={`${sectionTitle} mt-1`}>Create the final</h3>
+      <p className="mt-2 text-xs font-semibold text-cric-muted">
+        {top.length === 2
+          ? `${teamName(top[0].team)} v ${teamName(top[1].team)} (1st and 2nd on the points table)`
+          : "1st v 2nd on the points table"}
+      </p>
+      <div className="mt-3 grid max-w-md gap-3 sm:grid-cols-2">
+        <Field label="Final starts">
+          <input type="datetime-local" value={startTime} onChange={(event) => setStartTime(event.target.value)} className={input} />
+        </Field>
+      </div>
+      {blocked ? <p className="mt-2 text-xs font-semibold text-cric-muted">{blocked}</p> : null}
+      <button type="button" onClick={create} disabled={busy || Boolean(blocked)} className={`${primaryButton} mt-3`}>
+        {busy ? "Adding…" : "Create the final"}
+      </button>
+    </div>
+  );
+}
+
+export function FixturesTab({ orgId, tournamentId, detail, fixtures, canManage, canFixture, onSaved, onError }) {
+  const [options, setOptions] = useState({ format: "round-robin", startAt: "", gapHours: 2, venue: "", legs: 1, withFinal: false });
+  const roundRobinStyle = options.format === "round-robin" || options.format === "group";
   const [preview, setPreview] = useState(null);
   const [busy, setBusy] = useState(false);
   const [setupFor, setSetupFor] = useState(null);
@@ -832,7 +898,29 @@ function FixturesTab({ orgId, tournamentId, detail, fixtures, canManage, canFixt
                   maxLength={200}
                 />
               </Field>
+              {roundRobinStyle ? (
+                <Field label="Rounds">
+                  <select
+                    value={options.legs}
+                    onChange={(event) => setOptions((prev) => ({ ...prev, legs: Number(event.target.value) }))}
+                    className={input}
+                  >
+                    <option value={1}>Single round (each pair once)</option>
+                    <option value={2}>Double round (each pair twice)</option>
+                  </select>
+                </Field>
+              ) : null}
             </div>
+            {options.format === "round-robin" ? (
+              <label className="mt-3 flex items-center gap-2 text-xs font-semibold">
+                <input
+                  type="checkbox"
+                  checked={options.withFinal}
+                  onChange={(event) => setOptions((prev) => ({ ...prev, withFinal: event.target.checked }))}
+                />
+                Add a final (1st v 2nd on the points table)
+              </label>
+            ) : null}
             <div className="mt-3 flex flex-wrap gap-2">
               <button type="button" onClick={previewFixtures} disabled={busy} className={secondaryButton}>
                 Preview
@@ -844,6 +932,7 @@ function FixturesTab({ orgId, tournamentId, detail, fixtures, canManage, canFixt
             {preview ? (
               <p className="mt-3 text-xs font-semibold text-cric-muted">
                 {preview.format}: {preview.totalMatches} concrete match(es), {preview.tbdMatches} TBD
+                {preview.final ? " · plus the final (1st v 2nd), created below once the league is over" : ""}
                 {preview.warnings?.length ? ` — ${preview.warnings.join(" ")}` : ""}
               </p>
             ) : (
@@ -937,6 +1026,17 @@ function FixturesTab({ orgId, tournamentId, detail, fixtures, canManage, canFixt
               {busy ? "Saving…" : "Add fixture"}
             </button>
           </form>
+
+          {detail.type === "league" ? (
+            <CreateFinal
+              orgId={orgId}
+              tournamentId={tournamentId}
+              detail={detail}
+              fixtures={fixtures}
+              onSaved={onSaved}
+              onError={onError}
+            />
+          ) : null}
         </>
       ) : null}
 
@@ -1229,7 +1329,98 @@ function SquadsTab({ orgId, tournamentId, detail, squads, canFixture, onSaved, o
   );
 }
 
-function PointsTab({ orgId, tournamentId, detail, canManage, onSaved, onError }) {
+const POINT_FIELDS = [
+  { key: "win", label: "Win" },
+  { key: "tie", label: "Tie" },
+  { key: "noResult", label: "No result" },
+];
+// Same defaults as Tournament.pointsConfig on the server.
+const DEFAULT_POINTS = { win: 2, tie: 1, noResult: 1 };
+
+function savedPoints(detail) {
+  const cfg = detail?.pointsConfig || {};
+  const pick = (key) => {
+    const value = Number(cfg[key]);
+    return cfg[key] !== undefined && cfg[key] !== null && Number.isFinite(value) && value >= 0 ? value : DEFAULT_POINTS[key];
+  };
+  return { win: pick("win"), tie: pick("tie"), noResult: pick("noResult") };
+}
+
+// T1.4: the owner sets the points per result; saving rebuilds the table on the
+// server, and the refreshed detail shows it.
+function PointsSettings({ orgId, tournamentId, detail, canManage, onSaved, onError }) {
+  const saved = savedPoints(detail);
+  const savedKey = `${saved.win}/${saved.tie}/${saved.noResult}`;
+  const [values, setValues] = useState(() => ({ win: String(saved.win), tie: String(saved.tie), noResult: String(saved.noResult) }));
+  const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    setValues({ win: String(saved.win), tie: String(saved.tie), noResult: String(saved.noResult) });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [savedKey]);
+
+  if (!canManage) {
+    return (
+      <p className="mt-2 text-xs font-semibold text-cric-muted">
+        Points per result: Win {saved.win} · Tie {saved.tie} · No result {saved.noResult}
+      </p>
+    );
+  }
+
+  const invalid = POINT_FIELDS.some(({ key }) => {
+    const value = values[key];
+    return value === "" || !Number.isInteger(Number(value)) || Number(value) < 0;
+  });
+  const changed = POINT_FIELDS.some(({ key }) => Number(values[key]) !== saved[key]);
+
+  const save = async (event) => {
+    event.preventDefault();
+    if (invalid || !changed) return;
+    setBusy(true);
+    onError("");
+    try {
+      await updateOrgTournament(orgId, tournamentId, {
+        pointsConfig: { win: Number(values.win), tie: Number(values.tie), noResult: Number(values.noResult) },
+      });
+      onSaved("Points per result saved. The points table has been recomputed.");
+    } catch (error) {
+      onError(competitionErrorMessage(error, "Could not save the points per result."));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <form onSubmit={save} aria-label="Points per result" className="mt-4">
+      <p className={eyebrow}>Points per result</p>
+      <div className="mt-2 grid max-w-md grid-cols-3 gap-3">
+        {POINT_FIELDS.map(({ key, label }) => (
+          <Field key={key} label={label}>
+            <input
+              type="number"
+              inputMode="numeric"
+              min="0"
+              step="1"
+              value={values[key]}
+              onChange={(event) => setValues((prev) => ({ ...prev, [key]: event.target.value }))}
+              className={input}
+            />
+          </Field>
+        ))}
+      </div>
+      {invalid ? (
+        <p role="alert" className="mt-2 text-xs font-semibold text-red-600">
+          Use whole numbers, 0 or more.
+        </p>
+      ) : null}
+      <button type="submit" disabled={busy || invalid || !changed} className={`${primaryButton} mt-3`}>
+        {busy ? "Saving…" : "Save points"}
+      </button>
+    </form>
+  );
+}
+
+export function PointsTab({ orgId, tournamentId, detail, canManage, onSaved, onError }) {
   const [busy, setBusy] = useState(false);
   const rows = useMemo(
     () =>
@@ -1265,6 +1456,14 @@ function PointsTab({ orgId, tournamentId, detail, canManage, onSaved, onError })
           </button>
         ) : null}
       </div>
+      <PointsSettings
+        orgId={orgId}
+        tournamentId={tournamentId}
+        detail={detail}
+        canManage={canManage}
+        onSaved={onSaved}
+        onError={onError}
+      />
       <div className="mt-4 overflow-x-auto">
         <table className="w-full min-w-[520px] text-left text-xs">
           <thead>
