@@ -9,6 +9,9 @@ Groups: **Added** (new), **Changed** (behaviour changed), **Fixed** (bug), **Sec
 
 ## [Unreleased]
 
+### Changed
+- My club (`/organization`) is phone-first: it opens on a Home with one big "Start a match", Teams and Tournaments shortcuts, and the live and next matches with "Continue scoring". The nine tabs became four sections (Home, Matches, Teams, More); every old screen is still there under Matches or More with the same permission checks, and the open section is in the URL, so the phone's back button steps back through them. `VITE_SIMPLE_UI=false` brings back the nine tabs (T2.4) ([#111](https://github.com/Abid-Tanoli/Cric-All/pull/111))
+
 ### Fixed
 - Every public page is canonical to itself instead of the home page (Ahrefs Site Audit: 17 pages "not indexable", 9 "non-canonical page in sitemap"). The build writes each of the 10 sitemap routes as its own HTML (`dist/live/index.html` and so on) with that page's title, description, canonical, `og:*` and X card tags; every other route gets `dist/app.html`, which has no canonical, and the app sets one per route. The User container runs `serve` without `-s` so `serve.json` can route the pages. Also: Organization JSON-LD, titles of 30–59 and descriptions of 110–154 characters, and crawler links to `/rankings` and `/blogs` (T5.2)
 
