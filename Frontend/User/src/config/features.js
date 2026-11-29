@@ -42,6 +42,9 @@ export function featureFlags() {
     // (before building the bundle) to hide the verification banner/warning
     // while the platform has no real SMTP/SMS delivery configured.
     requireVerifiedAccount: readFlag(import.meta.env.VITE_REQUIRE_VERIFIED_ACCOUNT, true),
+    // T2.3/T2.4 (03-UI-UX.md §5): the simple, phone-first navigation. ON by
+    // default; VITE_SIMPLE_UI=false brings back the previous layout.
+    simpleUi: readFlag(import.meta.env.VITE_SIMPLE_UI, true),
   };
 }
 
