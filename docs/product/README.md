@@ -15,7 +15,10 @@ Yeh folder CricAll ka **kya banana hai, kyun, kaise aur kis tarteeb se** batata 
 | 7 | [07-TRI-SERIES.md](07-TRI-SERIES.md) | Aap + scorer | Tri-series se pehle, dauran aur baad ka plan |
 | 8 | [08-TEST-PLAN.md](08-TEST-PLAN.md) | Tester | Code tests aur asli logon ke saath test |
 | 9 | [09-URDU-COPY.md](09-URDU-COPY.md) | Developer / translator | English lafz, aur forms ke liye Urdu madad |
-| 10 | [COMPLETED.md](COMPLETED.md) | Sab | Mukammal tasks aur band bugs (plan se hat kar yahan aate hain) |
+| 10 | [10-LOCAL-BROWSE.md](10-LOCAL-BROWSE.md) | Sab | Cricinfo kaise baant'ta hai, aur hum local level (club, school, college, university, umar) par kaise baantein |
+| — | [launch/CLUB-HANDOVER.md](../launch/CLUB-HANDOVER.md) | Aap | 8 clubs ka handover aur nayi teams ko bulana, WhatsApp messages ke saath |
+| — | [launch/SOCIAL-LAUNCH-KIT.md](../launch/SOCIAL-LAUNCH-KIT.md) | Aap | Facebook, Instagram, X, LinkedIn: bio, tasveer ka naap, pehle posts, Community |
+| 11 | [COMPLETED.md](COMPLETED.md) | Sab | Mukammal tasks aur band bugs (plan se hat kar yahan aate hain) |
 | — | [CHANGELOG.md](../../CHANGELOG.md) | Sab | Har merge shuda tabdeeli, tareekh ke hisaab se (repo ki root mein) |
 
 ## Pehle kya parhein

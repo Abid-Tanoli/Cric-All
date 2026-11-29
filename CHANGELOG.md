@@ -26,6 +26,9 @@ Groups: **Added** (new), **Changed** (behaviour changed), **Fixed** (bug), **Sec
 - The old handler "My Dashboard" link is gone: My club is the one place to run a club. `/dashboard` takes a club member to My club; an old handler account without a club is shown how to create one, and `?legacy=1` still opens the old page (T6.3) ([#115](https://github.com/Abid-Tanoli/Cric-All/pull/115))
 - My club (`/organization`) is phone-first: it opens on a Home with one big "Start a match", Teams and Tournaments shortcuts, and the live and next matches with "Continue scoring". The nine tabs became four sections (Home, Matches, Teams, More); every old screen is still there under Matches or More with the same permission checks, and the open section is in the URL, so the phone's back button steps back through them. `VITE_SIMPLE_UI=false` brings back the nine tabs (T2.4) ([#112](https://github.com/Abid-Tanoli/Cric-All/pull/112))
 
+### Documentation
+- Cricinfo study for local browsing (`docs/product/10-LOCAL-BROWSE.md`, new plan tasks M8), a guide for handing the 8 clubs to their owners and inviting new teams (`docs/launch/CLUB-HANDOVER.md`), and a Facebook / Instagram / X / LinkedIn launch kit with the Community plan (`docs/launch/SOCIAL-LAUNCH-KIT.md`) ([#116](https://github.com/Abid-Tanoli/Cric-All/pull/116))
+
 ## 2026-11-28
 
 ### Added

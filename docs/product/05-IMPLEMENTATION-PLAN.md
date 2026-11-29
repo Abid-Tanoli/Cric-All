@@ -98,6 +98,18 @@ Tri-series ki tareekh par tarteeb: [07-TRI-SERIES.md](07-TRI-SERIES.md) §3.
 ### M7 Kamai (baad mein)
 Sponsor org/overlay + report · Pro flags · AdSense sirf public (scoring aur minors par nahi) · payment demand sabit hone par.
 
+### M8 Local browse (Cricinfo se seekh, [10-LOCAL-BROWSE.md](10-LOCAL-BROWSE.md))
+| ID | Kaam | Mukammal jab | Size | Depend |
+|---|---|---|---|---|
+| T8.1 | `LevelChips`: level ka chip filter (`?orgType=`) Matches, Players, Rankings par. **PR #117** (29 Nov) | `<select>` ki jagah 48px chips, URL se share | S | T2.3 |
+| T8.2 | Tournaments aur Teams par level chips. **PR #117** (29 Nov) | Backend `orgType` pehle se | S | T8.1 |
+| T8.3 | Umar ke chips (Under-19 waghera) | Backend `ageGroup` filter + chips | M | T8.1 |
+| T8.4 | Home: CricAll ka apna design (hero, live cards, coming up, results, level tiles). **PR #118** (29 Nov) | 10 §3.1 | M | T2.3 |
+| T8.5 | Rankings level ke hisaab se, rating formula | 10 §3.5 | M | T8.1 |
+| T8.6 | "Scorecard only" label. Home ki patti mein **PR #118**; Matches list baqi | Haath ke scorecard wale match pehchane jayen | S | — |
+| T8.7 | Matches tournament ke naam se group | 10 §3.2 | S | — |
+| T8.8 | Home par Community ka hissa. **PR #118** (29 Nov) | 10 §3.6 | S | T8.4 |
+
 ## 3. Pehle 10 qadam (tarteeb)
 `T0.1 → T0.2 → T0.3 → T0.4 → T0.9 → T1.1 → T1.2 → T1.3 → T1.6 → T1.7`
 Saath saath chal sakta hai (files alag): **T2.2** (phir T2.1 us par).
@@ -157,3 +169,5 @@ Merge ke baad halat `TAYYAR → MERGED`; deploy aur jaanch ke baad row COMPLETED
 28 Nov: PR #96 (T2.2), #97 (T1.2), #98 (T1.6) khule, CI hara, merge baqi · TAYYAR, PR khule: B10 #99, B16 #100, T0.8 #101, T1.4 #102, T1.3 #103, T1.5 #105 · T3.2 ka jawab TRD §5.3.1 (#104) · T1.8 faisla baqi · e2e ka check "scoring alone does not settle the match" PR #45 (`5f62888`) se `master` par fail: target poora hone par engine match khud mukammal karta hai; check badlein ya engine, faisla malik.
 
 28 Nov: **deploy** (VPS `40d4be8` → `6d36538`): #87–#108 live (#86 pehle se, 26 Nov). T1.1 ka `stats:recompute -- --apply` (backup 17:14) ho gaya: T1.1 aur T3.2 [COMPLETED.md](COMPLETED.md) mein. Baqi MERGED tasks live jaanch ke baad wahan jayenge.
+
+29 Nov (raat): SEO ke PR #110, #111, #113 MERGED (T5.2 ka hissa); #114 (dynamic sitemap) khula · T2.4 PR #112 aur T2.3 + T6.3 (handler hissa) PR #115 khule · Cricinfo ka mutala [10-LOCAL-BROWSE.md](10-LOCAL-BROWSE.md) aur naya M8 · launch ke liye [CLUB-HANDOVER](../launch/CLUB-HANDOVER.md) aur [SOCIAL-LAUNCH-KIT](../launch/SOCIAL-LAUNCH-KIT.md).
