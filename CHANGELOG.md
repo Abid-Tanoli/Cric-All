@@ -10,6 +10,7 @@ Groups: **Added** (new), **Changed** (behaviour changed), **Fixed** (bug), **Sec
 ## [Unreleased]
 
 ### Added
+- Dynamic sitemap of public records at `GET /api/seo/sitemap.xml`, named in `robots.txt`: public club, team, tournament and match pages (started or finished matches only), with the same visibility rules as the public lists, so private clubs, hidden teams, drafts and test fixtures stay out. Players are not listed. Cached for an hour (T5.2)
 - Sign-in and password pages, the account, `/my-players`, `/dashboard`, everything under `/organization`, `/community/new` and the OBS overlay get `<meta name="robots" content="noindex">` and no canonical, both in the HTML the server sends (`dist/noindex.html`, routed by `serve.json`) and in the app, so search engines leave private pages out (T5.2)
 
 ### Fixed
