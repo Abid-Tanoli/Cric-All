@@ -104,11 +104,11 @@ Sponsor org/overlay + report · Pro flags · AdSense sirf public (scoring aur mi
 | T8.1 | `LevelChips`: level ka chip filter (`?orgType=`) Matches, Players, Rankings par. **PR #117** (29 Nov) | `<select>` ki jagah 48px chips, URL se share | S | T2.3 |
 | T8.2 | Tournaments aur Teams par level chips. **PR #117** (29 Nov) | Backend `orgType` pehle se | S | T8.1 |
 | T8.3 | Umar ke chips (Under-19 waghera) | Backend `ageGroup` filter + chips | M | T8.1 |
-| T8.4 | Home: tournament chips aur score patti | 10 §3.1 #1–#3 | M | T2.3 |
+| T8.4 | Home: tournament chips aur score patti. **PR #118** (29 Nov) | 10 §3.1 #1–#3 | M | T2.3 |
 | T8.5 | Rankings level ke hisaab se, rating formula | 10 §3.5 | M | T8.1 |
-| T8.6 | "Scorecard only" label | Haath ke scorecard wale match pehchane jayen | S | — |
+| T8.6 | "Scorecard only" label. Home ki patti mein **PR #118**; Matches list baqi | Haath ke scorecard wale match pehchane jayen | S | — |
 | T8.7 | Matches tournament ke naam se group | 10 §3.2 | S | — |
-| T8.8 | Home par Community ka hissa | 10 §3.6 | S | T8.4 |
+| T8.8 | Home par Community ka hissa. **PR #118** (29 Nov) | 10 §3.6 | S | T8.4 |
 
 ## 3. Pehle 10 qadam (tarteeb)
 `T0.1 → T0.2 → T0.3 → T0.4 → T0.9 → T1.1 → T1.2 → T1.3 → T1.6 → T1.7`
