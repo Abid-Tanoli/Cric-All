@@ -51,7 +51,7 @@ Tri-series ki tareekh par tarteeb: [07-TRI-SERIES.md](07-TRI-SERIES.md) §3.
 |---|---|---|---|---|---|---|
 | T2.1 | Forms mein Urdu madad (R1) | `feat/form-urdu-help` | TRD §3, 09; `Shared/ui/Field.jsx`, `Shared/copy/formHelp.js` | Har MUST form field par Urdu line; public pages aur scoring mein Urdu nahi | S | T2.2 |
 | T2.2 | Rang, text, button ke qaide (B24) | `feat/readable-ui` | **MERGED** PR #96 (`c15ee7e`, 28 Nov), **deploy 28 Nov**. `Shared/styles/theme.css` + naye `Shared/ui/{BigButton,Sheet,Card,Field}.jsx`. Screenshots baqi | Naye components par axe saaf; screenshots | M | — |
-| T2.3 | Bottom navigation, Home, flag `VITE_SIMPLE_UI` (R2) | `feat/simple-nav` | `App.jsx`, `Header.jsx`, `Home.jsx`, `config/features.js` | 03 §5; flag band = purana | M | T2.1, T2.2 |
+| T2.3 | Bottom navigation, Home, flag `VITE_SIMPLE_UI` (R2) | `feat/simple-nav` | **PR #115** (29 Nov, #112 ke upar), merge baqi. Neeche 4 buttons + header mein "More" sheet: `App.jsx`, `Header.jsx`, naye `BottomNav.jsx`, `siteSections.js`. Naya Home alag kaam T7.4 ([10-LOCAL-BROWSE](10-LOCAL-BROWSE.md)) | 03 §5; flag band = purana | M | T2.1, T2.2 |
 | T2.4 | Owner 9 tabs → 3 | `feat/simple-dashboard` | **PR #112** (29 Nov), merge baqi. `MyOrganization.jsx`, naye `organization/{OrgHome,SimpleOrgDashboard}.jsx`; flag `simpleUi` (`VITE_SIMPLE_UI`) isi PR mein aaya, T2.3 bhi yahi istemal karega | Har purani cheez "More" mein milti hai; permissions wohi | M | T2.3 |
 | T2.5 | Lists halki (Teams, Series, Players) | `feat/simple-lists` | pages | 03 §6.9 | S | T2.2 |
 | T2.6 | Match page: dono score upar, 3 tabs | `feat/simple-match-page` | `Match.jsx` | 03 §6.8 | M | T2.2 |
@@ -91,7 +91,7 @@ Tri-series ki tareekh par tarteeb: [07-TRI-SERIES.md](07-TRI-SERIES.md) §3.
 |---|---|---|---|---|
 | T6.1 | Bachon ki privacy (R22): pehle design, phir code | 08 §2 Privacy | L | Malik ki manzoori |
 | T6.2 | `orgType` ek sach; academy, league shamil | Har type register → team → match | M | — |
-| T6.3 | Event/Incubation/Handler UI se chhupana (F8) | Purane links chalein | M | F8 |
+| T6.3 | Event/Incubation/Handler UI se chhupana (F8) | Purane links chalein. **Handler hissa PR #115** (29 Nov): "My Dashboard" link nahi, `/dashboard` → My club, `?legacy=1` purana page. Event/Incubation baqi | M | F8 |
 | T6.4 | Departments/branches dashboard | University aur NGO pilot | L | T6.2 |
 | T6.5 | Tournament mein team ki darkhwast (R21) | Apply → approve | L | — |
 
