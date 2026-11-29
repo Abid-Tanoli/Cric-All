@@ -3,7 +3,8 @@ import { Link, useSearchParams } from "react-router-dom";
 import { api } from "../services/api";
 import LoadingWithTimeout from "../components/LoadingWithTimeout";
 import LocationFilters, { locationQueryFromSearchParams } from "../components/LocationFilters";
-import OrgTypeFilter, { orgTypeFromSearchParams } from "../components/OrgTypeFilter";
+import { orgTypeFromSearchParams } from "../components/OrgTypeFilter";
+import LevelFilter from "../components/LevelFilter";
 import { normalizeOrgType, orgTypeIcon, orgTypeLabel, teamRoleLabel, verificationBadge } from "../../../Shared/orgTypes.js";
 
 const ICONS = {
@@ -130,7 +131,7 @@ export default function Teams() {
             ))}
           </div>
           <div className="mb-4 max-w-sm">
-            <OrgTypeFilter ariaLabel="Filter by organization type" options={orgTypeOptions} />
+            <LevelFilter ariaLabel="Filter by organization type" options={orgTypeOptions} />
           </div>
           <input
             type="text"

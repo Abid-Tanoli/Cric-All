@@ -4,46 +4,38 @@ import ThemeToggle from "./ThemeToggle";
 import InstallAppButton from "./InstallAppButton";
 import { resendVerification } from "../pages/auth/auth";
 import { featureFlags } from "../config/features";
-import { useCommunityConfig } from "../community/CommunityConfigContext";
-import { useCommunityHasPosts } from "../hooks/useCommunityHasPosts";
-import { useCricketProviderStatus, isProviderConfigured } from "../hooks/useCricketProviderStatus";
+import { useBrowseSections } from "./siteSections";
 import BrandMark from "@shared/branding/BrandMark";
+import Sheet from "@shared/ui/Sheet.jsx";
+
+function MoreIcon() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="3.5" y="3.5" width="7" height="7" rx="1.5" />
+      <rect x="13.5" y="3.5" width="7" height="7" rx="1.5" />
+      <rect x="3.5" y="13.5" width="7" height="7" rx="1.5" />
+      <rect x="13.5" y="13.5" width="7" height="7" rx="1.5" />
+    </svg>
+  );
+}
 
 export default function Header({ user, hasOrg, onShowLogin, onShowRegister, onLogout }) {
   const location = useLocation();
   const navigate = useNavigate();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
   const [resendState, setResendState] = useState("");
-  // Community is a RUNTIME switch (backend setting), not a build flag: the link
-  // only appears once GET /community/config confirms it is enabled.
-  // An empty feed is hidden too, so visitors are not sent to a blank section;
-  // /community itself stays reachable by URL.
-  const { enabled: communityEnabled } = useCommunityConfig();
-  const showCommunity = useCommunityHasPosts(communityEnabled);
-  // International is also a RUNTIME switch: without a configured provider on the
-  // server the page only shows a "provider unavailable" banner, so the link is
-  // hidden until GET /international/status says one exists.
-  const providerStatus = useCricketProviderStatus();
-
-  // Task 3: sections backed only by third-party feeds (International →
-  // RapidAPI/Cricbuzz, Highlights → YouTube, News → RSS) are hidden by default
-  // and restored with a VITE_SHOW_* env flag, no code change. The platform-owned
-  // pages (Videos, and the blog-backed News page at /news) are untouched.
   const flags = featureFlags();
-  const navItems = [
-    { name: "Matches", path: "/" },
-    { name: "Series", path: "/series" },
-    ...(flags.international && isProviderConfigured(providerStatus) ? [{ name: "International", path: "/international" }] : []),
-    { name: "Teams", path: "/teams" },
-    { name: "Players", path: "/players" },
-    ...(showCommunity ? [{ name: "Community", path: "/community" }] : []),
-    ...(flags.highlights ? [{ name: "Highlights", path: "/highlights" }] : []),
-    ...(flags.cricketNews ? [{ name: "News", path: "/cricket-news" }] : []),
-    ...(flags.videos ? [{ name: "Videos", path: "/videos" }] : []),
-    ...(flags.rankings ? [{ name: "Rankings", path: "/rankings" }] : []),
-  ];
+  // T2.3 (03-UI-UX.md §5): with the simple UI a phone gets the bottom bar
+  // (BottomNav) plus one "More" sheet here instead of the hamburger drawer.
+  const simple = flags.simpleUi;
+  const browse = useBrowseSections();
+  const navItems = simple
+    ? [{ name: "Home", path: "/" }, { name: "Matches", path: "/live" }, { name: "Tournaments", path: "/tournaments" }, ...browse]
+    : [{ name: "Matches", path: "/" }, { name: "Series", path: "/series" }, ...browse];
 
   const closeMobile = () => setMobileMenuOpen(false);
+  const closeMore = () => setMoreOpen(false);
   const openLogin = () => {
     if (onShowLogin) onShowLogin();
     else navigate("/login");
@@ -53,7 +45,9 @@ export default function Header({ user, hasOrg, onShowLogin, onShowRegister, onLo
     else navigate("/register");
   };
 
-  const isHandler = Boolean(user && (user.accountType === "handler" || user.accountType === "organization_admin"));
+  // T6.3 (F8): the simple UI drops the old handler "My Dashboard" link; "My
+  // club" is the one place to run a club, and /dashboard sends members there.
+  const isHandler = !simple && Boolean(user && (user.accountType === "handler" || user.accountType === "organization_admin"));
   // Membership, not account type, decides organization access. A user who was
   // invited as a coach or player owns no admin flag but still has an
   // organization to manage, so membership is resolved by the caller rather than
@@ -73,9 +67,16 @@ export default function Header({ user, hasOrg, onShowLogin, onShowRegister, onLo
   // "My Organizations" only means something once the account belongs to one. An
   // account with no organization still needs a way to create its first one, so it
   // gets a labelled entry point instead of an empty dashboard link.
-  const orgLink = hasOrg
-    ? { to: "/organization", label: "My Organizations" }
-    : { to: "/organization/new", label: "Create Organization" };
+  // The simple UI always says "My club": /organization itself offers "Create
+  // my club" to an account that has none, so the link is right before the
+  // membership check has answered too.
+  const orgLink = simple
+    ? { to: "/organization", label: "My club" }
+    : hasOrg
+      ? { to: "/organization", label: "My Organizations" }
+      : { to: "/organization/new", label: "Create Organization" };
+  // Below 1024px the simple UI keeps account links in the More sheet.
+  const accountArea = simple ? "hidden lg:flex" : "hidden sm:flex";
 
   const handleResend = async () => {
     setResendState("Sending...");
@@ -141,7 +142,7 @@ export default function Header({ user, hasOrg, onShowLogin, onShowRegister, onLo
           <InstallAppButton variant="nav" className="hidden lg:inline-flex" />
           <ThemeToggle />
           {user ? (
-            <div className="hidden sm:flex items-center gap-4">
+            <div className={`${accountArea} items-center gap-4`}>
               {isHandler && (
                 <Link
                   to="/dashboard"
@@ -195,7 +196,7 @@ export default function Header({ user, hasOrg, onShowLogin, onShowRegister, onLo
               >Logout</button>
             </div>
           ) : (
-            <div className="hidden sm:flex items-center gap-3">
+            <div className={`${accountArea} items-center gap-3`}>
               <button
                 onClick={openLogin}
                 className="text-cric-muted hover:text-cric-text text-[10px] font-black uppercase tracking-widest px-4 py-2 transition-colors min-h-[44px]"
@@ -207,7 +208,19 @@ export default function Header({ user, hasOrg, onShowLogin, onShowRegister, onLo
             </div>
           )}
 
-          {/* Mobile hamburger */}
+          {simple ? (
+            <button
+              type="button"
+              onClick={() => setMoreOpen(true)}
+              aria-haspopup="dialog"
+              aria-expanded={moreOpen}
+              className="lg:hidden inline-flex min-h-[48px] items-center gap-2 rounded-xl border border-[var(--ui-border)] px-3 text-base font-semibold text-[var(--ui-text)]"
+            >
+              <MoreIcon />
+              More
+            </button>
+          ) : (
+          /* Mobile hamburger */
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className="lg:hidden text-cric-muted hover:text-cric-accent p-2 min-h-[44px] min-w-[44px] flex items-center justify-center"
@@ -221,11 +234,86 @@ export default function Header({ user, hasOrg, onShowLogin, onShowRegister, onLo
               )}
             </svg>
           </button>
+          )}
         </div>
       </div>
 
+      {simple ? (
+        <Sheet open={moreOpen} onClose={closeMore} title="More">
+          <nav aria-label="More sections">
+            <ul className="divide-y divide-[var(--ui-divider)]">
+              {browse.map((item) => (
+                <li key={item.name}>
+                  <Link
+                    to={item.path}
+                    onClick={closeMore}
+                    aria-current={location.pathname === item.path ? "page" : undefined}
+                    className="flex min-h-[56px] items-center justify-between gap-3 text-lg font-semibold text-[var(--ui-text)]"
+                  >
+                    {item.name}
+                    <span aria-hidden="true" className="text-xl text-[var(--ui-text-muted)]">›</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div className="mt-4 grid gap-3">
+            {user ? (
+              <>
+                <p className="text-base text-[var(--ui-text-muted)]">
+                  Signed in as <strong className="text-[var(--ui-text)]">{user.name}</strong>
+                </p>
+                <Link to="/my-players" onClick={closeMore} className="ui-button ui-button--secondary ui-button--block">
+                  <span className="ui-button__label">My players</span>
+                </Link>
+                <Link to="/account" onClick={closeMore} className="ui-button ui-button--secondary ui-button--block">
+                  <span className="ui-button__label">Account</span>
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => {
+                    closeMore();
+                    onLogout?.();
+                  }}
+                  className="ui-button ui-button--secondary ui-button--block"
+                >
+                  <span className="ui-button__label">Log out</span>
+                </button>
+              </>
+            ) : (
+              <div className="grid grid-cols-2 gap-3">
+                <button
+                  type="button"
+                  onClick={() => {
+                    closeMore();
+                    openLogin();
+                  }}
+                  className="ui-button ui-button--secondary"
+                >
+                  <span className="ui-button__label">Log in</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    closeMore();
+                    openRegister();
+                  }}
+                  className="ui-button ui-button--primary"
+                >
+                  <span className="ui-button__label">Join</span>
+                </button>
+              </div>
+            )}
+            <InstallAppButton variant="menu" />
+            <button type="button" onClick={closeMore} className="ui-button ui-button--secondary ui-button--block">
+              <span className="ui-button__label">Close</span>
+            </button>
+          </div>
+        </Sheet>
+      ) : null}
+
       {/* Mobile drawer */}
-      {mobileMenuOpen && (
+      {!simple && mobileMenuOpen && (
         <>
           <div className="fixed inset-0 bg-black/30 z-40 lg:hidden" onClick={closeMobile} />
           <div className="pwa-drawer lg:hidden fixed left-0 right-0 z-50 bg-cric-card border-b border-cric-border shadow-xl overflow-y-auto">
