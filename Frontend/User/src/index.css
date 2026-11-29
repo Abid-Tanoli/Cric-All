@@ -440,6 +440,27 @@ table { min-width: 0; }
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
+/* T2.3: the phone's bottom bar (components/BottomNav.jsx). It adds
+   .has-bottom-nav to <html> while it is shown; the page, the install banner
+   and the update toast use --cric-bottom-nav to stay clear of it. */
+:root {
+  --cric-bottom-nav: 0px;
+}
+
+@media (width < 64rem) {
+  html.has-bottom-nav {
+    --cric-bottom-nav: calc(68px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+.pb-bottom-nav {
+  padding-bottom: var(--cric-bottom-nav);
+}
+
+.bottom-nav {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
 .pwa-drawer {
   top: calc(73px + env(safe-area-inset-top, 0px));
   max-height: calc(100dvh - 73px - env(safe-area-inset-top, 0px));
