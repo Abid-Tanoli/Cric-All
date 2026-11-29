@@ -52,16 +52,17 @@ Do alag cheezen. Password is message mein **nahi**; woh call par.
 
 ## 4. Nayi teams ko bulana (jo aap jaante hain)
 **Tareeqa A (behtar): team khud club banaye, 2 minute.**
-1. cricall.online → neeche **Join** → naam, email, password.
-2. Email par aaya code dalein (club banane se pehle email verify zaroori hai).
-3. Neeche **My club** → **Create my club** → club ka naam aur shehar. Pehli team khud ban jati hai.
+1. cricall.online → neeche **Join**.
+2. **"Local club"** chunein (ya Registered club, School / College / University, Industry / company). **"Player" na chunein**: player account se club nahi banta.
+3. Naam, email, password → email par aaya code dalein (club banane se pehle email verify zaroori hai).
+4. Club ka form khud khulta hai: club ka naam aur shehar. Pehli team khud ban jati hai.
 
 **Tareeqa B:** agar woh khud na kar sakein, to un ke phone par aap Tareeqa A kar dein, ya un ka club bana kar §1 se hand over karein.
 
 **Invite message:**
 
 > Apni team ka score live karein, bilkul muft: har ball, scorecard, points table aur player stats khud bante hain.
-> cricall.online kholein → **Join** → **My club** → **Create my club**.
+> cricall.online kholein → **Join** → **"Local club"** chunein → naam, email, password → club ka naam.
 > Hamare club matches dekhein: cricall.online/live
 
 **Hisaab rakhein** (aap ki apni sheet):
@@ -82,4 +83,5 @@ Do alag cheezen. Password is message mein **nahi**; woh call par.
 | Ghalat shakhs owner ban gaya | **Transfer** sahi shakhs ko. Purana owner khud hat jata hai. Phir My club → More → People mein dekh lein. |
 | Club ka naam ya logo ghalat | Owner khud: My club → More → **Club details**. |
 | Owner ko "My club" mein club nahi dikhta | Woh shayad doosre account se login hai (doosra phone/email). §1 wala login check karein. |
+| Join karte waqt "Player" chun liya, ab club nahi banta ("Only organization admins can create organizations") | Abhi app mein badalne ka button nahi. Aap Admin se un ka club bana kar §1 se un ko hand over kar dein. |
 | Scorer ko match nahi dikhta | Owner: My club → Matches → match → scorer assign karein. Scorer ne invitation accept ki ho. |
