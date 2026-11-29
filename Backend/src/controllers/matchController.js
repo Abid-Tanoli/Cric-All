@@ -24,6 +24,7 @@ import { updateTournamentPoints } from "../services/tournamentService.js";
 import { runPostMatchPipeline } from "../services/postMatch.js";
 import { buildLocationFilterClauses } from "../services/locationService.js";
 import { invalidFilterResponse, parseFilter, resolveTeamIds } from "../services/orgTypeFilterService.js";
+import { matchAgeGroupClause, parseAgeGroupFilter } from "../services/ageGroupFilterService.js";
 
 const normalStatus = (status = "upcoming") => (status === "innings-break" ? "innings_break" : status);
 
@@ -229,6 +230,7 @@ const populateMatchList = (query) => {
   return query
     .select([
       "title",
+      "matchNumber",
       "venue",
       "matchType",
       "matchCategory",
@@ -294,12 +296,15 @@ export const getMatches = async (req, res) => {
     const skip = (page - 1) * limit;
     const query = {};
     let orgTypeValues;
+    let ageGroupValues;
     try {
       orgTypeValues = parseFilter(req.query.orgType);
+      ageGroupValues = parseAgeGroupFilter(req.query.ageGroup);
     } catch (error) {
       return invalidFilterResponse(res, error);
     }
     const teamIdsForOrgType = await resolveTeamIds(orgTypeValues);
+    const ageGroupClause = await matchAgeGroupClause(ageGroupValues);
 
     if (req.query.status) {
       const statuses = String(req.query.status)
@@ -321,6 +326,8 @@ export const getMatches = async (req, res) => {
     const andClauses = [reservedNamesMongoClause("title")];
     if (excluded.length) andClauses.push({ teams: { $nin: excluded } });
     if (teamIdsForOrgType) andClauses.push({ teams: { $in: teamIdsForOrgType } });
+    // T8.3: the match's own age group or one of its teams' (ageGroupFilterService).
+    if (ageGroupClause) andClauses.push(ageGroupClause);
     // Matches can carry their own venue location, or inherit the tournament's.
     // Filtering is deliberately strict on the match's own stored branch; the
     // tournament filter is applied by the caller with ?tournament=.

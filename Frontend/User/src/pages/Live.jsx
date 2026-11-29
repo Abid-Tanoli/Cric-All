@@ -8,6 +8,9 @@ import { initSocket } from "../services/socket";
 import LiveMatchesSection from "../components/cricapi/LiveMatchesSection";
 import LoadingWithTimeout from "../components/LoadingWithTimeout";
 import { getTeamById, teamOfInnings } from "../utils/matchHelpers";
+import AgeFilter, { ageGroupFromSearchParams } from "../components/AgeFilter";
+import { isFeatureEnabled } from "../config/features";
+import SimpleMatches from "./live/SimpleMatches";
 
 // A match is live because of its status, never because of its date. Scoring can
 // run past midnight, a match can be started on another day than it was scheduled
@@ -32,10 +35,14 @@ export default function Live() {
   const locationQuery = locationQueryFromSearchParams(searchParams);
   const locationKey = JSON.stringify(locationQuery);
   const orgType = orgTypeFromSearchParams(searchParams);
+  // T8.7 / T8.3: the phone layout groups matches by tournament and adds the age
+  // chips. VITE_SIMPLE_UI=false keeps the page below exactly as it was.
+  const simple = isFeatureEnabled("simpleUi");
+  const ageGroup = simple ? ageGroupFromSearchParams(searchParams) : "";
 
   const loadMatches = useCallback(async () => {
     try {
-      const res = await api.get("/matches", { params: { ...locationQuery, ...(orgType ? { orgType } : {}) }, timeout: 8000 });
+      const res = await api.get("/matches", { params: { ...locationQuery, ...(orgType ? { orgType } : {}), ...(ageGroup ? { ageGroup } : {}) }, timeout: 8000 });
       // Handle different response formats
       const data = res.data?.matches || res.data || [];
       setMatches(Array.isArray(data) ? data : []);
@@ -48,7 +55,7 @@ export default function Live() {
       setLoading(false);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [locationKey, orgType]);
+  }, [locationKey, orgType, ageGroup]);
 
   useEffect(() => {
     let mounted = true;
@@ -135,9 +142,37 @@ export default function Live() {
   if (loading) {
     return (
       <div className="min-h-screen bg-cric-bg">
-        <LiveNavbar />
+        {simple ? null : <LiveNavbar />}
         <LoadingWithTimeout label="Loading live scores..." />
       </div>
+    );
+  }
+
+  if (simple) {
+    // A match whose toss is done is under way, so it is live here, not missing.
+    const startTime = (m) => new Date(m.startAt || 0).getTime();
+    const inPlay = matches.filter((m) => isLiveMatch(m) || m.status === "toss_done");
+    const comingUp = [...todayUpcomingMatches, ...tomorrowMatches.filter((m) => m.status !== "toss_done")]
+      .sort((a, b) => startTime(a) - startTime(b));
+    return (
+      <SimpleMatches
+        activeTab={activeTab}
+        onTabChange={setActiveTab}
+        live={inPlay}
+        results={resultMatches}
+        upcoming={comingUp}
+        hasMatches={matches.length > 0}
+        filtered={Boolean(orgType || ageGroup || Object.keys(locationQuery).length)}
+        error={error}
+        filters={
+          <>
+            <OrgTypeFilter />
+            <AgeFilter />
+            <LocationFilters />
+          </>
+        }
+        footer={<LiveMatchesSection />}
+      />
     );
   }
 
