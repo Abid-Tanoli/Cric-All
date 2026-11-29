@@ -19,7 +19,7 @@ export default function PwaUpdateToast() {
     <div
       role="status"
       aria-live="polite"
-      className="fixed inset-x-0 bottom-[calc(env(safe-area-inset-bottom,0px)+16px)] z-[110] flex justify-center px-4"
+      className="fixed inset-x-0 bottom-[calc(var(--cric-bottom-nav,0px)+env(safe-area-inset-bottom,0px)+16px)] z-[110] flex justify-center px-4"
     >
       <div className="flex w-full max-w-md items-center gap-3 rounded-xl border border-cric-border bg-cric-card px-4 py-3 shadow-2xl">
         <p className="min-w-0 flex-1 text-[11px] font-bold text-cric-text">

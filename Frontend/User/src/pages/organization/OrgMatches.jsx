@@ -1023,13 +1023,14 @@ export function MatchForm({ orgId, teams, events = [], initial, seriesId, defaul
   );
 }
 
-export default function OrgMatches({ orgId, events = [], canManage = true, canScore = true, onChanged }) {
+export default function OrgMatches({ orgId, events = [], canManage = true, canScore = true, onChanged, initialCreating = false }) {
   const [matches, setMatches] = useState([]);
   const [teams, setTeams] = useState([]);
   const [loading, setLoading] = useState(true);
   const [busyId, setBusyId] = useState(null);
   const [editing, setEditing] = useState(null);
-  const [creating, setCreating] = useState(false);
+  // T2.4: "Start a match" on the club home opens this tab with the form already open.
+  const [creating, setCreating] = useState(Boolean(initialCreating && canManage));
   const [setupFor, setSetupFor] = useState(null);
   const [scorerFor, setScorerFor] = useState(null);
   const [notice, setNotice] = useState(null);

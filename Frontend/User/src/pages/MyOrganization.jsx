@@ -21,6 +21,9 @@ import OrgMatches from "./organization/OrgMatches";
 import OrgCompetitions from "./organization/OrgCompetitions";
 import OrgEvents from "./organization/OrgEvents";
 import OrgIssueReports from "./organization/OrgIssueReports";
+import SimpleOrgDashboard from "./organization/SimpleOrgDashboard";
+import { isFeatureEnabled } from "../config/features";
+import { orgTypeLabel, verificationBadge } from "@shared/orgTypes.js";
 
 const TABS = [
   { id: "overview", label: "Overview" },
@@ -55,48 +58,51 @@ function InboxRow({ invitation, onDone }) {
     }
   };
 
+  // 03-UI-UX.md §4: this is the first thing a club handed over by invitation
+  // sees, on a phone, so it gets readable text and two full-size buttons.
   return (
-    <div className="rounded-xl border border-amber-300 bg-amber-50 px-4 py-3">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-xs font-bold text-amber-900">
-          {invitation.inviter?.name || "Somebody"} invited you to join{" "}
-          <strong>{invitation.organization?.name}</strong> as{" "}
-          {(invitation.roles || []).map(roleLabel).join(", ")}
-          {invitation.addressedTo ? ` · sent to ${invitation.addressedTo}` : ""}
-          {invitation.channel === "phone" ? " · by SMS" : ""}
-          {" "}· expires {formatDate(invitation.expiresAt)}
-        </p>
-        <div className="flex gap-2">
-          <button
-            type="button"
-            onClick={() =>
-              act(async () => {
-                const res = await acceptInvitationById(invitation._id);
-                // Accepting makes this account a member of that organization,
-                // which the header caches per signed-in session.
-                notifyMembershipChanged();
-                return res;
-              })
-            }
-            disabled={busy}
-            className="rounded-lg bg-amber-600 px-4 py-2 text-[10px] font-black uppercase tracking-widest text-white disabled:opacity-60"
-          >
-            Accept
-          </button>
-          <button
-            type="button"
-            onClick={() => act(() => rejectInvitationById(invitation._id))}
-            disabled={busy}
-            className="rounded-lg border border-amber-400 bg-white px-4 py-2 text-[10px] font-black uppercase tracking-widest text-amber-800 disabled:opacity-60"
-          >
-            Decline
-          </button>
-        </div>
+    <div className="rounded-2xl border border-amber-300 bg-amber-50 p-4 text-amber-950">
+      <p className="text-base">
+        <strong>{invitation.inviter?.name || "Somebody"}</strong> invited you to join{" "}
+        <strong>{invitation.organization?.name}</strong> as{" "}
+        {(invitation.roles || []).map(roleLabel).join(", ")}.
+      </p>
+      <p className="mt-1 text-sm text-amber-900">
+        {invitation.addressedTo ? `Sent to ${invitation.addressedTo}${invitation.channel === "phone" ? " by SMS" : ""} · ` : ""}
+        Expires {formatDate(invitation.expiresAt)}
+      </p>
+      {invitation.message ? <p className="mt-2 text-base italic">“{invitation.message}”</p> : null}
+      <div className="mt-3 grid grid-cols-2 gap-3">
+        <button
+          type="button"
+          onClick={() =>
+            act(async () => {
+              const res = await acceptInvitationById(invitation._id);
+              // Accepting makes this account a member of that organization,
+              // which the header caches per signed-in session.
+              notifyMembershipChanged();
+              return res;
+            })
+          }
+          disabled={busy}
+          className="ui-button ui-button--primary"
+        >
+          <span className="ui-button__label">Accept</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => act(() => rejectInvitationById(invitation._id))}
+          disabled={busy}
+          className="ui-button ui-button--secondary"
+        >
+          <span className="ui-button__label">Decline</span>
+        </button>
       </div>
-      {invitation.message ? (
-        <p className="mt-1 text-xs font-semibold italic text-amber-800">“{invitation.message}”</p>
+      {error ? (
+        <p role="alert" className="mt-2 text-base font-semibold text-red-700">
+          {error}
+        </p>
       ) : null}
-      {error ? <p className="mt-1 text-xs font-bold text-red-700">{error}</p> : null}
     </div>
   );
 }
@@ -175,13 +181,34 @@ export default function MyOrganization() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [active?._id]);
 
-  // An org change is shareable: keep it in the URL.
+  // An org change is shareable: keep it in the URL (and keep the open section).
   useEffect(() => {
     if (activeId && searchParams.get("org") !== activeId) {
-      setSearchParams({ org: activeId }, { replace: true });
+      setSearchParams(
+        (prev) => {
+          const next = new URLSearchParams(prev);
+          next.set("org", activeId);
+          return next;
+        },
+        { replace: true },
+      );
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeId]);
+
+  // T2.4: the open section lives in the URL, so a phone's back button steps
+  // back through Home / Matches / Teams / More instead of leaving the page.
+  const nav = { section: searchParams.get("s") || "home", sub: searchParams.get("sub") || null };
+  const navigate = ({ section, sub }) => {
+    setSearchParams((prev) => {
+      const next = new URLSearchParams(prev);
+      next.set("s", section);
+      if (sub) next.set("sub", sub);
+      else next.delete("sub");
+      return next;
+    });
+    setErr("");
+  };
 
   const loadEvents = useCallback(async (orgId) => {
     if (!orgId) {
@@ -227,6 +254,103 @@ export default function MyOrganization() {
     setTab(next);
     setErr("");
   };
+
+  const inboxRows =
+    inbox.length > 0 ? (
+      <div className="space-y-2">
+        {inbox.map((inv) => (
+          <InboxRow
+            key={inv._id}
+            invitation={inv}
+            onDone={() => {
+              setInbox((prev) => prev.filter((item) => item._id !== inv._id));
+              loadOrgs();
+            }}
+          />
+        ))}
+      </div>
+    ) : null;
+
+  if (isFeatureEnabled("simpleUi")) {
+    const badge = active ? verificationBadge(active.verificationStatus) : null;
+    return (
+      <div className="min-h-screen bg-cric-bg px-4 py-6 text-cric-text">
+        <div className="mx-auto max-w-3xl space-y-4">
+          {inboxRows}
+          {err ? <Banner kind="error">{err}</Banner> : null}
+          {loading ? (
+            <p className="text-base text-cric-muted">Loading your club…</p>
+          ) : orgs.length === 0 ? (
+            <div className="space-y-3 rounded-2xl border border-cric-border bg-cric-card p-6 text-center">
+              <h1 className="text-2xl font-bold">My club</h1>
+              <p className="text-base text-cric-muted">
+                You are not in a club yet. Create your club, or open the invitation a club sent you.
+              </p>
+              <Link to="/organization/new" className="ui-button ui-button--primary ui-button--block">
+                <span className="ui-button__label">Create my club</span>
+              </Link>
+            </div>
+          ) : (
+            <>
+              <div className="rounded-2xl border border-cric-border bg-cric-card p-4">
+                {orgs.length > 1 ? (
+                  <>
+                    <h1 className="sr-only">My club</h1>
+                    <label className="block">
+                      <span className="block text-sm font-semibold text-cric-muted">Club</span>
+                      <select
+                        value={active?._id || ""}
+                        onChange={(event) => setActiveId(event.target.value)}
+                        className="mt-1 h-14 w-full rounded-xl border border-cric-border bg-cric-bg px-3 text-lg font-bold text-cric-text"
+                      >
+                        {orgs.map((org) => (
+                          <option key={org._id} value={org._id}>
+                            {org.name}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                  </>
+                ) : (
+                  <h1 className="text-2xl font-bold">{active?.name}</h1>
+                )}
+                {active ? (
+                  <p className="mt-2 text-base text-cric-muted">
+                    {orgTypeLabel(active)}
+                    {badge?.label ? ` · ${badge.label}` : ""}
+                    {active.isPublic === false ? " · Private club page" : " · Public club page"}
+                  </p>
+                ) : null}
+              </div>
+              {active ? (
+                // Wait for this club's permissions: rendering with none first and
+                // then swapping in the real sections made buttons jump under a tap.
+                accessLoading || !access ? (
+                  err ? null : <p className="text-base text-cric-muted">Loading…</p>
+                ) : (
+                  <SimpleOrgDashboard
+                    org={active}
+                    access={access}
+                    events={events}
+                    eventsLoading={eventsLoading}
+                    eventsError={eventsError}
+                    onEventsChanged={() => loadEvents(active._id)}
+                    onOrgsChanged={loadOrgs}
+                    onOrgSaved={(updated) =>
+                      setOrgs((prev) => prev.map((o) => (o._id === updated._id ? { ...o, ...updated } : o)))
+                    }
+                    currentUserId={storedUser?._id}
+                    nav={nav}
+                    onNavigate={navigate}
+                  />
+                )
+              ) : null}
+            </>
+          )}
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-cric-bg px-4 py-8 text-cric-text">

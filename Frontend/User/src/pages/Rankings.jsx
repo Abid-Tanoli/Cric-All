@@ -3,7 +3,8 @@ import { Link, useSearchParams } from "react-router-dom";
 import { api } from "../services/api";
 import LoadingWithTimeout from "../components/LoadingWithTimeout";
 import LocationFilters, { locationQueryFromSearchParams } from "../components/LocationFilters";
-import OrgTypeFilter, { orgTypeFromSearchParams } from "../components/OrgTypeFilter";
+import { orgTypeFromSearchParams } from "../components/OrgTypeFilter";
+import LevelFilter from "../components/LevelFilter";
 
 const SECTIONS = [
   { key: "teams", label: "Team Rankings" },
@@ -180,7 +181,7 @@ export default function Rankings() {
           <section aria-label="Team Rankings">
             <div className="mb-6 rounded-2xl border border-cric-border bg-cric-card p-4 shadow-sm">
               <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-4">
-                <OrgTypeFilter ariaLabel="Organization type" />
+                <LevelFilter ariaLabel="Organization type" />
                 <label className="flex flex-col gap-1 text-[10px] font-black uppercase tracking-widest text-cric-muted">
                   Team type
                   <select

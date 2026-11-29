@@ -1,5 +1,5 @@
 import React from 'react'
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { render, screen, fireEvent, waitFor } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import Rankings from '../pages/Rankings'
@@ -22,7 +22,12 @@ const playerRankings = [
 const callsFor = (url) => api.get.mock.calls.filter(([calledUrl]) => calledUrl === url)
 
 describe('Rankings page (Task 4)', () => {
+  // These cases drive the "Organization type" select. With the simple UI the
+  // same filter is chips (LevelFilter.test.jsx), so pin the old layout here.
+  afterEach(() => vi.unstubAllEnvs())
+
   beforeEach(() => {
+    vi.stubEnv('VITE_SIMPLE_UI', 'false')
     api.get.mockReset()
     api.get.mockImplementation((url) => {
       if (url === '/rankings-v2/overall') return Promise.resolve({ data: teamRankings })
