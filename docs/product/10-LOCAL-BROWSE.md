@@ -75,31 +75,31 @@ Yani local level ka data aur API taiyar hai. Kami sirf phone ke liye aasan chips
 
 ## 3. CricAll mein kya banayein (phone pehle)
 
-### 3.1 Home
-1. **Tournament chips, ginti ke saath:** "All (5)", "Orangi Premier League (3)" waghera. Tap karne se score patti sirf us tournament ki.
-2. **Score patti:** Live pehle, phir aaj ke results, phir agle matches. Card par:
-   - halat;
-   - "Match 3 • Ground";
-   - teams, score aur overs;
-   - ek jumla;
-   - do link: **Scorecard** aur **Table**.
-3. **Ek bara button:** club walon ke liye "Score your match" (My club par). Login nahi to "Join".
-4. **Tournaments now:** naam, level aur umar ka badge (jaise "School · U-15"), shehar, agla match.
-5. Is hafte ke top performers (runs, wickets).
-6. **Community:** aakhri 3 posts aur "Write a post" (jab Community on ho).
-7. Rankings ki jhalak: top 5 clubs.
-8. Stories / news (agar hon).
+> **Malik ka qaida (29 Nov):** Cricinfo sirf **seekhne** ke liye hai, **copy nahi**. Hum yeh lete hain ke matches kaise baante jayen (level, tournament, umar). Un ka layout, lafz, rang ya pehchan wale hisse (series chips ginti ke saath, side scroll score patti) nahi lete. Har screen CricAll ki apni ho: phone par oopar se neeche, bare score, poore naam, kam lafz, aur local levels saamne.
+
+### 3.1 Home (CricAll ka apna, PR #118)
+1. **Ek gehra hero:** "Local cricket, live", ek line ka khulasa ("1 live now · 2 coming up · 2 results"), aur **ek bara button**: login nahi to "Score your match free", login ho to "Open My club".
+2. **Live now:** har live match ka poori chaurai ka card:
+   - teams ke initials aur **poore naam**;
+   - **bara score** overs ke saath; doosri team ke liye "Yet to bat";
+   - **Follow live** button.
+3. **Coming up:** agle 4 matches. Baayen calendar jaisa tareekh ka dabba, phir teams, waqt, tournament aur ground.
+4. **Latest results:** aakhri 4, result ka jumla. Haath ke scorecard par "Scorecard only".
+5. **Find your team:** bare tiles: Local clubs · Registered clubs · Schools · Colleges · Universities · Companies (`/teams?orgType=…`). Yeh hamari local pehchan hai.
+6. Search, tournaments, ad (fold ke neeche), **Community** ki aakhri 3 posts (jab on ho aur khali na ho), stories.
+
+Baad mein (zaroorat ho to): is hafte ke top performers, rankings ki jhalak.
 
 ### 3.2 Matches (`/live`)
 - Tabs maujood hain: Live · Upcoming · Results.
-- **Ek chip patti** (03 §6.9: ek search, zyada se zyada ek filter): All · Clubs · Schools · Colleges · Universities · Companies · Under-19 · Under-15. Level aur umar ek hi patti mein, Cricinfo ki tarah.
+- **Ek chip patti** (03 §6.9: ek search, zyada se zyada ek filter): All · Clubs · Schools · Colleges · Universities · Companies · Under-19 · Under-15. Level aur umar ek hi patti mein.
 - Matches tournament ke naam se group hon. "See all" se tournament hub khule.
-- Haath se bhare scorecard wale match par label **"Scorecard only"** (Cricinfo ka "Not covered live"). Ab tak ke saare mukammal matches isi qisam ke hain.
+- Haath se bhare scorecard wale match par label **"Scorecard only"**. Ab tak ke saare mukammal matches isi qisam ke hain.
 
 ### 3.3 Tournaments (`/tournaments`)
 - Groups: Now · Upcoming · Finished. Upar wahi chip patti.
 - Card: naam, level aur umar ka badge, shehar, kitni teams, tareekhen.
-- Tournament hub ke tabs (maujooda TournamentHub) Cricinfo ke qareeb hi hain: Home · Fixtures · Table · Stats · Teams/Squads · News.
+- Tournament hub ke tabs maujood hain: Home · Fixtures · Table · Stats · Teams/Squads · News.
 
 ### 3.4 Teams (`/teams`)
 - Groups (Cricinfo ke league groups ki jagah): Clubs · Registered clubs · Schools · Colleges · Universities · Companies. Har group ki side-scroll patti, aur ek search.
@@ -123,7 +123,7 @@ Malik ne kaha "also include community".
 | T8.1 | `LevelChips`: `OrgTypeFilter` ka chip version (48px, ek side-scroll patti, URL `?orgType=`) | `components/LevelChips.jsx` | Matches, Players, Rankings par `<select>` ki jagah chips | S | T2.3 |
 | T8.2 | Tournaments aur Teams par level chips | `SeriesList.jsx`, `Teams.jsx` | Backend `orgType` pehle se hai; URL se share ho | S | T8.1 |
 | T8.3 | Umar ke chips (Under-19 waghera) | Backend list filters (`ageGroup`), chips | Matches, teams, tournaments | M | T8.1 |
-| T8.4 | Home: tournament chips aur score patti | `Home.jsx` | 3.1 ke #1 se #3 | M | T2.3 |
+| T8.4 | Home: CricAll ka apna design (hero, live cards, coming up, results, level tiles) | `Home.jsx` | 3.1 | M | T2.3 |
 | T8.5 | Rankings level ke hisaab se, rating ka formula | `Rankings.jsx`, backend | 3.5 | M | T8.1 |
 | T8.6 | "Scorecard only" label | match cards | Haath se bhare match pehchane jayen | S | — |
 | T8.7 | Matches tournament ke naam se group | `Live.jsx` | 3.2 | S | — |
