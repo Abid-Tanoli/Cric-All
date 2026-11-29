@@ -88,6 +88,7 @@ export async function listTeams(filters = {}) {
   if (filters.categoryRef) query.categoryRef = filters.categoryRef;
   if (filters.organizationRef) query.organizationRef = filters.organizationRef;
   if (Array.isArray(filters.orgTypeIds)) andClauses.push({ organizationRef: { $in: filters.orgTypeIds } });
+  if (filters.ageGroupClause) andClauses.push(filters.ageGroupClause);
   if (filters.type) query.type = filters.type;
   if (filters.city) query["address.city"] = { $regex: filters.city, $options: "i" };
   if (filters.search) {
