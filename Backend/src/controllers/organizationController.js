@@ -1,4 +1,5 @@
 import TeamOrganization from "../models/TeamOrganization.js";
+import User from "../models/User.js";
 import TeamCategory from "../models/TeamCategory.js";
 import Team from "../models/Team.js";
 import Match from "../models/Match.js";
@@ -245,6 +246,44 @@ export const getOrganization = async (req, res) => {
   }
 };
 
+/**
+ * A person who joined as "Player", with Google (`viewer`) or as a legacy
+ * `handler` becomes `organization_admin` once their first club exists, the
+ * same type they would have had by picking a club at sign-up. Only the account
+ * type moves: the platform `role` decides Admin-app sign-in and is never raised
+ * here. Platform admins are left alone.
+ *
+ * Best-effort: the club and the owner Membership are already written, and they
+ * are what grant access, so a failure here is logged and never undoes them.
+ * Returns the caller's account type for the response, or null for an Admin.
+ */
+async function promoteClubFounder(req, org) {
+  if (req.principalType !== "user" || !req.user?._id) return null;
+  const from = req.user.accountType;
+  if (isPlatformAdmin(req) || from === "organization_admin") return from || null;
+  try {
+    const result = await User.updateOne(
+      { _id: req.user._id, accountType: from },
+      { $set: { accountType: "organization_admin" } },
+    );
+    if (!result.modifiedCount) return from || null;
+    req.user.accountType = "organization_admin";
+    await recordAudit({
+      req,
+      organization: org._id,
+      action: "user.account_type_changed",
+      targetType: "user",
+      targetId: req.user._id,
+      targetLabel: req.user.name || req.user.email || "",
+      metadata: { from, to: "organization_admin", reason: "created_first_club" },
+    });
+    return "organization_admin";
+  } catch (error) {
+    console.error("Account type update after club create failed:", error.message);
+    return from || null;
+  }
+}
+
 export const createOrganization = async (req, res) => {
   try {
     const payload = { ...req.body };
@@ -315,6 +354,8 @@ export const createOrganization = async (req, res) => {
       metadata: { verificationStatus: org.verificationStatus, orgType: org.orgType, platform },
     });
 
+    const accountType = await promoteClubFounder(req, org);
+
     let defaultTeam = null;
     let defaultTeamCreated = false;
     let defaultTeamError = "";
@@ -344,6 +385,7 @@ export const createOrganization = async (req, res) => {
       .populate("category", "name slug icon");
     res.status(201).json({
       organization: withMembershipSummary(fresh, 1),
+      ...(accountType ? { accountType } : {}),
       defaultTeam,
       defaultTeamCreated,
       defaultTeamError,

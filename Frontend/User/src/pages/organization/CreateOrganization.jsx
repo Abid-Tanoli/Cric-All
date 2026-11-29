@@ -6,7 +6,7 @@ import {
   listMyOrganizations,
   requestOrganizationVerification,
 } from "../../services/organizationApi";
-import { getStoredUser, notifyMembershipChanged } from "../auth/auth";
+import { getStoredUser, notifyMembershipChanged, updateStoredUser } from "../auth/auth";
 import LocationSelect from "../../../../Shared/components/LocationSelect.jsx";
 import RegistrationBranch from "../../components/RegistrationBranch";
 import {
@@ -37,6 +37,21 @@ const emptyForm = {
   socialLinks: [["", ""]],
   privacy: { contactInfo: "public", socialLinks: "public", location: "public" },
 };
+
+// Refusals a signed-in person can still meet here, in plain words. Any other
+// error keeps the server's own message.
+const CREATE_ERROR_MESSAGES = {
+  EMAIL_NOT_VERIFIED:
+    "Verify your email first, then create your club. Tap Verify email in the banner at the top and enter the 6-digit code.",
+  ACCOUNT_SUSPENDED: "This account is suspended, so it cannot create a club. Please contact the CricAll admin.",
+  ORG_ADMIN_REQUIRED:
+    "This account cannot create a club yet. Sign out, sign in again and retry. If it still fails, ask the CricAll admin to create the club and hand it over to you.",
+};
+
+function createErrorMessage(error) {
+  const code = error?.code || error?.response?.data?.code;
+  return CREATE_ERROR_MESSAGES[code] || error?.message || "Could not create the organization";
+}
 
 export default function CreateOrganization() {
   const navigate = useNavigate();
@@ -137,6 +152,11 @@ export default function CreateOrganization() {
       if (parent) payload.parent = parent;
 
       const res = await createOrganization(payload);
+      // A "Player" or Google account becomes a club admin with its first club;
+      // keep the cached session in step so the header shows the club tools.
+      if (res.accountType && res.accountType !== storedUser?.accountType) {
+        updateStoredUser({ accountType: res.accountType });
+      }
       if (form.requestVerification && payload.typeDetails.registrationNumber) {
         await requestOrganizationVerification(res.organization._id);
       }
@@ -150,7 +170,7 @@ export default function CreateOrganization() {
         teamName: form.name.trim() || res.organization.name,
       });
     } catch (error) {
-      setErr(error.message || "Could not create the organization");
+      setErr(createErrorMessage(error));
       setFieldErrors(orgFormErrors(error));
     } finally {
       setBusy(false);

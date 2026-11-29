@@ -91,6 +91,13 @@ function refreshCachedUser(user) {
   window.dispatchEvent(new CustomEvent('bq-auth-changed'));
 }
 
+/** Merge server-confirmed fields (e.g. a new accountType) into the cached user. */
+export function updateStoredUser(patch) {
+  const current = getStoredUser();
+  if (!current || !patch) return;
+  refreshCachedUser({ ...current, ...patch });
+}
+
 /** Submit the 6-digit email code. On success the cached user is refreshed so the banner disappears. */
 export async function verifyEmailCode(email, code) {
   const res = await api.post('/auth/verify-email', { email, code });

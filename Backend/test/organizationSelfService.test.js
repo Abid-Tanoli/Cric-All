@@ -153,20 +153,27 @@ test("organization admin registration creates an owned organization and owner Me
 // ---------------------------------------------------------------------------
 // Guards
 // ---------------------------------------------------------------------------
-test("requireOrgAdminType: organization admins and platform admins pass, players are rejected", async () => {
-  const orgAdmin = await makeUser();
-  const player = await makeUser({ accountType: "player", role: "viewer" });
+test("requireOrgAdminType: every User account type and platform admins pass; other principals are rejected", async () => {
+  // A player, viewer (Google sign-up) or legacy handler may found a club;
+  // createOrganization then makes them organization_admin. Sign-in, status and
+  // the verified-email rule are enforced by protect/requireVerifiedEmail first.
+  for (const accountType of ["organization_admin", "player", "viewer", "handler"]) {
+    const user = await makeUser({ accountType, role: "viewer" });
+    const { res, next } = await runGuard(requireOrgAdminType, { user, principalType: "user" });
+    assert.ok(next.called && res.body === null, `${accountType} passes`);
+  }
 
-  let { res, next } = await runGuard(requireOrgAdminType, { user: orgAdmin, principalType: "user" });
-  assert.ok(next.called && res.body === null, "organization admin passes");
-
-  ({ res, next } = await runGuard(requireOrgAdminType, { user: { role: "admin" }, principalType: "admin" }));
+  let { res, next } = await runGuard(requireOrgAdminType, { user: { role: "admin" }, principalType: "admin" });
   assert.ok(next.called, "platform admin passes");
 
-  ({ res, next } = await runGuard(requireOrgAdminType, { user: player, principalType: "user" }));
-  assert.ok(!next.called);
+  ({ res, next } = await runGuard(requireOrgAdminType, { user: { accountType: "player" } }));
+  assert.ok(!next.called, "a principal that is not a User account is refused");
   assert.strictEqual(res.statusCode, 403);
   assert.strictEqual(res.body.code, "ORG_ADMIN_REQUIRED");
+
+  ({ res, next } = await runGuard(requireOrgAdminType, {}));
+  assert.ok(!next.called);
+  assert.strictEqual(res.statusCode, 401);
 });
 
 test("requireOrgPermission: member without the permission is 403, platform admin passes, anon is 401", async () => {
