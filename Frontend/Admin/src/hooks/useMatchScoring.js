@@ -9,8 +9,25 @@ import { API_BASE_URL } from '../services/api';
 
 const isIllegalDelivery = (ball) => !!(ball?.isWide || ball?.isNoBall);
 
+const loadMatchWithSquads = async (matchId, headers) => {
+    const [matchResponse, squadResponse] = await Promise.all([
+        axios.get(`${API_BASE_URL}/matches/${matchId}`, { headers }),
+        axios.get(`${API_BASE_URL}/matches/${matchId}/squads`, { headers }),
+    ]);
+    const setupSquads = (squadResponse.data?.teams || []).map(({ team, squad }) => ({
+        team: team?._id || team,
+        players: squad || [],
+    }));
+    return {
+        ...matchResponse.data,
+        setupSquads,
+        superSubEnabled: squadResponse.data?.superSubEnabled === true,
+    };
+};
+
 export default function useMatchScoring() {
     const { token } = useSelector((state) => state.auth);
+    const requestHeaders = token ? { Authorization: `Bearer ${token}` } : {};
     const { matchId, tabId } = useParams();
     const navigate = useNavigate();
     const [matches, setMatches] = useState([]);
@@ -38,8 +55,8 @@ export default function useMatchScoring() {
         if (!targetMatchId) return;
         try {
             const headers = token ? { Authorization: `Bearer ${token}` } : {};
-            const res = await axios.get(`${API_BASE_URL}/matches/${targetMatchId}`, { headers });
-            setSelectedMatch(res.data);
+            const matchData = await loadMatchWithSquads(targetMatchId, headers);
+            setSelectedMatch(matchData);
         } catch (err) {
             console.error("Failed to reload match:", err);
         }
@@ -157,6 +174,8 @@ export default function useMatchScoring() {
 
     const getSquad = (teamId) => {
         if (!teamId || !selectedMatch) return [];
+        const setupSquad = selectedMatch.setupSquads?.find(s => String(s.team?._id || s.team) === String(teamId));
+        if (setupSquad?.players?.length) return setupSquad.players;
         const squad = selectedMatch.squad15?.find(s => String(s.team?._id || s.team) === String(teamId));
         let players = [];
         if (squad && squad.players && squad.players.length > 0) {
@@ -261,12 +280,12 @@ export default function useMatchScoring() {
         try {
             setLoading(true);
             const headers = token ? { Authorization: `Bearer ${token}` } : {};
-            const res = await axios.get(`${API_BASE_URL}/matches/${id}`, { headers });
-            setSelectedMatch(res.data);
+            const matchData = await loadMatchWithSquads(id, headers);
+            setSelectedMatch(matchData);
 
-            const t1XI = res.data.playingXI?.find(p => (p.team?._id || p.team) === res.data.teams[0]?._id)?.players?.map(p => p._id || p) || [];
-            const t2XI = res.data.playingXI?.find(p => (p.team?._id || p.team) === res.data.teams[1]?._id)?.players?.map(p => p._id || p) || [];
-            const curInn = res.data.innings[res.data.currentInnings];
+            const t1XI = matchData.playingXI?.find(p => (p.team?._id || p.team) === matchData.teams[0]?._id)?.players?.map(p => p._id || p) || [];
+            const t2XI = matchData.playingXI?.find(p => (p.team?._id || p.team) === matchData.teams[1]?._id)?.players?.map(p => p._id || p) || [];
+            const curInn = matchData.innings[matchData.currentInnings];
             const strikeId = curInn?.onStrikeBatsman?._id || curInn?.onStrikeBatsman || '';
             const bat1Id = curInn?.currentBatsman1?._id || curInn?.currentBatsman1 || '';
             const bat2Id = curInn?.currentBatsman2?._id || curInn?.currentBatsman2 || '';
@@ -276,18 +295,18 @@ export default function useMatchScoring() {
                 ...prev,
                 team1XI: t1XI,
                 team2XI: t2XI,
-                matchFormat: res.data.matchType || prev.matchFormat,
-                totalOvers: res.data.totalOvers || prev.totalOvers,
-                powerplayEnabled: res.data.powerplayConfig?.enabled ?? prev.powerplayEnabled,
-                powerplayOvers: res.data.powerplayConfig?.overs ?? prev.powerplayOvers,
-                tossWinner: res.data.tossWinner?._id || res.data.tossWinner || '',
-                tossDecision: res.data.tossDecision || 'bat',
+                matchFormat: matchData.matchType || prev.matchFormat,
+                totalOvers: matchData.totalOvers || prev.totalOvers,
+                powerplayEnabled: matchData.powerplayConfig?.enabled ?? prev.powerplayEnabled,
+                powerplayOvers: matchData.powerplayConfig?.overs ?? prev.powerplayOvers,
+                tossWinner: matchData.tossWinner?._id || matchData.tossWinner || '',
+                tossDecision: matchData.tossDecision || 'bat',
                 strikerId: strikeId,
                 nonStrikerId: nonStrikeId,
                 bowlerId: curInn?.currentBowler?._id || curInn?.currentBowler || ''
             }));
 
-            checkRoles(res.data);
+            checkRoles(matchData);
         } catch (err) {
             console.error(err);
         } finally {
@@ -594,9 +613,9 @@ export default function useMatchScoring() {
 
             setSelectedMatch({ ...updated });
             setShowSelectionModal('');
-            const res = await axios.get(`${API_BASE_URL}/matches/${selectedMatch._id}`);
-            setSelectedMatch(res.data);
-            checkRoles(res.data);
+            const matchData = await loadMatchWithSquads(selectedMatch._id, requestHeaders);
+            setSelectedMatch(matchData);
+            checkRoles(matchData);
         } catch (err) {
             showToast("Failed to set role: " + (err.response?.data?.message || err.message), 'error');
         }
@@ -611,9 +630,9 @@ export default function useMatchScoring() {
             await axios.put(`${API_BASE_URL}/matches/${selectedMatch._id}/format`, formatData, {
                 headers: { Authorization: `Bearer ${token}` }
             });
-            const res = await axios.get(`${API_BASE_URL}/matches/${selectedMatch._id}`);
-            setSelectedMatch(res.data);
-            checkRoles(res.data);
+            const matchData = await loadMatchWithSquads(selectedMatch._id, requestHeaders);
+            setSelectedMatch(matchData);
+            checkRoles(matchData);
             setWizardStep(2);
             setToast(`Format set to ${formatData.matchFormat}`);
         } catch (err) {
@@ -629,9 +648,9 @@ export default function useMatchScoring() {
         try {
             await axios.put(`${API_BASE_URL}/matches/${selectedMatch._id}/playing-xi`, { teamId: selectedMatch.teams[0]._id, players: setupState.team1XI }, { headers: { Authorization: `Bearer ${token}` } });
             await axios.put(`${API_BASE_URL}/matches/${selectedMatch._id}/playing-xi`, { teamId: selectedMatch.teams[1]._id, players: setupState.team2XI }, { headers: { Authorization: `Bearer ${token}` } });
-            const res = await axios.get(`${API_BASE_URL}/matches/${selectedMatch._id}`);
-            setSelectedMatch(res.data);
-            checkRoles(res.data);
+            const matchData = await loadMatchWithSquads(selectedMatch._id, requestHeaders);
+            setSelectedMatch(matchData);
+            checkRoles(matchData);
             setWizardStep(2);
             setToast("Playing XI Saved!");
         } catch (err) {
@@ -649,10 +668,10 @@ export default function useMatchScoring() {
                 tossWinnerId: setupState.tossWinner,
                 decision: setupState.tossDecision
             }, { headers: { Authorization: `Bearer ${token}` } });
-            const res = await axios.get(`${API_BASE_URL}/matches/${selectedMatch._id}`);
-            setSelectedMatch(res.data);
-            checkRoles(res.data);
-            setWizardStep(3);
+            const matchData = await loadMatchWithSquads(selectedMatch._id, requestHeaders);
+            setSelectedMatch(matchData);
+            checkRoles(matchData);
+            setWizardStep(4);
             setToast("Toss Saved!");
         } catch (err) {
             showToast(err.response?.data?.message || err.message, 'error');
@@ -681,9 +700,9 @@ export default function useMatchScoring() {
             }, { headers: { Authorization: `Bearer ${token}` } });
 
             setIsPreMatchComplete(true);
-            const res = await axios.get(`${API_BASE_URL}/matches/${selectedMatch._id}`);
-            setSelectedMatch(res.data);
-            checkRoles(res.data);
+            const matchData = await loadMatchWithSquads(selectedMatch._id, requestHeaders);
+            setSelectedMatch(matchData);
+            checkRoles(matchData);
             setToast("Match Ready to Start!");
         } catch (err) {
             showToast(err.response?.data?.message || err.message, 'error');

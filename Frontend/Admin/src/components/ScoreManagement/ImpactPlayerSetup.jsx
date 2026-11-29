@@ -23,8 +23,18 @@ const ImpactPlayerSetup = ({ match, matchId }) => {
     const loadMatch = useCallback(async () => {
         setLoading(true);
         try {
-            const res = await api.get(`/matches/${matchId}`);
-            setMatchData(res.data);
+            const [matchResponse, squadResponse] = await Promise.all([
+                api.get(`/matches/${matchId}`),
+                api.get(`/matches/${matchId}/squads`),
+            ]);
+            setMatchData({
+                ...matchResponse.data,
+                setupSquads: (squadResponse.data?.teams || []).map(({ team, squad }) => ({
+                    team: team?._id || team,
+                    players: squad || [],
+                })),
+                superSubEnabled: squadResponse.data?.superSubEnabled === true,
+            });
         } catch (err) {
             setError('Failed to load match data.');
         } finally {
@@ -47,6 +57,7 @@ const ImpactPlayerSetup = ({ match, matchId }) => {
             await api.put(`/matches/${matchId}/twelfth-man`, { teamId, playerId });
             showToast('12th man nominated', 'success');
             await loadMatch();
+            setNominee((prev) => ({ ...prev, [idOf(teamId)]: '' }));
         } catch (err) {
             setError(err.response?.data?.message || 'Could not nominate 12th man.');
         } finally {
@@ -87,7 +98,8 @@ const ImpactPlayerSetup = ({ match, matchId }) => {
 
         const xi = matchData?.playingXI?.find((x) => idOf(x.team) === teamId)?.players || [];
         const xiIds = xi.map(idOf);
-        const squad = team.players || [];
+        const registeredSquad = matchData?.setupSquads?.find((entry) => idOf(entry.team) === teamId)?.players;
+        const squad = registeredSquad?.length ? registeredSquad : team.players || [];
         const twelfthEntry = matchData?.twelfthMan?.find((t) => idOf(t.team) === teamId);
         const impactEntry = matchData?.impactPlayers?.find((i) => idOf(i.team) === teamId);
 
@@ -129,8 +141,8 @@ const ImpactPlayerSetup = ({ match, matchId }) => {
                                     <select
                                         aria-label={`${team.name} 12th man`}
                                         value={
-                                            existingTwelfthId ||
                                             nominee[teamId] ||
+                                            existingTwelfthId ||
                                             (candidates[0] && idOf(candidates[0])) ||
                                             ''
                                         }
@@ -148,17 +160,17 @@ const ImpactPlayerSetup = ({ match, matchId }) => {
                                     </select>
                                 </label>
 
-                                {!existingTwelfthId && (
+                                {(!existingTwelfthId || (nominee[teamId] && nominee[teamId] !== existingTwelfthId)) && (
                                     <button
                                         onClick={() => nominate(teamId)}
                                         disabled={busy}
                                         className="w-full rounded-xl border border-cric-border px-3 py-2 text-[9px] font-black uppercase tracking-widest text-cric-text hover:bg-cric-card disabled:opacity-50"
                                     >
-                                        Nominate 12th Man
+                                        {existingTwelfthId ? 'Update 12th Man' : 'Nominate 12th Man'}
                                     </button>
                                 )}
 
-                                {existingTwelfthId && (
+                                {existingTwelfthId && matchData?.superSubEnabled && (
                                     <label className="block">
                                         <span className="text-[9px] font-black uppercase tracking-widest text-cric-muted">
                                             Replace from Playing XI
@@ -181,7 +193,7 @@ const ImpactPlayerSetup = ({ match, matchId }) => {
                                     </label>
                                 )}
 
-                                {existingTwelfthId && (
+                                {existingTwelfthId && matchData?.superSubEnabled && (
                                     <button
                                         onClick={() => applySuperSub(teamId)}
                                         disabled={busy}
@@ -189,6 +201,11 @@ const ImpactPlayerSetup = ({ match, matchId }) => {
                                     >
                                         Apply 12th Man
                                     </button>
+                                )}
+                                {existingTwelfthId && !matchData?.superSubEnabled && (
+                                    <p className="text-xs font-semibold text-cric-muted">
+                                        Super Sub is unavailable until the tournament rule and platform switch are both enabled.
+                                    </p>
                                 )}
                             </>
                         )}

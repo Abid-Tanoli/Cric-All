@@ -3,6 +3,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { fetchMatches } from '../store/slices/matchesSlice';
 import { initSocket } from '../store/socket';
 import { Link, useNavigate } from 'react-router-dom';
+import { formatMatchDate, formatMatchTime, matchDateKey, teamDisplayName } from '../utils/matchDisplay';
 
 export default function LiveScores() {
     const dispatch = useDispatch();
@@ -12,26 +13,25 @@ export default function LiveScores() {
     const [view, setView] = useState('all');
 
     // Filter matches by date
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-    const tomorrow = new Date(today);
-    tomorrow.setDate(tomorrow.getDate() + 1);
-    const yesterday = new Date(today);
-    yesterday.setDate(yesterday.getDate() - 1);
+    const shiftDateKey = (dateKey, days) => {
+        const shifted = new Date(`${dateKey}T00:00:00Z`);
+        shifted.setUTCDate(shifted.getUTCDate() + days);
+        return shifted.toISOString().slice(0, 10);
+    };
+    const todayKey = matchDateKey(new Date());
+    const yesterdayKey = shiftDateKey(todayKey, -1);
+    const tomorrowKey = shiftDateKey(todayKey, 1);
 
     const todayMatches = matches.filter(m => {
-        const matchDate = new Date(m.startAt);
-        return matchDate >= today && matchDate < tomorrow;
+        return matchDateKey(m.startAt) === todayKey;
     });
 
     const yesterdayMatches = matches.filter(m => {
-        const matchDate = new Date(m.startAt);
-        return matchDate >= yesterday && matchDate < today;
+        return matchDateKey(m.startAt) === yesterdayKey;
     });
 
     const tomorrowMatches = matches.filter(m => {
-        const matchDate = new Date(m.startAt);
-        return matchDate >= tomorrow && matchDate < new Date(tomorrow.getTime() + 86400000);
+        return matchDateKey(m.startAt) === tomorrowKey;
     });
 
     useEffect(() => {
@@ -51,13 +51,11 @@ export default function LiveScores() {
     };
 
     const formatDate = (date) => {
-        const d = new Date(date);
-        return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+        return formatMatchDate(date);
     };
 
     const formatTime = (date) => {
-        const d = new Date(date);
-        return d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+        return formatMatchTime(date);
     };
 
     // MAIN LIVE SCORES DASHBOARD (professional match-center layout)
@@ -129,7 +127,7 @@ export default function LiveScores() {
                                                             <div key={idx} className="flex items-center justify-between">
                                                                 <div className="flex items-center gap-3">
                                                                     {team.logo && <img src={team.logo} alt={team.name} className="w-6 h-6 rounded-full object-cover" />}
-                                                                    <span className="font-bold text-sm text-slate-800 uppercase">{team.shortName || team.name}</span>
+                                                                    <span className="font-bold text-sm text-slate-800 uppercase">{teamDisplayName(team)}</span>
                                                                 </div>
                                                                 <span className="font-black text-sm text-slate-800">
                                                                     {inn.runs || 0}/{inn.wickets || 0} <span className="text-xs text-slate-500 font-bold">({inn.overs || 0}.{(inn.balls || 0) % 6})</span>
@@ -180,7 +178,7 @@ export default function LiveScores() {
                                                             <div key={idx} className="flex items-center justify-between">
                                                                 <div className="flex items-center gap-3">
                                                                     {team.logo && <img src={team.logo} alt={team.name} className="w-6 h-6 rounded-full object-cover" />}
-                                                                    <span className="font-bold text-sm text-slate-800 uppercase">{team.shortName || team.name}</span>
+                                                                    <span className="font-bold text-sm text-slate-800 uppercase">{teamDisplayName(team)}</span>
                                                                     {match.innings?.[idx]?.batting?.filter(b => !b.isOut).length > 0 && (
                                                                         <span className="text-[10px] text-blue-600 font-bold">*</span>
                                                                     )}
@@ -194,7 +192,7 @@ export default function LiveScores() {
                                                 </div>
                                                 {match.tossWinner && (
                                                     <p className="mt-2 text-xs text-slate-500 font-bold">
-                                                        Toss: {match.teams?.find(t => t._id === match.tossWinner)?.shortName || match.tossWinner} elected to {match.tossDecision}
+                                                        Toss: {teamDisplayName(match.teams?.find(t => t._id === match.tossWinner)) || match.tossWinner} elected to {match.tossDecision}
                                                     </p>
                                                 )}
                                                 <div className="mt-3 flex gap-2">
@@ -250,7 +248,7 @@ export default function LiveScores() {
                                                     {match.teams?.map((team, idx) => (
                                                         <div key={idx} className="flex flex-col items-center flex-1">
                                                             {team.logo && <img src={team.logo} alt={team.name} className="w-12 h-12 rounded-full object-cover mb-2" />}
-                                                            <span className="font-bold text-sm text-slate-800 uppercase text-center">{team.shortName || team.name}</span>
+                                                            <span className="font-bold text-sm text-slate-800 uppercase text-center">{teamDisplayName(team)}</span>
                                                         </div>
                                                     ))}
                                                     <span className="text-2xl font-black text-slate-300">VS</span>
@@ -260,13 +258,13 @@ export default function LiveScores() {
                                                 </p>
                                                 <div className="mt-3 flex gap-2">
                                                     <button
-                                                        onClick={() => navigate('/admin/score')}
+                                                        onClick={() => navigate(`/admin/score/${match._id}`)}
                                                         className="flex-1 bg-[#031d44] hover:bg-slate-800 text-white py-2 rounded-lg font-black text-xs uppercase tracking-widest"
                                                     >
                                                         Manage Match
                                                     </button>
                                                     <button
-                                                        onClick={() => navigate('/admin/events')}
+                                                        onClick={() => navigate(`/admin/score/${match._id}`)}
                                                         className="px-4 bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-lg font-black text-xs uppercase tracking-widest"
                                                     >
                                                         Setup
@@ -295,7 +293,7 @@ export default function LiveScores() {
                                             <div className="flex items-center justify-between mb-3">
                                                 <div>
                                                     <p className="font-bold text-sm text-slate-800">
-                                                        {match.teams?.[0]?.shortName || 'Team A'} vs {match.teams?.[1]?.shortName || 'Team B'}
+                                                        {teamDisplayName(match.teams?.[0]) || 'Team A'} vs {teamDisplayName(match.teams?.[1]) || 'Team B'}
                                                     </p>
                                                     <p className="text-xs text-slate-500">{match.matchSubcategory || match.series}</p>
                                                 </div>
@@ -303,13 +301,13 @@ export default function LiveScores() {
                                             </div>
                                             <div className="flex gap-2">
                                                 <button
-                                                    onClick={() => navigate('/admin/score')}
+                                                    onClick={() => navigate(`/admin/score/${match._id}`)}
                                                     className="flex-1 bg-[#031d44] hover:bg-slate-800 text-white py-2 rounded-lg font-black text-xs uppercase tracking-widest"
                                                 >
                                                     Manage Match
                                                 </button>
                                                 <button
-                                                    onClick={() => navigate('/admin/events')}
+                                                    onClick={() => navigate(`/admin/score/${match._id}`)}
                                                     className="px-4 bg-slate-100 hover:bg-slate-200 text-slate-700 py-2 rounded-lg font-black text-xs uppercase tracking-widest"
                                                 >
                                                     Setup

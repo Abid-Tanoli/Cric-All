@@ -283,6 +283,7 @@ test("apply creates exactly one normal final fixture with the pinned time, venue
   assert.equal(final.manualDraft, false);
   assert.equal(final.matchType, "T20");
   assert.equal(final.totalOvers, 20);
+  assert.deepEqual(final.playingXI, [], "a scheduled final has no Playing XI until one is explicitly saved");
   assert.equal(final.matchCategory, "Club");
   assert.equal(final.matchSubcategory, TOURNAMENT_NAME);
   assert.equal(final.innings.length, 2);

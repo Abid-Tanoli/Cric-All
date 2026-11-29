@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import api from '../services/api';
 import { useToast } from './Toast';
+import { formatMatchTime } from '../utils/matchDisplay';
 
 const TossManager = ({ match, onClose, onSuccess }) => {
     const [tossWinner, setTossWinner] = useState('');
@@ -131,7 +132,7 @@ const TossManager = ({ match, onClose, onSuccess }) => {
                                 </p>
                                 <p className="text-xs text-slate-600 mt-1">{timeUntilToss()}</p>
                                 <p className="text-xs text-slate-500 mt-1">
-                                    Opens: {tossTime.start.toLocaleTimeString()} | Closes: {tossTime.end.toLocaleTimeString()}
+                                    Opens: {formatMatchTime(tossTime.start)} | Closes: {formatMatchTime(tossTime.end)}
                                 </p>
                             </div>
                         </div>

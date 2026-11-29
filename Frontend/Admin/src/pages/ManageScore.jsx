@@ -15,6 +15,7 @@ import StatsTab from '../components/ScoreManagement/StatsTab';
 import { TABS, getScoreTabPath, formatOvers, FIELD_POSITIONS, WICKET_TYPES } from '../components/ScoreManagement/constants';
 import ScoringMobileBar from '../components/ScoringMobileBar';
 import PlayerOfMatchCard from '../components/ScoreManagement/PlayerOfMatchCard';
+import { formatMatchDate, formatMatchTime } from '../utils/matchDisplay';
 
 export default function ManageScore() {
     const navigate = useNavigate();
@@ -231,14 +232,15 @@ export default function ManageScore() {
                 wizardStep={wizardStep}
                 selectedMatch={selectedMatch}
                 setSelectedMatch={setSelectedMatch}
+                setWizardStep={setWizardStep}
                 setupState={setupState}
                 setSetupState={setSetupState}
                 handleSaveFormat={handleSaveFormat}
                 handleSavePlayingXI={handleSavePlayingXI}
                 handleSaveToss={handleSaveToss}
                 handleSaveOpeners={handleSaveOpeners}
-                battingXI={battingXI}
-                bowlingXI={bowlingXI}
+                battingPlayingXI={battingPlayingXI}
+                bowlingPlayingXI={bowlingPlayingXI}
             />
         );
     }
@@ -267,11 +269,11 @@ export default function ManageScore() {
                         </div>
                         <div>
                             <p className="text-[9px] font-black text-cric-muted uppercase tracking-widest">Date</p>
-                            <p className="text-sm font-bold text-cric-text">{selectedMatch.startAt ? new Date(selectedMatch.startAt).toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }) : 'TBD'}</p>
+                            <p className="text-sm font-bold text-cric-text">{selectedMatch.startAt ? formatMatchDate(selectedMatch.startAt, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }) : 'TBD'}</p>
                         </div>
                         <div>
                             <p className="text-[9px] font-black text-cric-muted uppercase tracking-widest">Time</p>
-                            <p className="text-sm font-bold text-cric-text">{selectedMatch.startAt ? new Date(selectedMatch.startAt).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }) : 'TBD'}</p>
+                            <p className="text-sm font-bold text-cric-text">{selectedMatch.startAt ? formatMatchTime(selectedMatch.startAt) : 'TBD'}</p>
                         </div>
                     </div>
                     <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center">
@@ -358,14 +360,15 @@ export default function ManageScore() {
                 wizardStep={wizardStep}
                 selectedMatch={selectedMatch}
                 setSelectedMatch={setSelectedMatch}
+                setWizardStep={setWizardStep}
                 setupState={setupState}
                 setSetupState={setSetupState}
                 handleSaveFormat={handleSaveFormat}
                 handleSavePlayingXI={handleSavePlayingXI}
                 handleSaveToss={handleSaveToss}
                 handleSaveOpeners={handleSaveOpeners}
-                battingXI={battingXI}
-                bowlingXI={bowlingXI}
+                battingPlayingXI={battingPlayingXI}
+                bowlingPlayingXI={bowlingPlayingXI}
             />
         );
     }

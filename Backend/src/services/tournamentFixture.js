@@ -267,6 +267,7 @@ export async function createTournamentFixture({
     stageLabel: (stageLabel || "").trim(),
     tournament: tournamentId,
     teams: [team1, team2],
+    playingXI: [],
     innings: buildMatchInnings([team1, team2]),
     // A knockout fixture with no date yet is a legitimate "TBD" placeholder -
     // keep startAt null rather than inventing "now" so the schedule is honest.

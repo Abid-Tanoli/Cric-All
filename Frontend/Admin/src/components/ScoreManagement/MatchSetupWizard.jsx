@@ -15,14 +15,15 @@ const MatchSetupWizard = ({
     wizardStep,
     selectedMatch,
     setSelectedMatch,
+    setWizardStep,
     setupState,
     setSetupState,
     handleSavePlayingXI,
     handleSaveToss,
     handleSaveOpeners,
     handleSaveFormat,
-    battingXI,
-    bowlingXI
+    battingPlayingXI = [],
+    bowlingPlayingXI = []
 }) => {
     const selectedFormat = FORMATS.find(f => f.value === setupState.matchFormat) || FORMATS[2];
     const ppEnabled = setupState.powerplayEnabled ?? selectedFormat.powerplayDefault;
@@ -31,7 +32,19 @@ const MatchSetupWizard = ({
     // Per-match "12th Man" override (rules.twelfthManEnabled). null means inherit
     // from the tournament; here we set an explicit per-match value.
     const [ruleSaving, setRuleSaving] = React.useState(false);
+    const [searchByTeam, setSearchByTeam] = React.useState({});
     const twelfthManOn = selectedMatch?.rules?.twelfthManEnabled === true;
+    const savedXIFor = (team) =>
+        selectedMatch?.playingXI?.find((entry) => String(entry.team?._id || entry.team) === String(team?._id))?.players || [];
+    const savedSelectionMatches = (team, selection) => {
+        const savedIds = savedXIFor(team).map((player) => String(player?._id || player)).sort();
+        const selectedIds = selection.map(String).sort();
+        return savedIds.length === 11 && selectedIds.length === 11 &&
+            savedIds.every((playerId, index) => playerId === selectedIds[index]);
+    };
+    const canContinueToToss =
+        savedSelectionMatches(selectedMatch?.teams?.[0], setupState.team1XI) &&
+        savedSelectionMatches(selectedMatch?.teams?.[1], setupState.team2XI);
     const toggleTwelfthMan = async () => {
         if (!selectedMatch?._id) return;
         setRuleSaving(true);
@@ -182,13 +195,26 @@ const MatchSetupWizard = ({
                             {[0, 1].map(idx => (
                                 <div key={idx} className="space-y-6">
                                     <h4 className="text-sm font-black uppercase text-cric-accent tracking-widest pl-2">{selectedMatch.teams[idx]?.name} Squad</h4>
-                                    <div className="grid grid-cols-1 gap-2 max-h-[400px] overflow-y-auto no-scrollbar pr-2">
-                                        {(selectedMatch.teams[idx]?.players || []).map(p => {
+                                    <input
+                                        type="search"
+                                        aria-label={`Search ${selectedMatch.teams[idx]?.name} squad`}
+                                        placeholder="Search squad..."
+                                        value={searchByTeam[idx] || ''}
+                                        onChange={(event) => setSearchByTeam((search) => ({ ...search, [idx]: event.target.value }))}
+                                        className="w-full rounded-xl border border-cric-border bg-cric-bg px-4 py-3 text-sm text-cric-text outline-none focus:border-cric-accent"
+                                    />
+                                    <div className="grid grid-cols-1 gap-2 max-h-[55vh] sm:max-h-[400px] overflow-y-auto overscroll-contain touch-pan-y pr-2">
+                                        {(selectedMatch.setupSquads?.find((entry) => String(entry.team?._id || entry.team) === String(selectedMatch.teams[idx]?._id))?.players || selectedMatch.teams[idx]?.players || [])
+                                            .filter((player) => (player.name || '').toLowerCase().includes((searchByTeam[idx] || '').trim().toLowerCase()))
+                                            .map(p => {
                                             const pId = p._id || p;
                                             const isSelected = idx === 0 ? setupState.team1XI.includes(pId) : setupState.team2XI.includes(pId);
+                                            const selectedCount = idx === 0 ? setupState.team1XI.length : setupState.team2XI.length;
                                             return (
                                                 <button
                                                     key={pId}
+                                                    type="button"
+                                                    disabled={!isSelected && selectedCount >= 11}
                                                     onClick={() => {
                                                         const teamKey = idx === 0 ? 'team1XI' : 'team2XI';
                                                         const current = setupState[teamKey];
@@ -197,7 +223,7 @@ const MatchSetupWizard = ({
                                                             [teamKey]: isSelected ? current.filter(id => id !== pId) : [...current, pId]
                                                         }));
                                                     }}
-                                                    className={`p-4 rounded-2xl border-2 text-left transition-all ${isSelected ? 'bg-cric-accent/10 border-cric-accent text-cric-text' : 'bg-cric-bg border-cric-border text-cric-muted hover:border-cric-border/80'}`}
+                                                    className={`p-4 rounded-2xl border-2 text-left transition-all disabled:cursor-not-allowed disabled:opacity-50 ${isSelected ? 'bg-cric-accent/10 border-cric-accent text-cric-text' : 'bg-cric-bg border-cric-border text-cric-muted hover:border-cric-border/80'}`}
                                                 >
                                                     <div className="font-bold">{p.name || `Player ${pId}`}</div>
                                                 </button>
@@ -205,12 +231,27 @@ const MatchSetupWizard = ({
                                         })}
                                     </div>
                                     <div className="text-[10px] font-black text-cric-muted uppercase tracking-widest text-center">
-                                        {idx === 0 ? setupState.team1XI.length : setupState.team2XI.length} / 11 Selected
+                                        {idx === 0 ? setupState.team1XI.length : setupState.team2XI.length} / 11 selected
                                     </div>
                                 </div>
                             ))}
                         </div>
-                        <button onClick={handleSavePlayingXI} className="score-touch-btn w-full py-4 sm:py-6 lg:py-8 rounded-2xl sm:rounded-[2rem] lg:rounded-[2.5rem] bg-cric-accent text-white font-black font-raj text-lg sm:text-2xl italic tracking-tighter uppercase shadow-[0_20px_50px_rgba(255,107,53,0.3)] hover:scale-[1.02] transition-all">Save Playing XIs</button>
+                        <button
+                            onClick={handleSavePlayingXI}
+                            disabled={setupState.team1XI.length !== 11 || setupState.team2XI.length !== 11}
+                            className="score-touch-btn w-full py-4 sm:py-6 lg:py-8 rounded-2xl sm:rounded-[2rem] lg:rounded-[2.5rem] bg-cric-accent text-white font-black font-raj text-lg sm:text-2xl italic tracking-tighter uppercase shadow-[0_20px_50px_rgba(255,107,53,0.3)] hover:scale-[1.02] transition-all disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100"
+                        >
+                            Save Playing XIs
+                        </button>
+                        {canContinueToToss && (
+                            <button
+                                type="button"
+                                onClick={() => setWizardStep(3)}
+                                className="w-full rounded-2xl border-2 border-cric-border px-6 py-4 text-sm font-black uppercase tracking-widest text-cric-text hover:bg-cric-bg"
+                            >
+                                Continue to Toss
+                            </button>
+                        )}
 
                         <ImpactPlayerSetup match={selectedMatch} matchId={selectedMatch._id} />
                     </div>
@@ -240,7 +281,16 @@ const MatchSetupWizard = ({
                                 </div>
                             </div>
                         </div>
-                        <button onClick={handleSaveToss} className="score-touch-btn w-full py-4 sm:py-6 lg:py-8 rounded-2xl sm:rounded-[2rem] lg:rounded-[2.5rem] bg-cric-accent text-white font-black font-raj text-lg sm:text-2xl italic tracking-tighter uppercase shadow-xl hover:scale-105 transition-all">Confirm Toss</button>
+                        <div className="grid gap-3 sm:grid-cols-2">
+                            <button
+                                type="button"
+                                onClick={() => setWizardStep(2)}
+                                className="score-touch-btn rounded-2xl border-2 border-cric-border px-6 py-4 font-black uppercase tracking-widest text-cric-text hover:bg-cric-bg"
+                            >
+                                Edit Team Rosters
+                            </button>
+                            <button onClick={handleSaveToss} className="score-touch-btn w-full py-4 sm:py-6 lg:py-8 rounded-2xl sm:rounded-[2rem] lg:rounded-[2.5rem] bg-cric-accent text-white font-black font-raj text-lg sm:text-2xl italic tracking-tighter uppercase shadow-xl hover:scale-105 transition-all">Confirm Toss</button>
+                        </div>
                     </div>
                 )}
 
@@ -251,18 +301,18 @@ const MatchSetupWizard = ({
                                 <h4 className="text-[10px] font-black uppercase text-cric-accent tracking-widest pl-2">Select Batters</h4>
                                 <select value={setupState.strikerId} onChange={(e) => setSetupState(s => ({ ...s, strikerId: e.target.value }))} className="w-full p-4 sm:p-6 bg-cric-bg border border-cric-border rounded-2xl sm:rounded-3xl text-cric-text font-bold outline-none focus:border-cric-accent">
                                     <option value="">Select Striker...</option>
-                                    {battingXI.map(p => <option key={p._id} value={p._id}>{p.name}</option>)}
+                                    {battingPlayingXI.map(p => <option key={p._id} value={p._id}>{p.name}</option>)}
                                 </select>
                                 <select value={setupState.nonStrikerId} onChange={(e) => setSetupState(s => ({ ...s, nonStrikerId: e.target.value }))} className="w-full p-4 sm:p-6 bg-cric-bg border border-cric-border rounded-2xl sm:rounded-3xl text-cric-text font-bold outline-none focus:border-cric-accent">
                                     <option value="">Select Non-Striker...</option>
-                                    {battingXI.map(p => <option key={p._id} value={p._id}>{p.name}</option>)}
+                                    {battingPlayingXI.map(p => <option key={p._id} value={p._id}>{p.name}</option>)}
                                 </select>
                             </div>
                             <div className="space-y-6">
                                 <h4 className="text-[10px] font-black uppercase text-blue-500 tracking-widest pl-2">Select Bowler</h4>
                                 <select value={setupState.bowlerId} onChange={(e) => setSetupState(s => ({ ...s, bowlerId: e.target.value }))} className="w-full p-4 sm:p-6 bg-cric-bg border border-cric-border rounded-2xl sm:rounded-3xl text-cric-text font-bold outline-none focus:border-blue-500">
                                     <option value="">Select Opening Bowler...</option>
-                                    {bowlingXI.map(p => <option key={p._id} value={p._id}>{p.name}</option>)}
+                                    {bowlingPlayingXI.map(p => <option key={p._id} value={p._id}>{p.name}</option>)}
                                 </select>
                             </div>
                         </div>

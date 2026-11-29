@@ -14,7 +14,7 @@ import {
   isDraftMatchDoc,
   PUBLIC_MATCH_FILTER,
 } from "../utils/publicProjection.js";
-import { getPlatformSettings } from "../models/SystemSettings.js";
+import SystemSettings, { getPlatformSettings } from "../models/SystemSettings.js";
 import { recordAudit } from "../utils/audit.js";
 import { buildMatchInnings, ensureMatchInnings } from "../utils/matchInnings.js";
 import { updateTournamentPoints } from "../services/tournamentService.js";
@@ -46,6 +46,37 @@ const toNumber = (value, fallback = 0) => {
 const idOf = (value) => String(value?._id || value || "");
 const sameId = (a, b) => idOf(a) && idOf(a) === idOf(b);
 const displayName = (entity, fallback = "Unknown") => entity?.name || entity?.shortName || entity?.fullName || fallback;
+
+const loadMatchSquadSources = async (tournamentId) => {
+  if (!tournamentId) return { event: null, tournament: null };
+  const [event, tournament] = await Promise.all([
+    Event.findById(tournamentId)
+      .select("eventSquads")
+      .populate("eventSquads.players", "name role playingRole battingPosition imageUrl")
+      .lean(),
+    Tournament.findById(tournamentId)
+      .select("tournamentSquads rules")
+      .populate("tournamentSquads.players", "name role playingRole battingPosition imageUrl")
+      .lean(),
+  ]);
+  return { event, tournament };
+};
+
+const registeredPlayersForTeam = async ({ match, teamId, team, sources }) => {
+  const { event, tournament } = sources || await loadMatchSquadSources(match.tournament);
+  const eventSquad = event?.eventSquads?.find((entry) => sameId(entry.team, teamId));
+  if (eventSquad?.players?.length) return eventSquad.players;
+
+  const tournamentSquad = tournament?.tournamentSquads?.find((entry) => sameId(entry.team, teamId));
+  if (tournamentSquad?.players?.length) return tournamentSquad.players;
+
+  if (team?.players) return team.players;
+  const teamDoc = await Team.findById(teamId)
+    .select("players")
+    .populate("players", "name role playingRole battingPosition imageUrl")
+    .lean();
+  return teamDoc?.players || [];
+};
 
 /**
  * P4: every player id the match itself names — a named XI, the squad15, the
@@ -911,11 +942,25 @@ export const getMatchPartnershipsSummary = async (req, res) => {
 
 export const getMatchSquads = async (req, res) => {
   try {
-    const match = await populateMatch(Match.findById(req.params.id));
+    const [match, rawMatch] = await Promise.all([
+      populateMatch(Match.findById(req.params.id)),
+      Match.findById(req.params.id).select("tournament rules").lean(),
+    ]);
 
     if (!match || isPrivateDraft(req, match)) {
       return res.status(404).json({ message: "Match not found" });
     }
+
+    const sources = await loadMatchSquadSources(rawMatch?.tournament);
+    const platformSettings = await SystemSettings.findOne({ key: "platform" }).select("value").lean();
+    const globalSuperSubEnabled = platformSettings?.value?.enableSuperSub ??
+      String(process.env.SUPER_SUB_ENABLED ?? "false").toLowerCase() === "true";
+    const matchRule = rawMatch?.rules?.twelfthManEnabled;
+    const tournamentRule = sources.tournament?.rules?.twelfthManEnabled;
+    const superSubEnabled = Boolean(
+      globalSuperSubEnabled &&
+      (matchRule == null ? tournamentRule === true : matchRule === true)
+    );
 
     const teams = (match.teams || []).map((team) => {
       const playingXI = (match.playingXI || []).find((entry) => sameId(entry.team, team))?.players || [];
@@ -938,11 +983,28 @@ export const getMatchSquads = async (req, res) => {
         },
         playingXI: playingXI.map(playerPayload),
         benchPlayers: Array.from(benchMap.values()).map(playerPayload),
-        seriesSquad: seriesSquad.map(playerPayload)
+        seriesSquad: seriesSquad.map(playerPayload),
+        squad: [],
       };
     });
 
-    res.status(200).json({ matchId: match._id, teams });
+    for (const team of teams) {
+      const sourceTeam = (match.teams || []).find((item) => sameId(item, team.team));
+      const registeredPlayers = await registeredPlayersForTeam({
+        match: rawMatch,
+        teamId: team.team._id,
+        team: sourceTeam,
+        sources,
+      });
+      team.squad = registeredPlayers.map(playerPayload);
+      const playingIds = new Set(team.playingXI.map(idOf));
+      const benchIds = new Set(team.benchPlayers.map(idOf));
+      team.seriesSquad = registeredPlayers
+        .filter((player) => !playingIds.has(idOf(player)) && !benchIds.has(idOf(player)))
+        .map(playerPayload);
+    }
+
+    res.status(200).json({ matchId: match._id, teams, superSubEnabled });
   } catch (error) {
     console.error("Error fetching match squads:", error);
     res.status(500).json({
@@ -1157,9 +1219,9 @@ export const setPlayingXI = async (req, res) => {
     const { matchId } = req.params;
     const { teamId, players } = req.body;
 
-    if (!players || players.length !== 11) {
+    if (!Array.isArray(players) || players.length !== 11 || new Set(players.map(idOf)).size !== 11) {
       return res.status(400).json({
-        message: "Exactly 11 players required for Playing XI"
+        message: "Exactly 11 unique players required for Playing XI"
       });
     }
 
@@ -1179,6 +1241,15 @@ export const setPlayingXI = async (req, res) => {
       });
     }
 
+    const team = await Team.findById(teamId).select("players").populate("players", "name role playingRole battingPosition imageUrl").lean();
+    const registeredPlayers = await registeredPlayersForTeam({ match, teamId, team });
+    const registeredIds = new Set(registeredPlayers.map(idOf));
+    if (players.some((playerId) => !registeredIds.has(idOf(playerId)))) {
+      return res.status(400).json({
+        message: "Playing XI players must belong to the team's tournament squad or team roster"
+      });
+    }
+
     // Update or add playing XI
     const existingXI = match.playingXI.find(
       xi => xi.team.toString() === teamId.toString()
@@ -1188,6 +1259,13 @@ export const setPlayingXI = async (req, res) => {
       existingXI.players = players;
     } else {
       match.playingXI.push({ team: teamId, players });
+    }
+    if (match.twelfthMan.some((entry) =>
+      sameId(entry.team, teamId) && players.some((playerId) => sameId(playerId, entry.player))
+    )) {
+      match.twelfthMan = match.twelfthMan.filter((entry) =>
+        !sameId(entry.team, teamId) || !players.some((playerId) => sameId(playerId, entry.player))
+      );
     }
 
     await match.save({ validateModifiedOnly: true });
@@ -1435,6 +1513,22 @@ export const setTwelfthMan = async (req, res) => {
       });
     }
 
+    const team = await Team.findById(teamId).select("players").populate("players", "name role playingRole battingPosition imageUrl").lean();
+    const registeredPlayers = await registeredPlayersForTeam({ match, teamId, team });
+    if (!registeredPlayers.some((player) => sameId(player, playerId))) {
+      return res.status(400).json({
+        message: "The 12th Man must belong to the team's tournament squad or team roster"
+      });
+    }
+
+    const xi = (match.playingXI || []).find((entry) => sameId(entry.team, teamId));
+    if (xi?.players?.some((player) => sameId(player, playerId))) {
+      return res.status(400).json({
+        message: "The 12th Man must be selected from outside the playing XI",
+        code: "TWELFTH_MAN_IN_XI",
+      });
+    }
+
     const existingEntry = match.twelfthMan.find(
       tm => tm.team.toString() === teamId.toString()
     );
@@ -1553,6 +1647,12 @@ export const setImpactPlayer = async (req, res) => {
     }
 
     const xi = (match.playingXI || []).find((entry) => sameId(entry.team, teamId));
+    if (xi?.players?.some((player) => sameId(player, playerId))) {
+      return res.status(400).json({
+        message: "The 12th Man must be selected from outside the playing XI.",
+        code: "TWELFTH_MAN_IN_XI",
+      });
+    }
     if (!xi || !xi.players.some((player) => sameId(player, replacesPlayerId))) {
       return res.status(400).json({
         message: "The replaced player must be in the team's playing XI.",

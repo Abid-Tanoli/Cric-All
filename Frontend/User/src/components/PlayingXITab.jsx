@@ -27,7 +27,7 @@ export default function PlayingXITab({ match, players }) {
         {(match?.teams || []).map((team) => {
           const teamId = idOf(team);
           const explicitXi = getPlayingXI(match, team);
-          const xi = explicitXi.length ? explicitXi : (team.players || []).slice(0, 11);
+          const xi = explicitXi;
           const xiIds = new Set(xi.map(idOf));
           const twelfth = (match?.twelfthMan || []).filter((entry) => sameId(entry.team, team)).map((entry) => entry.player).filter(Boolean);
           const squadPlayers = (match?.squad15 || []).find((entry) => sameId(entry.team, team))?.players || [];
@@ -64,7 +64,7 @@ export default function PlayingXITab({ match, players }) {
               </div>
 
               <div className="divide-y divide-cric-border">
-                {(xi.length ? xi : Array.from({ length: 11 })).map((player, index) => {
+                {xi.length ? xi.map((player, index) => {
                   const playerId = idOf(player);
                   const isCaptain = sameId(roles.captain, playerId);
                   const isViceCaptain = sameId(roles.viceCaptain, playerId);
@@ -93,7 +93,11 @@ export default function PlayingXITab({ match, players }) {
                         </span>
                     </div>
                   );
-                })}
+                }) : (
+                  <p className="px-3 py-4 text-xs sm:text-sm font-semibold text-cric-muted">
+                    Playing XI not announced
+                  </p>
+                )}
               </div>
               {bench.length > 0 && (
                 <SquadSection title="Bench / Substitutes" players={bench} allPlayers={players} muted />

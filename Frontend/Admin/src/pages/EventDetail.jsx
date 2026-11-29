@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import api from '../services/api';
+import { formatMatchDate, formatMatchTime } from '../utils/matchDisplay';
 
 export default function EventDetail() {
     const { eventId } = useParams();
@@ -167,8 +168,8 @@ export default function EventDetail() {
     const upcomingMatches = matches.filter(m => m.status === 'upcoming' || m.status === 'scheduled');
     const liveMatches = matches.filter(m => m.status === 'live');
 
-    const formatDate = (date) => new Date(date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-    const formatTime = (date) => new Date(date).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+    const formatDate = (date) => formatMatchDate(date, { month: 'short', day: 'numeric', year: 'numeric' });
+    const formatTime = (date) => formatMatchTime(date);
 
     return (
         <div className="min-h-screen bg-slate-50">

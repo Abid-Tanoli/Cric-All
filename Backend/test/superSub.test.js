@@ -119,6 +119,21 @@ test("enabled: the incoming player must be the nominated 12th man", async () => 
   assert.equal(res.body.code, "TWELFTH_MAN_NOT_TWELFTH_MAN");
 });
 
+test("enabled: the nominated 12th man must still be outside the playing XI", async () => {
+  await setPlatformSettings({ enableSuperSub: true });
+  const { match, xi, sub } = await seedMatch();
+  match.playingXI[0].players.push(sub._id);
+  await match.save();
+
+  const res = await run(
+    { teamId: teamA._id, playerId: sub._id, replacesPlayerId: xi[0]._id },
+    match._id
+  );
+
+  assert.equal(res.statusCode, 400);
+  assert.equal(res.body.code, "TWELFTH_MAN_IN_XI");
+});
+
 test("enabled: the replaced player must be in the playing XI", async () => {
   await setPlatformSettings({ enableSuperSub: true });
   const { match, sub } = await seedMatch();
