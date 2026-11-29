@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { formatOvers, inningsOfTeam, longTeamName } from "../../utils/matchHelpers";
-import OrgTypeFilter from "../../components/OrgTypeFilter";
+import LevelFilter from "../../components/LevelFilter";
 import AgeFilter from "../../components/AgeFilter";
 import LocationFilters from "../../components/LocationFilters";
 import { groupByTournament, whenText } from "./matchGroups";
@@ -170,7 +170,7 @@ export default function SimpleMatches({ activeTab, onTabChange, live, results, u
 
         {/* Level, age, place. All three keep their state in the URL. */}
         <div className="grid gap-3">
-          <OrgTypeFilter />
+          <LevelFilter />
           <AgeFilter />
           <LocationFilters />
         </div>
