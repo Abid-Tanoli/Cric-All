@@ -50,7 +50,8 @@ const renderHome = (props = {}, community = { enabled: false }) =>
     </CommunityConfigContext.Provider>
   );
 
-const cards = () => within(screen.getByRole("region", { name: "Matches" })).getAllByRole("article");
+// Plain selectors: role queries compute accessible names, which is slow in jsdom.
+const cards = () => [...document.querySelectorAll('section[aria-label="Matches"] article')];
 const cardText = () => cards().map((c) => c.textContent);
 
 beforeEach(() => getFeed.mockReset().mockResolvedValue({ posts: [] }));
@@ -72,8 +73,10 @@ describe("Simple Home", () => {
     expect(live).toHaveTextContent("Live");
     expect(live).toHaveTextContent("Match 3 • KMC Ground");
     expect(live).toHaveTextContent("(12.3)98/4");
-    expect(within(live).getByRole("link", { name: /BAL/ })).toHaveAttribute("href", "/match/live");
-    expect(within(live).getByRole("link", { name: "Table" })).toHaveAttribute("href", "/series/t-opl/table");
+    expect([...live.querySelectorAll("a")].map((a) => [a.textContent.includes("BAL") ? "match" : a.textContent, a.getAttribute("href")])).toEqual([
+      ["match", "/match/live"],
+      ["Table", "/series/t-opl/table"],
+    ]);
     // A paper scorecard says so (Cricinfo's "not covered live").
     expect(done).toHaveTextContent("Scorecard only");
     expect(done).toHaveTextContent("ORU won by 5 wickets");
@@ -82,12 +85,12 @@ describe("Simple Home", () => {
 
   it("tournament chips with counts filter the strip", () => {
     renderHome();
-    const chips = within(screen.getByRole("group", { name: "Tournaments" })).getAllByRole("button");
+    const chips = [...document.querySelectorAll('[role="group"][aria-label="Tournaments"] button')];
     expect(chips.map((b) => b.textContent)).toEqual(["All (5)", "Orangi Premier League (3)", "Baldia Cup (1)"]);
-    fireEvent.click(screen.getByRole("button", { name: "Baldia Cup (1)" }));
+    fireEvent.click(chips[2]);
     expect(cards()).toHaveLength(1);
     expect(cardText()[0]).toMatch(/SKY/);
-    fireEvent.click(screen.getByRole("button", { name: "All (5)" }));
+    fireEvent.click(chips[0]);
     expect(cards()).toHaveLength(5);
   });
 
