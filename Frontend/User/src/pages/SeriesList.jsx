@@ -4,7 +4,8 @@ import { api } from "../services/api";
 import SeriesCard from "../components/cricapi/SeriesCard";
 import Loader from "../components/cricapi/Loader";
 import ErrorState from "../components/cricapi/ErrorState";
-import OrgTypeFilter, { orgTypeFromSearchParams } from "../components/OrgTypeFilter";
+import { orgTypeFromSearchParams } from "../components/OrgTypeFilter";
+import LevelFilter from "../components/LevelFilter";
 import { useCricketProviderStatus, isProviderConfigured } from "../hooks/useCricketProviderStatus";
 import { buildTournamentAwards } from "../utils/tournamentAwards";
 
@@ -178,7 +179,7 @@ export default function SeriesList() {
             className="w-full rounded-xl border border-cric-border bg-cric-bg px-4 py-3 text-sm font-bold text-cric-text outline-none focus:border-blue-500"
           />
           <div className="mt-3 max-w-xs">
-            <OrgTypeFilter />
+            <LevelFilter />
           </div>
         </section>
 
