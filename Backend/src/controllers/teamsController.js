@@ -5,6 +5,7 @@ import * as playerService from "../services/playerService.js";
 import { recordAudit } from "../utils/audit.js";
 import { buildLocationFilterClauses } from "../services/locationService.js";
 import { invalidFilterResponse, parseFilter, resolveOrgIds } from "../services/orgTypeFilterService.js";
+import { ownAgeGroupClause, parseAgeGroupFilter } from "../services/ageGroupFilterService.js";
 import {
   resolveViewerContext,
   sanitizeTeamPublic,
@@ -47,8 +48,10 @@ export const listTeams = async (req, res) => {
   try {
     const { category, categoryRef, organizationRef, city, search, type, page, limit, includePlayers, scope } = req.query;
     let orgTypeValues;
+    let ageGroupValues;
     try {
       orgTypeValues = parseFilter(req.query.orgType);
+      ageGroupValues = parseAgeGroupFilter(req.query.ageGroup);
     } catch (error) {
       return invalidFilterResponse(res, error);
     }
@@ -75,6 +78,8 @@ export const listTeams = async (req, res) => {
       search,
       type,
       orgTypeIds,
+      // T8.3: the team's own age group ("Open" also matches older teams).
+      ageGroupClause: ownAgeGroupClause(ageGroupValues),
       page,
       limit,
       includePlayers,

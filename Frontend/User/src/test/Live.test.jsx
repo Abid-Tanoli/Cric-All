@@ -1,5 +1,5 @@
 import React from "react";
-import { describe, it, expect, vi, beforeEach } from "vitest";
+import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { render, screen, fireEvent, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import Live from "../pages/Live";
@@ -63,9 +63,14 @@ const renderLive = (matches) => {
   return render(<MemoryRouter><Live /></MemoryRouter>);
 };
 
+// These cases drive the old layout. With the simple UI the page groups matches
+// by tournament (LiveByTournament.test.jsx), so pin the old layout here.
 beforeEach(() => {
+  vi.stubEnv("VITE_SIMPLE_UI", "false");
   api.get.mockReset();
 });
+
+afterEach(() => vi.unstubAllEnvs());
 
 describe("Live page", () => {
   it.each([["an earlier day", -5], ["today", 0], ["tomorrow", 1]])(

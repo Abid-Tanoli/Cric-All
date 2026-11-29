@@ -39,7 +39,7 @@ export function LevelChips({ ariaLabel = "Level", options }) {
             type="button"
             aria-pressed={pressed}
             onClick={() => pick(level.value)}
-            className={`min-h-[48px] shrink-0 rounded-full border px-4 text-base font-semibold ${
+            className={`min-h-[48px] shrink-0 rounded-full border px-4 !text-base font-semibold ${
               pressed
                 ? "border-transparent bg-[var(--ui-primary)] text-[var(--ui-on-primary)]"
                 : "border-[var(--ui-border)] bg-[var(--ui-surface)] text-[var(--ui-text)]"
