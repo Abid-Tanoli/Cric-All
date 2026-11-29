@@ -1,5 +1,5 @@
 import React from "react";
-import { describe, it, expect, vi, beforeEach } from "vitest";
+import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { Provider } from "react-redux";
@@ -62,6 +62,11 @@ beforeEach(() => {
   localStorage.clear();
   api.get.mockReset();
 });
+
+// These cases cover the classic Home. With the simple UI the phone Home is
+// SimpleHome (SimpleHome.test.jsx), so pin the classic layout here.
+beforeEach(() => vi.stubEnv("VITE_SIMPLE_UI", "false"));
+afterEach(() => vi.unstubAllEnvs());
 
 describe("inningsOfTeam", () => {
   it("finds the innings by the team that batted it", () => {
