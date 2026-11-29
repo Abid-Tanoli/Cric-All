@@ -18,6 +18,7 @@ Yeh folder CricAll ka **kya banana hai, kyun, kaise aur kis tarteeb se** batata 
 | 10 | [10-LOCAL-BROWSE.md](10-LOCAL-BROWSE.md) | Sab | Cricinfo kaise baant'ta hai, aur hum local level (club, school, college, university, umar) par kaise baantein |
 | — | [launch/CLUB-HANDOVER.md](../launch/CLUB-HANDOVER.md) | Aap | 8 clubs ka handover aur nayi teams ko bulana, WhatsApp messages ke saath |
 | — | [launch/SOCIAL-LAUNCH-KIT.md](../launch/SOCIAL-LAUNCH-KIT.md) | Aap | Facebook, Instagram, X, LinkedIn: bio, tasveer ka naap, pehle posts, Community |
+| — | [HANDOFF.md](HANDOFF.md) | Aap / agla Claude session | Doosre PC par kahan se shuru karein: halat, deploy ke qadam, baqi kaam |
 | 11 | [COMPLETED.md](COMPLETED.md) | Sab | Mukammal tasks aur band bugs (plan se hat kar yahan aate hain) |
 | — | [CHANGELOG.md](../../CHANGELOG.md) | Sab | Har merge shuda tabdeeli, tareekh ke hisaab se (repo ki root mein) |
 
