@@ -3,8 +3,8 @@ import { fireEvent, render, screen, waitFor, within } from "@testing-library/rea
 import { MemoryRouter, useLocation } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import Live from "../pages/Live";
-import { AGE_GROUPS, ageGroupFromSearchParams } from "../components/AgeFilter";
-import { groupByTournament, tournamentOf, whenText } from "../pages/live/SimpleMatches";
+import { AGE_GROUPS, ageGroupFromSearchParams } from "../utils/ageGroups";
+import { groupByTournament, tournamentOf, whenText } from "../pages/live/matchGroups";
 import { api } from "../services/api";
 
 // T8.7 (matches under their tournament) and T8.3 (age chips) on /live, with

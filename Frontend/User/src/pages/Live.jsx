@@ -8,7 +8,7 @@ import { initSocket } from "../services/socket";
 import LiveMatchesSection from "../components/cricapi/LiveMatchesSection";
 import LoadingWithTimeout from "../components/LoadingWithTimeout";
 import { getTeamById, teamOfInnings } from "../utils/matchHelpers";
-import AgeFilter, { ageGroupFromSearchParams } from "../components/AgeFilter";
+import { ageGroupFromSearchParams } from "../utils/ageGroups";
 import { isFeatureEnabled } from "../config/features";
 import SimpleMatches from "./live/SimpleMatches";
 
@@ -164,13 +164,6 @@ export default function Live() {
         hasMatches={matches.length > 0}
         filtered={Boolean(orgType || ageGroup || Object.keys(locationQuery).length)}
         error={error}
-        filters={
-          <>
-            <OrgTypeFilter />
-            <AgeFilter />
-            <LocationFilters />
-          </>
-        }
         footer={<LiveMatchesSection />}
       />
     );

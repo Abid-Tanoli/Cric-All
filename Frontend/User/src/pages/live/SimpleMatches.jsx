@@ -1,13 +1,17 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { formatOvers, inningsOfTeam, longTeamName } from "../../utils/matchHelpers";
+import OrgTypeFilter from "../../components/OrgTypeFilter";
+import AgeFilter from "../../components/AgeFilter";
+import LocationFilters from "../../components/LocationFilters";
+import { groupByTournament, whenText } from "./matchGroups";
 
 // T8.7 / docs/product/10-LOCAL-BROWSE.md §3.2: the phone Matches page (/live).
 // Matches sit under their tournament, one full-width card per tournament, one
 // row per match with big team names and scores. Live.jsx keeps the data, the
-// tab windows and the filters; this file only lays them out.
+// tab windows and the API filters; this file lays out the page, filters included.
 
-export const TABS = [
+const TABS = [
   { key: "all", label: "All" },
   { key: "live", label: "Live" },
   { key: "upcoming", label: "Upcoming" },
@@ -23,50 +27,6 @@ const EMPTY_TEXT = {
 
 const NOTHING_TEXT = "No matches yet. Check back soon.";
 const NOTHING_FILTERED_TEXT = "No matches for these filters.";
-
-const UPCOMING = new Set(["upcoming", "scheduled", "pending", "postponed"]);
-
-/** The group a match belongs to: its tournament, else its series name, else "Other matches". */
-export function tournamentOf(match) {
-  const t = match?.tournament;
-  if (t && typeof t === "object" && (t._id || t.name)) {
-    return { key: String(t._id || t.name), name: t.name || t.shortName || "Tournament", to: t._id || t.slug ? `/series/${t.slug || t._id}` : null };
-  }
-  if (typeof t === "string" && t) return { key: t, name: match.series || "Tournament", to: `/series/${t}` };
-  if (match?.series) return { key: `series:${match.series}`, name: match.series, to: null };
-  return { key: "", name: "Other matches", to: null };
-}
-
-/** Groups in the order their first match appears, so a live match pulls its tournament up. */
-export function groupByTournament(matches = []) {
-  const groups = new Map();
-  for (const match of matches) {
-    const tournament = tournamentOf(match);
-    if (!groups.has(tournament.key)) groups.set(tournament.key, { ...tournament, matches: [] });
-    groups.get(tournament.key).matches.push(match);
-  }
-  return [...groups.values()];
-}
-
-function dayText(date, now) {
-  const day = new Date(date.getFullYear(), date.getMonth(), date.getDate());
-  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  const diff = Math.round((day - today) / 86400000);
-  if (diff === 0) return "Today";
-  if (diff === 1) return "Tomorrow";
-  if (diff === -1) return "Yesterday";
-  return date.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
-}
-
-/** "Today", "Sat 29 Nov"; a match still to start also gets its time. */
-export function whenText(match, now = new Date()) {
-  if (!match?.startAt) return "";
-  const date = new Date(match.startAt);
-  if (Number.isNaN(date.getTime())) return "";
-  const day = dayText(date, now);
-  if (!UPCOMING.has(match.status)) return day;
-  return `${day}, ${date.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })}`;
-}
 
 function statusOf(match) {
   const status = String(match?.status || "");
@@ -111,7 +71,7 @@ function TeamLine({ match, team, index, live }) {
   );
 }
 
-export function MatchRow({ match }) {
+function MatchRow({ match }) {
   const status = statusOf(match);
   const meta = [matchLabel(match), match.venue, whenText(match)].filter(Boolean).join(" · ");
   // Only a finished match has a result line; a live one may carry a stale draft.
@@ -173,10 +133,9 @@ function TournamentGroup({ group, index }) {
  * @param {boolean} props.hasMatches whether the API returned any match at all
  * @param {boolean} props.filtered whether a level, age or place filter is on
  * @param {string|null} props.error
- * @param {React.ReactNode} props.filters level, age and place filters
  * @param {React.ReactNode} props.footer anything after the groups
  */
-export default function SimpleMatches({ activeTab, onTabChange, live, results, upcoming, hasMatches, filtered, error, filters, footer }) {
+export default function SimpleMatches({ activeTab, onTabChange, live, results, upcoming, hasMatches, filtered, error, footer }) {
   const rows = {
     all: [...live, ...results, ...upcoming],
     live,
@@ -209,7 +168,12 @@ export default function SimpleMatches({ activeTab, onTabChange, live, results, u
           })}
         </div>
 
-        <div className="grid gap-3">{filters}</div>
+        {/* Level, age, place. All three keep their state in the URL. */}
+        <div className="grid gap-3">
+          <OrgTypeFilter />
+          <AgeFilter />
+          <LocationFilters />
+        </div>
 
         {error && !hasMatches ? (
           <p role="status" className="ui-card">
