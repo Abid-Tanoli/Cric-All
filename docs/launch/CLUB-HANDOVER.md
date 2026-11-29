@@ -83,5 +83,5 @@ Do alag cheezen. Password is message mein **nahi**; woh call par.
 | Ghalat shakhs owner ban gaya | **Transfer** sahi shakhs ko. Purana owner khud hat jata hai. Phir My club → More → People mein dekh lein. |
 | Club ka naam ya logo ghalat | Owner khud: My club → More → **Club details**. |
 | Owner ko "My club" mein club nahi dikhta | Woh shayad doosre account se login hai (doosra phone/email). §1 wala login check karein. |
-| Join karte waqt "Player" chun liya, ab club nahi banta ("Only organization admins can create organizations") | Abhi app mein badalne ka button nahi. Aap Admin se un ka club bana kar §1 se un ko hand over kar dein. |
+| Join karte waqt "Player" chun liya, ab club nahi banta ("Only organization admins can create organizations") | Abhi account ki qisam badalne ka button nahi (Admin mein bhi nahi). Do raaste: woh doosre email se "Local club" chun kar dobara Join karein; ya aap apne account se club banayein (My club → More → **Create another club**) aur Admin → Organizations → **Transfer** se un ko de dein. |
 | Scorer ko match nahi dikhta | Owner: My club → Matches → match → scorer assign karein. Scorer ne invitation accept ki ho. |
