@@ -51,8 +51,8 @@ Tri-series ki tareekh par tarteeb: [07-TRI-SERIES.md](07-TRI-SERIES.md) §3.
 |---|---|---|---|---|---|---|
 | T2.1 | Forms mein Urdu madad (R1) | `feat/form-urdu-help` | TRD §3, 09; `Shared/ui/Field.jsx`, `Shared/copy/formHelp.js` | Har MUST form field par Urdu line; public pages aur scoring mein Urdu nahi | S | T2.2 |
 | T2.2 | Rang, text, button ke qaide (B24) | `feat/readable-ui` | **MERGED** PR #96 (`c15ee7e`, 28 Nov), **deploy 28 Nov**. `Shared/styles/theme.css` + naye `Shared/ui/{BigButton,Sheet,Card,Field}.jsx`. Screenshots baqi | Naye components par axe saaf; screenshots | M | — |
-| T2.3 | Bottom navigation, Home, flag `VITE_SIMPLE_UI` (R2) | `feat/simple-nav` | **PR #115** (29 Nov, #112 ke upar), merge baqi. Neeche 4 buttons + header mein "More" sheet: `App.jsx`, `Header.jsx`, naye `BottomNav.jsx`, `siteSections.js`. Naya Home alag kaam T7.4 ([10-LOCAL-BROWSE](10-LOCAL-BROWSE.md)) | 03 §5; flag band = purana | M | T2.1, T2.2 |
-| T2.4 | Owner 9 tabs → 3 | `feat/simple-dashboard` | **PR #112** (29 Nov), merge baqi. `MyOrganization.jsx`, naye `organization/{OrgHome,SimpleOrgDashboard}.jsx`; flag `simpleUi` (`VITE_SIMPLE_UI`) isi PR mein aaya, T2.3 bhi yahi istemal karega | Har purani cheez "More" mein milti hai; permissions wohi | M | T2.3 |
+| T2.3 | Bottom navigation, Home, flag `VITE_SIMPLE_UI` (R2) | `feat/simple-nav` | **MERGED** PR #115 (29 Nov), deploy baqi. Neeche 4 buttons + header mein "More" sheet: `App.jsx`, `Header.jsx`, naye `BottomNav.jsx`, `siteSections.js`. Naya Home alag kaam T7.4 ([10-LOCAL-BROWSE](10-LOCAL-BROWSE.md)) | 03 §5; flag band = purana | M | T2.1, T2.2 |
+| T2.4 | Owner 9 tabs → 3 | `feat/simple-dashboard` | **MERGED** PR #112 (29 Nov), deploy baqi. `MyOrganization.jsx`, naye `organization/{OrgHome,SimpleOrgDashboard}.jsx`; flag `simpleUi` (`VITE_SIMPLE_UI`) isi PR mein aaya, T2.3 bhi yahi istemal karega | Har purani cheez "More" mein milti hai; permissions wohi | M | T2.3 |
 | T2.5 | Lists halki (Teams, Series, Players) | `feat/simple-lists` | pages | 03 §6.9 | S | T2.2 |
 | T2.6 | Match page: dono score upar, 3 tabs | `feat/simple-match-page` | `Match.jsx` | 03 §6.8 | M | T2.2 |
 
@@ -91,7 +91,7 @@ Tri-series ki tareekh par tarteeb: [07-TRI-SERIES.md](07-TRI-SERIES.md) §3.
 |---|---|---|---|---|
 | T6.1 | Bachon ki privacy (R22): pehle design, phir code | 08 §2 Privacy | L | Malik ki manzoori |
 | T6.2 | `orgType` ek sach; academy, league shamil | Har type register → team → match | M | — |
-| T6.3 | Event/Incubation/Handler UI se chhupana (F8) | Purane links chalein. **Handler hissa PR #115** (29 Nov): "My Dashboard" link nahi, `/dashboard` → My club, `?legacy=1` purana page. Event/Incubation baqi | M | F8 |
+| T6.3 | Event/Incubation/Handler UI se chhupana (F8) | Purane links chalein. **Handler hissa MERGED** PR #115 (29 Nov): "My Dashboard" link nahi, `/dashboard` → My club, `?legacy=1` purana page. Event/Incubation baqi | M | F8 |
 | T6.4 | Departments/branches dashboard | University aur NGO pilot | L | T6.2 |
 | T6.5 | Tournament mein team ki darkhwast (R21) | Apply → approve | L | — |
 
@@ -101,14 +101,14 @@ Sponsor org/overlay + report · Pro flags · AdSense sirf public (scoring aur mi
 ### M8 Local browse (Cricinfo se seekh, [10-LOCAL-BROWSE.md](10-LOCAL-BROWSE.md))
 | ID | Kaam | Mukammal jab | Size | Depend |
 |---|---|---|---|---|
-| T8.1 | `LevelChips`: level ka chip filter (`?orgType=`) Matches, Players, Rankings par. **PR #117** (29 Nov) | `<select>` ki jagah 48px chips, URL se share | S | T2.3 |
-| T8.2 | Tournaments aur Teams par level chips. **PR #117** (29 Nov) | Backend `orgType` pehle se | S | T8.1 |
+| T8.1 | `LevelChips`: level ka chip filter (`?orgType=`) Matches, Players, Rankings par. **MERGED** PR #117 (29 Nov) | `<select>` ki jagah 48px chips, URL se share | S | T2.3 |
+| T8.2 | Tournaments aur Teams par level chips. **MERGED** PR #117 (29 Nov) | Backend `orgType` pehle se | S | T8.1 |
 | T8.3 | Umar ke chips (Under-19 waghera) | Backend `ageGroup` filter + chips | M | T8.1 |
-| T8.4 | Home: CricAll ka apna design (hero, live cards, coming up, results, level tiles). **PR #118** (29 Nov) | 10 §3.1 | M | T2.3 |
+| T8.4 | Home: CricAll ka apna design (hero, live cards, coming up, results, level tiles). **MERGED** PR #118 (29 Nov) | 10 §3.1 | M | T2.3 |
 | T8.5 | Rankings level ke hisaab se, rating formula | 10 §3.5 | M | T8.1 |
-| T8.6 | "Scorecard only" label. Home ki patti mein **PR #118**; Matches list baqi | Haath ke scorecard wale match pehchane jayen | S | — |
+| T8.6 | "Scorecard only" label. Home mein **MERGED** PR #118; Matches list baqi | Haath ke scorecard wale match pehchane jayen | S | — |
 | T8.7 | Matches tournament ke naam se group | 10 §3.2 | S | — |
-| T8.8 | Home par Community ka hissa. **PR #118** (29 Nov) | 10 §3.6 | S | T8.4 |
+| T8.8 | Home par Community ka hissa. **MERGED** PR #118 (29 Nov) | 10 §3.6 | S | T8.4 |
 
 ## 3. Pehle 10 qadam (tarteeb)
 `T0.1 → T0.2 → T0.3 → T0.4 → T0.9 → T1.1 → T1.2 → T1.3 → T1.6 → T1.7`
@@ -171,3 +171,5 @@ Merge ke baad halat `TAYYAR → MERGED`; deploy aur jaanch ke baad row COMPLETED
 28 Nov: **deploy** (VPS `40d4be8` → `6d36538`): #87–#108 live (#86 pehle se, 26 Nov). T1.1 ka `stats:recompute -- --apply` (backup 17:14) ho gaya: T1.1 aur T3.2 [COMPLETED.md](COMPLETED.md) mein. Baqi MERGED tasks live jaanch ke baad wahan jayenge.
 
 29 Nov (raat): SEO ke PR #110, #111, #113 MERGED (T5.2 ka hissa); #114 (dynamic sitemap) khula · T2.4 PR #112 aur T2.3 + T6.3 (handler hissa) PR #115 khule · Cricinfo ka mutala [10-LOCAL-BROWSE.md](10-LOCAL-BROWSE.md) aur naya M8 · launch ke liye [CLUB-HANDOVER](../launch/CLUB-HANDOVER.md) aur [SOCIAL-LAUNCH-KIT](../launch/SOCIAL-LAUNCH-KIT.md).
+
+29 Nov (sham): malik ki ijazat ("han dono kardo") se merge train: #112 (T2.4), #115 (T2.3, T6.3 handler), #117 (T8.1, T8.2), #118 (T8.4 apna design, T8.6 Home, T8.8), #116 (docs) MERGED, har ek CI hara. Master `df7a2f4`. Deploy baqi (backend + user-frontend). Malik ka qaida: Cricinfo sirf seekhne ke liye, copy nahi.
