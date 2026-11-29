@@ -69,13 +69,26 @@ export async function listMembershipsForUser(userId) {
   return Membership.find({ user: userId, status: "active" }).lean();
 }
 
-// POST /organizations — platform admins, or verified users who signed up as
-// organization admins. Everything else (players, handlers, viewers) is
-// rejected with ORG_ADMIN_REQUIRED.
+// Account types that may found a club through self-service. The type is what
+// the person picked at sign-up ("Player", "Local club", ...) or `viewer` for a
+// Google sign-up. It is not a trust level: anyone can pick "Local club" with the
+// same email check. The real gates run before this guard: `protect` (signed in,
+// not suspended) and `requireVerifiedEmail`. createOrganization moves a player,
+// viewer or legacy handler to `organization_admin` once their club exists.
+export const CLUB_FOUNDER_ACCOUNT_TYPES = Object.freeze([
+  "organization_admin",
+  "player",
+  "viewer",
+  "handler",
+]);
+
+// POST /organizations — platform admins, or verified User accounts of any of
+// the account types above. Any other principal is rejected with
+// ORG_ADMIN_REQUIRED.
 export const requireOrgAdminType = (req, res, next) => {
   if (!req.user) return res.status(401).json({ message: "Not authorized" });
   if (isPlatformAdmin(req)) return next();
-  if (req.principalType === "user" && req.user.accountType === "organization_admin") return next();
+  if (req.principalType === "user" && CLUB_FOUNDER_ACCOUNT_TYPES.includes(req.user.accountType)) return next();
   return res.status(403).json({
     message: "Only organization admins can create organizations.",
     code: "ORG_ADMIN_REQUIRED",

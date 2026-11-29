@@ -1119,12 +1119,14 @@ describe("Phase 11 - cross-tenant authorization matrix", () => {
   });
 
   describe("creation gates", () => {
-    test("only an organization_admin account or a platform admin may create an organization", async () => {
-      // Every actor below is a `player` account type or unauthenticated, so
-      // requireOrgAdminType must refuse all of them - including a suspended one,
-      // which is an account-status question that the route-level check would
-      // otherwise never reach.
-      for (const actorName of ["anonymous", "verified", "orgAMember", "orgBMember", "suspended"]) {
+    test("a signed-in, verified, unsuspended account may found a club; anonymous and suspended may not", async () => {
+      // The account type is what the person picked at sign-up, not a trust
+      // level, so a verified `player` may found a club and becomes its owner
+      // (orgCreateAccountTypes.test.js covers every type). What still guards
+      // the route is sign-in, account status and the verified-email rule. The
+      // suspended actor holds a real membership in tenant A, so only the status
+      // check can stop it.
+      for (const actorName of ["anonymous", "suspended"]) {
         await assertRefused({
           api: world.actors[actorName].api,
           method: "post",
@@ -1133,6 +1135,31 @@ describe("Phase 11 - cross-tenant authorization matrix", () => {
           label: `organization create as ${actorName}`,
         });
       }
+
+      // A fresh account, so no other block's actor changes account type.
+      const founder = await registerVerifiedUser(ctx.makeClient, {
+        name: `P11_ClubFounder_${world.runId}`,
+        email: `opencode.test.founder.${world.runId}@example.test`,
+        password: FIXTURE_PASSWORD,
+        accountType: "player",
+      });
+      const created = await assertPermitted({
+        api: founder.api,
+        method: "post",
+        path: "/organizations",
+        body: {
+          name: `${TEST_PREFIX}P11_OrgCreate_${world.runId}_founder`,
+          type: "club",
+          createDefaultTeam: false,
+        },
+        label: "organization create as a verified player",
+      });
+      assert.equal(created.body?.accountType, "organization_admin");
+      assert.notEqual(
+        String(created.body?.organization?._id),
+        String(world.victims.orgId),
+        "a new club, not a write to tenant A",
+      );
     });
 
     test("only a platform admin may create a tournament", async () => {
