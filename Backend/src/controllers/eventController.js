@@ -5,6 +5,8 @@ import Team from "../models/Team.js";
 import { getIO } from "../socket/socket.js";
 import { buildMatchInnings } from "../utils/matchInnings.js";
 import { hiddenTeamIds, reservedNamesMongoClause } from "../utils/publicProjection.js";
+import { invalidFilterResponse } from "../services/orgTypeFilterService.js";
+import { ownAgeGroupClause, parseAgeGroupFilter } from "../services/ageGroupFilterService.js";
 
 const isTransientDbError = (error) => (
   error?.name === "MongooseError" ||
@@ -48,7 +50,13 @@ export const validateEventTeamCount = (eventType, teams, totalTeams) => {
 
 export const getEvents = async (req, res) => {
   try {
-    const { eventType, status, category, subCategory, ageGroup, organization, city, search } = req.query;
+    const { eventType, status, category, subCategory, organization, city, search } = req.query;
+    let ageGroupClause;
+    try {
+      ageGroupClause = ownAgeGroupClause(parseAgeGroupFilter(req.query.ageGroup));
+    } catch (error) {
+      return invalidFilterResponse(res, error);
+    }
     const limit = Math.min(Math.max(Number(req.query.limit) || 100, 1), 500);
     const page = Math.max(Number(req.query.page) || 1, 1);
     const query = {};
@@ -57,7 +65,8 @@ export const getEvents = async (req, res) => {
     if (status) query.status = status;
     if (category) query.category = category;
     if (subCategory) query.subCategory = { $regex: subCategory, $options: "i" };
-    if (ageGroup) query.ageGroup = ageGroup;
+    // T8.3: same values and parsing as /matches, /teams and /tournaments.
+    if (ageGroupClause) Object.assign(query, ageGroupClause);
     if (organization) {
       // organization is now an ObjectId ref to TeamOrganization. Legacy string
       // filters won't match — matched only when a valid ObjectId is supplied.

@@ -27,6 +27,7 @@ import {
 import { deleteTournamentContent } from "../services/tournamentContent.js";
 import { buildLocationFilterClauses } from "../services/locationService.js";
 import { invalidFilterResponse, parseFilter, resolveOrgIds } from "../services/orgTypeFilterService.js";
+import { parseAgeGroupFilter, tournamentAgeGroupClause } from "../services/ageGroupFilterService.js";
 import {
   OFFICIAL_AWARD_KEYS,
   validateOfficialAwards,
@@ -184,12 +185,15 @@ export const getTournaments = async (req, res) => {
     const requestedStatus = normalizePublicStatus(req.query.status);
     const statusFilter = PUBLIC_STATUSES.has(requestedStatus) ? requestedStatus : null;
     let orgTypeValues;
+    let ageGroupValues;
     try {
       orgTypeValues = parseFilter(req.query.orgType);
+      ageGroupValues = parseAgeGroupFilter(req.query.ageGroup);
     } catch (error) {
       return invalidFilterResponse(res, error);
     }
     const orgTypeIds = await resolveOrgIds(orgTypeValues);
+    const ageGroupClause = await tournamentAgeGroupClause(ageGroupValues);
 
     // Fix B: the public tournament board omits fixtures and tournaments that
     // ONLY involve hidden teams. A tournament that also has public teams stays
@@ -198,6 +202,8 @@ export const getTournaments = async (req, res) => {
     const hidden = new Set(await hiddenTeamIds());
     const query = { $and: [reservedNamesMongoClause("name")] };
     if (orgTypeIds) query.$and.push({ organizationRef: { $in: orgTypeIds } });
+    // T8.3: one of its teams or matches has the age group (ageGroupFilterService).
+    if (ageGroupClause) query.$and.push(ageGroupClause);
     const locationClauses = await buildLocationFilterClauses(req.query);
     if (locationClauses.length) query.$and.push(...locationClauses);
 

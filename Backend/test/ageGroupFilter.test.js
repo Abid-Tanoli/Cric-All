@@ -7,7 +7,12 @@ process.env.FRONTEND_URL = process.env.FRONTEND_URL || "http://localhost:5173";
 import Team from "../src/models/Team.js";
 import TeamOrganization from "../src/models/TeamOrganization.js";
 import Match from "../src/models/Match.js";
+import Tournament from "../src/models/Tournament.js";
+import Event from "../src/models/Event.js";
 import { getMatches } from "../src/controllers/matchController.js";
+import { listTeams } from "../src/controllers/teamsController.js";
+import { getTournaments } from "../src/controllers/TournamentController.js";
+import { getEvents } from "../src/controllers/eventController.js";
 import { InvalidAgeGroupFilterError, parseAgeGroupFilter } from "../src/services/ageGroupFilterService.js";
 import { startTestDb, stopTestDb, mockReq, mockRes } from "./helpers/testDb.js";
 
@@ -26,7 +31,7 @@ after(async () => {
 });
 
 beforeEach(async () => {
-  await Promise.all([Team.deleteMany({}), TeamOrganization.deleteMany({}), Match.deleteMany({})]);
+  await Promise.all([Team.deleteMany({}), TeamOrganization.deleteMany({}), Match.deleteMany({}), Tournament.deleteMany({})]);
 });
 
 const titles = async (query) => {
@@ -108,4 +113,69 @@ test("the public list carries the match number for the Matches page", async () =
   const res = mockRes();
   await getMatches(mockReq({ query: {} }), res);
   assert.equal(res.body[0].matchNumber, 7);
+});
+
+// Teams and events filter on their own age group; a tournament is in an age
+// group when one of its teams or matches is.
+
+const listNames = async (controller, query, pick = (body) => body) => {
+  const res = mockRes();
+  await controller(mockReq({ query }), res);
+  assert.equal(res.statusCode, 200, JSON.stringify(res.body));
+  return pick(res.body).map((row) => row.name).sort();
+};
+
+test("teams filter by their own age group; Open includes teams saved without one", async () => {
+  await fixtures();
+  await Team.collection.insertOne({ name: "Old Team", organizationRef: (await TeamOrganization.findOne({ name: "Age Club" }))._id, isActive: true });
+  const names = (query) => listNames(listTeams, { scope: "organization", ...query });
+  assert.deepEqual(await names({ ageGroup: "U-15" }), ["School U15 A", "School U15 B"]);
+  assert.deepEqual(await names({ ageGroup: "U-19,U-15" }), ["Club U19", "School U15 A", "School U15 B"]);
+  assert.deepEqual(await names({ ageGroup: "Open" }), ["Club First XI", "Club Second XI", "Old Team"]);
+  assert.deepEqual(await names({ ageGroup: "U-19", orgType: "school" }), []);
+  assert.equal((await names({})).length, 6);
+  const bad = mockRes();
+  await listTeams(mockReq({ query: { ageGroup: "U-21" } }), bad);
+  assert.equal(bad.statusCode, 400);
+  assert.equal(bad.body.code, "AGE_GROUP_FILTER_INVALID");
+});
+
+test("tournaments are in an age group through their teams or their matches", async () => {
+  await fixtures();
+  const team = (name) => Team.findOne({ name }).then((doc) => doc._id);
+  const [u15a, u15b, openA, openB] = await Promise.all(["School U15 A", "School U15 B", "Club First XI", "Club Second XI"].map(team));
+  const day = new Date();
+  const [, matchCup] = await Tournament.create([
+    { name: "U15 League", startDate: day, endDate: day, teams: [u15a, u15b] },
+    { name: "Cup with a U17 match", startDate: day, endDate: day, teams: [openA, openB] },
+    { name: "Open Cup", startDate: day, endDate: day, teams: [openA, openB] },
+    { name: "Empty Cup", startDate: day, endDate: day },
+  ]);
+  await Match.create({ title: "Labelled U17", startAt: day, ageGroup: "U-17", tournament: matchCup._id, teams: [openA, openB] });
+
+  const names = (query) => listNames(getTournaments, query);
+  assert.deepEqual(await names({ ageGroup: "U-15" }), ["U15 League"]);
+  assert.deepEqual(await names({ ageGroup: "U-17" }), ["Cup with a U17 match"]);
+  assert.deepEqual(await names({ ageGroup: "Open" }), ["Empty Cup", "Open Cup"]);
+  assert.deepEqual(await names({ ageGroup: "Open,U-15" }), ["Empty Cup", "Open Cup", "U15 League"]);
+  assert.equal((await names({})).length, 4);
+  const bad = mockRes();
+  await getTournaments(mockReq({ query: { ageGroup: "senior" } }), bad);
+  assert.equal(bad.statusCode, 400);
+});
+
+test("events filter by their own age group with the same parsing", async () => {
+  const day = new Date();
+  await Event.deleteMany({});
+  await Event.create([
+    { name: "U19 Event", eventType: "series", ageGroup: "U-19", startDate: day, endDate: day },
+    { name: "Open Event", eventType: "series", startDate: day, endDate: day },
+  ]);
+  const names = (query) => listNames(getEvents, query);
+  assert.deepEqual(await names({ ageGroup: "u19" }), ["U19 Event"]);
+  assert.deepEqual(await names({ ageGroup: "Open" }), ["Open Event"]);
+  assert.deepEqual(await names({}), ["Open Event", "U19 Event"]);
+  const bad = mockRes();
+  await getEvents(mockReq({ query: { ageGroup: { $ne: "Open" } } }), bad);
+  assert.equal(bad.statusCode, 400);
 });
