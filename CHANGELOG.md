@@ -27,6 +27,7 @@ Groups: **Added** (new), **Changed** (behaviour changed), **Fixed** (bug), **Sec
 - Every public page is canonical to itself instead of the home page (Ahrefs Site Audit: 17 pages "not indexable", 9 "non-canonical page in sitemap"). The build writes each of the 10 sitemap routes as its own HTML (`dist/live/index.html` and so on) with that page's title, description, canonical, `og:*` and X card tags; every other route gets `dist/app.html`, which has no canonical, and the app sets one per route. The User container runs `serve` without `-s` so `serve.json` can route the pages. Also: Organization JSON-LD, titles of 30–59 and descriptions of 110–154 characters, and crawler links to `/rankings` and `/blogs` (T5.2) ([#110](https://github.com/Abid-Tanoli/Cric-All/pull/110))
 
 ### Documentation
+- Handoff for working from another PC: current state, deploy steps, checks and what is left (`docs/product/HANDOFF.md`) ([#122](https://github.com/Abid-Tanoli/Cric-All/pull/122))
 - Cricinfo study for local browsing (`docs/product/10-LOCAL-BROWSE.md`, new plan tasks M8), a guide for handing the 8 clubs to their owners and inviting new teams (`docs/launch/CLUB-HANDOVER.md`), and a Facebook / Instagram / X / LinkedIn launch kit with the Community plan (`docs/launch/SOCIAL-LAUNCH-KIT.md`) ([#116](https://github.com/Abid-Tanoli/Cric-All/pull/116))
 
 ## 2026-11-28
