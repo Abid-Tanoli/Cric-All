@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route, useLocation } from "react-route
 import { ThemeProvider } from "./context/ThemeContext";
 import { CommunityConfigProvider } from "./community/CommunityConfigContext";
 import Header from "./components/Header";
+import BottomNav from "./components/BottomNav";
 import Footer from "./components/Footer";
 import OfflineBanner from "./components/OfflineBanner";
 import InstallAppBanner from "./components/InstallAppBanner";
@@ -14,6 +15,7 @@ import SocketStatusIndicator from "../../Shared/components/SocketStatusIndicator
 import { getSocket } from "./services/socket";
 import { listMyOrganizations } from "./services/organizationApi";
 import { getStoredUser, logout as clearStoredUser } from "./pages/auth/auth";
+import { isFeatureEnabled } from "./config/features";
 import usePageMeta, { metaKeyForPath } from "./hooks/usePageMeta";
 
 const Home = lazy(() => import("./pages/Home").then(m => ({ default: m.Home })));
@@ -55,6 +57,7 @@ const Terms = lazy(() => import("./pages/Terms"));
 const Blogs = lazy(() => import("./pages/Blogs"));
 const PlayerComparison = lazy(() => import("./pages/PlayerComparison"));
 const HandlerDashboard = lazy(() => import("./pages/HandlerDashboard"));
+const DashboardEntry = lazy(() => import("./pages/DashboardEntry"));
 const MyOrganization = lazy(() => import("./pages/MyOrganization"));
 const MyPlayers = lazy(() => import("./pages/MyPlayers"));
 const Account = lazy(() => import("./pages/Account"));
@@ -128,7 +131,13 @@ function AppHeader() {
     setHasOrg(false);
   };
 
-  return <Header user={user} hasOrg={hasOrg} onLogout={handleLogout} />;
+  return (
+    <>
+      <Header user={user} hasOrg={hasOrg} onLogout={handleLogout} />
+      {/* T2.3: the phone's bottom bar (hidden from 1024px up). */}
+      {isFeatureEnabled("simpleUi") ? <BottomNav user={user} /> : null}
+    </>
+  );
 }
 
 // Pages that need an ad between sections/under the scorecard mount their own
@@ -162,7 +171,7 @@ function AppShell() {
   }
 
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className="flex flex-col min-h-screen pb-bottom-nav">
       <OfflineBanner />
       <SocketStatusIndicator getSocket={getSocket} />
       <AppHeader />
@@ -216,7 +225,8 @@ function AppShell() {
             <Route path="/cricket-news" element={<ErrorBoundary><CricketNews /></ErrorBoundary>} />
             <Route path="/compare" element={<ErrorBoundary><PlayerComparison /></ErrorBoundary>} />
             <Route path="/compare/:player1Id/:player2Id?" element={<ErrorBoundary><PlayerComparison /></ErrorBoundary>} />
-            <Route path="/dashboard" element={<ErrorBoundary><HandlerDashboard /></ErrorBoundary>} />
+            {/* T6.3: the old handler page; with the simple UI it sends club members to My club. */}
+            <Route path="/dashboard" element={<ErrorBoundary>{isFeatureEnabled("simpleUi") ? <DashboardEntry /> : <HandlerDashboard />}</ErrorBoundary>} />
             {/* The dashboard keeps the selected organization in ?org= rather than the
                 path, so the bare path stays the entry point. */}
             <Route path="/organization/new" element={<ErrorBoundary><CreateOrganization /></ErrorBoundary>} />

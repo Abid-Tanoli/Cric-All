@@ -227,11 +227,14 @@ import fieldingPositionRoutes from "./routes/fieldingPositionRoutes.js";
 import commentaryRoutes from "./routes/commentaryRoutes.js";
 import communityRoutes from "./routes/communityRoutes.js";
 import shareRoutes from "./routes/shareRoutes.js";
+import seoRoutes from "./routes/seoRoutes.js";
 app.use("/api/shots", shotRoutes);
 app.use("/api/fielding-positions", fieldingPositionRoutes);
 app.use("/api/commentary", commentaryRoutes);
 app.use("/api/community", communityRoutes);
 app.use("/share", shareRoutes);
+// Dynamic sitemap of public club, team, tournament and match pages (T5.2).
+app.use("/api/seo", seoRoutes);
 
 app.get("/api/health", (req, res) => {
   res.json({

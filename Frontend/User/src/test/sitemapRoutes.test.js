@@ -25,4 +25,9 @@ describe("public sitemap", () => {
   it("is advertised in robots.txt", () => {
     expect(robots).toContain("Sitemap: https://cricall.online/sitemap.xml");
   });
+
+  it("also names the API's sitemap of public club, team, tournament and match pages", () => {
+    // Backend/src/routes/seoRoutes.js, mounted at /api/seo on the production API host.
+    expect(robots).toContain("Sitemap: https://api.cricall.online/api/seo/sitemap.xml");
+  });
 });
