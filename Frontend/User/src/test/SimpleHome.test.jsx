@@ -1,8 +1,8 @@
 import React from "react";
-import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import SimpleHome, { stripMatches, tournamentOf } from "../pages/home/SimpleHome";
+import SimpleHome, { LEVEL_TILES, homeSections } from "../pages/home/SimpleHome";
 import CommunityConfigContext from "../community/CommunityConfigContext";
 import { getFeed } from "../services/communityApi";
 
@@ -13,17 +13,14 @@ vi.mock("../components/ads/AdSlot", () => ({ default: () => null }));
 
 const team = (id, name, shortName) => ({ _id: id, name, shortName });
 const opl = { _id: "t-opl", name: "Orangi Premier League" };
-const cup = { _id: "t-cup", name: "Baldia Cup" };
 const hours = (h) => new Date(Date.now() + h * 3600 * 1000).toISOString();
 
 const matches = [
-  { _id: "next-late", status: "upcoming", startAt: hours(48), tournament: cup, teams: [team("a", "Sky Sports", "SKY"), team("b", "Young Star", "YST")] },
+  { _id: "next-late", status: "upcoming", startAt: hours(48), tournament: opl, venue: "KMC Ground", teams: [team("a", "Sky Sports", "SKY"), team("b", "Young Star", "YST")] },
   { _id: "old", status: "completed", startAt: hours(-200), tournament: opl, teams: [team("c", "Old A"), team("d", "Old B")], result: { description: "Old A won by 2 runs" } },
   {
     _id: "live",
     status: "live",
-    matchNumber: 3,
-    venue: "KMC Ground",
     startAt: hours(-1),
     tournament: opl,
     teams: [team("e", "Baldia Zalmi", "BAL"), team("f", "Khan Associates", "KHA")],
@@ -37,7 +34,7 @@ const matches = [
     startAt: hours(-20),
     tournament: opl,
     teams: [team("g", "Orangi United", "ORU"), team("h", "Family Stallions", "FST")],
-    result: { description: "ORU won by 5 wickets" },
+    result: { description: "Orangi United won by 5 wickets" },
   },
   { _id: "next-soon", status: "upcoming", startAt: hours(3), teams: [team("i", "Ittehad Sports", "ITS"), team("j", "Orangi Warriors", "ORW")] },
 ];
@@ -52,67 +49,84 @@ const renderHome = (props = {}, community = { enabled: false }) =>
   );
 
 // Plain selectors: role queries compute accessible names, which is slow in jsdom.
-const cards = () => [...document.querySelectorAll('section[aria-label="Matches"] article')];
-const cardText = () => cards().map((c) => c.textContent);
+const section = (id) => document.querySelector(`section[aria-labelledby="${id}"]`);
+const hrefs = (el) => [...el.querySelectorAll("a")].map((a) => a.getAttribute("href"));
 
 beforeEach(() => getFeed.mockReset().mockResolvedValue({ posts: [] }));
 
-// T8.4 / docs/product/10-LOCAL-BROWSE.md §3.1.
+// T8.4 / docs/product/10-LOCAL-BROWSE.md §3.1: CricAll's own Home, not a copy of
+// any big site's layout.
 describe("Simple Home", () => {
-  it("orders the score strip live, then latest results, then next matches", () => {
-    expect(stripMatches(matches).map((m) => m._id)).toEqual(["live", "done", "old", "next-soon", "next-late"]);
+  it("splits matches into live, coming up (soonest first) and results (latest first)", () => {
+    const { live, next, results } = homeSections(matches);
+    expect(live.map((m) => m._id)).toEqual(["live"]);
+    expect(next.map((m) => m._id)).toEqual(["next-soon", "next-late"]);
+    expect(results.map((m) => m._id)).toEqual(["done", "old"]);
   });
 
-  it("names a match's tournament, or none", () => {
-    expect(tournamentOf(matches[2])).toEqual({ key: "t-opl", id: "t-opl", name: "Orangi Premier League" });
-    expect(tournamentOf(matches[4]).key).toBeNull();
-  });
-
-  it("shows each match as a card with status, score, result and links", () => {
+  it("opens with one hero: a summary and one big button", () => {
     renderHome();
-    const [live, done] = cards();
-    expect(live).toHaveTextContent("Live");
-    expect(live).toHaveTextContent("Match 3 • KMC Ground");
-    expect(live).toHaveTextContent("(12.3)98/4");
-    expect(live).not.toHaveTextContent("stale draft result");
-    expect([...live.querySelectorAll("a")].map((a) => [a.textContent.includes("BAL") ? "match" : a.textContent, a.getAttribute("href")])).toEqual([
-      ["match", "/match/live"],
-      ["Table", "/series/t-opl/table"],
-    ]);
-    // A paper scorecard says so (Cricinfo's "not covered live").
-    expect(done).toHaveTextContent("Scorecard only");
-    expect(done).toHaveTextContent("ORU won by 5 wickets");
-    expect(cardText()[3]).toMatch(/Today|Tomorrow/);
+    const hero = section("home-hero");
+    expect(hero).toHaveTextContent("Local cricket, live");
+    expect(hero).toHaveTextContent("1 live now · 2 coming up · 2 results");
+    expect(hrefs(hero)).toEqual(["/register"]);
+    expect(hero).toHaveTextContent("Score your match free");
   });
 
-  it("tournament chips with counts filter the strip", () => {
-    renderHome();
-    const chips = [...document.querySelectorAll('[role="group"][aria-label="Tournaments"] button')];
-    expect(chips.map((b) => b.textContent)).toEqual(["All (5)", "Orangi Premier League (3)", "Baldia Cup (1)"]);
-    fireEvent.click(chips[2]);
-    expect(cards()).toHaveLength(1);
-    expect(cardText()[0]).toMatch(/SKY/);
-    fireEvent.click(chips[0]);
-    expect(cards()).toHaveLength(5);
-  });
-
-  it("one big button: Join free when signed out, Open My club when signed in", () => {
-    const { unmount } = renderHome();
-    expect(screen.getByRole("link", { name: "Join free" })).toHaveAttribute("href", "/register");
-    unmount();
+  it("signed in, the hero button opens My club", () => {
     renderHome({ user: { _id: "u1" } });
-    expect(screen.getByRole("link", { name: "Open My club" })).toHaveAttribute("href", "/organization");
+    expect(section("home-hero")).toHaveTextContent("Open My club");
+    expect(hrefs(section("home-hero"))).toEqual(["/organization"]);
+  });
+
+  it("a live match is a full-width card: full names, big score, Follow live", () => {
+    renderHome();
+    const live = section("home-live");
+    expect(live).toHaveTextContent("Baldia Zalmi");
+    expect(live).toHaveTextContent("Khan Associates");
+    expect(live).toHaveTextContent("98/4");
+    expect(live).toHaveTextContent("12.3 overs");
+    expect(live).toHaveTextContent("Yet to bat");
+    // A live match may carry a stale draft result; it is not shown.
+    expect(live).not.toHaveTextContent("stale draft result");
+    expect(hrefs(live)).toEqual(["/match/live"]);
+    expect(live).toHaveTextContent("Follow live");
+  });
+
+  it("coming up lists the next matches with a date block, soonest first", () => {
+    renderHome();
+    const rows = [...section("home-next").querySelectorAll("li")].map((li) => li.textContent);
+    expect(rows[0]).toMatch(/Ittehad Sports v Orangi Warriors/);
+    expect(rows[1]).toMatch(/Sky Sports v Young Star/);
+    expect(rows[1]).toMatch(/Orangi Premier League · KMC Ground/);
+  });
+
+  it("latest results show the result and mark paper scorecards", () => {
+    renderHome();
+    const results = section("home-results");
+    const first = results.querySelector("li");
+    expect(first).toHaveTextContent("Orangi United v Family Stallions");
+    expect(first).toHaveTextContent("Orangi United won by 5 wickets");
+    expect(first).toHaveTextContent("Scorecard only");
+    expect(hrefs(results)).toContain("/live");
+  });
+
+  it("find your team: the local levels as tiles", () => {
+    renderHome();
+    expect(hrefs(section("home-levels"))).toEqual(LEVEL_TILES.map((t) => `/teams?orgType=${t.value}`));
+    expect(section("home-levels")).toHaveTextContent("Schools");
   });
 
   it("lists tournaments by their public link", () => {
     renderHome();
-    const section = screen.getByRole("region", { name: "Tournaments" });
-    expect(within(section).getByRole("link", { name: /Orangi Premier League/ })).toHaveAttribute("href", "/series/opl-2026");
+    expect(hrefs(section("home-tournaments"))).toEqual(["/series/opl-2026", "/tournaments"]);
   });
 
-  it("says so when there are no matches", () => {
+  it("with no matches it says so and still offers the levels", () => {
     renderHome({ matches: [] });
-    expect(screen.getByText("No live or upcoming matches right now.")).toBeInTheDocument();
+    expect(screen.getByText("No matches yet. Be the first club to score one.")).toBeInTheDocument();
+    expect(section("home-live")).toBeNull();
+    expect(section("home-levels")).not.toBeNull();
   });
 
   it("shows the latest community posts when Community is on and has posts", async () => {
@@ -120,15 +134,15 @@ describe("Simple Home", () => {
       posts: [{ _id: "p1", title: "Welcome to CricAll", createdAt: hours(-2), authorUser: { _id: "u1", name: "Abid" } }],
     });
     renderHome({}, { enabled: true });
-    const link = await screen.findByRole("link", { name: /Welcome to CricAll/ });
-    expect(link).toHaveAttribute("href", "/community/post/p1");
-    expect(link).toHaveTextContent("Abid");
+    const text = await screen.findByText("Welcome to CricAll");
+    expect(text.closest("a")).toHaveAttribute("href", "/community/post/p1");
+    expect(text.closest("a")).toHaveTextContent("Abid");
     expect(getFeed).toHaveBeenCalledWith({ limit: 3 });
   });
 
-  it("hides Community when it is off or empty", async () => {
+  it("hides Community when it is on but empty", async () => {
     renderHome({}, { enabled: true });
     await waitFor(() => expect(getFeed).toHaveBeenCalled());
-    expect(screen.queryByRole("region", { name: "Community" })).not.toBeInTheDocument();
+    expect(section("home-community")).toBeNull();
   });
 });

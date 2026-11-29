@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { teamShortName } from "../../utils/teamDisplay";
 import { formatOvers, inningsOfTeam } from "../../utils/matchHelpers";
+import { ORG_TYPES } from "@shared/orgTypes.js";
 import { useCommunityConfig } from "../../community/CommunityConfigContext";
 import { getFeed } from "../../services/communityApi";
 import { postNames, timeAgo } from "../../community/communityConfig";
@@ -9,107 +10,139 @@ import GlobalSearch from "../../components/GlobalSearch";
 import BlogGallery from "../../components/BlogGallery";
 import AdSlot from "../../components/ads/AdSlot";
 
-// T8.4 / docs/product/10-LOCAL-BROWSE.md §3.1: the public Home, phone first.
-// Cricinfo's order adapted to local cricket: tournament chips with counts, one
-// side-scrolling score strip (live, then results, then next), one big button,
-// tournaments, community, stories.
+// T8.4: CricAll's own phone Home (docs/product/10-LOCAL-BROWSE.md §3.1).
+// Big-site ideas were only a starting point; this page is built for local
+// cricket and for people who read little: one hero with one button, stacked
+// full-width sections (live, coming up, results), big scores and full team
+// names, and the local levels (club, school, college...) as tiles.
 
 const LIVE = new Set(["live", "in_progress", "toss_done", "innings-break", "innings_break"]);
 const NEXT = new Set(["upcoming", "scheduled", "pending"]);
-const STRIP_MAX = 12;
-const RESULTS_MAX = 6;
-const ALL = "all";
+const SHOWN = 4;
 
 const time = (value, fallback) => {
   const t = new Date(value || "").getTime();
   return Number.isNaN(t) ? fallback : t;
 };
 
-/** The tournament a match belongs to, as { key, id, name }; key is null for none. */
-export function tournamentOf(match) {
-  const t = match?.tournament;
-  if (t && typeof t === "object" && (t._id || t.name)) return { key: String(t._id || t.name), id: t._id || null, name: t.name || "Tournament" };
-  if (typeof t === "string" && t) return { key: t, id: t, name: match.series || "Tournament" };
-  if (match?.series) return { key: `series:${match.series}`, id: null, name: match.series };
-  return { key: null, id: null, name: "" };
+/** Live matches, the next ones by start time, and the latest results. */
+export function homeSections(matches = []) {
+  return {
+    live: matches.filter((m) => LIVE.has(m.status)),
+    next: matches.filter((m) => NEXT.has(m.status)).sort((a, b) => time(a.startAt, 8.64e15) - time(b.startAt, 8.64e15)),
+    results: matches.filter((m) => m.status === "completed").sort((a, b) => time(b.startAt, 0) - time(a.startAt, 0)),
+  };
 }
 
-/** Live first, then the latest results, then the next matches by start time. */
-export function stripMatches(matches = []) {
-  const live = matches.filter((m) => LIVE.has(m.status));
-  const results = matches
-    .filter((m) => m.status === "completed")
-    .sort((a, b) => time(b.startAt, 0) - time(a.startAt, 0))
-    .slice(0, RESULTS_MAX);
-  const next = matches.filter((m) => NEXT.has(m.status)).sort((a, b) => time(a.startAt, 8.64e15) - time(b.startAt, 8.64e15));
-  return [...live, ...results, ...next].slice(0, STRIP_MAX);
-}
+const tournamentName = (match) => (match?.tournament && typeof match.tournament === "object" ? match.tournament.name : "") || match?.series || "";
+const fullName = (team) => team?.name || teamShortName(team) || "TBD";
 
-function whenLabel(value, now = new Date()) {
-  const date = new Date(value || "");
-  if (Number.isNaN(date.getTime())) return "Date to be set";
-  const clock = date.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
-  const day = new Date(date.getFullYear(), date.getMonth(), date.getDate());
-  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  const diff = Math.round((day - today) / 86400000);
-  if (diff === 0) return `Today, ${clock}`;
-  if (diff === 1) return `Tomorrow, ${clock}`;
-  return `${date.toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short" })}, ${clock}`;
-}
+// The levels that matter locally (orgTypes.js), as "find your team" tiles.
+const PLURAL = {
+  local_club: "Local clubs",
+  registered_club: "Registered clubs",
+  school: "Schools",
+  college: "Colleges",
+  university: "Universities",
+  company: "Companies",
+};
+export const LEVEL_TILES = Object.keys(PLURAL).map((value) => ({
+  value,
+  label: PLURAL[value],
+  icon: ORG_TYPES.find((t) => t.value === value)?.icon || "",
+}));
 
-function status(match) {
-  if (LIVE.has(match.status)) {
-    return { text: String(match.status).startsWith("innings") ? "Innings break" : "Live", className: "bg-red-700 text-white" };
-  }
-  if (match.status === "completed") return { text: "Result", className: "bg-[var(--ui-text)] text-[var(--ui-surface)]" };
-  if (match.status === "abandoned") return { text: "Abandoned", className: "bg-[var(--ui-divider)] text-[var(--ui-text)]" };
-  return { text: whenLabel(match.startAt), className: "border border-[var(--ui-border)] text-[var(--ui-text)]" };
-}
-
-function ScoreCard({ match }) {
-  const badge = status(match);
-  const tournament = tournamentOf(match);
-  const meta = [match.matchNumber ? `Match ${match.matchNumber}` : match.title, match.venue].filter(Boolean).join(" • ");
+function Initials({ team }) {
   return (
-    <li className="w-[17.5rem] shrink-0 snap-start">
-      <article className="flex h-full flex-col rounded-2xl border border-[var(--ui-divider)] bg-[var(--ui-surface)]">
-        <Link to={`/match/${match._id}`} className="flex flex-1 flex-col gap-2 p-4">
-          <div className="flex items-center justify-between gap-2">
-            <span className={`shrink-0 rounded-full px-2.5 py-0.5 text-sm font-bold ${badge.className}`}>{badge.text}</span>
-            {match.source === "manual" ? <span className="truncate text-sm text-[var(--ui-text-muted)]">Scorecard only</span> : null}
-          </div>
-          {meta ? <p className="truncate text-sm text-[var(--ui-text-muted)]">{meta}</p> : null}
-          <ul className="space-y-1">
-            {(match.teams || []).slice(0, 2).map((team, index) => {
-              const innings = inningsOfTeam(match, team, index);
-              const overs = innings?.balls ? formatOvers(innings.balls) : innings?.overs ? String(innings.overs) : "";
-              return (
-                <li key={team?._id || index} className="flex items-baseline justify-between gap-2">
-                  <span className="truncate text-base font-semibold text-[var(--ui-text)]">{teamShortName(team)}</span>
-                  {innings ? (
-                    <span className="shrink-0 text-base font-bold tabular-nums text-[var(--ui-text)]">
-                      {overs ? <span className="mr-1 text-sm font-normal text-[var(--ui-text-muted)]">({overs})</span> : null}
-                      {innings.runs || 0}/{innings.wickets ?? 0}
-                    </span>
-                  ) : null}
-                </li>
-              );
-            })}
-          </ul>
-          {/* Only a finished match has a result line; a live one may carry a stale draft. */}
-          {(match.status === "completed" || match.status === "abandoned") && match.result?.description ? (
-            <p className="text-sm font-semibold text-[var(--ui-primary)]">{match.result.description}</p>
-          ) : null}
-        </Link>
-        {tournament.id ? (
-          <div className="flex items-center justify-between gap-2 border-t border-[var(--ui-divider)] px-4">
-            <span className="min-w-0 truncate text-sm text-[var(--ui-text-muted)]">{tournament.name}</span>
-            <Link to={`/series/${tournament.id}/table`} className="flex min-h-[48px] shrink-0 items-center text-sm font-semibold text-[var(--ui-primary)] underline underline-offset-4">
-              Table
-            </Link>
-          </div>
-        ) : null}
-      </article>
+    <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--ui-bg)] text-sm font-bold text-[var(--ui-text)]">
+      {teamShortName(team).slice(0, 3)}
+    </span>
+  );
+}
+
+function LiveCard({ match }) {
+  const breakTime = String(match.status).startsWith("innings");
+  return (
+    <li className="ui-card">
+      <p className="flex items-center gap-2 text-sm font-semibold text-red-700">
+        <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 rounded-full bg-red-600" />
+        {breakTime ? "Innings break" : "Live now"}
+        {tournamentName(match) ? <span className="truncate font-normal text-[var(--ui-text-muted)]">· {tournamentName(match)}</span> : null}
+      </p>
+      <ul className="mt-3 space-y-3">
+        {(match.teams || []).slice(0, 2).map((team, index) => {
+          const innings = inningsOfTeam(match, team, index);
+          const overs = innings?.balls ? formatOvers(innings.balls) : innings?.overs ? String(innings.overs) : "";
+          return (
+            <li key={team?._id || index} className="flex items-center gap-3">
+              <Initials team={team} />
+              <span className="min-w-0 flex-1 truncate text-lg font-semibold text-[var(--ui-text)]">{fullName(team)}</span>
+              {innings ? (
+                <span className="shrink-0 text-right">
+                  <span className="block text-2xl font-bold tabular-nums leading-none text-[var(--ui-text)]">
+                    {innings.runs || 0}/{innings.wickets ?? 0}
+                  </span>
+                  {overs ? <span className="block text-sm text-[var(--ui-text-muted)]">{overs} overs</span> : null}
+                </span>
+              ) : (
+                <span className="shrink-0 text-sm text-[var(--ui-text-muted)]">Yet to bat</span>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+      <Link to={`/match/${match._id}`} className="ui-button ui-button--primary ui-button--block mt-4">
+        <span className="ui-button__label">Follow live</span>
+      </Link>
+    </li>
+  );
+}
+
+function DateBlock({ value }) {
+  const date = new Date(value || "");
+  if (Number.isNaN(date.getTime())) {
+    return <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-[var(--ui-bg)] text-sm text-[var(--ui-text-muted)]">TBC</span>;
+  }
+  return (
+    <span className="flex h-14 w-14 shrink-0 flex-col items-center justify-center rounded-xl bg-[var(--ui-bg)] leading-tight">
+      <span className="text-xl font-bold text-[var(--ui-text)]">{date.getDate()}</span>
+      <span className="text-sm text-[var(--ui-text-muted)]">{date.toLocaleDateString(undefined, { month: "short" })}</span>
+    </span>
+  );
+}
+
+function NextRow({ match }) {
+  const [a, b] = match.teams || [];
+  const date = new Date(match.startAt || "");
+  const when = Number.isNaN(date.getTime()) ? "" : date.toLocaleString(undefined, { weekday: "short", hour: "numeric", minute: "2-digit" });
+  return (
+    <li>
+      <Link to={`/match/${match._id}`} className="flex items-center gap-3 py-3">
+        <DateBlock value={match.startAt} />
+        <span className="min-w-0 flex-1">
+          <span className="block truncate text-base font-semibold text-[var(--ui-text)]">
+            {fullName(a)} v {fullName(b)}
+          </span>
+          <span className="block truncate text-sm text-[var(--ui-text-muted)]">{[when, tournamentName(match), match.venue].filter(Boolean).join(" · ")}</span>
+        </span>
+      </Link>
+    </li>
+  );
+}
+
+function ResultRow({ match }) {
+  const [a, b] = match.teams || [];
+  return (
+    <li>
+      <Link to={`/match/${match._id}`} className="block py-3">
+        <span className="block truncate text-base font-semibold text-[var(--ui-text)]">
+          {fullName(a)} v {fullName(b)}
+        </span>
+        {match.result?.description ? <span className="block text-base text-[var(--ui-primary)]">{match.result.description}</span> : null}
+        <span className="block truncate text-sm text-[var(--ui-text-muted)]">
+          {[tournamentName(match), match.source === "manual" ? "Scorecard only" : ""].filter(Boolean).join(" · ")}
+        </span>
+      </Link>
     </li>
   );
 }
@@ -146,9 +179,7 @@ function CommunityPreview() {
             <li key={post._id}>
               <Link to={`/community/post/${post._id}`} className="block py-3">
                 <span className="block text-base font-semibold text-[var(--ui-text)]">{text.length > 90 ? `${text.slice(0, 90)}…` : text || "Photo"}</span>
-                <span className="block text-sm text-[var(--ui-text-muted)]">
-                  {[authorName, timeAgo(post.createdAt)].filter(Boolean).join(" · ")}
-                </span>
+                <span className="block text-sm text-[var(--ui-text-muted)]">{[authorName, timeAgo(post.createdAt)].filter(Boolean).join(" · ")}</span>
               </Link>
             </li>
           );
@@ -161,86 +192,106 @@ function CommunityPreview() {
   );
 }
 
+function Section({ id, title, children, more = null }) {
+  return (
+    <section aria-labelledby={id}>
+      <h2 id={id} className="mb-2 text-xl font-bold text-[var(--ui-text)]">
+        {title}
+      </h2>
+      {children}
+      {more}
+    </section>
+  );
+}
+
+const moreLink = (to, label) => (
+  <Link to={to} className="mt-1 inline-flex min-h-[48px] items-center text-base font-semibold text-[var(--ui-primary)] underline underline-offset-4">
+    {label}
+  </Link>
+);
+
 export default function SimpleHome({ matches = [], loading = false, tournaments = [], user = null }) {
-  const [filter, setFilter] = useState(ALL);
-  const strip = useMemo(() => stripMatches(matches), [matches]);
-
-  // One chip per tournament that has a match in the strip, with its count.
-  const chips = useMemo(() => {
-    const byKey = new Map();
-    for (const match of strip) {
-      const t = tournamentOf(match);
-      if (!t.key) continue;
-      const entry = byKey.get(t.key) || { key: t.key, name: t.name, count: 0 };
-      entry.count += 1;
-      byKey.set(t.key, entry);
-    }
-    return [...byKey.values()];
-  }, [strip]);
-
-  const active = filter !== ALL && chips.some((chip) => chip.key === filter) ? filter : ALL;
-  const shown = active === ALL ? strip : strip.filter((match) => tournamentOf(match).key === active);
+  const { live, next, results } = useMemo(() => homeSections(matches), [matches]);
+  const summary = [
+    live.length ? `${live.length} live now` : "",
+    next.length ? `${next.length} coming up` : "",
+    results.length ? `${results.length} results` : "",
+  ].filter(Boolean);
 
   return (
     <div className="min-h-screen bg-[var(--ui-bg)] text-[var(--ui-text)]">
-      <div className="mx-auto max-w-5xl space-y-5 px-4 py-4">
-        <h1 className="sr-only">Local cricket live scores</h1>
+      <div className="mx-auto max-w-3xl space-y-6 px-4 py-4">
+        <section aria-labelledby="home-hero" className="rounded-2xl bg-[#0a0e14] p-5 text-white">
+          <h1 id="home-hero" className="text-2xl font-bold">
+            Local cricket, live
+          </h1>
+          <p className="mt-1 text-base text-slate-300">
+            {loading && matches.length === 0
+              ? "Loading matches…"
+              : summary.length
+                ? summary.join(" · ")
+                : "Clubs, schools and colleges score their matches here, ball by ball."}
+          </p>
+          <Link to={user ? "/organization" : "/register"} className="ui-button ui-button--primary ui-button--block mt-4">
+            <span className="ui-button__label">{user ? "Open My club" : "Score your match free"}</span>
+          </Link>
+        </section>
 
-        {chips.length > 0 ? (
-          <div role="group" aria-label="Tournaments" className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
-            {[{ key: ALL, name: "All", count: strip.length }, ...chips].map((chip) => (
-              <button
-                key={chip.key}
-                type="button"
-                aria-pressed={chip.key === active}
-                onClick={() => setFilter(chip.key)}
-                className={`min-h-[48px] max-w-[16rem] shrink-0 truncate rounded-full border px-4 text-base font-semibold ${
-                  chip.key === active
-                    ? "border-transparent bg-[var(--ui-primary)] text-[var(--ui-on-primary)]"
-                    : "border-[var(--ui-border)] bg-[var(--ui-surface)] text-[var(--ui-text)]"
-                }`}
-              >
-                {chip.name} ({chip.count})
-              </button>
-            ))}
-          </div>
-        ) : null}
-
-        <section aria-label="Matches">
-          {loading && strip.length === 0 ? (
-            <p className="text-base text-[var(--ui-text-muted)]">Loading matches…</p>
-          ) : shown.length === 0 ? (
-            <p className="ui-card text-base">No live or upcoming matches right now.</p>
-          ) : (
-            <ul className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2">
-              {shown.map((match) => (
-                <ScoreCard key={match._id} match={match} />
+        {live.length > 0 ? (
+          <Section id="home-live" title="Live now">
+            <ul className="space-y-3">
+              {live.map((match) => (
+                <LiveCard key={match._id} match={match} />
               ))}
             </ul>
-          )}
-          <Link to="/live" className="mt-1 inline-flex min-h-[48px] items-center text-base font-semibold text-[var(--ui-primary)] underline underline-offset-4">
-            All matches
-          </Link>
-        </section>
+          </Section>
+        ) : null}
 
-        <section aria-labelledby="home-score" className="ui-card">
-          <h2 id="home-score" className="ui-card__title">
-            {user ? "Score your match" : "Score your match free"}
-          </h2>
-          <p>Ball by ball on your phone. The scorecard, points table and player records fill themselves.</p>
-          <Link to={user ? "/organization" : "/register"} className="ui-button ui-button--primary ui-button--block mt-3">
-            <span className="ui-button__label">{user ? "Open My club" : "Join free"}</span>
-          </Link>
-        </section>
+        {next.length > 0 ? (
+          <Section id="home-next" title="Coming up" more={moreLink("/live", "All matches")}>
+            <ul className="ui-card divide-y divide-[var(--ui-divider)] !py-0">
+              {next.slice(0, SHOWN).map((match) => (
+                <NextRow key={match._id} match={match} />
+              ))}
+            </ul>
+          </Section>
+        ) : null}
+
+        {results.length > 0 ? (
+          <Section id="home-results" title="Latest results" more={moreLink("/live", "All results")}>
+            <ul className="ui-card divide-y divide-[var(--ui-divider)] !py-0">
+              {results.slice(0, SHOWN).map((match) => (
+                <ResultRow key={match._id} match={match} />
+              ))}
+            </ul>
+          </Section>
+        ) : null}
+
+        {!loading && matches.length === 0 ? <p className="ui-card text-base">No matches yet. Be the first club to score one.</p> : null}
+
+        <Section id="home-levels" title="Find your team">
+          <ul className="grid grid-cols-2 gap-3">
+            {LEVEL_TILES.map((tile) => (
+              <li key={tile.value}>
+                <Link
+                  to={`/teams?orgType=${tile.value}`}
+                  className="flex min-h-[64px] items-center gap-2 rounded-2xl border border-[var(--ui-border)] bg-[var(--ui-surface)] px-3 text-base font-semibold text-[var(--ui-text)]"
+                >
+                  <span aria-hidden="true" className="text-xl">
+                    {tile.icon}
+                  </span>
+                  {tile.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Section>
 
         <GlobalSearch />
 
         {tournaments.length > 0 ? (
-          <section aria-labelledby="home-tournaments" className="ui-card">
-            <h2 id="home-tournaments" className="ui-card__title">
-              Tournaments
-            </h2>
-            <ul className="divide-y divide-[var(--ui-divider)]">
+          <Section id="home-tournaments" title="Tournaments" more={moreLink("/tournaments", "All tournaments")}>
+            <ul className="ui-card divide-y divide-[var(--ui-divider)] !py-0">
               {tournaments.slice(0, 5).map((t) => (
                 <li key={t._id}>
                   <Link to={`/series/${t.slug || t._id}`} className="flex min-h-[56px] items-center justify-between gap-3 text-base font-semibold text-[var(--ui-text)]">
@@ -250,10 +301,7 @@ export default function SimpleHome({ matches = [], loading = false, tournaments 
                 </li>
               ))}
             </ul>
-            <Link to="/tournaments" className="mt-1 inline-flex min-h-[48px] items-center text-base font-semibold text-[var(--ui-primary)] underline underline-offset-4">
-              All tournaments
-            </Link>
-          </section>
+          </Section>
         ) : null}
 
         {/* Ads stay below the fold and away from scoring (AdSlot decides). */}
@@ -261,12 +309,9 @@ export default function SimpleHome({ matches = [], loading = false, tournaments 
 
         <CommunityPreview />
 
-        <section aria-labelledby="home-stories">
-          <h2 id="home-stories" className="mb-2 text-xl font-bold">
-            Stories
-          </h2>
+        <Section id="home-stories" title="Stories">
           <BlogGallery category="General" />
-        </section>
+        </Section>
       </div>
     </div>
   );

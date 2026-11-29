@@ -14,7 +14,7 @@ Groups: **Added** (new), **Changed** (behaviour changed), **Fixed** (bug), **Sec
 - Sign-in and password pages, the account, `/my-players`, `/dashboard`, everything under `/organization`, `/community/new` and the OBS overlay get `<meta name="robots" content="noindex">` and no canonical, both in the HTML the server sends (`dist/noindex.html`, routed by `serve.json`) and in the app, so search engines leave private pages out (T5.2)
 
 ### Changed
-- The public Home on a phone (simple UI) opens with tournament chips and a side-scrolling score strip (live, latest results, next), each card linking to the match and the points table; paper scorecards say "Scorecard only". Then one big "Join free" / "Open My club" button, tournaments, the latest Community posts and stories (T8.4) ([#118](https://github.com/Abid-Tanoli/Cric-All/pull/118))
+- The public Home on a phone (simple UI) is CricAll's own: one dark hero ("Local cricket, live", a one-line summary, one big "Score your match free" / "Open My club" button), then Live now as full-width cards with full team names, a big score and "Follow live", Coming up with a date block, Latest results (paper scorecards say "Scorecard only"), "Find your team" tiles for local clubs, schools, colleges, universities and companies, tournaments, the latest Community posts and stories (T8.4) ([#118](https://github.com/Abid-Tanoli/Cric-All/pull/118))
 
 ### Fixed
 - `/news` (CricAll's own stories) and `/cricket-news` (curated headlines) have their own titles and descriptions instead of sharing the Blogs page's (T5.2)
