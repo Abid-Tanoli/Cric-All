@@ -6,6 +6,8 @@ import Loader from "../components/cricapi/Loader";
 import ErrorState from "../components/cricapi/ErrorState";
 import { orgTypeFromSearchParams } from "../components/OrgTypeFilter";
 import LevelFilter from "../components/LevelFilter";
+import AgeFilter from "../components/AgeFilter";
+import { activeAgeGroup } from "../utils/ageGroups";
 import { useCricketProviderStatus, isProviderConfigured } from "../hooks/useCricketProviderStatus";
 import { buildTournamentAwards } from "../utils/tournamentAwards";
 
@@ -45,6 +47,8 @@ const normalizeLocalItem = (item, source) => ({
 export default function SeriesList() {
   const [searchParams] = useSearchParams();
   const orgType = orgTypeFromSearchParams(searchParams);
+  // T8.3: tournaments by their teams' or matches' age group, events by their own.
+  const ageGroup = activeAgeGroup(searchParams);
   // Without a configured provider the external block can only be empty or show
   // an error, so it is neither requested nor rendered.
   const showProvider = isProviderConfigured(useCricketProviderStatus());
@@ -80,12 +84,13 @@ export default function SeriesList() {
   const loadLocal = useCallback(async () => {
     setLocalLoading(true);
     setLocalError(null);
+    const ageParams = ageGroup ? { ageGroup } : {};
     // Events and tournaments are separate collections. Loading tournaments
     // only when /events happened to be empty meant every tournament vanished
     // from /series as soon as the site had one event. Fetch both and merge.
     const [eventsResult, tournamentsResult] = await Promise.allSettled([
-      api.get("/events", { params: { limit: 100 }, timeout: 8000 }),
-      api.get("/tournaments", { params: { limit: 100, ...(orgType ? { orgType } : {}) }, timeout: 8000 }),
+      api.get("/events", { params: { limit: 100, ...ageParams }, timeout: 8000 }),
+      api.get("/tournaments", { params: { limit: 100, ...(orgType ? { orgType } : {}), ...ageParams }, timeout: 8000 }),
     ]);
 
     const eventsData = eventsResult.status === "fulfilled"
@@ -113,7 +118,7 @@ export default function SeriesList() {
       setLocalError(error?.response?.data?.message || error?.message || "Failed to load local events.");
     }
     setLocalLoading(false);
-  }, [orgType]);
+  }, [orgType, ageGroup]);
 
   const loadData = useCallback(() => {
     if (showProvider) loadProvider();
@@ -178,8 +183,9 @@ export default function SeriesList() {
             placeholder="Search by name..."
             className="w-full rounded-xl border border-cric-border bg-cric-bg px-4 py-3 text-sm font-bold text-cric-text outline-none focus:border-blue-500"
           />
-          <div className="mt-3 max-w-xs">
+          <div className="mt-3 max-w-xs space-y-2">
             <LevelFilter />
+            <AgeFilter />
           </div>
         </section>
 

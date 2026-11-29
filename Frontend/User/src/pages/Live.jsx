@@ -9,7 +9,7 @@ import { initSocket } from "../services/socket";
 import LiveMatchesSection from "../components/cricapi/LiveMatchesSection";
 import LoadingWithTimeout from "../components/LoadingWithTimeout";
 import { getTeamById, teamOfInnings } from "../utils/matchHelpers";
-import { ageGroupFromSearchParams } from "../utils/ageGroups";
+import { activeAgeGroup } from "../utils/ageGroups";
 import { isFeatureEnabled } from "../config/features";
 import SimpleMatches from "./live/SimpleMatches";
 
@@ -39,7 +39,7 @@ export default function Live() {
   // T8.7 / T8.3: the phone layout groups matches by tournament and adds the age
   // chips. VITE_SIMPLE_UI=false keeps the page below exactly as it was.
   const simple = isFeatureEnabled("simpleUi");
-  const ageGroup = simple ? ageGroupFromSearchParams(searchParams) : "";
+  const ageGroup = activeAgeGroup(searchParams);
 
   const loadMatches = useCallback(async () => {
     try {

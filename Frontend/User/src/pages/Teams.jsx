@@ -5,6 +5,8 @@ import LoadingWithTimeout from "../components/LoadingWithTimeout";
 import LocationFilters, { locationQueryFromSearchParams } from "../components/LocationFilters";
 import { orgTypeFromSearchParams } from "../components/OrgTypeFilter";
 import LevelFilter from "../components/LevelFilter";
+import AgeFilter from "../components/AgeFilter";
+import { activeAgeGroup } from "../utils/ageGroups";
 import { normalizeOrgType, orgTypeIcon, orgTypeLabel, teamRoleLabel, verificationBadge } from "../../../Shared/orgTypes.js";
 
 const ICONS = {
@@ -22,13 +24,15 @@ export default function Teams() {
   const [searchTerm, setSearchTerm] = useState("");
   const [searchParams] = useSearchParams();
   const activeOrgType = orgTypeFromSearchParams(searchParams) || "all";
+  // T8.3: the age chips (simple UI) filter by the team's own age group.
+  const ageGroup = activeAgeGroup(searchParams);
   const locationQuery = locationQueryFromSearchParams(searchParams);
   const locationKey = JSON.stringify(locationQuery);
 
   useEffect(() => {
     fetchTeams();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [activeCategory, activeOrgType, searchTerm, locationKey]);
+  }, [activeCategory, activeOrgType, ageGroup, searchTerm, locationKey]);
 
   // Options are derived from the teams actually loaded, so the filter always
   // reflects real organization types instead of a hardcoded enum. "all" is the
@@ -56,6 +60,7 @@ export default function Teams() {
       };
       if (activeCategory !== "all") params.category = activeCategory;
       if (activeOrgType !== "all") params.orgType = activeOrgType;
+      if (ageGroup) params.ageGroup = ageGroup;
       if (searchTerm.trim()) params.search = searchTerm.trim();
       Object.assign(params, locationQuery);
 
@@ -130,8 +135,9 @@ export default function Teams() {
               </button>
             ))}
           </div>
-          <div className="mb-4 max-w-sm">
+          <div className="mb-4 max-w-sm space-y-2">
             <LevelFilter ariaLabel="Filter by organization type" options={orgTypeOptions} />
+            <AgeFilter />
           </div>
           <input
             type="text"

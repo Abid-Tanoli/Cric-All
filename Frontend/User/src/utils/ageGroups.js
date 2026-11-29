@@ -1,3 +1,5 @@
+import { isFeatureEnabled } from "../config/features";
+
 // T8.3 / docs/product/10-LOCAL-BROWSE.md §2: the age row that sits under the
 // level chips on Matches. Same values as Match.ageGroup and Team.ageGroup, so
 // `?ageGroup=U-15` is both the shareable URL and the /matches API filter.
@@ -19,4 +21,13 @@ export function ageGroupFromSearchParams(searchParams) {
   if (!raw || raw.toLowerCase() === "all") return "";
   const values = raw.split(",").map((value) => value.trim()).filter((value) => VALUES.includes(value));
   return [...new Set(values)].join(",");
+}
+
+/**
+ * The age filter a list page should send to the API. Empty while the simple UI
+ * is off: the age chips are not shown then, so a stray `?ageGroup=` in an old
+ * link must not filter the page invisibly.
+ */
+export function activeAgeGroup(searchParams) {
+  return isFeatureEnabled("simpleUi") ? ageGroupFromSearchParams(searchParams) : "";
 }
