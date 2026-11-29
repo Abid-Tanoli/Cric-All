@@ -96,7 +96,10 @@ function ScoreCard({ match }) {
               );
             })}
           </ul>
-          {match.result?.description ? <p className="text-sm font-semibold text-[var(--ui-primary)]">{match.result.description}</p> : null}
+          {/* Only a finished match has a result line; a live one may carry a stale draft. */}
+          {(match.status === "completed" || match.status === "abandoned") && match.result?.description ? (
+            <p className="text-sm font-semibold text-[var(--ui-primary)]">{match.result.description}</p>
+          ) : null}
         </Link>
         {tournament.id ? (
           <div className="flex items-center justify-between gap-2 border-t border-[var(--ui-divider)] px-4">

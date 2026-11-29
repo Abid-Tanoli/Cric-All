@@ -28,6 +28,7 @@ const matches = [
     tournament: opl,
     teams: [team("e", "Baldia Zalmi", "BAL"), team("f", "Khan Associates", "KHA")],
     innings: [{ team: { _id: "f" }, runs: 98, wickets: 4, balls: 75 }],
+    result: { description: "stale draft result" },
   },
   {
     _id: "done",
@@ -73,6 +74,7 @@ describe("Simple Home", () => {
     expect(live).toHaveTextContent("Live");
     expect(live).toHaveTextContent("Match 3 • KMC Ground");
     expect(live).toHaveTextContent("(12.3)98/4");
+    expect(live).not.toHaveTextContent("stale draft result");
     expect([...live.querySelectorAll("a")].map((a) => [a.textContent.includes("BAL") ? "match" : a.textContent, a.getAttribute("href")])).toEqual([
       ["match", "/match/live"],
       ["Table", "/series/t-opl/table"],
