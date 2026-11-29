@@ -3,7 +3,8 @@ import { Link, useSearchParams } from "react-router-dom";
 import PlayerCard, { playerRoleOf } from "../components/PlayerCard";
 import { api } from "../services/api";
 import LocationFilters, { locationQueryFromSearchParams } from "../components/LocationFilters";
-import OrgTypeFilter, { orgTypeFromSearchParams } from "../components/OrgTypeFilter";
+import { orgTypeFromSearchParams } from "../components/OrgTypeFilter";
+import LevelFilter from "../components/LevelFilter";
 
 // The API returns at most 100 players a page. Search and the role filter run on
 // the loaded list, so the directory loads every page (B11: with 126 players,
@@ -142,7 +143,7 @@ export default function Players() {
 
       <div className="max-w-7xl mx-auto px-4 pt-6">
         <div className="grid gap-3 sm:grid-cols-2">
-          <OrgTypeFilter />
+          <LevelFilter />
           <LocationFilters />
         </div>
       </div>

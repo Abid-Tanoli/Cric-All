@@ -1,5 +1,5 @@
 import React from "react";
-import { describe, it, expect, vi, beforeEach } from "vitest";
+import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { Provider } from "react-redux";
@@ -40,6 +40,11 @@ beforeEach(() => {
 });
 
 describe("Home sidebar copy", () => {
+  // These cases cover the classic Home. With the simple UI the phone Home is
+  // SimpleHome (SimpleHome.test.jsx), so pin the classic layout here.
+  beforeEach(() => vi.stubEnv("VITE_SIMPLE_UI", "false"));
+  afterEach(() => vi.unstubAllEnvs());
+
   it("shows no hardcoded trending tags", async () => {
     const { container } = await renderHome();
     expect(screen.queryByText("Trending")).not.toBeInTheDocument();

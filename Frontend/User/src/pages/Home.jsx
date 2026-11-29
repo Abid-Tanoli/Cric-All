@@ -14,6 +14,7 @@ import { useCricketProviderStatus, isProviderConfigured } from "../hooks/useCric
 import { teamShortName } from "../utils/teamDisplay";
 import { inningsOfTeam } from "../utils/matchHelpers";
 import AdSlot from "../components/ads/AdSlot";
+import SimpleHome from "./home/SimpleHome";
 
 const statusBadge = (match) => {
   const s = match.status;
@@ -175,6 +176,12 @@ export function Home() {
       </div>
     </div>
   );
+
+  // T8.4 (docs/product/10-LOCAL-BROWSE.md §3.1): with the simple UI a phone gets
+  // the Cricinfo-style Home. Same data and live refresh as below.
+  if (featureFlags().simpleUi) {
+    return <SimpleHome matches={matches} loading={matchesLoading} tournaments={topSeries} user={authUser} />;
+  }
 
   return (
     <div className="min-h-screen bg-cric-bg text-cric-text font-sans">
