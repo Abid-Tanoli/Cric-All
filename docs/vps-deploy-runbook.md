@@ -1,23 +1,119 @@
-# VPS deploy sync runbook (ports + Mongo config)
+# VPS deploy runbook
 
-This runbook migrates a production VPS that currently carries **local edits** to
-these files:
+Production runs from `~/cric-all`, a git checkout in the deploy user's home
+directory on the VPS, with Docker Compose and the `local-mongo` profile.
 
-- `docker-compose.yml`: host ports `5050:5000`, `3300:3000`, `3301:3001`, a
-  loopback-only Mongo port, and hardcoded `MONGO_INITDB_ROOT_*` values.
-- `Backend/src/scripts/backupDb.js`: `docker exec ... mongodump --uri <full URL>`
-  instead of `--db <name>`.
-
-After this migration those edits live in the repository, so the next
-`git pull` is a clean fast-forward instead of a conflict.
+- **Every deploy:** follow [Routine deploy](#routine-deploy) below. It is the
+  procedure the owner uses (also in `docs/product/HANDOFF.md` §3).
+- **Sections 0–7 and 9** are the longer one-time procedure for syncing a VPS
+  whose `docker-compose.yml` and `Backend/src/scripts/backupDb.js` carry local
+  edits (host ports, Mongo config), and for checking a fresh setup. They are
+  not the per-deploy steps.
+- **Sections 6.1, 8 and 10** are reference: uploads, email, off-site backups.
 
 > **Secret handling:** never paste a real password into a command line, this
 > document, a commit, a chat, or a ticket. Type passwords only into an editor or
 > a hidden prompt. The placeholders here are not real values.
 
+## Routine deploy
+
+Rules:
+
+- Back up before every deploy (steps 1–2).
+- No deploy on a Sunday or on a match day.
+- **Paste one line at a time.** If several lines are pasted together, `sudo`
+  takes the next line as input to its password prompt and that line never runs.
+
+Run these on the VPS over SSH, logged in as the deploy user. This routine is for
+releases that need no `.env`, migration or other server change; the PR or the
+handoff says when one does.
+
+1. Start the database backup. The command returns when the backup has finished:
+
+   ```bash
+   sudo systemctl start cricall-backup.service
+   ```
+
+2. Check it worked. The output must contain `Backup written`; do not continue
+   without it:
+
+   ```bash
+   sudo journalctl --no-pager -u cricall-backup.service -n 3
+   ```
+
+3. Go to the checkout:
+
+   ```bash
+   cd ~/cric-all
+   ```
+
+4. Note the commit that is live now. It is the rollback point:
+
+   ```bash
+   git log --oneline -1
+   ```
+
+5. Pull `master`. The VPS checkout keeps local edits, so put them aside, pull,
+   and put them back. One command at a time:
+
+   ```bash
+   git stash
+   ```
+
+   ```bash
+   git pull origin master
+   ```
+
+   ```bash
+   git stash pop
+   ```
+
+   - If `git stash` printed `No local changes to save`, skip `git stash pop`;
+     it would apply an older stash instead.
+   - If `git stash pop` reports a conflict, stop and sort it out before
+     building. The stash entry is kept until it applies cleanly.
+
+6. Check that the checkout is now at the newest `master` commit:
+
+   ```bash
+   git log --oneline -1
+   ```
+
+7. Rebuild and start only the services that changed in this release (any of
+   `backend`, `user-frontend`, `admin-frontend`; `mongodb` does not need to be
+   named). For example:
+
+   ```bash
+   docker compose --profile local-mongo up -d --build backend user-frontend
+   ```
+
+8. Check every container is up:
+
+   ```bash
+   docker compose ps
+   ```
+
+9. Check the backend started. Expect `CricAll API running on port 5000` and
+   `MongoDB connected`:
+
+   ```bash
+   docker compose logs --tail=40 backend | grep -v MONGOOSE
+   ```
+
+Then check the live site (`docs/product/HANDOFF.md` §4 lists the current checks).
+
+**If the release is broken:** write down what failed, then go back to the commit
+from step 4 with `git checkout <commit>` and run step 7 again with the same
+services. That leaves the checkout on a detached commit, so run
+`git checkout master` before the next deploy. The lasting fix is a revert PR on
+GitHub; never force-push `master`.
+
 ## 0. Assumptions
 
-- The repository is at `/opt/cricall`; adjust every path to the real checkout.
+- The repository is at `~/cric-all`, in the deploy user's home directory. `~`
+  means that user's home: after `sudo -i` or `su -` it means `/root`, so as root
+  use the checkout's full path instead (as the deploy user, `echo ~/cric-all`
+  prints it).
 - Docker Compose is v2 (`docker compose`, not `docker-compose`).
 - The live database is the local `cricall-mongo` container using the
   `local-mongo` profile. An Atlas-only host can skip the Mongo-specific steps
@@ -32,7 +128,7 @@ database archive. The copies of `.env` contain secrets, so keep the directory
 mode `700` and files `600`.
 
 ```bash
-cd /opt/cricall
+cd ~/cric-all
 STAMP="$(date -u +%Y%m%dT%H%M%SZ)"
 BACKUP_HOME="$HOME/cricall-pre-sync-$STAMP"
 mkdir -p "$BACKUP_HOME"
@@ -50,7 +146,7 @@ Run a database backup with the current (pre-sync) script. It reads the Mongo URL
 from `Backend/.env`, so no password is typed into the shell:
 
 ```bash
-cd /opt/cricall/Backend
+cd ~/cric-all/Backend
 npm run db:backup
 ls -lh backups/backup-*.archive.gz | tail -n 3
 ```
@@ -59,7 +155,7 @@ Do not continue unless the newest archive exists and has a plausible size.
 
 ## 2. Add the new root `.env` variables **before** touching git
 
-Edit `/opt/cricall/.env` with the server's editor (for example `nano .env`);
+Edit `~/cric-all/.env` with the server's editor (for example `nano .env`);
 do not use a shell command that embeds the secret. Add:
 
 ```dotenv
@@ -95,7 +191,7 @@ Stash only the two files the pull replaces. Do not blindly discard unrelated
 local changes.
 
 ```bash
-cd /opt/cricall
+cd ~/cric-all
 git stash push -m "pre-sync-vps-local-deploy-edits" -- \
   docker-compose.yml Backend/src/scripts/backupDb.js
 git status --short
@@ -109,7 +205,7 @@ stop and decide about them explicitly.
 ## 4. Fast-forward only
 
 ```bash
-cd /opt/cricall
+cd ~/cric-all
 git pull --ff-only origin master
 ```
 
@@ -122,7 +218,7 @@ server state.
 Render the model to a private temporary file so credentials are not echoed:
 
 ```bash
-cd /opt/cricall
+cd ~/cric-all
 docker compose --profile local-mongo config > /tmp/cricall-compose.resolved.yml
 chmod 600 /tmp/cricall-compose.resolved.yml
 ```
@@ -169,7 +265,7 @@ docker compose config >/dev/null && echo "compose config OK without local-mongo"
 ## 6. Rebuild and start
 
 ```bash
-cd /opt/cricall
+cd ~/cric-all
 docker compose --profile local-mongo up -d --build
 docker compose --profile local-mongo ps
 ```
@@ -218,7 +314,7 @@ log lines containing credentials into tickets.
 ### Backup
 
 ```bash
-cd /opt/cricall/Backend
+cd ~/cric-all/Backend
 npm run db:backup
 ls -lh backups/backup-*.archive.gz | tail -n 3
 ```
@@ -237,7 +333,7 @@ rename its namespaces to a throwaway database. Adjust the source database name
 (`cric-all` below) if the backup uses a different one.
 
 ```bash
-cd /opt/cricall/Backend
+cd ~/cric-all/Backend
 ARCHIVE="$(ls -1t backups/backup-*.archive.gz | head -n 1)"
 echo "Using archive: $ARCHIVE"
 
@@ -445,7 +541,8 @@ rclone version          # should print a version line
 
 (On Debian/Ubuntu `apt install rclone` also works, but the version may be older;
 either is fine. Commands in this section that write to system paths need `root`,
-so prefix them with `su -` or your usual admin method.)
+so prefix them with `su -` or your usual admin method. As root, `~/cric-all`
+does not point at the checkout; use its full path, see section 0.)
 
 ### 10.2 Create the remote (the account setup — yours to do)
 
@@ -527,7 +624,7 @@ OFFSITE_UPLOADS_MAX_MB=2048
   not an error.
 
 ```bash
-chmod 600 /opt/cricall/Backend/.env    # adjust the path
+chmod 600 ~/cric-all/Backend/.env
 ```
 
 This is on the host, not in Compose, so the backend containers do not need a
@@ -536,14 +633,14 @@ rebuild or restart.
 ### 10.6 Test with a manual run
 
 ```bash
-cd /opt/cricall/Backend
+cd ~/cric-all/Backend
 node src/scripts/backupDb.js; echo "exit=$?"
 ```
 
 Expected lines (paths and sizes differ):
 
 ```
-Backup written: /opt/cricall/Backend/backups/backup-cric-all-....archive.gz (12.34 MB)
+Backup written: <deploy-user-home>/cric-all/Backend/backups/backup-cric-all-....archive.gz (12.34 MB)
 [offsite] uploaded backup-cric-all-....archive.gz.enc to cricall-offsite:cricall-backups
 [offsite] remote retention: removed backup-*.enc objects older than 30 day(s)
 exit=0
@@ -570,9 +667,17 @@ intact.
 Weekly images job (optional, same switch):
 
 ```bash
-cd /opt/cricall/Backend
+cd ~/cric-all/Backend
 node src/scripts/backupUploads.js; echo "exit=$?"
 cp backup/cricall-backup-uploads.service backup/cricall-backup-uploads.timer /etc/systemd/system/
+```
+
+Edit `/etc/systemd/system/cricall-backup-uploads.service`: replace
+`<deploy-user-home>` in `WorkingDirectory` and `ExecStart` with the deploy
+user's home directory (systemd does not expand `~`; see
+`Backend/backup/README.md`). Then:
+
+```bash
 systemctl daemon-reload
 systemctl enable --now cricall-backup-uploads.timer
 systemctl list-timers | grep cricall
@@ -615,7 +720,7 @@ reach the database, and the restore runs `mongorestore` inside the
 Atlas and have no container, run the same `mongorestore` command on the host).
 
 ```bash
-cd /opt/cricall/Backend
+cd ~/cric-all/Backend
 
 # 1. See what is available remotely
 node src/scripts/restoreFromOffsite.js list
@@ -636,13 +741,13 @@ node src/scripts/restoreFromOffsite.js verify --db cric-all-restore-temp
 #    node src/scripts/restoreFromOffsite.js verify --db cric-all
 
 # 5. Only now the real restore. Stop the backend first so nothing writes mid-restore.
-cd /opt/cricall && docker compose stop backend && cd Backend
+cd ~/cric-all && docker compose stop backend && cd Backend
 node src/scripts/restoreFromOffsite.js restore \
   --archive restore-from-offsite/backup-cric-all-2026-11-23T02-15-00-000Z.archive.gz \
   --target-db cric-all --confirm
 
 # 6. Bring the app back and verify
-cd /opt/cricall && docker compose start backend
+cd ~/cric-all && docker compose start backend
 cd Backend && node src/scripts/restoreFromOffsite.js verify --db cric-all
 ```
 

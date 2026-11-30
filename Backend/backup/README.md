@@ -19,32 +19,66 @@ and are ignored by git. Retention is a **window in days**, configured with
 newest archive is always kept, even if it is older than the window. The output
 dir is configurable via `BACKUP_DIR`.
 
-Run once:
+## Run a backup on the production VPS
+
+On the VPS the repo is checked out at `~/cric-all`, in the deploy user's home.
+Production runs the script through the systemd unit, and every deploy starts
+with it (`docs/vps-deploy-runbook.md`, "Routine deploy"). Paste one line at a
+time; with several lines pasted together `sudo` swallows the next one:
 
 ```bash
-cd Backend
+sudo systemctl start cricall-backup.service
+```
+
+```bash
+sudo journalctl --no-pager -u cricall-backup.service -n 3
+```
+
+The first command returns when the backup has finished. The journal must show
+`Backup written`; the archive is in `~/cric-all/Backend/backups/`.
+
+> Never paste passwords, a `git diff` of an `.env` file, or the Mongo URL into a
+> chat or ticket. If one leaks, rotate the credential.
+
+Run once by hand from a checkout:
+
+```bash
+cd ~/cric-all/Backend        # on the VPS; locally, your own checkout's Backend
 npm run db:backup            # or: node src/scripts/backupDb.js
 node src/scripts/backupDb.js --print-instructions   # prints scheduling help
 ```
 
 ## Schedule it on the VPS (runs once per 24h)
 
+Production uses the systemd timer (Option B). Cron is an alternative.
+
 ### Option A — cron
+
+In the deploy user's crontab (cron sets `$HOME` to that user's home, so the
+path is `~/cric-all`; the user needs Docker access):
 
 ```bash
 crontab -e
 ```
 
 ```cron
-15 2 * * * cd /opt/cricall/Backend && node src/scripts/backupDb.js >> /opt/cricall/Backend/backups/backup.log 2>&1
+15 2 * * * cd "$HOME/cric-all/Backend" && node src/scripts/backupDb.js >> "$HOME/cric-all/Backend/backups/backup.log" 2>&1
 ```
 
-Change `/opt/cricall` to wherever the repo is checked out on the VPS.
+### Option B — systemd timer (production)
 
-### Option B — systemd timer
+Copy the two provided units into `/etc/systemd/system`, then edit the copied
+`cricall-backup.service`: systemd does not expand `~`, so replace
+`<deploy-user-home>` in `WorkingDirectory` and `ExecStart` with the deploy
+user's home directory (as that user, `echo ~` prints it).
+A unit with the placeholder left in fails to run. `cricall-backup-uploads.service`
+(off-site section below) has the same placeholder.
 
-Copy the two provided units into `/etc/systemd/system` (edit `ExecStart` to the
-repo path), then:
+The copies in `/etc/systemd/system` are what runs. If they are already
+installed and working, do not copy the repo files over them without putting
+the path back in.
+
+Then:
 
 ```bash
 sudo systemctl daemon-reload

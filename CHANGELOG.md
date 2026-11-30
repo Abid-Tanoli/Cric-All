@@ -28,6 +28,7 @@ Groups: **Added** (new), **Changed** (behaviour changed), **Fixed** (bug), **Sec
 
 ### Documentation
 - Handoff for working from another PC: current state, deploy steps, checks and what is left (`docs/product/HANDOFF.md`) ([#122](https://github.com/Abid-Tanoli/Cric-All/pull/122))
+- The VPS deploy runbook, the backup guide and the backup systemd units use the real server checkout `~/cric-all` instead of `/opt/cricall`. The runbook opens with the routine deploy the owner runs: backup first and check for "Backup written", `git stash` / `git pull origin master` / `git stash pop`, rebuild only the changed services, one line at a time, no deploy on a Sunday or match day. The units carry a `<deploy-user-home>` placeholder to replace when installing them, because systemd does not expand `~`
 - Cricinfo study for local browsing (`docs/product/10-LOCAL-BROWSE.md`, new plan tasks M8), a guide for handing the 8 clubs to their owners and inviting new teams (`docs/launch/CLUB-HANDOVER.md`), and a Facebook / Instagram / X / LinkedIn launch kit with the Community plan (`docs/launch/SOCIAL-LAUNCH-KIT.md`) ([#116](https://github.com/Abid-Tanoli/Cric-All/pull/116))
 
 ## 2026-11-28

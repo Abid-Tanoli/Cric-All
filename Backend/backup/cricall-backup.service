@@ -7,8 +7,12 @@ Wants=network-online.target
 Type=oneshot
 # Point to the repo checkout that contains the script, or run via docker exec
 # against the cricall-mongo container (Docker must be available on this host).
-WorkingDirectory=/opt/cricall/Backend
-ExecStart=/usr/bin/node /opt/cricall/Backend/src/scripts/backupDb.js
+# The checkout is ~/cric-all in the deploy user's home. systemd does not expand
+# ~, so after copying this file to /etc/systemd/system replace
+# <deploy-user-home> on both lines below with that home directory's full path
+# (as the deploy user, `echo ~` prints it). See Backend/backup/README.md.
+WorkingDirectory=<deploy-user-home>/cric-all/Backend
+ExecStart=/usr/bin/node <deploy-user-home>/cric-all/Backend/src/scripts/backupDb.js
 User=root
 # Exit code 3 means the local database backup SUCCEEDED but the optional
 # off-site copy failed. The archive stays in Backend/backups; check journalctl,
