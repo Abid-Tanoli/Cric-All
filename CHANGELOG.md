@@ -10,10 +10,12 @@ Groups: **Added** (new), **Changed** (behaviour changed), **Fixed** (bug), **Sec
 ## [Unreleased]
 
 ### Added
+- The public club page (`/club/:slug`) shows the club's squad (team tabs, player photo, shirt number and role, each linking to the player), its teams' photos (tap for full screen with previous and next; the phone's Back button closes it), videos (YouTube plays in place; other links open outside) and the latest community posts of its teams. A row of shortcuts jumps to each section; a section with nothing in it is not shown, except matches and squad. The team page opens a tab from `?tab=squad` or `?tab=posts`, and its own back link is gone now that every inner page has the Back arrow
 - Shared UI kit (shadcn/ui-style, Radix + Tailwind) in Frontend/Shared/ui/shadcn on the existing --ui-* tokens, used first on the Teams list; a Back arrow on every inner page of both apps (history first, a sensible parent page when opened from a link), and the phone Back button now closes dialogs, sheets and the mobile menu. The CricAll logo is served in sharp, small retina sizes and the wide logo keeps its aspect ratio; team logos in match summaries and the overlay are no longer stretched or cropped (feat/ui-foundation)
 - Tournament format wizard for organizers: single match, best-of-N series (with a "series decided" banner), league / tri-series with a final or top-four playoffs, knockout with a seeded or random draw and an optional third-place match, and groups + knockout with an automatic group split. Live "N teams -> X matches, Y rounds" preview, rules in plain words, Urdu helper text, and the fixture list is shown before anything is created (feat/tournament-formats)
 
 ### Fixed
+- A new page opens at the top: on a phone a link tapped halfway down a page (club → team → player) used to open the next page halfway down. Back still returns to where the visitor was, and changing a filter or tab on the same page does not move it
 - App updates no longer reload open tabs by surprise. A new version installs in the background and both apps (User and Admin) show a small "A new version is ready" banner with Update and Later; only Update reloads, once. The banner waits while a match is being scored or a field is being edited, never shows on the first install, and the build version is shown in the footer (User) and sidebar (Admin) (fix/update-flow)
 - Knockout fixtures for a team count that is not 4, 8 or 16 no longer repeat round-one pairings (6 teams planned 4 first-round matches instead of 2) (feat/tournament-formats)
 

@@ -5,6 +5,7 @@ import { CommunityConfigProvider } from "./community/CommunityConfigContext";
 import Header from "./components/Header";
 import BottomNav from "./components/BottomNav";
 import PageBackBar from "./components/PageBackBar";
+import ScrollToTop from "./components/ScrollToTop";
 import Footer from "./components/Footer";
 import OfflineBanner from "./components/OfflineBanner";
 import InstallAppBanner from "./components/InstallAppBanner";
@@ -262,6 +263,7 @@ function App() {
     <ThemeProvider>
       <CommunityConfigProvider>
         <Router>
+          <ScrollToTop />
           <RouteMeta />
           <AppShell />
         </Router>
