@@ -34,12 +34,16 @@ handoff says when one does.
    sudo systemctl start cricall-backup.service
    ```
 
-2. Check it worked. The output must contain `Backup written`; do not continue
-   without it:
+2. Check it worked. The output must show a `Backup written` line; do not
+   continue without it:
 
    ```bash
-   sudo journalctl --no-pager -u cricall-backup.service -n 3
+   sudo journalctl --no-pager -u cricall-backup.service -n 10 | grep "Backup written"
    ```
+
+   Do not shorten this to `-n 3`: the off-site line and systemd's
+   "Deactivated successfully" and "Finished" lines come after
+   `Backup written`, so the last 3 lines do not include it.
 
 3. Go to the checkout:
 
@@ -53,8 +57,8 @@ handoff says when one does.
    git log --oneline -1
    ```
 
-5. Pull `master`. The VPS checkout keeps local edits, so put them aside, pull,
-   and put them back. One command at a time:
+5. Pull `master`. The VPS checkout may carry local edits (it had none on
+   30 Nov), so put them aside, pull, and put them back. One command at a time:
 
    ```bash
    git stash

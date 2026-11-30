@@ -31,11 +31,13 @@ sudo systemctl start cricall-backup.service
 ```
 
 ```bash
-sudo journalctl --no-pager -u cricall-backup.service -n 3
+sudo journalctl --no-pager -u cricall-backup.service -n 10 | grep "Backup written"
 ```
 
-The first command returns when the backup has finished. The journal must show
-`Backup written`; the archive is in `~/cric-all/Backend/backups/`.
+The first command returns when the backup has finished. The second must print
+a `Backup written` line; the archive is in `~/cric-all/Backend/backups/`. Do
+not shorten it to `-n 3`: the off-site line and systemd's "Deactivated
+successfully" and "Finished" lines come after `Backup written`.
 
 > Never paste passwords, a `git diff` of an `.env` file, or the Mongo URL into a
 > chat or ticket. If one leaks, rotate the credential.
