@@ -226,6 +226,8 @@ function squadPlayerFields(input, team, userId) {
     team: team._id,
     createdBy: userId || null,
   };
+  // A player added to a guest side (an opponent not on CricAll) is a guest too.
+  if (team.isGuest) payload.isGuest = true;
   const playingRole = input.playingRole || (PLAYING_ROLES.has(chosenRole) ? chosenRole : "");
   if (playingRole && PLAYING_ROLES.has(playingRole)) payload.playingRole = playingRole;
   if (input.battingStyle) payload.battingStyle = input.battingStyle;

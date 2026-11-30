@@ -16,8 +16,8 @@ const teams = [{ _id: "t1", name: "Alpha CC" }, { _id: "t2", name: "Bravo CC" }]
 function renderCreate() {
   const onDone = vi.fn();
   render(<MatchForm orgId={ORG_ID} teams={teams} onDone={onDone} onCancel={vi.fn()} />);
-  fireEvent.change(screen.getByLabelText("Home side *"), { target: { value: "t1" } });
-  fireEvent.change(screen.getByLabelText("Away side *"), { target: { value: "t2" } });
+  fireEvent.change(screen.getByLabelText("Your team"), { target: { value: "t1" } });
+  fireEvent.change(screen.getByLabelText("Opponent"), { target: { value: "t2" } });
   return { onDone };
 }
 

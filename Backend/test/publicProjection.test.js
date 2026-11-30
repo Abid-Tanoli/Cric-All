@@ -186,6 +186,9 @@ test("REGRESSION: a brand-new field added to the Player schema is not exposed by
     // lives on PLAYER_PUBLIC_FIELDS instead.
     "phone",
     "isPartTimeBowler",
+    // A guest side's player (an opponent not on CricAll). Public lists already
+    // leave it out through its private team; the flag itself is internal.
+    "isGuest",
   ]);
   const unaccountedFor = schemaPaths.filter(
     (p) => !PLAYER_PUBLIC_FIELDS.includes(p) && !intentionallyWithheld.has(p),

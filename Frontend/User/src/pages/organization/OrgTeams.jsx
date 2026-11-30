@@ -143,7 +143,8 @@ export default function OrgTeams({ orgId, access, onChanged }) {
     setLoading(true);
     try {
       const res = await listOrgTeamsManaged(orgId, search.trim() ? { search: search.trim() } : {});
-      setTeams(res.items || []);
+      // Guest sides (opponents not on CricAll) are not the club's own teams.
+      setTeams((res.items || []).filter((team) => !team.isGuest));
     } catch (error) {
       setErr(error.message || "Failed to load teams");
     } finally {

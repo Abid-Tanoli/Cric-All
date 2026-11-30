@@ -100,7 +100,8 @@ export default function OrgCompetitions({ orgId, access, onChanged }) {
       ]);
       setTournaments(itemsOf(tournamentResponse));
       setSeries(itemsOf(seriesResponse));
-      setTeams(itemsOf(teamResponse));
+      // Guest sides only play standalone matches.
+      setTeams(itemsOf(teamResponse).filter((team) => !team.isGuest));
     } catch (error) {
       setErr(competitionErrorMessage(error, "Could not load your competitions."));
     } finally {

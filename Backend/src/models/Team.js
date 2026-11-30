@@ -128,6 +128,11 @@ const teamSchema = new mongoose.Schema(
     // cross-tenant public catalogue. New teams are public by default; owners
     // with manage_teams and platform admins can toggle visibility.
     isPublic: { type: Boolean, default: true },
+    // A guest side: an opponent that is not on CricAll, created by a club when
+    // it schedules a match against it. Always isPublic:false, so it never shows
+    // in the team directory, search, rankings or a club page, but a match
+    // against it stays public (see matchHiddenTeamIds in publicProjection.js).
+    isGuest: { type: Boolean, default: false },
     players: [{
       type: mongoose.Schema.Types.ObjectId,
       ref: "Player"
@@ -235,6 +240,7 @@ teamSchema.index(
 );
 
 teamSchema.index({ isPublic: 1 });
+teamSchema.index({ organizationRef: 1, isGuest: 1 });
 teamSchema.index({ incubationGroup: 1 });
 teamSchema.index({ shortName: 1 });
 teamSchema.index({ organization: 1 });

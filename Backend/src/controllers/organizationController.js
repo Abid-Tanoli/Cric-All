@@ -39,6 +39,7 @@ import {
   PUBLIC_MATCH_FILTER,
   TEAM_PUBLIC_SELECT,
   hiddenTeamIds,
+  matchHiddenTeamIds,
   resolveViewerContext,
   sanitizeOrganizationPublic,
   sanitizeOrganizationsPublic,
@@ -152,7 +153,8 @@ export const listOrganizations = async (req, res) => {
     // The summary counts follow the same rule as the list: a guest is not told
     // how many hidden branches an organization keeps, only how many it shows.
     const branchQuery = (orgId) => {
-      const q = { organizationRef: orgId, isActive: true };
+      // Guest sides (opponents not on CricAll) are never a club's branches.
+      const q = { organizationRef: orgId, isActive: true, isGuest: { $ne: true } };
       if (!viewer.isPlatformAdmin) Object.assign(q, publicTeamClause());
       return q;
     };
@@ -216,7 +218,7 @@ export const getOrganization = async (req, res) => {
     // manage them. The roster is a named projection (it used to load whole
     // Player documents here) and the branches go through the shared sanitizer,
     // so this path cannot become the one place privacy flags are ignored.
-    const branchQuery = { organizationRef: org._id, isActive: true };
+    const branchQuery = { organizationRef: org._id, isActive: true, isGuest: { $ne: true } };
     if (!canSeePrivate) Object.assign(branchQuery, publicTeamClause());
     const branches = await Team.find(branchQuery)
       .select(canSeePrivate ? undefined : TEAM_PUBLIC_SELECT)
@@ -795,7 +797,7 @@ export const getOrganizationTeams = async (req, res) => {
     // public may see — published, non-fixture branches. A manager who needs the
     // hidden ones uses `GET /organizations/:id/teams/manage` instead, which is
     // what the management screen reads.
-    const query = { organizationRef: req.params.id, isActive: true };
+    const query = { organizationRef: req.params.id, isActive: true, isGuest: { $ne: true } };
     if (!canSeePrivate) Object.assign(query, publicTeamClause());
 
     const teams = await Team.find(query)
@@ -904,7 +906,7 @@ export const getPublicOrganizationBySlug = async (req, res) => {
     let topPerformers = buildTopPerformers([]);
 
     if (teamIds.length) {
-      const hidden = await hiddenTeamIds();
+      const hidden = await matchHiddenTeamIds();
       const findCards = (extra, sort, limit) =>
         Match.find(clubMatchQuery(teamIds, hidden, extra))
           .select(MATCH_CARD_SELECT)

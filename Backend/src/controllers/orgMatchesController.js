@@ -3,6 +3,7 @@ import Match from "../models/Match.js";
 import { deleteMatchData } from "../services/matchData.js";
 import Event from "../models/Event.js";
 import Team from "../models/Team.js";
+import Player from "../models/Player.js";
 import Tournament from "../models/Tournament.js";
 import Series from "../models/Series.js";
 import { recordAudit } from "../utils/audit.js";
@@ -90,6 +91,53 @@ async function assertTeamsRegisteredInTournament(orgId, tournamentId, teamIds) {
     throw error;
   }
   return teams;
+}
+
+/** Players a new guest side starts with, so its Playing XI can be picked at once. */
+export const GUEST_PLACEHOLDER_PLAYERS = 11;
+
+/**
+ * Find or create the organization's guest side for an opponent that is not on
+ * CricAll. A guest team is private (isPublic:false, isGuest:true): it never
+ * appears in the team directory, search, rankings or the club page. Re-using
+ * the same name re-uses the same guest team, so a regular opponent keeps one
+ * record. A name that matches one of the club's own teams is refused: that
+ * team should be picked instead.
+ */
+async function resolveGuestOpponent(req, guestOpponent) {
+  const name = guestOpponent.name.trim();
+  const sameName = await Team.findOne({
+    organizationRef: req.org._id,
+    name: new RegExp(`^${escapeRegex(name)}$`, "i"),
+  });
+  if (sameName && !sameName.isGuest) {
+    const error = new Error(`"${sameName.name}" is one of your teams. Pick it from the list instead.`);
+    error.code = "GUEST_NAME_IS_OWN_TEAM";
+    error.status = 409;
+    throw error;
+  }
+  if (sameName) return { team: sameName, created: false };
+
+  const team = await Team.create({
+    name,
+    shortName: guestOpponent.shortName || name.slice(0, 3).toUpperCase(),
+    organizationRef: req.org._id,
+    organization: req.org.name || "",
+    teamRole: "other",
+    isGuest: true,
+    isPublic: false,
+  });
+  const players = await Player.insertMany(
+    Array.from({ length: GUEST_PLACEHOLDER_PLAYERS }, (_, index) => ({
+      name: `Player ${index + 1}`,
+      team: team._id,
+      isGuest: true,
+      createdBy: req.user?._id || null,
+    })),
+  );
+  team.players = players.map((player) => player._id);
+  await team.save();
+  return { team, created: true };
 }
 
 /** Resolve the two teams for a fixture, honouring a tournament's guest list. */
@@ -218,9 +266,24 @@ export const listOrgMatches = async (req, res) => {
 export const createOrgMatch = async (req, res) => {
   try {
     const {
-      title, venue, matchType, startAt, teams, eventId, series, seriesMatchNumber, tournamentId, useAiCommentary,
-      totalOvers, maxBowlerOvers, ballType,
+      title, venue, matchType, startAt, eventId, series, seriesMatchNumber, tournamentId, useAiCommentary,
+      totalOvers, maxBowlerOvers, ballType, guestOpponent,
     } = req.body;
+    let teams = req.body.teams;
+    let guest = null;
+    if (guestOpponent) {
+      // Guest sides are for standalone fixtures; a tournament fixture uses the
+      // teams registered in that tournament.
+      if (tournamentId || series) {
+        return res.status(422).json({
+          message: "An opponent not on CricAll can only play a standalone match, not a tournament or series fixture.",
+          code: "GUEST_NOT_IN_COMPETITION",
+        });
+      }
+      await assertTeamsInOrg(req.org._id, teams);
+      guest = await resolveGuestOpponent(req, guestOpponent);
+      teams = [String(teams[0]), String(guest.team._id)];
+    }
     // A standalone fixture needs two teams this organization owns; a fixture
     // filed under one of the org's tournaments may instead use guest teams the
     // host registered in that tournament.
@@ -290,7 +353,11 @@ export const createOrgMatch = async (req, res) => {
       targetType: "match",
       targetId: match._id,
       targetLabel: match.title,
-      metadata: { teams: teams.map(String), eventId: eventId || null },
+      metadata: {
+        teams: teams.map(String),
+        eventId: eventId || null,
+        ...(guest ? { guestOpponent: guest.team.name, guestCreated: guest.created } : {}),
+      },
     });
 
     emitToAll("match:created", { _id: match._id, title: match.title });
@@ -298,7 +365,7 @@ export const createOrgMatch = async (req, res) => {
 
     const populated = await Match.findById(match._id)
       .select(MATCH_SUMMARY_FIELDS)
-      .populate("teams", "name shortName logo")
+      .populate("teams", "name shortName logo isGuest")
       .populate("event", "name shortName")
       .lean();
 

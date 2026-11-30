@@ -91,12 +91,21 @@ export const createOrgMatchSchema = z
     venue: z.string().trim().max(200).optional(),
     matchType: z.enum(MATCH_TYPES).optional(),
     startAt: z.coerce.date().optional(),
-    // Exactly two different teams. The controller additionally requires both to
-    // belong to this organization, which a schema cannot know.
+    // Two different teams, or one team plus `guestOpponent` (a side that is not
+    // on CricAll). The controller additionally requires every id to belong to
+    // this organization, which a schema cannot know.
     teams: z
       .array(objectId)
-      .length(2, 'A fixture needs exactly two teams')
-      .refine((teams) => teams[0] !== teams[1], { message: 'A team cannot play itself' }),
+      .min(1, 'Pick your team')
+      .max(2, 'A fixture needs exactly two teams')
+      .refine((teams) => teams.length < 2 || teams[0] !== teams[1], { message: 'A team cannot play itself' }),
+    guestOpponent: z
+      .object({
+        name: z.string().trim().min(2, 'Opponent name must be at least 2 characters').max(60),
+        shortName: z.string().trim().max(10).optional(),
+      })
+      .strict()
+      .optional(),
     eventId: objectId.optional(),
     // A fixture may be filed under one of the organization's own tournaments,
     // in which case its two teams only need to be registered in that
@@ -108,7 +117,11 @@ export const createOrgMatchSchema = z
     ...oversFields,
   })
   .strict()
-  .superRefine(checkOvers);
+  .superRefine(checkOvers)
+  .refine((body) => (body.teams.length === 2) !== Boolean(body.guestOpponent), {
+    message: 'Pick two teams, or your team and the name of an opponent not on CricAll',
+    path: ['teams'],
+  });
 
 export const updateOrgMatchSchema = z
   .object({
