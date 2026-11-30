@@ -10,7 +10,7 @@ Groups: **Added** (new), **Changed** (behaviour changed), **Fixed** (bug), **Sec
 ## [Unreleased]
 
 ### Documentation
-- The 30 Nov deploy (VPS `6d36538` → `b3249e7`) is recorded in the plan and the handoff. The backup check in the runbook, the backup guide and the handoff greps the last 10 journal lines for "Backup written", because the off-site and systemd lines that follow it push it out of `-n 3`
+- The 30 Nov deploy (VPS `6d36538` → `b3249e7`) is recorded in the plan and the handoff. The backup check in the runbook, the backup guide and the handoff greps the last 10 journal lines for "Backup written", because the off-site and systemd lines that follow it push it out of `-n 3` ([#126](https://github.com/Abid-Tanoli/Cric-All/pull/126))
 
 ## 2026-11-30
 
