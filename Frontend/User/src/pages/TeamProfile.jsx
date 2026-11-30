@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { api } from '../services/api';
 import SafeImage from '../../../Shared/components/SafeImage.jsx';
 import ShareMenu from '../community/ShareMenu';
@@ -21,12 +21,25 @@ import {
 
 const idOf = (v) => v?._id || v?.id || v;
 
+// `?tab=squad` (or posts, matches...) opens that tab, so the club page can link
+// straight to a team's squad or posts.
+const TAB_KEYS = ['about', 'squad', 'stats', 'matches', 'branches', 'posts'];
+
 export default function TeamProfile() {
   const { id } = useParams();
   const [profile, setProfile] = useState(null);
   const [orgChain, setOrgChain] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [activeTab, setActiveTab] = useState('about');
+  const [searchParams] = useSearchParams();
+  const [activeTab, setActiveTab] = useState(() => {
+    const requested = searchParams.get('tab');
+    return TAB_KEYS.includes(requested) ? requested : 'about';
+  });
+  const navigate = useNavigate();
+  const location = useLocation();
+  // Back steps through the app's history (the club page, a match...); a page
+  // opened fresh from a shared link goes to the team list instead.
+  const hasHistory = Boolean(location.key) && location.key !== 'default';
   // The squad actions are shown only when the organization's own access
   // endpoint says this account may manage players. The server re-checks every
   // write, so this is a display decision, not the authorization.
@@ -189,9 +202,19 @@ export default function TeamProfile() {
         <div className="absolute top-0 right-0 w-96 h-96 bg-white/5 rounded-full -mr-48 -mt-48 blur-3xl" />
         <div className="max-w-7xl mx-auto px-4 relative">
           <div className="flex items-center justify-between mb-4">
-            <Link to="/teams" className="text-blue-300 hover:text-white text-sm font-bold inline-block">
-              ← Back to Teams
-            </Link>
+            {hasHistory ? (
+              <button
+                type="button"
+                onClick={() => navigate(-1)}
+                className="inline-flex min-h-11 items-center text-blue-300 hover:text-white text-base font-bold"
+              >
+                ← Back
+              </button>
+            ) : (
+              <Link to="/teams" className="inline-flex min-h-11 items-center text-blue-300 hover:text-white text-base font-bold">
+                ← Back to Teams
+              </Link>
+            )}
             <ShareMenu kind="team" id={id} title={`${team.name} on CricAll`} />
           </div>
 

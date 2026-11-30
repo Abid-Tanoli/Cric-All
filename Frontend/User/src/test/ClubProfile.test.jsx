@@ -168,20 +168,19 @@ describe("ClubProfile", () => {
     expect(screen.getByText("Nida Dar")).toBeInTheDocument();
   });
 
-  it("shows explicit empty states for a club with nothing yet", async () => {
+  it("says so for matches and squad, and leaves out empty About and performers", async () => {
     api.get.mockResolvedValue({ data: EMPTY_CLUB });
     renderClub("brand-new-club");
 
     await waitFor(() => expect(screen.getByText("Brand New Club")).toBeInTheDocument());
-    expect(
-      screen.getByText("This club has not added a description yet.")
-    ).toBeInTheDocument();
     expect(screen.getByText("This club has not published a team yet.")).toBeInTheDocument();
     expect(screen.getByText("No upcoming matches yet.")).toBeInTheDocument();
     expect(screen.getByText("No completed matches yet.")).toBeInTheDocument();
-    expect(
-      screen.getByText("No individual performances recorded yet.")
-    ).toBeInTheDocument();
+    // A section with nothing in it is not shown at all (phone screens are short).
+    expect(screen.queryByRole("region", { name: "About" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("region", { name: "Top performers" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("region", { name: /Photos/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole("region", { name: /Videos/ })).not.toBeInTheDocument();
   });
 
   it("renders the 404 page when the API says the club is private or unknown", async () => {
