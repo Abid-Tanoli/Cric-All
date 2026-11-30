@@ -60,7 +60,7 @@ const squadPlayer = {
   stats: { runs: 10, wickets: 4, matches: 3 },
 };
 
-function renderTeam(profileTeam) {
+function renderTeam(profileTeam, entries = ["/teams/team-1"]) {
   api.get.mockImplementation((url) => {
     if (String(url).startsWith("/teams/")) {
       return Promise.resolve({
@@ -71,8 +71,9 @@ function renderTeam(profileTeam) {
   });
 
   return render(
-    <MemoryRouter initialEntries={["/teams/team-1"]}>
+    <MemoryRouter initialEntries={entries} initialIndex={entries.length - 1}>
       <Routes>
+        <Route path="/club/:slug" element={<p>Club page</p>} />
         <Route path="/teams/:id" element={<TeamProfile />} />
       </Routes>
     </MemoryRouter>
@@ -298,5 +299,24 @@ describe("squadAdd helpers", () => {
 
   it("parses one name per line, trimming and de-duplicating", () => {
     expect(parsePlayerNames("Ali  Raza\r\n\r\n sana mir \nali raza\n")).toEqual(["Ali Raza", "sana mir"]);
+  });
+});
+
+describe("Team page links from the club page", () => {
+  it("opens the Squad tab straight from ?tab=squad", async () => {
+    renderTeam(team([squadPlayer]), ["/teams/team-1?tab=squad"]);
+    expect(await screen.findByText("#27")).toBeInTheDocument();
+  });
+
+  it("Back returns to the club page; opened directly it goes to the team list", async () => {
+    const { unmount } = renderTeam(team([squadPlayer]), ["/club/crescent", "/teams/team-1"]);
+    await screen.findByText("Crescent XI");
+    fireEvent.click(screen.getByRole("button", { name: "← Back" }));
+    expect(await screen.findByText("Club page")).toBeInTheDocument();
+    unmount();
+
+    renderTeam(team([squadPlayer]));
+    await screen.findByText("Crescent XI");
+    expect(screen.getByRole("link", { name: "← Back to Teams" })).toHaveAttribute("href", "/teams");
   });
 });
