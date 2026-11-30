@@ -1077,6 +1077,9 @@ export function MatchForm({ orgId, teams, events = [], initial, seriesId, defaul
 export default function OrgMatches({ orgId, events = [], canManage = true, canScore = true, onChanged, initialCreating = false }) {
   const [matches, setMatches] = useState([]);
   const [teams, setTeams] = useState([]);
+  // The create form picks defaults from the team list when it opens, so it
+  // waits for the list ("Start a match" opens it before the list arrives).
+  const [teamsLoaded, setTeamsLoaded] = useState(false);
   const [loading, setLoading] = useState(true);
   const [busyId, setBusyId] = useState(null);
   const [editing, setEditing] = useState(null);
@@ -1132,9 +1135,11 @@ export default function OrgMatches({ orgId, events = [], canManage = true, canSc
     if (canManage) {
       listOrgTeamsManaged(orgId)
         .then((res) => setTeams(Array.isArray(res?.items) ? res.items : Array.isArray(res) ? res : []))
-        .catch((error) => setErr(error.message || "Failed to load your teams"));
+        .catch((error) => setErr(error.message || "Failed to load your teams"))
+        .finally(() => setTeamsLoaded(true));
     } else {
       setTeams([]);
+      setTeamsLoaded(true);
     }
   }, [orgId, load, canManage]);
 
@@ -1181,7 +1186,10 @@ export default function OrgMatches({ orgId, events = [], canManage = true, canSc
           ) : null}
         </div>
 
-        {creating ? (
+        {creating && !teamsLoaded ? (
+          <p className="mt-4 text-xs font-semibold text-cric-muted">Loading your teams…</p>
+        ) : null}
+        {creating && teamsLoaded && ownTeamsOf(teams).length > 0 ? (
           <div className="mt-4">
             <MatchForm
               orgId={orgId}

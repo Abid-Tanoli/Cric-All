@@ -2,7 +2,12 @@ import Match from "../models/Match.js";
 import Team from "../models/Team.js";
 import TeamOrganization from "../models/TeamOrganization.js";
 import Tournament from "../models/Tournament.js";
-import { hiddenTeamIds, publicTeamClause, reservedNamesMongoClause } from "../utils/publicProjection.js";
+import {
+  hiddenTeamIds,
+  matchHiddenTeamIds,
+  publicTeamClause,
+  reservedNamesMongoClause,
+} from "../utils/publicProjection.js";
 
 // Dynamic sitemap of public records (T5.2): club, team, tournament and match
 // pages on the User site. The static public/sitemap.xml there covers the fixed
@@ -37,8 +42,10 @@ export function clearSitemapCache() {
 
 async function loadEntries() {
   const site = siteUrl();
-  const hidden = await hiddenTeamIds();
-  const hiddenSet = new Set(hidden);
+  const hiddenSet = new Set(await hiddenTeamIds());
+  // A match against a guest side (an opponent not on CricAll) is public, so it
+  // is listed even though the guest team itself is not.
+  const matchHidden = await matchHiddenTeamIds();
   const byNewest = { updatedAt: -1 };
 
   const [clubs, teams, tournaments, matches] = await Promise.all([
@@ -65,7 +72,7 @@ async function loadEntries() {
     Match.find({
       manualDraft: { $ne: true },
       status: { $in: SCORED_MATCH_STATUSES },
-      $and: [reservedNamesMongoClause("title"), ...(hidden.length ? [{ teams: { $nin: hidden } }] : [])],
+      $and: [reservedNamesMongoClause("title"), ...(matchHidden.length ? [{ teams: { $nin: matchHidden } }] : [])],
     })
       .select("updatedAt")
       .sort(byNewest)

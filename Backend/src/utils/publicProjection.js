@@ -51,6 +51,8 @@ import { ORG_TYPE_LABELS, effectiveOrgType, publicTypeDetails } from "../service
  * the oct11-A data-entry fields `phone` (a contact number has no business on a
  * public profile) and `isPartTimeBowler` (a classification nothing public
  * renders). `jerseyNumber` IS whitelisted: the public player page renders it.
+ * `isGuest` (a guest side's player) is internal too: such a player never
+ * reaches a public list, because its team is private.
  *
  * `gallery` and `videos` *are* on the whitelist because `privacy.gallery` and
  * `privacy.videos` are real flags on the model — they are emitted blanked when

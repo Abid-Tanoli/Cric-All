@@ -33,9 +33,11 @@ import { createOrgMatch, GUEST_PLACEHOLDER_PLAYERS } from "../src/controllers/or
 import { getMatches } from "../src/controllers/matchController.js";
 import { getTeam, listTeams } from "../src/controllers/teamsController.js";
 import { getPlayers } from "../src/controllers/playerController.js";
+import { addOrgTeamPlayers } from "../src/controllers/orgTeamsController.js";
 import { createOrgMatchSchema } from "../src/validators/matchValidators.js";
 import { runPostMatchPipeline } from "../src/services/postMatch.js";
 import { getTeamProfile } from "../src/services/teamService.js";
+import { clearSitemapCache, publicSitemapEntries } from "../src/services/sitemapService.js";
 
 let mongod;
 before(async () => {
@@ -123,6 +125,7 @@ test("a one-team club creates a match against an opponent typed by name", async 
   const names = (await Player.find({ team: guest._id }).lean()).map((p) => p.name).sort((a, b) => a.localeCompare(b, "en", { numeric: true }));
   assert.equal(names[0], "Player 1");
   assert.equal(names.at(-1), `Player ${GUEST_PLACEHOLDER_PLAYERS}`);
+  assert.equal(await Player.countDocuments({ team: guest._id, isGuest: true }), GUEST_PLACEHOLDER_PLAYERS);
 
   const audit = await AuditLog.findOne({ action: "match.created" }).lean();
   assert.equal(audit.metadata.guestOpponent, "Mohalla Kings");
@@ -225,6 +228,51 @@ test("the match is public, but the guest team, its players and its rankings are 
   assert.ok(!JSON.stringify(players.body).includes("Player 1"), "placeholder players are not listed");
 });
 
+test("a real name added to the guest side is a guest player and stays private", async () => {
+  const club = await makeClub();
+  const res = await createMatch(club, { teams: [String(club.own._id)], guestOpponent: { name: "Mohalla Kings" } });
+  const guestId = String((await Match.findById(res.body.match._id).lean()).teams[1]);
+
+  const add = mockRes();
+  await addOrgTeamPlayers(
+    mockReq({
+      user: club.owner,
+      principalType: "user",
+      org: club.org,
+      orgAccess: { via: "membership", roles: ["owner"], permissions: [] },
+      params: { id: String(club.org._id), teamId: guestId },
+      body: { newPlayer: { name: "Zahid Afridi" } },
+    }),
+    add,
+  );
+  assert.equal(add.statusCode, 200, JSON.stringify(add.body));
+  const added = await Player.findOne({ name: "Zahid Afridi" }).lean();
+  assert.equal(added.isGuest, true);
+  assert.equal(String(added.team), guestId);
+
+  // A player added to the club's own team is not a guest.
+  const own = mockRes();
+  await addOrgTeamPlayers(
+    mockReq({
+      user: club.owner,
+      principalType: "user",
+      org: club.org,
+      orgAccess: { via: "membership", roles: ["owner"], permissions: [] },
+      params: { id: String(club.org._id), teamId: String(club.own._id) },
+      body: { newPlayer: { name: "Own Player" } },
+    }),
+    own,
+  );
+  assert.equal(own.statusCode, 200, JSON.stringify(own.body));
+  assert.equal((await Player.findOne({ name: "Own Player" }).lean()).isGuest, false);
+
+  const players = mockRes();
+  await getPlayers(anon(), players);
+  const listed = JSON.stringify(players.body);
+  assert.ok(!listed.includes("Zahid Afridi"), "the guest player is not listed");
+  assert.ok(listed.includes("Own Player"), "the club's own player is");
+});
+
 test("the owner's own screens never count a guest side as one of the club's teams", async () => {
   const club = await makeClub();
   const res = await createMatch(club, { teams: [String(club.own._id)], guestOpponent: { name: "Mohalla Kings" } });
@@ -265,4 +313,10 @@ test("completing the match ranks the club's team but never the guest", async () 
   assert.equal(outcome.ok, true, outcome.errors.join("; "));
   assert.ok(await TeamRanking.findOne({ team: club.own._id }), "the club's team is ranked");
   assert.equal(await TeamRanking.countDocuments({ team: guestId }), 0, "the guest is never ranked");
+
+  // The scored match is in the sitemap; the guest team's page is not.
+  clearSitemapCache();
+  const urls = (await publicSitemapEntries()).map((entry) => entry.loc).join("\n");
+  assert.ok(urls.includes(`/match/${match._id}`), "the match is listed");
+  assert.ok(!urls.includes(String(guestId)), "the guest team is not");
 });

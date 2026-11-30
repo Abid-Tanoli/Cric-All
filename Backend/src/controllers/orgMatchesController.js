@@ -131,6 +131,7 @@ async function resolveGuestOpponent(req, guestOpponent) {
     Array.from({ length: GUEST_PLACEHOLDER_PLAYERS }, (_, index) => ({
       name: `Player ${index + 1}`,
       team: team._id,
+      isGuest: true,
       createdBy: req.user?._id || null,
     })),
   );

@@ -1,6 +1,6 @@
 import React from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 
 vi.mock("../services/organizationApi", () => ({
@@ -19,8 +19,8 @@ vi.mock("../services/organizationApi", () => ({
   updateOrgMatch: vi.fn(),
 }));
 
-import { MatchForm, NEW_OPPONENT } from "../pages/organization/OrgMatches";
-import { createOrgMatch } from "../services/organizationApi";
+import OrgMatches, { MatchForm, NEW_OPPONENT } from "../pages/organization/OrgMatches";
+import { createOrgMatch, listOrgMatches, listOrgTeamsManaged } from "../services/organizationApi";
 
 const own = { _id: "own-1", name: "Sky Sports" };
 const second = { _id: "own-2", name: "Sky Sports 2nd XI" };
@@ -100,5 +100,25 @@ describe("match form: opponent not on CricAll", () => {
     expect(screen.queryByRole("option", { name: /Team not on CricAll/ })).toBeNull();
     expect(screen.queryByRole("option", { name: "Old Rivals" })).toBeNull();
     expect(screen.getByLabelText("Opponent")).toHaveValue("");
+  });
+});
+
+describe("Start a match opens the form before the team list arrives", () => {
+  it("waits for the teams, then preselects the club's only team", async () => {
+    listOrgMatches.mockResolvedValue({ items: [] });
+    let resolveTeams;
+    listOrgTeamsManaged.mockReturnValue(new Promise((resolve) => (resolveTeams = resolve)));
+    render(
+      <MemoryRouter>
+        <OrgMatches orgId="org-1" initialCreating />
+      </MemoryRouter>,
+    );
+
+    expect(await screen.findByText("Loading your teams…")).toBeInTheDocument();
+    expect(screen.queryByLabelText("Your team")).toBeNull();
+
+    await act(async () => resolveTeams({ items: [own, pastGuest] }));
+    await waitFor(() => expect(screen.getByLabelText("Your team")).toHaveValue("own-1"));
+    expect(screen.getByLabelText("Opponent")).toHaveValue(NEW_OPPONENT);
   });
 });

@@ -152,6 +152,11 @@ gallery: [{
     // but the creator is recorded so they can keep editing it afterwards, and so
     // "my players" is answerable without a second collection.
     createdBy: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
+
+    // A player of a guest side (Team.isGuest: an opponent not on CricAll). It is
+    // kept out of public lists through its private team; the flag marks it so a
+    // later merge into a real team can find it.
+    isGuest: { type: Boolean, default: false },
   },
   { timestamps: true }
 );

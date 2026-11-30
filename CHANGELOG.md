@@ -10,6 +10,7 @@ Groups: **Added** (new), **Changed** (behaviour changed), **Fixed** (bug), **Sec
 ## [Unreleased]
 
 ### Added
+- A club with one team can schedule a match: the match form has "Your team" and "Opponent", and "Team not on CricAll" lets the owner type the opponent's name. The server creates a private guest team (`isGuest`, `isPublic: false`) with 11 placeholder players once per name and re-uses it; players added to it are guests too. The match is public like any other (match list, club page, team page, sitemap), but the guest team and its players never appear in the team directory, search, player lists, rankings or the club's own teams count. A name that is one of the club's teams is refused, and a guest side cannot play a tournament or series fixture (T4.4)
 - Dynamic sitemap of public records at `GET /api/seo/sitemap.xml`, named in `robots.txt`: public club, team, tournament and match pages (started or finished matches only), with the same visibility rules as the public lists, so private clubs, hidden teams, drafts and test fixtures stay out. Players are not listed. Cached for an hour (T5.2)
 - Sign-in and password pages, the account, `/my-players`, `/dashboard`, everything under `/organization`, `/community/new` and the OBS overlay get `<meta name="robots" content="noindex">` and no canonical, both in the HTML the server sends (`dist/noindex.html`, routed by `serve.json`) and in the app, so search engines leave private pages out (T5.2)
 
