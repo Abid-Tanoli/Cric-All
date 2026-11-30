@@ -107,6 +107,13 @@ const toDateInput = (value) => (value ? new Date(value).toISOString().slice(0, 1
 
 const teamName = (team) => team?.name || "Unknown team";
 
+// A guest side is an opponent that is not on CricAll (created from the match
+// form). It is never one of "your teams", but it is offered again as a past
+// opponent.
+export const NEW_OPPONENT = "__new_opponent__";
+const ownTeamsOf = (teams) => (teams || []).filter((team) => !team.isGuest);
+const guestTeamsOf = (teams) => (teams || []).filter((team) => team.isGuest);
+
 const idOf = (value) => String(value?._id || value || "");
 
 const EMPTY_SELECTION = {
@@ -876,7 +883,18 @@ export function ScorerAssignmentPanel({ orgId, match, onClose, onSaved }) {
 }
 
 export function MatchForm({ orgId, teams, events = [], initial, seriesId, defaults, onDone, onCancel }) {
-  const [form, setForm] = useState(() => ({ ...emptyMatch, ...(defaults || {}), ...(initial || {}) }));
+  const ownTeams = ownTeamsOf(teams);
+  const pastOpponents = guestTeamsOf(teams);
+  // A guest opponent only plays standalone matches, never a series fixture.
+  const allowGuest = !seriesId;
+  const [form, setForm] = useState(() => {
+    const start = { ...emptyMatch, opponentName: "", ...(defaults || {}), ...(initial || {}) };
+    // Most local clubs have one team: pick it, and default the opponent to a
+    // team that is not on CricAll, so the owner only types a name.
+    if (!initial && !start.teamA && ownTeams.length === 1) start.teamA = String(ownTeams[0]._id);
+    if (!initial && !start.teamB && allowGuest && ownTeams.length === 1) start.teamB = NEW_OPPONENT;
+    return start;
+  });
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
 
@@ -886,6 +904,11 @@ export function MatchForm({ orgId, teams, events = [], initial, seriesId, defaul
     event.preventDefault();
     if (!initial && form.teamA === form.teamB) {
       setErr("Pick two different teams");
+      return;
+    }
+    const guestName = (form.opponentName || "").trim();
+    if (!initial && form.teamB === NEW_OPPONENT && guestName.length < 2) {
+      setErr("Type the opponent team's name");
       return;
     }
     const problem = oversProblem(form);
@@ -909,7 +932,9 @@ export function MatchForm({ orgId, teams, events = [], initial, seriesId, defaul
         onDone();
       } else {
         const response = await createOrgMatch(orgId, {
-          teams: [form.teamA, form.teamB],
+          ...(form.teamB === NEW_OPPONENT
+            ? { teams: [form.teamA], guestOpponent: { name: guestName } }
+            : { teams: [form.teamA, form.teamB] }),
           matchType: form.matchType,
           useAiCommentary: form.useAiCommentary === true,
           ...oversPayload(form),
@@ -955,26 +980,52 @@ export function MatchForm({ orgId, teams, events = [], initial, seriesId, defaul
         </div>
       ) : (
         <div className="grid gap-4 md:grid-cols-2">
-          <Field label="Home side *">
-            <select value={form.teamA} onChange={set("teamA")} className={input} required>
-              <option value="">— Select a team —</option>
-              {teams.map((team) => (
+          <Field label="Your team *">
+            <select value={form.teamA} onChange={set("teamA")} className={input} required aria-label="Your team">
+              <option value="">— Select your team —</option>
+              {ownTeams.map((team) => (
                 <option key={team._id} value={team._id}>
                   {team.name}
                 </option>
               ))}
             </select>
           </Field>
-          <Field label="Away side *">
-            <select value={form.teamB} onChange={set("teamB")} className={input} required>
-              <option value="">— Select a team —</option>
-              {teams.map((team) => (
-                <option key={team._id} value={team._id}>
-                  {team.name}
-                </option>
-              ))}
+          <Field label="Opponent *">
+            <select value={form.teamB} onChange={set("teamB")} className={input} required aria-label="Opponent">
+              <option value="">— Select the opponent —</option>
+              {allowGuest ? <option value={NEW_OPPONENT}>+ Team not on CricAll (type its name)</option> : null}
+              {ownTeams
+                .filter((team) => String(team._id) !== String(form.teamA))
+                .map((team) => (
+                  <option key={team._id} value={team._id}>
+                    {team.name}
+                  </option>
+                ))}
+              {allowGuest && pastOpponents.length ? (
+                <optgroup label="Past opponents">
+                  {pastOpponents.map((team) => (
+                    <option key={team._id} value={team._id}>
+                      {team.name}
+                    </option>
+                  ))}
+                </optgroup>
+              ) : null}
             </select>
           </Field>
+          {form.teamB === NEW_OPPONENT ? (
+            <Field label="Opponent team name *" hint="A private guest team with 11 placeholder players is created. Add their real names when you pick the Playing XI.">
+              <input
+                value={form.opponentName || ""}
+                onChange={set("opponentName")}
+                className={input}
+                minLength={2}
+                maxLength={60}
+                required
+                aria-label="Opponent team name"
+                placeholder="e.g. Mohalla Kings"
+              />
+            </Field>
+          ) : null}
           <Field label="Format">
             <select value={form.matchType} onChange={set("matchType")} className={input}>
               {MATCH_TYPES.map((type) => (
@@ -1115,13 +1166,13 @@ export default function OrgMatches({ orgId, events = [], canManage = true, canSc
             <h2 className={sectionTitle}>Matches</h2>
             <p className="mt-1 text-xs font-semibold text-cric-muted">
               {canManage
-                ? "Schedule a game between your teams, record the toss and pick the Playing XI from the club roster."
+                ? "Schedule a match against another club or a team not on CricAll, then pick the Playing XI and score it."
                 : "View your organization's fixtures and open a match to score it."}
             </p>
           </div>
-          {canManage && teams.length < 2 ? (
-            <p className="max-w-xs text-[10px] font-bold uppercase tracking-widest text-cric-muted">
-              A fixture needs two teams. Create them under Teams first.
+          {canManage && ownTeamsOf(teams).length < 1 ? (
+            <p className="max-w-xs text-xs font-semibold text-cric-muted">
+              Create your team under Teams first.
             </p>
           ) : canManage ? (
             <button type="button" onClick={() => setCreating((v) => !v)} className={primaryButton}>
@@ -1172,9 +1223,9 @@ export default function OrgMatches({ orgId, events = [], canManage = true, canSc
           <p className="mt-2 text-xs font-semibold text-cric-muted">
             {!canManage ? (
               "No fixtures have been added to this organization yet."
-            ) : teams.length < 2 ? (
+            ) : ownTeamsOf(teams).length < 1 ? (
               <>
-                You need two teams before you can schedule a match.{" "}
+                You need a team before you can schedule a match.{" "}
                 <Link to="/organization" className="font-black text-cric-accent underline">
                   Add them under Teams
                 </Link>

@@ -1,5 +1,6 @@
 import Match from "../models/Match.js";
 import Player from "../models/Player.js";
+import Team from "../models/Team.js";
 import { recordAudit } from "../utils/audit.js";
 import { computeTeamRanking, refreshRankingPositions } from "./rankingService.js";
 import { buildPlayerCareerStats, loadMatchDocsForPlayers } from "./playerStats.js";
@@ -191,7 +192,12 @@ export async function runPostMatchPipeline(
   //    other teams' positions too). Rankings are a write-only step, so a dry
   //    run only lists the teams it would rebuild.
   if (apply) {
+    // A guest side (an opponent not on CricAll) never gets a ranking row.
+    const guests = new Set(
+      (await Team.find({ _id: { $in: teamIds }, isGuest: true }).select("_id").lean()).map((t) => String(t._id)),
+    );
     for (const teamId of teamIds) {
+      if (guests.has(String(teamId))) continue;
       try {
         await computeTeamRanking(teamId);
       } catch (error) {

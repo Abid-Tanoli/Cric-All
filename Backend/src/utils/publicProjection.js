@@ -760,6 +760,20 @@ export async function hiddenTeamIds() {
   return rows.map((row) => String(row._id));
 }
 
+/**
+ * Like hiddenTeamIds, but for deciding which MATCHES a public view may list.
+ * A guest side (isGuest) is private as a team, yet a club's match against it is
+ * an ordinary public fixture, so guest teams are not in this set.
+ */
+export async function matchHiddenTeamIds() {
+  const rows = await Team.find({
+    $or: [{ isPublic: false, isGuest: { $ne: true } }, { name: reservedNamesRegex() }],
+  })
+    .select("_id")
+    .lean();
+  return rows.map((row) => String(row._id));
+}
+
 /** True when a team document must be withheld from a public view. */
 export function isHiddenTeamDoc(doc) {
   const plain = typeof doc?.toObject === "function" ? doc.toObject() : doc;

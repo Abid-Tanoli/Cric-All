@@ -19,6 +19,7 @@ import {
   publicTeamClause,
   reservedNamesMongoClause,
   hiddenTeamIds,
+  matchHiddenTeamIds,
   isHiddenTeamDoc,
   canViewTeamPrivate,
   sanitizeOrganizationPublic,
@@ -123,7 +124,7 @@ export async function listTeams(filters = {}) {
     // `city` was in this projection but is not a Team field — city lives in
     // `address.city`, which is projected as part of `address`. Selecting a
     // nonexistent path was harmless but misleading.
-    .select("name shortName logo type teamRole category categoryRef organization organizationRef branchName address area players captain viceCaptain teamColorPrimary teamColorSecondary isActive profileComplete isPublic description establishedYear homeGround ageGroup locationRefs locationLabels locationIds")
+    .select("name shortName logo type teamRole category categoryRef organization organizationRef branchName address area players captain viceCaptain teamColorPrimary teamColorSecondary isActive profileComplete isPublic isGuest description establishedYear homeGround ageGroup locationRefs locationLabels locationIds")
     .populate("categoryRef", "name slug icon")
     .populate("organizationRef", "name slug type orgType verificationStatus isPublic")
     .sort({ name: 1 })
@@ -270,7 +271,7 @@ export function buildTopPerformers(rankings = []) {
 async function publicMatchScope(teamId, viewer, team) {
   const clauses = [{ teams: teamId }];
   if (!canViewTeamPrivate(viewer, team)) {
-    const hidden = await hiddenTeamIds();
+    const hidden = await matchHiddenTeamIds();
     if (hidden.length) clauses.push({ teams: { $nin: hidden } });
   }
   return clauses;

@@ -1025,7 +1025,8 @@ export const getOrgOverview = async (req, res) => {
   try {
     const orgId = req.params.id || req.params.orgId;
     const [teamCount, memberCount, ownerCount, pendingInvitations] = await Promise.all([
-      Team.countDocuments({ organizationRef: orgId, isActive: true }),
+      // Guest sides (opponents not on CricAll) are not the club's teams.
+      Team.countDocuments({ organizationRef: orgId, isActive: true, isGuest: { $ne: true } }),
       Membership.countDocuments({ organization: orgId, status: "active" }),
       Membership.countDocuments({ organization: orgId, status: "active", roles: "owner" }),
       Invitation.countDocuments({ organization: orgId, status: "pending" }),

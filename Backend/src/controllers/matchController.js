@@ -11,7 +11,7 @@ import Partnership from "../models/Partnership.js";
 import { getIO } from "../socket/socket.js";
 import { getBallRunText, normalizeBallRunText } from "../utils/cricketHelpers.js";
 import {
-  hiddenTeamIds,
+  matchHiddenTeamIds,
   reservedNamesMongoClause,
   isDraftMatchDoc,
   PUBLIC_MATCH_FILTER,
@@ -186,7 +186,7 @@ const populateMatch = (query) => {
   return query.lean()
     .populate({
       path: "teams",
-      select: "name shortName logo players",
+      select: "name shortName logo players isGuest",
       populate: { path: "players", select: "name playingRole role battingPosition" }
     })
     .populate({
@@ -322,7 +322,8 @@ export const getMatches = async (req, res) => {
     // Fix B: the public match feed omits matches that involve a hidden team or
     // a fixture. Org-scoped reads (`GET /organizations/:id/matches`) live in
     // `orgMatchesController` and are not filtered — that is a member's view.
-    const excluded = await hiddenTeamIds();
+    // Guest opponents are private teams, but their matches are public.
+    const excluded = await matchHiddenTeamIds();
     const andClauses = [reservedNamesMongoClause("title")];
     if (excluded.length) andClauses.push({ teams: { $nin: excluded } });
     if (teamIdsForOrgType) andClauses.push({ teams: { $in: teamIdsForOrgType } });
