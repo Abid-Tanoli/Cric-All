@@ -7,6 +7,26 @@
   --color-cric-muted: var(--cric-muted);
   --color-cric-border: var(--cric-border);
   --animate-slideDown: slideDown 0.3s ease-out;
+
+  /* Shared UI kit (Frontend/Shared/ui/shadcn): utilities over the --ui-* tokens
+     below, e.g. bg-ui-surface, text-ui-muted, ring-ui-focus, rounded-ui. */
+  --color-ui-bg: var(--ui-bg);
+  --color-ui-surface: var(--ui-surface);
+  --color-ui-text: var(--ui-text);
+  --color-ui-border: var(--ui-border);
+  --color-ui-divider: var(--ui-divider);
+  --color-ui-primary: var(--ui-primary);
+  --color-ui-on-primary: var(--ui-on-primary);
+  --color-ui-success: var(--ui-success);
+  --color-ui-on-success: var(--ui-on-success);
+  --color-ui-danger: var(--ui-danger);
+  --color-ui-on-danger: var(--ui-on-danger);
+  --color-ui-disabled: var(--ui-disabled);
+  --color-ui-on-disabled: var(--ui-on-disabled);
+  --color-ui-focus: var(--ui-focus);
+  --color-ui-overlay: var(--ui-overlay);
+  --color-ui-muted: var(--ui-text-muted);
+  --radius-ui: var(--ui-radius);
 }
 
 @keyframes slideDown {
