@@ -128,6 +128,9 @@ describe("organization sponsor management", () => {
       expect(updateOrgSponsor).toHaveBeenCalledWith(ORG_ID, TOURNAMENT_ID, "s1", { active: false })
     );
 
+    // The tab stays busy (buttons disabled) until its reload after the
+    // deactivate finishes; clicking earlier is ignored on a slow CI machine.
+    await waitFor(() => expect(screen.getByRole("button", { name: "Move Supporting Co up" })).toBeEnabled());
     fireEvent.click(screen.getByRole("button", { name: "Move Supporting Co up" }));
     await waitFor(() =>
       expect(reorderOrgSponsors).toHaveBeenCalledWith(ORG_ID, TOURNAMENT_ID, ["s2", "s1"])
