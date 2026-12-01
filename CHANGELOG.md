@@ -9,6 +9,12 @@ Groups: **Added** (new), **Changed** (behaviour changed), **Fixed** (bug), **Sec
 
 ## [Unreleased]
 
+### Added
+- Tournament format wizard for organizers: single match, best-of-N series (with a "series decided" banner), league / tri-series with a final or top-four playoffs, knockout with a seeded or random draw and an optional third-place match, and groups + knockout with an automatic group split. Live "N teams -> X matches, Y rounds" preview, rules in plain words, Urdu helper text, and the fixture list is shown before anything is created (feat/tournament-formats)
+
+### Fixed
+- Knockout fixtures for a team count that is not 4, 8 or 16 no longer repeat round-one pairings (6 teams planned 4 first-round matches instead of 2) (feat/tournament-formats)
+
 ### Documentation
 - The 30 Nov deploy (VPS `6d36538` → `b3249e7`) is recorded in the plan and the handoff. The backup check in the runbook, the backup guide and the handoff greps the last 10 journal lines for "Backup written", because the off-site and systemd lines that follow it push it out of `-n 3` ([#126](https://github.com/Abid-Tanoli/Cric-All/pull/126))
 
