@@ -8,7 +8,7 @@ import ResetPassword from "./pages/auth/ResetPassword";
 import Layout from "./components/Layout";
 import ProtectedRoute from "./components/ProtectedRoute";
 import OfflineBanner from "./components/OfflineBanner";
-import PwaUpdateToast from "./components/PwaUpdateToast";
+import PwaUpdatePrompt from "@shared/pwa/PwaUpdatePrompt";
 import ErrorBoundary from "../../Shared/components/ErrorBoundary";
 
 const Dashboard = lazy(() => import("./pages/Dashboard"));
@@ -62,7 +62,7 @@ export default function App() {
   return (
     <>
     <OfflineBanner />
-    <PwaUpdateToast />
+    <PwaUpdatePrompt />
     <Suspense fallback={<PageLoader />}>
     <Routes>
       <Route path="/admin/login" element={!token ? <AdminLogin /> : <Navigate to="/admin" />} />

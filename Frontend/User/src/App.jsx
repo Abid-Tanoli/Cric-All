@@ -7,7 +7,7 @@ import BottomNav from "./components/BottomNav";
 import Footer from "./components/Footer";
 import OfflineBanner from "./components/OfflineBanner";
 import InstallAppBanner from "./components/InstallAppBanner";
-import PwaUpdateToast from "./components/PwaUpdateToast";
+import PwaUpdatePrompt from "@shared/pwa/PwaUpdatePrompt";
 import AdSlot from "./components/ads/AdSlot";
 import { getPlacement } from "./components/ads/placements";
 import ErrorBoundary from "../../Shared/components/ErrorBoundary";
@@ -250,7 +250,7 @@ function AppShell() {
       </main>
       <Footer />
       <InstallAppBanner />
-      <PwaUpdateToast />
+      <PwaUpdatePrompt bottomOffset="var(--cric-bottom-nav, 0px)" />
     </div>
   );
 }

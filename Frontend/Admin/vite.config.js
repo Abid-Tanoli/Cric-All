@@ -6,6 +6,7 @@ import path from 'path'
 import { fileURLToPath } from 'node:url'
 import { loadBrand } from '../Shared/branding/brand-config.mjs'
 import { brandHtmlPlugin } from '../Shared/branding/vite-plugin.mjs'
+import { appVersionDefine } from '../Shared/pwa/appVersion.js'
 
 const currentDir = path.dirname(fileURLToPath(import.meta.url))
 const brand = loadBrand()
@@ -59,6 +60,9 @@ export default defineConfig({
       },
     }),
   ],
+  define: {
+    __APP_VERSION__: appVersionDefine(),
+  },
   resolve: {
     alias: {
       '@shared': path.resolve(currentDir, '../Shared'),
