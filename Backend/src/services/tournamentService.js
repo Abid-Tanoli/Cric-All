@@ -2,6 +2,20 @@ import Tournament from "../models/Tournament.js";
 import Match from "../models/Match.js";
 import { invalidateTournamentStatsCache } from "./tournamentStats.js";
 import { addRunTotals, inningsTeamId, matchRunTotals, netRunRate } from "./netRunRate.js";
+import {
+  countFixtures,
+  defaultRules,
+  groupQualifierPairs,
+  isBracketSize,
+  leaguePlayoffPairs,
+  newDrawSeed,
+  normalizeBestOf,
+  playoffRows,
+  rulesInPlainWords,
+  seriesFixtures,
+  shuffleWithSeed,
+  splitIntoGroups,
+} from "./fixtureFormats.js";
 
 export const DEFAULT_POINTS = { win: 2, tie: 1, noResult: 1 };
 
@@ -241,7 +255,10 @@ export function generateKnockoutRoundStructure(teams) {
   const rounds = [];
   let matchNumber = 0;
 
-  const roundOneCount = size / 2;
+  // Only the teams without a bye play round one: (n - byes) / 2 matches. Looping
+  // over size / 2 slots paired every team twice (s2 v s5, then s5 v s2) whenever
+  // the count was not a power of two.
+  const roundOneCount = Math.max(0, (n - byes) / 2);
   const r1 = [];
   for (let i = 0; i < roundOneCount; i += 1) {
     matchNumber += 1;
@@ -318,6 +335,37 @@ export function knockoutStageLabel(stage, ordinal) {
 }
 
 /**
+ * Wizard options shared by preview and apply. Unknown values fall back to the
+ * previous behaviour, so older clients get exactly what they got before.
+ */
+export function fixtureOptionsFrom(body = {}) {
+  return {
+    format: body.format,
+    startAt: body.startAt,
+    gapHours: body.gapHours,
+    venue: body.venue,
+    legs: body.legs,
+    withFinal: body.withFinal,
+    teamIds: Array.isArray(body.teamIds) ? body.teamIds.map(String) : undefined,
+    bestOf: body.bestOf,
+    seeding: body.seeding === "random" ? "random" : "seeded",
+    drawSeed: Number(body.drawSeed) > 0 ? Number(body.drawSeed) : undefined,
+    thirdPlace: body.thirdPlace === true || body.thirdPlace === "true",
+    groupCount: Number(body.groupCount) || undefined,
+    qualifiersPerGroup: Number(body.qualifiersPerGroup) || undefined,
+    playoffs: ["none", "final", "top4"].includes(body.playoffs) ? body.playoffs : undefined,
+    reserveDay: body.reserveDay === true || body.reserveDay === "true",
+  };
+}
+
+/** Tournament teams limited to (and ordered like) the wizard's picked ids. */
+export function pickTeams(teams = [], teamIds) {
+  if (!Array.isArray(teamIds) || !teamIds.length) return teams;
+  const byId = new Map(teams.map((t) => [idOf(t), t]));
+  return teamIds.map((id) => byId.get(String(id))).filter(Boolean);
+}
+
+/**
  * Propose fixtures for a tournament without touching the DB.
  * options: { format: 'round-robin'|'group'|'knockout', startAt, gapHours, venue,
  *   legs: 1|2, withFinal }
@@ -327,9 +375,27 @@ export function knockoutStageLabel(stage, ordinal) {
  * Returns a summary meant for both preview and apply.
  */
 export function planTournamentFixtures(tournament, options = {}) {
+  const teams = pickTeams(tournament.teams || [], options.teamIds);
+  const scoped = { type: tournament.type, groups: tournament.groups, venue: tournament.venue, teams };
+  const plan = planFixturesFor(scoped, options);
+  const rules = defaultRules({
+    matchFormat: tournament.format,
+    totalOvers: tournament.totalOvers,
+    pointsConfig: tournament.pointsConfig,
+  });
+  if (options.reserveDay) rules.reserveDay = true;
+  plan.teamCount = teams.length;
+  plan.rules = rules;
+  plan.rulesText = rulesInPlainWords(rules);
+  plan.estimate = countFixtures(plan.format, teams.length, options);
+  return plan;
+}
+
+function planFixturesFor(tournament, options = {}) {
   const format = options.format || "round-robin";
   const legs = Number(options.legs) === 2 ? 2 : 1;
-  const withFinal = options.withFinal === true || options.withFinal === "true";
+  const withFinal = options.withFinal === true || options.withFinal === "true" || options.playoffs === "final";
+  const topFour = options.playoffs === "top4";
   const base = options.startAt ? new Date(options.startAt) : new Date();
   const gapHours = toNumber(options.gapHours, 2);
   const venue = options.venue || tournament.venue || "";
@@ -356,8 +422,47 @@ export function planTournamentFixtures(tournament, options = {}) {
     });
   };
 
+  if (format === "single" || format === "series") {
+    const list = tournament.teams || [];
+    const bestOf = format === "single" ? 1 : normalizeBestOf(options.bestOf);
+    if (list.length !== 2) {
+      warnings.push((format === "single" ? "A single match" : "A series") + " needs exactly 2 teams (picked " + list.length + ").");
+    }
+    if (list.length >= 2) {
+      for (const fx of seriesFixtures(list[0], list[1], bestOf)) {
+        matchNumber += 1;
+        planned.push({
+          matchNumber,
+          round: fx.round,
+          group: "",
+          team1: fx.team1,
+          team2: fx.team2,
+          startAt: nextStart(),
+          venue,
+          isTbd: false,
+          stage: "",
+          stageLabel: bestOf > 1 ? fx.stageLabel : "",
+        });
+      }
+    }
+    return {
+      format,
+      bestOf,
+      decidesAfter: Math.floor(bestOf / 2) + 1,
+      type: tournament.type,
+      totalMatches: planned.length,
+      tbdMatches: 0,
+      rounds: groupRounds(planned),
+      matches: planned,
+      warnings,
+    };
+  }
+
   if (format === "knockout" || tournament.type === "knockout") {
-    const { rounds } = generateKnockoutRoundStructure(tournament.teams || []);
+    const seeding = options.seeding === "random" ? "random" : "seeded";
+    const drawSeed = seeding === "random" ? options.drawSeed || newDrawSeed() : undefined;
+    const drawOrder = seeding === "random" ? shuffleWithSeed(tournament.teams || [], drawSeed) : tournament.teams || [];
+    const { rounds } = generateKnockoutRoundStructure(drawOrder);
     const totalRounds = rounds.length;
     const stageOrdinal = {};
     for (const rd of rounds) {
@@ -382,12 +487,32 @@ export function planTournamentFixtures(tournament, options = {}) {
           stageLabel,
         });
       }
+      if (stage === "semi_final" && options.thirdPlace) {
+        // Losers of the semi-finals; created by hand once both are known.
+        matchNumber += 1;
+        planned.push({
+          matchNumber,
+          round: rd.round + 1,
+          group: "",
+          team1: null,
+          team2: null,
+          startAt: nextStart(),
+          venue,
+          isTbd: true,
+          stage: "third_place",
+          stageLabel: knockoutStageLabel("third_place"),
+          seeds: ["Loser SF1", "Loser SF2"],
+        });
+      }
     }
     if ((tournament.teams || []).length < 2) {
       warnings.push("Knockout requires at least 2 teams.");
     }
     return {
       format: "knockout",
+      seeding,
+      drawSeed,
+      thirdPlace: Boolean(options.thirdPlace),
       type: tournament.type,
       totalMatches: planned.filter((p) => !p.isTbd).length,
       tbdMatches: planned.filter((p) => p.isTbd).length,
@@ -398,7 +523,13 @@ export function planTournamentFixtures(tournament, options = {}) {
   }
 
   if (format === "group" || tournament.type === "group-stage" || tournament.type === "mixed") {
-    const groups = tournament.groups || [];
+    let groups = tournament.groups || [];
+    let autoGroups = null;
+    if (!groups.length && options.groupCount) {
+      // Wizard: split the picked teams by snake seeding; saved on apply.
+      autoGroups = splitIntoGroups(tournament.teams || [], options.groupCount);
+      groups = autoGroups;
+    }
     if (!groups.length) {
       warnings.push("No groups assigned yet — assign groups before generating group fixtures.");
     }
@@ -426,8 +557,26 @@ export function planTournamentFixtures(tournament, options = {}) {
         }
       }
     }
+    if (options.qualifiersPerGroup && groups.length) {
+      const qualifiers = groups.length * options.qualifiersPerGroup;
+      if ((groups.length === 1 || groups.length % 2 === 0) && isBracketSize(qualifiers)) {
+        const lastRound = Math.max(0, ...planned.map((row) => row.round || 0));
+        const rows = playoffRows(groupQualifierPairs(groups.map((g) => g.name || "Group"), options.qualifiersPerGroup), {
+          thirdPlace: options.thirdPlace,
+          startRound: lastRound + 1,
+        });
+        for (const row of rows) {
+          matchNumber += 1;
+          planned.push({ matchNumber, group: "", team1: null, team2: null, startAt: nextStart(), venue, ...row });
+        }
+      } else {
+        warnings.push("Pick groups and qualifiers so 2, 4, 8 or 16 teams reach the knockout (with an even number of groups).");
+      }
+    }
     return {
       format: "group",
+      autoGroups,
+      qualifiersPerGroup: options.qualifiersPerGroup || 0,
       legs,
       type: tournament.type,
       totalMatches: planned.filter((p) => !p.isTbd).length,
@@ -458,7 +607,16 @@ export function planTournamentFixtures(tournament, options = {}) {
       });
     }
   }
-  if (withFinal && (tournament.teams || []).length >= 2) {
+  if (topFour && (tournament.teams || []).length >= 4) {
+    const lastRound = roundRows.at(-1)?.round || 0;
+    for (const row of playoffRows(leaguePlayoffPairs("top4"), { startRound: lastRound + 1 })) {
+      matchNumber += 1;
+      planned.push({ matchNumber, group: "", team1: null, team2: null, startAt: nextStart(), venue, ...row });
+    }
+  } else if (topFour) {
+    warnings.push("Top-four playoffs need at least 4 teams.");
+  }
+  if (withFinal && !topFour && (tournament.teams || []).length >= 2) {
     // 1st v 2nd on the points table once the league is over; shown, not created.
     planned.push({
       matchNumber: (matchNumber += 1),
@@ -477,7 +635,8 @@ export function planTournamentFixtures(tournament, options = {}) {
   return {
     format: "round-robin",
     legs,
-    final: withFinal,
+    final: withFinal && !topFour,
+    playoffs: topFour ? "top4" : withFinal ? "final" : "none",
     type: tournament.type,
     totalMatches: planned.filter((p) => !p.isTbd).length,
     tbdMatches: planned.filter((p) => p.isTbd).length,
