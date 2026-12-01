@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { useCricketProviderStatus, isProviderConfigured } from "../hooks/useCricketProviderStatus";
 import InstallAppButton from "./InstallAppButton";
 import BrandMark from "@shared/branding/BrandMark";
+import { getAppVersion } from "@shared/pwa/appVersion";
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -55,6 +56,7 @@ export default function Footer() {
         <div className="mt-8 sm:mt-10 pt-6 sm:pt-8 border-t border-cric-border flex flex-col sm:flex-row justify-between items-center gap-3">
           <p className="text-[10px] sm:text-xs font-bold text-cric-muted">
             &copy; {year} CricAll. All rights reserved.
+            <span className="ml-2 font-normal">v{getAppVersion()}</span>
           </p>
           <nav className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[9px] sm:text-[10px] font-bold text-cric-muted" aria-label="Legal">
             <Link to="/about" className="hover:text-cric-accent transition-colors">About</Link>

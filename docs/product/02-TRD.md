@@ -151,16 +151,22 @@ Library: `idb` (chhoti); Dexie nahi.
 
 #### 5.3.1 Jaanch: engine browser mein? (T3.2, 28 Nov 2026)
 
-**Jawab: haan, bina Mongoose aur bina tabdeeli ke.** "Sirf runs/wickets/overs ka chhota hisaab" wala fallback nahi chahiye.
+**Jawab: engine haan, bina Mongoose aur bina tabdeeli ke.** "Sirf runs/wickets/overs ka chhota hisaab" wala fallback nahi chahiye. **Adapter aur undo nahi:** neeche "Sudhaar (1 Dec)" dekhein.
 
 Saboot:
 - `ScoringEngine.js` sirf `ballAccounting.js` aur `utils/resultHelpers.js` import karta hai. `controllerAdapter.js` in ke ilawa `bowlerRules.js` aur `utils/cricketHelpers.js`. Dono utils kuch import nahi karte. Kahin bhi Mongoose, Node module, `process`, `Buffer` ya `require` nahi.
 - esbuild `--platform=browser` ne adapter samet poora engine bina error bundle kiya: 32.9 KB minified, ~10 KB gzip.
-- Wohi bundle Node globals ke baghair V8 sandbox (`vm`) mein chalaya: 1, 4, wide, 6, bowled → 12/1, 4 legal balls, extras mein 1 wide. Wicket undo → 12/0, 3 balls. Server jaisa hisaab.
-- Adapter plain object leta hai: `JSON.parse(JSON.stringify(...))`, `toObject()` sirf ho to. API ka match JSON seedha chal jata hai. IDs `String(a) === String(b)` se milte hain.
+- Wohi bundle Node globals ke baghair V8 sandbox (`vm`) mein chalaya: 1, 4, wide, 6, bowled → 12/1, 4 legal balls, extras mein 1 wide. Wicket undo → 12/0, 3 balls. Total server jaisa. Undo ka baqi kaam server jaisa nahi (sudhaar 2).
+- Adapter ka clone wala hissa plain object leta hai: `JSON.parse(JSON.stringify(...))`, `toObject()` sirf ho to. IDs `String(a) === String(b)` se milte hain. Lekin adapter ka aakhri qadam plain JSON par toot-ta hai (sudhaar 1).
+
+**Sudhaar (1 Dec 2026, `master` `182b68a` par dobara chala kar dekha):**
+1. **Adapter API ka JSON seedha nahi leta.** `processDeliveryWithEngine` ke aakhir mein `applyEngineResultToMongoose` `markModified()` bulata hai (`controllerAdapter.js:251-252`). Plain JSON par yeh `TypeError: mongooseMatch.markModified is not a function` deta hai. Client `ScoringEngine` seedha chalaye, ya adapter ka hisaab wala hissa Mongoose likhne wale hisse se alag ho.
+2. **Engine ka undo server ka undo nahi.** Server ka undo poora controller mein hai (`scoreController.js:1293-1637`). Engine ka `_revertLastBall` (`ScoringEngine.js:665-709`) server istemal hi nahi karta. Server undo par striker, dono batter aur bowler wapas rakhta hai (`:1458-1461`), aur innings ya match khatam hua tha to status bhi (`:1463` se aage). Engine ka undo in mein se kuch nahi badalta (check kiya). Phone par undo: bina bheji ball queue se hatao, phir aakhri server match par baqi queue dobara chalao. Bheji hui ball ka undo server se ho.
+3. **Vite alias Docker build mein nahi chalta.** `fs.allow: ['..']` sirf dev server ke liye hai. Live build Docker mein banta hai. Us mein Frontend ka context `./Frontend` hai (`docker-compose.yml:38-39, 82-83`), aur Dockerfile sirf app aur `Shared` copy karta hai (`Frontend/User/Dockerfile:8-9`, `Frontend/Admin/Dockerfile:8-9`). Backend ka context `./Backend` hai (`docker-compose.yml:5`). Is liye koi bhi build doosre folder ki file nahi dekh sakta. "Ek hi copy" ke liye do raaste hain: Docker context repo root ho, ya copy rahe aur ek parity test dono copies ko ek jaisi balls par chala kar milaye.
+4. **Har tap par nayi `clientBallId`.** Aaj hook pichli id dobara deta hai agar pichli bar bhejna fail hua ho aur ball wohi ho (`useMatchScoring.js:36-44`; "wohi ball" ki pehchaan `:549-553`). Online yeh sahi hai, kyun ke woh retry hai. Offline har bhejna fail hota hai, is liye do lagatar dot balls ko ek hi id milegi. Server doosri ko `duplicate` samjhega aur **ek ball kho jayegi**. T3.5 id tap par banaye aur queue item ke saath rakhe. Wohi id sirf usi item ko dobara bhejne par lage.
 
 T3.5 ke liye dhyan:
-1. **Ek hi copy.** Engine `Frontend/Shared/scoring/` mein le jayein, ya Vite alias se `Backend/src/services/scoring` import karein (`fs.allow: ['..']` pehle se hai). Server aur client ka hisaab kabhi alag na ho.
+1. **Ek hi copy.** Engine `Frontend/Shared/scoring/` mein le jayein, ya Vite alias se `Backend/src/services/scoring` import karein (`fs.allow: ['..']` pehle se hai). Docker build ka masla upar sudhaar 3 mein hai. Server aur client ka hisaab kabhi alag na ho.
 2. Engine `this.match` ko badalta hai (48 jagah): client har ball se pehle clone kare, adapter ki tarah.
 3. Bowler ke qaide (lagatar overs, quota, replaced bowler) adapter mein hain aur plain data par chalte hain: client screen par bata sakta hai, aakhri faisla server ka.
 4. Sync ka jawab (200 / `duplicate: true`, T1.2) hi sach: local state us se badal dein.

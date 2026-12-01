@@ -187,6 +187,10 @@ const tournamentSchema = new mongoose.Schema(
     // Points handed out per result. Default 2 for a win, 1 for a tie, 1 for a
     // no-result; an admin may override at create/update time. The points table
     // recompute reads this instead of a hardcoded 2/1/1.
+    // Format wizard (additive; older tournaments read back with the defaults).
+    // seriesBestOf > 0 marks a bilateral series of that many matches.
+    seriesBestOf: { type: Number, default: 0, min: 0, max: 15 },
+    reserveDay: { type: Boolean, default: false },
     pointsConfig: {
       win: { type: Number, default: 2, min: 0 },
       tie: { type: Number, default: 1, min: 0 },

@@ -9,6 +9,7 @@ import { recordAudit } from "../utils/audit.js";
 import { buildMatchInnings } from "../utils/matchInnings.js";
 import {
   planTournamentFixtures,
+  fixtureOptionsFrom,
   fixturePairKey,
   recomputeTournamentPoints,
 } from "../services/tournamentService.js";
@@ -1329,14 +1330,7 @@ export const previewTournamentFixtures = async (req, res) => {
     const tournament = await Tournament.findById(id).populate("teams", "name shortName logo");
     if (!tournament) return res.status(404).json({ message: "Tournament not found" });
 
-    const plan = planTournamentFixtures(tournament, {
-      format: req.body.format,
-      startAt: req.body.startAt,
-      gapHours: req.body.gapHours,
-      venue: req.body.venue,
-      legs: req.body.legs,
-      withFinal: req.body.withFinal,
-    });
+    const plan = planTournamentFixtures(tournament, fixtureOptionsFrom(req.body));
 
     res.status(200).json({ preview: plan, message: "Fixture preview generated" });
   } catch (error) {
@@ -1353,14 +1347,7 @@ export const applyTournamentFixtures = async (req, res) => {
     const tournament = await Tournament.findById(id);
     if (!tournament) return res.status(404).json({ message: "Tournament not found" });
 
-    const plan = planTournamentFixtures(tournament, {
-      format: req.body.format,
-      startAt: req.body.startAt,
-      gapHours: req.body.gapHours,
-      venue: req.body.venue,
-      legs: req.body.legs,
-      withFinal: req.body.withFinal,
-    });
+    const plan = planTournamentFixtures(tournament, fixtureOptionsFrom(req.body));
 
     // A pair's existing fixtures, whatever their stage or status, cover that
     // many of its planned meetings: the k-th planned meeting is created only if
@@ -1423,10 +1410,26 @@ export const applyTournamentFixtures = async (req, res) => {
       created.push(match._id);
     }
 
+    // Wizard extras saved with the fixtures: groups split automatically (only
+    // when the tournament had none), the series length and the reserve-day rule.
+    let tournamentChanged = false;
+    if (plan.autoGroups?.length && !(tournament.groups || []).length) {
+      tournament.groups = plan.autoGroups.map((g) => ({ name: g.name, teams: g.teams.map((t) => t?._id || t) }));
+      tournamentChanged = true;
+    }
+    if (plan.format === "series" && plan.bestOf) {
+      tournament.seriesBestOf = plan.bestOf;
+      tournamentChanged = true;
+    }
+    if (req.body.reserveDay !== undefined) {
+      tournament.reserveDay = req.body.reserveDay === true || req.body.reserveDay === "true";
+      tournamentChanged = true;
+    }
     if (created.length) {
       tournament.matches.push(...created);
-      await tournament.save();
+      tournamentChanged = true;
     }
+    if (tournamentChanged) await tournament.save();
 
     recordAudit({
       req,

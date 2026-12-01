@@ -14,8 +14,14 @@ Groups: **Added** (new), **Changed** (behaviour changed), **Fixed** (bug), **Sec
 
 ### Added
 - Shared UI kit (shadcn/ui-style, Radix + Tailwind) in Frontend/Shared/ui/shadcn on the existing --ui-* tokens, used first on the Teams list; a Back arrow on every inner page of both apps (history first, a sensible parent page when opened from a link), and the phone Back button now closes dialogs, sheets and the mobile menu. The CricAll logo is served in sharp, small retina sizes and the wide logo keeps its aspect ratio; team logos in match summaries and the overlay are no longer stretched or cropped (feat/ui-foundation)
+- Tournament format wizard for organizers: single match, best-of-N series (with a "series decided" banner), league / tri-series with a final or top-four playoffs, knockout with a seeded or random draw and an optional third-place match, and groups + knockout with an automatic group split. Live "N teams -> X matches, Y rounds" preview, rules in plain words, Urdu helper text, and the fixture list is shown before anything is created (feat/tournament-formats)
+
+### Fixed
+- App updates no longer reload open tabs by surprise. A new version installs in the background and both apps (User and Admin) show a small "A new version is ready" banner with Update and Later; only Update reloads, once. The banner waits while a match is being scored or a field is being edited, never shows on the first install, and the build version is shown in the footer (User) and sidebar (Admin) (fix/update-flow)
+- Knockout fixtures for a team count that is not 4, 8 or 16 no longer repeat round-one pairings (6 teams planned 4 first-round matches instead of 2) (feat/tournament-formats)
 
 ### Documentation
+- TRD §5.3.1 (T3.2, engine in the browser) gets four corrections for T3.5. The adapter fails on plain JSON at `markModified`. The engine's undo is not the server's undo. The Vite alias to `Backend/` does not work in the Docker build. The offline queue needs a new `clientBallId` for every tap ([#128](https://github.com/Abid-Tanoli/Cric-All/pull/128))
 - The 30 Nov deploy (VPS `6d36538` → `b3249e7`) is recorded in the plan and the handoff. The backup check in the runbook, the backup guide and the handoff greps the last 10 journal lines for "Backup written", because the off-site and systemd lines that follow it push it out of `-n 3` ([#126](https://github.com/Abid-Tanoli/Cric-All/pull/126))
 
 ## 2026-11-30
