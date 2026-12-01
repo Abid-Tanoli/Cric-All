@@ -1,5 +1,8 @@
 import React, { useState } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
+import { BackButton } from "@shared/ui/shadcn/back-button";
+import { useCloseOnBack } from "@shared/navigation/backNavigation";
+import { getAdminBackFallback } from "../navigation/backRoutes";
 import Navbar from "./Navbar";
 import Sidebar from "./Sidebar";
 import { LayoutContext } from "../context/LayoutContext";
@@ -10,6 +13,10 @@ export default function Layout({ children }) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const location = useLocation();
   const isLiveScoring = /^\/admin\/score\/[^/]+/.test(location.pathname);
+  const navigate = useNavigate();
+  const backFallback = getAdminBackFallback(location.pathname, location.search);
+  // Phone Back closes the slide-in menu instead of leaving the page.
+  useCloseOnBack(sidebarOpen, () => setSidebarOpen(false));
 
   const toggleSidebar = () => setSidebarOpen((v) => !v);
 
@@ -32,6 +39,11 @@ export default function Layout({ children }) {
             <Navbar onMenuClick={toggleSidebar} compact={isLiveScoring} />
           </div>
           <main className={`flex-1 overflow-y-auto overflow-x-hidden min-w-0 ${isLiveScoring ? "p-2 sm:p-3 xl:p-8" : "p-4 md:p-6 lg:p-8"}`}>
+            {backFallback && !isLiveScoring ? (
+              <div className="mb-3">
+                <BackButton navigate={navigate} fallback={backFallback} />
+              </div>
+            ) : null}
             {children}
           </main>
         </div>

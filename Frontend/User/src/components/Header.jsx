@@ -7,6 +7,7 @@ import { featureFlags } from "../config/features";
 import { useBrowseSections } from "./siteSections";
 import BrandMark from "@shared/branding/BrandMark";
 import Sheet from "@shared/ui/Sheet.jsx";
+import { useCloseOnBack } from "@shared/navigation/backNavigation";
 
 function MoreIcon() {
   return (
@@ -35,6 +36,8 @@ export default function Header({ user, hasOrg, onShowLogin, onShowRegister, onLo
     : [{ name: "Matches", path: "/" }, { name: "Series", path: "/series" }, ...browse];
 
   const closeMobile = () => setMobileMenuOpen(false);
+  // Phone/browser Back closes the mobile menu instead of leaving the page.
+  useCloseOnBack(mobileMenuOpen, closeMobile);
   const closeMore = () => setMoreOpen(false);
   const openLogin = () => {
     if (onShowLogin) onShowLogin();
