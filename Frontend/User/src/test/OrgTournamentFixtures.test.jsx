@@ -60,23 +60,50 @@ describe("Fixtures tab — double round and final", () => {
     createOrgTournamentMatch.mockReset();
   });
 
-  it("asks the server for a double round with a final", async () => {
+  it("the wizard asks the server for a double round with a final", async () => {
     previewOrgTournamentFixtures.mockResolvedValue({
-      preview: { format: "round-robin", totalMatches: 6, tbdMatches: 4, final: true, warnings: [] },
+      preview: {
+        format: "round-robin",
+        legs: 2,
+        final: true,
+        totalMatches: 6,
+        tbdMatches: 1,
+        rulesText: ["20 overs per side; a bowler can bowl at most 4 overs."],
+        warnings: [],
+        matches: [
+          { matchNumber: 1, round: 1, team1: "t1", team2: "t2", isTbd: false },
+          { matchNumber: 7, round: 7, isTbd: true, stage: "final", stageLabel: "Final", seeds: ["1st on the points table", "2nd on the points table"] },
+        ],
+      },
     });
     renderTab();
 
+    fireEvent.click(screen.getByRole("radio", { name: /League \/ tri-series/ }));
     fireEvent.change(screen.getByLabelText("Rounds"), { target: { value: "2" } });
-    fireEvent.click(screen.getByLabelText("Add a final (1st v 2nd on the points table)"));
-    fireEvent.click(screen.getByRole("button", { name: "Preview" }));
+    fireEvent.change(screen.getByLabelText("After the league"), { target: { value: "final" } });
+    expect(screen.getByText("3 teams → 7 matches, 7 rounds", { selector: "p" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Show fixtures" }));
 
     await waitFor(() => expect(previewOrgTournamentFixtures).toHaveBeenCalledTimes(1));
     expect(previewOrgTournamentFixtures).toHaveBeenCalledWith(
       ORG_ID,
       TOURNAMENT_ID,
-      expect.objectContaining({ format: "round-robin", legs: 2, withFinal: true })
+      expect.objectContaining({ format: "round-robin", legs: 2, playoffs: "final", withFinal: true, teamIds: ["t1", "t2", "t3"] })
     );
-    expect(await screen.findByText(/6 concrete match\(es\).*plus the final \(1st v 2nd\)/)).toBeInTheDocument();
+    expect(await screen.findByText("Alpha CC v Bravo CC")).toBeInTheDocument();
+    expect(screen.getByText("1st on the points table v 2nd on the points table")).toBeInTheDocument();
+    expect(screen.getByText(/20 overs per side/)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Confirm and create" })).toBeEnabled();
+  });
+
+  it("a series needs exactly two teams", () => {
+    renderTab();
+    fireEvent.click(screen.getByRole("radio", { name: /Series \(best of N\)/ }));
+    expect(screen.getByText("Pick exactly 2 teams.")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Show fixtures" })).toBeDisabled();
+    fireEvent.click(screen.getByRole("checkbox", { name: /Charlie CC/ }));
+    expect(screen.queryByText("Pick exactly 2 teams.")).toBeNull();
+    expect(screen.getByText("2 teams → 3 matches, 3 rounds", { selector: "p" })).toBeInTheDocument();
   });
 
   it("creates the final between the top two once the league is over", async () => {
