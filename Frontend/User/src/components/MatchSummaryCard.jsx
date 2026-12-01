@@ -97,7 +97,7 @@ const MatchSummaryCard = ({ match }) => {
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "28px" }}>
           <div style={{ textAlign: "center", flex: 1 }}>
             {getLogo(team1) && (
-              <img src={getLogo(team1)} alt="" style={{ width: "48px", height: "48px", borderRadius: "50%", margin: "0 auto 8px" }} />
+              <img src={getLogo(team1)} alt="" width={48} height={48} style={{ width: "48px", height: "48px", borderRadius: "50%", margin: "0 auto 8px", objectFit: "contain" }} />
             )}
             <div style={{ fontSize: "16px", fontWeight: 700 }}>{getShortName(team1)}</div>
             {inn1 && (
@@ -124,7 +124,7 @@ const MatchSummaryCard = ({ match }) => {
 
           <div style={{ textAlign: "center", flex: 1 }}>
             {getLogo(team2) && (
-              <img src={getLogo(team2)} alt="" style={{ width: "48px", height: "48px", borderRadius: "50%", margin: "0 auto 8px" }} />
+              <img src={getLogo(team2)} alt="" width={48} height={48} style={{ width: "48px", height: "48px", borderRadius: "50%", margin: "0 auto 8px", objectFit: "contain" }} />
             )}
             <div style={{ fontSize: "16px", fontWeight: 700 }}>{getShortName(team2)}</div>
             {inn2 && (

@@ -52,6 +52,11 @@ test('builds User and Admin assets; Admin icons differ from User icons', async (
     'favicon-32.png',
     'brand/emblem.png',
     'brand/logo-full.png',
+    'brand/emblem-64.png',
+    'brand/emblem-128.png',
+    'brand/emblem-256.png',
+    'brand/logo-full-64.png',
+    'brand/logo-full-128.png',
     'offline.html',
   ]
   for (const file of expected) {
