@@ -10,7 +10,7 @@ Groups: **Added** (new), **Changed** (behaviour changed), **Fixed** (bug), **Sec
 ## [Unreleased]
 
 ### Documentation
-- TRD §5.3.1 (T3.2, engine in the browser) gets four corrections for T3.5. The adapter fails on plain JSON at `markModified`. The engine's undo is not the server's undo. The Vite alias to `Backend/` does not work in the Docker build. The offline queue needs a new `clientBallId` for every tap.
+- TRD §5.3.1 (T3.2, engine in the browser) gets four corrections for T3.5. The adapter fails on plain JSON at `markModified`. The engine's undo is not the server's undo. The Vite alias to `Backend/` does not work in the Docker build. The offline queue needs a new `clientBallId` for every tap ([#128](https://github.com/Abid-Tanoli/Cric-All/pull/128))
 - The 30 Nov deploy (VPS `6d36538` → `b3249e7`) is recorded in the plan and the handoff. The backup check in the runbook, the backup guide and the handoff greps the last 10 journal lines for "Backup written", because the off-site and systemd lines that follow it push it out of `-n 3` ([#126](https://github.com/Abid-Tanoli/Cric-All/pull/126))
 
 ## 2026-11-30
