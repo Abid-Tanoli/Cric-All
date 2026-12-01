@@ -140,6 +140,12 @@ export default defineConfig(({ mode }) => {
         zod: path.resolve(currentDir, 'node_modules/zod'),
         axios: path.resolve(currentDir, 'node_modules/axios'),
         'socket.io-client': path.resolve(currentDir, 'node_modules/socket.io-client'),
+        // UI kit deps used by Frontend/Shared/ui/shadcn (same reason as react above).
+        'radix-ui': path.resolve(currentDir, 'node_modules/radix-ui'),
+        'class-variance-authority': path.resolve(currentDir, 'node_modules/class-variance-authority'),
+        'clsx': path.resolve(currentDir, 'node_modules/clsx'),
+        'tailwind-merge': path.resolve(currentDir, 'node_modules/tailwind-merge'),
+        'sonner': path.resolve(currentDir, 'node_modules/sonner'),
       },
     },
     server: {

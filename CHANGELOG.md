@@ -10,6 +10,7 @@ Groups: **Added** (new), **Changed** (behaviour changed), **Fixed** (bug), **Sec
 ## [Unreleased]
 
 ### Added
+- Shared UI kit (shadcn/ui-style, Radix + Tailwind) in Frontend/Shared/ui/shadcn on the existing --ui-* tokens, used first on the Teams list; a Back arrow on every inner page of both apps (history first, a sensible parent page when opened from a link), and the phone Back button now closes dialogs, sheets and the mobile menu. The CricAll logo is served in sharp, small retina sizes and the wide logo keeps its aspect ratio; team logos in match summaries and the overlay are no longer stretched or cropped (feat/ui-foundation)
 - Tournament format wizard for organizers: single match, best-of-N series (with a "series decided" banner), league / tri-series with a final or top-four playoffs, knockout with a seeded or random draw and an optional third-place match, and groups + knockout with an automatic group split. Live "N teams -> X matches, Y rounds" preview, rules in plain words, Urdu helper text, and the fixture list is shown before anything is created (feat/tournament-formats)
 
 ### Fixed

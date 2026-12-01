@@ -119,6 +119,17 @@ export async function buildBrand({
   const fullLogo = path.join(dir, 'logo-full.png')
   await copyFile(existsSync(fullLogo) ? fullLogo : emblemPath, path.join(brandOutDir, 'logo-full.png'))
 
+  // Small, retina-sharp copies for in-app use (BrandMark picks one with srcset):
+  // the original is far larger than a 24-44px header mark needs. Aspect ratio is
+  // kept; nothing is cropped or stretched.
+  for (const px of [64, 128, 256]) {
+    await writeFile(path.join(brandOutDir, `emblem-${px}.png`), await fitInto(sharp, emblemPath, px, px))
+  }
+  const fullSource = existsSync(fullLogo) ? fullLogo : emblemPath
+  for (const px of [64, 128, 256]) {
+    await writeFile(path.join(brandOutDir, `logo-full-${px}.png`), await fitInto(sharp, fullSource, px * 8, px))
+  }
+
   const template = await readFile(path.join(dir, 'offline.template.html'), 'utf8')
   const offline = template
     .replaceAll('__APP_NAME__', escapeHtml(name))

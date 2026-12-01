@@ -1,0 +1,98 @@
+import React from 'react'
+import { Label as LabelPrimitive, Select as SelectPrimitive } from 'radix-ui'
+import { cn, focusRing } from './utils'
+
+const fieldBase = `w-full min-w-0 rounded-ui border border-ui-border bg-ui-surface px-3 text-ui-text placeholder:text-ui-muted disabled:cursor-not-allowed disabled:bg-ui-disabled disabled:text-ui-on-disabled aria-invalid:border-ui-danger ${focusRing}`
+
+export const Input = React.forwardRef(function Input({ className, type = 'text', ...props }, ref) {
+  return <input ref={ref} type={type} data-slot="input" className={cn(fieldBase, 'min-h-11 py-2', className)} {...props} />
+})
+
+export const Textarea = React.forwardRef(function Textarea({ className, ...props }, ref) {
+  return <textarea ref={ref} data-slot="textarea" className={cn(fieldBase, 'min-h-24 py-2', className)} {...props} />
+})
+
+export function Label({ className, ...props }) {
+  return (
+    <LabelPrimitive.Root
+      data-slot="label"
+      className={cn('flex items-center gap-2 font-semibold text-ui-text peer-disabled:opacity-60', className)}
+      {...props}
+    />
+  )
+}
+
+/** Short Urdu helper line under a form field (English UI, Urdu helper only). */
+export function UrduHint({ className, ...props }) {
+  return <p lang="ur" dir="rtl" className={cn('text-sm leading-relaxed text-ui-muted', className)} {...props} />
+}
+
+const Chevron = (props) => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true" {...props}>
+    <path d="m6 9 6 6 6-6" />
+  </svg>
+)
+const Check = (props) => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true" {...props}>
+    <path d="M20 6 9 17l-5-5" />
+  </svg>
+)
+
+export const Select = SelectPrimitive.Root
+export const SelectGroup = SelectPrimitive.Group
+export const SelectValue = SelectPrimitive.Value
+
+export const SelectTrigger = React.forwardRef(function SelectTrigger({ className, children, ...props }, ref) {
+  return (
+    <SelectPrimitive.Trigger
+      ref={ref}
+      data-slot="select-trigger"
+      className={cn(fieldBase, 'flex min-h-11 items-center justify-between gap-2 py-2 data-[placeholder]:text-ui-muted', className)}
+      {...props}
+    >
+      {children}
+      <SelectPrimitive.Icon asChild>
+        <Chevron className="size-4 opacity-70" />
+      </SelectPrimitive.Icon>
+    </SelectPrimitive.Trigger>
+  )
+})
+
+export function SelectContent({ className, children, position = 'popper', ...props }) {
+  return (
+    <SelectPrimitive.Portal>
+      <SelectPrimitive.Content
+        data-slot="select-content"
+        position={position}
+        className={cn(
+          'relative z-[120] max-h-[min(24rem,var(--radix-select-content-available-height))] min-w-[8rem] overflow-y-auto rounded-ui border border-ui-divider bg-ui-surface text-ui-text shadow-lg',
+          position === 'popper' && 'w-[var(--radix-select-trigger-width)] translate-y-1',
+          className,
+        )}
+        {...props}
+      >
+        <SelectPrimitive.Viewport className="p-1">{children}</SelectPrimitive.Viewport>
+      </SelectPrimitive.Content>
+    </SelectPrimitive.Portal>
+  )
+}
+
+export function SelectItem({ className, children, ...props }) {
+  return (
+    <SelectPrimitive.Item
+      data-slot="select-item"
+      className={cn(
+        'relative flex min-h-11 w-full cursor-default select-none items-center rounded-md py-2 pl-3 pr-8 outline-none data-[disabled]:pointer-events-none data-[highlighted]:bg-ui-divider data-[disabled]:opacity-50',
+        className,
+      )}
+      {...props}
+    >
+      <SelectPrimitive.ItemText>{children}</SelectPrimitive.ItemText>
+      <span className="absolute right-2 flex size-4 items-center justify-center">
+        <SelectPrimitive.ItemIndicator>
+          <Check className="size-4" />
+        </SelectPrimitive.ItemIndicator>
+      </span>
+    </SelectPrimitive.Item>
+  )
+}

@@ -1,5 +1,6 @@
 import React, { useEffect, useId, useRef } from "react";
 import { createPortal } from "react-dom";
+import { useCloseOnBack } from "../navigation/backNavigation";
 
 // T2.2: bottom sheet (centred dialog from 768px) for short choices such as
 // "How out?" or a confirmation. Styles: `.ui-sheet` in Shared/styles/theme.css.
@@ -17,6 +18,8 @@ const FOCUSABLE = [
 export default function Sheet({ open, onClose, title, className = "", children }) {
   const titleId = useId();
   const sheetRef = useRef(null);
+  // Phone/browser Back closes the sheet instead of leaving the page.
+  useCloseOnBack(Boolean(open), onClose);
 
   useEffect(() => {
     if (!open) return undefined;

@@ -351,7 +351,7 @@ export default function Overlay() {
               <div style={{ display: "flex", alignItems: "center", gap: 18, flexWrap: "wrap", minWidth: 0 }}>
                 {teamA ? (
                   <div style={{ display: "flex", alignItems: "center", gap: 10, minWidth: 0 }}>
-                    {showLogos && teamA.team?.logo ? <img src={teamA.team.logo} alt="" style={{ width: 34, height: 34, borderRadius: "50%", objectFit: "cover", background: "rgba(255,255,255,0.1)" }} /> : null}
+                    {showLogos && teamA.team?.logo ? <img src={teamA.team.logo} alt="" style={{ width: 34, height: 34, borderRadius: "50%", objectFit: "contain", background: "rgba(255,255,255,0.1)" }} /> : null}
                     <div style={{ minWidth: 0 }}>
                       {showTeams ? <div style={{ fontWeight: 800, fontSize: 18, lineHeight: 1.1, whiteSpace: "nowrap" }}>{teamName(teamA.team)}</div> : null}
                       {showScore ? <div style={{ fontWeight: 700, fontSize: 22, lineHeight: 1.1 }}>{teamA.scoreText} <span style={{ fontSize: 14, fontWeight: 600, color: muted }}>{teamA.oversText}</span></div> : null}
@@ -360,7 +360,7 @@ export default function Overlay() {
                 ) : null}
                 {teamB ? (
                   <div style={{ display: "flex", alignItems: "center", gap: 10, minWidth: 0 }}>
-                    {showLogos && teamB.team?.logo ? <img src={teamB.team.logo} alt="" style={{ width: 34, height: 34, borderRadius: "50%", objectFit: "cover", background: "rgba(255,255,255,0.1)" }} /> : null}
+                    {showLogos && teamB.team?.logo ? <img src={teamB.team.logo} alt="" style={{ width: 34, height: 34, borderRadius: "50%", objectFit: "contain", background: "rgba(255,255,255,0.1)" }} /> : null}
                     <div style={{ minWidth: 0 }}>
                       {showTeams ? <div style={{ fontWeight: 800, fontSize: 18, lineHeight: 1.1, whiteSpace: "nowrap" }}>{teamName(teamB.team)}</div> : null}
                       {showScore ? <div style={{ fontWeight: 700, fontSize: 22, lineHeight: 1.1 }}>{teamB.scoreText} <span style={{ fontSize: 14, fontWeight: 600, color: muted }}>{teamB.oversText}</span></div> : null}

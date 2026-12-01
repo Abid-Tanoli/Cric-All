@@ -4,6 +4,7 @@ import { ThemeProvider } from "./context/ThemeContext";
 import { CommunityConfigProvider } from "./community/CommunityConfigContext";
 import Header from "./components/Header";
 import BottomNav from "./components/BottomNav";
+import PageBackBar from "./components/PageBackBar";
 import Footer from "./components/Footer";
 import OfflineBanner from "./components/OfflineBanner";
 import InstallAppBanner from "./components/InstallAppBanner";
@@ -175,6 +176,7 @@ function AppShell() {
       <OfflineBanner />
       <SocketStatusIndicator getSocket={getSocket} />
       <AppHeader />
+      <PageBackBar />
       <main className="flex-1">
         <Suspense fallback={<div className="flex items-center justify-center min-h-screen bg-cric-bg"><div className="w-10 h-10 border-4 border-cric-accent border-t-transparent rounded-full animate-spin" /></div>}>
           <Routes>

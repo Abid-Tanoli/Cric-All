@@ -7,6 +7,7 @@ import { orgTypeFromSearchParams } from "../components/OrgTypeFilter";
 import LevelFilter from "../components/LevelFilter";
 import AgeFilter from "../components/AgeFilter";
 import { activeAgeGroup } from "../utils/ageGroups";
+import { Button, Card, Input, Badge, cn } from "@shared/ui/shadcn";
 import { normalizeOrgType, orgTypeIcon, orgTypeLabel, teamRoleLabel, verificationBadge } from "../../../Shared/orgTypes.js";
 
 const ICONS = {
@@ -113,43 +114,43 @@ export default function Teams() {
 
       <div className="max-w-7xl mx-auto px-4 py-8">
         {/* Search & Filter */}
-        <div className="bg-cric-card rounded-2xl shadow-sm border border-slate-100 p-4 mb-8">
-          <div className="flex flex-wrap gap-2 mb-4">
-            <button
+        <Card className="mb-8">
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Team category">
+            <Button
+              size="sm"
+              variant={activeCategory === "all" ? "default" : "secondary"}
+              aria-pressed={activeCategory === "all"}
               onClick={() => setActiveCategory("all")}
-              className={`px-4 py-2 rounded-xl font-black text-xs uppercase tracking-wider transition-all ${
-                activeCategory === "all" ? "bg-cric-accent text-white" : "bg-cric-bg text-cric-muted hover:bg-slate-200"
-              }`}
             >
               📋 All
-            </button>
+            </Button>
             {visibleCategories.map(cat => (
-              <button
+              <Button
                 key={cat}
+                size="sm"
+                variant={activeCategory === cat ? "default" : "secondary"}
+                aria-pressed={activeCategory === cat}
                 onClick={() => setActiveCategory(cat)}
-                className={`px-4 py-2 rounded-xl font-black text-xs uppercase tracking-wider transition-all ${
-                  activeCategory === cat ? "bg-cric-accent text-white" : "bg-cric-bg text-cric-muted hover:bg-slate-200"
-                }`}
               >
                 {ICONS[cat] || "📋"} {cat}
-              </button>
+              </Button>
             ))}
           </div>
-          <div className="mb-4 max-w-sm space-y-2">
+          <div className="max-w-sm space-y-2">
             <LevelFilter ariaLabel="Filter by organization type" options={orgTypeOptions} />
             <AgeFilter />
           </div>
-          <input
-            type="text"
+          <Input
+            type="search"
+            aria-label="Search teams or organizations"
             placeholder="Search teams or organizations..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full border border-cric-border rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-cric-accent"
           />
-          <div className="mt-4">
+          <div>
             <LocationFilters />
           </div>
-        </div>
+        </Card>
 
         {loading ? (
           <LoadingWithTimeout label="Loading Teams..." />
@@ -160,9 +161,7 @@ export default function Teams() {
             <p className="text-cric-muted text-sm mb-4">
               Teams could not be loaded right now. Please try again soon.
             </p>
-            <button onClick={fetchTeams} className="px-6 py-3 bg-blue-600 text-white rounded-xl font-black text-xs uppercase tracking-widest hover:bg-blue-700 transition-all">
-              Try Again
-            </button>
+            <Button onClick={fetchTeams}>Try Again</Button>
           </div>
         ) : Object.keys(groupedTeams).length === 0 ? (
           <div className="text-center py-20">
@@ -178,16 +177,16 @@ export default function Teams() {
                 <h2 className="text-3xl font-black text-cric-accent uppercase tracking-tighter italic">
                   {category}s
                 </h2>
-                <span className="px-3 py-1 bg-cric-card text-blue-800 rounded-full text-xs font-bold">
+                <Badge variant="secondary">
                   {catTeams.length} team{catTeams.length > 1 ? 's' : ''}
-                </span>
+                </Badge>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
                 {catTeams.map(team => (
-                  <div
+                  <Card
                     key={team._id}
-                    className="bg-cric-card rounded-2xl border border-slate-100 overflow-hidden hover:shadow-xl transition-all group"
+                    className={cn("group gap-0 overflow-hidden p-0 transition-shadow hover:shadow-lg sm:p-0")}
                   >
                     <Link to={`/teams/${team._id}`} className="block">
                     <div
@@ -195,7 +194,7 @@ export default function Teams() {
                       style={{ background: `linear-gradient(135deg, ${team.teamColorPrimary || '#031d44'}, ${team.teamColorSecondary || '#003087'})` }}
                     >
                       {team.logo ? (
-                        <img src={team.logo} alt="" className="h-14 w-14 object-contain rounded-full bg-white/20 p-1" />
+                        <img src={team.logo} alt="" width={56} height={56} loading="lazy" className="h-14 w-14 object-contain rounded-full bg-white/20 p-1" />
                       ) : (
                         <span className="text-2xl font-black text-white/80">{team.shortName || team.name.substring(0, 3).toUpperCase()}</span>
                       )}
@@ -224,7 +223,7 @@ export default function Teams() {
                           </span>
                         ) : null}
                       </div>
-                      <div className="flex items-center justify-between mt-3 pt-3 border-t border-slate-100">
+                      <div className="flex items-center justify-between mt-3 pt-3 border-t border-ui-divider">
                         <span className="text-xs text-cric-muted">👥 {team.players?.length || 0} players</span>
                         {team.address?.city && (
                           <span className="text-xs text-cric-muted">📍 {team.address.city}</span>
@@ -233,7 +232,7 @@ export default function Teams() {
                     </div>
                     </Link>
                     {team.organizationRef?.slug && team.organizationRef.isPublic !== false ? (
-                      <div className="border-t border-slate-100 px-4 py-2">
+                      <div className="border-t border-ui-divider px-4 py-2">
                         <Link
                           to={`/club/${team.organizationRef.slug}`}
                           className="text-[10px] font-black uppercase tracking-wider text-cric-accent hover:underline"
@@ -242,7 +241,7 @@ export default function Teams() {
                         </Link>
                       </div>
                     ) : null}
-                  </div>
+                  </Card>
                 ))}
               </div>
             </div>
