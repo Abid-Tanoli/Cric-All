@@ -26,7 +26,8 @@ Ek task ka kuch hissa reh jaye to woh hissa naye ID ke saath 05 mein rahe, aur m
 | ID | Kaam | Mukammal tareekh | PR | Commit | Deploy | Kaise dekha |
 |---|---|---|---|---|---|---|
 | T1.1 | NRR, abandoned points, ek helper (B1–B3) | 28 Nov 2026 | #90 | `fb2526e` | 28 Nov tak (VPS `6d36538`) | `stats:recompute` dry run: 7 match `ok`, Final mein sirf career 4s/6s; backup 17:14; `-- --apply`: 102 player records, ranking positions dobara (Abid ke saath, 28 Nov) |
-| T3.2 | Engine browser mein chal sakta hai? (jaanch) | 28 Nov 2026 | #104 | `2ed643d` | docs, 28 Nov | Jawab TRD §5.3.1: esbuild browser bundle (32.9 KB) bina error; V8 sandbox (bina Node globals) mein balls aur undo sahi |
+| T1.2 | `clientBallId`, dohri ball band (B6) | 1 Dec 2026 | #97 | `c803548` | 28 Nov (VPS `6d36538`) | Live, test club (Abid, 1 Dec). Request mein `clientBallId` tha. `score` ko Replay XHR se dobara bheja: `duplicate: true`, reload ke baad score wohi. Undo ke baad `revert-ball` dobara bheja: `duplicate: true`, sirf ek ball wapas. Phone par airplane mode mein ball dali, net aane par wohi ball dobara dali: ek hi ball bani. Do requests ek saath: automated test (live par ikhtiyari). e2e 81/82, naye 4 check pass (1 purana check `master` par bhi fail, 05 §7) |
+| T3.2 | Engine browser mein chal sakta hai? (jaanch) | 28 Nov 2026 | #104 | `2ed643d` | docs, 28 Nov | Jawab TRD §5.3.1: esbuild browser bundle (32.9 KB) bina error; V8 sandbox (bina Node globals) mein balls aur undo sahi. Sudhaar 1 Dec (#128): adapter plain JSON par `markModified` se toot-ta hai, engine ka undo server ka undo nahi |
 
 ## Jaanch mukammal
 
