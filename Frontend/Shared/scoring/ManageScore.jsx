@@ -22,6 +22,7 @@ import { getInningsBreakData } from './utils/inningsBreak';
 import { getLastOverBowlerId, isNextBowlerRequired } from './utils/nextBowler';
 import { useScoringAdapters } from './ScoringAdapters';
 import ShareButton from '@shared/components/ShareButton';
+import { usePwaUpdateHold } from '@shared/pwa/PwaUpdatePrompt';
 
 export default function ManageScore({ matchId, tabId }) {
     const adapters = useScoringAdapters();
@@ -141,6 +142,8 @@ export default function ManageScore({ matchId, tabId }) {
     const [showSecondInningsSetup, setShowSecondInningsSetup] = useState(false);
     const inningsBreakData = getInningsBreakData(selectedMatch);
     const inningsBreakActive = Boolean(inningsBreakData);
+    // Never offer an app update (which reloads) while a match is being scored.
+    usePwaUpdateHold(Boolean(selectedMatch) && selectedMatch?.status !== 'completed');
 
     React.useEffect(() => {
         if (!inningsBreakActive) setShowSecondInningsSetup(false);

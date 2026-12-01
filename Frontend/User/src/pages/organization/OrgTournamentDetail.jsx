@@ -2,7 +2,6 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import RequestDeletionButton from "../../components/RequestDeletionButton";
 import SponsorStrip from "../../components/SponsorStrip";
 import {
-  FIXTURE_FORMATS,
   FIXTURE_STAGES,
   competitionErrorMessage,
   groupFixtures,
@@ -12,7 +11,6 @@ import {
 import { PERMISSIONS, can, formatDate, formatDateTime } from "../../lib/orgUi";
 import {
   addOrgTournamentTeams,
-  applyOrgTournamentFixtures,
   createOrgSponsor,
   createOrgTournamentMatch,
   deleteOrgSponsor,
@@ -22,7 +20,6 @@ import {
   getTeamRoster,
   listOrgSponsors,
   listPublicTeams,
-  previewOrgTournamentFixtures,
   recomputeOrgTournamentPoints,
   removeOrgTournamentTeam,
   reorderOrgSponsors,
@@ -35,6 +32,8 @@ import {
   uploadOrgSponsorLogo,
 } from "../../services/organizationApi";
 import { TeamPicker, TournamentForm } from "./CompetitionForms";
+import FixtureWizard from "./FixtureWizard";
+import { seriesStateFromFixtures } from "../../lib/fixtureWizard";
 import { MatchSetup } from "./OrgMatches";
 import {
   Banner,
@@ -770,9 +769,6 @@ function CreateFinal({ orgId, tournamentId, detail, fixtures, onSaved, onError }
 }
 
 export function FixturesTab({ orgId, tournamentId, detail, fixtures, canManage, canFixture, onSaved, onError }) {
-  const [options, setOptions] = useState({ format: "round-robin", startAt: "", gapHours: 2, venue: "", legs: 1, withFinal: false });
-  const roundRobinStyle = options.format === "round-robin" || options.format === "group";
-  const [preview, setPreview] = useState(null);
   const [busy, setBusy] = useState(false);
   const [setupFor, setSetupFor] = useState(null);
   const [manual, setManual] = useState({
@@ -786,43 +782,10 @@ export function FixturesTab({ orgId, tournamentId, detail, fixtures, canManage, 
   });
 
   const grouped = useMemo(() => groupFixtures(fixtures), [fixtures]);
-
-  const previewFixtures = async () => {
-    setBusy(true);
-    onError("");
-    try {
-      const response = await previewOrgTournamentFixtures(orgId, tournamentId, {
-        ...options,
-        gapHours: Number(options.gapHours) || 2,
-      });
-      setPreview(response?.preview || null);
-      onSaved("Fixture preview ready.");
-    } catch (error) {
-      onError(competitionErrorMessage(error, "Could not preview the fixtures."));
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  const applyFixtures = async () => {
-    if (!window.confirm("Apply these fixtures? Existing pairings are skipped and completed matches are never touched.")) {
-      return;
-    }
-    setBusy(true);
-    onError("");
-    try {
-      const response = await applyOrgTournamentFixtures(orgId, tournamentId, {
-        ...options,
-        gapHours: Number(options.gapHours) || 2,
-      });
-      setPreview(null);
-      onSaved(response?.message || "Fixtures applied.");
-    } catch (error) {
-      onError(competitionErrorMessage(error, "Could not apply the fixtures."));
-    } finally {
-      setBusy(false);
-    }
-  };
+  const series = useMemo(
+    () => seriesStateFromFixtures(fixtures, detail?.teams || [], detail?.seriesBestOf),
+    [fixtures, detail]
+  );
 
   const addManualFixture = async (event) => {
     event.preventDefault();
@@ -852,95 +815,28 @@ export function FixturesTab({ orgId, tournamentId, detail, fixtures, canManage, 
     }
   };
 
+  const seriesTeamName = (id) => teamName((detail?.teams || []).find((t) => idOf(t) === id));
+
   return (
     <div className="space-y-4">
+      {series ? (
+        <div role="status" className={card}>
+          <p className={eyebrow}>Series · best of {detail.seriesBestOf}</p>
+          <p className="mt-1 text-base font-bold text-cric-text">
+            {seriesTeamName(series.teams[0])} {series.wins[series.teams[0]]} – {series.wins[series.teams[1]]} {seriesTeamName(series.teams[1])}
+          </p>
+          <p className="mt-1 text-sm text-cric-muted">
+            {series.winner
+              ? `Series decided: ${seriesTeamName(series.winner)} win${series.deadRubbers ? `. ${series.deadRubbers} match${series.deadRubbers === 1 ? " is a dead rubber" : "es are dead rubbers"} (play or abandon them).` : "."}`
+              : series.decided
+                ? "Series drawn."
+                : `${series.remaining} match${series.remaining === 1 ? "" : "es"} to play.`}
+          </p>
+        </div>
+      ) : null}
       {canFixture ? (
         <>
-          <div className={card}>
-            <p className={eyebrow}>Auto-generate</p>
-            <h3 className={`${sectionTitle} mt-1`}>Fixture preview</h3>
-            <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              <Field label="Format">
-                <select
-                  value={options.format}
-                  onChange={(event) => setOptions((prev) => ({ ...prev, format: event.target.value }))}
-                  className={input}
-                >
-                  {FIXTURE_FORMATS.map((format) => (
-                    <option key={format.value} value={format.value}>
-                      {format.label}
-                    </option>
-                  ))}
-                </select>
-              </Field>
-              <Field label="Starts">
-                <input
-                  type="datetime-local"
-                  value={options.startAt}
-                  onChange={(event) => setOptions((prev) => ({ ...prev, startAt: event.target.value }))}
-                  className={input}
-                />
-              </Field>
-              <Field label="Gap (hours)">
-                <input
-                  type="number"
-                  min={1}
-                  value={options.gapHours}
-                  onChange={(event) => setOptions((prev) => ({ ...prev, gapHours: event.target.value }))}
-                  className={input}
-                />
-              </Field>
-              <Field label="Venue">
-                <input
-                  value={options.venue}
-                  onChange={(event) => setOptions((prev) => ({ ...prev, venue: event.target.value }))}
-                  className={input}
-                  maxLength={200}
-                />
-              </Field>
-              {roundRobinStyle ? (
-                <Field label="Rounds">
-                  <select
-                    value={options.legs}
-                    onChange={(event) => setOptions((prev) => ({ ...prev, legs: Number(event.target.value) }))}
-                    className={input}
-                  >
-                    <option value={1}>Single round (each pair once)</option>
-                    <option value={2}>Double round (each pair twice)</option>
-                  </select>
-                </Field>
-              ) : null}
-            </div>
-            {options.format === "round-robin" ? (
-              <label className="mt-3 flex items-center gap-2 text-xs font-semibold">
-                <input
-                  type="checkbox"
-                  checked={options.withFinal}
-                  onChange={(event) => setOptions((prev) => ({ ...prev, withFinal: event.target.checked }))}
-                />
-                Add a final (1st v 2nd on the points table)
-              </label>
-            ) : null}
-            <div className="mt-3 flex flex-wrap gap-2">
-              <button type="button" onClick={previewFixtures} disabled={busy} className={secondaryButton}>
-                Preview
-              </button>
-              <button type="button" onClick={applyFixtures} disabled={busy || !preview} className={primaryButton}>
-                Apply
-              </button>
-            </div>
-            {preview ? (
-              <p className="mt-3 text-xs font-semibold text-cric-muted">
-                {preview.format}: {preview.totalMatches} concrete match(es), {preview.tbdMatches} TBD
-                {preview.final ? " · plus the final (1st v 2nd), created below once the league is over" : ""}
-                {preview.warnings?.length ? ` — ${preview.warnings.join(" ")}` : ""}
-              </p>
-            ) : (
-              <p className="mt-3 text-[10px] font-bold uppercase tracking-widest text-cric-muted">
-                Preview first. Apply asks for confirmation.
-              </p>
-            )}
-          </div>
+          <FixtureWizard orgId={orgId} tournamentId={tournamentId} detail={detail} onSaved={onSaved} onError={onError} />
 
           <form onSubmit={addManualFixture} className={card}>
             <p className={eyebrow}>Single fixture</p>
