@@ -9,6 +9,9 @@ Groups: **Added** (new), **Changed** (behaviour changed), **Fixed** (bug), **Sec
 
 ## [Unreleased]
 
+### Fixed
+- App updates no longer reload open tabs by surprise. A new version installs in the background and both apps (User and Admin) show a small "A new version is ready" banner with Update and Later; only Update reloads, once. The banner waits while a match is being scored or a field is being edited, never shows on the first install, and the build version is shown in the footer (User) and sidebar (Admin) (fix/update-flow)
+
 ### Documentation
 - The 30 Nov deploy (VPS `6d36538` → `b3249e7`) is recorded in the plan and the handoff. The backup check in the runbook, the backup guide and the handoff greps the last 10 journal lines for "Backup written", because the off-site and systemd lines that follow it push it out of `-n 3` ([#126](https://github.com/Abid-Tanoli/Cric-All/pull/126))
 
