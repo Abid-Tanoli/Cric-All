@@ -146,10 +146,14 @@ export default function SimpleMatches({ activeTab, onTabChange, live, results, u
 
   return (
     <div className="min-h-screen bg-[var(--ui-bg)] text-[var(--ui-text)]">
-      <div className="mx-auto max-w-3xl space-y-4 px-4 py-4">
+      <div className="page-container space-y-4 py-4 lg:py-6">
         <h1 className="text-2xl font-bold">Matches</h1>
 
-        <div role="group" aria-label="Show matches" className="grid grid-cols-4 gap-1 rounded-[var(--ui-radius)] border border-[var(--ui-divider)] bg-[var(--ui-surface)] p-1">
+        {/* Phone: tabs, filters, list. Desktop (lg+): filters in a sticky left
+            column, tabs and the list on the right. */}
+        <div className="grid gap-4 lg:grid-cols-[280px_minmax(0,1fr)] lg:items-start lg:gap-6">
+
+        <div role="group" aria-label="Show matches" className="grid grid-cols-4 gap-1 lg:col-start-2 lg:row-start-1 rounded-[var(--ui-radius)] border border-[var(--ui-divider)] bg-[var(--ui-surface)] p-1">
           {TABS.map((tab) => {
             const pressed = tab.key === activeTab;
             return (
@@ -169,12 +173,13 @@ export default function SimpleMatches({ activeTab, onTabChange, live, results, u
         </div>
 
         {/* Level, age, place. All three keep their state in the URL. */}
-        <div className="grid gap-3">
+        <div className="grid gap-3 lg:sticky lg:top-4 lg:col-start-1 lg:row-span-2 lg:row-start-1">
           <LevelFilter />
           <AgeFilter />
           <LocationFilters />
         </div>
 
+        <div className="min-w-0 space-y-4 lg:col-start-2 lg:row-start-2">
         {error && !hasMatches ? (
           <p role="status" className="ui-card">
             {error}
@@ -195,6 +200,8 @@ export default function SimpleMatches({ activeTab, onTabChange, live, results, u
         ) : null}
 
         {footer}
+        </div>
+        </div>
       </div>
     </div>
   );

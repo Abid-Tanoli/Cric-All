@@ -30,7 +30,7 @@ export function LevelChips({ ariaLabel = "Level", options }) {
   };
 
   return (
-    <div role="group" aria-label={ariaLabel} className="col-span-full -mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
+    <div role="group" aria-label={ariaLabel} className="col-span-full -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 lg:mx-0 lg:flex-wrap lg:overflow-visible lg:px-0">
       {levels.map((level) => {
         const pressed = level.value === current;
         return (
