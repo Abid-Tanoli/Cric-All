@@ -32,7 +32,9 @@
     "org:audit": "node src/scripts/auditOrgOwnership.js",
     "admin:create": "node src/scripts/createAdmin.js",
     "mail:test": "node src/scripts/mailTest.js",
-    "test": "node --test --test-concurrency=1 test/*.test.js test/e2e/guardProcNet.test.js",
+    "test": "node --import ./test/helpers/isolateTestEnv.js --test --test-concurrency=1 test/*.test.js test/e2e/guardProcNet.test.js",
+    "test:one": "node --import ./test/helpers/isolateTestEnv.js --test",
+    "start:test": "node --import ./test/helpers/isolateTestEnv.js src/index.js",
     "test:smoke": "node scripts/api-smoke-test.cjs",
     "test:e2e": "node test/e2e/run.mjs"
   },
