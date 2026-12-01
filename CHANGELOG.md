@@ -13,6 +13,7 @@ Groups: **Added** (new), **Changed** (behaviour changed), **Fixed** (bug), **Sec
 - Tournament format wizard for organizers: single match, best-of-N series (with a "series decided" banner), league / tri-series with a final or top-four playoffs, knockout with a seeded or random draw and an optional third-place match, and groups + knockout with an automatic group split. Live "N teams -> X matches, Y rounds" preview, rules in plain words, Urdu helper text, and the fixture list is shown before anything is created (feat/tournament-formats)
 
 ### Fixed
+- App updates no longer reload open tabs by surprise. A new version installs in the background and both apps (User and Admin) show a small "A new version is ready" banner with Update and Later; only Update reloads, once. The banner waits while a match is being scored or a field is being edited, never shows on the first install, and the build version is shown in the footer (User) and sidebar (Admin) (fix/update-flow)
 - Knockout fixtures for a team count that is not 4, 8 or 16 no longer repeat round-one pairings (6 teams planned 4 first-round matches instead of 2) (feat/tournament-formats)
 
 ### Documentation

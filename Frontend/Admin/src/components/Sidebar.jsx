@@ -5,6 +5,7 @@ import { adminFeatureFlags } from "../config/features";
 import { getOpenIssueCount } from "../services/issuesApi";
 import InstallAdminButton from "./InstallAdminButton";
 import BrandMark from "@shared/branding/BrandMark";
+import { getAppVersion } from "@shared/pwa/appVersion";
 
 const menuItems = [
   { to: "/admin", label: "Dashboard", icon: "DB" },
@@ -130,6 +131,7 @@ export default function Sidebar({ open, onClose }) {
       </nav>
       <div className="border-t border-cric-border py-2">
         <InstallAdminButton />
+        <p className="px-4 pt-1 text-[10px] text-cric-muted">Version {getAppVersion()}</p>
       </div>
     </aside>
   );

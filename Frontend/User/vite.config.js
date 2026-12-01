@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url'
 import process from 'node:process'
 import { loadBrand } from '../Shared/branding/brand-config.mjs'
 import { brandHtmlPlugin } from '../Shared/branding/vite-plugin.mjs'
+import { appVersionDefine } from '../Shared/pwa/appVersion.js'
 import { ahrefsAnalytics } from './scripts/ahrefsAnalytics.mjs'
 import { seoPages } from './scripts/seoPages.mjs'
 
@@ -126,6 +127,9 @@ export default defineConfig(({ mode }) => {
       // title, description, canonical) plus app.html for every other route.
       seoPages(),
     ],
+    define: {
+      __APP_VERSION__: appVersionDefine(),
+    },
     resolve: {
       alias: {
         '@shared': path.resolve(currentDir, '../Shared'),
