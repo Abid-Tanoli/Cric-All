@@ -9,6 +9,9 @@ Groups: **Added** (new), **Changed** (behaviour changed), **Fixed** (bug), **Sec
 
 ## [Unreleased]
 
+### Added
+- Shared UI kit (shadcn/ui-style, Radix + Tailwind) in Frontend/Shared/ui/shadcn on the existing --ui-* tokens, used first on the Teams list; a Back arrow on every inner page of both apps (history first, a sensible parent page when opened from a link), and the phone Back button now closes dialogs, sheets and the mobile menu. The CricAll logo is served in sharp, small retina sizes and the wide logo keeps its aspect ratio; team logos in match summaries and the overlay are no longer stretched or cropped (feat/ui-foundation)
+
 ### Documentation
 - The 30 Nov deploy (VPS `6d36538` → `b3249e7`) is recorded in the plan and the handoff. The backup check in the runbook, the backup guide and the handoff greps the last 10 journal lines for "Backup written", because the off-site and systemd lines that follow it push it out of `-n 3` ([#126](https://github.com/Abid-Tanoli/Cric-All/pull/126))
 
