@@ -38,7 +38,6 @@ Tri-series ki tareekh par tarteeb: [07-TRI-SERIES.md](07-TRI-SERIES.md) §3.
 ### M1 Sahi hisaab (tri-series)
 | ID | Kaam | Branch | Files | Mukammal jab | Size | Depend |
 |---|---|---|---|---|---|---|
-| T1.3 | Custom overs, ball type, quota (B17) | `feat/custom-overs` | **MERGED** PR #103 (`8800e0f`, 28 Nov), **deploy 28 Nov**. Live jaanch baqi. TRD §4.2; e2e mein 7-over Custom match | 7-over match shuru se akhir tak | M | — |
 | T1.4 | Points setting owner UI mein | `feat/points-config-ui` | **MERGED** PR #102 (`d8b7450`, 28 Nov), **deploy 28 Nov**. Live jaanch baqi | 3 hindse save, table badle | S | T1.1 |
 | T1.5 | Double round + final fixtures | `feat/double-round` | **MERGED** PR #105 (`7e1746f`, 28 Nov), **deploy 28 Nov**. Live jaanch baqi | 3 teams → 6 + final | S | — |
 | T1.6 | Reset ko scorer se chhupana (B19) | `fix/scorer-danger-actions` | **MERGED** PR #98 (`fb515e0`, 28 Nov), **deploy 28 Nov**. Live jaanch baqi | Scorer: nahi dikhta, API 403 | S | — |
@@ -178,3 +177,5 @@ Merge ke baad halat `TAYYAR → MERGED`; deploy aur jaanch ke baad row COMPLETED
 30 Nov: #123 (Backend `multer` 2.5.0), #125 (T4.4 bahar ki team) aur #124 (runbook aur backup units `~/cric-all` par) MERGED, CI hara. Office PC par `417143a` ke tests: Backend 1183 pass + 1 skip (sirf Linux wala), smoke 4/4, User 604, Admin 180. **Deploy** (VPS `6d36538` → `b3249e7`): #109–#125 live, `backend` aur `user-frontend` naye bane, admin wahi raha (Admin/Shared nahi badle). Live API ki jaanch pass: health `dbConnected`, `/live` canonical, `/login` noindex, sitemap, `?ageGroup=`. Phone ki jaanch baqi; us ke baad MERGED tasks [COMPLETED.md](COMPLETED.md) mein jayenge.
 
 1 Dec: T1.2 ki live jaanch pass (Abid, test club). Wohi ball ya undo dobara bhejne par `duplicate: true` aaya, aur score mein ek bhi ball zyada nahi hui. T1.2 [COMPLETED.md](COMPLETED.md) mein. B6 ka offline hissa T3.5 mein baqi. TRD §5.3.1 mein T3.5 ke liye 4 sudhaar (#128).
+
+2 Dec: T1.3 ki live jaanch pass (Abid, test club). 7-over Custom match shuru se akhir tak chala: innings 7.0 par khud khatam hui, bowler ka quota 2 overs par ruka, aur result sahi aaya. T1.3 aur B17 [COMPLETED.md](COMPLETED.md) mein.

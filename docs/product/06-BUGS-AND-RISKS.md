@@ -30,7 +30,6 @@
 | B14 | Team page par club link kabhi nahi banta; private club ke dead links; club page par live match nahi; server error "Not Found" | PARHA, tests | MERGED #86, deploy 26 Nov. Live jaanch baqi |
 | B15 | Player merge `officialAwards`, `customAwards`, `replacedBowlerBlock` nahi badalta | REPORT | MERGED #94, deploy 28 Nov. Live jaanch baqi |
 | B16 | Admin ka player Delete references check nahi karta; match delete balls peeche chhorta hai | REPORT | MERGED #100, deploy 28 Nov. Live jaanch baqi |
-| B17 | `Tape Ball` hamesha 8 overs; owner custom overs nahi de sakta | PARHA | MERGED #103 (Custom overs), deploy 28 Nov. Live jaanch baqi |
 | B18 | Setup do jagah; Wizard "Step 2 of 4" se khulta hai | CHALAYA | NAYA |
 | B19 | Reset match/innings scorer ke menu mein "End innings" ke saath | CHALAYA | MERGED #98, deploy 28 Nov. Live jaanch baqi |
 | B20 | Phone se verification band; email lazmi | PARHA | FAISLA F3 |
