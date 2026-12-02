@@ -5,17 +5,8 @@ import {
   updateOrgEvent,
 } from "../../services/organizationApi";
 import { formatDate } from "../../lib/orgUi";
-import {
-  Banner,
-  Field,
-  card,
-  cardSubtle,
-  eyebrow,
-  input,
-  primaryButton,
-  secondaryButton,
-  sectionTitle,
-} from "./orgStyles";
+import { Banner, Field, cardSubtle, eyebrow, sectionTitle } from "./orgStyles";
+import { Button, Card, Input, NativeSelect } from "@shared/ui/shadcn";
 
 // Mirrors Backend/src/validators/matchValidators.js. A single-match event has
 // exactly two teams, so `totalTeams` does not apply to it — the server rejects
@@ -79,65 +70,64 @@ function EventForm({ orgId, initial, onDone, onCancel }) {
       {err ? <Banner kind="error">{err}</Banner> : null}
       <div className="grid gap-4 md:grid-cols-2">
         <Field label={initial ? "Name" : "Name *"}>
-          <input value={form.name} onChange={set("name")} className={input} required={!initial} maxLength={200} />
+          <Input value={form.name} onChange={set("name")} required={!initial} maxLength={200} />
         </Field>
         {!initial ? (
           <Field label="Type">
-            <select value={form.eventType} onChange={set("eventType")} className={input}>
+            <NativeSelect value={form.eventType} onChange={set("eventType")}>
               {EVENT_TYPES.map((type) => (
                 <option key={type} value={type}>
                   {type}
                 </option>
               ))}
-            </select>
+            </NativeSelect>
           </Field>
         ) : null}
         <Field label="Format">
-          <select value={form.format} onChange={set("format")} className={input}>
+          <NativeSelect value={form.format} onChange={set("format")}>
             {EVENT_FORMATS.map((format) => (
               <option key={format} value={format}>
                 {format}
               </option>
             ))}
-          </select>
+          </NativeSelect>
         </Field>
         <Field label="Venue">
-          <input value={form.venue} onChange={set("venue")} className={input} maxLength={200} />
+          <Input value={form.venue} onChange={set("venue")} maxLength={200} />
         </Field>
         {!initial ? (
           <>
             <Field label="Starts">
-              <input type="date" value={form.startDate} onChange={set("startDate")} className={input} />
+              <Input type="date" value={form.startDate} onChange={set("startDate")} />
             </Field>
             <Field label="Ends" hint={isSingle ? "A single match happens on one day." : undefined}>
-              <input type="date" value={form.endDate} onChange={set("endDate")} className={input} />
+              <Input type="date" value={form.endDate} onChange={set("endDate")} />
             </Field>
             {!isSingle ? (
               <Field label="Number of teams" hint="How many sides you expect to take part.">
-                <input
+                <Input
                   type="number"
                   min={2}
                   max={64}
                   value={form.totalTeams}
                   onChange={set("totalTeams")}
-                  className={input}
                 />
               </Field>
             ) : null}
           </>
         ) : (
           <Field label="Ends">
-            <input type="date" value={form.endDate} onChange={set("endDate")} className={input} />
+            <Input type="date" value={form.endDate} onChange={set("endDate")} />
           </Field>
         )}
       </div>
       <div className="flex gap-2">
-        <button type="submit" disabled={busy} className={primaryButton}>
+        <Button type="submit" disabled={busy}>
           {busy ? "Saving…" : initial ? "Save event" : "Create event"}
-        </button>
-        <button type="button" onClick={onCancel} className={secondaryButton}>
+        </Button>
+        <Button variant="outline" type="button" onClick={onCancel}>
           Cancel
-        </button>
+        </Button>
       </div>
     </form>
   );
@@ -175,7 +165,7 @@ export default function OrgEvents({ orgId, events = [], loading, error, onChange
 
   return (
     <div className="space-y-4">
-      <div className={card}>
+      <Card className="gap-0 sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <p className={eyebrow}>Competitions</p>
@@ -185,9 +175,9 @@ export default function OrgEvents({ orgId, events = [], loading, error, onChange
               an event, and the event keeps the count of them.
             </p>
           </div>
-          <button type="button" onClick={() => setCreating((v) => !v)} className={primaryButton}>
+          <Button type="button" onClick={() => setCreating((v) => !v)}>
             {creating ? "Close" : "+ New event"}
-          </button>
+          </Button>
         </div>
         {creating ? (
           <div className="mt-4">
@@ -202,16 +192,16 @@ export default function OrgEvents({ orgId, events = [], loading, error, onChange
             />
           </div>
         ) : null}
-      </div>
+      </Card>
 
       {err ? <Banner kind="error">{err}</Banner> : null}
       {error ? <Banner kind="error">{error}</Banner> : null}
       {notice ? <Banner kind={notice.kind}>{notice.text}</Banner> : null}
 
       {loading ? (
-        <div className={card}>
+        <Card className="gap-0 sm:p-6">
           <p className="text-sm font-semibold text-cric-muted">Loading events…</p>
-        </div>
+        </Card>
       ) : events.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-cric-border bg-cric-card p-10 text-center">
           <p className="text-sm font-black">No events yet</p>
@@ -241,27 +231,25 @@ export default function OrgEvents({ orgId, events = [], loading, error, onChange
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {event.status === "upcoming" ? (
-                    <button
+                    <Button variant="outline"
                       type="button"
                       onClick={() => setStatus(event, "completed")}
                       disabled={busyId === event._id}
-                      className={secondaryButton}
                     >
                       Mark completed
-                    </button>
+                    </Button>
                   ) : (
-                    <button
+                    <Button variant="outline"
                       type="button"
                       onClick={() => setStatus(event, "upcoming")}
                       disabled={busyId === event._id}
-                      className={secondaryButton}
                     >
                       Reopen
-                    </button>
+                    </Button>
                   )}
-                  <button type="button" onClick={() => setEditing(event)} className={secondaryButton}>
+                  <Button variant="outline" type="button" onClick={() => setEditing(event)}>
                     Edit
-                  </button>
+                  </Button>
                   <RequestDeletionButton
                     orgId={orgId}
                     targetType="event"

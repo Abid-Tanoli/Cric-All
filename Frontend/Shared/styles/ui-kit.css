@@ -1,7 +1,7 @@
 /* ─── UI kit sizing (Frontend/Shared/ui/shadcn) ─────────────────────────────
    Same reason as the readable UI sizes in theme.css: both apps force form elements to
    11px at 360px. Attribute selectors beat those element selectors. */
-[data-slot="button"], [data-slot="input"], [data-slot="textarea"], [data-slot="select-trigger"],
+[data-slot="button"], [data-slot="input"], [data-slot="textarea"], [data-slot="select-trigger"], [data-slot="native-select"],
 [data-slot="select-item"], [data-slot="tabs-trigger"], [data-slot="dropdown-menu-item"],
 [data-slot="label"], [data-slot="card-description"], [data-slot="dialog-description"] {
   font-size: var(--ui-font-size-body) !important;

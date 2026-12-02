@@ -18,7 +18,8 @@ import {
 } from "../../../../Shared/orgTypes.js";
 import { OrgTypeDetails, OrgTypePicker } from "./OrgTypeFields";
 import { fieldError, orgFormErrors } from "./orgFormErrors";
-import { Banner, Field, card, eyebrow, input, primaryButton, secondaryButton } from "./orgStyles";
+import { Banner, Field, eyebrow } from "./orgStyles";
+import { Button, Card, Input, NativeSelect, Textarea } from "@shared/ui/shadcn";
 
 const emptyForm = {
   name: "",
@@ -212,7 +213,7 @@ export default function CreateOrganization() {
     return (
       <div className="min-h-screen bg-cric-bg px-4 py-8 text-cric-text">
         <div className="mx-auto max-w-2xl space-y-4">
-          <div className={card}>
+          <Card className="gap-0 sm:p-6">
             <p className={eyebrow}>Done</p>
             <h1 className="mt-1 text-2xl font-black uppercase tracking-tight">Organization created</h1>
             <p className="mt-2 text-sm font-semibold text-cric-muted">
@@ -238,25 +239,23 @@ export default function CreateOrganization() {
                 {retryError ? <p className="mt-2 text-xs font-bold text-red-600">{retryError}</p> : null}
               </div>
             )}
-          </div>
+          </Card>
           <div className="flex flex-wrap gap-3">
-            <button
+            <Button
               type="button"
               onClick={() => navigate(`/organization?org=${orgId}&tab=players`)}
-              className={primaryButton}
             >
               Add players
-            </button>
-            <button
+            </Button>
+            <Button variant="outline"
               type="button"
               onClick={() => navigate(`/organization?org=${orgId}&tab=teams`)}
-              className={secondaryButton}
             >
               Add another team
-            </button>
-            <Link to={`/organization?org=${orgId}`} className={secondaryButton}>
+            </Button>
+            <Button asChild variant="outline"><Link to={`/organization?org=${orgId}`}>
               Go to organization
-            </Link>
+            </Link></Button>
           </div>
         </div>
       </div>
@@ -273,7 +272,7 @@ export default function CreateOrganization() {
   return (
     <div className="min-h-screen bg-cric-bg px-4 py-8 text-cric-text">
       <form onSubmit={submit} className="mx-auto max-w-3xl space-y-4">
-        <div className={card}>
+        <Card className="gap-0 sm:p-6">
           <p className={eyebrow}>Self-service</p>
           <h1 className="mt-1 text-2xl font-black uppercase tracking-tight">Create an organization</h1>
           <p className="mt-2 text-sm font-semibold text-cric-muted">
@@ -285,18 +284,17 @@ export default function CreateOrganization() {
 
           <div className="mt-5 grid gap-4 md:grid-cols-2">
             <Field label="Name *" error={fieldError(fieldErrors, "name")}>
-              <input
+              <Input
                 value={form.name}
                 onChange={setTop("name")}
                 placeholder="e.g. Crescent Public School Cricket Club"
-                className={input}
                 required
                 minLength={2}
                 maxLength={150}
               />
             </Field>
             <Field label="Short name" error={fieldError(fieldErrors, "shortName")}>
-              <input value={form.shortName} onChange={setTop("shortName")} className={input} maxLength={20} />
+              <Input value={form.shortName} onChange={setTop("shortName")} maxLength={20} />
             </Field>
           </div>
 
@@ -350,35 +348,34 @@ export default function CreateOrganization() {
 
           <div className="mt-4 grid gap-4 md:grid-cols-2">
             <Field label="Website" error={fieldError(fieldErrors, "website")}>
-              <input value={form.website} onChange={setTop("website")} className={input} placeholder="https://…" />
+              <Input value={form.website} onChange={setTop("website")} placeholder="https://…" />
             </Field>
             <Field label="Sub-organization of" hint={parents.length === 0 ? "You manage no parent org yet." : undefined}>
-              <select value={parent} onChange={(e) => setParent(e.target.value)} className={input}>
+              <NativeSelect value={parent} onChange={(e) => setParent(e.target.value)}>
                 <option value="">— None (top level) —</option>
                 {parents.map((org) => (
                   <option key={org._id} value={org._id}>
                     {org.name}
                   </option>
                 ))}
-              </select>
+              </NativeSelect>
             </Field>
           </div>
 
           <div className="mt-4">
             <Field label="About" error={fieldError(fieldErrors, "description")}>
-              <textarea
+              <Textarea
                 value={form.description}
                 onChange={setTop("description")}
                 rows={4}
-                className={input}
                 maxLength={2000}
                 placeholder="What this organization does, who it serves, how to reach it."
               />
             </Field>
           </div>
-        </div>
+        </Card>
 
-        <div className={card}>
+        <Card className="gap-0 sm:p-6">
           <h2 className="text-sm font-black uppercase tracking-widest text-cric-text">Location &amp; contact</h2>
           <div className="mt-4">
             <LocationSelect
@@ -394,42 +391,39 @@ export default function CreateOrganization() {
           </div>
           <div className="mt-4 grid gap-4 md:grid-cols-2">
             <Field label="Area / neighbourhood (optional)" error={fieldError(fieldErrors, "location.area")}>
-              <input value={form.location.area} onChange={setNested("location", "area")} className={input} />
+              <Input value={form.location.area} onChange={setNested("location", "area")} />
             </Field>
             <Field label="Contact phone" error={fieldError(fieldErrors, "contact.phone")}>
-              <input value={form.contact.phone} onChange={setNested("contact", "phone")} className={input} />
+              <Input value={form.contact.phone} onChange={setNested("contact", "phone")} />
             </Field>
           </div>
           <div className="mt-4">
             <Field label="Public contact email" error={fieldError(fieldErrors, "contact.email")}>
-              <input
+              <Input
                 type="email"
                 value={form.contact.email}
                 onChange={setNested("contact", "email")}
-                className={input}
               />
             </Field>
           </div>
-        </div>
+        </Card>
 
-        <div className={card}>
+        <Card className="gap-0 sm:p-6">
           <h2 className="text-sm font-black uppercase tracking-widest text-cric-text">Social links</h2>
           <p className="mt-1 text-xs font-semibold text-cric-muted">Optional. You can add more later.</p>
           <div className="mt-4 space-y-3">
             {form.socialLinks.map(([key, value], index) => (
               <div key={index} className="grid gap-3 md:grid-cols-[200px_1fr_auto] md:items-center">
-                <input
+                <Input
                   value={key}
                   onChange={(e) => setSocial(index, 0, e.target.value)}
                   placeholder="instagram"
-                  className={input}
                   maxLength={30}
                 />
-                <input
+                <Input
                   value={value}
                   onChange={(e) => setSocial(index, 1, e.target.value)}
                   placeholder="https://instagram.com/yourclub"
-                  className={input}
                 />
                 <button
                   type="button"
@@ -453,15 +447,15 @@ export default function CreateOrganization() {
           >
             + Add another link
           </button>
-        </div>
+        </Card>
 
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <Link to="/organization" className={secondaryButton}>
+          <Button asChild variant="outline"><Link to="/organization">
             Cancel
-          </Link>
-          <button type="submit" disabled={busy || form.name.trim().length < 2} className={primaryButton}>
+          </Link></Button>
+          <Button type="submit" disabled={busy || form.name.trim().length < 2}>
             {busy ? "Creating…" : "Create organization"}
-          </button>
+          </Button>
         </div>
       </form>
     </div>

@@ -13,7 +13,7 @@
 export { cn } from './utils'
 export { Button, buttonVariants } from './button'
 export { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from './card'
-export { Input, Textarea, Label, UrduHint, Select, SelectGroup, SelectValue, SelectTrigger, SelectContent, SelectItem } from './form'
+export { Input, Textarea, NativeSelect, Label, UrduHint, Select, SelectGroup, SelectValue, SelectTrigger, SelectContent, SelectItem } from './form'
 export {
   Badge,
   badgeVariants,

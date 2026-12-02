@@ -7,7 +7,8 @@ export default function RequestDeletionButton({
   targetType,
   targetId,
   subject,
-  className = "rounded-lg border border-red-300 bg-white px-5 py-2 text-[10px] font-black uppercase tracking-widest text-red-600 transition hover:bg-red-50",
+  // Kit outline Button in the danger colour (IssueReportButton renders it).
+  className = "text-ui-danger hover:text-ui-danger",
   onCreated,
 }) {
   return (
@@ -19,6 +20,7 @@ export default function RequestDeletionButton({
       label={label}
       initialSubject={subject || `Deletion request: ${label.replace(/^Request\s+/i, "")}`}
       className={className}
+      size="sm"
       onCreated={onCreated}
     />
   );

@@ -3,7 +3,8 @@ import { applyOrgTournamentFixtures, previewOrgTournamentFixtures } from "../../
 import { competitionErrorMessage, idOf } from "../../lib/orgCompetitions";
 import { WIZARD_FORMATS, defaultFormatFor, estimateFixtures, teamCountProblem } from "../../lib/fixtureWizard";
 import { formatDateTime } from "../../lib/orgUi";
-import { Field, card, eyebrow, input, primaryButton, secondaryButton, sectionTitle } from "./orgStyles";
+import { Field, eyebrow, sectionTitle } from "./orgStyles";
+import { Button, Card, Input, NativeSelect } from "@shared/ui/shadcn";
 
 const teamName = (team) => team?.name || team?.shortName || "Team";
 
@@ -126,7 +127,7 @@ export default function FixtureWizard({ orgId, tournamentId, detail, onSaved, on
   const later = (preview?.matches || []).filter((m) => m.isTbd && !m.bye).length;
 
   return (
-    <div className={card}>
+    <Card className="gap-0 sm:p-6">
       <p className={eyebrow}>Create fixtures</p>
       <h3 className={`${sectionTitle} mt-1`}>Tournament format</h3>
       <div className="mt-4 space-y-5">
@@ -188,13 +189,13 @@ export default function FixtureWizard({ orgId, tournamentId, detail, onSaved, on
             {format === "series" ? (
               <div>
                 <Field label="Number of matches (best of)">
-                  <select value={opts.bestOf} onChange={(e) => set("bestOf", Number(e.target.value))} className={input}>
+                  <NativeSelect value={opts.bestOf} onChange={(e) => set("bestOf", Number(e.target.value))}>
                     {[1, 3, 5, 7].map((n) => (
                       <option key={n} value={n}>
                         Best of {n}
                       </option>
                     ))}
-                  </select>
+                  </NativeSelect>
                 </Field>
                 <Urdu>کتنے میچ کھیلے جائیں گے</Urdu>
               </div>
@@ -202,10 +203,10 @@ export default function FixtureWizard({ orgId, tournamentId, detail, onSaved, on
             {format === "round-robin" || format === "group" ? (
               <div>
                 <Field label="Rounds">
-                  <select value={opts.legs} onChange={(e) => set("legs", Number(e.target.value))} className={input}>
+                  <NativeSelect value={opts.legs} onChange={(e) => set("legs", Number(e.target.value))}>
                     <option value={1}>Single round (each pair once)</option>
                     <option value={2}>Double round (home and away)</option>
-                  </select>
+                  </NativeSelect>
                 </Field>
                 <Urdu>ہر جوڑی ایک بار یا دو بار کھیلے</Urdu>
               </div>
@@ -213,11 +214,11 @@ export default function FixtureWizard({ orgId, tournamentId, detail, onSaved, on
             {format === "round-robin" ? (
               <div>
                 <Field label="After the league">
-                  <select value={opts.playoffs} onChange={(e) => set("playoffs", e.target.value)} className={input}>
+                  <NativeSelect value={opts.playoffs} onChange={(e) => set("playoffs", e.target.value)}>
                     <option value="none">No playoffs (table decides)</option>
                     <option value="final">Final: 1st v 2nd</option>
                     <option value="top4">Semi-finals (1v4, 2v3) and final</option>
-                  </select>
+                  </NativeSelect>
                 </Field>
                 <Urdu>لیگ کے بعد فائنل یا سیمی فائنل</Urdu>
               </div>
@@ -229,26 +230,26 @@ export default function FixtureWizard({ orgId, tournamentId, detail, onSaved, on
                 ) : (
                   <div>
                     <Field label="Number of groups">
-                      <select value={opts.groupCount} onChange={(e) => set("groupCount", Number(e.target.value))} className={input}>
+                      <NativeSelect value={opts.groupCount} onChange={(e) => set("groupCount", Number(e.target.value))}>
                         {[1, 2, 4].map((n) => (
                           <option key={n} value={n}>
                             {n} group{n > 1 ? "s" : ""}
                           </option>
                         ))}
-                      </select>
+                      </NativeSelect>
                     </Field>
                     <Urdu>ٹیمیں خود بخود گروپوں میں بانٹی جائیں گی</Urdu>
                   </div>
                 )}
                 <div>
                   <Field label="Teams that qualify from each group">
-                    <select value={opts.qualifiersPerGroup} onChange={(e) => set("qualifiersPerGroup", Number(e.target.value))} className={input}>
+                    <NativeSelect value={opts.qualifiersPerGroup} onChange={(e) => set("qualifiersPerGroup", Number(e.target.value))}>
                       {[1, 2, 4].map((n) => (
                         <option key={n} value={n}>
                           Top {n}
                         </option>
                       ))}
-                    </select>
+                    </NativeSelect>
                   </Field>
                   <Urdu>ہر گروپ سے اگلے مرحلے میں جانے والی ٹیمیں</Urdu>
                 </div>
@@ -257,10 +258,10 @@ export default function FixtureWizard({ orgId, tournamentId, detail, onSaved, on
             {format === "knockout" ? (
               <div>
                 <Field label="Draw">
-                  <select value={opts.seeding} onChange={(e) => set("seeding", e.target.value)} className={input}>
+                  <NativeSelect value={opts.seeding} onChange={(e) => set("seeding", e.target.value)}>
                     <option value="seeded">Seeded (team order above)</option>
                     <option value="random">Random draw</option>
-                  </select>
+                  </NativeSelect>
                 </Field>
                 <Urdu>ترتیب کے مطابق یا قرعہ اندازی</Urdu>
               </div>
@@ -289,19 +290,19 @@ export default function FixtureWizard({ orgId, tournamentId, detail, onSaved, on
             ) : null}
             <div>
               <Field label="First match starts">
-                <input type="datetime-local" value={opts.startAt} onChange={(e) => set("startAt", e.target.value)} className={input} />
+                <Input type="datetime-local" value={opts.startAt} onChange={(e) => set("startAt", e.target.value)} />
               </Field>
               <Urdu>پہلے میچ کا وقت</Urdu>
             </div>
             <div>
               <Field label="Hours between matches">
-                <input type="number" min={1} value={opts.gapHours} onChange={(e) => set("gapHours", e.target.value)} className={input} />
+                <Input type="number" min={1} value={opts.gapHours} onChange={(e) => set("gapHours", e.target.value)} />
               </Field>
               <Urdu>دو میچوں کے درمیان گھنٹے</Urdu>
             </div>
             <div>
               <Field label="Venue">
-                <input value={opts.venue} onChange={(e) => set("venue", e.target.value)} className={input} maxLength={200} />
+                <Input value={opts.venue} onChange={(e) => set("venue", e.target.value)} maxLength={200} />
               </Field>
               <Urdu>میدان کا نام</Urdu>
             </div>
@@ -313,12 +314,12 @@ export default function FixtureWizard({ orgId, tournamentId, detail, onSaved, on
             {picked.length} teams → {estimate.matches} matches, {estimate.rounds} rounds
           </p>
           <div className="mt-3 flex flex-wrap gap-2">
-            <button type="button" onClick={runPreview} disabled={busy || Boolean(problem)} className={secondaryButton}>
+            <Button variant="outline" type="button" onClick={runPreview} disabled={busy || Boolean(problem)}>
               {busy && !preview ? "Working…" : "Show fixtures"}
-            </button>
-            <button type="button" onClick={confirm} disabled={busy || !preview || Boolean(problem)} className={primaryButton}>
+            </Button>
+            <Button type="button" onClick={confirm} disabled={busy || !preview || Boolean(problem)}>
               Confirm and create
-            </button>
+            </Button>
           </div>
 
           {preview ? (
@@ -359,6 +360,6 @@ export default function FixtureWizard({ orgId, tournamentId, detail, onSaved, on
           ) : null}
         </Step>
       </div>
-    </div>
+    </Card>
   );
 }

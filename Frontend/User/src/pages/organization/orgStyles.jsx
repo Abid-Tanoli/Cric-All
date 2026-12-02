@@ -1,48 +1,60 @@
-// Tailwind class strings shared by the organization dashboard tabs.
+// Shared look of the organization dashboard tabs.
 //
 // They lived inline in the old single-file page; keeping them here means the
 // seven components of the dashboard cannot drift apart visually, and a design
 // tweak is one edit instead of seven.
+//
+// The controls themselves are the shared UI kit (Frontend/Shared/ui/shadcn):
+// Button, Input, Textarea, NativeSelect and Card. The strings below are for the
+// few places that are not a single kit component (a <form> or <section> laid
+// out as a card, headings, alerts) and use the same --ui-* tokens.
 
 import { Children, cloneElement, isValidElement, useId } from "react";
+import { Input, Label, NativeSelect, Textarea, buttonVariants, cn } from "@shared/ui/shadcn";
 
-export const card = "rounded-2xl border border-cric-border bg-cric-card p-6 shadow-sm";
-export const cardSubtle = "rounded-xl border border-cric-border bg-cric-bg p-4";
+export const card = "rounded-ui border border-ui-divider bg-ui-surface p-4 text-ui-text shadow-sm sm:p-6";
+export const cardSubtle = "rounded-ui border border-ui-divider bg-ui-bg p-4";
+/** Card classes for a kit <Card> that replaces a `card` block (keeps the old spacing). */
+export const cardKit = "gap-0 sm:p-6";
 
+// Field look for a plain element that cannot be a kit control.
 export const input =
-  "w-full rounded-lg border border-cric-border bg-cric-bg px-3 py-3 text-sm font-semibold text-cric-text focus:outline-none focus:ring-2 focus:ring-cric-accent/30 focus:border-cric-accent disabled:opacity-60";
+  "w-full min-w-0 min-h-11 rounded-ui border border-ui-border bg-ui-surface px-3 py-2 text-ui-text placeholder:text-ui-muted outline-none focus-visible:ring-2 focus-visible:ring-ui-focus focus-visible:ring-offset-2 focus-visible:ring-offset-ui-bg disabled:cursor-not-allowed disabled:bg-ui-disabled disabled:text-ui-on-disabled";
 
-export const label = "block text-[10px] font-black uppercase tracking-widest text-cric-muted mb-2";
+export const label = "flex items-center gap-2 font-semibold text-ui-text mb-1.5";
 
-export const primaryButton =
-  "rounded-lg bg-cric-accent px-6 py-3 text-xs font-black uppercase tracking-widest text-white shadow-sm transition hover:bg-orange-600 disabled:opacity-60";
+/** Extra classes for a kit Button that replaces a danger button. */
+export const dangerText = "text-ui-danger hover:text-ui-danger";
 
-export const secondaryButton =
-  "rounded-lg border border-cric-border bg-cric-bg px-5 py-3 text-xs font-black uppercase tracking-widest text-cric-muted transition hover:text-cric-text disabled:opacity-60";
-
-export const dangerButton =
-  "rounded-lg border border-red-300 bg-white px-5 py-2 text-[10px] font-black uppercase tracking-widest text-red-600 transition hover:bg-red-50 disabled:opacity-60";
+// Button classes for pages that still render a plain <button> (Account, My
+// players, Community...): the kit Button look, allowed to wrap on a phone.
+export const primaryButton = cn(buttonVariants(), "whitespace-normal text-center");
+export const secondaryButton = cn(buttonVariants({ variant: "outline" }), "whitespace-normal text-center");
+export const dangerButton = cn(buttonVariants({ variant: "outline", size: "sm" }), "whitespace-normal text-center", dangerText);
 
 export const chip =
-  "rounded-full border border-cric-border bg-cric-bg px-3 py-1 text-[10px] font-black uppercase tracking-widest text-cric-muted";
+  "rounded-full border border-ui-divider bg-ui-bg px-3 py-1 text-xs font-bold uppercase tracking-wide text-ui-muted";
 
-export const alertError = "rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-sm font-bold text-red-700";
+export const alertError = "rounded-ui border border-ui-danger/30 bg-ui-danger/10 px-4 py-3 text-sm font-semibold text-ui-danger";
 export const alertSuccess =
-  "rounded-xl border border-green-300 bg-green-50 px-4 py-3 text-sm font-bold text-green-700";
-export const alertInfo = "rounded-xl border border-cric-border bg-cric-bg px-4 py-3 text-sm font-semibold text-cric-muted";
+  "rounded-ui border border-ui-success/30 bg-ui-success/10 px-4 py-3 text-sm font-semibold text-ui-success";
+export const alertInfo = "rounded-ui border border-ui-divider bg-ui-bg px-4 py-3 text-sm font-semibold text-ui-muted";
 
-export const sectionTitle = "text-sm font-black uppercase tracking-widest text-cric-text";
-export const eyebrow = "text-[10px] font-black uppercase tracking-widest text-cric-muted";
+export const sectionTitle = "text-base font-bold uppercase tracking-wide text-ui-text";
+export const eyebrow = "text-sm font-semibold uppercase tracking-wide text-ui-muted";
 
 export function Stat({ label: text, value, hint }) {
   return (
     <div className={cardSubtle}>
       <p className={eyebrow}>{text}</p>
-      <p className="mt-1 text-2xl font-black text-cric-text">{value}</p>
-      {hint ? <p className="mt-1 text-[10px] font-bold uppercase tracking-wider text-cric-muted">{hint}</p> : null}
+      <div className="mt-1 text-2xl font-black tabular-nums text-ui-text">{value}</div>
+      {hint ? <p className="mt-1 text-xs font-semibold uppercase tracking-wide text-ui-muted">{hint}</p> : null}
     </div>
   );
 }
+
+// Plain form elements and the kit controls that render one.
+const CONTROL_TYPES = new Set(["input", "select", "textarea", Input, Textarea, NativeSelect]);
 
 /**
  * A labelled form control.
@@ -65,8 +77,7 @@ export function Stat({ label: text, value, hint }) {
 export function Field({ label: text, children, hint, error }) {
   const generatedId = useId();
   const single = Children.count(children) === 1 ? Children.toArray(children)[0] : null;
-  const isSingleControl =
-    isValidElement(single) && ["input", "select", "textarea"].includes(single.type);
+  const isSingleControl = isValidElement(single) && CONTROL_TYPES.has(single.type);
 
   if (isSingleControl) {
     // Respect an id the caller already set; only fill in a missing one.
@@ -79,20 +90,21 @@ export function Field({ label: text, children, hint, error }) {
       .join(" ");
     return (
       <div>
-        <label className={label} htmlFor={controlId}>
+        <Label className="mb-1.5" htmlFor={controlId}>
           {text}
-        </label>
+        </Label>
         {cloneElement(single, {
           id: controlId,
           "aria-describedby": describedBy || undefined,
+          "aria-invalid": error ? true : single.props["aria-invalid"],
         })}
         {hint ? (
-          <p id={`${controlId}-hint`} className="mt-1 text-[10px] font-semibold text-cric-muted">
+          <p id={`${controlId}-hint`} className="mt-1 text-sm text-ui-muted">
             {hint}
           </p>
         ) : null}
         {error ? (
-          <p id={`${controlId}-error`} role="alert" className="mt-1 text-xs font-bold text-red-600">
+          <p id={`${controlId}-error`} role="alert" className="mt-1 text-sm font-semibold text-ui-danger">
             {error}
           </p>
         ) : null}
@@ -110,17 +122,17 @@ export function Field({ label: text, children, hint, error }) {
           .join(" ") || undefined
       }
     >
-      <span id={`${generatedId}-label`} className={label}>
+      <span id={`${generatedId}-label`} className={cn(label, "text-base")}>
         {text}
       </span>
       {children}
       {hint ? (
-        <p id={`${generatedId}-hint`} className="mt-1 text-[10px] font-semibold text-cric-muted">
+        <p id={`${generatedId}-hint`} className="mt-1 text-sm text-ui-muted">
           {hint}
         </p>
       ) : null}
       {error ? (
-        <p id={`${generatedId}-error`} role="alert" className="mt-1 text-xs font-bold text-red-600">
+        <p id={`${generatedId}-error`} role="alert" className="mt-1 text-sm font-semibold text-ui-danger">
           {error}
         </p>
       ) : null}

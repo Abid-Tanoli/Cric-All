@@ -18,7 +18,8 @@ import {
   roleLabels,
   rolePickerLabel,
 } from "../../lib/orgUi";
-import { Banner, Field, card, cardSubtle, dangerButton, eyebrow, input, primaryButton, sectionTitle } from "./orgStyles";
+import { Banner, Field, card, cardSubtle, eyebrow, sectionTitle } from "./orgStyles";
+import { Button, Card, Input } from "@shared/ui/shadcn";
 
 const PAGE_SIZE = 20;
 
@@ -81,9 +82,9 @@ function RoleEditor({ member, grantable, canManage, isSelf, onSave, busy }) {
         ))}
       </div>
       <div className="flex gap-2">
-        <button type="button" onClick={save} disabled={busy || selected.length === 0} className={primaryButton}>
+        <Button type="button" onClick={save} disabled={busy || selected.length === 0}>
           Save
-        </button>
+        </Button>
         <button
           type="button"
           onClick={() => {
@@ -207,7 +208,7 @@ export default function OrgMembers({ orgId, access, currentUserId, onChanged }) 
 
   return (
     <div className="space-y-4">
-      <div className={card}>
+      <Card className="gap-0 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className={sectionTitle}>Members</h2>
@@ -286,13 +287,13 @@ export default function OrgMembers({ orgId, access, currentUserId, onChanged }) 
                         </button>
                       )}
                       {canManage && !isSelf && (
-                        <button
+                        <Button variant="outline" size="sm"
                           type="button"
                           onClick={() => setConfirmRemove(member)}
-                          className={dangerButton}
+                          className="text-ui-danger hover:text-ui-danger"
                         >
                           Remove
-                        </button>
+                        </Button>
                       )}
                     </div>
                   </div>
@@ -388,7 +389,7 @@ export default function OrgMembers({ orgId, access, currentUserId, onChanged }) 
             </button>
           </div>
         )}
-      </div>
+      </Card>
 
       {canInvite && (
         <form onSubmit={addDirect} className={card}>
@@ -400,12 +401,11 @@ export default function OrgMembers({ orgId, access, currentUserId, onChanged }) 
 
           <div className="mt-4 grid gap-4 md:grid-cols-[1fr_2fr_auto] md:items-end">
             <Field label="Account email or phone *" hint="Contains @ means email; anything else is read as a phone number.">
-              <input
+              <Input
                 type="text"
                 value={inviteAddress}
                 onChange={(e) => setInviteAddress(e.target.value)}
                 placeholder="teammate@example.com or 0300 1234567"
-                className={input}
                 required
               />
             </Field>
@@ -434,9 +434,9 @@ export default function OrgMembers({ orgId, access, currentUserId, onChanged }) 
                   ))}
               </div>
             </Field>
-            <button type="submit" disabled={busy || !inviteAddress.trim() || inviteRoles.length === 0} className={primaryButton}>
+            <Button type="submit" disabled={busy || !inviteAddress.trim() || inviteRoles.length === 0}>
               {busy ? "Addingâ€¦" : "Add member"}
-            </button>
+            </Button>
           </div>
 
           {!callerIsOwner && (

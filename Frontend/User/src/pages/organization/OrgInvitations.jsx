@@ -11,7 +11,8 @@ import {
   roleLabel,
   rolePickerLabel,
 } from "../../lib/orgUi";
-import { Banner, Field, card, cardSubtle, dangerButton, eyebrow, input, primaryButton, sectionTitle } from "./orgStyles";
+import { Banner, Field, card, cardSubtle, eyebrow, sectionTitle } from "./orgStyles";
+import { Button, Card, Input } from "@shared/ui/shadcn";
 
 const STATUSES = ["pending", "accepted", "rejected", "expired", "revoked"];
 
@@ -98,12 +99,12 @@ export default function OrgInvitations({ orgId, access }) {
 
   if (!canInvite) {
     return (
-      <div className={card}>
+      <Card className="gap-0 sm:p-6">
         <h2 className={sectionTitle}>Invitations</h2>
         <p className="mt-2 text-sm font-semibold text-cric-muted">
           Your roles on this organization do not include inviting people. Ask an owner or admin.
         </p>
-      </div>
+      </Card>
     );
   }
 
@@ -122,32 +123,29 @@ export default function OrgInvitations({ orgId, access }) {
 
         <div className="mt-4 grid gap-4 md:grid-cols-2">
           <Field label="Email address" hint="Leave empty if you are inviting a phone number instead.">
-            <input
+            <Input
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="person@example.com"
-              className={input}
             />
           </Field>
           <Field label="Phone number" hint="Leave empty if you are inviting an email instead.">
-            <input
+            <Input
               type="tel"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               placeholder="0300 1234567"
-              className={input}
             />
           </Field>
         </div>
 
         <div className="mt-4">
           <Field label="A short note (optional)">
-            <input
+            <Input
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               placeholder="Welcome aboard!"
-              className={input}
               maxLength={500}
             />
           </Field>
@@ -176,13 +174,13 @@ export default function OrgInvitations({ orgId, access }) {
         </div>
 
         <div className="mt-4 flex justify-end">
-          <button type="submit" disabled={busy || !hasAddress || roles.length === 0} className={primaryButton}>
+          <Button type="submit" disabled={busy || !hasAddress || roles.length === 0}>
             {busy ? "Sending…" : "Send invitation"}
-          </button>
+          </Button>
         </div>
       </form>
 
-      <div className={card}>
+      <Card className="gap-0 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className={sectionTitle}>Invitations</h2>
           <div className="flex flex-wrap gap-1">
@@ -241,9 +239,9 @@ export default function OrgInvitations({ orgId, access }) {
                         {inv.status}
                       </span>
                       {inv.status === "pending" && (
-                        <button type="button" onClick={() => revoke(inv)} disabled={busy} className={dangerButton}>
+                        <Button variant="outline" size="sm" type="button" onClick={() => revoke(inv)} disabled={busy} className="text-ui-danger hover:text-ui-danger">
                           Revoke
-                        </button>
+                        </Button>
                       )}
                     </div>
                   </div>
@@ -256,7 +254,7 @@ export default function OrgInvitations({ orgId, access }) {
         <p className={`mt-4 ${eyebrow}`}>
           Accepted invitations become members and appear in the Members tab.
         </p>
-      </div>
+      </Card>
     </div>
   );
 }

@@ -13,15 +13,8 @@ import {
 } from "../../services/organizationApi";
 import { SeriesForm, TournamentForm } from "./CompetitionForms";
 import OrgTournamentDetail from "./OrgTournamentDetail";
-import {
-  Banner,
-  card,
-  cardSubtle,
-  eyebrow,
-  primaryButton,
-  secondaryButton,
-  sectionTitle,
-} from "./orgStyles";
+import { Banner, cardSubtle, eyebrow, sectionTitle } from "./orgStyles";
+import { Button, Card } from "@shared/ui/shadcn";
 
 const itemsOf = (response) =>
   Array.isArray(response) ? response : Array.isArray(response?.items) ? response.items : [];
@@ -47,19 +40,19 @@ function CompetitionCard({ orgId, competition, kind, canManage, onOpen, onEdit }
         </div>
         <div className="flex flex-wrap items-center gap-2">
           {kind === "tournament" ? (
-            <button type="button" onClick={onOpen} className={secondaryButton}>
+            <Button variant="outline" type="button" onClick={onOpen}>
               Manage
-            </button>
+            </Button>
           ) : (
-            <Link to={`/organization/${orgId}/series/${competition._id}`} className={secondaryButton}>
+            <Button asChild variant="outline"><Link to={`/organization/${orgId}/series/${competition._id}`}>
               Open
-            </Link>
+            </Link></Button>
           )}
           {canManage ? (
             <>
-              <button type="button" onClick={onEdit} className={secondaryButton}>
+              <Button variant="outline" type="button" onClick={onEdit}>
                 Edit
-              </button>
+              </Button>
               <RequestDeletionButton
                 orgId={orgId}
                 targetType={kind}
@@ -154,7 +147,7 @@ export default function OrgCompetitions({ orgId, access, onChanged }) {
 
   return (
     <div className="space-y-4">
-      <div className={card}>
+      <Card className="gap-0 sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <p className={eyebrow}>Competitions</p>
@@ -166,26 +159,24 @@ export default function OrgCompetitions({ orgId, access, onChanged }) {
           </div>
           {canManage ? (
             <div className="flex flex-wrap gap-2">
-              <button
+              <Button
                 type="button"
                 onClick={() => {
                   setCreating(creating === "tournament" ? null : "tournament");
                   setEditingSeries(null);
                 }}
-                className={primaryButton}
               >
                 {creating === "tournament" ? "Close" : "+ New tournament"}
-              </button>
-              <button
+              </Button>
+              <Button variant="outline"
                 type="button"
                 onClick={() => {
                   setCreating(creating === "series" ? null : "series");
                   setEditingSeries(null);
                 }}
-                className={secondaryButton}
               >
                 {creating === "series" ? "Close" : "+ New series"}
-              </button>
+              </Button>
             </div>
           ) : (
             <Banner kind="info">
@@ -224,34 +215,33 @@ export default function OrgCompetitions({ orgId, access, onChanged }) {
             />
           </div>
         ) : null}
-      </div>
+      </Card>
 
       {err ? <Banner kind="error">{err}</Banner> : null}
       {notice ? <Banner kind={notice.kind}>{notice.text}</Banner> : null}
 
       {loading ? (
-        <div className={card}>
+        <Card className="gap-0 sm:p-6">
           <p className="text-sm font-semibold text-cric-muted">Loading competitions…</p>
-        </div>
+        </Card>
       ) : (
         <>
-          <div className={card}>
+          <Card className="gap-0 sm:p-6">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <p className={eyebrow}>Tournaments</p>
                 <h3 className={`${sectionTitle} mt-1`}>Owned tournaments ({tournaments.length})</h3>
               </div>
               {canManage ? (
-                <button
+                <Button variant="outline"
                   type="button"
                   onClick={() => {
                     setCreating("tournament");
                     setEditingSeries(null);
                   }}
-                  className={secondaryButton}
                 >
                   + New tournament
-                </button>
+                </Button>
               ) : null}
             </div>
             {tournaments.length === 0 ? (
@@ -274,25 +264,24 @@ export default function OrgCompetitions({ orgId, access, onChanged }) {
                 ))}
               </div>
             )}
-          </div>
+          </Card>
 
-          <div className={card}>
+          <Card className="gap-0 sm:p-6">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <p className={eyebrow}>Series</p>
                 <h3 className={`${sectionTitle} mt-1`}>Owned series ({series.length})</h3>
               </div>
               {canManage ? (
-                <button
+                <Button variant="outline"
                   type="button"
                   onClick={() => {
                     setCreating("series");
                     setEditingSeries(null);
                   }}
-                  className={secondaryButton}
                 >
                   + New series
-                </button>
+                </Button>
               ) : null}
             </div>
             {series.length === 0 ? (
@@ -317,7 +306,7 @@ export default function OrgCompetitions({ orgId, access, onChanged }) {
                 ))}
               </div>
             )}
-          </div>
+          </Card>
         </>
       )}
     </div>

@@ -17,18 +17,8 @@ import {
 import { OrgTypeDetails, OrgTypePicker } from "./OrgTypeFields";
 import { fieldError, orgFormErrors } from "./orgFormErrors";
 import { PERMISSIONS, can } from "../../lib/orgUi";
-import {
-  Banner,
-  Field,
-  card,
-  cardSubtle,
-  dangerButton,
-  eyebrow,
-  input,
-  primaryButton,
-  secondaryButton,
-  sectionTitle,
-} from "./orgStyles";
+import { Banner, Field, cardSubtle, eyebrow, sectionTitle } from "./orgStyles";
+import { Button, Card, Input, NativeSelect, Textarea } from "@shared/ui/shadcn";
 
 const SOCIAL_PRESETS = ["facebook", "instagram", "x", "youtube", "linkedin", "tiktok", "whatsapp", "telegram"];
 
@@ -214,10 +204,10 @@ export default function OrgSettings({ org, access, onSaved }) {
   };
 
   const privacySelect = (key) => (
-    <select value={form.privacy[key]} onChange={setNested("privacy", key)} className={input}>
+    <NativeSelect value={form.privacy[key]} onChange={setNested("privacy", key)}>
       <option value="public">Public</option>
       <option value="hidden">Hidden</option>
-    </select>
+    </NativeSelect>
   );
 
   const locationError =
@@ -229,7 +219,7 @@ export default function OrgSettings({ org, access, onSaved }) {
 
   return (
     <form onSubmit={save} className="space-y-4">
-      <div className={card}>
+      <Card className="gap-0 sm:p-6">
         <h2 className={sectionTitle}>Organization settings</h2>
         <p className="mt-1 text-xs font-semibold text-cric-muted">
           {editable
@@ -243,14 +233,14 @@ export default function OrgSettings({ org, access, onSaved }) {
         <fieldset disabled={!editable || busy} className="mt-5 space-y-4">
           <div className="grid gap-4 md:grid-cols-2">
             <Field label="Name *" error={fieldError(fieldErrors, "name")}>
-              <input value={form.name} onChange={setTop("name")} className={input} required minLength={2} maxLength={150} />
+              <Input value={form.name} onChange={setTop("name")} required minLength={2} maxLength={150} />
             </Field>
             <Field
               label="Short name"
               hint="Shown next to the full name in lists."
               error={fieldError(fieldErrors, "shortName")}
             >
-              <input value={form.shortName} onChange={setTop("shortName")} className={input} maxLength={20} />
+              <Input value={form.shortName} onChange={setTop("shortName")} maxLength={20} />
             </Field>
           </div>
 
@@ -264,14 +254,13 @@ export default function OrgSettings({ org, access, onSaved }) {
 
           <div className="grid gap-4 md:grid-cols-2">
             <Field label="Website" error={fieldError(fieldErrors, "website")}>
-              <input value={form.website} onChange={setTop("website")} className={input} placeholder="https://…" />
+              <Input value={form.website} onChange={setTop("website")} placeholder="https://…" />
             </Field>
             <Field label="Founded (year)" error={fieldError(fieldErrors, "foundedYear")}>
-              <input
+              <Input
                 type="number"
                 value={form.foundedYear}
                 onChange={setTop("foundedYear")}
-                className={input}
                 min={1800}
                 max={new Date().getFullYear() + 1}
               />
@@ -279,21 +268,21 @@ export default function OrgSettings({ org, access, onSaved }) {
           </div>
 
           <Field label="About" error={fieldError(fieldErrors, "description")}>
-            <textarea value={form.description} onChange={setTop("description")} rows={4} className={input} maxLength={2000} />
+            <Textarea value={form.description} onChange={setTop("description")} rows={4} maxLength={2000} />
           </Field>
 
           <div className="grid gap-4 md:grid-cols-2">
             <Field label="Logo URL" error={fieldError(fieldErrors, "logoUrl")}>
-              <input value={form.logoUrl} onChange={setTop("logoUrl")} className={input} placeholder="https://…" />
+              <Input value={form.logoUrl} onChange={setTop("logoUrl")} placeholder="https://…" />
             </Field>
             <Field label="Cover image URL" error={fieldError(fieldErrors, "coverUrl")}>
-              <input value={form.coverUrl} onChange={setTop("coverUrl")} className={input} placeholder="https://…" />
+              <Input value={form.coverUrl} onChange={setTop("coverUrl")} placeholder="https://…" />
             </Field>
           </div>
         </fieldset>
-      </div>
+      </Card>
 
-      <div className={card}>
+      <Card className="gap-0 sm:p-6">
         <h2 className={sectionTitle}>Location &amp; contact</h2>
         <fieldset disabled={!editable || busy} className="mt-4 space-y-4">
           <LocationSelect
@@ -308,19 +297,19 @@ export default function OrgSettings({ org, access, onSaved }) {
           />
           <div className="grid gap-4 md:grid-cols-2">
             <Field label="Area / neighbourhood (optional)" error={fieldError(fieldErrors, "location.area")}>
-              <input value={form.location.area} onChange={setNested("location", "area")} className={input} />
+              <Input value={form.location.area} onChange={setNested("location", "area")} />
             </Field>
             <Field label="Address (optional)" error={fieldError(fieldErrors, "location.address")}>
-              <input value={form.location.address} onChange={setNested("location", "address")} className={input} />
+              <Input value={form.location.address} onChange={setNested("location", "address")} />
             </Field>
           </div>
           <div className="grid gap-4 md:grid-cols-2">
             <Field label="Contact phone" error={fieldError(fieldErrors, "contact.phone")}>
-              <input value={form.contact.phone} onChange={setNested("contact", "phone")} className={input} />
+              <Input value={form.contact.phone} onChange={setNested("contact", "phone")} />
             </Field>
           </div>
           <Field label="Public contact email" error={fieldError(fieldErrors, "contact.email")}>
-            <input type="email" value={form.contact.email} onChange={setNested("contact", "email")} className={input} />
+            <Input type="email" value={form.contact.email} onChange={setNested("contact", "email")} />
           </Field>
 
           <div className="grid gap-4 md:grid-cols-3">
@@ -329,9 +318,9 @@ export default function OrgSettings({ org, access, onSaved }) {
             <Field label="Social links visibility" error={fieldError(fieldErrors, "privacy.socialLinks")}>{privacySelect("socialLinks")}</Field>
           </div>
         </fieldset>
-      </div>
+      </Card>
 
-      <div className={card}>
+      <Card className="gap-0 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className={sectionTitle}>Social links</h2>
@@ -359,23 +348,21 @@ export default function OrgSettings({ org, access, onSaved }) {
           ) : (
             socialEntries.map(([key, value], index) => (
               <div key={index} className={`${cardSubtle} grid gap-3 md:grid-cols-[200px_1fr_auto] md:items-center`}>
-                <input
+                <Input
                   value={key}
                   onChange={(e) => updateSocial(index, 0, e.target.value)}
                   placeholder="instagram"
                   list="social-presets"
-                  className={input}
                   maxLength={30}
                 />
-                <input
+                <Input
                   value={value}
                   onChange={(e) => updateSocial(index, 1, e.target.value)}
                   placeholder="https://instagram.com/yourclub"
-                  className={input}
                 />
-                <button type="button" onClick={() => removeSocial(index)} className={dangerButton}>
+                <Button variant="outline" size="sm" type="button" onClick={() => removeSocial(index)} className="text-ui-danger hover:text-ui-danger">
                   Remove
-                </button>
+                </Button>
               </div>
             ))
           )}
@@ -390,9 +377,9 @@ export default function OrgSettings({ org, access, onSaved }) {
             <option key={preset} value={preset} />
           ))}
         </datalist>
-      </div>
+      </Card>
 
-      <div className={card}>
+      <Card className="gap-0 sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">
             <h2 className={sectionTitle}>Public club page</h2>
@@ -421,10 +408,10 @@ export default function OrgSettings({ org, access, onSaved }) {
             Show the club page publicly
           </label>
         </div>
-      </div>
+      </Card>
 
       {editable && (
-        <div className={card}>
+        <Card className="gap-0 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 className={sectionTitle}>Verification</h2>
@@ -437,16 +424,16 @@ export default function OrgSettings({ org, access, onSaved }) {
             </div>
             {orgTypeMeta(form.orgType).verificationEligible &&
             !["pending", "verified"].includes(String(org?.verificationStatus || "unverified")) ? (
-              <button type="button" onClick={requestVerification} disabled={busy} className={secondaryButton}>
+              <Button variant="outline" type="button" onClick={requestVerification} disabled={busy}>
                 Request verification
-              </button>
+              </Button>
             ) : null}
           </div>
-        </div>
+        </Card>
       )}
 
       {editable && (
-        <div className={card}>
+        <Card className="gap-0 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 className={sectionTitle}>Danger zone</h2>
@@ -462,14 +449,14 @@ export default function OrgSettings({ org, access, onSaved }) {
               label="Request organization deletion"
             />
           </div>
-        </div>
+        </Card>
       )}
 
       {editable && (
         <div className="flex justify-end">
-          <button type="submit" disabled={busy || form.name.trim().length < 2} className={primaryButton}>
+          <Button type="submit" disabled={busy || form.name.trim().length < 2}>
             {busy ? "Saving…" : "Save changes"}
-          </button>
+          </Button>
         </div>
       )}
 

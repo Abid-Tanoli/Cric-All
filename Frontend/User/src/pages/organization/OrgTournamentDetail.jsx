@@ -35,19 +35,8 @@ import { TeamPicker, TournamentForm } from "./CompetitionForms";
 import FixtureWizard from "./FixtureWizard";
 import { seriesStateFromFixtures } from "../../lib/fixtureWizard";
 import { MatchSetup } from "./OrgMatches";
-import {
-  Banner,
-  Field,
-  Stat,
-  card,
-  dangerButton,
-  cardSubtle,
-  eyebrow,
-  input,
-  primaryButton,
-  secondaryButton,
-  sectionTitle,
-} from "./orgStyles";
+import { Banner, Field, Stat, card, cardSubtle, eyebrow, primaryButton, secondaryButton, sectionTitle } from "./orgStyles";
+import { Button, Card, Input, NativeSelect, Textarea } from "@shared/ui/shadcn";
 
 const TABS = [
   ["overview", "Overview"],
@@ -117,26 +106,26 @@ export default function OrgTournamentDetail({ orgId, tournamentId, access, ownTe
 
   if (loading && !detail) {
     return (
-      <div className={card}>
+      <Card className="gap-0 sm:p-6">
         <p className="text-sm font-semibold text-cric-muted">Loading tournament…</p>
-      </div>
+      </Card>
     );
   }
 
   if (!detail) {
     return (
-      <div className={card}>
+      <Card className="gap-0 sm:p-6">
         <Banner kind="error">{err || "That tournament was not found in this organization."}</Banner>
-        <button type="button" onClick={onClose} className={`${secondaryButton} mt-4`}>
+        <Button variant="outline" type="button" onClick={onClose} className="mt-4">
           Back to competitions
-        </button>
-      </div>
+        </Button>
+      </Card>
     );
   }
 
   return (
     <div className="space-y-4">
-      <div className={card}>
+      <Card className="gap-0 sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">
             <p className={eyebrow}>Tournament management</p>
@@ -155,9 +144,9 @@ export default function OrgTournamentDetail({ orgId, tournamentId, access, ownTe
                 subject={`Delete tournament: ${detail.name}`}
               />
             ) : null}
-            <button type="button" onClick={onClose} className={secondaryButton}>
+            <Button variant="outline" type="button" onClick={onClose}>
               Close
-            </button>
+            </Button>
           </div>
         </div>
         <div className="mt-4 flex gap-2 overflow-x-auto pb-1">
@@ -179,7 +168,7 @@ export default function OrgTournamentDetail({ orgId, tournamentId, access, ownTe
             </button>
           ))}
         </div>
-      </div>
+      </Card>
 
       {err ? <Banner kind="error">{err}</Banner> : null}
       {notice ? <Banner kind={notice.kind}>{notice.text}</Banner> : null}
@@ -373,7 +362,7 @@ function OverviewTab({ orgId, detail, canManage, availableTeams, onSaved, onErro
         <Stat label="Window" value={`${formatDate(detail.startDate)} – ${formatDate(detail.endDate)}`} />
       </div>
 
-      <div className={card}>
+      <Card className="gap-0 sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <p className={eyebrow}>Basics</p>
@@ -384,9 +373,9 @@ function OverviewTab({ orgId, detail, canManage, availableTeams, onSaved, onErro
             </p>
           </div>
           {canManage ? (
-            <button type="button" onClick={() => setEditing((value) => !value)} className={secondaryButton}>
+            <Button variant="outline" type="button" onClick={() => setEditing((value) => !value)}>
               {editing ? "Close edit" : "Edit tournament"}
-            </button>
+            </Button>
           ) : null}
         </div>
         {editing && canManage ? (
@@ -422,7 +411,7 @@ function OverviewTab({ orgId, detail, canManage, availableTeams, onSaved, onErro
             You can view this tournament, but only an owner or admin can change its settings.
           </Banner>
         )}
-      </div>
+      </Card>
 
       {canManage ? (
         <form onSubmit={saveContent} className={card}>
@@ -430,35 +419,32 @@ function OverviewTab({ orgId, detail, canManage, availableTeams, onSaved, onErro
           <h3 className={`${sectionTitle} mt-1`}>Content & visibility</h3>
           <div className="mt-4 grid gap-4 md:grid-cols-2">
             <Field label="Banner image URL">
-              <input
+              <Input
                 value={content.bannerImage}
                 onChange={(event) => setContent((prev) => ({ ...prev, bannerImage: event.target.value }))}
-                className={input}
                 maxLength={500}
               />
             </Field>
             <Field label="City">
-              <input
+              <Input
                 value={content.city}
                 onChange={(event) => setContent((prev) => ({ ...prev, city: event.target.value }))}
-                className={input}
                 maxLength={120}
               />
             </Field>
             <Field label="Short description">
-              <textarea
+              <Textarea
                 value={content.shortDescription}
                 onChange={(event) =>
                   setContent((prev) => ({ ...prev, shortDescription: event.target.value }))
                 }
                 rows={3}
-                className={input}
                 maxLength={1000}
               />
             </Field>
             <div className="grid grid-cols-2 gap-3">
               <Field label="Min balls faced">
-                <input
+                <Input
                   type="number"
                   min={0}
                   value={content.stats.minBallsFaced}
@@ -468,11 +454,10 @@ function OverviewTab({ orgId, detail, canManage, availableTeams, onSaved, onErro
                       stats: { ...prev.stats, minBallsFaced: event.target.value },
                     }))
                   }
-                  className={input}
                 />
               </Field>
               <Field label="Min overs">
-                <input
+                <Input
                   type="number"
                   min={0}
                   value={content.stats.minOvers}
@@ -482,7 +467,6 @@ function OverviewTab({ orgId, detail, canManage, availableTeams, onSaved, onErro
                       stats: { ...prev.stats, minOvers: event.target.value },
                     }))
                   }
-                  className={input}
                 />
               </Field>
             </div>
@@ -499,9 +483,9 @@ function OverviewTab({ orgId, detail, canManage, availableTeams, onSaved, onErro
               </label>
             ))}
           </div>
-          <button type="submit" disabled={busy} className={`${primaryButton} mt-4`}>
+          <Button type="submit" disabled={busy} className="mt-4">
             {busy ? "Saving…" : "Save content"}
-          </button>
+          </Button>
         </form>
       ) : null}
     </div>
@@ -562,7 +546,7 @@ function TeamsTab({ orgId, tournamentId, detail, ownTeams, canManage, onSaved, o
 
   return (
     <div className="space-y-4">
-      <div className={card}>
+      <Card className="gap-0 sm:p-6">
         <p className={eyebrow}>Entered teams</p>
         <h3 className={`${sectionTitle} mt-1`}>Teams ({(detail.teams || []).length})</h3>
         {(detail.teams || []).length === 0 ? (
@@ -573,18 +557,18 @@ function TeamsTab({ orgId, tournamentId, detail, ownTeams, canManage, onSaved, o
               <div key={idOf(team)} className={`${cardSubtle} flex flex-wrap items-center justify-between gap-2`}>
                 <span className="text-sm font-black uppercase tracking-wide">{teamName(team)}</span>
                 {canManage ? (
-                  <button type="button" onClick={() => removeTeam(team)} disabled={busy} className={secondaryButton}>
+                  <Button variant="outline" type="button" onClick={() => removeTeam(team)} disabled={busy}>
                     Remove
-                  </button>
+                  </Button>
                 ) : null}
               </div>
             ))}
           </div>
         )}
-      </div>
+      </Card>
 
       {canManage ? (
-        <div className={card}>
+        <Card className="gap-0 sm:p-6">
           <p className={eyebrow}>Add a team</p>
           <h3 className={`${sectionTitle} mt-1`}>Own teams</h3>
           <div className="mt-3">
@@ -602,15 +586,15 @@ function TeamsTab({ orgId, tournamentId, detail, ownTeams, canManage, onSaved, o
             Search the public team catalogue and enter another club&apos;s side as a guest.
           </p>
           <form onSubmit={searchGuest} className="mt-3 flex flex-wrap gap-2">
-            <input
+            <Input
               value={guestQuery}
               onChange={(event) => setGuestQuery(event.target.value)}
               placeholder="Search teams…"
-              className={`${input} max-w-sm`}
+              className="max-w-sm"
             />
-            <button type="submit" disabled={guestBusy} className={secondaryButton}>
+            <Button variant="outline" type="submit" disabled={guestBusy}>
               {guestBusy ? "Searching…" : "Search"}
-            </button>
+            </Button>
           </form>
           {guestResults.length ? (
             <div className="mt-3">
@@ -625,7 +609,7 @@ function TeamsTab({ orgId, tournamentId, detail, ownTeams, canManage, onSaved, o
           <p className="mt-3 text-[10px] font-bold uppercase tracking-widest text-cric-muted">
             Guest teams keep their own roster; the host organization runs the competition.
           </p>
-        </div>
+        </Card>
       ) : null}
     </div>
   );
@@ -669,7 +653,7 @@ function GroupsTab({ orgId, tournamentId, detail, canManage, onSaved, onError })
   };
 
   return (
-    <div className={card}>
+    <Card className="gap-0 sm:p-6">
       <p className={eyebrow}>Draw</p>
       <h3 className={`${sectionTitle} mt-1`}>Groups</h3>
       <p className="mt-1 text-xs font-semibold text-cric-muted">
@@ -681,25 +665,25 @@ function GroupsTab({ orgId, tournamentId, detail, canManage, onSaved, onError })
             <span className="min-w-0 flex-1 truncate text-xs font-black uppercase tracking-wide">
               {teamName(team)}
             </span>
-            <input
+            <Input
               value={groupAssign[idOf(team)] || ""}
               onChange={(event) =>
                 setGroupAssign((prev) => ({ ...prev, [idOf(team)]: event.target.value }))
               }
               placeholder="Group"
               disabled={!canManage}
-              className={`${input} max-w-[120px]`}
+              className="max-w-[120px]"
               maxLength={20}
             />
           </div>
         ))}
       </div>
       {canManage ? (
-        <button type="button" onClick={saveGroups} disabled={busy} className={`${primaryButton} mt-4`}>
+        <Button type="button" onClick={saveGroups} disabled={busy} className="mt-4">
           {busy ? "Saving…" : "Save groups"}
-        </button>
+        </Button>
       ) : null}
-    </div>
+    </Card>
   );
 }
 
@@ -747,7 +731,7 @@ function CreateFinal({ orgId, tournamentId, detail, fixtures, onSaved, onError }
   };
 
   return (
-    <div className={card}>
+    <Card className="gap-0 sm:p-6">
       <p className={eyebrow}>League final</p>
       <h3 className={`${sectionTitle} mt-1`}>Create the final</h3>
       <p className="mt-2 text-xs font-semibold text-cric-muted">
@@ -757,14 +741,14 @@ function CreateFinal({ orgId, tournamentId, detail, fixtures, onSaved, onError }
       </p>
       <div className="mt-3 grid max-w-md gap-3 sm:grid-cols-2">
         <Field label="Final starts">
-          <input type="datetime-local" value={startTime} onChange={(event) => setStartTime(event.target.value)} className={input} />
+          <Input type="datetime-local" value={startTime} onChange={(event) => setStartTime(event.target.value)} />
         </Field>
       </div>
       {blocked ? <p className="mt-2 text-xs font-semibold text-cric-muted">{blocked}</p> : null}
-      <button type="button" onClick={create} disabled={busy || Boolean(blocked)} className={`${primaryButton} mt-3`}>
+      <Button type="button" onClick={create} disabled={busy || Boolean(blocked)} className="mt-3">
         {busy ? "Adding…" : "Create the final"}
-      </button>
-    </div>
+      </Button>
+    </Card>
   );
 }
 
@@ -820,7 +804,7 @@ export function FixturesTab({ orgId, tournamentId, detail, fixtures, canManage, 
   return (
     <div className="space-y-4">
       {series ? (
-        <div role="status" className={card}>
+        <Card role="status" className="gap-0 sm:p-6">
           <p className={eyebrow}>Series · best of {detail.seriesBestOf}</p>
           <p className="mt-1 text-base font-bold text-cric-text">
             {seriesTeamName(series.teams[0])} {series.wins[series.teams[0]]} – {series.wins[series.teams[1]]} {seriesTeamName(series.teams[1])}
@@ -832,7 +816,7 @@ export function FixturesTab({ orgId, tournamentId, detail, fixtures, canManage, 
                 ? "Series drawn."
                 : `${series.remaining} match${series.remaining === 1 ? "" : "es"} to play.`}
           </p>
-        </div>
+        </Card>
       ) : null}
       {canFixture ? (
         <>
@@ -843,10 +827,9 @@ export function FixturesTab({ orgId, tournamentId, detail, fixtures, canManage, 
             <h3 className={`${sectionTitle} mt-1`}>Add a tournament match</h3>
             <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               <Field label="Team A">
-                <select
+                <NativeSelect
                   value={manual.team1}
                   onChange={(event) => setManual((prev) => ({ ...prev, team1: event.target.value }))}
-                  className={input}
                 >
                   <option value="">— Select —</option>
                   {(detail.teams || []).map((team) => (
@@ -854,13 +837,12 @@ export function FixturesTab({ orgId, tournamentId, detail, fixtures, canManage, 
                       {teamName(team)}
                     </option>
                   ))}
-                </select>
+                </NativeSelect>
               </Field>
               <Field label="Team B">
-                <select
+                <NativeSelect
                   value={manual.team2}
                   onChange={(event) => setManual((prev) => ({ ...prev, team2: event.target.value }))}
-                  className={input}
                 >
                   <option value="">— Select —</option>
                   {(detail.teams || []).map((team) => (
@@ -868,59 +850,54 @@ export function FixturesTab({ orgId, tournamentId, detail, fixtures, canManage, 
                       {teamName(team)}
                     </option>
                   ))}
-                </select>
+                </NativeSelect>
               </Field>
               <Field label="Date and time" hint="Leave empty for a TBD fixture.">
-                <input
+                <Input
                   type="datetime-local"
                   value={manual.startTime}
                   onChange={(event) => setManual((prev) => ({ ...prev, startTime: event.target.value }))}
-                  className={input}
                 />
               </Field>
               <Field label="Round">
-                <input
+                <Input
                   type="number"
                   min={1}
                   value={manual.round}
                   onChange={(event) => setManual((prev) => ({ ...prev, round: event.target.value }))}
-                  className={input}
                 />
               </Field>
               <Field label="Group">
-                <input
+                <Input
                   value={manual.group}
                   onChange={(event) => setManual((prev) => ({ ...prev, group: event.target.value }))}
-                  className={input}
                   maxLength={20}
                 />
               </Field>
               <Field label="Stage">
-                <select
+                <NativeSelect
                   value={manual.stage}
                   onChange={(event) => setManual((prev) => ({ ...prev, stage: event.target.value }))}
-                  className={input}
                 >
                   {FIXTURE_STAGES.map((stage) => (
                     <option key={stage.value} value={stage.value}>
                       {stage.label}
                     </option>
                   ))}
-                </select>
+                </NativeSelect>
               </Field>
               <Field label="Slot label">
-                <input
+                <Input
                   value={manual.stageLabel}
                   onChange={(event) => setManual((prev) => ({ ...prev, stageLabel: event.target.value }))}
                   placeholder="QF1, SF2, Final"
-                  className={input}
                   maxLength={30}
                 />
               </Field>
             </div>
-            <button type="submit" disabled={busy} className={`${primaryButton} mt-4`}>
+            <Button type="submit" disabled={busy} className="mt-4">
               {busy ? "Saving…" : "Add fixture"}
-            </button>
+            </Button>
           </form>
 
           {detail.type === "league" ? (
@@ -936,7 +913,7 @@ export function FixturesTab({ orgId, tournamentId, detail, fixtures, canManage, 
         </>
       ) : null}
 
-      <div className={card}>
+      <Card className="gap-0 sm:p-6">
         <p className={eyebrow}>Schedule</p>
         <h3 className={`${sectionTitle} mt-1`}>Fixtures ({fixtures.length})</h3>
         {fixtures.length === 0 ? (
@@ -964,13 +941,12 @@ export function FixturesTab({ orgId, tournamentId, detail, fixtures, canManage, 
                         </div>
                         <div className="flex flex-wrap items-center gap-2">
                           {canFixture && (fixture.teams || []).length >= 2 ? (
-                            <button
+                            <Button variant="outline"
                               type="button"
                               onClick={() => setSetupFor(setupFor?._id === fixture._id ? null : fixture)}
-                              className={secondaryButton}
                             >
                               Setup XI
-                            </button>
+                            </Button>
                           ) : null}
                           {canManage ? (
                             <RequestDeletionButton
@@ -1001,7 +977,7 @@ export function FixturesTab({ orgId, tournamentId, detail, fixtures, canManage, 
             ))}
           </div>
         )}
-      </div>
+      </Card>
     </div>
   );
 }
@@ -1101,7 +1077,7 @@ function SquadsTab({ orgId, tournamentId, detail, squads, canFixture, onSaved, o
 
   return (
     <div className="space-y-4">
-      <div className={card}>
+      <Card className="gap-0 sm:p-6">
         <p className={eyebrow}>Tournament squads</p>
         <h3 className={`${sectionTitle} mt-1`}>Squad (11–20 players)</h3>
         <p className="mt-1 text-xs font-semibold text-cric-muted">
@@ -1110,21 +1086,21 @@ function SquadsTab({ orgId, tournamentId, detail, squads, canFixture, onSaved, o
         </p>
         <div className="mt-3 max-w-sm">
           <Field label="Team">
-            <select value={teamId} onChange={(event) => setTeamId(event.target.value)} className={input}>
+            <NativeSelect value={teamId} onChange={(event) => setTeamId(event.target.value)}>
               {teams.map((team) => (
                 <option key={idOf(team)} value={idOf(team)}>
                   {teamName(team)}
                 </option>
               ))}
-            </select>
+            </NativeSelect>
           </Field>
         </div>
-      </div>
+      </Card>
 
       {teams.length === 0 ? (
         <Banner kind="info">Add at least one team before creating a tournament squad.</Banner>
       ) : (
-        <div className={card}>
+        <Card className="gap-0 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="text-[10px] font-black uppercase tracking-widest text-cric-muted">
               {draft.players.length}/20 selected · minimum 11
@@ -1166,11 +1142,10 @@ function SquadsTab({ orgId, tournamentId, detail, squads, canFixture, onSaved, o
 
           <div className="mt-4 grid gap-3 sm:grid-cols-3">
             <Field label="Captain">
-              <select
+              <NativeSelect
                 value={draft.captain}
                 onChange={(event) => setDraft((prev) => ({ ...prev, captain: event.target.value }))}
                 disabled={!canFixture}
-                className={input}
               >
                 <option value="">—</option>
                 {selectedPlayers.map((player) => (
@@ -1178,14 +1153,13 @@ function SquadsTab({ orgId, tournamentId, detail, squads, canFixture, onSaved, o
                     {playerName(player)}
                   </option>
                 ))}
-              </select>
+              </NativeSelect>
             </Field>
             <Field label="Vice-captain">
-              <select
+              <NativeSelect
                 value={draft.viceCaptain}
                 onChange={(event) => setDraft((prev) => ({ ...prev, viceCaptain: event.target.value }))}
                 disabled={!canFixture}
-                className={input}
               >
                 <option value="">—</option>
                 {selectedPlayers.map((player) => (
@@ -1193,16 +1167,15 @@ function SquadsTab({ orgId, tournamentId, detail, squads, canFixture, onSaved, o
                     {playerName(player)}
                   </option>
                 ))}
-              </select>
+              </NativeSelect>
             </Field>
             <Field label="Wicket-keeper">
-              <select
+              <NativeSelect
                 value={draft.wicketKeepers[0] || ""}
                 onChange={(event) =>
                   setDraft((prev) => ({ ...prev, wicketKeepers: event.target.value ? [event.target.value] : [] }))
                 }
                 disabled={!canFixture}
-                className={input}
               >
                 <option value="">—</option>
                 {selectedPlayers.map((player) => (
@@ -1210,16 +1183,16 @@ function SquadsTab({ orgId, tournamentId, detail, squads, canFixture, onSaved, o
                     {playerName(player)}
                   </option>
                 ))}
-              </select>
+              </NativeSelect>
             </Field>
           </div>
 
           {canFixture ? (
-            <button type="button" onClick={save} disabled={busy} className={`${primaryButton} mt-4`}>
+            <Button type="button" onClick={save} disabled={busy} className="mt-4">
               {busy ? "Saving…" : "Save squad"}
-            </button>
+            </Button>
           ) : null}
-        </div>
+        </Card>
       )}
     </div>
   );
@@ -1292,14 +1265,13 @@ function PointsSettings({ orgId, tournamentId, detail, canManage, onSaved, onErr
       <div className="mt-2 grid max-w-md grid-cols-3 gap-3">
         {POINT_FIELDS.map(({ key, label }) => (
           <Field key={key} label={label}>
-            <input
+            <Input
               type="number"
               inputMode="numeric"
               min="0"
               step="1"
               value={values[key]}
               onChange={(event) => setValues((prev) => ({ ...prev, [key]: event.target.value }))}
-              className={input}
             />
           </Field>
         ))}
@@ -1309,9 +1281,9 @@ function PointsSettings({ orgId, tournamentId, detail, canManage, onSaved, onErr
           Use whole numbers, 0 or more.
         </p>
       ) : null}
-      <button type="submit" disabled={busy || invalid || !changed} className={`${primaryButton} mt-3`}>
+      <Button type="submit" disabled={busy || invalid || !changed} className="mt-3">
         {busy ? "Saving…" : "Save points"}
-      </button>
+      </Button>
     </form>
   );
 }
@@ -1340,16 +1312,16 @@ export function PointsTab({ orgId, tournamentId, detail, canManage, onSaved, onE
   };
 
   return (
-    <div className={card}>
+    <Card className="gap-0 sm:p-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <p className={eyebrow}>Standings</p>
           <h3 className={`${sectionTitle} mt-1`}>Points table</h3>
         </div>
         {canManage ? (
-          <button type="button" onClick={recompute} disabled={busy} className={primaryButton}>
+          <Button type="button" onClick={recompute} disabled={busy}>
             {busy ? "Recomputing…" : "Recompute points"}
-          </button>
+          </Button>
         ) : null}
       </div>
       <PointsSettings
@@ -1397,7 +1369,7 @@ export function PointsTab({ orgId, tournamentId, detail, canManage, onSaved, onE
           </tbody>
         </table>
       </div>
-    </div>
+    </Card>
   );
 }
 
@@ -1521,16 +1493,15 @@ export function AwardsTab({ orgId, tournamentId, detail, squads, canManage, onSa
 
   return (
     <div className="space-y-4">
-      <div className={card}>
+      <Card className="gap-0 sm:p-6">
         <p className={eyebrow}>Honours</p>
         <h3 className={`${sectionTitle} mt-1`}>Tournament awards</h3>
         <div className="mt-3 grid gap-3 sm:grid-cols-2">
           <Field label="Champion">
-            <select
+            <NativeSelect
               value={awards.winner}
               onChange={(event) => setAwards((prev) => ({ ...prev, winner: event.target.value }))}
               disabled={!canManage}
-              className={input}
             >
               <option value="">Not awarded</option>
               {(detail.teams || []).map((team) => (
@@ -1538,14 +1509,13 @@ export function AwardsTab({ orgId, tournamentId, detail, squads, canManage, onSa
                   {teamName(team)}
                 </option>
               ))}
-            </select>
+            </NativeSelect>
           </Field>
           <Field label="Runner-up">
-            <select
+            <NativeSelect
               value={awards.runnerUp}
               onChange={(event) => setAwards((prev) => ({ ...prev, runnerUp: event.target.value }))}
               disabled={!canManage}
-              className={input}
             >
               <option value="">Not awarded</option>
               {(detail.teams || []).map((team) => (
@@ -1553,7 +1523,7 @@ export function AwardsTab({ orgId, tournamentId, detail, squads, canManage, onSa
                   {teamName(team)}
                 </option>
               ))}
-            </select>
+            </NativeSelect>
           </Field>
           {[
             ["playerOfTournament", "Player of the tournament"],
@@ -1561,11 +1531,10 @@ export function AwardsTab({ orgId, tournamentId, detail, squads, canManage, onSa
             ["bestBowler", "Best bowler"],
           ].map(([key, label]) => (
             <Field key={key} label={label}>
-              <select
+              <NativeSelect
                 value={awards[key]}
                 onChange={(event) => setAwards((prev) => ({ ...prev, [key]: event.target.value }))}
                 disabled={!canManage}
-                className={input}
               >
                 <option value="">Not awarded</option>
                 {playerOptions.map((player) => (
@@ -1573,7 +1542,7 @@ export function AwardsTab({ orgId, tournamentId, detail, squads, canManage, onSa
                     {player.name} ({player.team})
                   </option>
                 ))}
-              </select>
+              </NativeSelect>
             </Field>
           ))}
         </div>
@@ -1583,13 +1552,13 @@ export function AwardsTab({ orgId, tournamentId, detail, squads, canManage, onSa
           </p>
         ) : null}
         {canManage ? (
-          <button type="button" onClick={saveAwards} disabled={busy} className={`${primaryButton} mt-4`}>
+          <Button type="button" onClick={saveAwards} disabled={busy} className="mt-4">
             {busy ? "Saving…" : "Save awards"}
-          </button>
+          </Button>
         ) : null}
-      </div>
+      </Card>
 
-      <div className={card}>
+      <Card className="gap-0 sm:p-6">
         <p className={eyebrow}>Organiser-confirmed</p>
         <h3 className={`${sectionTitle} mt-1`}>Official awards</h3>
         <p className="mt-1 text-xs font-semibold text-cric-muted">
@@ -1601,11 +1570,10 @@ export function AwardsTab({ orgId, tournamentId, detail, squads, canManage, onSa
         <div className="mt-4 grid gap-3 sm:grid-cols-3">
           {["1st", "2nd", "3rd"].map((place, index) => (
             <Field key={place} label={`${place} place`}>
-              <select
+              <NativeSelect
                 value={official.topPlayers[index] || ""}
                 onChange={(event) => setPodiumPlace(index, event.target.value)}
                 disabled={!canManage}
-                className={input}
               >
                 <option value="">Not awarded</option>
                 {playerOptions.map((player) => (
@@ -1613,19 +1581,18 @@ export function AwardsTab({ orgId, tournamentId, detail, squads, canManage, onSa
                     {player.name} ({player.team})
                   </option>
                 ))}
-              </select>
+              </NativeSelect>
             </Field>
           ))}
         </div>
         <div className="mt-3">
           <Field label="Player of the tournament citation">
-            <input
+            <Input
               value={official.citations.playerOfTournament || ""}
               onChange={(event) => setCitation("playerOfTournament", event.target.value)}
               disabled={!canManage}
               maxLength={200}
               placeholder="e.g. 482 runs and 11 wickets"
-              className={input}
             />
           </Field>
         </div>
@@ -1639,11 +1606,10 @@ export function AwardsTab({ orgId, tournamentId, detail, squads, canManage, onSa
           ].map(([key, label]) => (
             <div key={key} className="space-y-2">
               <Field label={label}>
-                <select
+                <NativeSelect
                   value={official[key]}
                   onChange={(event) => setOfficial((prev) => ({ ...prev, [key]: event.target.value }))}
                   disabled={!canManage}
-                  className={input}
                 >
                   <option value="">Not awarded</option>
                   {playerOptions.map((player) => (
@@ -1651,28 +1617,26 @@ export function AwardsTab({ orgId, tournamentId, detail, squads, canManage, onSa
                       {player.name} ({player.team})
                     </option>
                   ))}
-                </select>
+                </NativeSelect>
               </Field>
               <Field label={`${label} citation`}>
-                <input
+                <Input
                   value={official.citations[key] || ""}
                   onChange={(event) => setCitation(key, event.target.value)}
                   disabled={!canManage}
                   maxLength={200}
                   placeholder="Short citation (optional)"
-                  className={input}
                 />
               </Field>
             </div>
           ))}
           <Field label="Note">
-            <textarea
+            <Textarea
               value={official.note}
               onChange={(event) => setOfficial((prev) => ({ ...prev, note: event.target.value }))}
               disabled={!canManage}
               rows={3}
               maxLength={500}
-              className={input}
             />
           </Field>
         </div>
@@ -1682,21 +1646,19 @@ export function AwardsTab({ orgId, tournamentId, detail, squads, canManage, onSa
           {official.customAwards.map((award, index) => (
             <div key={index} className="grid gap-2 sm:grid-cols-4">
               <Field label={`Custom award ${index + 1} title`}>
-                <input
+                <Input
                   value={award.title}
                   onChange={(event) => setCustomAward(index, "title", event.target.value)}
                   disabled={!canManage}
                   maxLength={60}
                   placeholder="Award title"
-                  className={input}
                 />
               </Field>
               <Field label={`Custom award ${index + 1} player`}>
-                <select
+                <NativeSelect
                   value={award.player}
                   onChange={(event) => setCustomAward(index, "player", event.target.value)}
                   disabled={!canManage}
-                  className={input}
                 >
                   <option value="">Select player</option>
                   {playerOptions.map((player) => (
@@ -1704,39 +1666,36 @@ export function AwardsTab({ orgId, tournamentId, detail, squads, canManage, onSa
                       {player.name} ({player.team})
                     </option>
                   ))}
-                </select>
+                </NativeSelect>
               </Field>
               <Field label={`Custom award ${index + 1} citation`}>
-                <input
+                <Input
                   value={award.citation}
                   onChange={(event) => setCustomAward(index, "citation", event.target.value)}
                   disabled={!canManage}
                   maxLength={200}
                   placeholder="Citation (optional)"
-                  className={input}
                 />
               </Field>
               <div className="flex items-end">
-                <button
+                <Button variant="outline"
                   type="button"
                   onClick={() => removeCustomAward(index)}
                   disabled={!canManage}
-                  className={secondaryButton}
                 >
                   Remove
-                </button>
+                </Button>
               </div>
             </div>
           ))}
           {canManage ? (
-            <button
+            <Button variant="outline"
               type="button"
               onClick={addCustomAward}
               disabled={busy || official.customAwards.length >= 10}
-              className={secondaryButton}
             >
               Add custom award
-            </button>
+            </Button>
           ) : null}
         </div>
 
@@ -1752,11 +1711,11 @@ export function AwardsTab({ orgId, tournamentId, detail, squads, canManage, onSa
         </label>
 
         {canManage ? (
-          <button type="button" onClick={saveOfficial} disabled={busy} className={`${primaryButton} mt-4`}>
+          <Button type="button" onClick={saveOfficial} disabled={busy} className="mt-4">
             {busy ? "Saving…" : "Save official awards"}
-          </button>
+          </Button>
         ) : null}
-      </div>
+      </Card>
     </div>
   );
 }
@@ -1947,7 +1906,7 @@ export function SponsorsTab({ orgId, tournamentId, canManage, onSaved, onError }
 
   return (
     <div className="space-y-4">
-      <div className={card}>
+      <Card className="gap-0 sm:p-6">
         <p className={eyebrow}>Public strip</p>
         <h3 className={`${sectionTitle} mt-1`}>Tournament sponsors</h3>
         <p className="mt-1 text-xs font-semibold text-cric-muted">
@@ -1971,25 +1930,23 @@ export function SponsorsTab({ orgId, tournamentId, canManage, onSaved, onError }
                   </p>
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <button
+                  <Button variant="outline"
                     type="button"
                     aria-label={`Move ${sponsor.name} up`}
                     onClick={() => moveSponsor(index, -1)}
                     disabled={!canManage || busy || index === 0}
-                    className={secondaryButton}
                   >
                     ↑
-                  </button>
-                  <button
+                  </Button>
+                  <Button variant="outline"
                     type="button"
                     aria-label={`Move ${sponsor.name} down`}
                     onClick={() => moveSponsor(index, 1)}
                     disabled={!canManage || busy || index === sponsors.length - 1}
-                    className={secondaryButton}
                   >
                     ↓
-                  </button>
-                  <button
+                  </Button>
+                  <Button variant="outline"
                     type="button"
                     onClick={() => {
                       setDraft(sponsorDraft(sponsor));
@@ -1997,35 +1954,33 @@ export function SponsorsTab({ orgId, tournamentId, canManage, onSaved, onError }
                       clearError();
                     }}
                     disabled={!canManage}
-                    className={secondaryButton}
                   >
                     Edit
-                  </button>
-                  <button
+                  </Button>
+                  <Button variant="outline"
                     type="button"
                     onClick={() => toggleActive(sponsor)}
                     disabled={!canManage || busy}
-                    className={secondaryButton}
                   >
                     {sponsor.active ? "Deactivate" : "Activate"}
-                  </button>
-                  <button
+                  </Button>
+                  <Button variant="outline" size="sm"
                     type="button"
                     onClick={() => removeSponsor(sponsor)}
                     disabled={!canManage || busy}
-                    className={dangerButton}
+                    className="text-ui-danger hover:text-ui-danger"
                   >
                     Delete
-                  </button>
+                  </Button>
                 </div>
               </div>
             ))}
             </div>
           )}
         </div>
-      </div>
+      </Card>
 
-      <div className={card}>
+      <Card className="gap-0 sm:p-6">
         <p className={eyebrow}>Live preview</p>
         <h3 className={`${sectionTitle} mt-1`}>What the public hub will show</h3>
         <div data-testid="sponsor-preview" className={`${cardSubtle} mt-3`}>
@@ -2037,7 +1992,7 @@ export function SponsorsTab({ orgId, tournamentId, canManage, onSaved, onError }
             </p>
           )}
         </div>
-      </div>
+      </Card>
 
       {canManage ? (
         <form onSubmit={saveSponsor} className={card}>
@@ -2047,67 +2002,61 @@ export function SponsorsTab({ orgId, tournamentId, canManage, onSaved, onError }
           </h3>
           <div className="mt-4 grid gap-4 md:grid-cols-2">
             <Field label="Sponsor name">
-              <input
+              <Input
                 value={draft.name}
                 onChange={(event) => setDraft((prev) => ({ ...prev, name: event.target.value }))}
-                className={input}
                 maxLength={100}
               />
             </Field>
             <Field label="Link URL" hint="Optional. https:// links and https://wa.me/<number> are accepted.">
-              <input
+              <Input
                 value={draft.linkUrl}
                 onChange={(event) => setDraft((prev) => ({ ...prev, linkUrl: event.target.value }))}
                 placeholder="https://example.com"
-                className={input}
                 maxLength={600}
               />
             </Field>
             <Field label="Logo URL" hint="Or upload a logo; the upload fills this field.">
-              <input
+              <Input
                 value={draft.logoUrl}
                 onChange={(event) => setDraft((prev) => ({ ...prev, logoUrl: event.target.value }))}
                 placeholder="/uploads/logo.png or https://…"
-                className={input}
                 maxLength={600}
               />
             </Field>
             <div className="grid grid-cols-2 gap-3">
               <Field label="Tier">
-                <select
+                <NativeSelect
                   value={draft.tier}
                   onChange={(event) => setDraft((prev) => ({ ...prev, tier: event.target.value }))}
-                  className={input}
                 >
                   <option value="supporting">Supporting</option>
                   <option value="title">Title</option>
-                </select>
+                </NativeSelect>
               </Field>
               <Field label="Order">
-                <input
+                <Input
                   type="number"
                   min={0}
                   max={999}
                   value={draft.order}
                   onChange={(event) => setDraft((prev) => ({ ...prev, order: event.target.value }))}
-                  className={input}
                 />
               </Field>
             </div>
           </div>
           <div className="mt-4 grid items-end gap-3 sm:grid-cols-[1fr_auto]">
             <Field label="Logo file" hint="PNG, JPEG, WebP or SVG, up to 5 MB. File contents are checked on the server.">
-              <input
+              <Input
                 ref={fileRef}
                 type="file"
                 accept="image/png,image/jpeg,image/webp,image/svg+xml"
                 onChange={(event) => setLogoFile(event.target.files?.[0] || null)}
-                className={input}
               />
             </Field>
-            <button type="button" onClick={uploadLogo} disabled={busy || !logoFile} className={secondaryButton}>
+            <Button variant="outline" type="button" onClick={uploadLogo} disabled={busy || !logoFile}>
               Upload logo
-            </button>
+            </Button>
           </div>
           <label className="mt-4 flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-cric-muted">
             <input
@@ -2119,13 +2068,13 @@ export function SponsorsTab({ orgId, tournamentId, canManage, onSaved, onError }
             Active (shown publicly)
           </label>
           <div className="mt-4 flex flex-wrap gap-2">
-            <button type="submit" disabled={busy} className={primaryButton}>
+            <Button type="submit" disabled={busy}>
               {busy ? "Saving…" : editingId ? "Save sponsor" : "Add sponsor"}
-            </button>
+            </Button>
             {editingId ? (
-              <button type="button" onClick={resetDraft} disabled={busy} className={secondaryButton}>
+              <Button variant="outline" type="button" onClick={resetDraft} disabled={busy}>
                 Cancel edit
-              </button>
+              </Button>
             ) : null}
           </div>
         </form>

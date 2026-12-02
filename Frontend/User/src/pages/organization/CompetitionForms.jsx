@@ -15,15 +15,8 @@ import {
   validateSeriesForm,
   validateTournamentForm,
 } from "../../lib/orgCompetitions";
-import {
-  Banner,
-  Field,
-  cardSubtle,
-  eyebrow,
-  input,
-  primaryButton,
-  secondaryButton,
-} from "./orgStyles";
+import { Banner, Field, cardSubtle, eyebrow } from "./orgStyles";
+import { Button, Input, NativeSelect, Textarea } from "@shared/ui/shadcn";
 
 const emptyTournament = {
   name: "",
@@ -145,51 +138,51 @@ export function TournamentForm({ initial, availableTeams = [], onSave, onCancel 
       {err ? <Banner kind="error">{err}</Banner> : null}
       <div className="grid gap-4 md:grid-cols-2">
         <Field label={initial ? "Tournament name" : "Tournament name *"}>
-          <input value={form.name} onChange={set("name")} className={input} required maxLength={200} />
+          <Input value={form.name} onChange={set("name")} required maxLength={200} />
         </Field>
         <Field label="Short name" hint="Left blank, the first ten letters of the name are used.">
-          <input value={form.shortName} onChange={set("shortName")} className={input} maxLength={20} />
+          <Input value={form.shortName} onChange={set("shortName")} maxLength={20} />
         </Field>
         <Field label="Type">
-          <select value={form.type} onChange={set("type")} className={input}>
+          <NativeSelect value={form.type} onChange={set("type")}>
             {TOURNAMENT_TYPES.map((type) => (
               <option key={type} value={type}>
                 {type.replace("-", " ")}
               </option>
             ))}
-          </select>
+          </NativeSelect>
         </Field>
         <Field label="Format">
-          <select value={form.format} onChange={set("format")} className={input}>
+          <NativeSelect value={form.format} onChange={set("format")}>
             {TOURNAMENT_FORMATS.map((format) => (
               <option key={format} value={format}>
                 {format === "Custom" ? "Custom overs" : format}
               </option>
             ))}
-          </select>
+          </NativeSelect>
         </Field>
         {form.format === "Custom" ? (
           <Field label="Overs per innings *" hint="Every fixture of this tournament is played over this many overs.">
-            <input type="number" inputMode="numeric" min={1} max={50} step={1} value={form.totalOvers} onChange={set("totalOvers")} className={input} required />
+            <Input type="number" inputMode="numeric" min={1} max={50} step={1} value={form.totalOvers} onChange={set("totalOvers")} required />
           </Field>
         ) : null}
         <Field label="Ball type">
-          <select value={form.ballType} onChange={set("ballType")} className={input}>
+          <NativeSelect value={form.ballType} onChange={set("ballType")}>
             {BALL_TYPE_OPTIONS.map((ball) => (
               <option key={ball.value} value={ball.value}>
                 {ball.label}
               </option>
             ))}
-          </select>
+          </NativeSelect>
         </Field>
         <Field label="Starts *">
-          <input type="date" value={form.startDate} onChange={set("startDate")} className={input} required />
+          <Input type="date" value={form.startDate} onChange={set("startDate")} required />
         </Field>
         <Field label="Ends *">
-          <input type="date" value={form.endDate} onChange={set("endDate")} className={input} required />
+          <Input type="date" value={form.endDate} onChange={set("endDate")} required />
         </Field>
         <Field label="Venue">
-          <input value={form.venue} onChange={set("venue")} className={input} maxLength={200} />
+          <Input value={form.venue} onChange={set("venue")} maxLength={200} />
         </Field>
         <label className="flex items-center gap-3 self-end rounded-lg border border-cric-border bg-cric-bg px-3 py-3">
           <input
@@ -223,12 +216,12 @@ export function TournamentForm({ initial, availableTeams = [], onSave, onCancel 
       </div>
 
       <div className="flex flex-wrap gap-2">
-        <button type="submit" disabled={busy} className={primaryButton}>
+        <Button type="submit" disabled={busy}>
           {busy ? "Saving…" : initial ? "Save tournament" : "Create tournament"}
-        </button>
-        <button type="button" onClick={onCancel} className={secondaryButton}>
+        </Button>
+        <Button variant="outline" type="button" onClick={onCancel}>
           Cancel
-        </button>
+        </Button>
       </div>
     </form>
   );
@@ -287,44 +280,43 @@ export function SeriesForm({ initial, availableTeams = [], onSave, onCancel }) {
       {err ? <Banner kind="error">{err}</Banner> : null}
       <div className="grid gap-4 md:grid-cols-2">
         <Field label={initial ? "Series name" : "Series name *"}>
-          <input value={form.name} onChange={set("name")} className={input} required maxLength={200} />
+          <Input value={form.name} onChange={set("name")} required maxLength={200} />
         </Field>
         <Field label="Short name">
-          <input value={form.shortName} onChange={set("shortName")} className={input} maxLength={20} />
+          <Input value={form.shortName} onChange={set("shortName")} maxLength={20} />
         </Field>
         <Field label="Format">
-          <select value={form.matchType} onChange={set("matchType")} className={input}>
+          <NativeSelect value={form.matchType} onChange={set("matchType")}>
             {SERIES_FORMATS.map((format) => (
               <option key={format} value={format}>
                 {format}
               </option>
             ))}
-          </select>
+          </NativeSelect>
         </Field>
         <Field label="Status">
-          <select value={form.status} onChange={set("status")} className={input}>
+          <NativeSelect value={form.status} onChange={set("status")}>
             {SERIES_STATUSES.map((status) => (
               <option key={status} value={status}>
                 {status}
               </option>
             ))}
-          </select>
+          </NativeSelect>
         </Field>
         <Field label="Starts">
-          <input type="date" value={form.startDate} onChange={set("startDate")} className={input} />
+          <Input type="date" value={form.startDate} onChange={set("startDate")} />
         </Field>
         <Field label="Ends">
-          <input type="date" value={form.endDate} onChange={set("endDate")} className={input} />
+          <Input type="date" value={form.endDate} onChange={set("endDate")} />
         </Field>
         <Field label="Venue">
-          <input value={form.venue} onChange={set("venue")} className={input} maxLength={200} />
+          <Input value={form.venue} onChange={set("venue")} maxLength={200} />
         </Field>
         <Field label="Description">
-          <textarea
+          <Textarea
             value={form.description}
             onChange={set("description")}
             rows={3}
-            className={input}
             maxLength={2000}
           />
         </Field>
@@ -343,12 +335,12 @@ export function SeriesForm({ initial, availableTeams = [], onSave, onCancel }) {
       </div>
 
       <div className="flex flex-wrap gap-2">
-        <button type="submit" disabled={busy} className={primaryButton}>
+        <Button type="submit" disabled={busy}>
           {busy ? "Saving…" : initial ? "Save series" : "Create series"}
-        </button>
-        <button type="button" onClick={onCancel} className={secondaryButton}>
+        </Button>
+        <Button variant="outline" type="button" onClick={onCancel}>
           Cancel
-        </button>
+        </Button>
       </div>
     </form>
   );
