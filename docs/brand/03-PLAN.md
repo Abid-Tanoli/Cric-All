@@ -1,0 +1,110 @@
+# CricAll brand refresh: plan
+
+Tareekh: 2 Dec 2026 · Branch `feat/brand-refresh` (worktree `.worktrees/brand-refresh`, `origin/master` `916dfbe` se)
+Research: [01-RESEARCH.md](01-RESEARCH.md) · Brief: [02-BRAND-BRIEF.md](02-BRAND-BRIEF.md) · Visual board: `docs/brand/brand-directions.html` (artifact link chat mein)
+
+**Halat:** sirf plan. Koi app code nahi badla. Har marhala aap ki haan ke baad.
+
+## Qaide jo har marhale par lagu
+- Har marhala **apna worktree + branch + ek PR**. Push aur deploy se pehle aap ki ijazat; PR aap khud kholte hain (main link, title, body deta hoon).
+- App English, Urdu sirf forms mein (purana faisla, wohi rahega).
+- Har PR mein: dono apps ke tests, build, aur 360 / 768 / 1280 par light + dark screenshots.
+- Purani `feat/design-system` branch **merge nahi hogi**. Us se sirf technical hisse uthayenge (§ Marhala 2).
+- Bara kaam mukammal hone par memory update.
+
+## Marhala 0: Aap ke faislay (pehle yeh)
+
+| # | Faisla | Mera mashwara |
+|---|---|---|
+| F1 | Rasta: A Scorebook, B Tape Ball, C Outfield | **B** (wajah: research §6) |
+| F2 | Logo kaun banaye: (a) designer brief se, (b) AI tool ke khaake + designer/Claude SVG mein, (c) Claude seedha SVG concept code mein banaye, aap chunein | (a) ya (b). Logo saalon chalega; ek insaani designer ki ek do din ki mehnat faida degi. (c) jaldi hai magar "khaaka" darje ka |
+| F3 | Line (tagline): "Every match counts" / "Your match, live" / "Cricket for all" | "Cricket for all" (naam se jurti hai) |
+| F4 | UI font: Atkinson Hyperlegible Next ya Inter | Atkinson, agar spike (1.1) mein tabular hindse pass hon |
+| F5 | Urdu font: Noto Nastaliq Urdu, Gulzar, ya Noto Naskh rakhein | 3-5 users ke saath dikha kar (1.2) |
+| F6 | Light default rahe (dhoop) | Haan |
+
+## Marhala 1: Buniyad (1-2 din, logo ke saath saath)
+
+| Task | Kaam | Mukammal jab |
+|---|---|---|
+| 1.1 Font spike | Atkinson Hyperlegible Next, chuna hua score font, Inter: `tnum`, file size (variable, Latin subset), 360px par "186/4 (19.3)" | Ek chhota HTML/table jis mein naap aur screenshot; F4 ka faisla |
+| 1.2 Urdu font test | Teen fonts mein 3 form helper lines, 15/16px, 3-5 asli users | Kaunsa sab se jaldi parha gaya, note |
+| 1.3 Logo | Brief se designer/AI ke 3 concept → aap 1 chunein → refine → aakhri files (brief §10) | SVG + icons + guide, brief §11 ke 6 test pass |
+| 1.4 Trademark talaash | IPO Pakistan aur ek global search, reverse image | Kuch milta julta nahi, ya note |
+
+## Marhala 2: Tokens aur fonts code mein (1 PR)
+
+1. Purani branch se technical hisse lena (copy, rang nahi): shadcn `components.json` (`radix-vega`, JS, Shared mein components), `shadcn-base.css`, `cn` / `lucide-react` / `tw-animate-css` aur aliases, contrast test ka dhancha, skill ka dhancha.
+2. Naya `tokens.css` chune hue raste ke rangon se (OKLCH, light + dark), shadcn naam (`primary`, `muted-foreground` ...) + cricket roles (live, ball-four/six/wicket/extra) + charts.
+3. Purane `--ui-*` aur `--cric-*` ko naye tokens par jorna, taake purane pages ek hi PR mein naye rang le lein (unhein dobara likhe baghair).
+4. Fonts self-host: Fontsource packages, variable, `font-display: swap`, preload, service worker precache; Google Fonts `@import` hatana (dono apps).
+5. `@custom-variant dark` taake `dark:` classes theme button ke saath chalein (aaj phone ki setting follow karti hain, 548 jagah).
+6. Contrast test naye tokens par.
+
+**Mukammal jab:** tests aur build hare; pehle/baad ke screenshots (Home, Match, Teams, club page, Admin) mein koi page toota nahi; Lighthouse mein font ki wajah se rukawat khatam.
+
+## Marhala 3: Navbar (1-2 PR)
+
+| Task | Kaam |
+|---|---|
+| 3.1 AppShell | Ek component jo window ki chaurai par shakal chune: phone bottom bar, tablet rail, desktop top bar. Wohi 5 jagahen: Home, Matches, Tournaments, My club (login nahi to "Join"), More |
+| 3.2 Phone | Upar sirf logo (symbol + wordmark) aur account; upar ka "More" button aur purana mobile drawer khatam; "More" paanchwan tab (sheet): theme, install app, account, About, Privacy, Rankings, Players, Community |
+| 3.3 Tablet (600-1023) | Baayen rail: icon + lafz, 48px targets, active tab ka rang |
+| 3.4 Desktop (1024+) | Upar bar: logo, 5 links, search, "Score a match" (asal button), account. Club dashboard (`/organization`) mein baayen sidebar club ke hisson ke liye |
+| 3.5 Live nishan | Koi live match ho to Matches tab par laal nuqta (lafz ke saath screen reader ke liye) |
+| 3.6 Mini scoreboard | Match page par scroll ke baad header ke neeche chipki patti: dono team ka score + overs |
+| 3.7 Scoring | Navbar nahi; sirf Back, match ka naam, sync ki halat (aaj jaisa) |
+| 3.8 Admin | Admin ka sidebar naye tokens aur logo par; 1024 se neeche drawer |
+
+**Mukammal jab:** 360, 412, 768, 1024, 1280, 1440 par screenshots; keyboard se har link; `aria-current` sahi; safe-area (iPhone notch, Android gesture bar) theek; navigation ka koi test fail nahi (BottomNav aur header ke maujooda tests naye structure par).
+
+## Marhala 4: Responsiveness (1-2 PR)
+
+| Task | Kaam |
+|---|---|
+| 4.1 Breakpoint qaida | Tailwind ke `sm/md/lg/xl/2xl` hi; doc mein unhein phone / tablet / desktop / wide se jorna. Naye breakpoints nahi |
+| 4.2 Global zabardasti khatam | `index.css` ke `p, td, li` 12-14px, 11px rules; text kahin 14px se chhota nahi |
+| 4.3 Container queries | Match card, score card, team card, tournament card `@container` se: main column aur sidebar dono mein theek |
+| 4.4 Fluid score | Score aur hero par `clamp(rem, rem + cqi, rem)`, max ≤ 2.5 guna min; body 16px fixed |
+| 4.5 Tablet layouts | Home, Matches, Tournaments, Team, Club: 768 par do column, khali jagah nahi |
+| 4.6 Leta phone | Scoring screen landscape mein pad aur score saath saath |
+
+**Mukammal jab:** chhota DOM script 14px se chhota text aur sideways scroll dhoondta hai: dono zero, har jaanch wale size par.
+
+## Marhala 5: Logo aur brand assets ka rollout (1 PR, logo milne ke baad)
+
+1. `Frontend/Shared/branding` pipeline ko **SVG** samajhna sikhana (aaj sirf PNG): `logo-symbol.svg`, `logo-horizontal.svg`, maskable icon (80% safe circle), SVG favicon + 32/16 PNG, Apple touch icon.
+2. `BrandMark.jsx` SVG inline; header mein symbol + wordmark; dark par ulta version.
+3. `brand.json`: theme colours (PWA manifest, Admin), naya naam ka tareeqa wohi.
+4. Social share image (1200x630) aur WhatsApp share card naye rang aur logo par; offline page; OBS overlay ka kona.
+5. `brand:check` test naye files par.
+
+**Mukammal jab:** Maskable.app jaisa preview (Chrome DevTools "minimum safe area"), 16px tab mein pehchana jaye, phone par install kar ke home screen icon dekha.
+
+## Marhala 6: Pages naye design par (kai chhote PR, isi tarteeb se)
+
+1. Home 2. Matches / Live 3. Match page + scorecard + ball by ball chips 4. Scoring screen (sab se ahem: 64px pad, ek tap) 5. Tournaments + points table 6. Team aur club page 7. Club dashboard 8. Login / register (Urdu madad wale forms) 9. Admin.
+
+Har page ka PR: sirf tokens aur kit components, koi `#hex` nahi; 03-UI-UX §9 ki checklist; pehle/baad screenshots.
+
+## Marhala 7: Jaanch aur launch
+
+- 5 asli users (2 scorer, 2 organiser, 1 fan) ke saath: match shuru karna, 1 over score karna, match follow karna, club dhoondna. Note: kahan ruke.
+- Dhoop mein ek sasta Android, poori roshni.
+- Lighthouse (performance, accessibility) aur axe: pehle aur baad.
+- Deploy aap ki ijazat se; CHANGELOG mein "Brand refresh" ka section; purane logo ki files hata dena.
+
+## Mota andaza (waqt)
+
+| Marhala | Waqt (kaam ke din) |
+|---|---|
+| 0 faislay | aap par |
+| 1 buniyad + logo | 2-5 (designer ki raftar par) |
+| 2 tokens + fonts | 1-2 |
+| 3 navbar | 2-3 |
+| 4 responsiveness | 2-3 |
+| 5 logo rollout | 1 |
+| 6 pages | 5-8 |
+| 7 jaanch | 1-2 |
+
+Marhala 2-4 logo ke intezar ke baghair chal sakte hain (logo ki jagah aarzi wordmark); Marhala 5 logo ke baad.

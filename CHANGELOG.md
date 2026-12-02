@@ -10,7 +10,8 @@ Groups: **Added** (new), **Changed** (behaviour changed), **Fixed** (bug), **Sec
 ## [Unreleased]
 
 ### Documentation
-- The 2 Dec deploy (VPS `b3249e7` → `0781567`, all three containers) is recorded in the changelog, the plan and the handoff, with what was checked live and what is left for a phone check (docs/deploy-2-dec)
+- Brand refresh groundwork in docs/brand: research on navigation, fonts, responsiveness and logos, a brand and logo brief for a designer (with three routes and AI-tool prompts), the step-by-step plan, and a visual board of the three routes (feat/brand-refresh)
+- The 2 Dec deploy (VPS `b3249e7` → `0781567`, all three containers) is recorded in the changelog, the plan and the handoff, with what was checked live and what is left for a phone check ([#136](https://github.com/Abid-Tanoli/Cric-All/pull/136))
 
 ## 2026-12-02
 
