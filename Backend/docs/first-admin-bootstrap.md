@@ -126,5 +126,5 @@ After Procedure A, without guessing any value:
 - `.env.example` - `ALLOW_ADMIN_REGISTER` and the `ADMIN_*` inputs.
 - `docs/pre-launch-rotation-checklist.md` - rotate `ADMIN_PASSWORD` and the other
   credentials before launch.
-- `docs/phase11-cross-tenant-report.md` - the original open finding this
-  procedure closes out.
+- The Phase 11 cross-tenant audit (Oct 2026, removed from the repo in Dec 2026;
+  see git history) raised the finding this procedure closes out.

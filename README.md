@@ -25,9 +25,9 @@ CricAll/
 │   └── Shared/          # 6 reusable components + services
 ├── Backend/             # Express API (20+ route groups, 22 models)
 ├── api/index.js         # Vercel serverless entry
+├── docs/                # Product docs (docs/product), runbooks, brand (docs/brand)
 ├── README.md            # This file
-├── DEPLOYMENT.md        # Vercel deployment guide
-└── vercel.json          # Vercel config
+└── vercel.json          # Legacy Vercel config
 ```
 
 ## Features
@@ -306,7 +306,7 @@ node scripts/pwa-verify.mjs   # starts serve on :4180, checks manifest/SW/offlin
 
 ## Deployment
 
-See [DEPLOYMENT_DOCKER_RENDER.md](./DEPLOYMENT_DOCKER_RENDER.md) for the Docker Hub and Render deployment guide. The existing [DEPLOYMENT.md](./DEPLOYMENT.md) covers the legacy Vercel deployment option.
+Production runs on a VPS with Docker Compose. See [docs/vps-deploy-runbook.md](./docs/vps-deploy-runbook.md) for the deploy, backup and rollback steps.
 
 ## Socket.IO Architecture
 

@@ -9,6 +9,9 @@ Groups: **Added** (new), **Changed** (behaviour changed), **Fixed** (bug), **Sec
 
 ## [Unreleased]
 
+### Maintenance
+- Removed 18 finished or outdated documents: one-off reports and audits (Oct tournament, community feature, fixes A/B, task 0, round 5, phase 11, phase status), the old community task notes, the July system overview, and the Render and Vercel deploy guides. README and CONTRIBUTING now point to docs/vps-deploy-runbook.md. They stay in git history (chore/docs-cleanup)
+
 ### Documentation
 - Design architecture plan (`docs/brand/07-DESIGN-ARCHITECTURE.md`): what the 8 Dec review of the live site found (six page-header styles, mixed filters, shadows and colours without meaning), one layer model from tokens to page templates, ad zones for phone, tablet and desktop, the SEO gaps, and phases D0 to D6 ([#142](https://github.com/Abid-Tanoli/Cric-All/pull/142)).
 - The 8 Dec deploy (VPS `47dbbbe` → `225036a`, `user-frontend` only, live build `20261208.1010`) is recorded in the changelog, the plan and the handoff, together with the phone, tablet and desktop checks Claude ran on 7 Dec and what is left for Abid ([#141](https://github.com/Abid-Tanoli/Cric-All/pull/141))
