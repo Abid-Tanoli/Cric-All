@@ -129,7 +129,7 @@ export default function PlayerProfile() {
                 <ShareMenu kind="player" id={playerId} title={`${player.name} on CricAll`} />
               </div>
 
-              <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
                 <div className="bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-white/10">
                   <p className="text-[10px] font-black uppercase text-white/60 tracking-widest mb-1">Batting</p>
                   <p className="text-sm font-bold">{battingStyle}</p>
