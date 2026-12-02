@@ -10,6 +10,7 @@ import { api } from "../../services/api";
 import IssueReportButton from "../../components/IssueReportButton";
 import { initSocket, joinMatchRoom, leaveMatchRoom } from "../../services/socket";
 import { PERMISSIONS, can } from "../../lib/orgUi";
+import { Button } from "@shared/ui/shadcn";
 
 const idOf = (value) => String(value?._id || value || "");
 
@@ -241,14 +242,13 @@ export default function OrgMatchScoring() {
     <ScoringAdaptersProvider value={adapters}>
       <div className="min-h-screen max-w-full overflow-x-hidden bg-cric-bg">
         <div className="flex flex-wrap justify-end gap-2 px-3 pt-3">
-          <button
-            type="button"
+          <Button
+            variant="outline"
             onClick={copyOverlayLink}
-            className="inline-flex min-h-11 items-center justify-center rounded-xl border border-cric-border bg-cric-card px-4 py-2 text-xs font-black uppercase tracking-widest text-cric-text hover:border-cric-accent/60"
             title="Copy OBS browser source overlay link"
           >
             {overlayCopied ? "OBS link copied" : "Copy OBS overlay link"}
-          </button>
+          </Button>
           <IssueReportButton
             orgId={orgId}
             targetType="match"

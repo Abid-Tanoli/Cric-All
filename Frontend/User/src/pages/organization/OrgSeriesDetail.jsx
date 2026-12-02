@@ -12,18 +12,8 @@ import {
   unlinkOrgSeriesMatch,
 } from "../../services/organizationApi";
 import { MatchForm, MatchSetup } from "./OrgMatches";
-import {
-  Banner,
-  Field,
-  card,
-  cardSubtle,
-  chip,
-  eyebrow,
-  input,
-  primaryButton,
-  secondaryButton,
-  sectionTitle,
-} from "./orgStyles";
+import { Banner, Field, cardSubtle, chip, eyebrow, sectionTitle } from "./orgStyles";
+import { Button, Card, NativeSelect } from "@shared/ui/shadcn";
 
 const idOf = (value) => String(value?._id || value || "");
 
@@ -121,26 +111,24 @@ function SeriesMatchCard({ orgId, match, index, canFixture, canScore, completed,
           {result ? <p className="mt-2 text-xs font-semibold text-cric-muted">{result}</p> : null}
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <Link to={`/match/${match._id}`} className={secondaryButton}>
+          <Button asChild variant="outline"><Link to={`/match/${match._id}`}>
             Open
-          </Link>
+          </Link></Button>
           {canScore ? (
-            <Link
+            <Button asChild><Link
               to={`/organization/${orgId}/matches/${match._id}/score/live`}
-              className={`${primaryButton} inline-flex min-h-11 items-center justify-center`}
             >
               Score
-            </Link>
+            </Link></Button>
           ) : null}
           {canFixture && !completed ? (
-            <button
+            <Button variant="outline"
               type="button"
               onClick={() => onUnlink(match)}
               disabled={busy}
-              className={secondaryButton}
             >
               Remove
-            </button>
+            </Button>
           ) : null}
         </div>
       </div>
@@ -286,9 +274,9 @@ export default function OrgSeriesDetail() {
 
   if (loading && !detail) {
     return (
-      <div className={card}>
+      <Card className="gap-0 sm:p-6">
         <p className="text-sm font-semibold text-cric-muted">Loading series…</p>
-      </div>
+      </Card>
     );
   }
 
@@ -296,16 +284,16 @@ export default function OrgSeriesDetail() {
     return (
       <div className="space-y-4">
         <Banner kind="error">{err || "This series was not found in this organization."}</Banner>
-        <Link to={`/organization?org=${orgId}`} className={secondaryButton}>
+        <Button asChild variant="outline"><Link to={`/organization?org=${orgId}`}>
           Back to organization
-        </Link>
+        </Link></Button>
       </div>
     );
   }
 
   return (
     <div className="space-y-4">
-      <div className={card}>
+      <Card className="gap-0 sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">
             <Link
@@ -331,9 +319,9 @@ export default function OrgSeriesDetail() {
           </div>
           <div className="flex flex-wrap items-center gap-2">
             {canManage && !completed ? (
-              <button type="button" onClick={complete} disabled={busy === "complete"} className={primaryButton}>
+              <Button type="button" onClick={complete} disabled={busy === "complete"}>
                 {busy === "complete" ? "Completing…" : "Complete series"}
-              </button>
+              </Button>
             ) : null}
             {canManage ? (
               <RequestDeletionButton
@@ -347,21 +335,21 @@ export default function OrgSeriesDetail() {
           </div>
         </div>
         <SeriesScore score={detail.score} />
-      </div>
+      </Card>
 
       {err ? <Banner kind="error">{err}</Banner> : null}
       {notice ? <Banner kind={notice.kind}>{notice.text}</Banner> : null}
 
-      <div className={card}>
+      <Card className="gap-0 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <p className={eyebrow}>Fixtures</p>
             <h2 className={`${sectionTitle} mt-1`}>Matches ({detail.matches?.length || 0})</h2>
           </div>
           {canFixture && !completed ? (
-            <button type="button" onClick={() => setCreating((value) => !value)} className={primaryButton}>
+            <Button type="button" onClick={() => setCreating((value) => !value)}>
               {creating ? "Close" : "+ Add match"}
-            </button>
+            </Button>
           ) : null}
         </div>
 
@@ -396,7 +384,7 @@ export default function OrgSeriesDetail() {
               ) : (
                 <div className="mt-3 grid gap-3 md:grid-cols-[1fr_auto] md:items-end">
                   <Field label="Existing match">
-                    <select value={linkId} onChange={(event) => setLinkId(event.target.value)} className={input}>
+                    <NativeSelect value={linkId} onChange={(event) => setLinkId(event.target.value)}>
                       <option value="">— Select a match —</option>
                       {candidates.map((match) => (
                         <option key={match._id} value={match._id}>
@@ -404,16 +392,15 @@ export default function OrgSeriesDetail() {
                           {match.startAt ? ` · ${formatDate(match.startAt)}` : ""}
                         </option>
                       ))}
-                    </select>
+                    </NativeSelect>
                   </Field>
-                  <button
+                  <Button
                     type="button"
                     onClick={linkMatch}
                     disabled={!linkId || busy === "link"}
-                    className={primaryButton}
                   >
                     {busy === "link" ? "Linking…" : "Link match"}
-                  </button>
+                  </Button>
                 </div>
               )}
             </div>
@@ -442,10 +429,10 @@ export default function OrgSeriesDetail() {
             </p>
           )}
         </div>
-      </div>
+      </Card>
 
       {setupFor ? (
-        <div className={card}>
+        <Card className="gap-0 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <p className={eyebrow}>Playing XI</p>
@@ -453,9 +440,9 @@ export default function OrgSeriesDetail() {
                 {teamName(setupFor.teams?.[0])} v {teamName(setupFor.teams?.[1])}
               </h2>
             </div>
-            <button type="button" onClick={() => setSetupFor(null)} className={secondaryButton}>
+            <Button variant="outline" type="button" onClick={() => setSetupFor(null)}>
               Close
-            </button>
+            </Button>
           </div>
           <div className="mt-4">
             <MatchSetup
@@ -469,7 +456,7 @@ export default function OrgSeriesDetail() {
               }}
             />
           </div>
-        </div>
+        </Card>
       ) : null}
     </div>
   );

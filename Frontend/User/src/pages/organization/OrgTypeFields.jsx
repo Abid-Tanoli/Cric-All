@@ -1,6 +1,7 @@
 import React from "react";
 import { ORG_TYPES, fieldsForOrgType } from "../../../../Shared/orgTypes.js";
-import { Field, cardSubtle, input } from "./orgStyles";
+import { Field, cardSubtle } from "./orgStyles";
+import { Input, NativeSelect, Textarea } from "@shared/ui/shadcn";
 
 const optionClass = (selected, disabled) =>
   [
@@ -57,11 +58,10 @@ export function OrgTypeDetails({ orgType, value = {}, onChange, disabled = false
         {fields.map((field) => (
           <Field key={field.key} label={field.label} hint={field.hint}>
             {field.type === "select" ? (
-              <select
+              <NativeSelect
                 value={value[field.key] || ""}
                 onChange={(event) => onChange(field.key, event.target.value)}
                 disabled={disabled}
-                className={input}
               >
                 <option value="">— Select —</option>
                 {field.options.map((option) => (
@@ -69,24 +69,22 @@ export function OrgTypeDetails({ orgType, value = {}, onChange, disabled = false
                     {option.charAt(0).toUpperCase() + option.slice(1)}
                   </option>
                 ))}
-              </select>
+              </NativeSelect>
             ) : field.type === "textarea" ? (
-              <textarea
+              <Textarea
                 value={value[field.key] || ""}
                 onChange={(event) => onChange(field.key, event.target.value)}
                 disabled={disabled}
                 rows={3}
-                className={input}
                 maxLength={500}
               />
             ) : (
-              <input
+              <Input
                 type={field.type === "number" ? "number" : "text"}
                 min={field.min}
                 value={value[field.key] || ""}
                 onChange={(event) => onChange(field.key, event.target.value)}
                 disabled={disabled}
-                className={input}
               />
             )}
           </Field>

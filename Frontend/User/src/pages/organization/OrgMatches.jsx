@@ -20,17 +20,8 @@ import {
   updateOrgMatch,
 } from "../../services/organizationApi";
 import { PERMISSIONS, can, formatDate, roleLabels } from "../../lib/orgUi";
-import {
-  Banner,
-  Field,
-  card,
-  cardSubtle,
-  eyebrow,
-  input,
-  primaryButton,
-  secondaryButton,
-  sectionTitle,
-} from "./orgStyles";
+import { Banner, Field, cardSubtle, eyebrow, sectionTitle } from "./orgStyles";
+import { Button, Card, Dialog, DialogContent, DialogFooter, DialogTitle, Input, NativeSelect } from "@shared/ui/shadcn";
 
 // "Custom" (T1.3): the owner types the overs; every other type fixes its own.
 const MATCH_TYPES = ["T10", "T20", "6 Overs", "8 Overs", "ODI", "Test", "Tape Ball", "Super Over", "Custom"];
@@ -84,20 +75,20 @@ function OversFields({ form, set }) {
     <>
       {form.matchType === "Custom" ? (
         <Field label="Overs *">
-          <input type="number" inputMode="numeric" min={1} max={50} step={1} value={form.totalOvers ?? ""} onChange={set("totalOvers")} className={input} required />
+          <Input type="number" inputMode="numeric" min={1} max={50} step={1} value={form.totalOvers ?? ""} onChange={set("totalOvers")} required />
         </Field>
       ) : null}
       <Field label="Max overs per bowler" hint="Optional. Empty = the format's limit, or overs ÷ 5 rounded up.">
-        <input type="number" inputMode="numeric" min={1} max={50} step={1} value={form.maxBowlerOvers ?? ""} onChange={set("maxBowlerOvers")} className={input} />
+        <Input type="number" inputMode="numeric" min={1} max={50} step={1} value={form.maxBowlerOvers ?? ""} onChange={set("maxBowlerOvers")} />
       </Field>
       <Field label="Ball type">
-        <select value={form.ballType || ""} onChange={set("ballType")} className={input}>
+        <NativeSelect value={form.ballType || ""} onChange={set("ballType")}>
           {BALL_TYPES.map((ball) => (
             <option key={ball.value} value={ball.value}>
               {ball.label}
             </option>
           ))}
-        </select>
+        </NativeSelect>
       </Field>
     </>
   );
@@ -439,10 +430,9 @@ export function MatchSetup({ orgId, match, onClose, onSaved }) {
         <p className={eyebrow}>Toss</p>
         <div className="mt-3 grid gap-3 sm:grid-cols-2">
           <Field label="Toss winner">
-            <select
+            <NativeSelect
               value={toss.winner}
               onChange={(event) => setToss((prev) => ({ ...prev, winner: event.target.value }))}
-              className={input}
             >
               <option value="">— Not set —</option>
               {matchTeams.map((team) => (
@@ -450,18 +440,17 @@ export function MatchSetup({ orgId, match, onClose, onSaved }) {
                   {teamName(team)}
                 </option>
               ))}
-            </select>
+            </NativeSelect>
           </Field>
           <Field label="Decision">
-            <select
+            <NativeSelect
               value={toss.decision}
               onChange={(event) => setToss((prev) => ({ ...prev, decision: event.target.value }))}
-              className={input}
               disabled={!toss.winner}
             >
               <option value="bat">Bat first</option>
               <option value="bowl">Bowl first</option>
-            </select>
+            </NativeSelect>
           </Field>
         </div>
       </div>
@@ -507,14 +496,14 @@ export function MatchSetup({ orgId, match, onClose, onSaved }) {
                     : "From the club roster"}
               </p>
 
-              <input
+              <Input
                 type="search"
                 value={search[teamId] || ""}
                 onChange={(event) =>
                   setSearch((prev) => ({ ...prev, [teamId]: event.target.value }))
                 }
                 placeholder="Search players…"
-                className={`${input} mt-3`}
+                className="mt-3"
                 aria-label={`Search ${teamName(team)} players`}
               />
 
@@ -561,78 +550,72 @@ export function MatchSetup({ orgId, match, onClose, onSaved }) {
               {isRosterSource ? (
                 addFor === teamId ? (
                   <div className="mt-3 space-y-2 rounded-lg border border-cric-border bg-cric-bg p-3">
-                    <input
+                    <Input
                       value={newPlayer.name}
                       onChange={(event) =>
                         setNewPlayer((prev) => ({ ...prev, name: event.target.value }))
                       }
                       placeholder="Player name *"
-                      className={input}
                       aria-label={`New ${teamName(team)} player name`}
                     />
                     <div className="grid gap-2 sm:grid-cols-2">
-                      <input
+                      <Input
                         value={newPlayer.role}
                         onChange={(event) =>
                           setNewPlayer((prev) => ({ ...prev, role: event.target.value }))
                         }
                         placeholder="Role (optional)"
-                        className={input}
                         aria-label={`New ${teamName(team)} player role`}
                       />
-                      <input
+                      <Input
                         value={newPlayer.phone}
                         onChange={(event) =>
                           setNewPlayer((prev) => ({ ...prev, phone: event.target.value }))
                         }
                         placeholder="Phone (optional)"
-                        className={input}
                         inputMode="tel"
                         aria-label={`New ${teamName(team)} player phone`}
                       />
                     </div>
                     <div className="flex gap-2">
-                      <button
+                      <Button
                         type="button"
                         onClick={() => submitNewPlayer(teamId)}
                         disabled={busy}
-                        className={primaryButton}
                       >
                         {busy ? "Adding…" : "Add player"}
-                      </button>
-                      <button
+                      </Button>
+                      <Button variant="outline"
                         type="button"
                         onClick={() => {
                           setAddFor(null);
                           setNewPlayer({ name: "", role: "", phone: "" });
                         }}
-                        className={secondaryButton}
                       >
                         Cancel
-                      </button>
+                      </Button>
                     </div>
                   </div>
                 ) : (
-                  <button
+                  <Button variant="outline"
                     type="button"
                     onClick={() => {
                       setAddFor(teamId);
                       setNewPlayer({ name: "", role: "", phone: "" });
                       setErr("");
                     }}
-                    className={`${secondaryButton} mt-3 w-full`}
+                    className="mt-3 w-full"
                   >
                     + Add new player
-                  </button>
+                  </Button>
                 )
               ) : null}
 
               <div className="mt-4 grid gap-3 sm:grid-cols-3">
                 <Field label="Captain">
-                  <select
+                  <NativeSelect
                     value={current.captain}
                     onChange={(event) => chooseCaptain(teamId, event.target.value)}
-                    className={input}
                     disabled={xiPlayers.length === 0}
                   >
                     <option value="">—</option>
@@ -641,13 +624,12 @@ export function MatchSetup({ orgId, match, onClose, onSaved }) {
                         {playerName(player)}
                       </option>
                     ))}
-                  </select>
+                  </NativeSelect>
                 </Field>
                 <Field label="Vice-captain">
-                  <select
+                  <NativeSelect
                     value={current.viceCaptain}
                     onChange={(event) => chooseViceCaptain(teamId, event.target.value)}
-                    className={input}
                     disabled={xiPlayers.length === 0}
                   >
                     <option value="">—</option>
@@ -656,13 +638,12 @@ export function MatchSetup({ orgId, match, onClose, onSaved }) {
                         {playerName(player)}
                       </option>
                     ))}
-                  </select>
+                  </NativeSelect>
                 </Field>
                 <Field label="Wicket-keeper">
-                  <select
+                  <NativeSelect
                     value={current.wicketKeepers[0] || ""}
                     onChange={(event) => chooseWicketKeeper(teamId, event.target.value)}
-                    className={input}
                     disabled={xiPlayers.length === 0}
                   >
                     <option value="">—</option>
@@ -671,7 +652,7 @@ export function MatchSetup({ orgId, match, onClose, onSaved }) {
                         {playerName(player)}
                       </option>
                     ))}
-                  </select>
+                  </NativeSelect>
                 </Field>
               </div>
 
@@ -680,11 +661,10 @@ export function MatchSetup({ orgId, match, onClose, onSaved }) {
                   label="12th Man (optional)"
                   hint="Outside the XI; not the Super Sub. Used by the swap rule."
                 >
-                  <select
+                  <NativeSelect
                     aria-label={`${teamName(team)} 12th Man`}
                     value={current.twelfthMan}
                     onChange={(event) => chooseReserveRole(teamId, "twelfthMan", event.target.value)}
-                    className={input}
                   >
                     <option value="">— None —</option>
                     {twelfthOptions.map((player) => (
@@ -692,17 +672,16 @@ export function MatchSetup({ orgId, match, onClose, onSaved }) {
                         {playerName(player)}
                       </option>
                     ))}
-                  </select>
+                  </NativeSelect>
                 </Field>
                 <Field
                   label="Super Sub (optional)"
                   hint="Outside the XI; not the 12th Man. Stored separately; scoring is unchanged."
                 >
-                  <select
+                  <NativeSelect
                     aria-label={`${teamName(team)} Super Sub`}
                     value={current.superSub}
                     onChange={(event) => chooseReserveRole(teamId, "superSub", event.target.value)}
-                    className={input}
                   >
                     <option value="">— None —</option>
                     {superSubOptions.map((player) => (
@@ -710,7 +689,7 @@ export function MatchSetup({ orgId, match, onClose, onSaved }) {
                         {playerName(player)}
                       </option>
                     ))}
-                  </select>
+                  </NativeSelect>
                 </Field>
               </div>
             </div>
@@ -719,12 +698,12 @@ export function MatchSetup({ orgId, match, onClose, onSaved }) {
       </div>
 
       <div className="flex flex-wrap gap-2">
-        <button type="button" onClick={save} disabled={busy} className={primaryButton}>
+        <Button type="button" onClick={save} disabled={busy}>
           {busy ? "Saving…" : "Save setup"}
-        </button>
-        <button type="button" onClick={onClose} className={secondaryButton}>
+        </Button>
+        <Button variant="outline" type="button" onClick={onClose}>
           Close
-        </button>
+        </Button>
       </div>
     </div>
   );
@@ -792,52 +771,51 @@ export function ScorerAssignmentPanel({ orgId, match, onClose, onSaved }) {
     }
   };
 
+  // Kit Dialog: bottom sheet on phones, centred from 640px; Escape, a tap
+  // outside and the phone Back button all close it. The accessible name stays
+  // "Assign scorers" (aria-label instead of the visible "Scorer" title).
   return (
-    <div
-      className="fixed inset-0 z-[1000] flex items-center justify-center bg-black/50 p-3"
-      onMouseDown={(event) => {
-        if (event.target === event.currentTarget) onClose?.();
-      }}
-    >
-      <div
-        role="dialog"
-        aria-modal="true"
+    <Dialog open onOpenChange={(open) => { if (!open) onClose?.(); }}>
+      <DialogContent
+        showClose={false}
         aria-label="Assign scorers"
+        aria-labelledby={undefined}
+        aria-describedby={undefined}
         data-testid="scorer-modal"
-        className="flex max-h-[85vh] w-full max-w-lg flex-col overflow-hidden rounded-2xl border border-cric-border bg-cric-card shadow-xl"
+        className="max-h-[85dvh] w-full gap-0 overflow-hidden p-0 pb-[env(safe-area-inset-bottom,0px)]"
       >
-        <div className="flex items-start justify-between gap-3 border-b border-cric-border px-4 py-3">
+        <div className="flex items-start justify-between gap-3 border-b border-ui-divider px-4 py-3">
           <div>
-            <h3 className="text-sm font-black uppercase tracking-wide text-cric-text">Scorer</h3>
-            <p className="mt-1 text-xs font-semibold text-cric-muted">
+            <DialogTitle className="text-base uppercase tracking-wide">Scorer</DialogTitle>
+            <p className="mt-1 text-sm text-ui-muted">
               Who may score this fixture?
             </p>
           </div>
-          <button type="button" onClick={onClose} className={secondaryButton} aria-label="Close scorer picker">
+          <Button variant="outline" onClick={onClose} aria-label="Close scorer picker">
             Close
-          </button>
+          </Button>
         </div>
 
         <div className="min-h-0 flex-1 space-y-3 overflow-y-auto px-4 py-4">
           {err ? <Banner kind="error">{err}</Banner> : null}
           {loading ? (
-            <p className="text-sm font-semibold text-cric-muted">Loading eligible scorers…</p>
+            <p className="text-sm font-semibold text-ui-muted">Loading eligible scorers…</p>
           ) : (
             <>
               {selected.length === 0 ? (
-                <p data-testid="scorer-unrestricted" className="rounded-lg bg-cric-bg px-3 py-2 text-xs font-bold text-cric-text">
+                <p data-testid="scorer-unrestricted" className="rounded-ui bg-ui-bg px-3 py-2 text-sm font-semibold text-ui-text">
                   Anyone with scoring access
                 </p>
               ) : (
-                <p className="rounded-lg bg-cric-bg px-3 py-2 text-xs font-bold text-cric-text">
+                <p className="rounded-ui bg-ui-bg px-3 py-2 text-sm font-semibold text-ui-text">
                   Assigned: {members.filter((row) => selected.includes(idOf(row.user))).map((row) => row.user.name).join(", ")}
                 </p>
               )}
-              <p className="text-[11px] font-semibold text-cric-muted">
+              <p className="text-sm text-ui-muted">
                 No one selected means anyone with scoring access can score.
               </p>
               {members.length === 0 ? (
-                <p className="text-sm font-semibold text-cric-muted">
+                <p className="text-sm font-semibold text-ui-muted">
                   No eligible members yet. Invite a Scorer from Members first.
                 </p>
               ) : (
@@ -846,16 +824,17 @@ export function ScorerAssignmentPanel({ orgId, match, onClose, onSaved }) {
                     const userId = idOf(row.user);
                     return (
                       <li key={row._id || userId}>
-                        <label className="flex min-h-11 items-center gap-3 rounded-lg border border-cric-border bg-cric-bg px-3 py-2 text-sm text-cric-text">
+                        <label className="flex min-h-11 cursor-pointer items-center gap-3 rounded-ui border border-ui-divider bg-ui-bg px-3 py-2 text-sm text-ui-text has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ui-focus">
                           <input
                             type="checkbox"
+                            className="size-5 shrink-0 accent-[var(--ui-primary)]"
                             aria-label={`assign ${row.user.name}`}
                             checked={selected.includes(userId)}
                             onChange={() => toggle(userId)}
                           />
                           <span className="min-w-0">
-                            <span className="block truncate font-black">{row.user.name}</span>
-                            <span className="block text-[10px] font-bold uppercase tracking-widest text-cric-muted">
+                            <span className="block truncate font-bold">{row.user.name}</span>
+                            <span className="block text-xs font-semibold uppercase tracking-wide text-ui-muted">
                               {roleLabels(row.roles || [])}
                             </span>
                           </span>
@@ -869,16 +848,16 @@ export function ScorerAssignmentPanel({ orgId, match, onClose, onSaved }) {
           )}
         </div>
 
-        <div className="flex flex-wrap gap-2 border-t border-cric-border px-4 py-3">
-          <button type="button" onClick={() => save(selected)} disabled={loading || saving} className={primaryButton}>
+        <DialogFooter className="flex-row flex-wrap justify-start border-t border-ui-divider px-4 py-3 sm:justify-start">
+          <Button onClick={() => save(selected)} disabled={loading || saving}>
             {saving ? "Saving…" : "Save"}
-          </button>
-          <button type="button" onClick={() => save([])} disabled={loading || saving} className={secondaryButton}>
+          </Button>
+          <Button variant="outline" onClick={() => save([])} disabled={loading || saving}>
             Clear
-          </button>
-        </div>
-      </div>
-    </div>
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
   );
 }
 
@@ -959,39 +938,39 @@ export function MatchForm({ orgId, teams, events = [], initial, seriesId, defaul
       {initial ? (
         <div className="grid gap-4 md:grid-cols-2">
           <Field label="Title">
-            <input value={form.title || initial.title || ""} onChange={set("title")} className={input} maxLength={200} />
+            <Input value={form.title || initial.title || ""} onChange={set("title")} maxLength={200} />
           </Field>
           <Field label="Format">
-            <select value={form.matchType} onChange={set("matchType")} className={input}>
+            <NativeSelect value={form.matchType} onChange={set("matchType")}>
               {MATCH_TYPES.map((type) => (
                 <option key={type} value={type}>
                   {MATCH_TYPE_LABELS[type] || type}
                 </option>
               ))}
-            </select>
+            </NativeSelect>
           </Field>
           <OversFields form={form} set={set} />
           <Field label="Venue">
-            <input value={form.venue || ""} onChange={set("venue")} className={input} maxLength={200} />
+            <Input value={form.venue || ""} onChange={set("venue")} maxLength={200} />
           </Field>
           <Field label="Date">
-            <input type="date" value={form.startAt || ""} onChange={set("startAt")} className={input} />
+            <Input type="date" value={form.startAt || ""} onChange={set("startAt")} />
           </Field>
         </div>
       ) : (
         <div className="grid gap-4 md:grid-cols-2">
           <Field label="Your team *">
-            <select value={form.teamA} onChange={set("teamA")} className={input} required aria-label="Your team">
+            <NativeSelect value={form.teamA} onChange={set("teamA")} required aria-label="Your team">
               <option value="">— Select your team —</option>
               {ownTeams.map((team) => (
                 <option key={team._id} value={team._id}>
                   {team.name}
                 </option>
               ))}
-            </select>
+            </NativeSelect>
           </Field>
           <Field label="Opponent *">
-            <select value={form.teamB} onChange={set("teamB")} className={input} required aria-label="Opponent">
+            <NativeSelect value={form.teamB} onChange={set("teamB")} required aria-label="Opponent">
               <option value="">— Select the opponent —</option>
               {allowGuest ? <option value={NEW_OPPONENT}>+ Team not on CricAll (type its name)</option> : null}
               {ownTeams
@@ -1010,14 +989,13 @@ export function MatchForm({ orgId, teams, events = [], initial, seriesId, defaul
                   ))}
                 </optgroup>
               ) : null}
-            </select>
+            </NativeSelect>
           </Field>
           {form.teamB === NEW_OPPONENT ? (
             <Field label="Opponent team name *" hint="A private guest team with 11 placeholder players is created. Add their real names when you pick the Playing XI.">
-              <input
+              <Input
                 value={form.opponentName || ""}
                 onChange={set("opponentName")}
-                className={input}
                 minLength={2}
                 maxLength={60}
                 required
@@ -1027,30 +1005,30 @@ export function MatchForm({ orgId, teams, events = [], initial, seriesId, defaul
             </Field>
           ) : null}
           <Field label="Format">
-            <select value={form.matchType} onChange={set("matchType")} className={input}>
+            <NativeSelect value={form.matchType} onChange={set("matchType")}>
               {MATCH_TYPES.map((type) => (
                 <option key={type} value={type}>
                   {MATCH_TYPE_LABELS[type] || type}
                 </option>
               ))}
-            </select>
+            </NativeSelect>
           </Field>
           <OversFields form={form} set={set} />
           <Field label="Venue">
-            <input value={form.venue} onChange={set("venue")} className={input} maxLength={200} />
+            <Input value={form.venue} onChange={set("venue")} maxLength={200} />
           </Field>
           <Field label="Date and time">
-            <input type="datetime-local" value={form.startAt} onChange={set("startAt")} className={input} />
+            <Input type="datetime-local" value={form.startAt} onChange={set("startAt")} />
           </Field>
           <Field label="Event" hint="Optional — puts the fixture inside one of your events.">
-            <select value={form.eventId} onChange={set("eventId")} className={input}>
+            <NativeSelect value={form.eventId} onChange={set("eventId")}>
               <option value="">— No event —</option>
               {events.map((event) => (
                 <option key={event._id} value={event._id}>
                   {event.name}
                 </option>
               ))}
-            </select>
+            </NativeSelect>
           </Field>
         </div>
       )}
@@ -1063,12 +1041,12 @@ export function MatchForm({ orgId, teams, events = [], initial, seriesId, defaul
         Enable AI commentary (default OFF; applies to everyone scoring this match)
       </label>
       <div className="flex gap-2">
-        <button type="submit" disabled={busy} className={primaryButton}>
+        <Button type="submit" disabled={busy}>
           {busy ? "Saving…" : initial ? "Save fixture" : "Create fixture"}
-        </button>
-        <button type="button" onClick={onCancel} className={secondaryButton}>
+        </Button>
+        <Button variant="outline" type="button" onClick={onCancel}>
           Cancel
-        </button>
+        </Button>
       </div>
     </form>
   );
@@ -1164,7 +1142,7 @@ export default function OrgMatches({ orgId, events = [], canManage = true, canSc
 
   return (
     <div className="space-y-4">
-      <div className={card}>
+      <Card className="gap-0 sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <p className={eyebrow}>Fixtures</p>
@@ -1180,9 +1158,9 @@ export default function OrgMatches({ orgId, events = [], canManage = true, canSc
               Create your team under Teams first.
             </p>
           ) : canManage ? (
-            <button type="button" onClick={() => setCreating((v) => !v)} className={primaryButton}>
+            <Button type="button" onClick={() => setCreating((v) => !v)}>
               {creating ? "Close" : "+ New fixture"}
-            </button>
+            </Button>
           ) : null}
         </div>
 
@@ -1204,27 +1182,26 @@ export default function OrgMatches({ orgId, events = [], canManage = true, canSc
             />
           </div>
         ) : null}
-      </div>
+      </Card>
 
       {err ? <Banner kind="error">{err}</Banner> : null}
       {notice ? (
         <div className="space-y-2">
           <Banner kind={notice.kind}>{notice.text}</Banner>
           {notice.matchId && canScore ? (
-            <Link
+            <Button asChild><Link
               to={`/organization/${orgId}/matches/${notice.matchId}/score/live`}
-              className={`${primaryButton} inline-flex min-h-11 items-center justify-center`}
             >
               Start scoring
-            </Link>
+            </Link></Button>
           ) : null}
         </div>
       ) : null}
 
       {loading ? (
-        <div className={card}>
+        <Card className="gap-0 sm:p-6">
           <p className="text-sm font-semibold text-cric-muted">Loading fixtures…</p>
-        </div>
+        </Card>
       ) : matches.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-cric-border bg-cric-card p-10 text-center">
           <p className="text-sm font-black">No fixtures yet</p>
@@ -1268,45 +1245,41 @@ export default function OrgMatches({ orgId, events = [], canManage = true, canSc
                   </div>
                   <div className="flex flex-wrap gap-2">
                     {canScore ? (
-                      <Link
+                      <Button asChild><Link
                         to={`/organization/${orgId}/matches/${match._id}/score/live`}
-                        className={`${primaryButton} inline-flex min-h-11 items-center justify-center`}
                       >
                         {match.status === "live" ? "Resume scoring" : "Start scoring"}
-                      </Link>
+                      </Link></Button>
                     ) : null}
-                    <button
+                    <Button variant="outline"
                       type="button"
                       onClick={() => copyOverlayLink(match._id)}
-                      className={secondaryButton}
                       title="Copy OBS browser source overlay link"
                     >
                       {copiedOverlayId === String(match._id) ? "OBS link copied" : "Copy OBS overlay link"}
-                    </button>
+                    </Button>
                     {canManage ? (
                       <>
-                        <button
+                        <Button variant="outline"
                           type="button"
                           onClick={() => setScorerFor(scorerFor?._id === match._id ? null : match)}
-                          className={secondaryButton}
                         >
                           Scorer
-                        </button>
-                        <button type="button" onClick={() => setSetupFor(setupFor?._id === match._id ? null : match)} className={secondaryButton}>
+                        </Button>
+                        <Button variant="outline" type="button" onClick={() => setSetupFor(setupFor?._id === match._id ? null : match)}>
                           Setup XI
-                        </button>
-                        <button type="button" onClick={() => setEditing(editing?._id === match._id ? null : match)} className={secondaryButton}>
+                        </Button>
+                        <Button variant="outline" type="button" onClick={() => setEditing(editing?._id === match._id ? null : match)}>
                           Edit
-                        </button>
+                        </Button>
                         {match.status !== "abandoned" ? (
-                          <button
+                          <Button variant="outline"
                             type="button"
                             onClick={() => abandon(match)}
                             disabled={busyId === match._id}
-                            className={secondaryButton}
                           >
                             Call off
-                          </button>
+                          </Button>
                         ) : null}
                         <RequestDeletionButton
                           orgId={orgId}

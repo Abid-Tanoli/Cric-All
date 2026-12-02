@@ -10,17 +10,8 @@ import {
 } from "../../services/organizationApi";
 import { PERMISSIONS, can, formatDate } from "../../lib/orgUi";
 import { TEAM_ROLES, teamRoleLabel } from "../../../../Shared/orgTypes.js";
-import {
-  Banner,
-  Field,
-  card,
-  cardSubtle,
-  eyebrow,
-  input,
-  primaryButton,
-  secondaryButton,
-  sectionTitle,
-} from "./orgStyles";
+import { Banner, Field, cardSubtle, eyebrow, sectionTitle } from "./orgStyles";
+import { Button, Card, Input, NativeSelect, Textarea } from "@shared/ui/shadcn";
 
 const AGE_GROUPS = ["U-10", "U-13", "U-15", "U-17", "U-19", "Open"];
 
@@ -73,53 +64,53 @@ function TeamForm({ orgId, categories, initial, onDone, onCancel }) {
       {err ? <Banner kind="error">{err}</Banner> : null}
       <div className="grid gap-4 md:grid-cols-2">
         <Field label="Team name *" hint={TEAM_NAME_HINT}>
-          <input value={form.name} onChange={set("name")} className={input} required minLength={2} maxLength={150} />
+          <Input value={form.name} onChange={set("name")} required minLength={2} maxLength={150} />
         </Field>
         <Field label="Short name">
-          <input value={form.shortName} onChange={set("shortName")} className={input} maxLength={20} />
+          <Input value={form.shortName} onChange={set("shortName")} maxLength={20} />
         </Field>
         <Field label="Team role">
-          <select value={form.teamRole} onChange={set("teamRole")} className={input}>
+          <NativeSelect value={form.teamRole} onChange={set("teamRole")}>
             {TEAM_ROLES.map((role) => (
               <option key={role} value={role}>{role}</option>
             ))}
-          </select>
+          </NativeSelect>
         </Field>
       </div>
       <div className="grid gap-4 md:grid-cols-3">
         <Field label="Category" hint={categories.length === 0 ? "No categories configured yet." : undefined}>
-          <select value={form.category} onChange={set("category")} className={input}>
+          <NativeSelect value={form.category} onChange={set("category")}>
             <option value="">— Not set —</option>
             {categories.map((category) => (
               <option key={category._id} value={category.name}>
                 {category.name}
               </option>
             ))}
-          </select>
+          </NativeSelect>
         </Field>
         <Field label="Age group">
-          <select value={form.ageGroup} onChange={set("ageGroup")} className={input}>
+          <NativeSelect value={form.ageGroup} onChange={set("ageGroup")}>
             {AGE_GROUPS.map((group) => (
               <option key={group} value={group}>
                 {group}
               </option>
             ))}
-          </select>
+          </NativeSelect>
         </Field>
         <Field label="Home ground">
-          <input value={form.homeGround} onChange={set("homeGround")} className={input} maxLength={200} />
+          <Input value={form.homeGround} onChange={set("homeGround")} maxLength={200} />
         </Field>
       </div>
       <Field label="About this team">
-        <textarea value={form.description} onChange={set("description")} rows={3} className={input} maxLength={2000} />
+        <Textarea value={form.description} onChange={set("description")} rows={3} maxLength={2000} />
       </Field>
       <div className="flex flex-wrap justify-end gap-3">
-        <button type="button" onClick={onCancel} className={secondaryButton}>
+        <Button variant="outline" type="button" onClick={onCancel}>
           Cancel
-        </button>
-        <button type="submit" disabled={busy || form.name.trim().length < 2} className={primaryButton}>
+        </Button>
+        <Button type="submit" disabled={busy || form.name.trim().length < 2}>
           {busy ? "Saving…" : initial ? "Save team" : "Create team"}
-        </button>
+        </Button>
       </div>
     </form>
   );
@@ -183,7 +174,7 @@ export default function OrgTeams({ orgId, access, onChanged }) {
 
   return (
     <div className="space-y-4">
-      <div className={card}>
+      <Card className="gap-0 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className={sectionTitle}>Teams</h2>
@@ -199,16 +190,15 @@ export default function OrgTeams({ orgId, access, onChanged }) {
                 placeholder="Search teams"
                 className="w-48 rounded-lg border border-cric-border bg-cric-bg px-3 py-2 text-xs font-semibold text-cric-text focus:outline-none focus:border-cric-accent"
               />
-              <button
+              <Button
                 type="button"
                 onClick={() => {
                   setCreating((v) => !v);
                   setEditingId(null);
                 }}
-                className={primaryButton}
               >
                 {creating ? "Cancel" : "+ New team"}
-              </button>
+              </Button>
             </div>
           )}
         </div>
@@ -306,24 +296,22 @@ export default function OrgTeams({ orgId, access, onChanged }) {
                         </Link>
                         {canManageTeams && (
                           <>
-                            <button
+                            <Button variant="outline" size="sm"
                               type="button"
                               disabled={busy}
                               onClick={() => toggleVisibility(team)}
-                              className="rounded-lg border border-cric-border bg-cric-bg px-3 py-2 text-[10px] font-black uppercase tracking-widest text-cric-muted hover:text-cric-text disabled:opacity-60"
                             >
                               {team.isPublic === false ? "Make public" : "Hide"}
-                            </button>
-                            <button
+                            </Button>
+                            <Button variant="outline" size="sm"
                               type="button"
                               onClick={() => {
                                 setEditingId(team._id);
                                 setCreating(false);
                               }}
-                              className="rounded-lg border border-cric-border bg-cric-bg px-3 py-2 text-[10px] font-black uppercase tracking-widest text-cric-muted hover:text-cric-text"
                             >
                               Edit
-                            </button>
+                            </Button>
                             <RequestDeletionButton
                               orgId={orgId}
                               targetType="team"
@@ -346,7 +334,7 @@ export default function OrgTeams({ orgId, access, onChanged }) {
         <p className={`mt-4 ${eyebrow}`}>
           Squads and match scheduling are edited on the team&apos;s own page.
         </p>
-      </div>
+      </Card>
     </div>
   );
 }

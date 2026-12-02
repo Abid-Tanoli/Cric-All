@@ -10,7 +10,8 @@ import {
   roleLabel,
 } from "../../lib/orgUi";
 import { orgTypeIcon, orgTypeLabel, verificationBadge } from "../../../../Shared/orgTypes.js";
-import { Banner, Stat, card, cardSubtle, eyebrow, sectionTitle } from "./orgStyles";
+import { Banner, Stat, cardSubtle, eyebrow, sectionTitle } from "./orgStyles";
+import { Card } from "@shared/ui/shadcn";
 
 const AUDIT_ACTIONS = {
   "org.created": "Organization created",
@@ -81,7 +82,7 @@ export default function OrgOverview({ org, access, onGoToTab }) {
     <div className="space-y-4">
       {err ? <Banner kind="error">{err}</Banner> : null}
 
-      <div className={card}>
+      <Card className="gap-0 sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="min-w-0">
             <h2 className={sectionTitle}>{org.name}</h2>
@@ -111,7 +112,7 @@ export default function OrgOverview({ org, access, onGoToTab }) {
             )}
           </div>
         </div>
-      </div>
+      </Card>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Stat label="Members" value={overview?.memberCount ?? "—"} />
@@ -120,7 +121,7 @@ export default function OrgOverview({ org, access, onGoToTab }) {
         <Stat label="Pending invites" value={overview?.pendingInvitations ?? "—"} />
       </div>
 
-      <div className={card}>
+      <Card className="gap-0 sm:p-6">
         <h2 className={sectionTitle}>Your access</h2>
         {access?.isPlatformAdmin && (
           <p className="mt-2 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-xs font-bold text-amber-900">
@@ -168,7 +169,7 @@ export default function OrgOverview({ org, access, onGoToTab }) {
             Ownership is transferred, never self-granted — an owner does this from the Members tab.
           </p>
         )}
-      </div>
+      </Card>
 
       {can(permissions, PERMISSIONS.MANAGE_TEAMS) && (
         <button
@@ -184,7 +185,7 @@ export default function OrgOverview({ org, access, onGoToTab }) {
       )}
 
       {canSeeAudit && (
-        <div className={card}>
+        <Card className="gap-0 sm:p-6">
           <h2 className={sectionTitle}>Recent activity</h2>
           <p className="mt-1 text-xs font-semibold text-cric-muted">
             Every membership, role and invitation change is recorded.
@@ -209,7 +210,7 @@ export default function OrgOverview({ org, access, onGoToTab }) {
               ))}
             </ul>
           )}
-        </div>
+        </Card>
       )}
     </div>
   );

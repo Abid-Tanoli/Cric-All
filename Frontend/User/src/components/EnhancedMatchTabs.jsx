@@ -22,6 +22,14 @@ import GraphsTab from "./GraphsTab";
 import MatchInfoTab from "./MatchInfoTab";
 import StatsTab from "./StatsTab";
 import WagonWheelTab from "./WagonWheelTab";
+import {
+  Badge, Button, Card, Tabs, TabsList, TabsTrigger, TabsContent,
+  DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, cn,
+} from "@shared/ui/shadcn";
+
+// Underlined tab look (scoreboard style) on the kit Tabs trigger.
+const TAB_CLASS =
+  "rounded-none border-b-2 border-transparent px-3 hover:text-ui-text data-[state=active]:border-ui-primary data-[state=active]:bg-transparent data-[state=active]:text-ui-primary data-[state=active]:shadow-none";
 
 const EnhancedMatchTabs = ({ match, matchId }) => {
   // A manually entered (paper) match has no ball-by-ball timeline, so the
@@ -77,96 +85,85 @@ const EnhancedMatchTabs = ({ match, matchId }) => {
   return (
     <main className="min-h-screen bg-cric-bg text-cric-text overflow-x-hidden">
       <section className="bg-cric-accent text-white shadow-sm">
-        <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8 py-2.5 sm:py-3">
-          <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] sm:text-xs font-bold uppercase tracking-[0.16em] text-white/80">
-            <span>{match.tournament?.name || match.matchType || "Live Cricket"}</span>
-            <span className={`flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[9px] sm:text-[10px] ${banner.tone}`}>
-              {banner.live && <span className="h-2 w-2 animate-pulse rounded-full bg-white" />}
-              {banner.text}
-            </span>
+        <div className="page-container py-3">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-semibold uppercase tracking-wider text-white/85">
+            <span className="min-w-0 truncate">{match.tournament?.name || match.matchType || "Live Cricket"}</span>
+            {banner?.text ? (
+              <Badge variant="outline" className={cn("border-white/40 text-white", banner.tone)}>
+                {banner.live && <span aria-hidden="true" className="h-2 w-2 animate-pulse rounded-full bg-white" />}
+                {banner.text}
+              </Badge>
+            ) : null}
           </div>
           <div className="mt-3 sm:mt-4 grid gap-3 lg:grid-cols-[1fr_auto] lg:items-end">
             <div className="min-w-0">
-              <h1 className="text-base sm:text-xl lg:text-3xl font-black tracking-tight break-words leading-tight">
+              <h1 className="text-xl sm:text-2xl lg:text-3xl font-black tracking-tight break-words leading-tight">
                 {longTeamName(match.teams?.[0])} vs {longTeamName(match.teams?.[1])}
               </h1>
-              <p className="mt-1 text-xs sm:text-sm text-white/80 break-words">{match.venue || "Venue TBC"}</p>
-              {getResultLine(match) && <p className="mt-1.5 text-xs sm:text-sm font-semibold text-amber-100">{getResultLine(match)}</p>}
+              <p className="mt-1 text-sm text-white/85 break-words">{match.venue || "Venue TBC"}</p>
+              {getResultLine(match) && <p className="mt-1.5 text-sm font-semibold text-amber-100">{getResultLine(match)}</p>}
             </div>
-            <div className="match-score-card rounded-xl bg-cric-card px-4 py-3 text-cric-text shadow-lg w-full sm:w-auto sm:min-w-[140px] lg:text-right">
-              <div className="text-[9px] sm:text-xs font-black uppercase text-cric-muted truncate">{longTeamName(battingTeam)}</div>
-              <div className="text-2xl sm:text-3xl lg:text-4xl font-black tabular-nums leading-none mt-0.5">
+            <Card className="match-score-card gap-0 border-transparent px-4 py-3 shadow-lg sm:px-4 sm:py-3 w-full sm:w-auto sm:min-w-[160px] lg:text-right">
+              <div className="text-xs font-bold uppercase tracking-wide text-ui-muted truncate">{longTeamName(battingTeam)}</div>
+              <div className="text-3xl lg:text-4xl font-black tabular-nums leading-none mt-1">
                 {number(currentInnings?.runs)}/{number(currentInnings?.wickets)}
               </div>
-              <div className="text-xs sm:text-sm font-bold text-cric-muted mt-1">
+              <div className="text-sm font-semibold text-ui-muted mt-1">
                 {formatOvers(currentInnings?.balls)} ov
-                {target > 0 && <span className="ml-1.5 text-orange-600 dark:text-orange-400">T:{target}</span>}
+                {target > 0 && <span className="ml-1.5 text-ui-primary">T:{target}</span>}
               </div>
               {rrr && target > 0 && (
-                <div className="text-[10px] font-bold text-cric-muted mt-0.5">RRR {rrr}</div>
+                <div className="text-xs font-semibold text-ui-muted mt-0.5">RRR {rrr}</div>
               )}
-            </div>
+            </Card>
           </div>
         </div>
       </section>
 
-      <nav className="sticky top-0 z-30 border-b border-cric-border bg-cric-card/95 backdrop-blur supports-[backdrop-filter]:bg-cric-card/90">
-        <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
-          <div className="no-scrollbar flex flex-nowrap items-center gap-1 sm:gap-2 overflow-x-auto">
+      <Tabs value={effectiveTab} onValueChange={setActiveTab} className="gap-0">
+      <nav aria-label="Match sections" className="sticky top-0 z-30 border-b border-ui-divider bg-ui-surface/95 backdrop-blur supports-[backdrop-filter]:bg-ui-surface/90">
+        <div className="page-container flex items-center gap-1">
+          <TabsList className="min-w-0 flex-1 gap-1 rounded-none bg-transparent p-0">
             {visiblePrimaryTabs.map((tab) => (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => { setActiveTab(tab.id); setMoreOpen(false); }}
-                className={`match-tab-btn whitespace-nowrap border-b-2 px-2.5 sm:px-3 py-3 text-[11px] sm:text-sm font-black transition shrink-0 ${
-                  effectiveTab === tab.id ? "border-cric-accent text-cric-accent" : "border-transparent text-cric-muted hover:text-cric-text"
-                }`}
-              >
+              <TabsTrigger key={tab.id} value={tab.id} onClick={() => setActiveTab(tab.id)} className={TAB_CLASS}>
                 {tab.label}
-              </button>
+              </TabsTrigger>
             ))}
-            <div className="relative shrink-0">
-              <button
-                type="button"
-                onClick={() => setMoreOpen((v) => !v)}
-                className={`match-tab-btn whitespace-nowrap border-b-2 px-2.5 sm:px-3 py-3 text-[11px] sm:text-sm font-black transition lg:hidden ${
-                  isMoreTab || moreOpen ? "border-cric-accent text-cric-accent" : "border-transparent text-cric-muted"
-                }`}
-              >
-                More {isMoreTab ? ` \u00b7 ${visibleMoreTabs.find((t) => t.id === effectiveTab)?.label}` : ""}
-              </button>
-              {moreOpen && (
-                <div className="absolute right-0 top-full z-40 mt-0 min-w-[160px] rounded-xl border border-cric-border bg-cric-card py-1 shadow-lg lg:hidden">
-                  {visibleMoreTabs.map((tab) => (
-                    <button
-                      key={tab.id}
-                      type="button"
-                      onClick={() => { setActiveTab(tab.id); setMoreOpen(false); }}
-                      className={`block w-full px-4 py-2.5 text-left text-xs font-bold ${effectiveTab === tab.id ? "bg-cric-accent/10 text-cric-accent" : "text-cric-text hover:bg-cric-bg"}`}
-                    >
-                      {tab.label}
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
+            {/* Desktop: every tab in one row. Phones open the rest from More. */}
             {visibleMoreTabs.map((tab) => (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => setActiveTab(tab.id)}
-                className={`match-tab-btn hidden lg:inline-flex whitespace-nowrap border-b-2 px-2 sm:px-3 py-3 text-sm font-black transition shrink-0 ${
-                  effectiveTab === tab.id ? "border-cric-accent text-cric-accent" : "border-transparent text-cric-muted hover:text-cric-text"
-                }`}
-              >
+              <TabsTrigger key={tab.id} value={tab.id} onClick={() => setActiveTab(tab.id)} className={cn(TAB_CLASS, "hidden lg:inline-flex")}>
                 {tab.label}
-              </button>
+              </TabsTrigger>
             ))}
-          </div>
+          </TabsList>
+          <DropdownMenu open={moreOpen} onOpenChange={setMoreOpen}>
+            <DropdownMenuTrigger asChild>
+              <Button
+                variant="ghost"
+                className={cn(
+                  "lg:hidden shrink-0 rounded-none border-b-2 px-3",
+                  isMoreTab || moreOpen ? "border-ui-primary text-ui-primary" : "border-transparent text-ui-muted",
+                )}
+              >
+                More {isMoreTab ? ` · ${visibleMoreTabs.find((t) => t.id === effectiveTab)?.label}` : ""}
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="min-w-[180px]">
+              {visibleMoreTabs.map((tab) => (
+                <DropdownMenuItem
+                  key={tab.id}
+                  onSelect={() => setActiveTab(tab.id)}
+                  className={effectiveTab === tab.id ? "bg-ui-primary/10 font-semibold text-ui-primary" : undefined}
+                >
+                  {tab.label}
+                </DropdownMenuItem>
+              ))}
+            </DropdownMenuContent>
+          </DropdownMenu>
         </div>
       </nav>
 
-      <div className="mx-auto max-w-7xl w-full min-w-0 px-3 sm:px-6 lg:px-8 py-4 sm:py-5">
+      <TabsContent value={effectiveTab} className="page-container w-full min-w-0 py-4 sm:py-5">
         {effectiveTab === "live" && (
           <div className="grid gap-4 lg:gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
             <section className="space-y-3 sm:space-y-4 min-w-0">
@@ -273,7 +270,8 @@ const EnhancedMatchTabs = ({ match, matchId }) => {
           </aside>
           </div>
         )}
-      </div>
+      </TabsContent>
+      </Tabs>
     </main>
   );
 };

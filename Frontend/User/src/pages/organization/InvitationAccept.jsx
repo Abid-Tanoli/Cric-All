@@ -3,7 +3,8 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import { acceptInvitation, previewInvitation, rejectInvitation } from "../../services/organizationApi";
 import { formatDate, roleLabel } from "../../lib/orgUi";
 import { useStoredUser, notifyMembershipChanged } from "../auth/auth";
-import { Banner, card, eyebrow, primaryButton, secondaryButton } from "./orgStyles";
+import { Banner, eyebrow } from "./orgStyles";
+import { Button, Card } from "@shared/ui/shadcn";
 
 export default function InvitationAccept() {
   const { token } = useParams();
@@ -72,7 +73,7 @@ export default function InvitationAccept() {
   if (!storedUser) {
     return (
       <div className="min-h-screen bg-cric-bg px-4 py-12 text-cric-text">
-        <div className={`${card} mx-auto max-w-lg text-center`}>
+        <Card className="gap-0 sm:p-6  mx-auto max-w-lg text-center">
           <p className={eyebrow}>Organization invitation</p>
           <h1 className="mt-2 text-xl font-black uppercase tracking-tight">Sign in to continue</h1>
           <p className="mt-3 text-sm font-semibold text-cric-muted">
@@ -80,21 +81,21 @@ export default function InvitationAccept() {
             here afterwards.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
-            <Link to={`/login?next=/organization/invitations/${token}`} className={primaryButton}>
+            <Button asChild><Link to={`/login?next=/organization/invitations/${token}`}>
               Sign in
-            </Link>
-            <Link to={`/register?next=/organization/invitations/${token}`} className={secondaryButton}>
+            </Link></Button>
+            <Button asChild variant="outline"><Link to={`/register?next=/organization/invitations/${token}`}>
               Create an account
-            </Link>
+            </Link></Button>
           </div>
-        </div>
+        </Card>
       </div>
     );
   }
 
   return (
     <div className="min-h-screen bg-cric-bg px-4 py-12 text-cric-text">
-      <div className={`${card} mx-auto max-w-lg space-y-4`}>
+      <Card className="gap-0 sm:p-6  mx-auto max-w-lg space-y-4">
         <p className={eyebrow}>Organization invitation</p>
 
         {loading ? (
@@ -139,17 +140,16 @@ export default function InvitationAccept() {
             )}
 
             <div className="flex flex-wrap gap-3">
-              <button
+              <Button
                 type="button"
                 onClick={accept}
                 disabled={busy || notice || !invitation.forAccount || !invitation.emailVerified}
-                className={primaryButton}
               >
                 {busy ? "Working…" : "Accept invitation"}
-              </button>
-              <button type="button" onClick={reject} disabled={busy || !!notice} className={secondaryButton}>
+              </Button>
+              <Button variant="outline" type="button" onClick={reject} disabled={busy || !!notice}>
                 Decline
-              </button>
+              </Button>
             </div>
           </>
         ) : null}
@@ -157,7 +157,7 @@ export default function InvitationAccept() {
         <Link to="/organization" className={`block text-center ${eyebrow}`}>
           Back to my organizations
         </Link>
-      </div>
+      </Card>
     </div>
   );
 }

@@ -12,6 +12,27 @@ export const Textarea = React.forwardRef(function Textarea({ className, ...props
   return <textarea ref={ref} data-slot="textarea" className={cn(fieldBase, 'min-h-24 py-2', className)} {...props} />
 })
 
+// Slate-500 chevron: readable on the light and the dark surface.
+const NATIVE_CHEVRON =
+  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E\")";
+
+/**
+ * A native <select> with the field look. Phones get their own picker, and the
+ * element still fires ordinary change events, so long forms can use it where
+ * the Radix Select (a listbox popover) would be heavier.
+ */
+export const NativeSelect = React.forwardRef(function NativeSelect({ className, style, ...props }, ref) {
+  return (
+    <select
+      ref={ref}
+      data-slot="native-select"
+      className={cn(fieldBase, 'min-h-11 cursor-pointer appearance-none bg-no-repeat py-2 pr-9', className)}
+      style={{ backgroundImage: NATIVE_CHEVRON, backgroundPosition: 'right 0.75rem center', backgroundSize: '1rem', ...style }}
+      {...props}
+    />
+  )
+})
+
 export function Label({ className, ...props }) {
   return (
     <LabelPrimitive.Root

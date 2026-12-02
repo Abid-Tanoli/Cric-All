@@ -18,7 +18,8 @@ import {
   roleLabels,
   rolePickerLabel,
 } from "../../lib/orgUi";
-import { Banner, Field, card, cardSubtle, dangerButton, eyebrow, input, primaryButton, sectionTitle } from "./orgStyles";
+import { Banner, Field, card, cardSubtle, eyebrow, sectionTitle } from "./orgStyles";
+import { Button, Card, Input } from "@shared/ui/shadcn";
 
 const PAGE_SIZE = 20;
 
@@ -39,13 +40,12 @@ function RoleEditor({ member, grantable, canManage, isSelf, onSave, busy }) {
           </span>
         ))}
         {canManage && (
-          <button
+          <Button variant="outline" size="sm"
             type="button"
             onClick={() => setEditing(true)}
-            className="rounded-lg border border-cric-border bg-cric-bg px-3 py-2 text-[10px] font-black uppercase tracking-widest text-cric-muted hover:text-cric-text"
           >
             {isSelf ? "Edit my roles" : "Edit roles"}
-          </button>
+          </Button>
         )}
       </div>
     );
@@ -65,35 +65,31 @@ function RoleEditor({ member, grantable, canManage, isSelf, onSave, busy }) {
     <div className="w-full space-y-3">
       <div className="flex flex-wrap gap-2">
         {grantable.map((role) => (
-          <button
+          <Button
             key={role}
-            type="button"
+            size="sm"
+                  variant={selected.includes(role) ? "default" : "outline"}
+                  aria-pressed={selected.includes(role)}
             onClick={() => toggle(role)}
             title={ORG_ROLE_DESCRIPTIONS[role]}
-            className={`rounded-lg border px-3 py-2 text-[10px] font-black uppercase tracking-widest transition ${
-              selected.includes(role)
-                ? "border-cric-accent bg-cric-accent text-white"
-                : "border-cric-border bg-cric-bg text-cric-muted hover:text-cric-text"
-            }`}
           >
             {roleLabel(role)}
-          </button>
+          </Button>
         ))}
       </div>
       <div className="flex gap-2">
-        <button type="button" onClick={save} disabled={busy || selected.length === 0} className={primaryButton}>
+        <Button type="button" onClick={save} disabled={busy || selected.length === 0}>
           Save
-        </button>
-        <button
+        </Button>
+        <Button variant="outline"
           type="button"
           onClick={() => {
             setSelected(member.roles || []);
             setEditing(false);
           }}
-          className="rounded-lg border border-cric-border bg-cric-bg px-5 py-3 text-xs font-black uppercase tracking-widest text-cric-muted"
         >
           Cancel
-        </button>
+        </Button>
       </div>
     </div>
   );
@@ -207,7 +203,7 @@ export default function OrgMembers({ orgId, access, currentUserId, onChanged }) 
 
   return (
     <div className="space-y-4">
-      <div className={card}>
+      <Card className="gap-0 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className={sectionTitle}>Members</h2>
@@ -277,22 +273,21 @@ export default function OrgMembers({ orgId, access, currentUserId, onChanged }) 
                     </div>
                     <div className="flex flex-wrap items-center gap-2">
                       {canManage && !isSelf && !memberIsOwner && (
-                        <button
+                        <Button variant="outline" size="sm"
                           type="button"
                           onClick={() => setConfirmTransfer(member)}
-                          className="rounded-lg border border-cric-border bg-cric-bg px-3 py-2 text-[10px] font-black uppercase tracking-widest text-cric-muted hover:text-cric-text"
                         >
                           Make owner
-                        </button>
+                        </Button>
                       )}
                       {canManage && !isSelf && (
-                        <button
+                        <Button variant="outline" size="sm"
                           type="button"
                           onClick={() => setConfirmRemove(member)}
-                          className={dangerButton}
+                          className="text-ui-danger hover:text-ui-danger"
                         >
                           Remove
-                        </button>
+                        </Button>
                       )}
                     </div>
                   </div>
@@ -315,21 +310,19 @@ export default function OrgMembers({ orgId, access, currentUserId, onChanged }) 
                         Remove {member.user?.name}? Their roles on this organization end immediately.
                       </p>
                       <div className="mt-3 flex flex-wrap gap-3">
-                        <button
+                        <Button variant="destructive" size="sm"
                           type="button"
                           onClick={() => doRemove(member)}
                           disabled={busy}
-                          className="rounded-lg bg-red-600 px-5 py-2 text-xs font-black uppercase tracking-widest text-white disabled:opacity-60"
                         >
                           Yes, remove
-                        </button>
-                        <button
+                        </Button>
+                        <Button variant="outline" size="sm"
                           type="button"
                           onClick={() => setConfirmRemove(null)}
-                          className="rounded-lg border border-cric-border bg-white px-5 py-2 text-xs font-black uppercase tracking-widest text-cric-muted"
                         >
                           Cancel
-                        </button>
+                        </Button>
                       </div>
                     </div>
                   )}
@@ -341,21 +334,19 @@ export default function OrgMembers({ orgId, access, currentUserId, onChanged }) 
                         the member list as an admin.
                       </p>
                       <div className="mt-3 flex flex-wrap gap-3">
-                        <button
+                        <Button size="sm" className="bg-amber-700 text-white hover:bg-amber-700/90"
                           type="button"
                           onClick={() => doTransfer(member)}
                           disabled={busy}
-                          className="rounded-lg bg-amber-600 px-5 py-2 text-xs font-black uppercase tracking-widest text-white disabled:opacity-60"
                         >
                           Transfer ownership
-                        </button>
-                        <button
+                        </Button>
+                        <Button variant="outline" size="sm"
                           type="button"
                           onClick={() => setConfirmTransfer(null)}
-                          className="rounded-lg border border-cric-border bg-white px-5 py-2 text-xs font-black uppercase tracking-widest text-cric-muted"
                         >
                           Cancel
-                        </button>
+                        </Button>
                       </div>
                     </div>
                   )}
@@ -367,28 +358,26 @@ export default function OrgMembers({ orgId, access, currentUserId, onChanged }) 
 
         {data.pages > 1 && (
           <div className="mt-5 flex items-center justify-between gap-3">
-            <button
+            <Button variant="outline" size="sm"
               type="button"
               onClick={() => setPage((p) => Math.max(1, p - 1))}
               disabled={page <= 1 || loading}
-              className="rounded-lg border border-cric-border bg-cric-bg px-4 py-2 text-[10px] font-black uppercase tracking-widest text-cric-muted disabled:opacity-50"
             >
               Previous
-            </button>
+            </Button>
             <p className={eyebrow}>
               Page {data.page} of {data.pages}
             </p>
-            <button
+            <Button variant="outline" size="sm"
               type="button"
               onClick={() => setPage((p) => Math.min(data.pages, p + 1))}
               disabled={page >= data.pages || loading}
-              className="rounded-lg border border-cric-border bg-cric-bg px-4 py-2 text-[10px] font-black uppercase tracking-widest text-cric-muted disabled:opacity-50"
             >
               Next
-            </button>
+            </Button>
           </div>
         )}
-      </div>
+      </Card>
 
       {canInvite && (
         <form onSubmit={addDirect} className={card}>
@@ -400,12 +389,11 @@ export default function OrgMembers({ orgId, access, currentUserId, onChanged }) 
 
           <div className="mt-4 grid gap-4 md:grid-cols-[1fr_2fr_auto] md:items-end">
             <Field label="Account email or phone *" hint="Contains @ means email; anything else is read as a phone number.">
-              <input
+              <Input
                 type="text"
                 value={inviteAddress}
                 onChange={(e) => setInviteAddress(e.target.value)}
                 placeholder="teammate@example.com or 0300 1234567"
-                className={input}
                 required
               />
             </Field>
@@ -414,29 +402,26 @@ export default function OrgMembers({ orgId, access, currentUserId, onChanged }) 
                 {grantable
                   .filter((role) => role !== "owner")
                   .map((role) => (
-                    <button
+                    <Button
                       key={role}
-                      type="button"
+                      size="sm"
+                      variant={inviteRoles.includes(role) ? "default" : "outline"}
+                      aria-pressed={inviteRoles.includes(role)}
                       onClick={() =>
                         setInviteRoles((prev) =>
                           prev.includes(role) ? prev.filter((r) => r !== role) : [...prev, role]
                         )
                       }
                       title={ORG_ROLE_DESCRIPTIONS[role]}
-                      className={`rounded-lg border px-3 py-2 text-[10px] font-black uppercase tracking-widest transition ${
-                        inviteRoles.includes(role)
-                          ? "border-cric-accent bg-cric-accent text-white"
-                          : "border-cric-border bg-cric-bg text-cric-muted hover:text-cric-text"
-                      }`}
                     >
                       {rolePickerLabel(role)}
-                    </button>
+                    </Button>
                   ))}
               </div>
             </Field>
-            <button type="submit" disabled={busy || !inviteAddress.trim() || inviteRoles.length === 0} className={primaryButton}>
+            <Button type="submit" disabled={busy || !inviteAddress.trim() || inviteRoles.length === 0}>
               {busy ? "Addingâ€¦" : "Add member"}
-            </button>
+            </Button>
           </div>
 
           {!callerIsOwner && (

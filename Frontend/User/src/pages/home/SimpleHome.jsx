@@ -9,6 +9,7 @@ import { postNames, timeAgo } from "../../community/communityConfig";
 import GlobalSearch from "../../components/GlobalSearch";
 import BlogGallery from "../../components/BlogGallery";
 import AdSlot from "../../components/ads/AdSlot";
+import { Badge, Button, Card, CardTitle } from "@shared/ui/shadcn";
 
 // T8.4: CricAll's own phone Home (docs/product/10-LOCAL-BROWSE.md §3.1).
 // Big-site ideas were only a starting point; this page is built for local
@@ -19,6 +20,8 @@ import AdSlot from "../../components/ads/AdSlot";
 const LIVE = new Set(["live", "in_progress", "toss_done", "innings-break", "innings_break"]);
 const NEXT = new Set(["upcoming", "scheduled", "pending"]);
 const SHOWN = 4;
+// Keyboard focus ring for the plain list-row links (kit Buttons have their own).
+const ROW_LINK = "rounded-md outline-none hover:bg-ui-divider/40 focus-visible:ring-2 focus-visible:ring-ui-focus";
 
 const time = (value, fallback) => {
   const t = new Date(value || "").getTime();
@@ -54,7 +57,7 @@ export const LEVEL_TILES = Object.keys(PLURAL).map((value) => ({
 
 function Initials({ team }) {
   return (
-    <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--ui-bg)] text-sm font-bold text-[var(--ui-text)]">
+    <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ui-bg text-sm font-bold text-ui-text">
       {teamShortName(team).slice(0, 3)}
     </span>
   );
@@ -63,11 +66,14 @@ function Initials({ team }) {
 function LiveCard({ match }) {
   const breakTime = String(match.status).startsWith("innings");
   return (
-    <li className="ui-card">
-      <p className="flex items-center gap-2 text-sm font-semibold text-red-700">
-        <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 rounded-full bg-red-600" />
-        {breakTime ? "Innings break" : "Live now"}
-        {tournamentName(match) ? <span className="truncate font-normal text-[var(--ui-text-muted)]">· {tournamentName(match)}</span> : null}
+    <li className="min-w-0">
+      <Card className="h-full gap-0">
+      <p className="flex min-w-0 items-center gap-2 text-sm font-semibold">
+        <Badge variant="destructive" className="gap-1.5">
+          <span aria-hidden="true" className="h-2 w-2 shrink-0 animate-pulse rounded-full bg-current" />
+          {breakTime ? "Innings break" : "Live now"}
+        </Badge>
+        {tournamentName(match) ? <span className="truncate font-normal text-ui-muted">· {tournamentName(match)}</span> : null}
       </p>
       <ul className="mt-3 space-y-3">
         {(match.teams || []).slice(0, 2).map((team, index) => {
@@ -76,24 +82,25 @@ function LiveCard({ match }) {
           return (
             <li key={team?._id || index} className="flex items-center gap-3">
               <Initials team={team} />
-              <span className="min-w-0 flex-1 truncate text-lg font-semibold text-[var(--ui-text)]">{fullName(team)}</span>
+              <span className="min-w-0 flex-1 truncate text-lg font-semibold text-ui-text">{fullName(team)}</span>
               {innings ? (
                 <span className="shrink-0 text-right">
-                  <span className="block text-2xl font-bold tabular-nums leading-none text-[var(--ui-text)]">
+                  <span className="block text-2xl font-bold tabular-nums leading-none text-ui-text">
                     {innings.runs || 0}/{innings.wickets ?? 0}
                   </span>
-                  {overs ? <span className="block text-sm text-[var(--ui-text-muted)]">{overs} overs</span> : null}
+                  {overs ? <span className="block text-sm text-ui-muted">{overs} overs</span> : null}
                 </span>
               ) : (
-                <span className="shrink-0 text-sm text-[var(--ui-text-muted)]">Yet to bat</span>
+                <span className="shrink-0 text-sm text-ui-muted">Yet to bat</span>
               )}
             </li>
           );
         })}
       </ul>
-      <Link to={`/match/${match._id}`} className="ui-button ui-button--primary ui-button--block mt-4">
-        <span className="ui-button__label">Follow live</span>
-      </Link>
+      <Button asChild size="lg" className="mt-4 w-full">
+        <Link to={`/match/${match._id}`}>Follow live</Link>
+      </Button>
+      </Card>
     </li>
   );
 }
@@ -101,12 +108,12 @@ function LiveCard({ match }) {
 function DateBlock({ value }) {
   const date = new Date(value || "");
   if (Number.isNaN(date.getTime())) {
-    return <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-[var(--ui-bg)] text-sm text-[var(--ui-text-muted)]">TBC</span>;
+    return <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-ui-bg text-sm text-ui-muted">TBC</span>;
   }
   return (
-    <span className="flex h-14 w-14 shrink-0 flex-col items-center justify-center rounded-xl bg-[var(--ui-bg)] leading-tight">
-      <span className="text-xl font-bold text-[var(--ui-text)]">{date.getDate()}</span>
-      <span className="text-sm text-[var(--ui-text-muted)]">{date.toLocaleDateString(undefined, { month: "short" })}</span>
+    <span className="flex h-14 w-14 shrink-0 flex-col items-center justify-center rounded-xl bg-ui-bg leading-tight">
+      <span className="text-xl font-bold text-ui-text">{date.getDate()}</span>
+      <span className="text-sm text-ui-muted">{date.toLocaleDateString(undefined, { month: "short" })}</span>
     </span>
   );
 }
@@ -117,13 +124,13 @@ function NextRow({ match }) {
   const when = Number.isNaN(date.getTime()) ? "" : date.toLocaleString(undefined, { weekday: "short", hour: "numeric", minute: "2-digit" });
   return (
     <li>
-      <Link to={`/match/${match._id}`} className="flex items-center gap-3 py-3">
+      <Link to={`/match/${match._id}`} className={`flex items-center gap-3 py-3 ${ROW_LINK}`}>
         <DateBlock value={match.startAt} />
         <span className="min-w-0 flex-1">
-          <span className="block truncate text-base font-semibold text-[var(--ui-text)]">
+          <span className="block truncate text-base font-semibold text-ui-text">
             {fullName(a)} v {fullName(b)}
           </span>
-          <span className="block truncate text-sm text-[var(--ui-text-muted)]">{[when, tournamentName(match), match.venue].filter(Boolean).join(" · ")}</span>
+          <span className="block truncate text-sm text-ui-muted">{[when, tournamentName(match), match.venue].filter(Boolean).join(" · ")}</span>
         </span>
       </Link>
     </li>
@@ -134,12 +141,12 @@ function ResultRow({ match }) {
   const [a, b] = match.teams || [];
   return (
     <li>
-      <Link to={`/match/${match._id}`} className="block py-3">
-        <span className="block truncate text-base font-semibold text-[var(--ui-text)]">
+      <Link to={`/match/${match._id}`} className={`block py-3 ${ROW_LINK}`}>
+        <span className="block truncate text-base font-semibold text-ui-text">
           {fullName(a)} v {fullName(b)}
         </span>
-        {match.result?.description ? <span className="block text-base text-[var(--ui-primary)]">{match.result.description}</span> : null}
-        <span className="block truncate text-sm text-[var(--ui-text-muted)]">
+        {match.result?.description ? <span className="block text-base text-ui-primary">{match.result.description}</span> : null}
+        <span className="block truncate text-sm text-ui-muted">
           {[tournamentName(match), match.source === "manual" ? "Scorecard only" : ""].filter(Boolean).join(" · ")}
         </span>
       </Link>
@@ -167,27 +174,29 @@ function CommunityPreview() {
   // An empty feed stays hidden, like the Community link (siteSections.js).
   if (!enabled || posts.length === 0) return null;
   return (
-    <section aria-labelledby="home-community" className="ui-card">
-      <h2 id="home-community" className="ui-card__title">
+    <section aria-labelledby="home-community">
+    <Card className="gap-2">
+      <CardTitle as="h2" id="home-community">
         Community
-      </h2>
-      <ul className="divide-y divide-[var(--ui-divider)]">
+      </CardTitle>
+      <ul className="divide-y divide-ui-divider">
         {posts.map((post) => {
           const { authorName } = postNames(post);
           const text = String(post.title || post.body || "").trim();
           return (
             <li key={post._id}>
-              <Link to={`/community/post/${post._id}`} className="block py-3">
-                <span className="block text-base font-semibold text-[var(--ui-text)]">{text.length > 90 ? `${text.slice(0, 90)}…` : text || "Photo"}</span>
-                <span className="block text-sm text-[var(--ui-text-muted)]">{[authorName, timeAgo(post.createdAt)].filter(Boolean).join(" · ")}</span>
+              <Link to={`/community/post/${post._id}`} className={`block py-3 ${ROW_LINK}`}>
+                <span className="block text-base font-semibold text-ui-text">{text.length > 90 ? `${text.slice(0, 90)}…` : text || "Photo"}</span>
+                <span className="block text-sm text-ui-muted">{[authorName, timeAgo(post.createdAt)].filter(Boolean).join(" · ")}</span>
               </Link>
             </li>
           );
         })}
       </ul>
-      <Link to="/community" className="ui-button ui-button--secondary ui-button--block mt-2">
-        <span className="ui-button__label">Open Community</span>
-      </Link>
+      <Button asChild variant="outline" size="lg" className="w-full">
+        <Link to="/community">Open Community</Link>
+      </Button>
+    </Card>
     </section>
   );
 }
@@ -195,7 +204,7 @@ function CommunityPreview() {
 function Section({ id, title, children, more = null }) {
   return (
     <section aria-labelledby={id}>
-      <h2 id={id} className="mb-2 text-xl font-bold text-[var(--ui-text)]">
+      <h2 id={id} className="mb-2 text-xl font-bold text-ui-text">
         {title}
       </h2>
       {children}
@@ -205,9 +214,9 @@ function Section({ id, title, children, more = null }) {
 }
 
 const moreLink = (to, label) => (
-  <Link to={to} className="mt-1 inline-flex min-h-[48px] items-center text-base font-semibold text-[var(--ui-primary)] underline underline-offset-4">
-    {label}
-  </Link>
+  <Button asChild variant="link" className="mt-1 min-h-12 px-0 underline">
+    <Link to={to}>{label}</Link>
+  </Button>
 );
 
 export default function SimpleHome({ matches = [], loading = false, tournaments = [], user = null }) {
@@ -219,7 +228,7 @@ export default function SimpleHome({ matches = [], loading = false, tournaments 
   ].filter(Boolean);
 
   return (
-    <div className="min-h-screen bg-[var(--ui-bg)] text-[var(--ui-text)]">
+    <div className="min-h-screen bg-ui-bg text-ui-text">
       {/* Phone: one column in the original order. Desktop (lg+): matches on the
           left, team finder / search / tournaments / community on the right. */}
       <div className="page-container space-y-6 py-4 lg:py-6">
@@ -234,9 +243,9 @@ export default function SimpleHome({ matches = [], loading = false, tournaments 
                 ? summary.join(" · ")
                 : "Clubs, schools and colleges score their matches here, ball by ball."}
           </p>
-          <Link to={user ? "/organization" : "/register"} className="ui-button ui-button--primary ui-button--block mt-4">
-            <span className="ui-button__label">{user ? "Open My club" : "Score your match free"}</span>
-          </Link>
+          <Button asChild size="lg" className="mt-4 w-full lg:w-auto">
+            <Link to={user ? "/organization" : "/register"}>{user ? "Open My club" : "Score your match free"}</Link>
+          </Button>
         </section>
 
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start wide:grid-cols-[minmax(0,1fr)_400px]">
@@ -253,25 +262,29 @@ export default function SimpleHome({ matches = [], loading = false, tournaments 
 
         {next.length > 0 ? (
           <Section id="home-next" title="Coming up" more={moreLink("/live", "All matches")}>
-            <ul className="ui-card divide-y divide-[var(--ui-divider)] !py-0">
+            <Card className="gap-0 py-0 sm:py-0">
+            <ul className="divide-y divide-ui-divider">
               {next.slice(0, SHOWN).map((match) => (
                 <NextRow key={match._id} match={match} />
               ))}
             </ul>
+            </Card>
           </Section>
         ) : null}
 
         {results.length > 0 ? (
           <Section id="home-results" title="Latest results" more={moreLink("/live", "All results")}>
-            <ul className="ui-card divide-y divide-[var(--ui-divider)] !py-0">
+            <Card className="gap-0 py-0 sm:py-0">
+            <ul className="divide-y divide-ui-divider">
               {results.slice(0, SHOWN).map((match) => (
                 <ResultRow key={match._id} match={match} />
               ))}
             </ul>
+            </Card>
           </Section>
         ) : null}
 
-        {!loading && matches.length === 0 ? <p className="ui-card text-base">No matches yet. Be the first club to score one.</p> : null}
+        {!loading && matches.length === 0 ? <Card><p className="text-base">No matches yet. Be the first club to score one.</p></Card> : null}
         </div>
 
         <aside className="min-w-0 space-y-6" aria-label="Find teams and tournaments">
@@ -282,7 +295,7 @@ export default function SimpleHome({ matches = [], loading = false, tournaments 
               <li key={tile.value}>
                 <Link
                   to={`/teams?orgType=${tile.value}`}
-                  className="flex min-h-[64px] items-center gap-2 rounded-2xl border border-[var(--ui-border)] bg-[var(--ui-surface)] px-3 text-base font-semibold text-[var(--ui-text)]"
+                  className="flex min-h-16 items-center gap-2 rounded-ui border border-ui-divider bg-ui-surface px-3 text-base font-semibold text-ui-text shadow-sm outline-none transition-colors hover:border-ui-border hover:bg-ui-divider/40 focus-visible:ring-2 focus-visible:ring-ui-focus focus-visible:ring-offset-2 focus-visible:ring-offset-ui-bg"
                 >
                   <span aria-hidden="true" className="text-xl">
                     {tile.icon}
@@ -298,16 +311,18 @@ export default function SimpleHome({ matches = [], loading = false, tournaments 
 
         {tournaments.length > 0 ? (
           <Section id="home-tournaments" title="Tournaments" more={moreLink("/tournaments", "All tournaments")}>
-            <ul className="ui-card divide-y divide-[var(--ui-divider)] !py-0">
+            <Card className="gap-0 py-0 sm:py-0">
+            <ul className="divide-y divide-ui-divider">
               {tournaments.slice(0, 5).map((t) => (
                 <li key={t._id}>
-                  <Link to={`/series/${t.slug || t._id}`} className="flex min-h-[56px] items-center justify-between gap-3 text-base font-semibold text-[var(--ui-text)]">
+                  <Link to={`/series/${t.slug || t._id}`} className={`flex min-h-14 items-center justify-between gap-3 text-base font-semibold text-ui-text ${ROW_LINK}`}>
                     <span className="min-w-0 truncate">{t.name}</span>
-                    <span aria-hidden="true" className="text-xl text-[var(--ui-text-muted)]">›</span>
+                    <span aria-hidden="true" className="text-xl text-ui-muted">›</span>
                   </Link>
                 </li>
               ))}
             </ul>
+            </Card>
           </Section>
         ) : null}
 

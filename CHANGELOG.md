@@ -10,6 +10,7 @@ Groups: **Added** (new), **Changed** (behaviour changed), **Fixed** (bug), **Sec
 ## [Unreleased]
 
 ### Changed
+- More pages on the shared UI kit: header and More sheet, Home, the match score header and tabs, team and club pages, the Players filters, and the club dashboard forms, pickers and dialogs (scorer picker, report / deletion request). 44px buttons with focus rings everywhere, native selects with the kit look (new `NativeSelect`), desktop two-column team and club pages; same text and behaviour (feat/ui-kit-pages)
 - Desktop and tablet layouts: one page container and breakpoints (phone, tablet 640, desktop 1024, wide 1440). Home and Matches use two columns on desktop instead of a stretched phone column, filters wrap in a side column, match tabs keep match info beside long tables on wide screens, the org dashboard and Admin content get sensible widths, and the match page Back button is history-aware (feat/responsive-all-devices)
 
 ### Added
