@@ -296,24 +296,22 @@ export default function OrgTeams({ orgId, access, onChanged }) {
                         </Link>
                         {canManageTeams && (
                           <>
-                            <button
+                            <Button variant="outline" size="sm"
                               type="button"
                               disabled={busy}
                               onClick={() => toggleVisibility(team)}
-                              className="rounded-lg border border-cric-border bg-cric-bg px-3 py-2 text-[10px] font-black uppercase tracking-widest text-cric-muted hover:text-cric-text disabled:opacity-60"
                             >
                               {team.isPublic === false ? "Make public" : "Hide"}
-                            </button>
-                            <button
+                            </Button>
+                            <Button variant="outline" size="sm"
                               type="button"
                               onClick={() => {
                                 setEditingId(team._id);
                                 setCreating(false);
                               }}
-                              className="rounded-lg border border-cric-border bg-cric-bg px-3 py-2 text-[10px] font-black uppercase tracking-widest text-cric-muted hover:text-cric-text"
                             >
                               Edit
-                            </button>
+                            </Button>
                             <RequestDeletionButton
                               orgId={orgId}
                               targetType="team"

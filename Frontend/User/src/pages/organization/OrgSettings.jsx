@@ -330,14 +330,13 @@ export default function OrgSettings({ org, access, onSaved }) {
                 : "Only owners and admins can change these."}
             </p>
           </div>
-          <button
+          <Button variant="outline" size="sm"
             type="button"
             onClick={addSocial}
             disabled={!editable || busy}
-            className="rounded-lg border border-cric-border bg-cric-bg px-4 py-2 text-[10px] font-black uppercase tracking-widest text-cric-muted disabled:opacity-50"
           >
             + Add link
-          </button>
+          </Button>
         </div>
 
         <fieldset disabled={!editable || busy} className="mt-4 space-y-3">

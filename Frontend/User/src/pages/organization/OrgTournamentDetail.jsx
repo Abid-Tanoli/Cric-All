@@ -35,7 +35,7 @@ import { TeamPicker, TournamentForm } from "./CompetitionForms";
 import FixtureWizard from "./FixtureWizard";
 import { seriesStateFromFixtures } from "../../lib/fixtureWizard";
 import { MatchSetup } from "./OrgMatches";
-import { Banner, Field, Stat, card, cardSubtle, eyebrow, primaryButton, secondaryButton, sectionTitle } from "./orgStyles";
+import { Banner, Field, Stat, card, cardSubtle, eyebrow, sectionTitle } from "./orgStyles";
 import { Button, Card, Input, NativeSelect, Textarea } from "@shared/ui/shadcn";
 
 const TABS = [
@@ -151,21 +151,18 @@ export default function OrgTournamentDetail({ orgId, tournamentId, access, ownTe
         </div>
         <div className="mt-4 flex gap-2 overflow-x-auto pb-1">
           {TABS.map(([id, label]) => (
-            <button
+            <Button
               key={id}
-              type="button"
+              size="sm"
+              variant={tab === id ? "default" : "outline"}
+              aria-pressed={tab === id}
               onClick={() => {
                 setTab(id);
                 setErr("");
               }}
-              className={`shrink-0 rounded-lg px-4 py-2 text-[10px] font-black uppercase tracking-widest transition ${
-                tab === id
-                  ? "bg-cric-accent text-white"
-                  : "border border-cric-border bg-cric-bg text-cric-muted hover:text-cric-text"
-              }`}
             >
               {label}
-            </button>
+            </Button>
           ))}
         </div>
       </Card>
@@ -395,15 +392,17 @@ function OverviewTab({ orgId, detail, canManage, availableTeams, onSaved, onErro
         {canManage ? (
           <div className="mt-4 flex flex-wrap gap-2">
             {["upcoming", "live", "completed"].map((status) => (
-              <button
+              <Button
                 key={status}
-                type="button"
+                variant={detail.status === status ? "default" : "outline"}
+                aria-pressed={detail.status === status}
                 onClick={() => setStatus(status)}
                 disabled={busy || detail.status === status}
-                className={detail.status === status ? primaryButton : secondaryButton}
+                // The current status is disabled but still reads as the selected one.
+                className={detail.status === status ? "capitalize disabled:bg-ui-primary disabled:text-ui-on-primary" : "capitalize"}
               >
                 {status}
-              </button>
+              </Button>
             ))}
           </div>
         ) : (

@@ -228,14 +228,13 @@ export default function CreateOrganization() {
                 <p className="text-sm font-black text-amber-800">
                   {created.failure || "Default team was not created"}
                 </p>
-                <button
+                <Button size="sm" className="mt-3"
                   type="button"
                   onClick={retryTeam}
                   disabled={retryBusy}
-                  className="mt-3 rounded-lg bg-cric-accent px-5 py-2 text-[10px] font-black uppercase tracking-widest text-white disabled:opacity-60"
                 >
                   {retryBusy ? "Creating…" : "Create team now"}
-                </button>
+                </Button>
                 {retryError ? <p className="mt-2 text-xs font-bold text-red-600">{retryError}</p> : null}
               </div>
             )}
@@ -425,13 +424,12 @@ export default function CreateOrganization() {
                   onChange={(e) => setSocial(index, 1, e.target.value)}
                   placeholder="https://instagram.com/yourclub"
                 />
-                <button
+                <Button variant="outline" size="sm" className="text-ui-danger hover:text-ui-danger"
                   type="button"
                   onClick={() => setForm((f) => ({ ...f, socialLinks: f.socialLinks.filter((_, i) => i !== index) }))}
-                  className="rounded-lg border border-red-300 bg-white px-5 py-2 text-[10px] font-black uppercase tracking-widest text-red-600 hover:bg-red-50"
                 >
                   Remove
-                </button>
+                </Button>
               </div>
             ))}
           </div>
@@ -440,13 +438,12 @@ export default function CreateOrganization() {
               {socialLinksError}
             </p>
           ) : null}
-          <button
+          <Button variant="outline" size="sm" className="mt-4"
             type="button"
             onClick={() => setForm((f) => ({ ...f, socialLinks: [...f.socialLinks, ["", ""]] }))}
-            className="mt-4 rounded-lg border border-cric-border bg-cric-bg px-4 py-2 text-[10px] font-black uppercase tracking-widest text-cric-muted"
           >
             + Add another link
-          </button>
+          </Button>
         </Card>
 
         <div className="flex flex-wrap items-center justify-between gap-3">

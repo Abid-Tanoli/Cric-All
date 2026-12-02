@@ -61,20 +61,16 @@ export function TeamPicker({ teams = [], selected = [], onToggle, disabled = fal
       {teams.map((team) => {
         const active = selectedIds.has(idOf(team));
         return (
-          <button
+          <Button
             key={idOf(team)}
-            type="button"
+            size="sm"
+            variant={active ? "default" : "outline"}
             onClick={() => onToggle?.(idOf(team))}
             disabled={disabled}
             aria-pressed={active}
-            className={`rounded-lg border px-3 py-2 text-[10px] font-black uppercase tracking-widest transition disabled:opacity-60 ${
-              active
-                ? "border-cric-accent bg-cric-accent text-white"
-                : "border-cric-border bg-cric-bg text-cric-muted hover:border-cric-accent/60 hover:text-cric-text"
-            }`}
           >
             {teamName(team)}
-          </button>
+          </Button>
         );
       })}
     </div>

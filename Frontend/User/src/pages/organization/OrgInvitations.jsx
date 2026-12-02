@@ -155,19 +155,16 @@ export default function OrgInvitations({ orgId, access }) {
           <Field label="Roles they will get" hint={roles.map(rolePickerLabel).join(", ")}>
             <div className="flex flex-wrap gap-2">
               {grantable.map((role) => (
-                <button
+                <Button
                   key={role}
-                  type="button"
+                  size="sm"
+                  variant={roles.includes(role) ? "default" : "outline"}
+                  aria-pressed={roles.includes(role)}
                   onClick={() => setRoles((prev) => (prev.includes(role) ? prev.filter((r) => r !== role) : [...prev, role]))}
                   title={ORG_ROLE_DESCRIPTIONS[role]}
-                  className={`rounded-lg border px-3 py-2 text-[10px] font-black uppercase tracking-widest transition ${
-                    roles.includes(role)
-                      ? "border-cric-accent bg-cric-accent text-white"
-                      : "border-cric-border bg-cric-bg text-cric-muted hover:text-cric-text"
-                  }`}
                 >
                   {rolePickerLabel(role)}
-                </button>
+                </Button>
               ))}
             </div>
           </Field>
@@ -185,18 +182,16 @@ export default function OrgInvitations({ orgId, access }) {
           <h2 className={sectionTitle}>Invitations</h2>
           <div className="flex flex-wrap gap-1">
             {STATUSES.map((value) => (
-              <button
+              <Button
                 key={value}
-                type="button"
+                size="sm"
+                variant={status === value ? "default" : "outline"}
+                aria-pressed={status === value}
                 onClick={() => setStatus(value)}
-                className={`rounded-lg border px-3 py-2 text-[10px] font-black uppercase tracking-widest transition ${
-                  status === value
-                    ? "border-cric-accent bg-cric-accent text-white"
-                    : "border-cric-border bg-cric-bg text-cric-muted hover:text-cric-text"
-                }`}
+                className="capitalize"
               >
                 {value}
-              </button>
+              </Button>
             ))}
           </div>
         </div>
