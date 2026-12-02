@@ -81,7 +81,7 @@ function renderTeam(profileTeam) {
 
 async function openSquadTab() {
   await screen.findByText("Crescent XI");
-  fireEvent.click(screen.getByRole("button", { name: "Squad" }));
+  fireEvent.click(screen.getByRole("tab", { name: "Squad" }));
 }
 
 beforeEach(() => {

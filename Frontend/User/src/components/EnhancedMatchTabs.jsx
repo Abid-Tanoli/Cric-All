@@ -125,13 +125,13 @@ const EnhancedMatchTabs = ({ match, matchId }) => {
         <div className="page-container flex items-center gap-1">
           <TabsList className="min-w-0 flex-1 gap-1 rounded-none bg-transparent p-0">
             {visiblePrimaryTabs.map((tab) => (
-              <TabsTrigger key={tab.id} value={tab.id} className={TAB_CLASS}>
+              <TabsTrigger key={tab.id} value={tab.id} onClick={() => setActiveTab(tab.id)} className={TAB_CLASS}>
                 {tab.label}
               </TabsTrigger>
             ))}
             {/* Desktop: every tab in one row. Phones open the rest from More. */}
             {visibleMoreTabs.map((tab) => (
-              <TabsTrigger key={tab.id} value={tab.id} className={cn(TAB_CLASS, "hidden lg:inline-flex")}>
+              <TabsTrigger key={tab.id} value={tab.id} onClick={() => setActiveTab(tab.id)} className={cn(TAB_CLASS, "hidden lg:inline-flex")}>
                 {tab.label}
               </TabsTrigger>
             ))}
