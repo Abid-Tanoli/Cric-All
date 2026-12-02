@@ -6,8 +6,8 @@ import { resendVerification } from "../pages/auth/auth";
 import { featureFlags } from "../config/features";
 import { useBrowseSections } from "./siteSections";
 import BrandMark from "@shared/branding/BrandMark";
-import Sheet from "@shared/ui/Sheet.jsx";
 import { useCloseOnBack } from "@shared/navigation/backNavigation";
+import { Button, Dialog, DialogContent, DialogHeader, DialogTitle, cn } from "@shared/ui/shadcn";
 
 function MoreIcon() {
   return (
@@ -17,6 +17,22 @@ function MoreIcon() {
       <rect x="3.5" y="13.5" width="7" height="7" rx="1.5" />
       <rect x="13.5" y="13.5" width="7" height="7" rx="1.5" />
     </svg>
+  );
+}
+
+/** One header link on the kit: filled when it is the current page, quiet otherwise. */
+function NavLink({ to, active, className, children, ...props }) {
+  return (
+    <Button
+      asChild
+      size="sm"
+      variant={active ? "default" : "ghost"}
+      className={cn(!active && "text-ui-muted hover:text-ui-text", className)}
+    >
+      <Link to={to} aria-current={active ? "page" : undefined} {...props}>
+        {children}
+      </Link>
+    </Button>
   );
 }
 
@@ -91,320 +107,248 @@ export default function Header({ user, hasOrg, onShowLogin, onShowRegister, onLo
     }
   };
 
+  // Full-width links in the legacy drawer (VITE_SIMPLE_UI=false).
+  const drawerLink = (active) => (active ? "default" : "outline");
+
   return (
-    <header className="pwa-safe-top bg-cric-card border-b border-cric-border sticky top-0 z-50 shadow-xl">
+    <header className="pwa-safe-top bg-ui-surface border-b border-ui-divider sticky top-0 z-50 shadow-sm">
       {needsVerification && (
-        <div className="bg-cric-accent/15 border-b border-cric-accent/40 px-4 py-2 flex flex-wrap items-center justify-center gap-3 text-center">
-          <p className="text-[10px] font-black uppercase tracking-widest text-cric-text">
+        <div className="bg-ui-primary/10 border-b border-ui-primary/30 px-4 py-2 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-center">
+          <p className="text-sm font-semibold text-ui-text">
             Verify your email to continue
           </p>
-          <button
-            type="button"
+          <Button
+            size="sm"
             onClick={() => navigate(`/verify-email${user?.email ? `?email=${encodeURIComponent(user.email)}` : ''}`)}
-            className="rounded-lg bg-cric-accent px-3 py-1.5 text-[10px] font-black uppercase tracking-widest text-white hover:bg-orange-600 transition-colors"
           >
             Verify email
-          </button>
-          <button
-            type="button"
-            onClick={handleResend}
-            className="rounded-lg bg-cric-bg px-3 py-1.5 text-[10px] font-black uppercase tracking-widest text-cric-muted hover:text-cric-text transition-colors"
-          >
+          </Button>
+          <Button size="sm" variant="outline" onClick={handleResend}>
             Resend code
-          </button>
-          {resendState && <span className="text-[10px] font-bold text-cric-muted">{resendState}</span>}
+          </Button>
+          {resendState && <span role="status" className="text-sm text-ui-muted">{resendState}</span>}
         </div>
       )}
-      <div className="max-w-7xl mx-auto px-4 py-4 flex flex-wrap justify-between items-center gap-3">
+      <div className="page-container py-2 lg:py-3 flex flex-wrap justify-between items-center gap-x-3 gap-y-2">
         <div className="flex items-center gap-5 min-w-0">
-          <Link to="/" className="inline-flex items-center gap-2 text-2xl font-black font-raj italic text-cric-text tracking-tighter" onClick={closeMobile}>
+          <Link
+            to="/"
+            className="inline-flex min-h-11 items-center gap-2 rounded-ui text-2xl font-black font-raj italic text-ui-text tracking-tighter outline-none focus-visible:ring-2 focus-visible:ring-ui-focus focus-visible:ring-offset-2 focus-visible:ring-offset-ui-bg"
+            onClick={closeMobile}
+          >
             <BrandMark size={30} chip />
             <span>CricAll<span className="text-cric-accent">.</span></span>
           </Link>
         </div>
 
         {/* Desktop nav links */}
-        <nav className="hidden lg:flex items-center gap-1 overflow-x-auto no-scrollbar">
+        <nav aria-label="Main" className="hidden lg:flex min-w-0 flex-1 items-center gap-1 overflow-x-auto no-scrollbar">
           {navItems.map(item => (
-            <Link
-              key={item.name}
-              to={item.path}
-              className={`shrink-0 text-[10px] font-black uppercase tracking-widest transition-all ${
-                location.pathname === item.path
-                  ? "text-white bg-cric-accent shadow-md"
-                  : "text-cric-muted hover:text-cric-text hover:bg-black/5 dark:hover:bg-white/5"
-              } px-4 py-2 rounded-lg min-h-[44px] flex items-center`}
-            >
+            <NavLink key={item.name} to={item.path} active={location.pathname === item.path}>
               {item.name}
-            </Link>
+            </NavLink>
           ))}
         </nav>
 
-        <div className="flex items-center gap-2 sm:gap-4">
+        <div className="flex items-center gap-2">
           {/* Install entry point: hidden unless the browser can install the app. */}
           <InstallAppButton variant="nav" className="hidden lg:inline-flex" />
           <ThemeToggle />
           {user ? (
-            <div className={`${accountArea} items-center gap-4`}>
+            <div className={`${accountArea} items-center gap-1`}>
               {isHandler && (
-                <Link
-                  to="/dashboard"
-                  className={`shrink-0 text-[10px] font-black uppercase tracking-widest transition-all px-4 py-2 rounded-lg min-h-[44px] flex items-center ${
-                    isDashboardActive
-                      ? "text-white bg-cric-accent shadow-md"
-                      : "text-cric-muted hover:text-cric-text hover:bg-black/5 dark:hover:bg-white/5"
-                  }`}
-                >
+                <NavLink to="/dashboard" active={isDashboardActive}>
                   My Dashboard
-                </Link>
+                </NavLink>
               )}
-              <Link
-                to="/my-players"
-                className={`shrink-0 text-[10px] font-black uppercase tracking-widest transition-all px-4 py-2 rounded-lg min-h-[44px] flex items-center ${
-                  isMyPlayersActive
-                    ? "text-white bg-cric-accent shadow-md"
-                    : "text-cric-muted hover:text-cric-text hover:bg-black/5 dark:hover:bg-white/5"
-                }`}
-              >
+              <NavLink to="/my-players" active={isMyPlayersActive}>
                 My Players
-              </Link>
-              <Link
-                to={orgLink.to}
-                className={`shrink-0 text-[10px] font-black uppercase tracking-widest transition-all px-4 py-2 rounded-lg min-h-[44px] flex items-center ${
-                  isOrgActive
-                    ? "text-white bg-cric-accent shadow-md"
-                    : "text-cric-muted hover:text-cric-text hover:bg-black/5 dark:hover:bg-white/5"
-                }`}
-              >
+              </NavLink>
+              <NavLink to={orgLink.to} active={isOrgActive}>
                 {orgLink.label}
-              </Link>
-              <div className="text-right">
-                <div className="text-xs font-black text-cric-text uppercase tracking-tight">{user.name}</div>
-                <div className="text-[9px] text-cric-muted font-bold uppercase tracking-widest">{user.role || 'user'}</div>
+              </NavLink>
+              <div className="max-w-[10rem] px-2 text-right">
+                <div className="truncate text-sm font-semibold text-ui-text">{user.name}</div>
+                <div className="text-xs text-ui-muted capitalize">{user.role || 'user'}</div>
               </div>
-              <Link
-                to="/account"
-                onClick={closeMobile}
-                className={`shrink-0 text-[10px] font-black uppercase tracking-widest transition-all px-4 py-2 rounded-lg min-h-[44px] flex items-center ${
-                  isAccountActive
-                    ? "text-white bg-cric-accent shadow-md"
-                    : "text-cric-muted hover:text-cric-text hover:bg-black/5 dark:hover:bg-white/5"
-                }`}
-              >
+              <NavLink to="/account" active={isAccountActive} onClick={closeMobile}>
                 Account
-              </Link>
-              <button
-                onClick={onLogout}
-                className="px-4 py-2 bg-cric-accent hover:bg-orange-600 text-white text-[10px] font-black uppercase tracking-widest rounded-lg transition-all shadow-lg min-h-[44px]"
-              >Logout</button>
+              </NavLink>
+              <Button size="sm" onClick={onLogout}>Logout</Button>
             </div>
           ) : (
-            <div className={`${accountArea} items-center gap-3`}>
-              <button
-                onClick={openLogin}
-                className="text-cric-muted hover:text-cric-text text-[10px] font-black uppercase tracking-widest px-4 py-2 transition-colors min-h-[44px]"
-              >Login</button>
-              <button
-                onClick={openRegister}
-                className="px-6 py-2.5 bg-cric-accent hover:bg-orange-600 text-white text-[10px] font-black uppercase tracking-widest rounded-xl shadow-lg transition-all active:scale-95 min-h-[44px]"
-              >Join Now</button>
+            <div className={`${accountArea} items-center gap-2`}>
+              <Button size="sm" variant="ghost" onClick={openLogin}>Login</Button>
+              <Button size="sm" onClick={openRegister}>Join Now</Button>
             </div>
           )}
 
           {simple ? (
-            <button
-              type="button"
+            <Button
+              variant="outline"
               onClick={() => setMoreOpen(true)}
               aria-haspopup="dialog"
               aria-expanded={moreOpen}
-              className="lg:hidden inline-flex min-h-[48px] items-center gap-2 rounded-xl border border-[var(--ui-border)] px-3 text-base font-semibold text-[var(--ui-text)]"
+              className="lg:hidden min-h-12 px-3 [&_svg]:size-6"
             >
               <MoreIcon />
               More
-            </button>
+            </Button>
           ) : (
           /* Mobile hamburger */
-          <button
+          <Button
+            variant="ghost"
+            size="icon"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden text-cric-muted hover:text-cric-accent p-2 min-h-[44px] min-w-[44px] flex items-center justify-center"
+            className="lg:hidden text-ui-muted hover:text-ui-text [&_svg]:size-6"
             aria-label="Toggle menu"
+            aria-expanded={mobileMenuOpen}
           >
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               {mobileMenuOpen ? (
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
               ) : (
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
               )}
             </svg>
-          </button>
+          </Button>
           )}
         </div>
       </div>
 
       {simple ? (
-        <Sheet open={moreOpen} onClose={closeMore} title="More">
-          <nav aria-label="More sections">
-            <ul className="divide-y divide-[var(--ui-divider)]">
-              {browse.map((item) => (
-                <li key={item.name}>
-                  <Link
-                    to={item.path}
-                    onClick={closeMore}
-                    aria-current={location.pathname === item.path ? "page" : undefined}
-                    className="flex min-h-[56px] items-center justify-between gap-3 text-lg font-semibold text-[var(--ui-text)]"
+        <Dialog open={moreOpen} onOpenChange={setMoreOpen}>
+          {/* Bottom sheet on phones, centred from 640px; the Close button below
+              replaces the corner X so there is one Close, not two. */}
+          <DialogContent showClose={false} aria-describedby={undefined}>
+            <DialogHeader className="pr-0">
+              <DialogTitle>More</DialogTitle>
+            </DialogHeader>
+            <nav aria-label="More sections">
+              <ul className="divide-y divide-ui-divider">
+                {browse.map((item) => (
+                  <li key={item.name}>
+                    <Link
+                      to={item.path}
+                      onClick={closeMore}
+                      aria-current={location.pathname === item.path ? "page" : undefined}
+                      className="flex min-h-14 items-center justify-between gap-3 rounded-md px-1 text-lg font-semibold text-ui-text outline-none hover:bg-ui-divider/40 focus-visible:ring-2 focus-visible:ring-ui-focus"
+                    >
+                      {item.name}
+                      <span aria-hidden="true" className="text-xl text-ui-muted">›</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <div className="grid gap-3">
+              {user ? (
+                <>
+                  <p className="text-base text-ui-muted">
+                    Signed in as <strong className="text-ui-text">{user.name}</strong>
+                  </p>
+                  <Button asChild variant="outline" size="lg" className="w-full">
+                    <Link to="/my-players" onClick={closeMore}>My players</Link>
+                  </Button>
+                  <Button asChild variant="outline" size="lg" className="w-full">
+                    <Link to="/account" onClick={closeMore}>Account</Link>
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="lg"
+                    className="w-full"
+                    onClick={() => {
+                      closeMore();
+                      onLogout?.();
+                    }}
                   >
-                    {item.name}
-                    <span aria-hidden="true" className="text-xl text-[var(--ui-text-muted)]">›</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-          <div className="mt-4 grid gap-3">
-            {user ? (
-              <>
-                <p className="text-base text-[var(--ui-text-muted)]">
-                  Signed in as <strong className="text-[var(--ui-text)]">{user.name}</strong>
-                </p>
-                <Link to="/my-players" onClick={closeMore} className="ui-button ui-button--secondary ui-button--block">
-                  <span className="ui-button__label">My players</span>
-                </Link>
-                <Link to="/account" onClick={closeMore} className="ui-button ui-button--secondary ui-button--block">
-                  <span className="ui-button__label">Account</span>
-                </Link>
-                <button
-                  type="button"
-                  onClick={() => {
-                    closeMore();
-                    onLogout?.();
-                  }}
-                  className="ui-button ui-button--secondary ui-button--block"
-                >
-                  <span className="ui-button__label">Log out</span>
-                </button>
-              </>
-            ) : (
-              <div className="grid grid-cols-2 gap-3">
-                <button
-                  type="button"
-                  onClick={() => {
-                    closeMore();
-                    openLogin();
-                  }}
-                  className="ui-button ui-button--secondary"
-                >
-                  <span className="ui-button__label">Log in</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    closeMore();
-                    openRegister();
-                  }}
-                  className="ui-button ui-button--primary"
-                >
-                  <span className="ui-button__label">Join</span>
-                </button>
-              </div>
-            )}
-            <InstallAppButton variant="menu" />
-            <button type="button" onClick={closeMore} className="ui-button ui-button--secondary ui-button--block">
-              <span className="ui-button__label">Close</span>
-            </button>
-          </div>
-        </Sheet>
+                    Log out
+                  </Button>
+                </>
+              ) : (
+                <div className="grid grid-cols-2 gap-3">
+                  <Button
+                    variant="outline"
+                    size="lg"
+                    onClick={() => {
+                      closeMore();
+                      openLogin();
+                    }}
+                  >
+                    Log in
+                  </Button>
+                  <Button
+                    size="lg"
+                    onClick={() => {
+                      closeMore();
+                      openRegister();
+                    }}
+                  >
+                    Join
+                  </Button>
+                </div>
+              )}
+              <InstallAppButton variant="menu" />
+              <Button variant="secondary" size="lg" className="w-full" onClick={closeMore}>
+                Close
+              </Button>
+            </div>
+          </DialogContent>
+        </Dialog>
       ) : null}
 
       {/* Mobile drawer */}
       {!simple && mobileMenuOpen && (
         <>
-          <div className="fixed inset-0 bg-black/30 z-40 lg:hidden" onClick={closeMobile} />
-          <div className="pwa-drawer lg:hidden fixed left-0 right-0 z-50 bg-cric-card border-b border-cric-border shadow-xl overflow-y-auto">
+          <div className="fixed inset-0 bg-ui-overlay z-40 lg:hidden" onClick={closeMobile} />
+          <div className="pwa-drawer lg:hidden fixed left-0 right-0 z-50 bg-ui-surface border-b border-ui-divider shadow-xl overflow-y-auto">
             <nav className="flex flex-col p-4 gap-1">
               {navItems.map(item => (
-                <Link
+                <NavLink
                   key={item.name}
                   to={item.path}
+                  active={location.pathname === item.path}
                   onClick={closeMobile}
-                  className={`text-sm font-black uppercase tracking-widest transition-all px-4 py-3 rounded-lg min-h-[44px] flex items-center ${
-                    location.pathname === item.path
-                      ? "text-white bg-cric-accent shadow-md"
-                      : "text-cric-muted hover:text-cric-text hover:bg-black/5 dark:hover:bg-white/5"
-                  }`}
+                  className="justify-start"
                 >
                   {item.name}
-                </Link>
+                </NavLink>
               ))}
             </nav>
-            <div className="border-t border-cric-border p-4">
+            <div className="border-t border-ui-divider p-4">
               <InstallAppButton variant="menu" />
               {user ? (
                 <div className="space-y-3">
                   <div className="text-center">
-                    <div className="text-sm font-black text-cric-text">{user.name}</div>
-                    <div className="text-[10px] text-cric-muted font-bold uppercase tracking-widest">{user.role || 'user'}</div>
+                    <div className="text-sm font-semibold text-ui-text">{user.name}</div>
+                    <div className="text-xs text-ui-muted capitalize">{user.role || 'user'}</div>
                   </div>
                   {isHandler && (
-                    <Link
-                      to="/dashboard"
-                      onClick={closeMobile}
-                      className={`w-full block text-center px-4 py-3 text-xs font-black uppercase tracking-widest rounded-xl transition-all min-h-[44px] ${
-                        isDashboardActive
-                          ? "bg-cric-accent text-white"
-                          : "border border-cric-border text-cric-muted hover:text-cric-text"
-                      }`}
-                    >
-                      My Dashboard
-                    </Link>
+                    <Button asChild variant={drawerLink(isDashboardActive)} className="w-full">
+                      <Link to="/dashboard" onClick={closeMobile}>My Dashboard</Link>
+                    </Button>
                   )}
-                  <Link
-                    to="/my-players"
-                    onClick={closeMobile}
-                    className={`w-full block text-center px-4 py-3 text-xs font-black uppercase tracking-widest rounded-xl transition-all min-h-[44px] ${
-                      isMyPlayersActive
-                        ? "bg-cric-accent text-white"
-                        : "border border-cric-border text-cric-muted hover:text-cric-text"
-                    }`}
-                  >
-                    My Players
-                  </Link>
-                  <Link
-                    to="/account"
-                    onClick={closeMobile}
-                    className={`w-full block text-center px-4 py-3 text-xs font-black uppercase tracking-widest rounded-xl transition-all min-h-[44px] ${
-                      isAccountActive
-                        ? "bg-cric-accent text-white"
-                        : "border border-cric-border text-cric-muted hover:text-cric-text"
-                    }`}
-                  >
-                    Account
-                  </Link>
-                  <Link
-                    to={orgLink.to}
-                    onClick={closeMobile}
-                    className={`w-full block text-center px-4 py-3 text-xs font-black uppercase tracking-widest rounded-xl transition-all min-h-[44px] ${
-                      isOrgActive
-                        ? "bg-cric-accent text-white"
-                        : "border border-cric-border text-cric-muted hover:text-cric-text"
-                    }`}
-                  >
-                    {orgLink.label}
-                  </Link>
-                  <button
-                    onClick={() => { onLogout(); closeMobile(); }}
-                    className="w-full px-4 py-3 bg-cric-accent hover:bg-orange-600 text-white text-xs font-black uppercase tracking-widest rounded-xl transition-all min-h-[44px]"
-                  >Logout</button>
+                  <Button asChild variant={drawerLink(isMyPlayersActive)} className="w-full">
+                    <Link to="/my-players" onClick={closeMobile}>My Players</Link>
+                  </Button>
+                  <Button asChild variant={drawerLink(isAccountActive)} className="w-full">
+                    <Link to="/account" onClick={closeMobile}>Account</Link>
+                  </Button>
+                  <Button asChild variant={drawerLink(isOrgActive)} className="w-full">
+                    <Link to={orgLink.to} onClick={closeMobile}>{orgLink.label}</Link>
+                  </Button>
+                  <Button className="w-full" onClick={() => { onLogout(); closeMobile(); }}>
+                    Logout
+                  </Button>
                 </div>
               ) : (
                 <div className="flex gap-3">
-                  <button
-                    onClick={() => { openLogin(); closeMobile(); }}
-                    className="flex-1 px-4 py-3 border border-cric-border text-cric-muted hover:text-cric-text text-xs font-black uppercase tracking-widest rounded-xl transition-all min-h-[44px]"
-                  >Login</button>
-                  <button
-                    onClick={() => { openRegister(); closeMobile(); }}
-                    className="flex-1 px-4 py-3 bg-cric-accent hover:bg-orange-600 text-white text-xs font-black uppercase tracking-widest rounded-xl transition-all min-h-[44px]"
-                  >Join Now</button>
+                  <Button variant="outline" className="flex-1" onClick={() => { openLogin(); closeMobile(); }}>
+                    Login
+                  </Button>
+                  <Button className="flex-1" onClick={() => { openRegister(); closeMobile(); }}>
+                    Join Now
+                  </Button>
                 </div>
               )}
             </div>
