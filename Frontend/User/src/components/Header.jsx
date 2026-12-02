@@ -142,15 +142,17 @@ export default function Header({ user, hasOrg, onShowLogin, onShowRegister, onLo
         </div>
 
         {/* Desktop nav links */}
-        <nav aria-label="Main" className="hidden lg:flex min-w-0 flex-1 items-center gap-1 overflow-x-auto no-scrollbar">
+        {/* Wraps onto a second row (account links on the right) rather than hiding
+            links in a sideways scroll when a signed-in header is too wide. */}
+        <nav aria-label="Main" className="hidden lg:flex flex-wrap items-center gap-1">
           {navItems.map(item => (
-            <NavLink key={item.name} to={item.path} active={location.pathname === item.path}>
+            <NavLink key={item.name} to={item.path} active={location.pathname === item.path} className="px-2.5">
               {item.name}
             </NavLink>
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="ml-auto flex items-center gap-2">
           {/* Install entry point: hidden unless the browser can install the app. */}
           <InstallAppButton variant="nav" className="hidden lg:inline-flex" />
           <ThemeToggle />
