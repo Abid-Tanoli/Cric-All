@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { api } from "../services/api";
 import EnhancedMatchTabs from "../components/EnhancedMatchTabs";
 import ToastNotifications from "../components/ToastNotifications";
@@ -10,9 +10,11 @@ import { initSocket, joinMatchRoom, leaveMatchRoom } from "../services/socket";
 import AdSlot from "../components/ads/AdSlot";
 import SponsorStrip from "../components/SponsorStrip";
 import LoadingWithTimeout from "../components/LoadingWithTimeout";
+import { BackButton } from "@shared/ui/shadcn/back-button";
 
 const Match = () => {
   const { matchId } = useParams();
+  const navigate = useNavigate();
   const [match, setMatch] = useState(null);
   const [loading, setLoading] = useState(true);
   const [events, setEvents] = useState([]);
@@ -325,9 +327,8 @@ const Match = () => {
     <div className="min-h-screen bg-cric-bg overflow-x-hidden">
       <div className="border-b border-cric-border bg-cric-card">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-2 sm:px-6">
-          <Link to="/live" className="touch-target flex items-center gap-1.5 text-xs font-bold text-cric-muted hover:text-cric-accent shrink-0">
-            <span aria-hidden="true">←</span> Live
-          </Link>
+          {/* History-aware Back (falls back to Live when opened from a link). */}
+          <BackButton navigate={navigate} fallback="/live" label="Live" className="shrink-0 text-cric-muted" />
           <Link to="/" className="text-sm font-black font-raj text-cric-text truncate">CricAll</Link>
           <div className="flex items-center gap-2">
             <PDFReport match={match} label="PDF" />

@@ -27,6 +27,10 @@
   --color-ui-overlay: var(--ui-overlay);
   --color-ui-muted: var(--ui-text-muted);
   --radius-ui: var(--ui-radius);
+
+  /* Breakpoints: phone < 640 (no prefix), tablet 640-1023 (sm:, md:),
+     desktop >= 1024 (lg:), wide >= 1440 (wide:). sm/md/lg are Tailwind defaults. */
+  --breakpoint-wide: 90rem;
 }
 
 @keyframes slideDown {

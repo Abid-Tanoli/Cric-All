@@ -39,12 +39,15 @@ export default function Layout({ children }) {
             <Navbar onMenuClick={toggleSidebar} compact={isLiveScoring} />
           </div>
           <main className={`flex-1 overflow-y-auto overflow-x-hidden min-w-0 ${isLiveScoring ? "p-2 sm:p-3 xl:p-8" : "p-4 md:p-6 lg:p-8"}`}>
+            {/* Wide screens: content stops at ~1536px instead of stretching edge to edge. */}
+            <div className="mx-auto w-full min-w-0 max-w-[96rem]">
             {backFallback && !isLiveScoring ? (
               <div className="mb-3">
                 <BackButton navigate={navigate} fallback={backFallback} />
               </div>
             ) : null}
             {children}
+            </div>
           </main>
         </div>
       </div>

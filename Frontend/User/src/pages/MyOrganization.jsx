@@ -275,7 +275,7 @@ export default function MyOrganization() {
     const badge = active ? verificationBadge(active.verificationStatus) : null;
     return (
       <div className="min-h-screen bg-cric-bg px-4 py-6 text-cric-text">
-        <div className="mx-auto max-w-3xl space-y-4">
+        <div className="mx-auto max-w-3xl space-y-4 lg:max-w-5xl">
           {inboxRows}
           {err ? <Banner kind="error">{err}</Banner> : null}
           {loading ? (

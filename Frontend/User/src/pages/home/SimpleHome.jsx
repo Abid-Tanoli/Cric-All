@@ -220,7 +220,9 @@ export default function SimpleHome({ matches = [], loading = false, tournaments 
 
   return (
     <div className="min-h-screen bg-[var(--ui-bg)] text-[var(--ui-text)]">
-      <div className="mx-auto max-w-3xl space-y-6 px-4 py-4">
+      {/* Phone: one column in the original order. Desktop (lg+): matches on the
+          left, team finder / search / tournaments / community on the right. */}
+      <div className="page-container space-y-6 py-4 lg:py-6">
         <section aria-labelledby="home-hero" className="rounded-2xl bg-[#0a0e14] p-5 text-white">
           <h1 id="home-hero" className="text-2xl font-bold">
             Local cricket, live
@@ -237,9 +239,11 @@ export default function SimpleHome({ matches = [], loading = false, tournaments 
           </Link>
         </section>
 
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start wide:grid-cols-[minmax(0,1fr)_400px]">
+        <div className="min-w-0 space-y-6">
         {live.length > 0 ? (
           <Section id="home-live" title="Live now">
-            <ul className="space-y-3">
+            <ul className="grid gap-3 md:grid-cols-2">
               {live.map((match) => (
                 <LiveCard key={match._id} match={match} />
               ))}
@@ -268,9 +272,12 @@ export default function SimpleHome({ matches = [], loading = false, tournaments 
         ) : null}
 
         {!loading && matches.length === 0 ? <p className="ui-card text-base">No matches yet. Be the first club to score one.</p> : null}
+        </div>
+
+        <aside className="min-w-0 space-y-6" aria-label="Find teams and tournaments">
 
         <Section id="home-levels" title="Find your team">
-          <ul className="grid grid-cols-2 gap-3">
+          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-2">
             {LEVEL_TILES.map((tile) => (
               <li key={tile.value}>
                 <Link
@@ -304,10 +311,12 @@ export default function SimpleHome({ matches = [], loading = false, tournaments 
           </Section>
         ) : null}
 
+        <CommunityPreview />
+        </aside>
+        </div>
+
         {/* Ads stay below the fold and away from scoring (AdSlot decides). */}
         <AdSlot />
-
-        <CommunityPreview />
 
         <Section id="home-stories" title="Stories">
           <BlogGallery category="General" />

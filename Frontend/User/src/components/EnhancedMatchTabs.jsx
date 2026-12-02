@@ -218,6 +218,9 @@ const EnhancedMatchTabs = ({ match, matchId }) => {
           </div>
         )}
 
+        {effectiveTab !== "live" && (
+          <div className="grid gap-4 lg:gap-6 xl:grid-cols-[minmax(0,1fr)_320px]">
+          <div className="min-w-0">
         {effectiveTab === "scorecard" && (
           <ScorecardTab
             match={match}
@@ -262,6 +265,14 @@ const EnhancedMatchTabs = ({ match, matchId }) => {
         {effectiveTab === "stats" && <StatsTab match={match} players={players} />}
 
         {effectiveTab === "wagon" && <WagonWheelTab match={match} players={players} />}
+          </div>
+          {/* Desktop only: keeps the match context beside long tables. */}
+          <aside className="hidden min-w-0 space-y-4 xl:block" aria-label="Match details">
+            <div className="match-card"><MiniInfo match={match} /></div>
+            <div className="match-card"><ScoreBreakdown match={match} /></div>
+          </aside>
+          </div>
+        )}
       </div>
     </main>
   );

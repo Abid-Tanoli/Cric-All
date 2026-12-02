@@ -10,3 +10,13 @@
   font-size: var(--ui-font-size-small) !important;
 }
 [data-slot="card-title"], [data-slot="dialog-title"], [data-slot="sheet-title"] { font-size: var(--ui-font-size-title) !important; }
+
+/* ─── Page container (one per page) ───────────────────────────────────────────
+   Phone: full width with 16px gutters. Tablet: 24px. Desktop: 32px gutters and
+   at most 1280px wide. Wide screens (>= 1440px): up to 1408px, so the page uses
+   the width instead of floating in the middle. Pages add their own grid inside
+   (single column on phones, main + sidebar from lg). */
+.page-container { width: 100%; max-width: 80rem; margin-inline: auto; padding-inline: 1rem; }
+@media (min-width: 640px) { .page-container { padding-inline: 1.5rem; } }
+@media (min-width: 1024px) { .page-container { padding-inline: 2rem; } }
+@media (min-width: 1440px) { .page-container { max-width: 88rem; } }

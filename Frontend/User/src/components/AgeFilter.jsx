@@ -18,7 +18,7 @@ export function AgeChips({ ariaLabel = "Age" }) {
   };
 
   return (
-    <div role="group" aria-label={ariaLabel} className="col-span-full -mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
+    <div role="group" aria-label={ariaLabel} className="col-span-full -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 lg:mx-0 lg:flex-wrap lg:overflow-visible lg:px-0">
       {AGE_GROUPS.map((age) => {
         const pressed = age.value === current;
         return (
