@@ -56,7 +56,7 @@ export default React.memo(function ScoringMobileBar({ view = "score", onViewChan
             aria-pressed={view === item.id}
             className={`score-touch-btn rounded-lg py-2.5 text-[10px] font-black uppercase tracking-wider transition-all ${
               view === item.id
-                ? "bg-cric-accent text-white shadow-sm"
+                ? "bg-cric-accent text-cric-on-accent shadow-sm"
                 : "text-cric-muted hover:bg-cric-bg hover:text-cric-text"
             }`}
           >

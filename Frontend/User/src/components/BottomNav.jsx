@@ -99,10 +99,10 @@ export default function BottomNav({ user }) {
                 to={to}
                 aria-current={current ? "page" : undefined}
                 className={`flex min-h-[64px] flex-col items-center justify-center gap-0.5 px-0.5 text-[13px] tracking-tight ${
-                  current ? "font-bold text-[var(--ui-primary)]" : "font-semibold text-[var(--ui-text-muted)]"
+                  current ? "font-bold text-[var(--ui-accent)]" : "font-semibold text-[var(--ui-text-muted)]"
                 }`}
               >
-                <span aria-hidden="true" className={`mb-0.5 h-1 w-8 rounded-full ${current ? "bg-[var(--ui-primary)]" : "bg-transparent"}`} />
+                <span aria-hidden="true" className={`mb-0.5 h-1 w-8 rounded-full ${current ? "bg-[var(--ui-accent)]" : "bg-transparent"}`} />
                 <Icon />
                 <span className="max-w-full truncate leading-tight">{label}</span>
               </Link>

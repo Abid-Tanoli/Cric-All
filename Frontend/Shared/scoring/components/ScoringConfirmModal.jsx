@@ -3,7 +3,7 @@ export default function ScoringConfirmModal({ open, title, message, confirmLabel
 
   const buttonClass = variant === "danger"
     ? "bg-red-600 hover:bg-red-700 text-white"
-    : "bg-cric-accent hover:bg-orange-600 text-white";
+    : "bg-cric-accent hover:bg-orange-600 text-cric-on-accent";
 
   return (
     <div className="fixed inset-0 z-[9998] flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">

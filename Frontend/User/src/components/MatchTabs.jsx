@@ -72,7 +72,7 @@ export default function MatchTabs({ matchId, match }) {
   return (
     <div className="bg-cric-bg min-h-screen">
       {/* Match Header - Premium Style */}
-      <div className="bg-cric-accent text-white overflow-hidden">
+      <div className="bg-cric-accent text-cric-on-accent overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between text-[10px] font-bold uppercase tracking-widest text-blue-300/80">
           <div className="flex items-center gap-4">
             {match?.tournament ? (

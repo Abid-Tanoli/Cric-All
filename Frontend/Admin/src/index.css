@@ -1,5 +1,8 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap');
 @import "tailwindcss";
+/* Design tokens (route B, Tape Ball): docs/brand. Fonts are self-hosted and imported in main.jsx. */
+@import "tw-animate-css";
+@import "../../Shared/styles/shadcn-base.css";
+@import "../../Shared/styles/tokens.css";
 @import "../../Shared/styles/theme.css";
 @import "../../Shared/styles/ui-kit.css";
 

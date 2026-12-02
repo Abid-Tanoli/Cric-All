@@ -106,7 +106,7 @@ export default function InningsBreakScreen({
                         <button
                             type="button"
                             onClick={onStartNext}
-                            className="score-touch-btn mt-3 w-full rounded-xl bg-cric-accent px-4 py-4 text-sm font-black uppercase tracking-widest text-white shadow-lg transition-all hover:scale-[1.01]"
+                            className="score-touch-btn mt-3 w-full rounded-xl bg-cric-accent px-4 py-4 text-sm font-black uppercase tracking-widest text-cric-on-accent shadow-lg transition-all hover:scale-[1.01]"
                         >
                             Start Next Innings
                         </button>
@@ -133,7 +133,7 @@ export default function InningsBreakScreen({
                             aria-pressed={section === item.id}
                             className={`score-touch-btn shrink-0 rounded-full px-4 py-2.5 text-[10px] font-black uppercase tracking-wider transition-all ${
                                 section === item.id
-                                    ? 'bg-cric-accent text-white'
+                                    ? 'bg-cric-accent text-cric-on-accent'
                                     : 'border border-cric-border bg-cric-card text-cric-muted hover:text-cric-text'
                             }`}
                         >

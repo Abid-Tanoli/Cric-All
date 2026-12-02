@@ -4,7 +4,7 @@ import { useScoringAdapters } from "../../ScoringAdapters";
 const selectCls =
   "border border-cric-border rounded-xl px-4 py-3 bg-cric-bg text-cric-text focus:outline-none focus:ring-2 focus:ring-cric-accent w-full font-bold";
 const btnCls =
-  "bg-cric-accent hover:bg-[#e55a2b] text-white font-black text-xs uppercase tracking-widest rounded-xl px-4 py-2.5 disabled:opacity-50 transition-all";
+  "bg-cric-accent hover:bg-[#e55a2b] text-cric-on-accent font-black text-xs uppercase tracking-widest rounded-xl px-4 py-2.5 disabled:opacity-50 transition-all";
 
 /**
  * P4: award the player of the match on a finished fixture.

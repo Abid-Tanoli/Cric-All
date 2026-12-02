@@ -269,7 +269,7 @@ export default function Issues() {
                   Admin reply
                   <textarea value={reply} onChange={(event) => setReply(event.target.value)} maxLength={5000} rows={4} className={`${fieldClass} mt-1 w-full`} />
                 </label>
-                <button type="submit" disabled={busy || !reply.trim()} className="min-h-11 rounded-lg bg-cric-accent px-4 py-2 text-xs font-black uppercase tracking-widest text-white disabled:opacity-50">
+                <button type="submit" disabled={busy || !reply.trim()} className="min-h-11 rounded-lg bg-cric-accent px-4 py-2 text-xs font-black uppercase tracking-widest text-cric-on-accent disabled:opacity-50">
                   {busy ? "Saving…" : "Save reply"}
                 </button>
               </form>

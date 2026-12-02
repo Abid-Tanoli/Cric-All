@@ -90,8 +90,7 @@ export default function LiveMatchView() {
   return (
     <>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rajdhani:wght@500;600;700&display=swap');
-        .font-rajdhani { font-family: 'Rajdhani', sans-serif; }
+        .font-rajdhani { font-family: var(--font-score); }
         .font-inter { font-family: 'Inter', sans-serif; }
         .custom-scrollbar::-webkit-scrollbar { height: 4px; }
         .custom-scrollbar::-webkit-scrollbar-track { background: #0f172a; }

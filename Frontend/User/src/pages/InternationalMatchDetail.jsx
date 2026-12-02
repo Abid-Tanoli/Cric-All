@@ -245,7 +245,7 @@ export default function InternationalMatchDetail() {
         <section className="rounded-lg border border-cric-border bg-cric-card p-5 shadow-sm dark:border-slate-700 dark:bg-slate-900">
           <div className="mb-3 flex items-center justify-between gap-3">
             <p className="text-[11px] font-black uppercase tracking-widest text-cric-muted">Latest Ball</p>
-            {latestComment.over && <span className="rounded-full bg-cric-accent px-3 py-1 text-xs font-black text-white">{latestComment.over}</span>}
+            {latestComment.over && <span className="rounded-full bg-cric-accent px-3 py-1 text-xs font-black text-cric-on-accent">{latestComment.over}</span>}
           </div>
           <p className="text-base font-bold leading-7 text-cric-text dark:text-slate-200">{latestComment.text}</p>
         </section>
@@ -574,7 +574,7 @@ export default function InternationalMatchDetail() {
           <button
             type="button"
             onClick={fetchData}
-            className="rounded-lg bg-cric-accent px-4 py-2 text-xs font-black uppercase tracking-widest text-white shadow-sm transition hover:bg-cric-accent"
+            className="rounded-lg bg-cric-accent px-4 py-2 text-xs font-black uppercase tracking-widest text-cric-on-accent shadow-sm transition hover:bg-cric-accent"
           >
             Refresh
           </button>
@@ -608,7 +608,7 @@ export default function InternationalMatchDetail() {
                   onClick={() => setActiveTab(tab.id)}
                   className={`flex h-11 items-center gap-2 rounded-lg px-4 text-[11px] font-black uppercase tracking-widest transition-all ${
                     activeTab === tab.id
-                      ? 'bg-cric-accent text-white shadow-lg'
+                      ? 'bg-cric-accent text-cric-on-accent shadow-lg'
                       : 'border border-cric-border bg-cric-card text-cric-muted hover:text-cric-accent dark:border-slate-700 dark:bg-slate-900'
                   }`}
                   type="button"

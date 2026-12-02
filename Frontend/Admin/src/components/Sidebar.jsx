@@ -106,7 +106,7 @@ export default function Sidebar({ open, onClose }) {
                 className={({ isActive }) =>
                   `flex items-center gap-3 px-3 sm:px-4 py-2.5 sm:py-3 rounded-lg text-xs sm:text-sm font-bold transition-all duration-200 min-h-[44px] ${
                     isActive
-                      ? "bg-cric-accent text-white shadow-md shadow-cric-accent/20"
+                      ? "bg-cric-accent text-cric-on-accent shadow-md shadow-cric-accent/20"
                       : "text-cric-muted hover:bg-cric-bg hover:text-cric-text"
                   }`
                 }

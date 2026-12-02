@@ -1121,7 +1121,7 @@ function SquadsTab({ orgId, tournamentId, detail, squads, canFixture, onSaved, o
                   aria-pressed={active}
                   className={`flex items-center justify-between gap-2 rounded-lg border px-3 py-2 text-left transition disabled:opacity-60 ${
                     active
-                      ? "border-cric-accent bg-cric-accent text-white"
+                      ? "border-cric-accent bg-cric-accent text-cric-on-accent"
                       : "border-cric-border bg-cric-bg text-cric-text hover:border-cric-accent/60"
                   }`}
                 >

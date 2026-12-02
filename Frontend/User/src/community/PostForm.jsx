@@ -218,7 +218,7 @@ export default function PostForm({ mode = "create", initial = null, onCreated, o
               aria-pressed={kind === k}
               className={`min-h-[40px] rounded-lg border px-4 text-xs font-black uppercase tracking-widest transition ${
                 kind === k
-                  ? "border-cric-accent bg-cric-accent text-white"
+                  ? "border-cric-accent bg-cric-accent text-cric-on-accent"
                   : "border-cric-border bg-cric-bg text-cric-muted hover:text-cric-text"
               }`}
             >

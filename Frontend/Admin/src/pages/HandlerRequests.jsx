@@ -97,7 +97,7 @@ export default function HandlerRequests() {
               onClick={() => setFilter(f.value)}
               className={`rounded-lg border px-4 py-2 text-xs font-black uppercase tracking-widest transition-all ${
                 filter === f.value
-                  ? "border-cric-accent bg-cric-accent text-white"
+                  ? "border-cric-accent bg-cric-accent text-cric-on-accent"
                   : "border-cric-border bg-cric-card text-cric-muted hover:text-cric-text"
               }`}
             >

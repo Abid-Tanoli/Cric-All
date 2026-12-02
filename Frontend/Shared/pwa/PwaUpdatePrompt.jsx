@@ -52,7 +52,7 @@ export default function PwaUpdatePrompt({ bottomOffset = '0px' }) {
         <button
           type="button"
           onClick={() => applyPwaUpdate()}
-          className="min-h-[44px] shrink-0 rounded-lg bg-cric-accent px-4 text-xs font-black uppercase tracking-widest text-white transition-colors hover:bg-orange-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cric-accent"
+          className="min-h-[44px] shrink-0 rounded-lg bg-cric-accent px-4 text-xs font-black uppercase tracking-widest text-cric-on-accent transition-colors hover:bg-orange-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cric-accent"
         >
           Update
         </button>

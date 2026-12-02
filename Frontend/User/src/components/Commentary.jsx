@@ -277,7 +277,7 @@ export default function Commentary({ matchId, className = "" }) {
               <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z" />
             </svg>
             <div>
-              <h2 className="text-lg font-black text-white uppercase tracking-tight">
+              <h2 className="text-lg font-black text-cric-on-accent uppercase tracking-tight">
                 Commentary
               </h2>
               {match && (
@@ -290,7 +290,7 @@ export default function Commentary({ matchId, className = "" }) {
           <div className="text-right">
             {match?.innings?.[match.currentInnings] && (
               <>
-                <p className="text-white font-bold text-sm">
+                <p className="text-cric-on-accent font-bold text-sm">
                   {match.innings[match.currentInnings].runs}/{match.innings[match.currentInnings].wickets}
                 </p>
                 <p className="text-blue-200 text-xs">
@@ -438,7 +438,7 @@ export default function Commentary({ matchId, className = "" }) {
             <div className="mt-4 pt-4 border-t border-cric-border">
               <button
                 onClick={() => navigate(`/match/${matchId}#commentary`)}
-                className="w-full bg-cric-accent hover:bg-blue-700 text-white py-3 rounded-lg font-bold uppercase tracking-widest text-xs transition-colors flex items-center justify-center gap-2"
+                className="w-full bg-cric-accent hover:bg-blue-700 text-cric-on-accent py-3 rounded-lg font-bold uppercase tracking-widest text-xs transition-colors flex items-center justify-center gap-2"
               >
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />

@@ -44,7 +44,7 @@ export default function MatchCard({ match }) {
       )}
 
       <div className="mt-4 flex flex-wrap gap-2">
-        <Link to={`/cricket/match/${match.id}`} className="rounded-lg bg-cric-accent px-4 py-2 text-[10px] font-black uppercase tracking-widest text-white hover:bg-blue-900">
+        <Link to={`/cricket/match/${match.id}`} className="rounded-lg bg-cric-accent px-4 py-2 text-[10px] font-black uppercase tracking-widest text-cric-on-accent hover:bg-blue-900">
           Details
         </Link>
         {status === "completed" && (

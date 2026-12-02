@@ -104,7 +104,7 @@ export default function Teams() {
   return (
     <div className="min-h-screen bg-cric-bg text-cric-text font-sans">
 
-      <div className="bg-cric-accent text-white py-16 relative overflow-hidden">
+      <div className="bg-cric-accent text-cric-on-accent py-16 relative overflow-hidden">
         <div className="absolute top-0 right-0 w-96 h-96 bg-blue-600/10 rounded-full -mr-48 -mt-48 blur-3xl" />
         <div className="max-w-7xl mx-auto px-4 relative">
           <h1 className="text-5xl font-black uppercase tracking-tighter italic mb-4">🏏 Teams Directory</h1>

@@ -73,7 +73,7 @@ export default function CreatePlayerProfile({ onSuccess, onCancel }) {
   return (
     <div className="fixed inset-0 z-[80] flex items-center justify-center bg-cric-text/70 px-4 py-8 backdrop-blur-sm">
       <div className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-xl border border-cric-border bg-cric-card shadow-sm">
-        <div className="bg-cric-accent px-6 py-5 text-white flex items-center justify-between">
+        <div className="bg-cric-accent px-6 py-5 text-cric-on-accent flex items-center justify-between">
           <h2 className="text-sm font-black uppercase tracking-widest">Create Player Profile</h2>
           <button type="button" onClick={onCancel} className="rounded-lg bg-white/10 px-3 py-2 text-[10px] font-black uppercase tracking-widest text-white hover:bg-white/20">Close</button>
         </div>
@@ -165,7 +165,7 @@ export default function CreatePlayerProfile({ onSuccess, onCancel }) {
 
           {err && <p className="text-red-500 text-sm font-bold">{err}</p>}
 
-          <button type="submit" disabled={loading} className="w-full py-4 bg-cric-accent hover:bg-cric-accent/90 text-white font-black text-xs uppercase tracking-widest rounded-xl transition-all shadow-xl active:scale-95 disabled:opacity-60">
+          <button type="submit" disabled={loading} className="w-full py-4 bg-cric-accent hover:bg-cric-accent/90 text-cric-on-accent font-black text-xs uppercase tracking-widest rounded-xl transition-all shadow-xl active:scale-95 disabled:opacity-60">
             {loading ? "Creating..." : success ? "Done!" : "Enlist Player"}
           </button>
         </form>

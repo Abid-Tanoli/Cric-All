@@ -7,6 +7,10 @@ import App from "./App";
 import store from "./store/store";
 import { ToastProvider } from "./components/Toast";
 import { setupPwa } from "./pwa/registerPwa";
+// Self-hosted fonts (docs/brand/04-FONT-SPIKE.md), before the app CSS.
+import "@fontsource-variable/atkinson-hyperlegible-next";
+import "@fontsource/barlow-semi-condensed/700.css";
+import "@fontsource/barlow-semi-condensed/800.css";
 import "./index.css";
 
 // Theme initialization — prevents flash before React mounts

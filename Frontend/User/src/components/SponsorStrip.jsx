@@ -61,7 +61,7 @@ export default function SponsorStrip({ sponsors = [], compact = false }) {
       <span className="text-[10px] font-black uppercase tracking-[0.18em] text-cric-muted">Sponsored by</span>
       {title ? (
         <div className="flex items-center gap-2">
-          <span className="rounded bg-cric-accent px-2 py-0.5 text-[9px] font-black uppercase tracking-widest text-white">
+          <span className="rounded bg-cric-accent px-2 py-0.5 text-[9px] font-black uppercase tracking-widest text-cric-on-accent">
             Title
           </span>
           <SponsorLogo sponsor={title} prominent />

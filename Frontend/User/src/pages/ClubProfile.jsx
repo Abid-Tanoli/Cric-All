@@ -210,7 +210,7 @@ export default function ClubProfile() {
               href={org.website}
               target="_blank"
               rel="noreferrer"
-              className="mt-3 inline-flex min-h-11 items-center break-all text-sm font-bold text-ui-primary underline-offset-4 hover:underline outline-none focus-visible:ring-2 focus-visible:ring-ui-focus rounded-md"
+              className="mt-3 inline-flex min-h-11 items-center break-all text-sm font-bold text-ui-accent underline-offset-4 hover:underline outline-none focus-visible:ring-2 focus-visible:ring-ui-focus rounded-md"
             >
               {org.website}
             </a>
@@ -241,7 +241,7 @@ export default function ClubProfile() {
                   to={`/teams/${team._id}`}
                   className="flex min-h-14 items-center gap-3 rounded-ui border border-ui-divider bg-ui-bg px-4 py-3 transition-colors hover:border-ui-border hover:bg-ui-surface outline-none focus-visible:ring-2 focus-visible:ring-ui-focus"
                 >
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-cric-accent font-black text-white">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-cric-accent font-black text-cric-on-accent">
                     {team.logo ? (
                       <SafeImage src={team.logo} alt="" className="h-full w-full object-cover" />
                     ) : (

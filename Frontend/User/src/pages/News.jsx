@@ -12,7 +12,7 @@ export default function News() {
         </div>
         
         <div className="max-w-4xl mx-auto relative z-10">
-          <h1 className="text-5xl md:text-7xl font-black text-white italic uppercase tracking-tighter leading-none mb-6">
+          <h1 className="text-5xl md:text-7xl font-black text-cric-on-accent italic uppercase tracking-tighter leading-none mb-6">
             Latest <span className="text-blue-500">Stories</span>
           </h1>
           <p className="text-blue-200/60 text-lg md:text-xl font-bold uppercase tracking-widest max-w-2xl mx-auto italic">

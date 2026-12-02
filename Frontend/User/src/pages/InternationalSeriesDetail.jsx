@@ -223,7 +223,7 @@ function StoryList({ highlights }) {
     <div className="space-y-4">
       {searchLinks.length ? searchLinks.map(item => (
         <a key={item.watchUrl} href={item.watchUrl} target="_blank" rel="noreferrer" className="flex gap-4 rounded-lg border border-cric-border bg-cric-card p-4 shadow-sm hover:bg-cric-bg">
-          <div className="flex h-24 w-36 flex-shrink-0 items-center justify-center rounded bg-cric-accent px-3 text-center text-xs font-black uppercase tracking-widest text-white">Highlights</div>
+          <div className="flex h-24 w-36 flex-shrink-0 items-center justify-center rounded bg-cric-accent px-3 text-center text-xs font-black uppercase tracking-widest text-cric-on-accent">Highlights</div>
           <div>
             <h3 className="line-clamp-2 text-base font-black text-cric-text">{item.title}</h3>
             <p className="mt-2 text-sm font-semibold text-cric-muted">{formatDate(item.matchDate || item.publishedAt)} - Open video</p>
@@ -410,7 +410,7 @@ export default function InternationalSeriesDetail() {
           <div className="mx-auto max-w-lg px-4 text-center">
             <p className="text-lg font-black text-cric-text">{title}</p>
             <p className="mt-2 text-sm font-semibold leading-6 text-cric-muted">{body}</p>
-            <Link to="/international" className="mt-4 inline-block rounded-md bg-cric-accent px-4 py-2 text-xs font-black uppercase tracking-widest text-white">Back to International</Link>
+            <Link to="/international" className="mt-4 inline-block rounded-md bg-cric-accent px-4 py-2 text-xs font-black uppercase tracking-widest text-cric-on-accent">Back to International</Link>
           </div>
         </div>
       </div>

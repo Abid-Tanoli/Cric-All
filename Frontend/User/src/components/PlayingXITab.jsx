@@ -25,7 +25,7 @@ export default function PlayingXITab({ match, players, squads }) {
 
   return (
     <section className="space-y-3 sm:space-y-4">
-      <div className="rounded-xl bg-cric-accent p-4 sm:p-5 text-white shadow-sm">
+      <div className="rounded-xl bg-cric-accent p-4 sm:p-5 text-cric-on-accent shadow-sm">
         <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3">
           <div>
             <p className="text-[10px] sm:text-xs font-black uppercase tracking-[0.22em] text-white/70">

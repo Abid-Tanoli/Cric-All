@@ -57,10 +57,10 @@ const FormTracker = ({ recentMatches, playerId }) => {
   return (
     <div className="bg-cric-card rounded-xl shadow-sm border border-cric-border overflow-hidden">
       <div className="bg-cric-accent px-6 py-4">
-        <h3 className="text-lg font-black text-white uppercase tracking-tight">
+        <h3 className="text-lg font-black text-cric-on-accent uppercase tracking-tight">
           Form Tracker
         </h3>
-        <p className="text-xs text-white/60 font-bold">
+        <p className="text-xs text-cric-on-accent/60 font-bold">
           Last {lastInnings.length} innings
         </p>
       </div>

@@ -191,7 +191,7 @@ const ImpactPlayerSetup = ({ match, matchId }) => {
                                     <button
                                         onClick={() => applySuperSub(teamId)}
                                         disabled={busy}
-                                        className="w-full rounded-xl bg-cric-accent px-3 py-2 text-[9px] font-black uppercase tracking-widest text-white hover:opacity-90 disabled:opacity-50"
+                                        className="w-full rounded-xl bg-cric-accent px-3 py-2 text-[9px] font-black uppercase tracking-widest text-cric-on-accent hover:opacity-90 disabled:opacity-50"
                                     >
                                         Apply 12th Man
                                     </button>

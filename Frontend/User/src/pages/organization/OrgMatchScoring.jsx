@@ -33,7 +33,7 @@ function AccessMessage({ title, children, orgId }) {
         <p className="mt-3 text-sm font-semibold text-cric-muted">{children}</p>
         <Link
           to={`/organization?org=${orgId}`}
-          className="mt-6 inline-flex min-h-12 items-center justify-center rounded-xl bg-cric-accent px-6 py-3 text-sm font-black text-white"
+          className="mt-6 inline-flex min-h-12 items-center justify-center rounded-xl bg-cric-accent px-6 py-3 text-sm font-black text-cric-on-accent"
         >
           Back to organization
         </Link>

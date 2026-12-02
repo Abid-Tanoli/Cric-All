@@ -63,7 +63,7 @@ export default function PostsTab({ kind, subjectId, subjectName }) {
         </h3>
         <Link
           to={`/community/new`}
-          className="min-h-[40px] flex items-center rounded-lg bg-cric-accent px-5 text-xs font-black uppercase tracking-widest text-white"
+          className="min-h-[40px] flex items-center rounded-lg bg-cric-accent px-5 text-xs font-black uppercase tracking-widest text-cric-on-accent"
         >
           Post
         </Link>

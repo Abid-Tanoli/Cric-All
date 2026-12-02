@@ -515,7 +515,7 @@ export default function ManualScorecard() {
             <button type="button" disabled={saving || loadingEdit} onClick={() => save(true)} className="px-3 py-2 rounded-lg border border-cric-border text-sm font-bold disabled:opacity-50">
               Save draft
             </button>
-            <button type="button" disabled={saving || loadingEdit} onClick={() => save(false)} className="px-4 py-2 rounded-lg bg-cric-accent text-white text-sm font-black disabled:opacity-50">
+            <button type="button" disabled={saving || loadingEdit} onClick={() => save(false)} className="px-4 py-2 rounded-lg bg-cric-accent text-cric-on-accent text-sm font-black disabled:opacity-50">
               Publish
             </button>
           </div>

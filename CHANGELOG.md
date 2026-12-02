@@ -9,6 +9,9 @@ Groups: **Added** (new), **Changed** (behaviour changed), **Fixed** (bug), **Sec
 
 ## [Unreleased]
 
+### Changed
+- New brand colours and fonts, step 1 of the brand refresh (route B, "Tape Ball"): Tape Yellow main buttons with Night Ink text, Boundary Blue links and selected tabs, Chalk and Night Ink surfaces in light and dark, one token set with shadcn/ui names in Frontend/Shared/styles/tokens.css (every text pair tested at 4.5:1). Older page colours point at the new tokens, so every page changes together. Fonts are now Atkinson Hyperlegible Next for text and Barlow Semi Condensed for scores and headings, self-hosted and precached for offline use instead of loaded from Google Fonts. Dark-mode styles now follow the theme button instead of the phone setting. The shadcn CLI and MCP server are set up for both apps, with a Claude skill for the design rules (feat/brand-tokens)
+
 ### Documentation
 - The 2 Dec deploy (VPS `b3249e7` → `0781567`, all three containers) is recorded in the changelog, the plan and the handoff, with what was checked live and what is left for a phone check (docs/deploy-2-dec)
 

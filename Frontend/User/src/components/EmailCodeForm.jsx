@@ -133,7 +133,7 @@ export default function EmailCodeForm({ email: initialEmail = '', onVerified, co
           <button
             type="submit"
             disabled={busy || !/^\d{6}$/.test(code)}
-            className="rounded-lg bg-cric-accent px-6 py-3 text-[10px] font-black uppercase tracking-widest text-white shadow-sm transition hover:bg-orange-600 disabled:opacity-60"
+            className="rounded-lg bg-cric-accent px-6 py-3 text-[10px] font-black uppercase tracking-widest text-cric-on-accent shadow-sm transition hover:bg-orange-600 disabled:opacity-60"
           >
             {busy ? 'Verifying...' : 'Verify email'}
           </button>
@@ -172,7 +172,7 @@ export default function EmailCodeForm({ email: initialEmail = '', onVerified, co
           <button
             type="submit"
             disabled={busy || !newEmail.trim()}
-            className="mt-3 rounded-lg bg-cric-accent px-5 py-2 text-[10px] font-black uppercase tracking-widest text-white disabled:opacity-60"
+            className="mt-3 rounded-lg bg-cric-accent px-5 py-2 text-[10px] font-black uppercase tracking-widest text-cric-on-accent disabled:opacity-60"
           >
             Send new code
           </button>

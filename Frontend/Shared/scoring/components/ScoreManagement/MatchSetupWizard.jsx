@@ -310,7 +310,7 @@ const MatchSetupWizard = ({
                             disabled={!setupState.matchFormat}
                             className={`score-touch-btn w-full py-4 sm:py-6 lg:py-8 rounded-2xl sm:rounded-[2rem] lg:rounded-[2.5rem] font-black font-raj text-lg sm:text-2xl italic tracking-tighter uppercase shadow-lg transition-all ${
                                 setupState.matchFormat
-                                    ? 'bg-cric-accent text-white shadow-[0_20px_50px_rgba(255,107,53,0.3)] hover:scale-[1.02]'
+                                    ? 'bg-cric-accent text-cric-on-accent shadow-[0_20px_50px_rgba(255,107,53,0.3)] hover:scale-[1.02]'
                                     : 'bg-black/10 text-cric-muted cursor-not-allowed'
                             }`}
                         >
@@ -523,7 +523,7 @@ const MatchSetupWizard = ({
                                 disabled={!canSavePlayingXIs}
                                 className={`score-touch-btn w-full py-4 sm:py-6 lg:py-8 rounded-2xl sm:rounded-[2rem] lg:rounded-[2.5rem] font-black font-raj text-lg sm:text-2xl italic tracking-tighter uppercase transition-all ${
                                     canSavePlayingXIs
-                                        ? 'bg-cric-accent text-white shadow-[0_20px_50px_rgba(255,107,53,0.3)] hover:scale-[1.02]'
+                                        ? 'bg-cric-accent text-cric-on-accent shadow-[0_20px_50px_rgba(255,107,53,0.3)] hover:scale-[1.02]'
                                         : 'bg-black/10 text-cric-muted cursor-not-allowed'
                                 }`}
                             >
@@ -573,7 +573,7 @@ const MatchSetupWizard = ({
                             </div>
                         </div>
                         <div className="space-y-3">
-                            <button onClick={handleSaveToss} className="score-touch-btn w-full py-4 sm:py-6 lg:py-8 rounded-2xl sm:rounded-[2rem] lg:rounded-[2.5rem] bg-cric-accent text-white font-black font-raj text-lg sm:text-2xl italic tracking-tighter uppercase shadow-xl hover:scale-105 transition-all">Confirm Toss</button>
+                            <button onClick={handleSaveToss} className="score-touch-btn w-full py-4 sm:py-6 lg:py-8 rounded-2xl sm:rounded-[2rem] lg:rounded-[2.5rem] bg-cric-accent text-cric-on-accent font-black font-raj text-lg sm:text-2xl italic tracking-tighter uppercase shadow-xl hover:scale-105 transition-all">Confirm Toss</button>
                             <button
                                 onClick={() => setWizardStep?.(2)}
                                 className="score-touch-btn w-full py-3 rounded-2xl border border-cric-border text-[10px] font-black uppercase tracking-widest text-cric-muted hover:text-cric-text"
@@ -609,7 +609,7 @@ const MatchSetupWizard = ({
                                 </select>
                             </div>
                         </div>
-                        <button onClick={handleSaveOpeners} className="score-touch-btn w-full py-4 sm:py-6 lg:py-8 rounded-2xl sm:rounded-[2rem] lg:rounded-[2.5rem] bg-cric-accent text-white font-black font-raj text-lg sm:text-2xl italic tracking-tighter uppercase shadow-xl hover:scale-105 transition-all">Start Live Scoring</button>
+                        <button onClick={handleSaveOpeners} className="score-touch-btn w-full py-4 sm:py-6 lg:py-8 rounded-2xl sm:rounded-[2rem] lg:rounded-[2.5rem] bg-cric-accent text-cric-on-accent font-black font-raj text-lg sm:text-2xl italic tracking-tighter uppercase shadow-xl hover:scale-105 transition-all">Start Live Scoring</button>
                         {onBackToBreak && (
                             <button
                                 type="button"

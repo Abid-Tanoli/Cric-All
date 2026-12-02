@@ -1,0 +1,70 @@
+---
+name: cricall-design-system
+description: How to build or change any CricAll screen with the CricAll design system (route B, "Tape Ball") - colour tokens in Frontend/Shared/styles/tokens.css, the shared shadcn/ui kit in Frontend/Shared/ui/shadcn, Atkinson Hyperlegible Next and Barlow Semi Condensed fonts, dark mode, and the accessibility rules. Use it for every UI task in Frontend/User, Frontend/Admin or Frontend/Shared, even small ones - a new page, a button, a form, a card, a scorecard, a chart, a colour or font change, adding a shadcn component, "make this look better", fixing contrast or layout on phones - and whenever someone mentions tokens, theme, brand, Tailwind classes, shadcn, styling or design for CricAll.
+---
+
+# CricAll design system (route B, Tape Ball)
+
+CricAll is a grassroots cricket app for Pakistani clubs, schools, colleges, universities, companies and NGOs. Many users score matches on cheap Android phones in sunlight and some read little English. The brand comes from the tape-wrapped tennis ball of street cricket. Decisions and reasons: `docs/brand/` (01 research, 02 brief, 03 plan, 04 font spike). Screen rules: `docs/product/03-UI-UX.md`.
+
+## Colour: tokens only
+
+Use the utilities from `tokens.css`. A raw hex or a stock Tailwind colour (`bg-orange-500`, `#ff6b35`, `text-gray-400`) skips the contrast tests and breaks dark mode.
+
+| Need | Classes |
+|---|---|
+| Page / text | `bg-background text-foreground` |
+| Card, sheet, popover | `bg-card text-card-foreground border border-border` |
+| Secondary text | `text-muted-foreground` (quiet fill `bg-muted`) |
+| **Main action, one per screen** | `<Button>` (default variant) = `bg-primary text-primary-foreground`: Tape Yellow with Night Ink text |
+| Links, accent text, selected tab line, active indicator | `text-link`, `border-link`, `bg-link` (Boundary Blue) |
+| Danger: delete, end innings, errors | `bg-destructive text-destructive-foreground` / `text-destructive` |
+| Saved, won, connected | `bg-success text-success-foreground` |
+| Check first, rain delay | `bg-warning-soft text-warning-soft-foreground` |
+| Live match | `bg-live text-live-foreground`, always with the word "Live" |
+| Field edge / focus | `border-input`, `ring-ring` |
+| Ball outcomes | `bg-ball-four/-six/-wicket/-extra/-dot/-run` with the matching `-foreground`; the chip shows 4, 6, W, Wd too |
+| Charts | `var(--chart-1)` ... `var(--chart-5)` in this order; 1 = batting first, 2 = chasing |
+
+**The one hard rule: Tape Yellow (`primary`) is a fill, never text or a thin line on a light surface.** It is 1.62:1 on white. Selected tabs, active nav, accent words and focus rings use `link`. On a yellow fill the text is always `text-primary-foreground` (Night Ink).
+
+Colour never carries meaning alone: Live has the word, ball chips show their label, badges have text.
+
+**Older names still work** and point at these tokens: `--cric-*` (`bg-cric-card`, `text-cric-muted` ...) and `--ui-*` (`bg-ui-surface`, `text-ui-accent` ...). `cric-accent` is now Boundary Blue; a fill of it carries `text-cric-on-accent`, never `text-white` (white fails in dark mode). New code uses the tokens.css names. Never use `text-ui-primary`: use `text-ui-accent` or `text-link`.
+
+Some pages still have hard-coded orange (`orange-*` classes, `#ff6b35` in charts and the scoring ground). Replace them with tokens when you touch that code.
+
+## Type
+- `font-sans` = Atkinson Hyperlegible Next (body default). `font-display` = Barlow Semi Condensed, for scores and headings of 20px and up (`h1`-`h3` and the old `.font-raj` already use it).
+- Both are self-hosted (Fontsource, imported in each app's `main.jsx`) and precached by the service worker. Do not add Google Fonts links.
+- Body `text-base` (16px); smallest `text-sm` (14px). No `text-xs` or `text-[11px]`, no `uppercase`, no wide `tracking-*` in new code.
+- Every changing number (score, overs, run rate, table cells) gets `tabular-nums`. Scores: `font-display text-3xl font-bold tabular-nums`, hero `text-5xl`.
+- Urdu only in forms, confirmations, errors, connection status and help: `<UrduHint>` (sets `lang="ur" dir="rtl"`). Everything else English.
+
+## Layout, touch, motion
+- One `.page-container` per page; breakpoints `sm`/`md` tablet, `lg` desktop, `wide:` 1440.
+- Targets at least 48px, main buttons 56px, scoring pad 64px. The main action fits a 360x640 screen without scrolling.
+- Cards use a border, not a shadow; shadows only on floating things. `rounded-lg` controls, `rounded-xl` cards, `rounded-full` chips.
+- Motion only in answer to a tap, 150-300ms. Reduce-motion users get none (tokens.css).
+- Icons: Lucide (`lucide-react`), `size-5`, with a text label in navigation; icon-only buttons need `aria-label`.
+- Dark mode: `.dark` on `<html>` (the theme button). `dark:` utilities follow it (custom variant in tokens.css).
+
+## Components
+Import from the kit: `import { Button, Card, CardHeader, CardTitle, CardContent, Input, Label, UrduHint, Badge, Tabs, Table, Dialog, Sheet, Select, NativeSelect } from "@shared/ui/shadcn"`. Check `Frontend/Shared/ui/shadcn/index.js` before building something new.
+
+### Adding a shadcn/ui component
+`Frontend/User/components.json` (style `radix-vega`, JavaScript) puts files in `Frontend/Shared/ui/shadcn`. The shadcn MCP server (`.mcp.json`) can search the registry.
+1. `cd Frontend/User`, `npx shadcn@latest add <name> --dry-run`, then without `--dry-run`.
+2. A new npm dependency goes into `Frontend/Admin` too, with an alias in all four `vite.config.js` / `vitest.config.js` files (Shared has no node_modules; see the `cn` and `lucide-react` entries).
+3. Admin runs React 18: wrap components that take a `ref` in `React.forwardRef`, like the other kit files.
+4. Fit our rules: controls `min-h-11`+, 16px text. If an app-wide small-text rule shrinks it, add its `data-slot` to `Frontend/Shared/styles/ui-kit.css`.
+5. Export it from `index.js`.
+
+## Before a UI task is done
+1. `npm test` in each app you touched (both if Shared changed). `designTokens.test.js` and `readableUiTheme.test.js` fail if a colour loses contrast or yellow is used as text.
+2. `npm run build` passes.
+3. Look at it: dev server from a worktree (`npm run brand`, then `npx vite --port <free port>`), screenshots at 360, 768 and 1280, light and dark.
+4. `docs/product/03-UI-UX.md` section 9 checklist.
+
+## Changing the system
+New colour or rule: edit `tokens.css`, add the pair to `designTokens.test.js`, update `docs/brand` and this skill in the same PR. Compute contrast, never guess; chart colours go through the dataviz skill's validator. Logo files arrive from the designer later (plan Marhala 5); until then the header keeps the old emblem.

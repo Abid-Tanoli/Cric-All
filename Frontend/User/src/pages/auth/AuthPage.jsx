@@ -43,7 +43,7 @@ export default function AuthPage({ initialMode = "login" }) {
               type="button"
               onClick={() => setMode("login")}
               className={`min-h-[48px] rounded-xl px-4 py-3 text-xs font-black uppercase tracking-widest transition-all ${
-                mode === "login" ? "bg-cric-accent text-white" : "bg-cric-bg text-cric-muted hover:text-cric-text"
+                mode === "login" ? "bg-cric-accent text-cric-on-accent" : "bg-cric-bg text-cric-muted hover:text-cric-text"
               }`}
             >
               Login
@@ -52,7 +52,7 @@ export default function AuthPage({ initialMode = "login" }) {
               type="button"
               onClick={() => setMode("register")}
               className={`min-h-[48px] rounded-xl px-4 py-3 text-xs font-black uppercase tracking-widest transition-all ${
-                mode === "register" ? "bg-cric-accent text-white" : "bg-cric-bg text-cric-muted hover:text-cric-text"
+                mode === "register" ? "bg-cric-accent text-cric-on-accent" : "bg-cric-bg text-cric-muted hover:text-cric-text"
               }`}
             >
               Register

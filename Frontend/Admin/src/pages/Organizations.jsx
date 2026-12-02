@@ -17,7 +17,7 @@ const inputCls =
   "w-full rounded-lg border border-cric-border bg-cric-bg px-3 py-3 text-sm font-semibold text-cric-text focus:outline-none focus:ring-2 focus:ring-cric-accent/30 focus:border-cric-accent";
 const labelCls = "block text-[10px] font-black uppercase tracking-widest text-cric-muted mb-2";
 const btnCls =
-  "rounded-lg bg-cric-accent px-5 py-2.5 text-xs font-black uppercase tracking-widest text-white transition hover:bg-orange-600 disabled:opacity-60";
+  "rounded-lg bg-cric-accent px-5 py-2.5 text-xs font-black uppercase tracking-widest text-cric-on-accent transition hover:bg-orange-600 disabled:opacity-60";
 
 export default function Organizations() {
   const [orgs, setOrgs] = useState([]);

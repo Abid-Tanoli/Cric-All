@@ -182,7 +182,7 @@ export default function SimpleOrgDashboard({
           <button
             type="button"
             onClick={() => go("more")}
-            className="min-h-[48px] text-base font-semibold text-[var(--ui-primary)] underline underline-offset-4"
+            className="min-h-[48px] text-base font-semibold text-[var(--ui-accent)] underline underline-offset-4"
           >
             ‹ More
           </button>

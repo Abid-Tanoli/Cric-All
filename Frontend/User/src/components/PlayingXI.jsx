@@ -220,7 +220,7 @@ export default function PlayingXI({ matchId, compact = false, className = "" }) 
             onClick={() => setActiveTeam(idx)}
             className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-black transition-all ${
               activeTeam === idx
-                ? "bg-cric-accent text-white shadow-lg"
+                ? "bg-cric-accent text-cric-on-accent shadow-lg"
                 : "bg-cric-card text-cric-muted border border-cric-border hover:border-cric-border"
             }`}
           >
@@ -238,7 +238,7 @@ export default function PlayingXI({ matchId, compact = false, className = "" }) 
           <div className="flex items-center gap-3">
             {team.logo && <img src={team.logo} alt="" className="w-10 h-10 rounded-full ring-2 ring-white/20" />}
             <div>
-              <h3 className="text-lg font-black text-white">{team.name}</h3>
+              <h3 className="text-lg font-black text-cric-on-accent">{team.name}</h3>
               <p className="text-[10px] font-bold uppercase tracking-widest text-cric-muted">
                 {team.players?.length || 0} players • {sameId(team.teamId, battingTeamId) ? "Currently batting" : match?.status === "completed" ? "Match complete" : "Yet to bat"}
               </p>
@@ -248,7 +248,7 @@ export default function PlayingXI({ matchId, compact = false, className = "" }) 
             <button
               onClick={() => setShowStats(false)}
               className={`px-3 py-1 text-[10px] font-black uppercase tracking-wider rounded-lg transition-all ${
-                !showStats ? "bg-white/20 text-white" : "text-cric-muted hover:text-white"
+                !showStats ? "bg-white/20 text-cric-on-accent" : "text-cric-muted hover:text-white"
               }`}
             >
               Players
@@ -256,7 +256,7 @@ export default function PlayingXI({ matchId, compact = false, className = "" }) 
             <button
               onClick={() => setShowStats(true)}
               className={`px-3 py-1 text-[10px] font-black uppercase tracking-wider rounded-lg transition-all ${
-                showStats ? "bg-white/20 text-white" : "text-cric-muted hover:text-white"
+                showStats ? "bg-white/20 text-cric-on-accent" : "text-cric-muted hover:text-white"
               }`}
             >
               Stats
@@ -338,7 +338,7 @@ export default function PlayingXI({ matchId, compact = false, className = "" }) 
               onClick={() => setActiveTeam(idx)}
               className={`px-4 py-2 rounded-lg text-xs font-bold transition-all ${
                 activeTeam === idx
-                  ? "bg-cric-accent text-white"
+                  ? "bg-cric-accent text-cric-on-accent"
                   : "bg-cric-bg text-cric-muted hover:bg-cric-bg"
               }`}
             >

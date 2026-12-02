@@ -145,7 +145,7 @@ function ResultRow({ match }) {
         <span className="block truncate text-base font-semibold text-ui-text">
           {fullName(a)} v {fullName(b)}
         </span>
-        {match.result?.description ? <span className="block text-base text-ui-primary">{match.result.description}</span> : null}
+        {match.result?.description ? <span className="block text-base text-ui-accent">{match.result.description}</span> : null}
         <span className="block truncate text-sm text-ui-muted">
           {[tournamentName(match), match.source === "manual" ? "Scorecard only" : ""].filter(Boolean).join(" · ")}
         </span>

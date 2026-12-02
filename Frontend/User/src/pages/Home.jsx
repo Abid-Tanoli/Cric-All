@@ -384,14 +384,14 @@ export function Home() {
               {authUser ? (
                 <button
                   onClick={() => setShowCreatePlayer(true)}
-                  className="mt-4 w-full rounded-xl bg-cric-accent px-4 py-3 text-[10px] font-black uppercase tracking-widest text-white hover:bg-orange-600"
+                  className="mt-4 w-full rounded-xl bg-cric-accent px-4 py-3 text-[10px] font-black uppercase tracking-widest text-cric-on-accent hover:bg-orange-600"
                 >
                   Create Player Profile
                 </button>
               ) : (
                 <button
                   onClick={() => { setShowRegister(true); }}
-                  className="mt-4 w-full rounded-xl bg-cric-accent px-4 py-3 text-[10px] font-black uppercase tracking-widest text-white hover:bg-orange-600"
+                  className="mt-4 w-full rounded-xl bg-cric-accent px-4 py-3 text-[10px] font-black uppercase tracking-widest text-cric-on-accent hover:bg-orange-600"
                 >
                   Join as Player or Organization
                 </button>

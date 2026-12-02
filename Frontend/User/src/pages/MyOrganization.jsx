@@ -430,7 +430,7 @@ export default function MyOrganization() {
                     onClick={() => setActiveId(org._id)}
                     className={`rounded-lg border px-4 py-2 text-[10px] font-black uppercase tracking-widest transition-all ${
                       active?._id === org._id
-                        ? "border-cric-accent bg-cric-accent text-white"
+                        ? "border-cric-accent bg-cric-accent text-cric-on-accent"
                         : "border-cric-border bg-cric-bg text-cric-muted hover:text-cric-text"
                     }`}
                   >
@@ -451,7 +451,7 @@ export default function MyOrganization() {
                       onClick={() => selectTab(entry.id)}
                       className={`rounded-lg px-4 py-2 text-[10px] font-black uppercase tracking-widest transition-all ${
                         activeTab === entry.id
-                          ? "bg-cric-accent text-white"
+                          ? "bg-cric-accent text-cric-on-accent"
                           : "border border-cric-border bg-cric-bg text-cric-muted hover:text-cric-text"
                       }`}
                     >

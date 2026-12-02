@@ -141,7 +141,7 @@ export default function PostCard({ post, compact = false, onLike, likePending, c
           aria-pressed={Boolean(post.likedByMe)}
           className={`min-h-[40px] rounded-lg px-3 text-xs font-black uppercase tracking-widest transition ${
             post.likedByMe
-              ? "bg-cric-accent text-white"
+              ? "bg-cric-accent text-cric-on-accent"
               : "text-cric-muted hover:text-cric-accent disabled:opacity-60"
           }`}
         >

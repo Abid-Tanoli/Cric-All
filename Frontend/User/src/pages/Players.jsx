@@ -84,7 +84,7 @@ export default function Players() {
     <div className="min-h-screen bg-cric-bg text-cric-text font-sans">
 
       {/* Hero */}
-      <div className="bg-cric-accent text-white py-10 sm:py-14 relative overflow-hidden">
+      <div className="bg-cric-accent text-cric-on-accent py-10 sm:py-14 relative overflow-hidden">
         <div className="absolute top-0 right-0 w-96 h-96 bg-blue-600/10 rounded-full -mr-48 -mt-48 blur-3xl" />
         <div className="page-container relative">
           <h1 className="text-4xl sm:text-5xl font-black uppercase tracking-tighter italic mb-3">Players</h1>

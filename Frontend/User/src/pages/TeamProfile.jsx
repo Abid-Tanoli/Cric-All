@@ -191,7 +191,7 @@ export default function TeamProfile() {
   return (
     <div className="min-h-screen bg-cric-bg text-cric-text font-sans">
 
-      <div className="bg-cric-accent text-white py-12 relative overflow-hidden" style={{backgroundColor: primaryColor}}>
+      <div className="bg-cric-accent text-cric-on-accent py-12 relative overflow-hidden" style={{backgroundColor: primaryColor}}>
         <div className="absolute top-0 right-0 w-96 h-96 bg-white/5 rounded-full -mr-48 -mt-48 blur-3xl" />
         <div className="page-container relative">
           <div className="flex items-center justify-between gap-2 mb-4">
@@ -320,7 +320,7 @@ export default function TeamProfile() {
                 key={tab.key}
                 value={tab.key}
                 onClick={() => setActiveTab(tab.key)}
-                className="rounded-none border-b-2 border-transparent px-4 data-[state=active]:border-ui-primary data-[state=active]:bg-transparent data-[state=active]:text-ui-primary data-[state=active]:shadow-none"
+                className="rounded-none border-b-2 border-transparent px-4 data-[state=active]:border-ui-accent data-[state=active]:bg-transparent data-[state=active]:text-ui-accent data-[state=active]:shadow-none"
               >
                 {tab.label}
               </TabsTrigger>
@@ -426,7 +426,7 @@ export default function TeamProfile() {
                         <span className="w-5 shrink-0 text-center text-sm font-black text-cric-muted">
                           {index + 1}
                         </span>
-                        <div className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-cric-accent font-black text-white">
+                        <div className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-cric-accent font-black text-cric-on-accent">
                           {performer.imageUrl ? (
                             <SafeImage src={performer.imageUrl} alt="" className="h-full w-full object-cover" />
                           ) : (
@@ -608,7 +608,7 @@ export default function TeamProfile() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                   {team.videos.map((v, i) => v.url ? (
                     <a key={i} href={v.url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 bg-cric-bg rounded-lg border border-cric-border px-4 py-3 hover:border-cric-accent transition-all">
-                      <span className="w-10 h-10 rounded-full bg-cric-accent text-white flex items-center justify-center text-sm flex-shrink-0">▶</span>
+                      <span className="w-10 h-10 rounded-full bg-cric-accent text-cric-on-accent flex items-center justify-center text-sm flex-shrink-0">▶</span>
                       <div className="min-w-0">
                         <p className="font-bold text-cric-text text-sm truncate">{v.title || 'Watch Video'}</p>
                         <p className="text-xs text-cric-muted truncate">{v.url}</p>

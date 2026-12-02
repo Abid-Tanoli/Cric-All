@@ -34,7 +34,7 @@ const inputClass =
   "min-h-12 w-full rounded-xl border border-cric-border bg-cric-bg px-3 py-3 text-sm font-bold text-cric-text outline-none focus:border-cric-accent";
 const labelClass = "mb-1 block text-[10px] font-black uppercase tracking-widest text-cric-muted";
 const primaryClass =
-  "inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-cric-accent px-5 py-3 text-[11px] font-black uppercase tracking-widest text-white transition-all hover:bg-cric-accent/90 active:scale-95 disabled:opacity-60";
+  "inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-cric-accent px-5 py-3 text-[11px] font-black uppercase tracking-widest text-cric-on-accent transition-all hover:bg-cric-accent/90 active:scale-95 disabled:opacity-60";
 const secondaryClass =
   "inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-cric-border bg-cric-bg px-5 py-3 text-[11px] font-black uppercase tracking-widest text-cric-text disabled:opacity-60";
 
@@ -204,7 +204,7 @@ export default function SquadManager({ orgId, teamId, onChanged, refreshSignal =
             }}
             className={`min-h-11 rounded-xl px-4 py-2 text-[10px] font-black uppercase tracking-widest ${
               tab === entry.id
-                ? "bg-cric-accent text-white"
+                ? "bg-cric-accent text-cric-on-accent"
                 : "border border-cric-border bg-cric-bg text-cric-muted"
             }`}
           >

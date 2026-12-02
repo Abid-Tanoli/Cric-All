@@ -19,7 +19,7 @@ export default function CommunityIndex() {
           The community section is being prepared. Soon you will be able to share photos, videos and stories with
           your team, your players and the whole CricAll community.
         </p>
-        <Link to="/" className="mt-6 inline-block rounded-lg bg-cric-accent px-6 py-3 text-xs font-black uppercase tracking-widest text-white">
+        <Link to="/" className="mt-6 inline-block rounded-lg bg-cric-accent px-6 py-3 text-xs font-black uppercase tracking-widest text-cric-on-accent">
           Back to matches
         </Link>
       </div>

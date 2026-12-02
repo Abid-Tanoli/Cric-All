@@ -115,7 +115,7 @@ export default function OrgHome({ org, access, onStartMatch, onOpen }) {
         <button
           type="button"
           onClick={() => onOpen("matches")}
-          className="mt-3 min-h-[48px] w-full text-base font-semibold text-[var(--ui-primary)] underline underline-offset-4"
+          className="mt-3 min-h-[48px] w-full text-base font-semibold text-[var(--ui-accent)] underline underline-offset-4"
         >
           All matches
         </button>

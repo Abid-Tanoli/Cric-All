@@ -213,7 +213,7 @@ const RightSidebarControls = React.memo(({
                         <button
                             key={num}
                             onClick={() => setSelectedRuns(num)}
-                            className={`score-run-btn min-h-[52px] rounded-xl font-black font-raj text-xl transition-all active:scale-95 ${selectedRuns === num ? 'bg-cric-accent text-white shadow-[0_10px_20px_rgba(255,107,53,0.3)]' : 'bg-black/5 text-cric-text hover:bg-black/10 dark:bg-white/5 dark:hover:bg-white/10'}`}
+                            className={`score-run-btn min-h-[52px] rounded-xl font-black font-raj text-xl transition-all active:scale-95 ${selectedRuns === num ? 'bg-cric-accent text-cric-on-accent shadow-[0_10px_20px_rgba(255,107,53,0.3)]' : 'bg-black/5 text-cric-text hover:bg-black/10 dark:bg-white/5 dark:hover:bg-white/10'}`}
                         >
                             {num === 0 ? 'DOT' : num}
                         </button>
@@ -233,7 +233,7 @@ const RightSidebarControls = React.memo(({
                         <button
                             key={type}
                             onClick={() => setSelectedExtra(selectedExtra === type ? null : type)}
-                            className={`score-run-btn rounded-xl py-2.5 text-[9px] font-black tracking-widest transition-all active:scale-95 ${selectedExtra === type ? 'bg-cric-accent text-white shadow-lg' : 'bg-black/5 text-cric-muted hover:text-cric-text dark:bg-white/5'}`}
+                            className={`score-run-btn rounded-xl py-2.5 text-[9px] font-black tracking-widest transition-all active:scale-95 ${selectedExtra === type ? 'bg-cric-accent text-cric-on-accent shadow-lg' : 'bg-black/5 text-cric-muted hover:text-cric-text dark:bg-white/5'}`}
                         >
                             {type}
                         </button>

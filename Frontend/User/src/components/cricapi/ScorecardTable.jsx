@@ -17,7 +17,7 @@ export default function ScorecardTable({ scorecard = [] }) {
 
         return (
           <section key={innings.inning || index} className="overflow-hidden rounded-2xl bg-cric-card shadow-sm ring-1 ring-cric-border">
-            <div className="bg-cric-accent px-4 py-3 text-white">
+            <div className="bg-cric-accent px-4 py-3 text-cric-on-accent">
               <h3 className="text-base font-black">{innings.inning || innings.team || `Innings ${index + 1}`}</h3>
               <p className="text-xs font-bold text-cric-accent">
                 {valueOf(totals.R || totals.runs || innings.runs, 0)}/{valueOf(totals.W || totals.wickets || innings.wickets, 0)}

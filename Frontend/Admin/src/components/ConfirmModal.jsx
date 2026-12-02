@@ -3,7 +3,7 @@ export default function ConfirmModal({ open, title, message, confirmLabel, cance
 
   const btnClass = variant === 'danger'
     ? 'bg-red-600 hover:bg-red-700 text-white'
-    : 'bg-cric-accent hover:bg-orange-600 text-white';
+    : 'bg-cric-accent hover:bg-orange-600 text-cric-on-accent';
 
   return (
     <div className="fixed inset-0 z-[9998] flex items-center justify-center bg-black/60 backdrop-blur-sm animate-fadeIn">

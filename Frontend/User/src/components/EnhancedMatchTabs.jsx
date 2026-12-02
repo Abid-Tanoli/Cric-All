@@ -29,7 +29,7 @@ import {
 
 // Underlined tab look (scoreboard style) on the kit Tabs trigger.
 const TAB_CLASS =
-  "rounded-none border-b-2 border-transparent px-3 hover:text-ui-text data-[state=active]:border-ui-primary data-[state=active]:bg-transparent data-[state=active]:text-ui-primary data-[state=active]:shadow-none";
+  "rounded-none border-b-2 border-transparent px-3 hover:text-ui-text data-[state=active]:border-ui-accent data-[state=active]:bg-transparent data-[state=active]:text-ui-accent data-[state=active]:shadow-none";
 
 const EnhancedMatchTabs = ({ match, matchId }) => {
   // A manually entered (paper) match has no ball-by-ball timeline, so the
@@ -84,7 +84,7 @@ const EnhancedMatchTabs = ({ match, matchId }) => {
 
   return (
     <main className="min-h-screen bg-cric-bg text-cric-text overflow-x-hidden">
-      <section className="bg-cric-accent text-white shadow-sm">
+      <section className="bg-cric-accent text-cric-on-accent shadow-sm">
         <div className="page-container py-3">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-semibold uppercase tracking-wider text-white/85">
             <span className="min-w-0 truncate">{match.tournament?.name || match.matchType || "Live Cricket"}</span>
@@ -110,7 +110,7 @@ const EnhancedMatchTabs = ({ match, matchId }) => {
               </div>
               <div className="text-sm font-semibold text-ui-muted mt-1">
                 {formatOvers(currentInnings?.balls)} ov
-                {target > 0 && <span className="ml-1.5 text-ui-primary">T:{target}</span>}
+                {target > 0 && <span className="ml-1.5 text-ui-accent">T:{target}</span>}
               </div>
               {rrr && target > 0 && (
                 <div className="text-xs font-semibold text-ui-muted mt-0.5">RRR {rrr}</div>
@@ -142,7 +142,7 @@ const EnhancedMatchTabs = ({ match, matchId }) => {
                 variant="ghost"
                 className={cn(
                   "lg:hidden shrink-0 rounded-none border-b-2 px-3",
-                  isMoreTab || moreOpen ? "border-ui-primary text-ui-primary" : "border-transparent text-ui-muted",
+                  isMoreTab || moreOpen ? "border-ui-accent text-ui-accent" : "border-transparent text-ui-muted",
                 )}
               >
                 More {isMoreTab ? ` · ${visibleMoreTabs.find((t) => t.id === effectiveTab)?.label}` : ""}
@@ -153,7 +153,7 @@ const EnhancedMatchTabs = ({ match, matchId }) => {
                 <DropdownMenuItem
                   key={tab.id}
                   onSelect={() => setActiveTab(tab.id)}
-                  className={effectiveTab === tab.id ? "bg-ui-primary/10 font-semibold text-ui-primary" : undefined}
+                  className={effectiveTab === tab.id ? "bg-ui-primary/10 font-semibold text-ui-accent" : undefined}
                 >
                   {tab.label}
                 </DropdownMenuItem>

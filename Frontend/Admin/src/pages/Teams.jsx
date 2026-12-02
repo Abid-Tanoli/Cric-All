@@ -139,20 +139,20 @@ const Teams = () => {
           <div className="bg-cric-card rounded-xl border border-cric-border flex">
             <button
               onClick={() => setViewMode('grid')}
-              className={`px-4 py-2 font-black text-xs uppercase tracking-wider rounded-l-xl transition-all ${viewMode === 'grid' ? 'bg-cric-accent text-white' : 'text-cric-muted hover:text-cric-text'}`}
+              className={`px-4 py-2 font-black text-xs uppercase tracking-wider rounded-l-xl transition-all ${viewMode === 'grid' ? 'bg-cric-accent text-cric-on-accent' : 'text-cric-muted hover:text-cric-text'}`}
             >
               Grid
             </button>
             <button
               onClick={() => setViewMode('org')}
-              className={`px-4 py-2 font-black text-xs uppercase tracking-wider rounded-r-xl transition-all ${viewMode === 'org' ? 'bg-cric-accent text-white' : 'text-cric-muted hover:text-cric-text'}`}
+              className={`px-4 py-2 font-black text-xs uppercase tracking-wider rounded-r-xl transition-all ${viewMode === 'org' ? 'bg-cric-accent text-cric-on-accent' : 'text-cric-muted hover:text-cric-text'}`}
             >
               Org Tree
             </button>
           </div>
           <button
             onClick={openCreateForm}
-            className="bg-cric-accent hover:bg-[#e55a2b] text-white font-black text-xs uppercase tracking-widest rounded-xl px-6 py-3 transition-all"
+            className="bg-cric-accent hover:bg-[#e55a2b] text-cric-on-accent font-black text-xs uppercase tracking-widest rounded-xl px-6 py-3 transition-all"
           >
             {showForm ? 'Close Form' : '+ Add Team'}
           </button>
@@ -199,7 +199,7 @@ const Teams = () => {
               onClick={() => setFilterCategory(cat.key)}
               className={`px-4 py-2 rounded-xl font-black text-xs uppercase tracking-wider transition-all ${
                 filterCategory === cat.key
-                  ? 'bg-cric-accent text-white'
+                  ? 'bg-cric-accent text-cric-on-accent'
                   : 'bg-cric-bg text-cric-muted hover:bg-cric-border'
               }`}
             >
@@ -270,7 +270,7 @@ const Teams = () => {
                     {organization.logoUrl ? (
                       <img src={organization.logoUrl} alt="" className="w-12 h-12 rounded-xl object-cover" />
                     ) : (
-                      <div className="w-12 h-12 rounded-xl bg-cric-accent flex items-center justify-center text-white font-black">
+                      <div className="w-12 h-12 rounded-xl bg-cric-accent flex items-center justify-center text-cric-on-accent font-black">
                         {organization.shortName || organization.name.charAt(0)}
                       </div>
                     )}
@@ -381,13 +381,13 @@ const Teams = () => {
                         <div className="flex gap-2">
                           <button
                             onClick={() => navigate(`/admin/teams/${team._id}`)}
-                            className="flex-1 bg-cric-accent hover:bg-[#e55a2b] text-white font-black text-[10px] uppercase tracking-widest rounded-xl py-2 transition-all"
+                            className="flex-1 bg-cric-accent hover:bg-[#e55a2b] text-cric-on-accent font-black text-[10px] uppercase tracking-widest rounded-xl py-2 transition-all"
                           >
                             View
                           </button>
                           <Link
                             to={`/admin/teams/${team._id}/edit`}
-                            className="flex-1 bg-cric-accent hover:bg-[#e55a2b] text-white font-black text-[10px] uppercase tracking-widest rounded-xl py-2 text-center block transition-all"
+                            className="flex-1 bg-cric-accent hover:bg-[#e55a2b] text-cric-on-accent font-black text-[10px] uppercase tracking-widest rounded-xl py-2 text-center block transition-all"
                           >
                             Edit
                           </Link>

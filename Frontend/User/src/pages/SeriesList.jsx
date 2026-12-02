@@ -196,7 +196,7 @@ export default function SeriesList() {
                 <h2 className="text-xl font-black uppercase tracking-tight text-cric-accent">Current Live Series & Tournaments</h2>
                 <p className="text-xs font-semibold text-cric-muted">Uses CricAll backend live cricket provider data.</p>
               </div>
-              <button onClick={loadData} className="rounded-xl bg-cric-accent px-4 py-2 text-[10px] font-black uppercase tracking-widest text-white">
+              <button onClick={loadData} className="rounded-xl bg-cric-accent px-4 py-2 text-[10px] font-black uppercase tracking-widest text-cric-on-accent">
                 Refresh
               </button>
             </div>
@@ -235,7 +235,7 @@ export default function SeriesList() {
                   key={key || "all"}
                   onClick={() => setStatusFilter(key)}
                   aria-label={`Status: ${label}`}
-                  className={`whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-bold ${statusFilter === key ? "bg-cric-accent text-white" : "border border-cric-border bg-cric-card text-cric-muted hover:bg-cric-bg"}`}
+                  className={`whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-bold ${statusFilter === key ? "bg-cric-accent text-cric-on-accent" : "border border-cric-border bg-cric-card text-cric-muted hover:bg-cric-bg"}`}
                 >
                   {label} ({count})
                 </button>
@@ -244,11 +244,11 @@ export default function SeriesList() {
           </div>
 
           <div className="mb-6 flex gap-2 overflow-x-auto pb-3" aria-label="Filter by event type">
-            <button onClick={() => setFilter("")} className={`whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-bold ${!filter ? "bg-cric-accent text-white" : "border border-cric-border bg-cric-card text-cric-muted hover:bg-cric-bg"}`}>
+            <button onClick={() => setFilter("")} className={`whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-bold ${!filter ? "bg-cric-accent text-cric-on-accent" : "border border-cric-border bg-cric-card text-cric-muted hover:bg-cric-bg"}`}>
               All ({events.length})
             </button>
             {LOCAL_TYPES.map((type) => (
-              <button key={type} onClick={() => setFilter(type)} className={`whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-bold capitalize ${filter === type ? "bg-cric-accent text-white" : "border border-cric-border bg-cric-card text-cric-muted hover:bg-cric-bg"}`}>
+              <button key={type} onClick={() => setFilter(type)} className={`whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-bold capitalize ${filter === type ? "bg-cric-accent text-cric-on-accent" : "border border-cric-border bg-cric-card text-cric-muted hover:bg-cric-bg"}`}>
                 {type.replace("-", " ")} ({events.filter((event) => event.eventType === type).length})
               </button>
             ))}

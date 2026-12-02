@@ -55,7 +55,7 @@ export default defineConfig({
       injectManifest: {
         // index.html is NOT precached: the shell always comes from the network,
         // and a failed navigation shows offline.html instead of a stale admin UI.
-        globPatterns: ['**/*.{js,css,svg,png,ico,webmanifest}', 'offline.html'],
+        globPatterns: ['**/*.{js,css,svg,png,ico,webmanifest,woff2}', 'offline.html'],
         globIgnores: ['**/*.map'],
       },
     }),
@@ -79,6 +79,9 @@ export default defineConfig({
       'clsx': path.resolve(currentDir, 'node_modules/clsx'),
       'tailwind-merge': path.resolve(currentDir, 'node_modules/tailwind-merge'),
       'sonner': path.resolve(currentDir, 'node_modules/sonner'),
+      // shadcn components from `npx shadcn add` import cn and lucide-react.
+      'cn': path.resolve(currentDir, 'node_modules/cn'),
+      'lucide-react': path.resolve(currentDir, 'node_modules/lucide-react'),
     },
   },
   server: {

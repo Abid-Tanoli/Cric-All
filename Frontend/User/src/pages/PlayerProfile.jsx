@@ -106,7 +106,7 @@ export default function PlayerProfile() {
               </h1>
 
               <div className="flex flex-wrap items-center gap-4 mb-6">
-                <span className="px-4 py-1.5 bg-cric-accent text-white rounded-full text-xs font-black uppercase tracking-widest">
+                <span className="px-4 py-1.5 bg-cric-accent text-cric-on-accent rounded-full text-xs font-black uppercase tracking-widest">
                   {playingRole}
                 </span>
                 <BattingPositionBadge value={player.battingPosition} />
@@ -232,7 +232,7 @@ export default function PlayerProfile() {
               {/* Batting Career */}
               <div className="bg-cric-card rounded-xl shadow-sm border border-cric-border overflow-hidden">
                 <div className="bg-cric-accent px-6 py-4">
-                  <h3 className="text-lg font-black text-white uppercase tracking-tight">Batting Career</h3>
+                  <h3 className="text-lg font-black text-cric-on-accent uppercase tracking-tight">Batting Career</h3>
                 </div>
                 <div className="p-6">
                   <div className="space-y-4">
@@ -279,7 +279,7 @@ export default function PlayerProfile() {
               {/* Bowling Career */}
               <div className="bg-cric-card rounded-xl shadow-sm border border-cric-border overflow-hidden">
                 <div className="bg-cric-accent px-6 py-4">
-                  <h3 className="text-lg font-black text-white uppercase tracking-tight">Bowling Career</h3>
+                  <h3 className="text-lg font-black text-cric-on-accent uppercase tracking-tight">Bowling Career</h3>
                 </div>
                 <div className="p-6">
                   <div className="space-y-4">
@@ -331,8 +331,8 @@ export default function PlayerProfile() {
             {recentMatches.length > 0 && (
               <div className="bg-cric-card rounded-xl shadow-sm border border-cric-border overflow-hidden">
                 <div className="bg-cric-accent px-6 py-4 flex items-center justify-between">
-                  <h3 className="text-lg font-black text-white uppercase tracking-tight">Recent Performances</h3>
-                  <span className="text-xs text-white/60 font-bold">Last {recentMatches.length} matches</span>
+                  <h3 className="text-lg font-black text-cric-on-accent uppercase tracking-tight">Recent Performances</h3>
+                  <span className="text-xs text-cric-on-accent/60 font-bold">Last {recentMatches.length} matches</span>
                 </div>
                 <div className="overflow-x-auto">
                   <table className="w-full text-sm">
@@ -440,7 +440,7 @@ export default function PlayerProfile() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 {player.videos.map((v, i) => v.url ? (
                   <a key={i} href={v.url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 bg-cric-bg rounded-lg border border-cric-border px-4 py-3 hover:border-cric-accent transition-all">
-                    <span className="w-10 h-10 rounded-full bg-cric-accent text-white flex items-center justify-center text-sm flex-shrink-0">▶</span>
+                    <span className="w-10 h-10 rounded-full bg-cric-accent text-cric-on-accent flex items-center justify-center text-sm flex-shrink-0">▶</span>
                     <div className="min-w-0">
                       <p className="font-bold text-cric-text text-sm truncate">{v.title || 'Watch Video'}</p>
                       <p className="text-xs text-cric-muted truncate">{v.url}</p>
@@ -457,7 +457,7 @@ export default function PlayerProfile() {
         {activeTab === 'batting' && (
           <div className="bg-cric-card rounded-xl shadow-sm border border-cric-border overflow-hidden">
             <div className="bg-cric-accent px-6 py-4">
-              <h3 className="text-lg font-black text-white uppercase tracking-tight">Detailed Batting Stats</h3>
+              <h3 className="text-lg font-black text-cric-on-accent uppercase tracking-tight">Detailed Batting Stats</h3>
             </div>
             <div className="p-6">
               <div className="overflow-x-auto">
@@ -504,7 +504,7 @@ export default function PlayerProfile() {
         {activeTab === 'bowling' && (
           <div className="bg-cric-card rounded-xl shadow-sm border border-cric-border overflow-hidden">
             <div className="bg-cric-accent px-6 py-4">
-              <h3 className="text-lg font-black text-white uppercase tracking-tight">Detailed Bowling Stats</h3>
+              <h3 className="text-lg font-black text-cric-on-accent uppercase tracking-tight">Detailed Bowling Stats</h3>
             </div>
             <div className="p-6">
               <div className="overflow-x-auto">
@@ -551,7 +551,7 @@ export default function PlayerProfile() {
         {activeTab === 'fielding' && (
           <div className="bg-cric-card rounded-xl shadow-sm border border-cric-border overflow-hidden">
             <div className="bg-cric-accent px-6 py-4">
-              <h3 className="text-lg font-black text-white uppercase tracking-tight">Fielding & Keeping Stats</h3>
+              <h3 className="text-lg font-black text-cric-on-accent uppercase tracking-tight">Fielding & Keeping Stats</h3>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
@@ -597,7 +597,7 @@ export default function PlayerProfile() {
         {activeTab === 'matches' && (
           <div className="bg-cric-card rounded-xl shadow-sm border border-cric-border overflow-hidden">
             <div className="bg-cric-accent px-6 py-4">
-              <h3 className="text-lg font-black text-white uppercase tracking-tight">Match Log</h3>
+              <h3 className="text-lg font-black text-cric-on-accent uppercase tracking-tight">Match Log</h3>
             </div>
             {recentMatches.length > 0 ? (
               <div className="overflow-x-auto">
@@ -679,7 +679,7 @@ export default function PlayerProfile() {
         {activeTab === 'info' && (
           <div className="bg-cric-card rounded-xl shadow-sm border border-cric-border overflow-hidden">
             <div className="bg-cric-accent px-6 py-4">
-              <h3 className="text-lg font-black text-white uppercase tracking-tight">Player Info</h3>
+              <h3 className="text-lg font-black text-cric-on-accent uppercase tracking-tight">Player Info</h3>
             </div>
             <div className="p-6">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">

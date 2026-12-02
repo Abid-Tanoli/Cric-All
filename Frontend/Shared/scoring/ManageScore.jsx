@@ -191,7 +191,7 @@ export default function ManageScore({ matchId, tabId }) {
                         <div className="flex flex-col sm:flex-row gap-3 justify-center">
                             <button
                                 onClick={() => navigate(adapters.buildScoreListPath())}
-                                className="px-6 py-3 bg-cric-accent text-white font-black rounded-xl hover:scale-105 transition-all"
+                                className="px-6 py-3 bg-cric-accent text-cric-on-accent font-black rounded-xl hover:scale-105 transition-all"
                             >
                                 Back to Match List
                             </button>
@@ -221,7 +221,7 @@ export default function ManageScore({ matchId, tabId }) {
                         <p className="text-cric-muted mb-6">Create a match from the Events panel to start scoring.</p>
                         <button
                             onClick={() => navigate(adapters.buildEventsPath())}
-                            className="px-6 py-3 bg-cric-accent text-white font-black rounded-xl hover:scale-105 transition-all"
+                            className="px-6 py-3 bg-cric-accent text-cric-on-accent font-black rounded-xl hover:scale-105 transition-all"
                         >
                             Go to Events
                         </button>
@@ -319,7 +319,7 @@ export default function ManageScore({ matchId, tabId }) {
                     <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center">
                         <button
                             onClick={() => navigate(adapters.buildScoreListPath())}
-                            className="px-6 py-3 bg-cric-accent text-white font-black rounded-xl hover:bg-[#e55a2b] transition-all uppercase tracking-widest text-xs"
+                            className="px-6 py-3 bg-cric-accent text-cric-on-accent font-black rounded-xl hover:bg-[#e55a2b] transition-all uppercase tracking-widest text-xs"
                         >
                             Back to Match List
                         </button>
@@ -378,7 +378,7 @@ export default function ManageScore({ matchId, tabId }) {
                     <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center">
                         <button
                             onClick={() => navigate(adapters.buildScoreListPath())}
-                            className="px-6 py-3 bg-cric-accent text-white font-black rounded-xl hover:bg-[#e55a2b] transition-all uppercase tracking-widest text-xs"
+                            className="px-6 py-3 bg-cric-accent text-cric-on-accent font-black rounded-xl hover:bg-[#e55a2b] transition-all uppercase tracking-widest text-xs"
                         >
                             Back to Match List
                         </button>
@@ -611,7 +611,7 @@ export default function ManageScore({ matchId, tabId }) {
                                 <button
                                     type="button"
                                     onClick={() => setView('score')}
-                                    className="score-touch-btn mt-3 w-full rounded-xl bg-cric-accent px-3 py-3 text-xs font-black uppercase tracking-widest text-white"
+                                    className="score-touch-btn mt-3 w-full rounded-xl bg-cric-accent px-3 py-3 text-xs font-black uppercase tracking-widest text-cric-on-accent"
                                 >
                                     Back to scoring controls
                                 </button>
@@ -626,7 +626,7 @@ export default function ManageScore({ matchId, tabId }) {
                                             to={buildScorePath(selectedMatch._id, tab.id)}
                                             end={tab.id === 'live'}
                                             onClick={() => setView('live')}
-                                            className={() => `score-touch-btn flex items-center justify-between rounded-xl border px-3 py-3 text-xs font-black uppercase tracking-widest transition-all ${activeTab === tab.id ? 'border-cric-accent bg-cric-accent text-white' : 'border-cric-border bg-cric-bg text-cric-muted hover:text-cric-text'}`}
+                                            className={() => `score-touch-btn flex items-center justify-between rounded-xl border px-3 py-3 text-xs font-black uppercase tracking-widest transition-all ${activeTab === tab.id ? 'border-cric-accent bg-cric-accent text-cric-on-accent' : 'border-cric-border bg-cric-bg text-cric-muted hover:text-cric-text'}`}
                                         >
                                             <span>{tab.label}</span>
                                             <span aria-hidden="true">&gt;</span>
@@ -679,7 +679,7 @@ export default function ManageScore({ matchId, tabId }) {
                             to={buildScorePath(selectedMatch._id, tab.id)}
                             end={tab.id === 'live'}
                             onClick={() => setView('live')}
-                            className={() => `flex-1 flex items-center justify-center gap-1 sm:gap-2 py-2.5 sm:py-4 px-2 sm:px-6 rounded-full transition-all whitespace-nowrap ${activeTab === tab.id ? 'bg-cric-accent text-white shadow-lg shadow-cric-accent/20' : 'text-cric-muted hover:text-cric-text hover:bg-black/5 dark:hover:bg-white/5'}`}
+                            className={() => `flex-1 flex items-center justify-center gap-1 sm:gap-2 py-2.5 sm:py-4 px-2 sm:px-6 rounded-full transition-all whitespace-nowrap ${activeTab === tab.id ? 'bg-cric-accent text-cric-on-accent shadow-lg shadow-cric-accent/20' : 'text-cric-muted hover:text-cric-text hover:bg-black/5 dark:hover:bg-white/5'}`}
                         >
                             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d={tab.icon} />

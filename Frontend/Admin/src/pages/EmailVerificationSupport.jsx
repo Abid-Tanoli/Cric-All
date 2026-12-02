@@ -106,7 +106,7 @@ export default function EmailVerificationSupport() {
             setPage(1);
             setTerm(search);
           }}
-          className="rounded-xl bg-cric-accent px-4 py-3 text-xs font-black uppercase tracking-widest text-white"
+          className="rounded-xl bg-cric-accent px-4 py-3 text-xs font-black uppercase tracking-widest text-cric-on-accent"
         >
           Search
         </button>
@@ -165,7 +165,7 @@ export default function EmailVerificationSupport() {
                         setNoteFor(user._id);
                         setNote("");
                       }}
-                      className="rounded-lg bg-cric-accent px-3 py-2 text-[10px] font-black uppercase tracking-widest text-white disabled:opacity-50"
+                      className="rounded-lg bg-cric-accent px-3 py-2 text-[10px] font-black uppercase tracking-widest text-cric-on-accent disabled:opacity-50"
                     >
                       Mark verified
                     </button>

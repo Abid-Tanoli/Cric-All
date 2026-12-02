@@ -18,7 +18,7 @@ const PlayerCard = ({ player }) => {
              {player.imageUrl ? (
                 <SafeImage src={player.imageUrl} alt={player.name} className="w-16 h-16 rounded-2xl object-cover bg-cric-bg shadow-inner group-hover:scale-105 transition-transform" />
               ) : (
-                <div className="w-16 h-16 rounded-2xl bg-cric-accent flex items-center justify-center text-white font-black text-xl italic italic">
+                <div className="w-16 h-16 rounded-2xl bg-cric-accent flex items-center justify-center text-cric-on-accent font-black text-xl italic italic">
                  {player.name?.substring(0, 2).toUpperCase()}
                </div>
              )}
@@ -52,7 +52,7 @@ const PlayerCard = ({ player }) => {
 
         <Link
           to={`/players/${player._id}`}
-          className="block w-full py-3 bg-cric-bg hover:bg-cric-accent hover:text-white text-cric-accent font-black text-[9px] uppercase tracking-widest rounded-xl transition-all text-center border border-cric-border group-hover:border-transparent"
+          className="block w-full py-3 bg-cric-bg hover:bg-cric-accent hover:text-cric-on-accent text-cric-accent font-black text-[9px] uppercase tracking-widest rounded-xl transition-all text-center border border-cric-border group-hover:border-transparent"
         >
           Full Bio & Stats
         </Link>

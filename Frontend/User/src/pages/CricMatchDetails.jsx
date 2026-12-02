@@ -90,7 +90,7 @@ export default function CricMatchDetails() {
               key={tab}
               type="button"
               onClick={() => setActiveTab(tab)}
-              className={`whitespace-nowrap rounded-xl px-4 py-2 text-xs font-black uppercase tracking-widest ${activeTab === tab ? "bg-cric-accent text-white" : "text-cric-muted hover:bg-cric-bg"}`}
+              className={`whitespace-nowrap rounded-xl px-4 py-2 text-xs font-black uppercase tracking-widest ${activeTab === tab ? "bg-cric-accent text-cric-on-accent" : "text-cric-muted hover:bg-cric-bg"}`}
             >
               {tab}
             </button>

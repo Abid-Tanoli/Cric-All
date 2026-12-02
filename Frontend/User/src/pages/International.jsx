@@ -117,7 +117,7 @@ export default function International() {
     const topMatch = groupedMatches.live[0] || groupedMatches.upcoming[0] || groupedMatches.results[0];
     return (
       <section className="mb-8 overflow-hidden rounded-2xl border border-cric-border bg-cric-card shadow-sm dark:border-slate-700 dark:bg-slate-800">
-        <div className="bg-cric-accent px-5 py-4 text-white">
+        <div className="bg-cric-accent px-5 py-4 text-cric-on-accent">
           <p className="text-[10px] font-black uppercase tracking-[0.25em] text-blue-200">{providerLabel}</p>
           <h2 className="mt-1 text-2xl font-black uppercase tracking-tight">Real cricket data</h2>
         </div>
@@ -254,7 +254,7 @@ export default function International() {
             {video.thumbnail ? (
               <img src={video.thumbnail} alt={video.title} className="h-44 w-full object-cover" />
             ) : (
-              <div className="flex h-44 items-center justify-center bg-cric-accent px-5 text-center text-white">
+              <div className="flex h-44 items-center justify-center bg-cric-accent px-5 text-center text-cric-on-accent">
                 <span className="text-sm font-black uppercase tracking-widest">Open highlights</span>
               </div>
             )}
@@ -307,7 +307,7 @@ export default function International() {
             Live international scores come from an external data provider that is not configured on this site yet. CricAll's own tournaments, teams, players and scores keep working as usual.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Link to="/" className="rounded-xl bg-cric-accent px-5 py-2.5 text-[10px] font-black uppercase tracking-widest text-white hover:bg-orange-600">Home</Link>
+            <Link to="/" className="rounded-xl bg-cric-accent px-5 py-2.5 text-[10px] font-black uppercase tracking-widest text-cric-on-accent hover:bg-orange-600">Home</Link>
             <Link to="/live" className="rounded-xl border border-cric-border px-5 py-2.5 text-[10px] font-black uppercase tracking-widest text-cric-muted hover:text-cric-text">Live scores</Link>
           </div>
         </main>
@@ -325,7 +325,7 @@ export default function International() {
           </div>
           <button
             onClick={fetchData}
-            className="rounded-xl bg-cric-accent px-5 py-2.5 text-[10px] font-black uppercase tracking-widest text-white transition-all hover:bg-slate-800"
+            className="rounded-xl bg-cric-accent px-5 py-2.5 text-[10px] font-black uppercase tracking-widest text-cric-on-accent transition-all hover:bg-slate-800"
           >
             Refresh
           </button>
@@ -348,7 +348,7 @@ export default function International() {
               onClick={() => setActiveTab(tab.id)}
               className={`whitespace-nowrap rounded-xl px-5 py-2.5 text-[11px] font-black uppercase tracking-widest transition-all ${
                 activeTab === tab.id
-                  ? 'bg-cric-accent text-white shadow-lg'
+                  ? 'bg-cric-accent text-cric-on-accent shadow-lg'
                   : 'border border-cric-border bg-cric-card text-cric-muted hover:text-cric-accent dark:border-slate-700 dark:bg-slate-800'
               }`}
             >

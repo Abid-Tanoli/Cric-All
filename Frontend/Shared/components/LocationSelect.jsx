@@ -340,7 +340,7 @@ export default function LocationSelect({
                       type="button"
                       onClick={submitAdd}
                       disabled={addBusy}
-                      className="rounded-lg bg-cric-accent px-3 py-2 text-[10px] font-black uppercase tracking-widest text-white disabled:opacity-50"
+                      className="rounded-lg bg-cric-accent px-3 py-2 text-[10px] font-black uppercase tracking-widest text-cric-on-accent disabled:opacity-50"
                     >
                       {addBusy ? "Saving…" : "Add"}
                     </button>

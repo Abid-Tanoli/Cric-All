@@ -288,7 +288,7 @@ const DetailedScorecard = ({ match }) => {
                               <td className="text-center py-2.5 px-2 text-cric-muted dark:text-slate-400">
                                 <button 
                                   onClick={() => setSelectedPlayerForWheel(selectedPlayerForWheel === playerId ? null : playerId)}
-                                                className={`p-1.5 rounded-lg transition-all ${selectedPlayerForWheel === playerId ? 'bg-cric-accent text-white shadow-lg' : 'bg-cric-bg dark:bg-slate-700 text-cric-muted dark:text-slate-400 hover:bg-cric-bg hover:text-cric-accent'}`}
+                                                className={`p-1.5 rounded-lg transition-all ${selectedPlayerForWheel === playerId ? 'bg-cric-accent text-cric-on-accent shadow-lg' : 'bg-cric-bg dark:bg-slate-700 text-cric-muted dark:text-slate-400 hover:bg-cric-bg hover:text-cric-accent'}`}
                                   title="View Wagon Wheel"
                                 >
                                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">

@@ -172,7 +172,7 @@ export default function ManagePlayers() {
               setEditingId(null);
               setEditingData({});
             }}
-            className="px-6 py-3 bg-cric-accent hover:bg-[#e55a2b] text-white rounded-xl font-black text-xs uppercase tracking-widest shadow-lg shadow-cric-accent/40 transition-all active:scale-95"
+            className="px-6 py-3 bg-cric-accent hover:bg-[#e55a2b] text-cric-on-accent rounded-xl font-black text-xs uppercase tracking-widest shadow-lg shadow-cric-accent/40 transition-all active:scale-95"
           >
             Assign Entry
           </button>
@@ -374,13 +374,13 @@ export default function ManagePlayers() {
                   <div className="flex gap-2">
                     <Link
                       to={`/admin/players/${p._id}`}
-                      className="flex-1 py-2.5 bg-cric-bg hover:bg-cric-accent hover:text-white text-cric-muted font-bold text-[9px] uppercase tracking-widest rounded-xl transition-all border border-cric-border text-center"
+                      className="flex-1 py-2.5 bg-cric-bg hover:bg-cric-accent hover:text-cric-on-accent text-cric-muted font-bold text-[9px] uppercase tracking-widest rounded-xl transition-all border border-cric-border text-center"
                     >
                       Profile
                     </Link>
                     <button
                       onClick={() => handleEdit(p)}
-                      className="flex-1 py-2.5 bg-cric-bg hover:bg-cric-accent hover:text-white text-cric-muted font-bold text-[9px] uppercase tracking-widest rounded-xl transition-all border border-cric-border"
+                      className="flex-1 py-2.5 bg-cric-bg hover:bg-cric-accent hover:text-cric-on-accent text-cric-muted font-bold text-[9px] uppercase tracking-widest rounded-xl transition-all border border-cric-border"
                     >
                       Edit
                     </button>
@@ -426,7 +426,7 @@ export default function ManagePlayers() {
               <button
                 onClick={() => setPage((prev) => Math.min(prev + 1, pagination.totalPages))}
                 disabled={page === pagination.totalPages}
-                className="px-3 sm:px-6 py-2 sm:py-3 bg-cric-accent text-white rounded-xl hover:bg-[#e55a2b] disabled:opacity-30 disabled:cursor-not-allowed text-[9px] sm:text-[10px] font-black uppercase tracking-widest transition-all shadow-xl"
+                className="px-3 sm:px-6 py-2 sm:py-3 bg-cric-accent text-cric-on-accent rounded-xl hover:bg-[#e55a2b] disabled:opacity-30 disabled:cursor-not-allowed text-[9px] sm:text-[10px] font-black uppercase tracking-widest transition-all shadow-xl"
               >
                 Next
               </button>

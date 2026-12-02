@@ -34,7 +34,7 @@ export default function ScorecardTab({ match, innings, selectedInnings, setSelec
               key={inn._id || index}
               onClick={() => setSelectedInnings(index)}
               className={`shrink-0 rounded-lg px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-black transition-all ${
-                selectedInnings === index ? "bg-cric-accent text-white" : "bg-cric-card text-cric-muted ring-1 ring-cric-border"
+                selectedInnings === index ? "bg-cric-accent text-cric-on-accent" : "bg-cric-card text-cric-muted ring-1 ring-cric-border"
               }`}
             >
               {teamName(team)}

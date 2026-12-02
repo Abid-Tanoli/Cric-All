@@ -72,7 +72,7 @@ export default function BlogGallery({ category, relatedId }) {
                 alt={blog.title} 
               />
             ) : (
-                <div className="w-full h-full bg-cric-accent flex items-center justify-center text-white font-black text-2xl italic">
+                <div className="w-full h-full bg-cric-accent flex items-center justify-center text-cric-on-accent font-black text-2xl italic">
                    BQ NEWS
                 </div>
             )}

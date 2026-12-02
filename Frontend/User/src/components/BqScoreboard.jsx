@@ -353,7 +353,7 @@ const BqScoreboard = ({ match }) => {
             onClick={() => setActiveTab(tab.id)}
             className={`px-4 py-2 rounded-lg text-xs font-black uppercase tracking-wider transition-all whitespace-nowrap ${
               activeTab === tab.id
-                ? 'bg-cric-accent text-white shadow'
+                ? 'bg-cric-accent text-cric-on-accent shadow'
                 : 'text-cric-muted hover:text-cric-text hover:bg-cric-bg'
             }`}
           >

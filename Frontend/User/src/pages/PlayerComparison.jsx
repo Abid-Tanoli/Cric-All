@@ -147,7 +147,7 @@ const PlayerComparison = () => {
             {player1 && (
               <div className="mt-4 bg-cric-bg rounded-lg p-4">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 bg-cric-accent rounded-full flex items-center justify-center text-white font-black text-sm">
+                  <div className="w-10 h-10 bg-cric-accent rounded-full flex items-center justify-center text-cric-on-accent font-black text-sm">
                     {player1.name?.charAt(0)}
                   </div>
                   <div>
@@ -186,7 +186,7 @@ const PlayerComparison = () => {
             {player2 && (
               <div className="mt-4 bg-cric-bg rounded-lg p-4">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 bg-cric-accent rounded-full flex items-center justify-center text-white font-black text-sm">
+                  <div className="w-10 h-10 bg-cric-accent rounded-full flex items-center justify-center text-cric-on-accent font-black text-sm">
                     {player2.name?.charAt(0)}
                   </div>
                   <div>
@@ -215,7 +215,7 @@ const PlayerComparison = () => {
               return (
                 <div key={category.key} className="bg-cric-card rounded-xl border border-cric-border overflow-hidden">
                   <div className="bg-cric-accent px-6 py-4">
-                    <h3 className="text-lg font-black text-white uppercase tracking-tight">{category.label}</h3>
+                    <h3 className="text-lg font-black text-cric-on-accent uppercase tracking-tight">{category.label}</h3>
                   </div>
                   <div className="overflow-x-auto">
                     <table className="w-full text-sm">

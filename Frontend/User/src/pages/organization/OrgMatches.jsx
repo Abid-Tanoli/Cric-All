@@ -527,7 +527,7 @@ export function MatchSetup({ orgId, match, onClose, onSaved }) {
                         aria-pressed={on}
                         className={`flex w-full items-center justify-between gap-3 rounded-lg border px-3 py-2 text-left transition ${
                           on
-                            ? "border-cric-accent bg-cric-accent text-white"
+                            ? "border-cric-accent bg-cric-accent text-cric-on-accent"
                             : "border-cric-border bg-cric-bg text-cric-text hover:border-cric-accent/60"
                         }`}
                       >

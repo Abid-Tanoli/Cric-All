@@ -9,7 +9,7 @@ export default function SquadList({ squads = [] }) {
     <div className="grid gap-4 md:grid-cols-2">
       {squads.map((squad) => (
         <div key={squad.teamName} className="overflow-hidden rounded-2xl bg-cric-card shadow-sm ring-1 ring-cric-border">
-          <div className="bg-cric-accent px-4 py-3 text-white">
+          <div className="bg-cric-accent px-4 py-3 text-cric-on-accent">
             <h3 className="text-sm font-black uppercase tracking-wide">{squad.teamName}</h3>
             <p className="text-[10px] font-bold uppercase tracking-widest text-cric-accent">{squad.players.length} players</p>
           </div>

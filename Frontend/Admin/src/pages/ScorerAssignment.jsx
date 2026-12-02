@@ -239,7 +239,7 @@ export default function ScorerAssignment() {
 
           <button
             type="button"
-            className="mt-4 rounded-lg bg-cric-accent px-4 py-2 text-sm font-bold text-white disabled:opacity-50"
+            className="mt-4 rounded-lg bg-cric-accent px-4 py-2 text-sm font-bold text-cric-on-accent disabled:opacity-50"
             onClick={save}
             disabled={!match || saving}
           >

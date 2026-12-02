@@ -172,7 +172,7 @@ export default function NextBowlerModal({
                   type="button"
                   onClick={handleCreate}
                   disabled={saving}
-                  className="score-touch-btn w-full rounded-xl bg-cric-accent px-3 py-3 text-xs font-black uppercase tracking-widest text-white disabled:opacity-60"
+                  className="score-touch-btn w-full rounded-xl bg-cric-accent px-3 py-3 text-xs font-black uppercase tracking-widest text-cric-on-accent disabled:opacity-60"
                 >
                   {saving ? 'Creating…' : 'Create & select'}
                 </button>

@@ -58,7 +58,7 @@ export default function CommentaryTab({
               onClick={() => setFilter(f.key)}
               className={`px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg text-[9px] sm:text-[10px] font-black uppercase tracking-wider transition-all ${
                 filter === f.key
-                  ? `${f.color || 'bg-cric-accent'} text-white`
+                  ? `${f.color || 'bg-cric-accent'} text-cric-on-accent`
                   : 'text-cric-muted hover:text-cric-text bg-cric-bg'
               }`}
             >
@@ -69,7 +69,7 @@ export default function CommentaryTab({
         <button
           onClick={() => setCompact(c => !c)}
           className={`px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg text-[9px] sm:text-[10px] font-black uppercase tracking-wider transition-all ${
-            compact ? 'bg-cric-accent text-white' : 'text-cric-muted hover:text-cric-text bg-cric-bg'
+            compact ? 'bg-cric-accent text-cric-on-accent' : 'text-cric-muted hover:text-cric-text bg-cric-bg'
           }`}
         >
           {compact ? 'Full' : 'Compact'}
@@ -121,7 +121,7 @@ export default function CommentaryTab({
         <button
           type="button"
           onClick={onLoadMore}
-          className="w-full rounded-xl bg-cric-accent px-4 py-3 font-black text-white text-xs sm:text-sm hover:opacity-90 transition-all shadow-md"
+          className="w-full rounded-xl bg-cric-accent px-4 py-3 font-black text-cric-on-accent text-xs sm:text-sm hover:opacity-90 transition-all shadow-md"
         >
           Load More Commentary
         </button>

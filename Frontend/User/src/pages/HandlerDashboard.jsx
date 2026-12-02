@@ -104,7 +104,7 @@ export default function HandlerDashboard() {
             </div>
             <button
               onClick={() => setShowForm(v => !v)}
-              className="rounded-lg bg-cric-accent px-6 py-3 text-xs font-black uppercase tracking-widest text-white shadow-sm transition hover:bg-orange-600"
+              className="rounded-lg bg-cric-accent px-6 py-3 text-xs font-black uppercase tracking-widest text-cric-on-accent shadow-sm transition hover:bg-orange-600"
             >
               {showForm ? "Cancel Request" : "+ Request Team / Tournament"}
             </button>
@@ -131,7 +131,7 @@ export default function HandlerDashboard() {
                       type="button"
                       onClick={() => setType(t)}
                       className={`rounded-lg border px-4 py-2 text-xs font-black uppercase tracking-widest transition-all ${
-                        type === t ? "border-cric-accent bg-cric-accent text-white" : "border-cric-border bg-cric-bg text-cric-muted hover:text-cric-text"
+                        type === t ? "border-cric-accent bg-cric-accent text-cric-on-accent" : "border-cric-border bg-cric-bg text-cric-muted hover:text-cric-text"
                       }`}
                     >
                       {typeLabel(t)}
@@ -226,7 +226,7 @@ export default function HandlerDashboard() {
               <button
                 type="submit"
                 disabled={submitting || !name.trim()}
-                className="rounded-lg bg-cric-accent px-6 py-3 text-xs font-black uppercase tracking-widest text-white shadow-sm transition hover:bg-orange-600 disabled:opacity-60"
+                className="rounded-lg bg-cric-accent px-6 py-3 text-xs font-black uppercase tracking-widest text-cric-on-accent shadow-sm transition hover:bg-orange-600 disabled:opacity-60"
               >
                 {submitting ? "Submitting..." : "Submit Request"}
               </button>

@@ -38,7 +38,7 @@ export default function CricketNews() {
           </div>
           <button
             onClick={fetchNews}
-            className="bg-cric-accent hover:bg-cric-text text-white text-[10px] font-black uppercase tracking-widest px-5 py-2.5 rounded-xl transition-all"
+            className="bg-cric-accent hover:bg-cric-text text-cric-on-accent text-[10px] font-black uppercase tracking-widest px-5 py-2.5 rounded-xl transition-all"
           >
             Refresh
           </button>
@@ -51,7 +51,7 @@ export default function CricketNews() {
               onClick={() => setActiveFilter(source)}
               className={`px-5 py-2.5 rounded-xl text-[11px] font-black uppercase tracking-widest whitespace-nowrap transition-all ${
                 activeFilter === source
-                  ? 'bg-cric-accent text-white shadow-lg'
+                  ? 'bg-cric-accent text-cric-on-accent shadow-lg'
                   : 'bg-cric-card dark:bg-slate-800 text-cric-muted hover:text-cric-accent border border-cric-border dark:border-slate-700'
               }`}
             >

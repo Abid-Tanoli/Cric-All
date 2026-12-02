@@ -267,7 +267,7 @@ export default function TeamForm({ editMode, currentTeam, onSave, onCancel }) {
             onClick={() => setActiveTab(tab.key)}
             className={`px-6 py-3 font-bold text-xs uppercase tracking-wider transition-all rounded-t-xl ${
               activeTab === tab.key
-                ? 'bg-cric-accent text-white'
+                ? 'bg-cric-accent text-cric-on-accent'
                 : 'text-cric-muted hover:text-cric-text hover:bg-cric-bg'
             }`}
           >
@@ -442,7 +442,7 @@ export default function TeamForm({ editMode, currentTeam, onSave, onCancel }) {
               <button
                 type="button"
                 onClick={handleLocationSearch}
-                className="bg-cric-accent hover:bg-[#e55a2b] text-white font-black text-xs uppercase tracking-widest rounded-xl px-6 py-3 transition-all"
+                className="bg-cric-accent hover:bg-[#e55a2b] text-cric-on-accent font-black text-xs uppercase tracking-widest rounded-xl px-6 py-3 transition-all"
               >
                 Search
               </button>
@@ -765,7 +765,7 @@ export default function TeamForm({ editMode, currentTeam, onSave, onCancel }) {
         <button
           type="submit"
           disabled={loading}
-          className="bg-cric-accent hover:bg-[#e55a2b] text-white font-black text-xs uppercase tracking-widest rounded-xl px-8 py-4 transition-all disabled:opacity-50"
+          className="bg-cric-accent hover:bg-[#e55a2b] text-cric-on-accent font-black text-xs uppercase tracking-widest rounded-xl px-8 py-4 transition-all disabled:opacity-50"
         >
           {loading ? 'Saving...' : editMode ? 'Update Team' : 'Create Team'}
         </button>

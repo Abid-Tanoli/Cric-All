@@ -101,7 +101,7 @@ export default function SeriesLiveCommentary({ seriesId }) {
           <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75" />
           <span className="relative inline-flex rounded-full h-3 w-3 bg-green-500" />
         </span>
-        <h3 className="text-white font-black uppercase tracking-wider text-sm">LIVE COMMENTARY</h3>
+        <h3 className="text-cric-on-accent font-black uppercase tracking-wider text-sm">LIVE COMMENTARY</h3>
       </div>
 
       <div className="p-4 space-y-3">

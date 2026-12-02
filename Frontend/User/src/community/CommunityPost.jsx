@@ -315,7 +315,7 @@ export default function CommunityPost() {
                 disabled={likePending}
                 aria-pressed={Boolean(post.likedByMe)}
                 className={`min-h-[40px] rounded-lg px-4 text-xs font-black uppercase tracking-widest transition ${
-                  post.likedByMe ? "bg-cric-accent text-white" : "border border-cric-border text-cric-muted hover:text-cric-accent"
+                  post.likedByMe ? "bg-cric-accent text-cric-on-accent" : "border border-cric-border text-cric-muted hover:text-cric-accent"
                 }`}
               >
                 ♥ {post.likeCount ?? 0}

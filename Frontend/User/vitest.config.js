@@ -26,6 +26,9 @@ export default defineConfig({
       'clsx': path.resolve(currentDir, 'node_modules/clsx'),
       'tailwind-merge': path.resolve(currentDir, 'node_modules/tailwind-merge'),
       'sonner': path.resolve(currentDir, 'node_modules/sonner'),
+      // shadcn components from `npx shadcn add` import cn and lucide-react.
+      'cn': path.resolve(currentDir, 'node_modules/cn'),
+      'lucide-react': path.resolve(currentDir, 'node_modules/lucide-react'),
     },
   },
   test: {

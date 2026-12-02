@@ -171,7 +171,7 @@ export default function CommunitySettings() {
               }}
               className={`rounded-lg border px-4 py-2.5 text-xs font-black uppercase tracking-widest transition-all disabled:opacity-50 ${
                 settings.postMode === opt.value
-                  ? "border-cric-accent bg-cric-accent text-white"
+                  ? "border-cric-accent bg-cric-accent text-cric-on-accent"
                   : "border-cric-border bg-cric-bg text-cric-muted hover:text-cric-text"
               }`}
             >
@@ -219,7 +219,7 @@ export default function CommunitySettings() {
           type="button"
           onClick={saveLimits}
           disabled={saving}
-          className="mt-4 rounded-lg bg-cric-accent px-6 py-3 text-xs font-black uppercase tracking-widest text-white transition hover:bg-orange-600 disabled:opacity-60"
+          className="mt-4 rounded-lg bg-cric-accent px-6 py-3 text-xs font-black uppercase tracking-widest text-cric-on-accent transition hover:bg-orange-600 disabled:opacity-60"
         >
           {saving ? "Saving..." : "Save limits"}
         </button>

@@ -20,7 +20,7 @@ function BallBadge({ ball, small = false }) {
         : isWicket
             ? "bg-red-600 text-white shadow-red-500/40"
             : isSix ? "bg-purple-600 text-white shadow-purple-500/40"
-                : isFour ? "bg-cric-accent text-white shadow-cric-accent/40"
+                : isFour ? "bg-cric-accent text-cric-on-accent shadow-cric-accent/40"
                     : (isWide || isNoBall || isLegBye || isBye) ? "bg-amber-500 text-white shadow-amber-500/40"
                         : "bg-white/10 text-slate-300 shadow-white/5";
 

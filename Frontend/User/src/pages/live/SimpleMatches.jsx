@@ -90,7 +90,7 @@ function MatchRow({ match }) {
             <TeamLine key={team?._id || index} match={match} team={team} index={index} live={status.live} />
           ))}
         </ul>
-        {resultLine ? <span className="mt-2 block text-base font-semibold text-[var(--ui-primary)]">{resultLine}</span> : null}
+        {resultLine ? <span className="mt-2 block text-base font-semibold text-[var(--ui-accent)]">{resultLine}</span> : null}
       </Link>
     </li>
   );
@@ -108,7 +108,7 @@ function TournamentGroup({ group, index }) {
           <Link
             to={group.to}
             aria-label={`View tournament: ${group.name}`}
-            className="flex min-h-[48px] shrink-0 items-center text-base font-semibold text-[var(--ui-primary)] underline underline-offset-4"
+            className="flex min-h-[48px] shrink-0 items-center text-base font-semibold text-[var(--ui-accent)] underline underline-offset-4"
           >
             View tournament
           </Link>
@@ -193,7 +193,7 @@ export default function SimpleMatches({ activeTab, onTabChange, live, results, u
         {!error && groups.length === 0 ? (
           <div className="ui-card text-center">
             <p>{hasMatches ? EMPTY_TEXT[activeTab] : filtered ? NOTHING_FILTERED_TEXT : NOTHING_TEXT}</p>
-            <Link to="/tournaments" className="mt-2 inline-flex min-h-[48px] items-center text-base font-semibold text-[var(--ui-primary)] underline underline-offset-4">
+            <Link to="/tournaments" className="mt-2 inline-flex min-h-[48px] items-center text-base font-semibold text-[var(--ui-accent)] underline underline-offset-4">
               Browse tournaments
             </Link>
           </div>

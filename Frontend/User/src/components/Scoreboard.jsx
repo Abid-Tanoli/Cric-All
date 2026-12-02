@@ -113,7 +113,7 @@ export default function Scoreboard({ matchId }) {
   return (
     <div className="space-y-6">
       {/* Match Summary Header */}
-      <div className="bg-cric-accent text-white p-6 rounded-2xl">
+      <div className="bg-cric-accent text-cric-on-accent p-6 rounded-2xl">
         <h2 className="text-xs font-black uppercase tracking-widest text-blue-300 mb-4">Match Summary</h2>
 
         {/* Innings Summary */}
@@ -152,7 +152,7 @@ export default function Scoreboard({ matchId }) {
       {/* Batting Scorecard */}
       <div className="bg-cric-card rounded-2xl shadow-sm border border-cric-border overflow-hidden">
         <div className="bg-cric-accent px-6 py-4">
-          <h3 className="text-lg font-black text-white uppercase tracking-tight">
+          <h3 className="text-lg font-black text-cric-on-accent uppercase tracking-tight">
             {match.teams.find(t => (t._id || t) === battingTeamId)?.name || `Innings ${activeInnings + 1}`} - Batting
           </h3>
         </div>
@@ -249,7 +249,7 @@ export default function Scoreboard({ matchId }) {
       {/* Bowling Scorecard */}
       <div className="bg-cric-card rounded-2xl shadow-sm border border-cric-border overflow-hidden">
         <div className="bg-cric-accent px-6 py-4">
-          <h3 className="text-lg font-black text-white uppercase tracking-tight">Bowling</h3>
+          <h3 className="text-lg font-black text-cric-on-accent uppercase tracking-tight">Bowling</h3>
         </div>
 
         <div className="overflow-x-auto">

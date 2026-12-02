@@ -141,7 +141,7 @@ export function PerformerCard({ label, performer, detail }) {
       to={`/players/${performer._id}`}
       className="flex items-center gap-3 rounded-xl border border-cric-border bg-cric-bg px-4 py-3 transition-all hover:border-cric-accent"
     >
-      <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-cric-accent font-black text-white">
+      <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-cric-accent font-black text-cric-on-accent">
         {performer.imageUrl ? (
           <SafeImage src={performer.imageUrl} alt="" className="h-full w-full object-cover" />
         ) : (

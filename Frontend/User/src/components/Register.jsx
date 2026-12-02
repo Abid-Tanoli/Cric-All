@@ -148,7 +148,7 @@ export default function Register({ onSuccess, onCancel, embedded = false }) {
   return (
     <div className={embedded ? "w-full" : "fixed inset-0 z-[80] flex items-center justify-center bg-cric-text/70 px-4 py-8 backdrop-blur-sm"}>
       <div className="max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-xl border border-cric-border bg-cric-card shadow-sm">
-        <div className="bg-cric-accent px-6 py-5 text-white">
+        <div className="bg-cric-accent px-6 py-5 text-cric-on-accent">
           <div className="flex items-start justify-between gap-4">
             <div className="flex items-start gap-3">
               <BrandMark full size={32} chip />
@@ -202,7 +202,7 @@ export default function Register({ onSuccess, onCancel, embedded = false }) {
                   type="button"
                   onClick={finishSignup}
                   disabled={Boolean(postSignup.user.email) && postSignup.user.emailVerified !== true}
-                  className="rounded-lg bg-cric-accent px-8 py-3 text-xs font-black uppercase tracking-widest text-white shadow-sm transition hover:bg-orange-600 disabled:opacity-60"
+                  className="rounded-lg bg-cric-accent px-8 py-3 text-xs font-black uppercase tracking-widest text-cric-on-accent shadow-sm transition hover:bg-orange-600 disabled:opacity-60"
                 >
                   Continue
                 </button>
@@ -355,7 +355,7 @@ export default function Register({ onSuccess, onCancel, embedded = false }) {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="rounded-lg bg-cric-accent px-6 py-3 text-[10px] font-black uppercase tracking-widest text-white shadow-sm transition hover:bg-orange-600 disabled:opacity-60"
+                  className="rounded-lg bg-cric-accent px-6 py-3 text-[10px] font-black uppercase tracking-widest text-cric-on-accent shadow-sm transition hover:bg-orange-600 disabled:opacity-60"
                 >
                   {loading ? 'Registering...' : 'Create Account'}
                 </button>

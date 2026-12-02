@@ -47,7 +47,7 @@ export const ballClass = (ball) => {
   if (ball?.isWide || ball?.isNoBall || ball?.isLegBye || ball?.isBye) {
     return "bg-orange-100 text-orange-700 ring-1 ring-orange-200 dark:bg-orange-900/30 dark:text-orange-300 dark:ring-orange-800";
   }
-  if (ballRuns(ball) === 4) return "bg-cric-accent text-white";
+  if (ballRuns(ball) === 4) return "bg-cric-accent text-cric-on-accent";
   if (ballRuns(ball) === 6) return "bg-purple-600 text-white";
   if (ballRuns(ball) === 0) return "bg-cric-border text-cric-text";
   return "bg-cric-text text-cric-card";

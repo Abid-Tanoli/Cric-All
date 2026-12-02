@@ -88,7 +88,7 @@ export default function LiveCommentary({ matchId, match }) {
       <div className="bg-cric-accent px-6 py-4 flex items-center gap-3">
         <span className="text-2xl">🎙️</span>
         <div>
-          <h3 className="text-white font-black uppercase tracking-wider text-sm">LIVE COMMENTARY</h3>
+          <h3 className="text-cric-on-accent font-black uppercase tracking-wider text-sm">LIVE COMMENTARY</h3>
           <p className="text-[10px] text-blue-200 uppercase tracking-widest font-bold">
             {feed.length} balls recorded
           </p>
