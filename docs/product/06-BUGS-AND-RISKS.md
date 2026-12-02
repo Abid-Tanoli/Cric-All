@@ -12,7 +12,7 @@
 | **B2** | NRR har innings ko poore overs deta tha: 10 over mein 101 ka chase +0.05, hona chahiye +5.10. Naya qaida: asal balls, all out par poora quota (ICC; Abid ka faisla 26 Nov) | CHALAYA | MERGED #90, deploy 28 Nov tak; `stats:recompute --apply` 28 Nov. League table par live jaanch baqi |
 | **B3** | Abandoned match par points nahi | CHALAYA | MERGED #90, deploy 28 Nov tak. Abandoned league match par live jaanch baqi |
 | **B4** | Update se data mitna: zod 4 `.partial()` ke bawajood `.default()` lagata hai. Idara, team (chhupi team public ho jati), player (location) | CHALAYA | Idara: MERGED #86 (deploy 26 Nov). Team/player: MERGED #87 (deploy 28 Nov tak). Live jaanch baqi |
-| **B6** | Ball dohri lag sakti hai (retry); offline nahi | PARHA | MERGED #97 (retry), deploy 28 Nov. Offline: T3.5 |
+| **B6** | Ball dohri lag sakti hai (retry); offline nahi | PARHA | MERGED #97 (retry), deploy 28 Nov. Retry wala hissa live par dekha 1 Dec (T1.2, [COMPLETED.md](COMPLETED.md)). Offline: T3.5 |
 
 **Jab tak B4 deploy na ho, live par na karein:** club page ka public toggle, team edit, Admin ka activate/deactivate. Deploy ke baad (25 Nov 14:33 UTC tak) kisi idaray ka record nahi badla tha.
 
