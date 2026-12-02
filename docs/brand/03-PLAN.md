@@ -17,7 +17,7 @@ Research: [01-RESEARCH.md](01-RESEARCH.md) · Brief: [02-BRAND-BRIEF.md](02-BRAN
 | # | Faisla | Mera mashwara |
 |---|---|---|
 | F1 | Rasta: A Scorebook, B Tape Ball, C Outfield | ✅ **B Tape Ball** (aap ka faisla, 2 Dec 2026) |
-| F2 | Logo kaun banaye: (a) designer brief se, (b) AI tool ke khaake + designer/Claude SVG mein, (c) Claude seedha SVG concept code mein banaye, aap chunein | (a) ya (b). Logo saalon chalega; ek insaani designer ki ek do din ki mehnat faida degi. (c) jaldi hai magar "khaaka" darje ka |
+| F2 | Logo kaun banaye: (a) designer brief se, (b) AI tool ke khaake + designer/Claude SVG mein, (c) Claude seedha SVG concept code mein banaye | ✅ **(a) Designer, brief se** (aap ka faisla, 2 Dec 2026). Designer ko dene ke liye: `logo-brief.html` / PDF; hire karne ka tareeqa: [05-DESIGNER-HANDOFF.md](05-DESIGNER-HANDOFF.md) |
 | F3 | Line (tagline): "Every match counts" / "Your match, live" / "Cricket for all" | "Cricket for all" (naam se jurti hai) |
 | F4 | UI font: Atkinson Hyperlegible Next ya Inter | Spike (1.1) ho gaya: **Atkinson** (tabular hindse hain, 33KB, I/l/1 alag). Score: **Barlow Semi Condensed 700**, Big Shoulders nahi ([04-FONT-SPIKE.md](04-FONT-SPIKE.md)). Aap ki haan baqi |
 | F5 | Urdu font: Noto Nastaliq Urdu, Gulzar, ya Noto Naskh rakhein | 3-5 users ke saath dikha kar (1.2) |
