@@ -91,7 +91,7 @@ Teeno ka contrast script se naapa: har text jori 4.5:1 se upar.
 | Text | `#1b2a4a` | `#14213d` | `#0e1a2b` |
 | Live / wicket | `#c8102e` | `#d7263d` | `#c1121f` |
 | Logo ka khayal | Crease lines se bana "C" | Tape lipti gend (gol + tirchhi patti) | Teen stumps + bail, live nuqte ke saath |
-| Score font | Barlow Semi Condensed | Big Shoulders Display | Saira Condensed |
+| Score font | Barlow Semi Condensed | ~~Big Shoulders Display~~ → Barlow Semi Condensed (spike: Big Shoulders ke hindse hilte hain, [04](04-FONT-SPIKE.md)) | Saira Condensed |
 | Khatra | Thora "office" jaisa | Peela text ke liye nahi (safed par 1.62:1), sirf bhare button par | Cricbuzz aur PCB bhi hare hain: gum hone ka dar |
 
 **Sifarish: B, Tape Ball.** Wajah: (1) dhoop mein sab se tez farq (peela + gehra neela); (2) tape ball Pakistan ki grassroots cricket ki apni pehchan hai, yani bilkul CricAll ka user, magar design international; (3) hare aur neele competitors mein alag dikhta hai; (4) do rang mein jersey/embroidery asaan; (5) saada gol nishan 16px par bhi parha jata hai. Khatra aur hal: peela kabhi text ka rang nahi (links neele `#1f4fd1`); school/company ke liye "sanjeeda" dikhne ke liye baqi UI gehra neela aur saaf rakhna.

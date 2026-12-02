@@ -16,10 +16,10 @@ Research: [01-RESEARCH.md](01-RESEARCH.md) · Brief: [02-BRAND-BRIEF.md](02-BRAN
 
 | # | Faisla | Mera mashwara |
 |---|---|---|
-| F1 | Rasta: A Scorebook, B Tape Ball, C Outfield | **B** (wajah: research §6) |
+| F1 | Rasta: A Scorebook, B Tape Ball, C Outfield | ✅ **B Tape Ball** (aap ka faisla, 2 Dec 2026) |
 | F2 | Logo kaun banaye: (a) designer brief se, (b) AI tool ke khaake + designer/Claude SVG mein, (c) Claude seedha SVG concept code mein banaye, aap chunein | (a) ya (b). Logo saalon chalega; ek insaani designer ki ek do din ki mehnat faida degi. (c) jaldi hai magar "khaaka" darje ka |
 | F3 | Line (tagline): "Every match counts" / "Your match, live" / "Cricket for all" | "Cricket for all" (naam se jurti hai) |
-| F4 | UI font: Atkinson Hyperlegible Next ya Inter | Atkinson, agar spike (1.1) mein tabular hindse pass hon |
+| F4 | UI font: Atkinson Hyperlegible Next ya Inter | Spike (1.1) ho gaya: **Atkinson** (tabular hindse hain, 33KB, I/l/1 alag). Score: **Barlow Semi Condensed 700**, Big Shoulders nahi ([04-FONT-SPIKE.md](04-FONT-SPIKE.md)). Aap ki haan baqi |
 | F5 | Urdu font: Noto Nastaliq Urdu, Gulzar, ya Noto Naskh rakhein | 3-5 users ke saath dikha kar (1.2) |
 | F6 | Light default rahe (dhoop) | Haan |
 
@@ -27,8 +27,8 @@ Research: [01-RESEARCH.md](01-RESEARCH.md) · Brief: [02-BRAND-BRIEF.md](02-BRAN
 
 | Task | Kaam | Mukammal jab |
 |---|---|---|
-| 1.1 Font spike | Atkinson Hyperlegible Next, chuna hua score font, Inter: `tnum`, file size (variable, Latin subset), 360px par "186/4 (19.3)" | Ek chhota HTML/table jis mein naap aur screenshot; F4 ka faisla |
-| 1.2 Urdu font test | Teen fonts mein 3 form helper lines, 15/16px, 3-5 asli users | Kaunsa sab se jaldi parha gaya, note |
+| 1.1 Font spike ✅ | Atkinson Hyperlegible Next, chuna hua score font, Inter: `tnum`, file size (variable, Latin subset), 360px par "186/4 (19.3)" | Ho gaya 2 Dec: [04-FONT-SPIKE.md](04-FONT-SPIKE.md) |
+| 1.2 Urdu font test | Teen fonts mein 3 form helper lines, 3-5 asli users. Test page taiyar (font test artifact, section 3, naam chhupe hue, ginti phone par) | Kaunsa sab se jaldi parha gaya, note |
 | 1.3 Logo | Brief se designer/AI ke 3 concept → aap 1 chunein → refine → aakhri files (brief §10) | SVG + icons + guide, brief §11 ke 6 test pass |
 | 1.4 Trademark talaash | IPO Pakistan aur ek global search, reverse image | Kuch milta julta nahi, ya note |
 

@@ -2,7 +2,9 @@
 
 Version 1 · 2 Dec 2026 · Owner: Abid Ali Tanoli · Research: [01-RESEARCH.md](01-RESEARCH.md)
 
-> **Roman Urdu khulasa:** yeh brief designer (ya AI image tool) ko diya jata hai. Is mein likha hai CricAll kya hai, kis ke liye, kaisa mehsoos ho, logo mein kya chahiye aur kya bilkul nahi, kaunsi files chahiyein, aur logo kaise parkhenge. Section 7 mein teen raste hain; **B (Tape Ball) sifarish** hai, aakhri faisla aap ka. Section 12 mein AI tool ke liye taiyar prompts hain.
+> **Roman Urdu khulasa:** yeh brief designer (ya AI image tool) ko diya jata hai. Is mein likha hai CricAll kya hai, kis ke liye, kaisa mehsoos ho, logo mein kya chahiye aur kya bilkul nahi, kaunsi files chahiyein, aur logo kaise parkhenge. **Rasta B (Tape Ball) chuna gaya hai (2 Dec 2026).** A aur C sirf hawale ke liye section 7 mein rakhe hain. Section 12 mein AI tool ke liye taiyar prompts hain.
+
+**Decision (2 Dec 2026): Route B, Tape Ball, is chosen.** Design only in this route. Routes A and C stay in section 7 for context; do not develop them.
 
 ## 1. What CricAll is
 
@@ -55,10 +57,10 @@ The scorer's notebook: calm, exact, trustworthy.
 - Score type: Barlow Semi Condensed.
 - Logo territory: a "C" drawn from crease lines (the popping crease and return creases seen from above), optionally with three stump dots.
 
-### B. Tape Ball (recommended)
+### B. Tape Ball (chosen)
 The tape-wrapped tennis ball of street and gully cricket: energetic, local, unmistakable.
 - Colours: Night Ink `#14213d` (text, dark surfaces), Tape Yellow `#ffc20e` (main action, always with Night Ink text, never as text on white), Boundary Blue `#1f4fd1` (links, info), Chalk `#f7f9fc` / `#ffffff`, Wicket Red `#d7263d` (live, wicket), Turf Green `#1e7d4f` (success).
-- Score type: Big Shoulders Display.
+- Score type: Barlow Semi Condensed 700 (has tabular figures, so live scores do not jump). Big Shoulders Display was the first idea, but its digits are proportional (at 48 px "111/1" is 63 px wide and "888/8" 101 px), so it may only inspire the wordmark. See [04-FONT-SPIKE.md](04-FONT-SPIKE.md).
 - Logo territory: a ball wrapped with one or two diagonal bands of tape. Simple circle plus band, readable at 16 px, ownable, and it tells the grassroots story without a bat or flames.
 
 ### C. Outfield
@@ -114,7 +116,7 @@ The green field: the most literal cricket colour.
 5. **Story test:** does it say "local cricket for everyone" without a bat-and-ball cliché?
 6. **Uniqueness:** a reverse-image and trademark search (Pakistan IPO and a global database) finds nothing too close.
 
-**Process:** 3 concept sketches (one per route or three in the chosen route) → feedback → 1 refined direction with app icon and favicon mock-ups → final files and guide.
+**Process:** 3 concept sketches, all within Route B (for example: one tape band, two bands, the band forming a "C" or an "A") → feedback → 1 refined direction with app icon and favicon mock-ups → final files and guide.
 
 ## 12. Appendix: prompts for an AI image tool (concept sketches only)
 
