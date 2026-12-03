@@ -49,6 +49,12 @@ Some pages still have hard-coded orange (`orange-*` classes, `#ff6b35` in charts
 - **No emojis, anywhere in the UI** (labels, toasts, empty states, data lists). They render differently on every phone and cannot take the theme colour; `noEmoji.test.js` fails on them. Use the one icon set instead: `import { Icon } from "@shared/ui/icons"` (relative path inside Frontend/Shared), then `<Icon name="trophy" />`. It sizes to the text (1.1em) and takes `currentColor`, so a parent's `text-4xl` or `text-link` sets it. Names live in `ICONS` in `Frontend/Shared/ui/icons.jsx` (Lucide plus `bat` and `ball` cricket glyphs); add a Lucide icon there rather than importing `lucide-react` all over. Data lists store the icon name (`icon: "school"`) and the render site draws `<Icon name={item.icon} />`. Native `<option>` text cannot hold icons: text only. Icons are decorative; for an icon that stands alone pass `label`, and give icon-only buttons an `aria-label`.
 - Dark mode: `.dark` on `<html>` (the theme button). `dark:` utilities follow it (custom variant in tokens.css).
 
+## Navigation and filters
+- **One navigation model:** the same five places everywhere: Home, Matches, Tournaments, My club (Join when signed out), More. Phones (< 640px): `BottomNav`; tablets (640-1023px): `NavRail` on the left (the page shifts by its 100px); desktop: links in `Header`. Other sections, the theme switch and the account live in `MoreSheet`; the desktop header shows Teams and Players inline and the rest in its More menu. Add a section through `useBrowseSections` (siteSections.js), not by editing the bars.
+- Active place: a Tape Yellow pill behind the icon (bars) or a Boundary Blue underline (desktop links). Never a big filled button for "current page".
+- **Filters on list pages:** one `FilterBar` row (components/FilterBar.jsx) holding `FilterSelect`s (native selects: the phone's own picker), `LevelFilter`, `AgeFilter`, `LocationFilters` (a Place button opening a dialog) and `ClearFilters`. No stacks of pill chips and no filter sidebars. Keep filter state in the URL so a shared link reproduces the view.
+- Status switches (All / Live / Upcoming / Results) are a neutral segmented control (`bg-muted` track, selected `bg-card`), not yellow.
+
 ## Components
 Import from the kit: `import { Button, Card, CardHeader, CardTitle, CardContent, Input, Label, UrduHint, Badge, Tabs, Table, Dialog, Sheet, Select, NativeSelect } from "@shared/ui/shadcn"`. Check `Frontend/Shared/ui/shadcn/index.js` before building something new.
 
