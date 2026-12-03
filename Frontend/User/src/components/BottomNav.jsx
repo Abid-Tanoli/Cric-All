@@ -1,43 +1,14 @@
 import React, { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
+import { Icon } from "@shared/ui/icons";
 
-// T2.3 / 03-UI-UX.md §5: four big buttons stuck to the bottom of a phone
-// screen. Everything else is under "More" in the header. Hidden from 1024px up,
-// where the header lists every section.
-
-const icon = (children) =>
-  function NavIcon() {
-    return (
-      <svg aria-hidden="true" viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        {children}
-      </svg>
-    );
-  };
-
-const HomeIcon = icon(<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" />);
-const MatchesIcon = icon(
-  <>
-    <path d="M4 20.5 3.5 17 14 6.5l3.5 3.5L7 20.5z" />
-    <path d="m16 5 3-3 3 3-3 3" />
-    <circle cx="18" cy="18" r="2.5" />
-  </>
-);
-const TrophyIcon = icon(
-  <>
-    <path d="M8 3h8v6a4 4 0 0 1-8 0z" />
-    <path d="M8 5H5a3 3 0 0 0 3 5M16 5h3a3 3 0 0 1-3 5M12 13v4M8 21h8M9.5 17h5" />
-  </>
-);
-const ClubIcon = icon(
-  <>
-    <circle cx="9" cy="8" r="3.5" />
-    <path d="M2.5 20.5a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.5a6.5 6.5 0 0 1 3 6" />
-  </>
-);
+// Brand refresh, plan step 3 (docs/brand/03-PLAN.md): one navigation model on
+// every screen size, the same five places everywhere. Phones (< 640px) get
+// this bottom bar; tablets get NavRail; desktops get the links in Header.
 
 // The live scoring screens use the whole screen; a tab bar there invites a
 // wrong tap in the middle of an over.
-const SCORING = /^\/organization\/[^/]+\/matches\/[^/]+\/score(\/|$)/;
+export const SCORING = /^\/organization\/[^/]+\/matches\/[^/]+\/score(\/|$)/;
 
 /** A field that brings up the phone keyboard (the bar would sit on top of it). */
 export function opensKeyboard(el) {
@@ -47,19 +18,23 @@ export function opensKeyboard(el) {
   return /^(text|search|email|tel|url|number|password|date|time|datetime-local)?$/.test(el.type || "");
 }
 
-/** The four tabs. Signed out, "My club" is "Join". */
+/** The four places. Signed out, "My club" is "Join". "More" is a fifth button, not a place. */
 export function bottomNavTabs(user) {
   return [
-    { id: "home", label: "Home", to: "/", Icon: HomeIcon, active: (path) => path === "/" },
-    { id: "matches", label: "Matches", to: "/live", Icon: MatchesIcon, active: (path) => /^\/(live|match|matches|summary)(\/|$)/.test(path) },
-    { id: "tournaments", label: "Tournaments", to: "/tournaments", Icon: TrophyIcon, active: (path) => /^\/(tournaments|series)(\/|$)/.test(path) },
+    { id: "home", label: "Home", to: "/", icon: "house", active: (path) => path === "/" },
+    { id: "matches", label: "Matches", to: "/live", icon: "ball", active: (path) => /^\/(live|match|matches|summary)(\/|$)/.test(path) },
+    { id: "tournaments", label: "Tournaments", to: "/tournaments", icon: "trophy", active: (path) => /^\/(tournaments|series)(\/|$)/.test(path) },
     user
-      ? { id: "club", label: "My club", to: "/organization", Icon: ClubIcon, active: (path) => /^\/organization(\/|$)/.test(path) }
-      : { id: "club", label: "Join", to: "/register", Icon: ClubIcon, active: (path) => path === "/register" || path === "/login" },
+      ? { id: "club", label: "My club", to: "/organization", icon: "users", active: (path) => /^\/organization(\/|$)/.test(path) }
+      : { id: "club", label: "Join", to: "/register", icon: "userPlus", active: (path) => path === "/register" || path === "/login" },
   ];
 }
 
-export default function BottomNav({ user }) {
+// "Tournaments" is the longest label (about 82px at 14px); the columns give it
+// room and keep "More" narrow, so every label stays 14px at 360px wide.
+const COLUMNS = "grid-cols-[1fr_1fr_1.35fr_1fr_0.8fr]";
+
+export default function BottomNav({ user, onOpenMore, moreOpen = false }) {
   const { pathname } = useLocation();
   const [typing, setTyping] = useState(false);
   const shown = !SCORING.test(pathname);
@@ -88,27 +63,44 @@ export default function BottomNav({ user }) {
   // so nothing jumps under the user's finger.
   if (!shown || typing) return null;
 
+  const item = (current) =>
+    `flex min-h-[64px] w-full flex-col items-center justify-center gap-1 px-0.5 !text-sm leading-tight outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring ${
+      current ? "font-bold text-foreground" : "font-semibold text-muted-foreground"
+    }`;
+  // The active place: a Tape Yellow pill behind the icon (a fill, never text).
+  const pill = (current) =>
+    `flex h-8 w-14 items-center justify-center rounded-full text-[1.375rem] ${current ? "bg-primary text-primary-foreground" : ""}`;
+
   return (
-    <nav aria-label="Main" className="bottom-nav fixed inset-x-0 bottom-0 z-40 border-t border-[var(--ui-divider)] bg-[var(--ui-surface)] lg:hidden">
-      <ul className="mx-auto grid max-w-xl grid-cols-4">
-        {bottomNavTabs(user).map(({ id, label, to, Icon, active }) => {
+    <nav aria-label="Main" className="bottom-nav fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card sm:hidden">
+      <ul className={`mx-auto grid max-w-xl ${COLUMNS}`}>
+        {bottomNavTabs(user).map(({ id, label, to, icon, active }) => {
           const current = active(pathname);
           return (
-            <li key={id}>
-              <Link
-                to={to}
-                aria-current={current ? "page" : undefined}
-                className={`flex min-h-[64px] flex-col items-center justify-center gap-0.5 px-0.5 text-[13px] tracking-tight ${
-                  current ? "font-bold text-[var(--ui-accent)]" : "font-semibold text-[var(--ui-text-muted)]"
-                }`}
-              >
-                <span aria-hidden="true" className={`mb-0.5 h-1 w-8 rounded-full ${current ? "bg-[var(--ui-accent)]" : "bg-transparent"}`} />
-                <Icon />
-                <span className="max-w-full truncate leading-tight">{label}</span>
+            <li key={id} className="min-w-0">
+              <Link to={to} aria-current={current ? "page" : undefined} className={item(current)}>
+                <span aria-hidden="true" className={pill(current)}>
+                  <Icon name={icon} />
+                </span>
+                <span className="max-w-full truncate">{label}</span>
               </Link>
             </li>
           );
         })}
+        <li className="min-w-0">
+          <button
+            type="button"
+            onClick={onOpenMore}
+            aria-haspopup="dialog"
+            aria-expanded={moreOpen}
+            className={item(moreOpen)}
+          >
+            <span aria-hidden="true" className={pill(moreOpen)}>
+              <Icon name="grid" />
+            </span>
+            <span className="max-w-full truncate">More</span>
+          </button>
+        </li>
       </ul>
     </nav>
   );

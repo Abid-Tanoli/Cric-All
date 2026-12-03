@@ -3,7 +3,7 @@ import { describe, it, expect, afterEach, beforeEach, vi } from 'vitest'
 import { render, screen, waitFor } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { ThemeProvider } from '../context/ThemeContext'
-import Header from '../components/Header'
+import MoreSheet from '../components/MoreSheet'
 import { resetCricketProviderStatusCache } from '../hooks/useCricketProviderStatus'
 import { resetCommunityHasPostsCache } from '../hooks/useCommunityHasPosts'
 import CommunityConfigContext from '../community/CommunityConfigContext'
@@ -21,10 +21,12 @@ vi.mock('../services/communityApi', () => ({
   getFeed: vi.fn(),
 }))
 
+// Every browse section is listed in the More sheet (the desktop header shows
+// the first two and keeps the rest in a More menu), so the flags are checked there.
 const header = (
   <ThemeProvider>
     <MemoryRouter>
-      <Header user={null} hasOrg={false} onLogout={() => {}} />
+      <MoreSheet open onOpenChange={() => {}} user={null} onLogout={() => {}} />
     </MemoryRouter>
   </ThemeProvider>
 )
@@ -38,7 +40,7 @@ const renderHeaderWithCommunity = (enabled) =>
     </CommunityConfigContext.Provider>
   )
 
-describe('Header navigation feature flags (Task 3)', () => {
+describe('Browse sections: feature flags (Task 3)', () => {
   beforeEach(() => {
     provider.configured = false
     resetCricketProviderStatusCache()
@@ -90,7 +92,7 @@ describe('Header navigation feature flags (Task 3)', () => {
   })
 })
 
-describe('Header community link', () => {
+describe('Browse sections: community link', () => {
   beforeEach(() => {
     resetCommunityHasPostsCache()
     resetCricketProviderStatusCache()

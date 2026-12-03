@@ -451,7 +451,8 @@ table { min-width: 0; }
   --cric-bottom-nav: 0px;
 }
 
-@media (width < 64rem) {
+/* Phones only: from 640px the rail (NavRail) replaces the bottom bar. */
+@media (width < 40rem) {
   html.has-bottom-nav {
     --cric-bottom-nav: calc(68px + env(safe-area-inset-bottom, 0px));
   }

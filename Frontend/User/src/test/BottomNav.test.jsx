@@ -1,7 +1,7 @@
 import React from "react";
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import BottomNav, { opensKeyboard } from "../components/BottomNav";
 
 const renderAt = (path, user = null) =>
@@ -31,6 +31,19 @@ describe("Bottom navigation", () => {
       ["Join", "/register"],
     ]);
     expect(document.documentElement).toHaveClass("has-bottom-nav");
+  });
+
+  it("has More as a fifth button that opens the More sheet", () => {
+    const onOpenMore = vi.fn();
+    render(
+      <MemoryRouter initialEntries={["/"]}>
+        <BottomNav user={null} onOpenMore={onOpenMore} />
+      </MemoryRouter>
+    );
+    const more = within(bar()).getByRole("button", { name: "More" });
+    expect(more).toHaveAttribute("aria-haspopup", "dialog");
+    fireEvent.click(more);
+    expect(onOpenMore).toHaveBeenCalledTimes(1);
   });
 
   it("signed in, the last one is My club", () => {

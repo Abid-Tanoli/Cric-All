@@ -1,48 +1,30 @@
 import React from "react";
 import { useSearchParams } from "react-router-dom";
+import { FilterSelect } from "./FilterBar";
 import { isFeatureEnabled } from "../config/features";
 import { AGE_GROUPS, ageGroupFromSearchParams } from "../utils/ageGroups";
 
-// T8.3: the age row under the level filter on Matches (values in utils/ageGroups.js).
+// T8.3: the age filter beside the level filter (values in utils/ageGroups.js).
+// Brand refresh: one compact select in the page's FilterBar.
 
-/** One side-scrolling row of 48px chips; exactly one is pressed. */
-export function AgeChips({ ariaLabel = "Age" }) {
+export function AgeSelect({ ariaLabel = "Age" }) {
   const [searchParams, setSearchParams] = useSearchParams();
+  // A comma list from an old link shows as "All ages" until a choice is made.
   const current = ageGroupFromSearchParams(searchParams);
+  const value = AGE_GROUPS.some((age) => age.value === current) ? current : "";
 
-  const pick = (value) => {
+  const pick = (next) => {
     const params = new URLSearchParams(searchParams);
-    if (value) params.set("ageGroup", value);
+    if (next) params.set("ageGroup", next);
     else params.delete("ageGroup");
     setSearchParams(params, { replace: true });
   };
 
-  return (
-    <div role="group" aria-label={ariaLabel} className="col-span-full -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 lg:mx-0 lg:flex-wrap lg:overflow-visible lg:px-0">
-      {AGE_GROUPS.map((age) => {
-        const pressed = age.value === current;
-        return (
-          <button
-            key={age.value || "all"}
-            type="button"
-            aria-pressed={pressed}
-            onClick={() => pick(age.value)}
-            className={`min-h-[48px] shrink-0 rounded-full border px-4 !text-base font-semibold ${
-              pressed
-                ? "border-transparent bg-[var(--ui-primary)] text-[var(--ui-on-primary)]"
-                : "border-[var(--ui-border)] bg-[var(--ui-surface)] text-[var(--ui-text)]"
-            }`}
-          >
-            {age.label}
-          </button>
-        );
-      })}
-    </div>
-  );
+  return <FilterSelect label={ariaLabel} value={value} options={AGE_GROUPS} onChange={pick} />;
 }
 
-/** Age chips with the simple UI; nothing without it (VITE_SIMPLE_UI=false). */
+/** The age select with the simple UI; nothing without it (VITE_SIMPLE_UI=false). */
 export default function AgeFilter(props) {
   if (!isFeatureEnabled("simpleUi")) return null;
-  return <AgeChips {...props} />;
+  return <AgeSelect {...props} />;
 }

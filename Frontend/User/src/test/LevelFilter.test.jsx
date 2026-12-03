@@ -1,5 +1,5 @@
 import React from "react";
-import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter, useLocation } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import LevelFilter, { LEVELS } from "../components/LevelFilter";
@@ -31,58 +31,73 @@ const renderFilter = (entry = "/live", props = {}) =>
     </MemoryRouter>
   );
 
-const chips = () => within(screen.getByRole("group", { name: "Level" })).getAllByRole("button");
-const pressed = () => chips().filter((b) => b.getAttribute("aria-pressed") === "true").map((b) => b.textContent);
+const select = () => screen.getByRole("combobox", { name: "Level" });
+const optionLabels = () => Array.from(select().options).map((o) => o.textContent);
+const chosen = () => select().selectedOptions[0].textContent;
 
 beforeEach(() => {
   flags.simpleUi = true;
   api.get.mockReset().mockResolvedValue({ data: [] });
 });
 
-// T8.1 / docs/product/10-LOCAL-BROWSE.md §3.2.
-describe("Level chips", () => {
-  it("shows the local levels as one row of chips, All pressed", () => {
+// T8.1 / docs/product/10-LOCAL-BROWSE.md §3.2. Brand refresh: one compact select.
+describe("Level select", () => {
+  it("lists the local levels after All levels, and starts on All levels", () => {
     renderFilter();
-    expect(chips().map((b) => b.textContent)).toEqual(LEVELS.map((l) => l.label));
-    expect(pressed()).toEqual(["All"]);
+    expect(optionLabels()).toEqual(["All levels", ...LEVELS.slice(1).map((l) => l.label)]);
+    expect(chosen()).toBe("All levels");
+    expect(select()).not.toHaveAttribute("data-active");
   });
 
-  it("a chip sets ?orgType= (the API filter) and All clears it", () => {
+  it("a choice sets ?orgType= (the API filter) and All levels clears it", () => {
     renderFilter("/live?tab=results");
-    fireEvent.click(screen.getByRole("button", { name: "Schools" }));
+    fireEvent.change(select(), { target: { value: "school" } });
     expect(screen.getByTestId("url").textContent).toBe("?tab=results&orgType=school");
-    expect(pressed()).toEqual(["Schools"]);
-    fireEvent.click(screen.getByRole("button", { name: "All" }));
+    expect(chosen()).toBe("Schools");
+    expect(select()).toHaveAttribute("data-active", "true");
+    fireEvent.change(select(), { target: { value: "" } });
     expect(screen.getByTestId("url").textContent).toBe("?tab=results");
   });
 
   it("opens with the level from a shared link", () => {
     renderFilter("/live?orgType=registered_club");
-    expect(pressed()).toEqual(["Registered clubs"]);
+    expect(chosen()).toBe("Registered clubs");
   });
 
   it("takes a page's own options (Teams lists the types it has)", () => {
     renderFilter("/teams", { ariaLabel: "Level", options: [{ value: "school", label: "School", icon: "school" }] });
-    expect(chips().map((b) => b.textContent)).toEqual(["All", "School"]);
+    expect(optionLabels()).toEqual(["All levels", "School"]);
   });
 
   it("VITE_SIMPLE_UI=false keeps the old select", () => {
     flags.simpleUi = false;
     renderFilter();
     expect(screen.getByLabelText("Organization type")).toHaveProperty("tagName", "SELECT");
-    expect(screen.queryByRole("group", { name: "Level" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("combobox", { name: "Level" })).not.toBeInTheDocument();
   });
 
-  it("on /live a chip reloads the matches for that level", async () => {
+  it("on /live a choice reloads the matches for that level", async () => {
     render(
       <MemoryRouter initialEntries={["/live"]}>
         <Live />
       </MemoryRouter>
     );
     await waitFor(() => expect(api.get).toHaveBeenCalledWith("/matches", expect.anything()));
-    fireEvent.click(screen.getByRole("button", { name: "Universities" }));
+    fireEvent.change(screen.getByRole("combobox", { name: "Level" }), { target: { value: "university" } });
     await waitFor(() =>
       expect(api.get).toHaveBeenLastCalledWith("/matches", expect.objectContaining({ params: expect.objectContaining({ orgType: "university" }) }))
     );
+  });
+
+  it("Clear filters appears once a filter is on and removes it", async () => {
+    render(
+      <MemoryRouter initialEntries={["/live?orgType=school"]}>
+        <Live />
+        <Url />
+      </MemoryRouter>
+    );
+    fireEvent.click(await screen.findByRole("button", { name: "Clear filters" }));
+    expect(screen.getByTestId("url").textContent).toBe("");
+    expect(screen.queryByRole("button", { name: "Clear filters" })).not.toBeInTheDocument();
   });
 });

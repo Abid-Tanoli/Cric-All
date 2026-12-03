@@ -7,6 +7,7 @@ import ErrorState from "../components/cricapi/ErrorState";
 import { orgTypeFromSearchParams } from "../components/OrgTypeFilter";
 import LevelFilter from "../components/LevelFilter";
 import AgeFilter from "../components/AgeFilter";
+import FilterBar, { ClearFilters } from "../components/FilterBar";
 import { activeAgeGroup } from "../utils/ageGroups";
 import { useCricketProviderStatus, isProviderConfigured } from "../hooks/useCricketProviderStatus";
 import { buildTournamentAwards } from "../utils/tournamentAwards";
@@ -184,10 +185,11 @@ export default function SeriesList() {
             placeholder="Search by name..."
             className="w-full rounded-xl border border-cric-border bg-cric-bg px-4 py-3 text-sm font-bold text-cric-text outline-none focus:border-blue-500"
           />
-          <div className="mt-3 max-w-xs space-y-2">
+          <FilterBar label="Filter tournaments" className="mt-3">
             <LevelFilter />
             <AgeFilter />
-          </div>
+            <ClearFilters keys={["orgType", "ageGroup"]} />
+          </FilterBar>
         </section>
 
         {showProvider && (

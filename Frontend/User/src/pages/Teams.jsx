@@ -3,6 +3,8 @@ import { Link, useSearchParams } from "react-router-dom";
 import { api } from "../services/api";
 import LoadingWithTimeout from "../components/LoadingWithTimeout";
 import LocationFilters, { locationQueryFromSearchParams } from "../components/LocationFilters";
+import { LOCATION_FILTER_LEVELS } from "../utils/locationFilterLevels";
+import FilterBar, { ClearFilters, FilterSelect } from "../components/FilterBar";
 import { orgTypeFromSearchParams } from "../components/OrgTypeFilter";
 import LevelFilter from "../components/LevelFilter";
 import AgeFilter from "../components/AgeFilter";
@@ -115,32 +117,7 @@ export default function Teams() {
 
       <div className="max-w-7xl mx-auto px-4 py-8">
         {/* Search & Filter */}
-        <Card className="mb-8">
-          <div className="flex flex-wrap gap-2" role="group" aria-label="Team category">
-            <Button
-              size="sm"
-              variant={activeCategory === "all" ? "default" : "secondary"}
-              aria-pressed={activeCategory === "all"}
-              onClick={() => setActiveCategory("all")}
-            >
-              <Icon name="list" /> All
-            </Button>
-            {visibleCategories.map(cat => (
-              <Button
-                key={cat}
-                size="sm"
-                variant={activeCategory === cat ? "default" : "secondary"}
-                aria-pressed={activeCategory === cat}
-                onClick={() => setActiveCategory(cat)}
-              >
-                <Icon name={ICONS[cat] || "list"} /> {cat}
-              </Button>
-            ))}
-          </div>
-          <div className="max-w-sm space-y-2">
-            <LevelFilter ariaLabel="Filter by organization type" options={orgTypeOptions} />
-            <AgeFilter />
-          </div>
+        <Card className="mb-8 gap-3">
           <Input
             type="search"
             aria-label="Search teams or organizations"
@@ -148,9 +125,19 @@ export default function Teams() {
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
           />
-          <div>
+          {/* One slim row instead of a cloud of category chips. */}
+          <FilterBar label="Filter teams">
+            <FilterSelect
+              label="Team category"
+              value={activeCategory === "all" ? "" : activeCategory}
+              options={[{ value: "", label: "All categories" }, ...visibleCategories.map((cat) => ({ value: cat, label: cat }))]}
+              onChange={(value) => setActiveCategory(value || "all")}
+            />
+            <LevelFilter ariaLabel="Filter by organization type" options={orgTypeOptions} />
+            <AgeFilter />
             <LocationFilters />
-          </div>
+            <ClearFilters keys={["orgType", "ageGroup", ...LOCATION_FILTER_LEVELS]} />
+          </FilterBar>
         </Card>
 
         {loading ? (

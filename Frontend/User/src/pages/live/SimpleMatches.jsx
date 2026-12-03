@@ -4,6 +4,8 @@ import { formatOvers, inningsOfTeam, longTeamName } from "../../utils/matchHelpe
 import LevelFilter from "../../components/LevelFilter";
 import AgeFilter from "../../components/AgeFilter";
 import LocationFilters from "../../components/LocationFilters";
+import { LOCATION_FILTER_LEVELS } from "../../utils/locationFilterLevels";
+import FilterBar, { ClearFilters } from "../../components/FilterBar";
 import { groupByTournament, whenText } from "./matchGroups";
 
 // T8.7 / docs/product/10-LOCAL-BROWSE.md §3.2: the phone Matches page (/live).
@@ -24,6 +26,8 @@ const EMPTY_TEXT = {
   upcoming: "No matches today or tomorrow.",
   results: "No results from today or yesterday.",
 };
+
+const FILTER_KEYS = ["orgType", "ageGroup", ...LOCATION_FILTER_LEVELS];
 
 const NOTHING_TEXT = "No matches yet. Check back soon.";
 const NOTHING_FILTERED_TEXT = "No matches for these filters.";
@@ -149,11 +153,13 @@ export default function SimpleMatches({ activeTab, onTabChange, live, results, u
       <div className="page-container space-y-4 py-4 lg:py-6">
         <h1 className="text-2xl font-bold">Matches</h1>
 
-        {/* Phone: tabs, filters, list. Desktop (lg+): filters in a sticky left
-            column, tabs and the list on the right. */}
-        <div className="grid gap-4 lg:grid-cols-[280px_minmax(0,1fr)] lg:items-start lg:gap-6">
-
-        <div role="group" aria-label="Show matches" className="grid grid-cols-4 gap-1 lg:col-start-2 lg:row-start-1 rounded-[var(--ui-radius)] border border-[var(--ui-divider)] bg-[var(--ui-surface)] p-1">
+        {/* What to show: a segmented control. It is a selection, not an
+            action, so it stays neutral (Tape Yellow is for the main action). */}
+        <div
+          role="group"
+          aria-label="Show matches"
+          className="grid w-full grid-cols-4 gap-1 rounded-xl bg-muted p-1 sm:inline-grid sm:w-auto"
+        >
           {TABS.map((tab) => {
             const pressed = tab.key === activeTab;
             return (
@@ -162,8 +168,8 @@ export default function SimpleMatches({ activeTab, onTabChange, live, results, u
                 type="button"
                 aria-pressed={pressed}
                 onClick={() => onTabChange(tab.key)}
-                className={`min-h-[48px] rounded-lg px-1 !text-base font-semibold ${
-                  pressed ? "bg-[var(--ui-primary)] text-[var(--ui-on-primary)]" : "text-[var(--ui-text)]"
+                className={`min-h-11 rounded-lg px-2 !text-base font-semibold outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring sm:px-5 ${
+                  pressed ? "bg-card text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"
                 }`}
               >
                 {tab.label}
@@ -172,23 +178,29 @@ export default function SimpleMatches({ activeTab, onTabChange, live, results, u
           })}
         </div>
 
-        {/* Level, age, place. All three keep their state in the URL. */}
-        <div className="grid gap-3 lg:sticky lg:top-4 lg:col-start-1 lg:row-span-2 lg:row-start-1">
+        {/* Level, age, place: one slim row; all three keep their state in the URL. */}
+        <FilterBar label="Filter matches">
           <LevelFilter />
           <AgeFilter />
           <LocationFilters />
-        </div>
+          <ClearFilters keys={FILTER_KEYS} />
+        </FilterBar>
 
-        <div className="min-w-0 space-y-4 lg:col-start-2 lg:row-start-2">
+        <div className="min-w-0 space-y-4">
         {error && !hasMatches ? (
           <p role="status" className="ui-card">
             {error}
           </p>
         ) : null}
 
-        {groups.map((group, index) => (
-          <TournamentGroup key={group.key || "other"} group={group} index={index} />
-        ))}
+        {/* One card per tournament; two columns from 1024px so wide screens are used. */}
+        {groups.length > 0 ? (
+          <div className="grid gap-4 lg:grid-cols-2 lg:items-start">
+            {groups.map((group, index) => (
+              <TournamentGroup key={group.key || "other"} group={group} index={index} />
+            ))}
+          </div>
+        ) : null}
 
         {!error && groups.length === 0 ? (
           <div className="ui-card text-center">
@@ -200,7 +212,6 @@ export default function SimpleMatches({ activeTab, onTabChange, live, results, u
         ) : null}
 
         {footer}
-        </div>
         </div>
       </div>
     </div>

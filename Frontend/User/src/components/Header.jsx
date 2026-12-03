@@ -5,98 +5,25 @@ import InstallAppButton from "./InstallAppButton";
 import { resendVerification } from "../pages/auth/auth";
 import { featureFlags } from "../config/features";
 import { useBrowseSections } from "./siteSections";
+import { bottomNavTabs } from "./BottomNav";
 import BrandMark from "@shared/branding/BrandMark";
+import { Icon } from "@shared/ui/icons";
 import { useCloseOnBack } from "@shared/navigation/backNavigation";
-import { Button, Dialog, DialogContent, DialogHeader, DialogTitle, cn } from "@shared/ui/shadcn";
+import {
+  Button,
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+  cn,
+} from "@shared/ui/shadcn";
 
-function MoreIcon() {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <rect x="3.5" y="3.5" width="7" height="7" rx="1.5" />
-      <rect x="13.5" y="3.5" width="7" height="7" rx="1.5" />
-      <rect x="3.5" y="13.5" width="7" height="7" rx="1.5" />
-      <rect x="13.5" y="13.5" width="7" height="7" rx="1.5" />
-    </svg>
-  );
-}
-
-/** One header link on the kit: filled when it is the current page, quiet otherwise. */
-function NavLink({ to, active, className, children, ...props }) {
-  return (
-    <Button
-      asChild
-      size="sm"
-      variant={active ? "default" : "ghost"}
-      className={cn(!active && "text-ui-muted hover:text-ui-text", className)}
-    >
-      <Link to={to} aria-current={active ? "page" : undefined} {...props}>
-        {children}
-      </Link>
-    </Button>
-  );
-}
-
-export default function Header({ user, hasOrg, onShowLogin, onShowRegister, onLogout }) {
-  const location = useLocation();
+/** "Verify your email" strip, shared by both headers. */
+function VerifyBanner({ user }) {
   const navigate = useNavigate();
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [moreOpen, setMoreOpen] = useState(false);
   const [resendState, setResendState] = useState("");
-  const flags = featureFlags();
-  // T2.3 (03-UI-UX.md §5): with the simple UI a phone gets the bottom bar
-  // (BottomNav) plus one "More" sheet here instead of the hamburger drawer.
-  const simple = flags.simpleUi;
-  const browse = useBrowseSections();
-  const navItems = simple
-    ? [{ name: "Home", path: "/" }, { name: "Matches", path: "/live" }, { name: "Tournaments", path: "/tournaments" }, ...browse]
-    : [{ name: "Matches", path: "/" }, { name: "Series", path: "/series" }, ...browse];
-
-  const closeMobile = () => setMobileMenuOpen(false);
-  // Phone/browser Back closes the mobile menu instead of leaving the page.
-  useCloseOnBack(mobileMenuOpen, closeMobile);
-  const closeMore = () => setMoreOpen(false);
-  const openLogin = () => {
-    if (onShowLogin) onShowLogin();
-    else navigate("/login");
-  };
-  const openRegister = () => {
-    if (onShowRegister) onShowRegister();
-    else navigate("/register");
-  };
-
-  // T6.3 (F8): the simple UI drops the old handler "My Dashboard" link; "My
-  // club" is the one place to run a club, and /dashboard sends members there.
-  const isHandler = !simple && Boolean(user && (user.accountType === "handler" || user.accountType === "organization_admin"));
-  // Membership, not account type, decides organization access. A user who was
-  // invited as a coach or player owns no admin flag but still has an
-  // organization to manage, so membership is resolved by the caller rather than
-  // inferred from the account type here.
-  const isDashboardActive = location.pathname === "/dashboard";
-  const isOrgActive = location.pathname.startsWith("/organization");
-  const isMyPlayersActive = location.pathname === "/my-players";
-  const isAccountActive = location.pathname === "/account";
-  // Email-only gate: phone/SMS verification is deferred, so a phone number can
-  // never satisfy the account (see isIdentityVerified on the backend). `!== true`
-  // (not `=== false`) so cached profiles predating the field still see the banner.
-  // When REQUIRE_VERIFIED_ACCOUNT is off platform-wide the backend no longer blocks,
-  // so the banner is hidden too.
-  const needsVerification = Boolean(
-    flags.requireVerifiedAccount && user && user.emailVerified !== true
-  );
-  // "My Organizations" only means something once the account belongs to one. An
-  // account with no organization still needs a way to create its first one, so it
-  // gets a labelled entry point instead of an empty dashboard link.
-  // The simple UI always says "My club": /organization itself offers "Create
-  // my club" to an account that has none, so the link is right before the
-  // membership check has answered too.
-  const orgLink = simple
-    ? { to: "/organization", label: "My club" }
-    : hasOrg
-      ? { to: "/organization", label: "My Organizations" }
-      : { to: "/organization/new", label: "Create Organization" };
-  // Below 1024px the simple UI keeps account links in the More sheet.
-  const accountArea = simple ? "hidden lg:flex" : "hidden sm:flex";
-
   const handleResend = async () => {
     setResendState("Sending...");
     try {
@@ -106,98 +33,293 @@ export default function Header({ user, hasOrg, onShowLogin, onShowRegister, onLo
       setResendState(error?.message || "Could not send right now. Please wait a minute and retry.");
     }
   };
+  return (
+    <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 border-b border-warning bg-warning-soft px-4 py-2 text-center">
+      <p className="text-sm font-semibold text-warning-soft-foreground">Verify your email to continue</p>
+      <Button size="sm" onClick={() => navigate(`/verify-email${user?.email ? `?email=${encodeURIComponent(user.email)}` : ""}`)}>
+        Verify email
+      </Button>
+      <Button size="sm" variant="outline" onClick={handleResend}>
+        Resend code
+      </Button>
+      {resendState && <span role="status" className="text-sm text-muted-foreground">{resendState}</span>}
+    </div>
+  );
+}
 
-  // Full-width links in the legacy drawer (VITE_SIMPLE_UI=false).
+// Email-only gate: phone/SMS verification is deferred, so a phone number can
+// never satisfy the account (see isIdentityVerified on the backend). `!== true`
+// (not `=== false`) so cached profiles predating the field still see the banner.
+// When REQUIRE_VERIFIED_ACCOUNT is off platform-wide the banner is hidden too.
+const needsVerification = (flags, user) => Boolean(flags.requireVerifiedAccount && user && user.emailVerified !== true);
+
+function Wordmark({ withEmblemOnTablet = false }) {
+  return (
+    <>
+      {/* On tablets the rail shows the emblem, so the header keeps only the word. */}
+      <span className={withEmblemOnTablet ? "" : "sm:max-lg:hidden"}>
+        <BrandMark size={30} chip />
+      </span>
+      <span className="font-display text-2xl font-extrabold leading-none tracking-tight text-foreground">CricAll</span>
+    </>
+  );
+}
+
+/** A desktop link: quiet text, the current page underlined in Boundary Blue. */
+function TopLink({ to, active, className, children, ...props }) {
+  return (
+    <Link
+      to={to}
+      aria-current={active ? "page" : undefined}
+      className={cn(
+        "relative inline-flex h-16 items-center px-2.5 !text-[0.9375rem] font-semibold outline-none transition-colors focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
+        active
+          ? "text-foreground after:absolute after:inset-x-2.5 after:bottom-0 after:h-[3px] after:rounded-full after:bg-link"
+          : "text-muted-foreground hover:text-foreground",
+        className,
+      )}
+      {...props}
+    >
+      {children}
+    </Link>
+  );
+}
+
+const initialOf = (name) => (String(name || "").trim()[0] || "?").toUpperCase();
+
+/** Signed-in account menu on desktop: the person, then their pages and Log out. */
+function AccountMenu({ user, onLogout }) {
+  const navigate = useNavigate();
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button variant="ghost" className="gap-2 px-2" aria-label={`Account menu for ${user.name}`}>
+          <span aria-hidden="true" className="flex size-8 items-center justify-center rounded-full bg-secondary font-bold text-secondary-foreground">
+            {initialOf(user.name)}
+          </span>
+          <span className="max-w-[9rem] truncate font-semibold text-foreground">{user.name}</span>
+          <Icon name="chevronDown" className="text-muted-foreground" />
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end" className="w-60">
+        <DropdownMenuLabel>
+          <span className="block truncate text-foreground">{user.name}</span>
+          <span className="block font-normal capitalize">{user.role || "user"}</span>
+        </DropdownMenuLabel>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem onSelect={() => navigate("/organization")}>
+          <Icon name="users" /> My club
+        </DropdownMenuItem>
+        <DropdownMenuItem onSelect={() => navigate("/my-players")}>
+          <Icon name="user" /> My players
+        </DropdownMenuItem>
+        <DropdownMenuItem onSelect={() => navigate("/account")}>
+          <Icon name="shield" /> Account
+        </DropdownMenuItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem onSelect={() => onLogout?.()}>
+          <Icon name="logout" /> Log out
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+
+/**
+ * Brand refresh, plan step 3: the top bar of the one navigation model.
+ * - Phone and tablet: the wordmark and the account; the places are in the
+ *   bottom bar (phone) or the rail (tablet), everything else under More.
+ * - Desktop (1024px+): the places and the main browse sections as links, the
+ *   rest in a More menu, then theme, My club and the account menu.
+ */
+function SimpleHeader({ user, onShowLogin, onShowRegister, onLogout }) {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const flags = featureFlags();
+  const browse = useBrowseSections();
+  const { pathname } = location;
+
+  const places = bottomNavTabs(null).slice(0, 3);
+  const inline = browse.slice(0, 2);
+  const overflow = browse.slice(2);
+  const browseActive = (path) => pathname === path || pathname.startsWith(`${path}/`);
+  const openLogin = () => (onShowLogin ? onShowLogin() : navigate("/login"));
+  const openRegister = () => (onShowRegister ? onShowRegister() : navigate("/register"));
+  const orgActive = /^\/organization(\/|$)/.test(pathname);
+
+  return (
+    <header className="pwa-safe-top sticky top-0 z-40 border-b border-border bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/90">
+      {needsVerification(flags, user) && <VerifyBanner user={user} />}
+      <div className="page-container flex h-14 items-center gap-2 sm:h-16 lg:gap-6">
+        <Link
+          to="/"
+          aria-label="CricAll home"
+          className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-ui outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+        >
+          <Wordmark />
+        </Link>
+
+        <nav aria-label="Main" className="hidden items-center lg:flex">
+          {places.map((place) => (
+            <TopLink key={place.id} to={place.to} active={place.active(pathname)}>
+              {place.label}
+            </TopLink>
+          ))}
+          {inline.map((item) => (
+            <TopLink key={item.name} to={item.path} active={browseActive(item.path)}>
+              {item.name}
+            </TopLink>
+          ))}
+          {overflow.length > 0 && (
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <button
+                  type="button"
+                  className={cn(
+                    "inline-flex h-16 items-center gap-1 px-2.5 !text-[0.9375rem] font-semibold outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
+                    overflow.some((item) => browseActive(item.path)) ? "text-foreground" : "text-muted-foreground hover:text-foreground",
+                  )}
+                >
+                  More <Icon name="chevronDown" />
+                </button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="start" className="w-56">
+                {overflow.map((item) => (
+                  <DropdownMenuItem key={item.name} onSelect={() => navigate(item.path)}>
+                    {item.name}
+                  </DropdownMenuItem>
+                ))}
+              </DropdownMenuContent>
+            </DropdownMenu>
+          )}
+        </nav>
+
+        <div className="ml-auto flex items-center gap-2">
+          <InstallAppButton variant="nav" className="hidden lg:inline-flex" />
+          <span className="hidden lg:inline-flex">
+            <ThemeToggle />
+          </span>
+          {user ? (
+            <>
+              <TopLink to="/organization" active={orgActive} className="hidden lg:inline-flex">
+                My club
+              </TopLink>
+              <span className="hidden lg:inline-flex">
+                <AccountMenu user={user} onLogout={onLogout} />
+              </span>
+              {/* Phone and tablet: the account page; My club is a place in the bar. */}
+              <Link
+                to="/account"
+                aria-label={`Account, ${user.name}`}
+                className="flex size-11 items-center justify-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring lg:hidden"
+              >
+                <span aria-hidden="true" className="flex size-9 items-center justify-center rounded-full bg-secondary font-bold text-secondary-foreground">
+                  {initialOf(user.name)}
+                </span>
+              </Link>
+            </>
+          ) : (
+            <>
+              <Button size="sm" variant="ghost" onClick={openLogin}>
+                <Icon name="login" />
+                Log in
+              </Button>
+              <Button size="sm" className="hidden lg:inline-flex" onClick={openRegister}>
+                Join free
+              </Button>
+            </>
+          )}
+        </div>
+      </div>
+    </header>
+  );
+}
+
+/** One link in the old header (VITE_SIMPLE_UI=false). */
+function LegacyNavLink({ to, active, className, children, ...props }) {
+  return (
+    <Button asChild size="sm" variant={active ? "default" : "ghost"} className={cn(!active && "text-ui-muted hover:text-ui-text", className)}>
+      <Link to={to} aria-current={active ? "page" : undefined} {...props}>
+        {children}
+      </Link>
+    </Button>
+  );
+}
+
+/** The header before the simple UI (VITE_SIMPLE_UI=false): links plus a hamburger drawer. */
+function LegacyHeader({ user, hasOrg, onShowLogin, onShowRegister, onLogout }) {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const flags = featureFlags();
+  const browse = useBrowseSections();
+  const navItems = [{ name: "Matches", path: "/" }, { name: "Series", path: "/series" }, ...browse];
+  const closeMobile = () => setMobileMenuOpen(false);
+  useCloseOnBack(mobileMenuOpen, closeMobile);
+  const openLogin = () => (onShowLogin ? onShowLogin() : navigate("/login"));
+  const openRegister = () => (onShowRegister ? onShowRegister() : navigate("/register"));
+
+  // Membership, not account type, decides organization access; the caller
+  // resolves `hasOrg`.
+  const isHandler = Boolean(user && (user.accountType === "handler" || user.accountType === "organization_admin"));
+  const isDashboardActive = location.pathname === "/dashboard";
+  const isOrgActive = location.pathname.startsWith("/organization");
+  const isMyPlayersActive = location.pathname === "/my-players";
+  const isAccountActive = location.pathname === "/account";
+  const orgLink = hasOrg ? { to: "/organization", label: "My Organizations" } : { to: "/organization/new", label: "Create Organization" };
   const drawerLink = (active) => (active ? "default" : "outline");
 
   return (
     <header className="pwa-safe-top bg-ui-surface border-b border-ui-divider sticky top-0 z-50 shadow-sm">
-      {needsVerification && (
-        <div className="bg-ui-primary/10 border-b border-ui-primary/30 px-4 py-2 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-center">
-          <p className="text-sm font-semibold text-ui-text">
-            Verify your email to continue
-          </p>
-          <Button
-            size="sm"
-            onClick={() => navigate(`/verify-email${user?.email ? `?email=${encodeURIComponent(user.email)}` : ''}`)}
-          >
-            Verify email
-          </Button>
-          <Button size="sm" variant="outline" onClick={handleResend}>
-            Resend code
-          </Button>
-          {resendState && <span role="status" className="text-sm text-ui-muted">{resendState}</span>}
-        </div>
-      )}
+      {needsVerification(flags, user) && <VerifyBanner user={user} />}
       <div className="page-container py-2 lg:py-3 flex flex-wrap justify-between items-center gap-x-3 gap-y-2">
-        <div className="flex items-center gap-5 min-w-0">
-          <Link
-            to="/"
-            className="inline-flex min-h-11 items-center gap-2 rounded-ui text-2xl font-black font-raj italic text-ui-text tracking-tighter outline-none focus-visible:ring-2 focus-visible:ring-ui-focus focus-visible:ring-offset-2 focus-visible:ring-offset-ui-bg"
-            onClick={closeMobile}
-          >
-            <BrandMark size={30} chip />
-            <span>CricAll<span className="text-cric-accent">.</span></span>
-          </Link>
-        </div>
+        <Link
+          to="/"
+          className="inline-flex min-h-11 items-center gap-2 rounded-ui outline-none focus-visible:ring-2 focus-visible:ring-ui-focus focus-visible:ring-offset-2 focus-visible:ring-offset-ui-bg"
+          onClick={closeMobile}
+        >
+          <Wordmark withEmblemOnTablet />
+        </Link>
 
-        {/* Desktop nav links */}
-        {/* Wraps onto a second row (account links on the right) rather than hiding
-            links in a sideways scroll when a signed-in header is too wide. */}
         <nav aria-label="Main" className="hidden lg:flex flex-wrap items-center gap-1">
-          {navItems.map(item => (
-            <NavLink key={item.name} to={item.path} active={location.pathname === item.path} className="px-2.5">
+          {navItems.map((item) => (
+            <LegacyNavLink key={item.name} to={item.path} active={location.pathname === item.path} className="px-2.5">
               {item.name}
-            </NavLink>
+            </LegacyNavLink>
           ))}
         </nav>
 
         <div className="ml-auto flex items-center gap-2">
-          {/* Install entry point: hidden unless the browser can install the app. */}
           <InstallAppButton variant="nav" className="hidden lg:inline-flex" />
           <ThemeToggle />
           {user ? (
-            <div className={`${accountArea} items-center gap-1`}>
+            <div className="hidden sm:flex items-center gap-1">
               {isHandler && (
-                <NavLink to="/dashboard" active={isDashboardActive}>
+                <LegacyNavLink to="/dashboard" active={isDashboardActive}>
                   My Dashboard
-                </NavLink>
+                </LegacyNavLink>
               )}
-              <NavLink to="/my-players" active={isMyPlayersActive}>
+              <LegacyNavLink to="/my-players" active={isMyPlayersActive}>
                 My Players
-              </NavLink>
-              <NavLink to={orgLink.to} active={isOrgActive}>
+              </LegacyNavLink>
+              <LegacyNavLink to={orgLink.to} active={isOrgActive}>
                 {orgLink.label}
-              </NavLink>
+              </LegacyNavLink>
               <div className="max-w-[10rem] px-2 text-right">
                 <div className="truncate text-sm font-semibold text-ui-text">{user.name}</div>
-                <div className="text-xs text-ui-muted capitalize">{user.role || 'user'}</div>
+                <div className="text-sm text-ui-muted capitalize">{user.role || "user"}</div>
               </div>
-              <NavLink to="/account" active={isAccountActive} onClick={closeMobile}>
+              <LegacyNavLink to="/account" active={isAccountActive} onClick={closeMobile}>
                 Account
-              </NavLink>
+              </LegacyNavLink>
               <Button size="sm" onClick={onLogout}>Logout</Button>
             </div>
           ) : (
-            <div className={`${accountArea} items-center gap-2`}>
+            <div className="hidden sm:flex items-center gap-2">
               <Button size="sm" variant="ghost" onClick={openLogin}>Login</Button>
               <Button size="sm" onClick={openRegister}>Join Now</Button>
             </div>
           )}
-
-          {simple ? (
-            <Button
-              variant="outline"
-              onClick={() => setMoreOpen(true)}
-              aria-haspopup="dialog"
-              aria-expanded={moreOpen}
-              className="lg:hidden min-h-12 px-3 [&_svg]:size-6"
-            >
-              <MoreIcon />
-              More
-            </Button>
-          ) : (
-          /* Mobile hamburger */
           <Button
             variant="ghost"
             size="icon"
@@ -206,115 +328,20 @@ export default function Header({ user, hasOrg, onShowLogin, onShowRegister, onLo
             aria-label="Toggle menu"
             aria-expanded={mobileMenuOpen}
           >
-            <svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              {mobileMenuOpen ? (
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-              ) : (
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-              )}
-            </svg>
+            <Icon name={mobileMenuOpen ? "close" : "grid"} />
           </Button>
-          )}
         </div>
       </div>
 
-      {simple ? (
-        <Dialog open={moreOpen} onOpenChange={setMoreOpen}>
-          {/* Bottom sheet on phones, centred from 640px; the Close button below
-              replaces the corner X so there is one Close, not two. */}
-          <DialogContent showClose={false} aria-describedby={undefined}>
-            <DialogHeader className="pr-0">
-              <DialogTitle>More</DialogTitle>
-            </DialogHeader>
-            <nav aria-label="More sections">
-              <ul className="divide-y divide-ui-divider">
-                {browse.map((item) => (
-                  <li key={item.name}>
-                    <Link
-                      to={item.path}
-                      onClick={closeMore}
-                      aria-current={location.pathname === item.path ? "page" : undefined}
-                      className="flex min-h-14 items-center justify-between gap-3 rounded-md px-1 text-lg font-semibold text-ui-text outline-none hover:bg-ui-divider/40 focus-visible:ring-2 focus-visible:ring-ui-focus"
-                    >
-                      {item.name}
-                      <span aria-hidden="true" className="text-xl text-ui-muted">›</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-            <div className="grid gap-3">
-              {user ? (
-                <>
-                  <p className="text-base text-ui-muted">
-                    Signed in as <strong className="text-ui-text">{user.name}</strong>
-                  </p>
-                  <Button asChild variant="outline" size="lg" className="w-full">
-                    <Link to="/my-players" onClick={closeMore}>My players</Link>
-                  </Button>
-                  <Button asChild variant="outline" size="lg" className="w-full">
-                    <Link to="/account" onClick={closeMore}>Account</Link>
-                  </Button>
-                  <Button
-                    variant="outline"
-                    size="lg"
-                    className="w-full"
-                    onClick={() => {
-                      closeMore();
-                      onLogout?.();
-                    }}
-                  >
-                    Log out
-                  </Button>
-                </>
-              ) : (
-                <div className="grid grid-cols-2 gap-3">
-                  <Button
-                    variant="outline"
-                    size="lg"
-                    onClick={() => {
-                      closeMore();
-                      openLogin();
-                    }}
-                  >
-                    Log in
-                  </Button>
-                  <Button
-                    size="lg"
-                    onClick={() => {
-                      closeMore();
-                      openRegister();
-                    }}
-                  >
-                    Join
-                  </Button>
-                </div>
-              )}
-              <InstallAppButton variant="menu" />
-              <Button variant="secondary" size="lg" className="w-full" onClick={closeMore}>
-                Close
-              </Button>
-            </div>
-          </DialogContent>
-        </Dialog>
-      ) : null}
-
-      {/* Mobile drawer */}
-      {!simple && mobileMenuOpen && (
+      {mobileMenuOpen && (
         <>
           <div className="fixed inset-0 bg-ui-overlay z-40 lg:hidden" onClick={closeMobile} />
           <div className="pwa-drawer lg:hidden fixed left-0 right-0 z-50 bg-ui-surface border-b border-ui-divider shadow-xl overflow-y-auto">
             <nav className="flex flex-col p-4 gap-1">
-              {navItems.map(item => (
-                <NavLink
-                  key={item.name}
-                  to={item.path}
-                  active={location.pathname === item.path}
-                  onClick={closeMobile}
-                  className="justify-start"
-                >
+              {navItems.map((item) => (
+                <LegacyNavLink key={item.name} to={item.path} active={location.pathname === item.path} onClick={closeMobile} className="justify-start">
                   {item.name}
-                </NavLink>
+                </LegacyNavLink>
               ))}
             </nav>
             <div className="border-t border-ui-divider p-4">
@@ -323,7 +350,7 @@ export default function Header({ user, hasOrg, onShowLogin, onShowRegister, onLo
                 <div className="space-y-3">
                   <div className="text-center">
                     <div className="text-sm font-semibold text-ui-text">{user.name}</div>
-                    <div className="text-xs text-ui-muted capitalize">{user.role || 'user'}</div>
+                    <div className="text-sm text-ui-muted capitalize">{user.role || "user"}</div>
                   </div>
                   {isHandler && (
                     <Button asChild variant={drawerLink(isDashboardActive)} className="w-full">
@@ -359,4 +386,8 @@ export default function Header({ user, hasOrg, onShowLogin, onShowRegister, onLo
       )}
     </header>
   );
+}
+
+export default function Header(props) {
+  return featureFlags().simpleUi ? <SimpleHeader {...props} /> : <LegacyHeader {...props} />;
 }

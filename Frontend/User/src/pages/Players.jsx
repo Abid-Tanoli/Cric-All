@@ -3,6 +3,8 @@ import { Link, useSearchParams } from "react-router-dom";
 import PlayerCard, { playerRoleOf } from "../components/PlayerCard";
 import { api } from "../services/api";
 import LocationFilters, { locationQueryFromSearchParams } from "../components/LocationFilters";
+import { LOCATION_FILTER_LEVELS } from "../utils/locationFilterLevels";
+import FilterBar, { ClearFilters } from "../components/FilterBar";
 import { orgTypeFromSearchParams } from "../components/OrgTypeFilter";
 import LevelFilter from "../components/LevelFilter";
 import { Button, Card, Input, NativeSelect } from "@shared/ui/shadcn";
@@ -124,10 +126,11 @@ export default function Players() {
               Reset
             </Button>
           </div>
-          <div className="grid gap-3 sm:grid-cols-2">
+          <FilterBar label="Filter players">
             <LevelFilter />
             <LocationFilters />
-          </div>
+            <ClearFilters keys={["orgType", ...LOCATION_FILTER_LEVELS]} />
+          </FilterBar>
         </Card>
       </div>
 

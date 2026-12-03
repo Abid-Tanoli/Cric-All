@@ -1,5 +1,5 @@
 import React from "react";
-import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter, useLocation } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { ThemeProvider } from "../context/ThemeContext";
@@ -50,14 +50,13 @@ beforeEach(() => {
   });
 });
 
-describe("Teams age chips", () => {
-  it("sit under the level chips and filter the teams by ?ageGroup=", async () => {
+describe("Teams age filter", () => {
+  it("sits beside the level filter and filters the teams by ?ageGroup=", async () => {
     renderAt(<Teams />, "/teams");
     await waitFor(() => expect(lastParams("/teams")).toBeDefined());
     expect(lastParams("/teams")).not.toHaveProperty("ageGroup");
 
-    const ages = screen.getByRole("group", { name: "Age" });
-    fireEvent.click(within(ages).getByRole("button", { name: "Under-17" }));
+    fireEvent.change(screen.getByRole("combobox", { name: "Age" }), { target: { value: "U-17" } });
     expect(screen.getByTestId("url").textContent).toBe("?ageGroup=U-17");
     await waitFor(() => expect(lastParams("/teams")).toMatchObject({ ageGroup: "U-17" }));
   });
@@ -65,7 +64,7 @@ describe("Teams age chips", () => {
   it("open with the age from a shared link", async () => {
     renderAt(<Teams />, "/teams?ageGroup=Open");
     await waitFor(() => expect(lastParams("/teams")).toMatchObject({ ageGroup: "Open" }));
-    expect(screen.getByRole("button", { name: "Open age" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("combobox", { name: "Age" })).toHaveValue("Open");
   });
 
   it("are not there, and send nothing, with VITE_SIMPLE_UI=false", async () => {
@@ -73,17 +72,17 @@ describe("Teams age chips", () => {
     renderAt(<Teams />, "/teams?ageGroup=U-15");
     await waitFor(() => expect(lastParams("/teams")).toBeDefined());
     expect(lastParams("/teams")).not.toHaveProperty("ageGroup");
-    expect(screen.queryByRole("group", { name: "Age" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("combobox", { name: "Age" })).not.toBeInTheDocument();
   });
 });
 
-describe("Tournaments age chips", () => {
+describe("Tournaments age filter", () => {
   it("filter both tournaments and events by ?ageGroup=", async () => {
     renderAt(<SeriesList />, "/tournaments?orgType=school");
     await waitFor(() => expect(lastParams("/tournaments")).toBeDefined());
     expect(lastParams("/tournaments")).not.toHaveProperty("ageGroup");
 
-    fireEvent.click(within(screen.getByRole("group", { name: "Age" })).getByRole("button", { name: "Under-15" }));
+    fireEvent.change(screen.getByRole("combobox", { name: "Age" }), { target: { value: "U-15" } });
     expect(screen.getByTestId("url").textContent).toBe("?orgType=school&ageGroup=U-15");
     await waitFor(() => expect(lastParams("/tournaments")).toEqual({ limit: 100, orgType: "school", ageGroup: "U-15" }));
     expect(lastParams("/events")).toEqual({ limit: 100, ageGroup: "U-15" });
@@ -95,6 +94,6 @@ describe("Tournaments age chips", () => {
     await waitFor(() => expect(lastParams("/tournaments")).toBeDefined());
     expect(lastParams("/tournaments")).toEqual({ limit: 100 });
     expect(lastParams("/events")).toEqual({ limit: 100 });
-    expect(screen.queryByRole("group", { name: "Age" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("combobox", { name: "Age" })).not.toBeInTheDocument();
   });
 });

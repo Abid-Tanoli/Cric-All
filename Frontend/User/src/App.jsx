@@ -3,7 +3,9 @@ import { BrowserRouter as Router, Routes, Route, useLocation } from "react-route
 import { ThemeProvider } from "./context/ThemeContext";
 import { CommunityConfigProvider } from "./community/CommunityConfigContext";
 import Header from "./components/Header";
-import BottomNav from "./components/BottomNav";
+import BottomNav, { SCORING } from "./components/BottomNav";
+import NavRail from "./components/NavRail";
+import MoreSheet from "./components/MoreSheet";
 import PageBackBar from "./components/PageBackBar";
 import Footer from "./components/Footer";
 import OfflineBanner from "./components/OfflineBanner";
@@ -132,11 +134,23 @@ function AppHeader() {
     setHasOrg(false);
   };
 
+  // One More sheet for the phone bar and the tablet rail; a new page closes it.
+  const [moreOpen, setMoreOpen] = useState(false);
+  React.useEffect(() => setMoreOpen(false), [location.pathname]);
+  const openMore = () => setMoreOpen(true);
+
   return (
     <>
       <Header user={user} hasOrg={hasOrg} onLogout={handleLogout} />
-      {/* T2.3: the phone's bottom bar (hidden from 1024px up). */}
-      {isFeatureEnabled("simpleUi") ? <BottomNav user={user} /> : null}
+      {/* Brand refresh step 3: the same five places on every screen. Phone:
+          bottom bar; tablet: rail; desktop: links in the header. */}
+      {isFeatureEnabled("simpleUi") ? (
+        <>
+          <BottomNav user={user} onOpenMore={openMore} moreOpen={moreOpen} />
+          <NavRail user={user} onOpenMore={openMore} moreOpen={moreOpen} />
+          <MoreSheet open={moreOpen} onOpenChange={setMoreOpen} user={user} onLogout={handleLogout} />
+        </>
+      ) : null}
     </>
   );
 }
@@ -159,6 +173,8 @@ function RouteMeta() {
 function AppShell() {
   const location = useLocation();
   const isOverlay = /^\/overlay(?:\/|$)/.test(location.pathname);
+  // Tablets: the rail is fixed on the left, so the page starts after it.
+  const railed = isFeatureEnabled("simpleUi") && !SCORING.test(location.pathname);
 
   if (isOverlay) {
     return (
@@ -172,7 +188,7 @@ function AppShell() {
   }
 
   return (
-    <div className="flex flex-col min-h-screen pb-bottom-nav">
+    <div className={`flex flex-col min-h-screen pb-bottom-nav ${railed ? "sm:max-lg:pl-[100px]" : ""}`}>
       <OfflineBanner />
       <SocketStatusIndicator getSocket={getSocket} />
       <AppHeader />
