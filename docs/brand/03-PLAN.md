@@ -3,7 +3,9 @@
 Tareekh: 2 Dec 2026 · Branch `feat/brand-refresh` (worktree `.worktrees/brand-refresh`, `origin/master` `916dfbe` se)
 Research: [01-RESEARCH.md](01-RESEARCH.md) · Brief: [02-BRAND-BRIEF.md](02-BRAND-BRIEF.md) · Visual board: `docs/brand/brand-directions.html` (artifact link chat mein)
 
-**Halat:** sirf plan. Koi app code nahi badla. Har marhala aap ki haan ke baad.
+**Halat (3 Dec 2026):** Marhala 2 (tokens + fonts) ho gaya, branch `feat/brand-tokens`. Us mein emojis ki jagah ek icon set (Lucide, `<Icon name>`) bhi aa gaya, aur ek test naye emojis rokta hai. Purani bekaar docs `chore/docs-cleanup` branch par hata di gayin.
+
+**Aap ka faisla (3 Dec 2026): jab tak poora design mukammal na ho, koi branch merge nahi hogi.** Har marhala apni branch par banta rahega; aakhir mein sab ek saath review aur merge.
 
 ## Qaide jo har marhale par lagu
 - Har marhala **apna worktree + branch + ek PR**. Push aur deploy se pehle aap ki ijazat; PR aap khud kholte hain (main link, title, body deta hoon).
