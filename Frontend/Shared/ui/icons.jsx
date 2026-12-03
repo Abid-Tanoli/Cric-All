@@ -8,6 +8,7 @@ import {
   Mic, Moon, Newspaper, Phone, Play, Radio, RefreshCw, Rocket, Save, School, ScrollText, Search, Send,
   Share2, Shield, Smartphone, Snowflake, Square, Star, Tag, Target, Thermometer, Triangle, TriangleAlert,
   TrendingUp, Trophy, Tv, User, Users, Waves, X, Zap,
+  Bug, LayoutDashboard, MailCheck, PenLine, Upload, UserCheck, UserRoundSearch,
 } from 'lucide-react'
 import { cn } from './shadcn/utils'
 
@@ -148,6 +149,14 @@ export const ICONS = {
   userPlus: UserPlus,
   sun: Sun,
   filters: SlidersHorizontal,
+  // admin tools
+  dashboard: LayoutDashboard,
+  pen: PenLine,
+  upload: Upload,
+  bug: Bug,
+  userCheck: UserCheck,
+  userSearch: UserRoundSearch,
+  mailCheck: MailCheck,
   // health and availability
   hospital: Hospital,
   thermometer: Thermometer,

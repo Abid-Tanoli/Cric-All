@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import ThemeToggle from "./ThemeToggle";
 import InstallAppButton from "./InstallAppButton";
@@ -6,6 +6,7 @@ import { resendVerification } from "../pages/auth/auth";
 import { featureFlags } from "../config/features";
 import { useBrowseSections } from "./siteSections";
 import { bottomNavTabs } from "./BottomNav";
+import LiveDot, { LiveNowText } from "./LiveDot";
 import BrandMark from "@shared/branding/BrandMark";
 import { Icon } from "@shared/ui/icons";
 import { useCloseOnBack } from "@shared/navigation/backNavigation";
@@ -63,6 +64,29 @@ function Wordmark({ withEmblemOnTablet = false }) {
       <span className="font-display text-2xl font-extrabold leading-none tracking-tight text-foreground">CricAll</span>
     </>
   );
+}
+
+/**
+ * Publishes the header's height as --app-header-h on <html>, so bars that
+ * stick below it (the match page tabs and mini scoreboard) sit under the
+ * header instead of behind it. Follows changes (verify banner, safe area).
+ */
+function useHeaderHeightVar() {
+  const ref = useRef(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return undefined;
+    const root = document.documentElement;
+    const publish = () => root.style.setProperty("--app-header-h", `${Math.round(el.getBoundingClientRect().height)}px`);
+    publish();
+    const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(publish);
+    observer?.observe(el);
+    return () => {
+      observer?.disconnect();
+      root.style.removeProperty("--app-header-h");
+    };
+  }, []);
+  return ref;
 }
 
 /** A desktop link: quiet text, the current page underlined in Boundary Blue. */
@@ -132,7 +156,7 @@ function AccountMenu({ user, onLogout }) {
  * - Desktop (1024px+): the places and the main browse sections as links, the
  *   rest in a More menu, then theme, My club and the account menu.
  */
-function SimpleHeader({ user, onShowLogin, onShowRegister, onLogout }) {
+function SimpleHeader({ user, onShowLogin, onShowRegister, onLogout, liveNow = false }) {
   const location = useLocation();
   const navigate = useNavigate();
   const flags = featureFlags();
@@ -146,9 +170,10 @@ function SimpleHeader({ user, onShowLogin, onShowRegister, onLogout }) {
   const openLogin = () => (onShowLogin ? onShowLogin() : navigate("/login"));
   const openRegister = () => (onShowRegister ? onShowRegister() : navigate("/register"));
   const orgActive = /^\/organization(\/|$)/.test(pathname);
+  const headerRef = useHeaderHeightVar();
 
   return (
-    <header className="pwa-safe-top sticky top-0 z-40 border-b border-border bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/90">
+    <header ref={headerRef} className="pwa-safe-top sticky top-0 z-40 border-b border-border bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/90">
       {needsVerification(flags, user) && <VerifyBanner user={user} />}
       <div className="page-container flex h-14 items-center gap-2 sm:h-16 lg:gap-6">
         <Link
@@ -163,6 +188,12 @@ function SimpleHeader({ user, onShowLogin, onShowRegister, onLogout }) {
           {places.map((place) => (
             <TopLink key={place.id} to={place.to} active={place.active(pathname)}>
               {place.label}
+              {liveNow && place.id === "matches" && (
+                <>
+                  <LiveDot className="right-0.5 top-4" />
+                  <LiveNowText />
+                </>
+              )}
             </TopLink>
           ))}
           {inline.map((item) => (
@@ -268,9 +299,10 @@ function LegacyHeader({ user, hasOrg, onShowLogin, onShowRegister, onLogout }) {
   const isAccountActive = location.pathname === "/account";
   const orgLink = hasOrg ? { to: "/organization", label: "My Organizations" } : { to: "/organization/new", label: "Create Organization" };
   const drawerLink = (active) => (active ? "default" : "outline");
+  const headerRef = useHeaderHeightVar();
 
   return (
-    <header className="pwa-safe-top bg-ui-surface border-b border-ui-divider sticky top-0 z-50 shadow-sm">
+    <header ref={headerRef} className="pwa-safe-top bg-ui-surface border-b border-ui-divider sticky top-0 z-50 shadow-sm">
       {needsVerification(flags, user) && <VerifyBanner user={user} />}
       <div className="page-container py-2 lg:py-3 flex flex-wrap justify-between items-center gap-x-3 gap-y-2">
         <Link

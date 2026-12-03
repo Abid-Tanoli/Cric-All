@@ -20,23 +20,23 @@ vi.mock("../services/communityApi", () => ({
 const HANDLER = { _id: "u1", name: "Abid", accountType: "organization_admin", emailVerified: true };
 
 /** The navigation as App.jsx mounts it: header, phone bar, tablet rail, one More sheet. */
-function Nav({ user, onLogout }) {
+function Nav({ user, onLogout, liveNow = false }) {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <Header user={user} hasOrg onLogout={onLogout} />
-      <BottomNav user={user} onOpenMore={() => setOpen(true)} moreOpen={open} />
-      <NavRail user={user} onOpenMore={() => setOpen(true)} moreOpen={open} />
+      <Header user={user} hasOrg onLogout={onLogout} liveNow={liveNow} />
+      <BottomNav user={user} onOpenMore={() => setOpen(true)} moreOpen={open} liveNow={liveNow} />
+      <NavRail user={user} onOpenMore={() => setOpen(true)} moreOpen={open} liveNow={liveNow} />
       <MoreSheet open={open} onOpenChange={setOpen} user={user} onLogout={onLogout} />
     </>
   );
 }
 
-const renderNav = (user = null, onLogout = () => {}) =>
+const renderNav = (user = null, onLogout = () => {}, liveNow = false) =>
   render(
     <ThemeProvider>
       <MemoryRouter>
-        <Nav user={user} onLogout={onLogout} />
+        <Nav user={user} onLogout={onLogout} liveNow={liveNow} />
       </MemoryRouter>
     </ThemeProvider>
   );
@@ -134,5 +134,32 @@ describe("Navigation with the simple UI", () => {
     expect(screen.queryByRole("button", { name: "More" })).not.toBeInTheDocument();
     expect(screen.getByRole("link", { name: "My Dashboard" })).toHaveAttribute("href", "/dashboard");
     expect(screen.getByRole("link", { name: "Series" })).toHaveAttribute("href", "/series");
+  });
+});
+
+// Brand refresh step 3.5.
+describe("Live dot on Matches", () => {
+  it("is off when nothing is live", () => {
+    renderNav();
+    expect(screen.queryAllByTestId("live-dot")).toEqual([]);
+  });
+
+  it("marks Matches in the header, the phone bar and the tablet rail, and says so to screen readers", () => {
+    renderNav(null, () => {}, true);
+    const matchLinks = screen.getAllByRole("link", { name: /^Matches\s*, live now$/ });
+    expect(matchLinks).toHaveLength(3);
+    matchLinks.forEach((link) => expect(within(link).getByTestId("live-dot")).toBeInTheDocument());
+    // Only Matches carries it.
+    expect(screen.getAllByTestId("live-dot")).toHaveLength(3);
+  });
+});
+
+// Brand refresh step 3.6: the match tabs stick under the header, not behind it.
+describe("Header height for sticky bars", () => {
+  it("publishes its height as --app-header-h and removes it when it goes", () => {
+    const { unmount } = renderNav();
+    expect(document.documentElement.style.getPropertyValue("--app-header-h")).toMatch(/^\d+px$/);
+    unmount();
+    expect(document.documentElement.style.getPropertyValue("--app-header-h")).toBe("");
   });
 });

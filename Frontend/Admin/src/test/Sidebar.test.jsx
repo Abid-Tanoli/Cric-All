@@ -99,4 +99,38 @@ describe("Admin Sidebar", () => {
     expect(screen.queryByRole("link", { name: /Handler Requests/ })).toBeNull();
     expect(navLink("Sync Panel")).toHaveAttribute("href", "/admin/sync");
   });
+
+  // Brand refresh step 3.8.
+  it("groups the tools under headings and draws icons, not letter codes", () => {
+    renderSidebar({ route: "/admin/teams" });
+    const nav = screen.getByRole("navigation", { name: "Admin" });
+    expect(screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent)).toEqual([
+      "Matches",
+      "Competitions",
+      "Teams and players",
+      "Clubs and places",
+      "Content",
+      "System",
+    ]);
+    expect(screen.getByRole("list", { name: "Teams and players" })).toContainElement(navLink("Manage Teams"));
+    expect(navLink("Dashboard").querySelector('[data-icon="dashboard"]')).not.toBeNull();
+    expect(nav.textContent).not.toMatch(/\b(DB|LS|SC|TM)\b/);
+    // The current page gets the yellow icon chip; the others stay plain.
+    expect(navLink("Manage Teams").querySelector(".bg-sidebar-primary")).not.toBeNull();
+    expect(navLink("Dashboard").querySelector(".bg-sidebar-primary")).toBeNull();
+  });
+
+  it("has a labelled close button for the phone drawer", () => {
+    const onClose = vi.fn();
+    const store = configureStore({ reducer: { auth: authReducer } });
+    render(
+      <Provider store={store}>
+        <MemoryRouter initialEntries={["/admin"]}>
+          <Sidebar open onClose={onClose} />
+        </MemoryRouter>
+      </Provider>
+    );
+    screen.getByRole("button", { name: "Close menu" }).click();
+    expect(onClose).toHaveBeenCalledTimes(1);
+  });
 });

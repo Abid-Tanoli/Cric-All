@@ -46,6 +46,23 @@ describe("Bottom navigation", () => {
     expect(onOpenMore).toHaveBeenCalledTimes(1);
   });
 
+  it("shows a red dot on Matches, with words for screen readers, while a match is live", () => {
+    const { rerender } = render(
+      <MemoryRouter initialEntries={["/"]}>
+        <BottomNav user={null} />
+      </MemoryRouter>
+    );
+    expect(screen.queryByTestId("live-dot")).toBeNull();
+    rerender(
+      <MemoryRouter initialEntries={["/"]}>
+        <BottomNav user={null} liveNow />
+      </MemoryRouter>
+    );
+    const matches = within(bar()).getByRole("link", { name: /^Matches\s*, live now$/ });
+    expect(within(matches).getByTestId("live-dot")).toHaveAttribute("aria-hidden", "true");
+    expect(screen.getAllByTestId("live-dot")).toHaveLength(1);
+  });
+
   it("signed in, the last one is My club", () => {
     renderAt("/", { _id: "u1", name: "Abid" });
     expect(within(bar()).getByRole("link", { name: "My club" })).toHaveAttribute("href", "/organization");

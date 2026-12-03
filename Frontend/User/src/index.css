@@ -384,7 +384,7 @@ img {
 
 /* ─── 320px MIN-WIDTH SAFEGUARDS ─── */
 @media (max-width: 360px) {
-  html, body { overflow-x: hidden; }
+  html, body { overflow-x: hidden; overflow-x: clip; }
   .container { padding: 0 8px; }
   h1 { font-size: clamp(16px, 4.5vw, 20px) !important; }
   h2 { font-size: clamp(14px, 4vw, 18px) !important; }

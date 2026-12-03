@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Icon } from "@shared/ui/icons";
+import LiveDot, { LiveNowText } from "./LiveDot";
 
 // Brand refresh, plan step 3 (docs/brand/03-PLAN.md): one navigation model on
 // every screen size, the same five places everywhere. Phones (< 640px) get
@@ -34,7 +35,7 @@ export function bottomNavTabs(user) {
 // room and keep "More" narrow, so every label stays 14px at 360px wide.
 const COLUMNS = "grid-cols-[1fr_1fr_1.35fr_1fr_0.8fr]";
 
-export default function BottomNav({ user, onOpenMore, moreOpen = false }) {
+export default function BottomNav({ user, onOpenMore, moreOpen = false, liveNow = false }) {
   const { pathname } = useLocation();
   const [typing, setTyping] = useState(false);
   const shown = !SCORING.test(pathname);
@@ -69,20 +70,25 @@ export default function BottomNav({ user, onOpenMore, moreOpen = false }) {
     }`;
   // The active place: a Tape Yellow pill behind the icon (a fill, never text).
   const pill = (current) =>
-    `flex h-8 w-14 items-center justify-center rounded-full text-[1.375rem] ${current ? "bg-primary text-primary-foreground" : ""}`;
+    `relative flex h-8 w-14 items-center justify-center rounded-full text-[1.375rem] ${current ? "bg-primary text-primary-foreground" : ""}`;
 
   return (
     <nav aria-label="Main" className="bottom-nav fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card sm:hidden">
       <ul className={`mx-auto grid max-w-xl ${COLUMNS}`}>
         {bottomNavTabs(user).map(({ id, label, to, icon, active }) => {
           const current = active(pathname);
+          const live = liveNow && id === "matches";
           return (
             <li key={id} className="min-w-0">
               <Link to={to} aria-current={current ? "page" : undefined} className={item(current)}>
                 <span aria-hidden="true" className={pill(current)}>
                   <Icon name={icon} />
+                  {live && <LiveDot className="right-3 top-0.5" />}
                 </span>
-                <span className="max-w-full truncate">{label}</span>
+                <span className="max-w-full truncate">
+                  {label}
+                  {live && <LiveNowText />}
+                </span>
               </Link>
             </li>
           );

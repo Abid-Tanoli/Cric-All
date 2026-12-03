@@ -1,4 +1,4 @@
-﻿import React, { useMemo, useState } from "react";
+﻿import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   PRIMARY_TABS, MORE_TABS, idOf, sameId, teamName, longTeamName, playerName,
   number, formatOvers, getMatchBanner, collectPlayers, currentInningsOf, getTeamById,
@@ -22,6 +22,7 @@ import GraphsTab from "./GraphsTab";
 import MatchInfoTab from "./MatchInfoTab";
 import StatsTab from "./StatsTab";
 import WagonWheelTab from "./WagonWheelTab";
+import MatchMiniScore from "./MatchMiniScore";
 import {
   Badge, Button, Card, Tabs, TabsList, TabsTrigger, TabsContent,
   DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, cn,
@@ -63,6 +64,23 @@ const EnhancedMatchTabs = ({ match, matchId }) => {
   const selectedBattingTeam = getTeamById(match, selectedInningsData?.team);
   const banner = getMatchBanner(match);
 
+  // Step 3.6: when the hero has scrolled up under the app header, show the
+  // mini scoreboard under the tabs. The header publishes its height as
+  // --app-header-h (Header.jsx).
+  const heroRef = useRef(null);
+  const [heroGone, setHeroGone] = useState(false);
+  const hasMatch = Boolean(match);
+  useEffect(() => {
+    const el = heroRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return undefined;
+    const headerHeight = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--app-header-h")) || 0;
+    const observer = new IntersectionObserver(([entry]) => setHeroGone(!entry.isIntersecting), {
+      rootMargin: `-${Math.round(headerHeight)}px 0px 0px 0px`,
+    });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [hasMatch]);
+
   if (!match) return null;
 
   const strikerId = idOf(currentInnings?.onStrikeBatsman || currentInnings?.currentBatsman1);
@@ -83,14 +101,14 @@ const EnhancedMatchTabs = ({ match, matchId }) => {
   const currentPartnership = (currentInnings?.partnerships || [])[(currentInnings?.partnerships || []).length - 1] || { runs: 0, balls: 0 };
 
   return (
-    <main className="min-h-screen bg-cric-bg text-cric-text overflow-x-hidden">
-      <section className="bg-cric-accent text-cric-on-accent shadow-sm">
+    <main className="min-h-screen bg-cric-bg text-cric-text overflow-x-clip">
+      <section ref={heroRef} className="bg-cric-accent text-cric-on-accent shadow-sm">
         <div className="page-container py-3">
-          <div className="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-semibold uppercase tracking-wider text-white/85">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-semibold uppercase tracking-wider text-cric-on-accent/85">
             <span className="min-w-0 truncate">{match.tournament?.name || match.matchType || "Live Cricket"}</span>
             {banner?.text ? (
-              <Badge variant="outline" className={cn("border-white/40 text-white", banner.tone)}>
-                {banner.live && <span aria-hidden="true" className="h-2 w-2 animate-pulse rounded-full bg-white" />}
+              <Badge variant="outline" className={cn("border-cric-on-accent/40 text-cric-on-accent", banner.tone)}>
+                {banner.live && <span aria-hidden="true" className="h-2 w-2 rounded-full bg-cric-on-accent" />}
                 {banner.text}
               </Badge>
             ) : null}
@@ -100,8 +118,8 @@ const EnhancedMatchTabs = ({ match, matchId }) => {
               <h1 className="text-xl sm:text-2xl lg:text-3xl font-black tracking-tight break-words leading-tight">
                 {longTeamName(match.teams?.[0])} vs {longTeamName(match.teams?.[1])}
               </h1>
-              <p className="mt-1 text-sm text-white/85 break-words">{match.venue || "Venue TBC"}</p>
-              {getResultLine(match) && <p className="mt-1.5 text-sm font-semibold text-amber-100">{getResultLine(match)}</p>}
+              <p className="mt-1 text-sm text-cric-on-accent/85 break-words">{match.venue || "Venue TBC"}</p>
+              {getResultLine(match) && <p className="mt-1.5 text-sm font-semibold text-cric-on-accent">{getResultLine(match)}</p>}
             </div>
             <Card className="match-score-card gap-0 border-transparent px-4 py-3 shadow-lg sm:px-4 sm:py-3 w-full sm:w-auto sm:min-w-[160px] lg:text-right">
               <div className="text-xs font-bold uppercase tracking-wide text-ui-muted truncate">{longTeamName(battingTeam)}</div>
@@ -121,7 +139,7 @@ const EnhancedMatchTabs = ({ match, matchId }) => {
       </section>
 
       <Tabs value={effectiveTab} onValueChange={setActiveTab} className="gap-0">
-      <nav aria-label="Match sections" className="sticky top-0 z-30 border-b border-ui-divider bg-ui-surface/95 backdrop-blur supports-[backdrop-filter]:bg-ui-surface/90">
+      <nav aria-label="Match sections" className="sticky top-[var(--app-header-h,0px)] z-30 border-b border-ui-divider bg-ui-surface/95 backdrop-blur supports-[backdrop-filter]:bg-ui-surface/90">
         <div className="page-container flex items-center gap-1">
           <TabsList className="min-w-0 flex-1 gap-1 rounded-none bg-transparent p-0">
             {visiblePrimaryTabs.map((tab) => (
@@ -161,6 +179,16 @@ const EnhancedMatchTabs = ({ match, matchId }) => {
             </DropdownMenuContent>
           </DropdownMenu>
         </div>
+        {/* Hangs below the tabs (absolute), so the page under it does not jump. */}
+        {heroGone && (
+          <MatchMiniScore
+            match={match}
+            currentInnings={currentInnings}
+            target={target}
+            rrr={rrr}
+            className="absolute inset-x-0 top-full"
+          />
+        )}
       </nav>
 
       <TabsContent value={effectiveTab} className="page-container w-full min-w-0 py-4 sm:py-5">

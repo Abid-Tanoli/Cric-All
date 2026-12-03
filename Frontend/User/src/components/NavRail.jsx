@@ -3,6 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { Icon } from "@shared/ui/icons";
 import BrandMark from "@shared/branding/BrandMark";
 import { SCORING, bottomNavTabs } from "./BottomNav";
+import LiveDot, { LiveNowText } from "./LiveDot";
 
 // Tablets (640-1023px): the same five places as the phone's bottom bar, as a
 // rail on the left (Material's medium window class), so a tablet no longer
@@ -12,7 +13,7 @@ import { SCORING, bottomNavTabs } from "./BottomNav";
 // 100px: room for "Tournaments" at 14px (about 82px) with a small inset.
 export const RAIL_WIDTH_CLASS = "w-[100px]";
 
-export default function NavRail({ user, onOpenMore, moreOpen = false }) {
+export default function NavRail({ user, onOpenMore, moreOpen = false, liveNow = false }) {
   const { pathname } = useLocation();
   if (SCORING.test(pathname)) return null;
 
@@ -21,7 +22,7 @@ export default function NavRail({ user, onOpenMore, moreOpen = false }) {
       current ? "font-bold text-foreground" : "font-semibold text-muted-foreground hover:text-foreground"
     }`;
   const pill = (current) =>
-    `flex h-8 w-14 items-center justify-center rounded-full text-[1.375rem] ${
+    `relative flex h-8 w-14 items-center justify-center rounded-full text-[1.375rem] ${
       current ? "bg-primary text-primary-foreground" : "group-hover:bg-accent"
     }`;
 
@@ -40,13 +41,18 @@ export default function NavRail({ user, onOpenMore, moreOpen = false }) {
       <ul className="flex w-full flex-col gap-2 px-1.5 pt-2">
         {bottomNavTabs(user).map(({ id, label, to, icon, active }) => {
           const current = active(pathname);
+          const live = liveNow && id === "matches";
           return (
             <li key={id}>
               <Link to={to} aria-current={current ? "page" : undefined} className={`group ${item(current)}`}>
                 <span aria-hidden="true" className={pill(current)}>
                   <Icon name={icon} />
+                  {live && <LiveDot className="right-3 top-0.5" />}
                 </span>
-                <span className="max-w-full truncate">{label}</span>
+                <span className="max-w-full truncate">
+                  {label}
+                  {live && <LiveNowText />}
+                </span>
               </Link>
             </li>
           );

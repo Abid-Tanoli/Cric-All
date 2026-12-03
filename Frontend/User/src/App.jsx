@@ -6,6 +6,7 @@ import Header from "./components/Header";
 import BottomNav, { SCORING } from "./components/BottomNav";
 import NavRail from "./components/NavRail";
 import MoreSheet from "./components/MoreSheet";
+import { useHasLiveMatch } from "./hooks/useHasLiveMatch";
 import PageBackBar from "./components/PageBackBar";
 import Footer from "./components/Footer";
 import OfflineBanner from "./components/OfflineBanner";
@@ -139,15 +140,19 @@ function AppHeader() {
   React.useEffect(() => setMoreOpen(false), [location.pathname]);
   const openMore = () => setMoreOpen(true);
 
+  // Step 3.5: a red dot on Matches while any match is in play.
+  const simpleUi = isFeatureEnabled("simpleUi");
+  const liveNow = useHasLiveMatch(simpleUi);
+
   return (
     <>
-      <Header user={user} hasOrg={hasOrg} onLogout={handleLogout} />
+      <Header user={user} hasOrg={hasOrg} onLogout={handleLogout} liveNow={liveNow} />
       {/* Brand refresh step 3: the same five places on every screen. Phone:
           bottom bar; tablet: rail; desktop: links in the header. */}
-      {isFeatureEnabled("simpleUi") ? (
+      {simpleUi ? (
         <>
-          <BottomNav user={user} onOpenMore={openMore} moreOpen={moreOpen} />
-          <NavRail user={user} onOpenMore={openMore} moreOpen={moreOpen} />
+          <BottomNav user={user} onOpenMore={openMore} moreOpen={moreOpen} liveNow={liveNow} />
+          <NavRail user={user} onOpenMore={openMore} moreOpen={moreOpen} liveNow={liveNow} />
           <MoreSheet open={moreOpen} onOpenChange={setMoreOpen} user={user} onLogout={handleLogout} />
         </>
       ) : null}
