@@ -5,6 +5,8 @@ Research: [01-RESEARCH.md](01-RESEARCH.md) · Brief: [02-BRAND-BRIEF.md](02-BRAN
 
 **Halat (3 Dec 2026):** Marhala 2 (tokens + fonts) ho gaya, branch `feat/brand-tokens`. Us mein emojis ki jagah ek icon set (Lucide, `<Icon name>`) bhi aa gaya, aur ek test naye emojis rokta hai. Purani bekaar docs `chore/docs-cleanup` branch par hata di gayin.
 
+**Marhala 3 (3 Dec 2026, branch `feat/brand-navbar`, `feat/brand-tokens` ke upar):** ho gaya: 3.1 AppShell, 3.2 phone ke 5 tabs + More sheet (theme switch yahan), 3.3 tablet rail, 3.4 desktop header (links, More menu, account menu), 3.7 scoring par navbar nahi. Saath mein Matches, Teams, Tournaments aur Players ke filters ek patli line (selects + Place + Clear filters) mein; chips ke dher aur filter sidebar khatam. **Baqi:** 3.5 Matches tab par live nuqta, 3.6 match page ki chhoti score patti, 3.8 Admin sidebar; footer ke Legal links 9px ke hain (Marhala 4).
+
 **Aap ka faisla (3 Dec 2026): jab tak poora design mukammal na ho, koi branch merge nahi hogi.** Har marhala apni branch par banta rahega; aakhir mein sab ek saath review aur merge.
 
 ## Qaide jo har marhale par lagu
