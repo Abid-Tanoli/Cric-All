@@ -1,5 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import { Icon } from "@shared/ui/icons";
 
 const valueOf = (source, key) => source?.[key] == null ? null : source[key];
 
@@ -59,7 +60,7 @@ function AwardCard({ title, kind, player, rows }) {
         <span className="text-[10px] font-black uppercase tracking-widest text-amber-700 dark:text-amber-300">
           {official ? "Official award" : "Top by stats"}
         </span>
-        <span aria-hidden="true" className="text-xl text-amber-500">🏆</span>
+        <span aria-hidden="true" className="text-xl text-amber-500"><Icon name="trophy" /></span>
       </div>
       <div className="mt-4 flex min-w-0 items-center gap-4">
         {photo ? (

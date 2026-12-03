@@ -19,6 +19,7 @@ import {
   formatDecimal,
 } from '../components/TeamOverviewCards';
 import { Badge, Button, Card, Tabs, TabsList, TabsTrigger, cn } from '@shared/ui/shadcn';
+import { Icon, hasIcon } from "@shared/ui/icons";
 
 // Small uppercase heading at the top of each card.
 const SECTION_TITLE = 'text-sm font-bold uppercase tracking-wide text-ui-muted';
@@ -246,7 +247,7 @@ export default function TeamProfile() {
                 )}
                 {team.organizationRef ? (
                   <Badge variant="outline" className={HERO_CHIP}>
-                    {orgTypeIcon(team.organizationRef)} {orgTypeLabel(team.organizationRef)}
+                    <Icon name={orgTypeIcon(team.organizationRef)} /> {orgTypeLabel(team.organizationRef)}
                   </Badge>
                 ) : null}
                 {team.organizationRef?.verificationStatus === 'verified' ? (
@@ -485,7 +486,7 @@ export default function TeamProfile() {
                 <div className="space-y-3 text-sm">
                   {(team.contactPhone || team.phone) && (
                     <div className="flex items-center gap-3">
-                      <span aria-hidden="true" className="w-8 h-8 shrink-0 rounded-lg bg-ui-bg flex items-center justify-center text-cric-accent">📞</span>
+                      <span aria-hidden="true" className="w-8 h-8 shrink-0 rounded-lg bg-ui-bg flex items-center justify-center text-cric-accent"><Icon name="phone" /></span>
                       <div>
                         <p className="text-[10px] font-bold text-cric-muted uppercase">Phone</p>
                         <p className="font-semibold text-cric-text">{team.contactPhone || team.phone}</p>
@@ -494,7 +495,7 @@ export default function TeamProfile() {
                   )}
                   {(team.contactEmail || team.email) && (
                     <div className="flex items-center gap-3">
-                      <span aria-hidden="true" className="w-8 h-8 shrink-0 rounded-lg bg-ui-bg flex items-center justify-center text-cric-accent">✉️</span>
+                      <span aria-hidden="true" className="w-8 h-8 shrink-0 rounded-lg bg-ui-bg flex items-center justify-center text-cric-accent"><Icon name="mail" /></span>
                       <div>
                         <p className="text-[10px] font-bold text-cric-muted uppercase">Email</p>
                         <p className="font-semibold text-cric-text">{team.contactEmail || team.email}</p>
@@ -503,7 +504,7 @@ export default function TeamProfile() {
                   )}
                   {team.website && (
                     <div className="flex items-center gap-3">
-                      <span aria-hidden="true" className="w-8 h-8 shrink-0 rounded-lg bg-ui-bg flex items-center justify-center text-cric-accent">🌐</span>
+                      <span aria-hidden="true" className="w-8 h-8 shrink-0 rounded-lg bg-ui-bg flex items-center justify-center text-cric-accent"><Icon name="globe" /></span>
                       <div>
                         <p className="text-[10px] font-bold text-cric-muted uppercase">Website</p>
                         <a href={team.website} target="_blank" rel="noopener noreferrer" className="font-semibold text-cric-accent hover:underline">{team.website}</a>
@@ -544,19 +545,19 @@ export default function TeamProfile() {
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   {team.adminRef && (
                     <div className="bg-purple-50 rounded-xl p-4 border border-purple-200">
-                      <p className="text-[10px] font-black text-purple-500 uppercase tracking-wider mb-1">🛡️ Admin</p>
+                      <p className="text-[10px] font-black text-purple-500 uppercase tracking-wider mb-1"><Icon name="shield" /> Admin</p>
                       <p className="font-bold text-cric-text">{typeof team.adminRef === 'object' ? team.adminRef.name || team.adminRef.email : team.adminRef}</p>
                     </div>
                   )}
                   {team.scorerRef && (
                     <div className="bg-green-50 rounded-xl p-4 border border-green-200">
-                      <p className="text-[10px] font-black text-green-500 uppercase tracking-wider mb-1">📊 Scorer</p>
+                      <p className="text-[10px] font-black text-green-500 uppercase tracking-wider mb-1"><Icon name="chart" /> Scorer</p>
                       <p className="font-bold text-cric-text">{typeof team.scorerRef === 'object' ? team.scorerRef.name || team.scorerRef.email : team.scorerRef}</p>
                     </div>
                   )}
                   {team.commentatorRef && (
                     <div className="bg-amber-50 rounded-xl p-4 border border-amber-200">
-                      <p className="text-[10px] font-black text-amber-500 uppercase tracking-wider mb-1">🎙️ Commentator</p>
+                      <p className="text-[10px] font-black text-amber-500 uppercase tracking-wider mb-1"><Icon name="mic" /> Commentator</p>
                       <p className="font-bold text-cric-text">{typeof team.commentatorRef === 'object' ? team.commentatorRef.name || team.commentatorRef.email : team.commentatorRef}</p>
                     </div>
                   )}
@@ -575,7 +576,7 @@ export default function TeamProfile() {
             {/* Home Ground / Venue */}
             {team.fullAddress && team.privacy?.location !== 'hidden' && (
               <Card className="gap-0">
-                <h3 className={cn(SECTION_TITLE, "mb-2")}>🏟️ Home Ground</h3>
+                <h3 className={cn(SECTION_TITLE, "mb-2")}><Icon name="ground" /> Home Ground</h3>
                 <p className="font-bold text-cric-text">{team.fullAddress}</p>
                 {team.latitude && team.longitude && (
                   <div className="mt-3 h-48 rounded-xl overflow-hidden">
@@ -608,7 +609,7 @@ export default function TeamProfile() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                   {team.videos.map((v, i) => v.url ? (
                     <a key={i} href={v.url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 bg-cric-bg rounded-lg border border-cric-border px-4 py-3 hover:border-cric-accent transition-all">
-                      <span className="w-10 h-10 rounded-full bg-cric-accent text-cric-on-accent flex items-center justify-center text-sm flex-shrink-0">▶</span>
+                      <span className="w-10 h-10 rounded-full bg-cric-accent text-cric-on-accent flex items-center justify-center text-sm flex-shrink-0"><Icon name="play" /></span>
                       <div className="min-w-0">
                         <p className="font-bold text-cric-text text-sm truncate">{v.title || 'Watch Video'}</p>
                         <p className="text-xs text-cric-muted truncate">{v.url}</p>
@@ -784,7 +785,7 @@ export default function TeamProfile() {
         {activeTab === 'branches' && (
           <Card className="gap-0 sm:p-8">
             <h2 className="text-2xl font-black text-cric-accent mb-6">
-              🌿 {team.organization || 'Organization'} Branches
+              <Icon name="branch" /> {team.organization || 'Organization'} Branches
             </h2>
             {branches && branches.length > 0 ? (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -822,7 +823,7 @@ const socialButtons = (team) => {
     ['facebook', 'Facebook', '#1877F2', 'f', sl('facebook', 'facebookUrl')],
     ['instagram', 'Instagram', '#E4405F', 'ig', sl('instagram', 'instagramUrl')],
     ['twitter', 'X', '#000000', 'X', sl('twitter', 'twitterUrl')],
-    ['youtube', 'YouTube', '#FF0000', '▶', sl('youtube', 'youtubeUrl')],
+    ['youtube', 'YouTube', '#FF0000', 'play', sl('youtube', 'youtubeUrl')],
     ['whatsapp', 'WhatsApp', '#25D366', 'wa', sl('whatsapp', '')],
   ].filter(([,,, , url]) => url);
   if (links.length === 0) {
@@ -846,6 +847,6 @@ const SocialBtn = ({ url, label, color, icon }) => (
     className="inline-flex min-h-11 items-center gap-1.5 rounded-ui px-3 text-sm font-bold text-white transition-opacity hover:opacity-90 outline-none focus-visible:ring-2 focus-visible:ring-ui-focus focus-visible:ring-offset-2"
     style={{ backgroundColor: color }}
   >
-    {icon} {label}
+    {hasIcon(icon) ? <Icon name={icon} /> : icon} {label}
   </a>
 );

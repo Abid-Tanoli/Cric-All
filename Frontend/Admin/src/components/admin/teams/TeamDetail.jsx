@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import api from '../../../services/api';
 import BattingPositionBadge from '@shared/components/BattingPositionBadge';
+import { Icon } from "@shared/ui/icons";
 
 export default function TeamDetail() {
   const { id } = useParams();
@@ -92,11 +93,11 @@ export default function TeamDetail() {
   };
 
   const tabs = [
-    { key: 'players', label: 'Players', icon: '👥' },
-    { key: 'matches', label: 'Matches', icon: '🏏' },
-    { key: 'rankings', label: 'Rankings', icon: '📊' },
-    { key: 'location', label: 'Location', icon: '📍' },
-    { key: 'branches', label: 'Branches', icon: '🌿' },
+    { key: 'players', label: 'Players', icon: 'users' },
+    { key: 'matches', label: 'Matches', icon: 'bat' },
+    { key: 'rankings', label: 'Rankings', icon: 'chart' },
+    { key: 'location', label: 'Location', icon: 'pin' },
+    { key: 'branches', label: 'Branches', icon: 'branch' },
   ];
 
   return (
@@ -203,7 +204,7 @@ export default function TeamDetail() {
                 : 'text-slate-500 hover:text-slate-800'
             }`}
           >
-            <span>{tab.icon}</span> {tab.label}
+            <Icon name={tab.icon} /> {tab.label}
           </button>
         ))}
       </div>
@@ -294,7 +295,7 @@ export default function TeamDetail() {
           {freeAgents.length > 0 && (
             <div className="bg-amber-50 rounded-2xl border border-amber-200 p-6">
               <h3 className="font-black text-xs uppercase tracking-widest text-amber-800 mb-3">
-                🔓 Free Agents Available ({freeAgents.length})
+                <Icon name="unlock" /> Free Agents Available ({freeAgents.length})
               </h3>
               <div className="flex flex-wrap gap-2">
                 {freeAgents.slice(0, 10).map(p => (
@@ -380,7 +381,7 @@ export default function TeamDetail() {
       {/* Tab: Location */}
       {activeTab === 'location' && (
         <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
-          <h2 className="text-xl font-bold text-[#031d44] mb-4">📍 Location</h2>
+          <h2 className="text-xl font-bold text-[#031d44] mb-4"><Icon name="pin" /> Location</h2>
           {team.latitude && team.longitude ? (
             <div>
               <div className="h-64 rounded-xl overflow-hidden mb-4">
@@ -417,7 +418,7 @@ export default function TeamDetail() {
                   rel="noopener noreferrer"
                   className="inline-block mt-4 bg-blue-600 hover:bg-blue-700 text-white font-black text-xs uppercase tracking-widest rounded-xl px-6 py-3"
                 >
-                  Open in Google Maps ↗
+                  Open in Google Maps <Icon name="external" />
                 </a>
               )}
             </div>
@@ -431,7 +432,7 @@ export default function TeamDetail() {
       {activeTab === 'branches' && (
         <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
           <h2 className="text-xl font-bold text-[#031d44] mb-4">
-            🌿 {team.organization || 'Organization'} Branches
+            <Icon name="branch" /> {team.organization || 'Organization'} Branches
           </h2>
           {branches && branches.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">

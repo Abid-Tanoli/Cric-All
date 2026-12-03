@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { api } from "../services/api";
 import BattingPositionBadge from "@shared/components/BattingPositionBadge";
+import { Icon } from "@shared/ui/icons";
 
 const idOf = (value) => {
   if (!value) return "";
@@ -206,7 +207,7 @@ export default function PlayingXI({ matchId, compact = false, className = "" }) 
     <div className={`space-y-4 ${className}`}>
       {match?.tossWinner && (
         <div className="bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-200 rounded-xl px-4 py-3 flex items-center gap-3">
-          <span className="text-lg">🎲</span>
+          <span className="text-lg"><Icon name="toss" /></span>
           <p className="text-sm font-semibold text-amber-800">
             {typeof match.tossWinner === "object" ? match.tossWinner.name : match.tossWinner} won the toss and elected to {match.tossDecision || "bat"}
           </p>

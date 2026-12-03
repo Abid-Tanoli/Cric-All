@@ -10,6 +10,7 @@ import GlobalSearch from "../../components/GlobalSearch";
 import BlogGallery from "../../components/BlogGallery";
 import AdSlot from "../../components/ads/AdSlot";
 import { Badge, Button, Card, CardTitle } from "@shared/ui/shadcn";
+import { Icon } from "@shared/ui/icons";
 
 // T8.4: CricAll's own phone Home (docs/product/10-LOCAL-BROWSE.md §3.1).
 // Big-site ideas were only a starting point; this page is built for local
@@ -298,7 +299,7 @@ export default function SimpleHome({ matches = [], loading = false, tournaments 
                   className="flex min-h-16 items-center gap-2 rounded-ui border border-ui-divider bg-ui-surface px-3 text-base font-semibold text-ui-text shadow-sm outline-none transition-colors hover:border-ui-border hover:bg-ui-divider/40 focus-visible:ring-2 focus-visible:ring-ui-focus focus-visible:ring-offset-2 focus-visible:ring-offset-ui-bg"
                 >
                   <span aria-hidden="true" className="text-xl">
-                    {tile.icon}
+                    <Icon name={tile.icon} />
                   </span>
                   {tile.label}
                 </Link>

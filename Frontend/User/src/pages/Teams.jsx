@@ -9,12 +9,13 @@ import AgeFilter from "../components/AgeFilter";
 import { activeAgeGroup } from "../utils/ageGroups";
 import { Button, Card, Input, Badge, cn } from "@shared/ui/shadcn";
 import { normalizeOrgType, orgTypeIcon, orgTypeLabel, teamRoleLabel, verificationBadge } from "../../../Shared/orgTypes.js";
+import { Icon } from "@shared/ui/icons";
 
 const ICONS = {
-  School: "🏫", College: "🎓", University: "🏛️",
-  Organization: "🏢", Business: "💼", Industry: "🏭",
-  Club: "🏏", Corporate: "🏢", Academy: "⭐",
-  International: "🌍", Other: "📋",
+  School: "school", College: "graduation", University: "landmark",
+  Organization: "building", Business: "briefcase", Industry: "factory",
+  Club: "bat", Corporate: "building", Academy: "star",
+  International: "globe", Other: "list",
 };
 
 export default function Teams() {
@@ -107,7 +108,7 @@ export default function Teams() {
       <div className="bg-cric-accent text-cric-on-accent py-16 relative overflow-hidden">
         <div className="absolute top-0 right-0 w-96 h-96 bg-blue-600/10 rounded-full -mr-48 -mt-48 blur-3xl" />
         <div className="max-w-7xl mx-auto px-4 relative">
-          <h1 className="text-5xl font-black uppercase tracking-tighter italic mb-4">🏏 Teams Directory</h1>
+          <h1 className="text-5xl font-black uppercase tracking-tighter italic mb-4"><Icon name="bat" /> Teams Directory</h1>
           <p className="text-blue-200/60 font-black uppercase tracking-widest text-sm">Explore teams by category</p>
         </div>
       </div>
@@ -122,7 +123,7 @@ export default function Teams() {
               aria-pressed={activeCategory === "all"}
               onClick={() => setActiveCategory("all")}
             >
-              📋 All
+              <Icon name="list" /> All
             </Button>
             {visibleCategories.map(cat => (
               <Button
@@ -132,7 +133,7 @@ export default function Teams() {
                 aria-pressed={activeCategory === cat}
                 onClick={() => setActiveCategory(cat)}
               >
-                {ICONS[cat] || "📋"} {cat}
+                <Icon name={ICONS[cat] || "list"} /> {cat}
               </Button>
             ))}
           </div>
@@ -156,7 +157,7 @@ export default function Teams() {
           <LoadingWithTimeout label="Loading Teams..." />
         ) : error ? (
           <div className="flex flex-col items-center justify-center py-20">
-            <div className="text-5xl mb-4">⚠️</div>
+            <div className="text-5xl mb-4"><Icon name="warning" /></div>
             <h2 className="text-2xl font-black text-cric-text mb-2">Teams unavailable</h2>
             <p className="text-cric-muted text-sm mb-4">
               Teams could not be loaded right now. Please try again soon.
@@ -165,7 +166,7 @@ export default function Teams() {
           </div>
         ) : Object.keys(groupedTeams).length === 0 ? (
           <div className="text-center py-20">
-            <p className="text-6xl mb-4">🏏</p>
+            <p className="text-6xl mb-4"><Icon name="bat" /></p>
             <p className="text-xl font-black text-cric-muted">No teams found</p>
             <p className="text-cric-muted text-sm mt-2">Check back later for new teams.</p>
           </div>
@@ -173,7 +174,7 @@ export default function Teams() {
           Object.entries(groupedTeams).map(([category, catTeams]) => (
             <div key={category} className="mb-10">
               <div className="flex items-center gap-3 mb-6">
-                <span className="text-3xl">{ICONS[category] || "📋"}</span>
+                <span className="text-3xl"><Icon name={ICONS[category] || "list"} /></span>
                 <h2 className="text-3xl font-black text-cric-accent uppercase tracking-tighter italic">
                   {category}s
                 </h2>
@@ -204,17 +205,17 @@ export default function Teams() {
                         <h3 className="font-bold text-cric-accent group-hover:text-cric-accent transition-colors">
                           {team.name}
                         </h3>
-                        <span className="text-xs opacity-50">{ICONS[category]}</span>
+                        <span className="text-xs opacity-50"><Icon name={ICONS[category]} /></span>
                       </div>
                       <div className="flex flex-wrap items-center gap-2 text-xs text-cric-muted">
-                        {team.organization && <span>🏢 {team.organization}</span>}
+                        {team.organization && <span><Icon name="building" /> {team.organization}</span>}
                         <span className="rounded-full border border-cric-border bg-cric-bg px-2 py-0.5 text-[10px] font-black uppercase tracking-wider">
                           {teamRoleLabel(team.teamRole)}
                         </span>
-                        {team.branchName && <span>📍 {team.branchName}</span>}
+                        {team.branchName && <span><Icon name="pin" /> {team.branchName}</span>}
                         {team.organizationRef ? (
                           <span className="rounded-full border border-cric-border bg-cric-bg px-2 py-0.5 text-[10px] font-black uppercase tracking-wider">
-                            {orgTypeIcon(team.organizationRef)} {orgTypeLabel(team.organizationRef)}
+                            <Icon name={orgTypeIcon(team.organizationRef)} /> {orgTypeLabel(team.organizationRef)}
                           </span>
                         ) : null}
                         {team.organizationRef?.verificationStatus === "verified" ? (
@@ -224,9 +225,9 @@ export default function Teams() {
                         ) : null}
                       </div>
                       <div className="flex items-center justify-between mt-3 pt-3 border-t border-ui-divider">
-                        <span className="text-xs text-cric-muted">👥 {team.players?.length || 0} players</span>
+                        <span className="text-xs text-cric-muted"><Icon name="users" /> {team.players?.length || 0} players</span>
                         {team.address?.city && (
-                          <span className="text-xs text-cric-muted">📍 {team.address.city}</span>
+                          <span className="text-xs text-cric-muted"><Icon name="pin" /> {team.address.city}</span>
                         )}
                       </div>
                     </div>
@@ -237,7 +238,7 @@ export default function Teams() {
                           to={`/club/${team.organizationRef.slug}`}
                           className="text-[10px] font-black uppercase tracking-wider text-cric-accent hover:underline"
                         >
-                          🏟 {team.organizationRef.name || "Club"} page
+                          <Icon name="ground" /> {team.organizationRef.name || "Club"} page
                         </Link>
                       </div>
                     ) : null}

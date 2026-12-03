@@ -2,6 +2,7 @@ import React, { useMemo, useState, Fragment, useRef } from 'react';
 import WagonWheel from './WagonWheel';
 import ScorecardExport from './ScorecardExport';
 import { formatOverFigure } from '../utils/matchHelpers';
+import { Icon } from "@shared/ui/icons";
 
 // CricAll detailed scorecard
 // Full batting/bowling tables, extras, fall of wickets, yet to bat, match summary
@@ -428,7 +429,7 @@ const DetailedScorecard = ({ match }) => {
             {yetToBat && yetToBat.length > 0 && !isAllOut && (
               <div className="border-t border-cric-border dark:border-slate-700 px-4 py-4 bg-slate-50/70 dark:bg-slate-700/50">
                 <h4 className="text-xs font-bold text-cric-muted dark:text-slate-400 uppercase tracking-widest mb-3 flex items-center gap-2">
-                  <span className="text-base">🚫</span>
+                  <span className="text-base"><Icon name="ban" /></span>
                   Yet to Bat
                 </h4>
                 <div className="flex flex-wrap gap-2">

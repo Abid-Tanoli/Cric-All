@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { api } from "../services/api";
+import { Icon } from "@shared/ui/icons";
 
 export default function LeagueDetails() {
   const { leagueId } = useParams();
@@ -38,7 +39,7 @@ export default function LeagueDetails() {
     return (
       <div className="min-h-screen bg-cric-bg dark:bg-slate-900 flex items-center justify-center">
         <div className="text-center">
-          <div className="text-5xl mb-4">⚠️</div>
+          <div className="text-5xl mb-4"><Icon name="warning" /></div>
           <h2 className="text-2xl font-black text-cric-text dark:text-white mb-2">Failed to Load League</h2>
           <p className="text-cric-muted text-sm mb-4">{error}</p>
           <div className="flex gap-3 justify-center">

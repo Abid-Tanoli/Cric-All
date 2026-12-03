@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import api from '../services/api';
+import { Icon } from "@shared/ui/icons";
 
 export default function EventDetail() {
     const { eventId } = useParams();
@@ -222,17 +223,17 @@ export default function EventDetail() {
                 <div className="bg-white/5 backdrop-blur-md border-t border-white/10">
                     <div className="max-w-7xl mx-auto px-4 flex gap-1 overflow-x-auto">
                         {[
-                            { key: 'fixtures', label: 'Fixtures & Results', icon: '📅' },
-                            { key: 'points', label: 'Points Table', icon: '📊' },
-                            { key: 'stats', label: 'Stats & Records', icon: '📈' },
-                            { key: 'squads', label: 'Squads', icon: '👥' },
+                            { key: 'fixtures', label: 'Fixtures & Results', icon: 'calendar' },
+                            { key: 'points', label: 'Points Table', icon: 'chart' },
+                            { key: 'stats', label: 'Stats & Records', icon: 'trend' },
+                            { key: 'squads', label: 'Squads', icon: 'users' },
                         ].map(tab => (
                             <button
                                 key={tab.key}
                                 onClick={() => setActiveTab(tab.key)}
                                 className={`px-6 py-4 text-xs font-black uppercase tracking-widest transition-all relative whitespace-nowrap flex items-center gap-2 ${activeTab === tab.key ? 'text-white' : 'text-blue-200/60 hover:text-white'}`}
                             >
-                                <span>{tab.icon}</span>
+                                <Icon name={tab.icon} />
                                 <span>{tab.label}</span>
                                 {activeTab === tab.key && <div className="absolute bottom-0 left-0 right-0 h-1.5 bg-red-500 rounded-t"></div>}
                             </button>
@@ -253,7 +254,7 @@ export default function EventDetail() {
                                 {liveMatches.length > 0 && (
                                     <div className="bg-white rounded-2xl shadow-xl overflow-hidden border border-slate-200">
                                         <div className="bg-gradient-to-r from-red-600 to-red-700 text-white px-6 py-4">
-                                            <h3 className="text-lg font-black uppercase tracking-tight">🔴 Live Now</h3>
+                                            <h3 className="text-lg font-black uppercase tracking-tight"><Icon name="live" /> Live Now</h3>
                                         </div>
                                         <div className="divide-y divide-slate-100">
                                             {liveMatches.map(match => (
@@ -325,7 +326,7 @@ export default function EventDetail() {
                                 {upcomingMatches.length > 0 && (
                                     <div className="bg-white rounded-2xl shadow-xl overflow-hidden border border-slate-200">
                                         <div className="bg-gradient-to-r from-blue-600 to-blue-700 text-white px-6 py-4">
-                                            <h3 className="text-lg font-black uppercase tracking-tight">📅 Upcoming Fixtures</h3>
+                                            <h3 className="text-lg font-black uppercase tracking-tight"><Icon name="calendar" /> Upcoming Fixtures</h3>
                                         </div>
                                         <div className="divide-y divide-slate-100">
                                             {upcomingMatches.map(match => (
@@ -358,7 +359,7 @@ export default function EventDetail() {
                         {activeTab === 'points' && (event.pointsTable || event.points || []).length > 0 && (
                             <div className="bg-white rounded-2xl shadow-xl overflow-hidden border border-slate-200">
                                 <div className="bg-gradient-to-r from-[#031d44] to-[#0a2d5e] text-white px-6 py-4 flex items-center justify-between">
-                                    <h3 className="text-lg font-black uppercase tracking-tight">📊 Points Table</h3>
+                                    <h3 className="text-lg font-black uppercase tracking-tight"><Icon name="chart" /> Points Table</h3>
                                     <Link to="/admin/points-table" className="text-xs font-bold text-blue-200 hover:text-white">Full Table →</Link>
                                 </div>
                                 <div className="overflow-x-auto">
@@ -410,7 +411,7 @@ export default function EventDetail() {
                                     <div className="grid grid-cols-2 border-b border-slate-200">
                                         <div className="p-6 text-center border-r border-slate-200">
                                             <div className="flex items-center justify-center gap-2 mb-2">
-                                                <span className="text-2xl">💥</span>
+                                                <span className="text-2xl"><Icon name="six" /></span>
                                                 <span className="text-xs font-bold text-slate-500 uppercase">6s</span>
                                             </div>
                                             <p className="text-5xl font-black text-purple-600">{boundaryStats.sixes}</p>
@@ -426,7 +427,7 @@ export default function EventDetail() {
                                         </div>
                                         <div className="p-6 text-center">
                                             <div className="flex items-center justify-center gap-2 mb-2">
-                                                <span className="text-2xl">🏏</span>
+                                                <span className="text-2xl"><Icon name="bat" /></span>
                                                 <span className="text-xs font-bold text-slate-500 uppercase">4s</span>
                                             </div>
                                             <p className="text-5xl font-black text-pink-600">{boundaryStats.fours}</p>
@@ -447,7 +448,7 @@ export default function EventDetail() {
                                 {topRunScorers.length > 0 && (
                                     <div className="bg-white rounded-2xl shadow-xl overflow-hidden border border-slate-200">
                                         <div className="bg-gradient-to-r from-blue-600 to-blue-700 text-white px-6 py-4 flex items-center justify-between">
-                                            <h3 className="text-lg font-black uppercase tracking-tight">🏏 Top Run Scorers</h3>
+                                            <h3 className="text-lg font-black uppercase tracking-tight"><Icon name="bat" /> Top Run Scorers</h3>
                                             <span className="text-xs font-bold text-blue-200">View full list →</span>
                                         </div>
                                         <div className="divide-y divide-slate-100">
@@ -474,7 +475,7 @@ export default function EventDetail() {
                                 {topWicketTakers.length > 0 && (
                                     <div className="bg-white rounded-2xl shadow-xl overflow-hidden border border-slate-200">
                                         <div className="bg-gradient-to-r from-green-600 to-green-700 text-white px-6 py-4 flex items-center justify-between">
-                                            <h3 className="text-lg font-black uppercase tracking-tight">⚾ Top Wicket Takers</h3>
+                                            <h3 className="text-lg font-black uppercase tracking-tight"><Icon name="ball" /> Top Wicket Takers</h3>
                                             <span className="text-xs font-bold text-green-200">View full list →</span>
                                         </div>
                                         <div className="divide-y divide-slate-100">
@@ -549,7 +550,7 @@ export default function EventDetail() {
                         {/* Boundary Meter Card */}
                         <div className="bg-white rounded-2xl shadow-xl overflow-hidden border border-slate-200 sticky top-4">
                             <div className="bg-gradient-to-r from-purple-600 to-pink-600 text-white px-4 py-3">
-                                <h3 className="text-sm font-black uppercase tracking-tight">📊 Quick Stats</h3>
+                                <h3 className="text-sm font-black uppercase tracking-tight"><Icon name="chart" /> Quick Stats</h3>
                             </div>
                             <div className="p-4 space-y-4">
                                 <div className="text-center p-3 bg-purple-50 rounded-xl">

@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { api } from "../services/api";
+import { Icon } from "@shared/ui/icons";
 
 export default function Videos() {
   const [videos, setVideos] = useState([]);
@@ -72,7 +73,7 @@ export default function Videos() {
 
         {!loading && videos.length === 0 && (
           <div className="text-center py-40">
-            <div className="text-6xl mb-6">🎬</div>
+            <div className="text-6xl mb-6"><Icon name="video" /></div>
             <p className="text-blue-300/40 font-black uppercase tracking-widest text-sm">No video signals detected in current frequency</p>
           </div>
         )}

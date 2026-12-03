@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { api } from '../services/api';
 import SafeImage from '../../../Shared/components/SafeImage.jsx';
+import { Icon } from "@shared/ui/icons";
 
 export default function GlobalSearch() {
     const [query, setQuery] = useState('');
@@ -64,7 +65,7 @@ export default function GlobalSearch() {
         <div className="relative w-full max-w-2xl mx-auto" ref={dropdownRef}>
             <div className="relative group">
                 <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                    <span className="text-xl opacity-50 group-focus-within:opacity-100 transition-opacity">🔍</span>
+                    <span className="text-xl opacity-50 group-focus-within:opacity-100 transition-opacity"><Icon name="search" /></span>
                 </div>
                 <input
                     type="text"
@@ -90,7 +91,7 @@ export default function GlobalSearch() {
                             </div>
                             {results.events.map(ev => (
                                 <div key={ev._id} onClick={() => handleSelect('event', ev)} className="px-4 py-3 hover:bg-blue-50 cursor-pointer flex items-center gap-3 transition-colors border-b border-slate-50 last:border-0">
-                                    <div className="w-10 h-10 rounded-xl bg-blue-100 flex items-center justify-center text-blue-600 text-lg shadow-inner">🏆</div>
+                                    <div className="w-10 h-10 rounded-xl bg-blue-100 flex items-center justify-center text-blue-600 text-lg shadow-inner"><Icon name="trophy" /></div>
                                     <div className="flex-1">
                                         <p className="text-sm font-black text-slate-800 uppercase tracking-tight">{ev.name}</p>
                                         <div className="flex items-center gap-2 mt-0.5">

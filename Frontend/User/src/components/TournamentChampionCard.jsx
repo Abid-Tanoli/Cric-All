@@ -2,6 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { teamInitials } from "../utils/teamDisplay";
 import { finalMatchOf, teamId, tournamentChampion } from "../utils/tournamentChampion";
+import { Icon } from "@shared/ui/icons";
 
 // The Home-tab champions card. It borrows the Final match's result line and
 // links both the winning team and that result to their detail pages. Hidden on
@@ -23,7 +24,7 @@ export default function TournamentChampionCard({ tournament, overview = {}, matc
       className="min-w-0 overflow-hidden rounded-2xl border border-amber-300/70 bg-cric-card p-5 shadow-sm dark:border-amber-700/70"
     >
       <div className="flex items-center gap-2 text-amber-700 dark:text-amber-300">
-        <span aria-hidden="true" className="text-xl leading-none">🏆</span>
+        <span aria-hidden="true" className="text-xl leading-none"><Icon name="trophy" /></span>
         <h2 className="text-[10px] font-black uppercase tracking-widest">Champions</h2>
       </div>
 

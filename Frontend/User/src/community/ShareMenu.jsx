@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { teamPreviewUrl, playerPreviewUrl, postPreviewUrl } from "./communityConfig";
+import { Icon } from "@shared/ui/icons";
 
 // A simple, dependency-free share menu.
 //
@@ -16,10 +17,10 @@ import { teamPreviewUrl, playerPreviewUrl, postPreviewUrl } from "./communityCon
 // team/player pages pass the built-in counter endpoint).
 
 const MENU_ITEMS = [
-  { key: "whatsapp", label: "WhatsApp", icon: "🟢", build: ({ url, title }) => `https://wa.me/?text=${encodeURIComponent(`${title ? `${title} ` : ""}${url}`)}` },
-  { key: "facebook", label: "Facebook", icon: "🔵", build: ({ url }) => `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}` },
-  { key: "x", label: "X", icon: "⚫", build: ({ url, title }) => `https://x.com/intent/tweet?text=${encodeURIComponent(title || "")}&url=${encodeURIComponent(url)}` },
-  { key: "telegram", label: "Telegram", icon: "🔷", build: ({ url, title }) => `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(title || "")}` },
+  { key: "whatsapp", label: "WhatsApp", icon: "message", build: ({ url, title }) => `https://wa.me/?text=${encodeURIComponent(`${title ? `${title} ` : ""}${url}`)}` },
+  { key: "facebook", label: "Facebook", icon: "share", build: ({ url }) => `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}` },
+  { key: "x", label: "X", icon: "share", build: ({ url, title }) => `https://x.com/intent/tweet?text=${encodeURIComponent(title || "")}&url=${encodeURIComponent(url)}` },
+  { key: "telegram", label: "Telegram", icon: "send", build: ({ url, title }) => `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(title || "")}` },
 ];
 
 // Best-effort title/image for the native share sheet. The backend preview page
@@ -120,7 +121,7 @@ export default function ShareMenu({ kind = "post", id, title = "", onShare, disa
                 onClick={handleLinkClick}
                 className="flex items-center gap-3 px-4 py-3 text-sm font-bold text-cric-text hover:bg-cric-bg"
               >
-                <span aria-hidden="true">{item.icon}</span>
+                <Icon name={item.icon} />
                 {item.label}
               </a>
             ))}
@@ -134,7 +135,7 @@ export default function ShareMenu({ kind = "post", id, title = "", onShare, disa
                 }}
                 className="flex w-full items-center gap-3 px-4 py-3 text-sm font-bold text-cric-text hover:bg-cric-bg"
               >
-                <span aria-hidden="true">📱</span>
+                <span aria-hidden="true"><Icon name="smartphone" /></span>
                 Share via device
               </button>
             ) : null}
@@ -144,7 +145,7 @@ export default function ShareMenu({ kind = "post", id, title = "", onShare, disa
               onClick={handleCopy}
               className="flex w-full items-center gap-3 border-t border-cric-border px-4 py-3 text-sm font-bold text-cric-text hover:bg-cric-bg"
             >
-              <span aria-hidden="true">🔗</span>
+              <span aria-hidden="true"><Icon name="link" /></span>
               {copied ? "Copied!" : "Copy link"}
             </button>
             <p className="border-t border-cric-border px-4 py-2 text-[10px] font-semibold text-cric-muted">

@@ -6,6 +6,7 @@ import WagonWheel from '../components/ScoreManagement/WagonWheel';
 import PartnershipBuilder from '../components/ScoreManagement/PartnershipBuilder';
 import { API_BASE_URL } from '../services/api';
 import BattingPositionBadge from '@shared/components/BattingPositionBadge';
+import { Icon } from "@shared/ui/icons";
 
 const TABS = ['Live', 'Scorecard', 'Commentary', 'Stats', 'Overs', 'Playing XI', 'Wagon Wheel', 'Partnerships', 'Photos', 'Videos', 'Blogs'];
 
@@ -106,7 +107,7 @@ export default function LiveMatchView() {
           <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
             <div className="flex items-center gap-6">
               <Link to="/admin/live" className="text-2xl font-bold font-rajdhani text-white flex items-center gap-2 hover:opacity-80">
-                <span className="text-[#22c55e]">🏏</span> AdminLive
+                <span className="text-[#22c55e]"><Icon name="bat" /></span> AdminLive
               </Link>
               <div className="hidden md:block text-sm text-[#94a3b8] font-medium border-l border-[#334155] pl-6">
                 {team1?.name} vs {team2?.name} · {matchData.series || matchData.matchType} · <span className={!isMatchOver ? "text-[#ef4444] font-bold uppercase" : "text-[#94a3b8]"}>{matchData.status}</span>

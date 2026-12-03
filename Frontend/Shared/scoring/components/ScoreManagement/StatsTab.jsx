@@ -1,4 +1,5 @@
 import React from 'react';
+import { Icon } from "../../../ui/icons";
 
 const formatOvers = (balls = 0) => `${Math.floor(balls / 6)}.${balls % 6}`;
 const sum = (arr, fn) => arr.reduce((s, i) => s + (fn(i) || 0), 0);
@@ -8,7 +9,7 @@ export default React.memo(function StatsTab({ innings, strikerStats, nonStrikerS
         return (
             <div className="flex items-center justify-center min-h-[300px] bg-black/10 dark:bg-white/5 rounded-[2.5rem] border border-white/5">
                 <div className="text-center p-8">
-                    <div className="text-4xl mb-4 opacity-30">📊</div>
+                    <div className="text-4xl mb-4 opacity-30"><Icon name="chart" /></div>
                     <p className="text-sm font-bold text-slate-500">No innings data yet</p>
                     <p className="text-[10px] text-slate-600 mt-2">Statistics will appear once the match starts.</p>
                 </div>

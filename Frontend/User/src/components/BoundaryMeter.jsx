@@ -1,4 +1,5 @@
 import React from 'react';
+import { Icon } from "@shared/ui/icons";
 
 const BoundaryMeter = ({ stats }) => {
     const { sixes = 0, fours = 0, mostSixes = [], mostFours = [] } = stats;
@@ -12,14 +13,14 @@ const BoundaryMeter = ({ stats }) => {
             <div className="grid grid-cols-2 border-b border-cric-border">
                 <div className="p-4 text-center border-r border-cric-border">
                     <div className="flex items-center justify-center gap-2 mb-2">
-                        <span className="text-2xl">💥</span>
+                        <span className="text-2xl"><Icon name="six" /></span>
                         <span className="text-xs font-bold text-cric-muted uppercase">6s</span>
                     </div>
                     <p className="text-4xl font-black text-purple-600">{sixes}</p>
                 </div>
                 <div className="p-4 text-center">
                     <div className="flex items-center justify-center gap-2 mb-2">
-                        <span className="text-2xl">🏏</span>
+                        <span className="text-2xl"><Icon name="bat" /></span>
                         <span className="text-xs font-bold text-cric-muted uppercase">4s</span>
                     </div>
                     <p className="text-4xl font-black text-pink-600">{fours}</p>

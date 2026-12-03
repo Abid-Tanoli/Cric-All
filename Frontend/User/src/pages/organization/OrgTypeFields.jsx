@@ -2,6 +2,7 @@ import React from "react";
 import { ORG_TYPES, fieldsForOrgType } from "../../../../Shared/orgTypes.js";
 import { Field, cardSubtle } from "./orgStyles";
 import { Input, NativeSelect, Textarea } from "@shared/ui/shadcn";
+import { Icon } from "@shared/ui/icons";
 
 const optionClass = (selected, disabled) =>
   [
@@ -29,7 +30,7 @@ export function OrgTypePicker({ value, onChange, disabled = false }) {
               onClick={() => onChange(type.value)}
               className={optionClass(selected, disabled)}
             >
-              <span aria-hidden="true" className="text-xl leading-none">{type.icon}</span>
+              <span aria-hidden="true" className="text-xl leading-none"><Icon name={type.icon} /></span>
               <span className="min-w-0">
                 <span className="block text-sm font-black text-cric-text">{type.label}</span>
                 <span className="mt-1 block text-[11px] font-semibold leading-snug text-cric-muted">

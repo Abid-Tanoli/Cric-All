@@ -2,6 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import BoundaryMeter from "../../../components/BoundaryMeter";
 import PlayerOfTournament from "./PlayerOfTournament";
+import { Icon } from "@shared/ui/icons";
 
 function PlayerCell({ row }) {
   const id = row.playerId || row._id;
@@ -36,7 +37,7 @@ function Section({ title, icon, color, columns, rows, render, empty }) {
     <div className="bg-cric-card rounded-2xl shadow-sm overflow-hidden border border-cric-border">
       <div className={`p-6 border-b border-cric-border bg-gradient-to-r ${color} text-white`}>
         <h3 className="text-xl font-black uppercase tracking-tight flex items-center gap-2">
-          <span className="text-2xl">{icon}</span> {title}
+          <span className="text-2xl"><Icon name={icon} /></span> {title}
         </h3>
       </div>
       <div className="overflow-x-auto">
@@ -96,7 +97,7 @@ export default function StatsTab({ stats = {} }) {
 
       <Section
         title="Most Runs"
-        icon="🏏"
+        icon="bat"
         color="from-blue-600 to-blue-700"
         columns={["Mat", "Inn", "NO", "Runs", "HS", "Avg", "SR", "50s", "100s", "4s", "6s"]}
         rows={stats.topRunScorers}
@@ -120,7 +121,7 @@ export default function StatsTab({ stats = {} }) {
 
       <Section
         title="Most Wickets"
-        icon="⚾"
+        icon="ball"
         color="from-green-600 to-green-700"
         columns={["Mat", "Ov", "Wkts", "BBI", "Avg", "Econ", "4W", "5W", ...(hasDiscipline ? ["Wd", "NB"] : [])]}
         rows={stats.topWicketTakers}
@@ -143,7 +144,7 @@ export default function StatsTab({ stats = {} }) {
 
       <Section
         title="Fielding & Keeping"
-        icon="🧤"
+        icon="glove"
         color="from-orange-600 to-amber-700"
         columns={["Mat", "Catches", "Stumpings", "Run Outs", "Total"]}
         rows={stats.topFielders}
@@ -162,7 +163,7 @@ export default function StatsTab({ stats = {} }) {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <Section
           title="Highest Scores"
-          icon="🚀"
+          icon="rocket"
           color="from-purple-600 to-purple-700"
           columns={["Mat", "Runs", "Balls", "4s", "6s"]}
           rows={(stats.highestScores || []).slice(0, 10)}
@@ -179,7 +180,7 @@ export default function StatsTab({ stats = {} }) {
         />
         <Section
           title="Best Bowling"
-          icon="🎯"
+          icon="target"
           color="from-teal-600 to-teal-700"
           columns={["Mat", "Figures", "Runs", "Overs"]}
           rows={(stats.bestBowling || []).slice(0, 10)}
@@ -195,7 +196,7 @@ export default function StatsTab({ stats = {} }) {
         />
         <Section
           title="Best Strike Rate"
-          icon="⚡"
+          icon="zap"
           color="from-indigo-600 to-indigo-700"
           columns={["Mat", "SR", "Runs", "Balls"]}
           rows={stats.bestStrikeRates}
@@ -211,7 +212,7 @@ export default function StatsTab({ stats = {} }) {
         />
         <Section
           title="Best Economy"
-          icon="🧊"
+          icon="snow"
           color="from-cyan-600 to-cyan-700"
           columns={["Mat", "Econ", "Overs", "Wkts"]}
           rows={stats.bestEconomy}
@@ -231,7 +232,7 @@ export default function StatsTab({ stats = {} }) {
         <div className="bg-cric-card rounded-2xl shadow-sm overflow-hidden border border-cric-border">
           <div className="p-6 border-b border-cric-border bg-gradient-to-r from-slate-700 to-slate-900 text-white">
             <h3 className="text-xl font-black uppercase tracking-tight flex items-center gap-2">
-              <span className="text-2xl">🏆</span> Team Stats
+              <span className="text-2xl"><Icon name="trophy" /></span> Team Stats
             </h3>
             <p className="text-xs text-white/60 mt-1">Completed matches only</p>
           </div>

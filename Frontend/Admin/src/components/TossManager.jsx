@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import api from '../services/api';
 import { useToast } from './Toast';
+import { Icon } from "@shared/ui/icons";
 
 const TossManager = ({ match, onClose, onSuccess }) => {
     const [tossWinner, setTossWinner] = useState('');
@@ -124,7 +125,7 @@ const TossManager = ({ match, onClose, onSuccess }) => {
                 {tossTime && (
                     <div className={`p-4 rounded-xl mb-6 ${withinWindow ? 'bg-green-50 border border-green-200' : 'bg-orange-50 border border-orange-200'}`}>
                         <div className="flex items-center gap-3">
-                            <span className="text-2xl">{withinWindow ? '✅' : '⏰'}</span>
+                            <span className="text-2xl"><Icon name={withinWindow ? 'check' : 'clock'} /></span>
                             <div>
                                 <p className={`font-bold text-sm ${withinWindow ? 'text-green-700' : 'text-orange-700'}`}>
                                     {withinWindow ? 'Toss Window is OPEN' : 'Toss Window Status'}
@@ -153,7 +154,7 @@ const TossManager = ({ match, onClose, onSuccess }) => {
                 {/* Interrupt Status */}
                 {tossInterrupted && (
                     <div className="bg-orange-50 border border-orange-200 rounded-xl p-4 mb-6">
-                        <p className="font-bold text-orange-700">⚠ Toss Interrupted</p>
+                        <p className="font-bold text-orange-700"><Icon name="warning" /> Toss Interrupted</p>
                         <p className="text-sm text-orange-600 mt-1">Reason: {interruptReason}</p>
                         <p className="text-xs text-orange-500 mt-2">You can retry the toss when conditions improve</p>
                     </div>
@@ -183,13 +184,13 @@ const TossManager = ({ match, onClose, onSuccess }) => {
                             onClick={() => setTossDecision('bat')}
                             className={`py-3 rounded-xl font-bold text-sm transition-all ${tossDecision === 'bat' ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-blue-100'}`}
                         >
-                            🏏 Bat
+                            <Icon name="bat" /> Bat
                         </button>
                         <button
                             onClick={() => setTossDecision('bowl')}
                             className={`py-3 rounded-xl font-bold text-sm transition-all ${tossDecision === 'bowl' ? 'bg-green-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-green-100'}`}
                         >
-                            ⚾ Bowl
+                            <Icon name="ball" /> Bowl
                         </button>
                     </div>
                 </div>
@@ -197,7 +198,7 @@ const TossManager = ({ match, onClose, onSuccess }) => {
                 {/* Interrupt Section */}
                 {!tossCompleted && (
                     <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-xl">
-                        <p className="text-xs font-bold text-red-600 uppercase mb-3">⚠ Toss Interrupt (Bad Light/Rain)</p>
+                        <p className="text-xs font-bold text-red-600 uppercase mb-3"><Icon name="warning" /> Toss Interrupt (Bad Light/Rain)</p>
                         <div className="grid grid-cols-2 gap-2 mb-3">
                             {['Bad Light', 'Rain', 'Wet Outfield', 'Other'].map(reason => (
                                 <button

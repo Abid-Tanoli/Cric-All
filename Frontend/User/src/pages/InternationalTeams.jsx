@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { api } from "../services/api";
+import { Icon } from "@shared/ui/icons";
 
 export default function InternationalTeams() {
   const [teams, setTeams] = useState([]);
@@ -33,7 +34,7 @@ export default function InternationalTeams() {
           <div className="flex items-center gap-4 mb-2">
             <Link to="/teams" className="text-blue-200 hover:text-white text-sm font-bold">← Back to Categories</Link>
           </div>
-          <h1 className="text-4xl font-black uppercase tracking-tighter italic">🌍 International Teams</h1>
+          <h1 className="text-4xl font-black uppercase tracking-tighter italic"><Icon name="globe" /> International Teams</h1>
           <p className="text-blue-200/60 font-black uppercase tracking-widest text-sm mt-2">National cricket teams from around the world</p>
         </div>
       </div>
@@ -45,7 +46,7 @@ export default function InternationalTeams() {
           </div>
         ) : error ? (
           <div className="text-center py-20">
-            <div className="text-5xl mb-4">⚠️</div>
+            <div className="text-5xl mb-4"><Icon name="warning" /></div>
             <p className="text-lg font-black text-red-500 mb-2">Failed to load teams</p>
             <p className="text-cric-muted text-sm mb-4">{error}</p>
             <button onClick={fetchTeams} className="px-6 py-3 bg-blue-600 text-white rounded-xl font-black text-xs uppercase tracking-widest hover:bg-blue-700 transition-all">
@@ -54,7 +55,7 @@ export default function InternationalTeams() {
           </div>
         ) : teams.length === 0 ? (
           <div className="text-center py-20">
-            <p className="text-4xl mb-4">🌍</p>
+            <p className="text-4xl mb-4"><Icon name="globe" /></p>
             <p className="text-xl font-black text-cric-muted dark:text-cric-muted">No international teams found</p>
             <p className="text-cric-muted dark:text-cric-muted text-sm mt-2">Check back later for international teams.</p>
           </div>

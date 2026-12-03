@@ -1,5 +1,6 @@
 import React from "react";
 import { REGISTRATION_BRANCHES } from "../../../Shared/orgTypes.js";
+import { Icon } from "@shared/ui/icons";
 
 /**
  * The single first-choice screen for every create/register entry point. Cards
@@ -31,7 +32,7 @@ export default function RegistrationBranch({ onSelect, selectedKey = "", compact
                   : "border-cric-border bg-cric-bg text-cric-text hover:border-cric-accent/50 hover:shadow-sm"
               }`}
             >
-              <span className="text-2xl" aria-hidden="true">{branch.icon}</span>
+              <span className="text-2xl" aria-hidden="true"><Icon name={branch.icon} /></span>
               <span className="min-w-0">
                 <span className="block text-xs font-black uppercase leading-tight tracking-wide">{branch.label}</span>
                 <span className="mt-1 block text-[11px] font-bold text-cric-muted" lang="ur" dir="rtl">

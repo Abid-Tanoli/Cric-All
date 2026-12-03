@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import axios from 'axios';
 import { API_BASE_URL } from '../services/api';
+import { Icon } from "@shared/ui/icons";
 
 export default function AdminInternational() {
   const [activeTab, setActiveTab] = useState('live');
@@ -35,17 +36,17 @@ export default function AdminInternational() {
   };
 
   const tabs = [
-    { id: 'live', label: '🔴 Live Matches' },
-    { id: 'series', label: '🏆 Series' },
-    { id: 'highlights', label: '🎬 Highlights' },
-    { id: 'news', label: '📰 News' },
+    { id: 'live', label: 'Live Matches' },
+    { id: 'series', label: 'Series' },
+    { id: 'highlights', label: 'Highlights' },
+    { id: 'news', label: 'News' },
   ];
 
   return (
     <div className="p-6 lg:p-10">
       <div className="flex items-center justify-between mb-8">
         <div>
-          <h1 className="text-3xl lg:text-4xl font-black text-[#031d44]">🌍 International Cricket</h1>
+          <h1 className="text-3xl lg:text-4xl font-black text-[#031d44]"><Icon name="globe" /> International Cricket</h1>
           <p className="text-sm text-slate-500 mt-1">Live scores, series, highlights & news from external API</p>
         </div>
         <button
@@ -83,7 +84,7 @@ export default function AdminInternational() {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {liveMatches.length === 0 ? (
                 <div className="col-span-full text-center py-16 text-slate-500">
-                  <p className="text-4xl mb-4">🏏</p>
+                  <p className="text-4xl mb-4"><Icon name="bat" /></p>
                   <p className="text-lg font-bold">No live international matches</p>
                 </div>
               ) : (
@@ -91,7 +92,7 @@ export default function AdminInternational() {
                   <div key={match.id} className="bg-white rounded-2xl shadow border border-slate-200 p-5">
                     <div className="flex items-center justify-between mb-3">
                       <span className="bg-red-600 text-white text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full animate-pulse">
-                        🔴 LIVE
+                        <Icon name="live" /> LIVE
                       </span>
                       <span className="text-[10px] text-slate-400 font-bold">{match.matchType}</span>
                     </div>
@@ -113,7 +114,7 @@ export default function AdminInternational() {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {series.length === 0 ? (
                 <div className="col-span-full text-center py-16 text-slate-500">
-                  <p className="text-4xl mb-4">🏆</p>
+                  <p className="text-4xl mb-4"><Icon name="trophy" /></p>
                   <p className="text-lg font-bold">No series data available</p>
                 </div>
               ) : (
@@ -134,7 +135,7 @@ export default function AdminInternational() {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {highlights.length === 0 ? (
                 <div className="col-span-full text-center py-16 text-slate-500">
-                  <p className="text-4xl mb-4">🎬</p>
+                  <p className="text-4xl mb-4"><Icon name="video" /></p>
                   <p className="text-lg font-bold">No highlights available</p>
                 </div>
               ) : (
@@ -149,7 +150,7 @@ export default function AdminInternational() {
                     <div className="relative">
                       <img src={video.thumbnail} alt={video.title} className="w-full h-40 object-cover" />
                       <div className="absolute inset-0 bg-black/30 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                        <span className="text-white text-4xl">▶</span>
+                        <span className="text-white text-4xl"><Icon name="play" /></span>
                       </div>
                     </div>
                     <div className="p-4">
@@ -166,7 +167,7 @@ export default function AdminInternational() {
             <div className="space-y-4">
               {news.length === 0 ? (
                 <div className="text-center py-16 text-slate-500">
-                  <p className="text-4xl mb-4">📰</p>
+                  <p className="text-4xl mb-4"><Icon name="news" /></p>
                   <p className="text-lg font-bold">No news available</p>
                 </div>
               ) : (

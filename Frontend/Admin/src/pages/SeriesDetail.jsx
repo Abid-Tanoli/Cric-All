@@ -3,6 +3,7 @@ import { useParams, Link } from 'react-router-dom';
 import axios from 'axios';
 import { useSelector } from 'react-redux';
 import { API_BASE_URL } from '../services/api';
+import { Icon } from "@shared/ui/icons";
 
 export default function SeriesDetail() {
   const { id } = useParams();
@@ -110,7 +111,7 @@ export default function SeriesDetail() {
           <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
             <div className="flex items-center gap-6">
               <Link to="/admin/events" className="text-2xl font-bold font-rajdhani text-white flex items-center gap-2 hover:opacity-80">
-                <span className="text-[#22c55e]">🏏</span> AdminLive
+                <span className="text-[#22c55e]"><Icon name="bat" /></span> AdminLive
               </Link>
               <div className="hidden md:block text-sm text-[#94a3b8] font-medium border-l border-[#334155] pl-6">
                 {seriesData.name} • {seriesData.matchType}

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import api from "../services/api";
 import BattingPositionBadge from "@shared/components/BattingPositionBadge";
+import { Icon } from "@shared/ui/icons";
 
 const ROLE_COLORS = {
     Batsman: "bg-blue-100 text-blue-700 border-blue-300",
@@ -12,13 +13,13 @@ const ROLE_COLORS = {
     "Wicket-Keeper": "bg-orange-100 text-orange-700 border-orange-300",
 };
 
-const ROLE_EMOJI = {
-    Batsman: "🏏",
-    Bowler: "⚾",
-    "All-Rounder": "🎯",
-    "Batting-All-Rounder": "🏏⚾",
-    "Bowling-All-Rounder": "⚾🏏",
-    "Wicket-Keeper": "🥅",
+const ROLE_ICON = {
+    Batsman: "bat",
+    Bowler: "ball",
+    "All-Rounder": "target",
+    "Batting-All-Rounder": "t",
+    "Bowling-All-Rounder": "all",
+    "Wicket-Keeper": "glove",
 };
 
 export default function PlayerProfile() {
@@ -64,7 +65,7 @@ export default function PlayerProfile() {
     }
 
     const bgColor = ROLE_COLORS[player.playingRole] || "bg-slate-100";
-    const roleEmoji = ROLE_EMOJI[player.playingRole] || "👤";
+    const roleIcon = ROLE_ICON[player.playingRole] || "user";
     const battingStats = player.stats || {};
     const bowlingStats = player.stats || {};
 
@@ -89,13 +90,13 @@ export default function PlayerProfile() {
                         />
                     ) : (
                         <div className="w-32 h-32 rounded-full bg-white/20 flex items-center justify-center text-5xl shadow-lg">
-                            {roleEmoji}
+                            <Icon name={roleIcon} />
                         </div>
                     )}
                     <div className="text-center md:text-left">
                         <h1 className="text-4xl font-black text-[#031d44]">{player.name}</h1>
                         <p className="mt-1 flex items-center justify-center gap-2 text-lg font-bold text-slate-600 md:justify-start">
-                            <span>{roleEmoji} {player.playingRole}</span>
+                            <span><Icon name={roleIcon} /> {player.playingRole}</span>
                             <BattingPositionBadge value={player.battingPosition} />
                         </p>
                         <p className="text-sm text-slate-500 mt-1">
@@ -131,7 +132,7 @@ export default function PlayerProfile() {
 
             {/* Batting Stats */}
             <div className="bg-white rounded-2xl shadow-xl border border-slate-100 p-6 mb-8">
-                <h2 className="text-xl font-black text-[#031d44] mb-4">🏏 BATTING STATISTICS</h2>
+                <h2 className="text-xl font-black text-[#031d44] mb-4"><Icon name="bat" /> BATTING STATISTICS</h2>
                 <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-4">
                     {[
                         { label: "Runs", value: battingStats.runs || 0 },
@@ -152,7 +153,7 @@ export default function PlayerProfile() {
 
             {/* Bowling Stats */}
             <div className="bg-white rounded-2xl shadow-xl border border-slate-100 p-6 mb-8">
-                <h2 className="text-xl font-black text-[#031d44] mb-4">⚾ BOWLING STATISTICS</h2>
+                <h2 className="text-xl font-black text-[#031d44] mb-4"><Icon name="ball" /> BOWLING STATISTICS</h2>
                 <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-4">
                     {[
                         { label: "Wickets", value: bowlingStats.wickets || 0 },
@@ -173,24 +174,24 @@ export default function PlayerProfile() {
 
             {/* Playing Profile */}
             <div className="bg-white rounded-2xl shadow-xl border border-slate-100 p-6">
-                <h2 className="text-xl font-black text-[#031d44] mb-4">📋 PLAYING PROFILE</h2>
+                <h2 className="text-xl font-black text-[#031d44] mb-4"><Icon name="list" /> PLAYING PROFILE</h2>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                     <div className="flex items-center gap-4 p-4 bg-slate-50 rounded-xl">
-                        <span className="text-3xl">🤜</span>
+                        <span className="text-3xl"><Icon name="bat" /></span>
                         <div>
                             <p className="text-xs font-black uppercase tracking-widest text-slate-400">Batting Stance</p>
                             <p className="font-bold text-slate-800">{player.battingStyle}</p>
                         </div>
                     </div>
                     <div className="flex items-center gap-4 p-4 bg-slate-50 rounded-xl">
-                        <span className="text-3xl">⚾</span>
+                        <span className="text-3xl"><Icon name="ball" /></span>
                         <div>
                             <p className="text-xs font-black uppercase tracking-widest text-slate-400">Bowling Arm</p>
                             <p className="font-bold text-slate-800">{player.bowlingStyle}</p>
                         </div>
                     </div>
                     <div className="flex items-center gap-4 p-4 bg-slate-50 rounded-xl">
-                        <span className="text-3xl">{roleEmoji}</span>
+                        <span className="text-3xl"><Icon name={roleIcon} /></span>
                         <div>
                             <p className="text-xs font-black uppercase tracking-widest text-slate-400">Playing Role</p>
                             <p className="font-bold text-slate-800">{player.playingRole}</p>

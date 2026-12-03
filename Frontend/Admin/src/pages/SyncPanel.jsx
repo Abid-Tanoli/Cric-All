@@ -2,6 +2,7 @@ import React, { useEffect, useState, useCallback, useRef } from "react";
 import { useSelector } from "react-redux";
 import { api } from "../services/api";
 import { useToast } from "../components/Toast";
+import { Icon } from "@shared/ui/icons";
 
 export default function SyncPanel() {
   const [seriesList, setSeriesList] = useState([]);
@@ -411,14 +412,14 @@ export default function SyncPanel() {
                 disabled={syncing["__live__"]}
                 className="flex items-center gap-2 px-5 py-2.5 bg-red-600 text-white font-bold rounded-xl hover:bg-red-700 disabled:opacity-40 transition-all"
               >
-                {syncing["__live__"] ? <Spinner /> : "⚡"} Sync Live Scores
+                {syncing["__live__"] ? <Spinner /> : <Icon name="zap" />} Sync Live Scores
               </button>
               <button
                 onClick={handleSyncAll}
                 disabled={syncing["__all__"]}
                 className="flex items-center gap-2 px-5 py-2.5 bg-slate-700 text-white font-bold rounded-xl hover:bg-slate-800 disabled:opacity-40 transition-all"
               >
-                {syncing["__all__"] ? <Spinner /> : "📥"} Sync All Series
+                {syncing["__all__"] ? <Spinner /> : <Icon name="download" />} Sync All Series
               </button>
             </div>
           </div>
@@ -440,7 +441,7 @@ export default function SyncPanel() {
               </div>
             ) : seriesList.length === 0 ? (
               <div className="text-center py-12">
-                <p className="text-3xl mb-2">🏏</p>
+                <p className="text-3xl mb-2"><Icon name="bat" /></p>
                 <p className="text-sm text-slate-400 font-medium">No series found</p>
                 <p className="text-xs text-slate-400 mt-1">Paste a series URL above to get started</p>
               </div>

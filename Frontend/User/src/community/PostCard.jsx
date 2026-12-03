@@ -9,6 +9,7 @@ import {
   toAbsoluteMediaUrl,
   videoEmbed,
 } from "./communityConfig";
+import { Icon } from "@shared/ui/icons";
 
 /**
  * One post in a feed (community feed, team/player Posts tab).
@@ -120,7 +121,7 @@ export default function PostCard({ post, compact = false, onLike, likePending, c
           rel="noopener noreferrer"
           className="mt-3 inline-flex items-center gap-2 rounded-xl border border-cric-border bg-cric-bg px-4 py-3 text-xs font-black uppercase tracking-widest text-cric-accent"
         >
-          Watch on Instagram ↗
+          Watch on Instagram <Icon name="external" />
         </a>
       ) : post.videoUrl ? (
         <a
@@ -145,7 +146,7 @@ export default function PostCard({ post, compact = false, onLike, likePending, c
               : "text-cric-muted hover:text-cric-accent disabled:opacity-60"
           }`}
         >
-          ♥ {post.likeCount ?? 0}
+          <Icon name="heart" /> {post.likeCount ?? 0}
         </button>
         <Link
           to={`/community/post/${post._id}`}

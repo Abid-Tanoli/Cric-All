@@ -9,6 +9,7 @@ import PostsTab from "../community/PostsTab";
 import ShareMenu from "../community/ShareMenu";
 import BattingPositionBadge from "@shared/components/BattingPositionBadge";
 import { battingPositionLabel } from "@shared/battingPositions";
+import { Icon, hasIcon } from "@shared/ui/icons";
 
 export default function PlayerProfile() {
   const { playerId } = useParams();
@@ -392,7 +393,7 @@ export default function PlayerProfile() {
               ['facebook', 'Facebook', '#1877F2', 'f'],
               ['instagram', 'Instagram', '#E4405F', 'ig'],
               ['twitter', 'X', '#000000', 'X'],
-              ['youtube', 'YouTube', '#FF0000', '▶'],
+              ['youtube', 'YouTube', '#FF0000', 'play'],
               ['whatsapp', 'WhatsApp', '#25D366', 'wa'],
             ].filter(([key]) => player.socialLinks?.[key]);
             if (links.length === 0) return null;
@@ -410,7 +411,7 @@ export default function PlayerProfile() {
                       className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-white text-[11px] font-black uppercase tracking-wider transition-all hover:scale-105"
                       style={{ backgroundColor: color }}
                     >
-                      {icon} {label}
+                      {hasIcon(icon) ? <Icon name={icon} /> : icon} {label}
                     </a>
                   ))}
                 </div>
@@ -440,7 +441,7 @@ export default function PlayerProfile() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 {player.videos.map((v, i) => v.url ? (
                   <a key={i} href={v.url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 bg-cric-bg rounded-lg border border-cric-border px-4 py-3 hover:border-cric-accent transition-all">
-                    <span className="w-10 h-10 rounded-full bg-cric-accent text-cric-on-accent flex items-center justify-center text-sm flex-shrink-0">▶</span>
+                    <span className="w-10 h-10 rounded-full bg-cric-accent text-cric-on-accent flex items-center justify-center text-sm flex-shrink-0"><Icon name="play" /></span>
                     <div className="min-w-0">
                       <p className="font-bold text-cric-text text-sm truncate">{v.title || 'Watch Video'}</p>
                       <p className="text-xs text-cric-muted truncate">{v.url}</p>

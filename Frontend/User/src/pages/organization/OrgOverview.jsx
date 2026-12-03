@@ -12,6 +12,7 @@ import {
 import { orgTypeIcon, orgTypeLabel, verificationBadge } from "../../../../Shared/orgTypes.js";
 import { Banner, Stat, cardSubtle, eyebrow, sectionTitle } from "./orgStyles";
 import { Card } from "@shared/ui/shadcn";
+import { Icon } from "@shared/ui/icons";
 
 const AUDIT_ACTIONS = {
   "org.created": "Organization created",
@@ -88,7 +89,7 @@ export default function OrgOverview({ org, access, onGoToTab }) {
             <h2 className={sectionTitle}>{org.name}</h2>
             <p className="mt-1 text-xs font-semibold text-cric-muted">
               {org.shortName ? `${org.shortName} · ` : ""}
-              {orgTypeIcon(org)} {orgTypeLabel(org)}
+              <Icon name={orgTypeIcon(org)} /> {orgTypeLabel(org)}
               {org.slug ? ` · /${org.slug}` : ""}
             </p>
             {org.description ? (

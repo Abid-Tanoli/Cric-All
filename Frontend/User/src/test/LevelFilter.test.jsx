@@ -62,7 +62,7 @@ describe("Level chips", () => {
   });
 
   it("takes a page's own options (Teams lists the types it has)", () => {
-    renderFilter("/teams", { ariaLabel: "Level", options: [{ value: "school", label: "School", icon: "🏫" }] });
+    renderFilter("/teams", { ariaLabel: "Level", options: [{ value: "school", label: "School", icon: "school" }] });
     expect(chips().map((b) => b.textContent)).toEqual(["All", "School"]);
   });
 

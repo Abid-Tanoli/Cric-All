@@ -2,6 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { teamInitials } from "../utils/teamDisplay";
 import { teamId, tournamentChampion } from "../utils/tournamentChampion";
+import { Icon } from "@shared/ui/icons";
 
 // The champion strip that sits inside the tournament header. It renders only
 // when the API says the tournament is completed and a winner is decided, so a
@@ -18,7 +19,7 @@ export default function TournamentChampionHero({ tournament, overview = {} }) {
       data-testid="tournament-champion-badge"
       className="mt-5 flex max-w-full flex-wrap items-center gap-x-4 gap-y-2 rounded-2xl border border-amber-300/40 bg-amber-400/10 px-4 py-3"
     >
-      <span aria-hidden="true" className="text-2xl leading-none">🏆</span>
+      <span aria-hidden="true" className="text-2xl leading-none"><Icon name="trophy" /></span>
       {winner.logo ? (
         <img
           src={winner.logo}

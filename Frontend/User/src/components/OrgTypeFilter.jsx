@@ -44,7 +44,7 @@ export default function OrgTypeFilter({
         <option value={ALL}>All types</option>
         {options.map((option) => (
           <option key={option.value} value={option.value}>
-            {option.icon ? `${option.icon} ` : ""}{option.label}
+            {option.label}
           </option>
         ))}
       </select>

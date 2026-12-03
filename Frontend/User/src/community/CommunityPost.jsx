@@ -24,6 +24,7 @@ import {
   toggleLike,
 } from "../services/communityApi";
 import { Banner, card, dangerButton, input, label, primaryButton, secondaryButton } from "../pages/organization/orgStyles";
+import { Icon } from "@shared/ui/icons";
 
 // Full post view: body, media/video, like toggle, share menu, report, comments
 // (cursor paginated) and edit/delete for the author.
@@ -318,7 +319,7 @@ export default function CommunityPost() {
                   post.likedByMe ? "bg-cric-accent text-cric-on-accent" : "border border-cric-border text-cric-muted hover:text-cric-accent"
                 }`}
               >
-                ♥ {post.likeCount ?? 0}
+                <Icon name="heart" /> {post.likeCount ?? 0}
               </button>
               <ShareMenu kind="post" id={post._id} title={post.title || "CricAll community post"} onShare={() => sharePost(post._id)} />
               <button

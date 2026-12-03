@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import api from '../services/api';
 import { useToast } from './Toast';
+import { Icon } from "@shared/ui/icons";
 
 const ChangePlayerModal = ({ event, team, currentSquad, onClose, onSuccess }) => {
     const [changeType, setChangeType] = useState('');
@@ -113,14 +114,14 @@ const ChangePlayerModal = ({ event, team, currentSquad, onClose, onSuccess }) =>
                                 onClick={() => setChangeType('replace')}
                                 className={`p-4 rounded-xl border-2 transition-all text-left ${changeType === 'replace' ? 'border-blue-500 bg-blue-50' : 'border-slate-200 hover:border-slate-300'}`}
                             >
-                                <p className="font-bold text-slate-800">🔄 Replace Player</p>
+                                <p className="font-bold text-slate-800"><Icon name="swap" /> Replace Player</p>
                                 <p className="text-xs text-slate-500 mt-1">Swap one player with another</p>
                             </button>
                             <button
                                 onClick={() => setChangeType('injury')}
                                 className={`p-4 rounded-xl border-2 transition-all text-left ${changeType === 'injury' ? 'border-red-500 bg-red-50' : 'border-slate-200 hover:border-slate-300'}`}
                             >
-                                <p className="font-bold text-slate-800">🏥 Injury Report</p>
+                                <p className="font-bold text-slate-800"><Icon name="hospital" /> Injury Report</p>
                                 <p className="text-xs text-slate-500 mt-1">Player injured, may return</p>
                             </button>
                         </div>
@@ -227,9 +228,9 @@ const ChangePlayerModal = ({ event, team, currentSquad, onClose, onSuccess }) =>
                                             onClick={() => setReason(r)}
                                             className={`py-2 px-3 rounded-lg text-xs font-bold transition-all text-left ${reason === r ? 'bg-orange-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-orange-100'}`}
                                         >
-                                            {r === 'Injury' && '🏥 '}
-                                            {r === 'Illness' && '🤒 '}
-                                            {r === 'Rest/Rotation' && '😴 '}
+                                            {r === 'Injury' && <Icon name="hospital" className="mr-1" />}
+                                            {r === 'Illness' && <Icon name="thermometer" className="mr-1" />}
+                                            {r === 'Rest/Rotation' && <Icon name="moon" className="mr-1" />}
                                             {r}
                                         </button>
                                     ))}

@@ -1,6 +1,7 @@
 import React, { useRef, useState } from "react";
 import { API_BASE_URL } from "../config/env.js";
 import SafeImage from "./SafeImage.jsx";
+import { Icon } from "../ui/icons";
 
 const PhotoInput = ({ value, onChange, label = "Photo", disabled }) => {
   const inputRef = useRef(null);
@@ -53,7 +54,7 @@ const PhotoInput = ({ value, onChange, label = "Photo", disabled }) => {
             className="w-20 h-20 rounded-xl object-cover border border-slate-200"
           />
         ) : (
-          <div className="w-20 h-20 rounded-xl bg-slate-100 border border-dashed border-slate-300 flex items-center justify-center text-2xl text-slate-400">📷</div>
+          <div className="w-20 h-20 rounded-xl bg-slate-100 border border-dashed border-slate-300 flex items-center justify-center text-2xl text-slate-400"><Icon name="camera" /></div>
         )}
         <div className="flex-1">
           <label className="inline-block px-4 py-2 bg-white border border-slate-200 rounded-xl font-bold text-xs uppercase tracking-widest text-slate-600 cursor-pointer hover:bg-blue-50">

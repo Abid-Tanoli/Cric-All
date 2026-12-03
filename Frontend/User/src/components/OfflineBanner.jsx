@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { Icon } from "@shared/ui/icons";
 
 export default function OfflineBanner({
   message = "You're offline — showing last saved data",
@@ -23,7 +24,7 @@ export default function OfflineBanner({
       role="alert"
       className="pwa-offline-alert fixed top-0 left-0 right-0 z-[100] bg-amber-500 text-white text-center text-xs sm:text-sm font-bold px-4 py-2 shadow-lg"
     >
-      ⚠ {message}
+      <Icon name="warning" /> {message}
     </div>
   );
 }

@@ -1,5 +1,6 @@
 import { number, idOf, sameId, teamName, longTeamName, playerName, getTeamById, getPlayingXI, formatOvers, formatBowlerOvers, strikeRate, getCrr, economyRate, dismissalParts } from "../utils/matchHelpers";
 import InfoBlock from "./InfoBlock";
+import { Icon } from "@shared/ui/icons";
 
 export default function ScorecardTab({ match, innings, selectedInnings, setSelectedInnings, battingTeam, players }) {
   const extras = innings?.extras || {};
@@ -18,7 +19,7 @@ export default function ScorecardTab({ match, innings, selectedInnings, setSelec
           data-testid="player-of-the-match"
           className="flex items-center gap-3 rounded-xl bg-amber-50 px-3 sm:px-4 py-2.5 sm:py-3 ring-1 ring-amber-200"
         >
-          <span aria-hidden="true" className="text-lg sm:text-xl">🏅</span>
+          <span aria-hidden="true" className="text-lg sm:text-xl"><Icon name="medal" /></span>
           <div className="min-w-0">
             <p className="text-[9px] sm:text-[10px] font-black uppercase tracking-[0.18em] text-amber-700">Player of the Match</p>
             <p className="text-sm sm:text-base font-black text-cric-text truncate">{momName}</p>

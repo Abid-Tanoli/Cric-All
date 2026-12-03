@@ -3,6 +3,7 @@ import axios from 'axios';
 import api, { API_BASE_URL } from '../services/api';
 import { useToast } from './Toast';
 import ConfirmModal from './ConfirmModal';
+import { Icon } from "@shared/ui/icons";
 
 const MatchSettings = ({ match, onClose, onUpdate }) => {
     const [activeTab, setActiveTab] = useState('overs');
@@ -129,9 +130,9 @@ const MatchSettings = ({ match, onClose, onUpdate }) => {
                 {/* Tabs */}
                 <div className="flex border-b border-slate-200">
                     {[
-                        { key: 'overs', label: '🔄 Overs' },
-                        { key: 'drs', label: '🎯 DRS' },
-                        { key: 'superover', label: '⚡ Super Over' }
+                        { key: 'overs', label: 'Overs' },
+                        { key: 'drs', label: 'DRS' },
+                        { key: 'superover', label: 'Super Over' }
                     ].map(tab => (
                         <button
                             key={tab.key}
@@ -184,7 +185,7 @@ const MatchSettings = ({ match, onClose, onUpdate }) => {
                             </div>
 
                             <div className="bg-blue-50 border border-blue-200 rounded-xl p-4">
-                                <p className="text-xs font-bold text-blue-700 mb-2">ℹ️ Note</p>
+                                <p className="text-xs font-bold text-blue-700 mb-2"><Icon name="info" /> Note</p>
                                 <ul className="text-xs text-blue-600 space-y-1">
                                     <li>• Reducing overs affects the target score</li>
                                     <li>• Increasing overs is common in tape ball matches</li>
@@ -235,7 +236,7 @@ const MatchSettings = ({ match, onClose, onUpdate }) => {
                             </div>
 
                             <div className="bg-blue-50 border border-blue-200 rounded-xl p-4">
-                                <p className="text-xs font-bold text-blue-700 mb-2">ℹ️ DRS Rules</p>
+                                <p className="text-xs font-bold text-blue-700 mb-2"><Icon name="info" /> DRS Rules</p>
                                 <ul className="text-xs text-blue-600 space-y-1">
                                     <li>• Each team gets 2 reviews per innings</li>
                                     <li>• Unsuccessful reviews are lost</li>
@@ -252,7 +253,7 @@ const MatchSettings = ({ match, onClose, onUpdate }) => {
                             <div>
                                 <h3 className="text-sm font-black text-[#031d44] uppercase mb-3">Super Over</h3>
                                 <div className="bg-orange-50 border border-orange-200 rounded-xl p-4 mb-4">
-                                    <p className="text-xs font-bold text-orange-700 mb-2">⚠️ When to Use Super Over</p>
+                                    <p className="text-xs font-bold text-orange-700 mb-2"><Icon name="warning" /> When to Use Super Over</p>
                                     <ul className="text-xs text-orange-600 space-y-1">
                                         <li>• Match is tied after regular overs</li>
                                         <li>• Knockout/elimination matches only</li>
@@ -283,7 +284,7 @@ const MatchSettings = ({ match, onClose, onUpdate }) => {
                             </div>
 
                             <div className="bg-blue-50 border border-blue-200 rounded-xl p-4">
-                                <p className="text-xs font-bold text-blue-700 mb-2">ℹ️ Super Over Rules</p>
+                                <p className="text-xs font-bold text-blue-700 mb-2"><Icon name="info" /> Super Over Rules</p>
                                 <ul className="text-xs text-blue-600 space-y-1">
                                     <li>• Each team selects 3 batsmen</li>
                                     <li>• Different bowler must bowl (not from last over)</li>

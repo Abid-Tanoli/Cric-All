@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { Icon } from "@shared/ui/icons";
 
 const ToastNotifications = ({ events = [] }) => {
   const [visibleToasts, setVisibleToasts] = useState([]);
@@ -42,16 +43,16 @@ const ToastNotifications = ({ events = [] }) => {
 
   const getIcon = (type) => {
     switch (type) {
-      case 'wicket': return '🏏';
-      case 'four': return '4';
-      case 'six': return '6';
-      case '50': return '5️⃣0';
-      case '100': return '💯';
-      case 'over': return '📊';
-      case 'innings': return '🔄';
-      case 'result': return '🏆';
-      case 'drs': return '📺';
-      default: return '•';
+      case 'wicket': return 'out';
+      case 'four': return 'bat';
+      case 'six': return 'six';
+      case '50': return 'award';
+      case '100': return 'award';
+      case 'over': return 'chart';
+      case 'innings': return 'swap';
+      case 'result': return 'trophy';
+      case 'drs': return 'tv';
+      default: return 'info';
     }
   };
 
@@ -65,7 +66,7 @@ const ToastNotifications = ({ events = [] }) => {
           className={`px-4 py-3 rounded-xl border-2 shadow-xl animate-slide-in-right ${getToastStyle(toast.type)}`}
         >
           <div className="flex items-center gap-3">
-            <span className="text-lg">{getIcon(toast.type)}</span>
+            <span className="text-lg"><Icon name={getIcon(toast.type)} /></span>
             <div>
               <p className="font-black text-sm uppercase">{toast.message || toast.type}</p>
               {toast.player && (

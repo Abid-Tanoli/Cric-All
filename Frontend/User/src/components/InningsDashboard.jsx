@@ -111,7 +111,7 @@ export default function InningsDashboard({ innings, match }) {
                 ? "text-purple-700"
                 : "text-cric-muted"
               }`}>
-              {innings.powerplayStatus.isActive ? "⚡ Powerplay Active" : "Powerplay Completed"}
+              {innings.powerplayStatus.isActive ? "Powerplay Active" : "Powerplay Completed"}
             </span>
             {innings.powerplayStatus.isActive && (
               <span className="text-xs font-bold text-purple-600 ml-2">

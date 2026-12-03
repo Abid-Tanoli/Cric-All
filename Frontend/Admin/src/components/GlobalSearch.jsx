@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import api from '../services/api';
 import SafeImage from '../../../Shared/components/SafeImage.jsx';
+import { Icon } from "@shared/ui/icons";
 
 export default function GlobalSearch() {
     const [query, setQuery] = useState('');
@@ -64,7 +65,7 @@ export default function GlobalSearch() {
         <div className="relative w-full max-w-2xl mx-auto" ref={dropdownRef}>
             <div className="relative">
                 <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                    <span className="text-xl">🔍</span>
+                    <span className="text-xl"><Icon name="search" /></span>
                 </div>
                 <input
                     type="text"
@@ -90,7 +91,7 @@ export default function GlobalSearch() {
                             </div>
                             {results.events.map(ev => (
                                 <div key={ev._id} onClick={() => handleSelect('event', ev)} className="px-4 py-3 hover:bg-blue-50 cursor-pointer flex items-center gap-3 transition-colors">
-                                    <div className="w-8 h-8 rounded bg-blue-100 flex items-center justify-center text-blue-600 text-sm">🏏</div>
+                                    <div className="w-8 h-8 rounded bg-blue-100 flex items-center justify-center text-blue-600 text-sm"><Icon name="bat" /></div>
                                     <div>
                                         <p className="text-sm font-black text-slate-800 uppercase tracking-tight">{ev.name}</p>
                                         <p className="text-[9px] font-bold text-slate-400 uppercase">{ev.category} | {ev.organization?.name || 'No Institution'}</p>

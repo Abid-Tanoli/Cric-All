@@ -11,6 +11,7 @@ import { STAGE_ORDER } from "../components/knockoutBracket";
 import { buildTournamentAwards } from "../utils/tournamentAwards";
 import { teamShortName } from "../utils/teamDisplay";
 import { teamOfInnings } from "../utils/matchHelpers";
+import { Icon } from "@shared/ui/icons";
 
 export default function Series() {
   const { seriesId } = useParams();
@@ -703,7 +704,7 @@ export default function Series() {
             <div className="bg-cric-card rounded-2xl shadow-sm overflow-hidden border border-cric-border">
               <div className="p-6 border-b border-cric-border bg-gradient-to-r from-blue-600 to-blue-700 text-white">
                 <h3 className="text-xl font-black uppercase tracking-tight flex items-center gap-2">
-                  <span className="text-2xl">🏏</span> Most Runs
+                  <span className="text-2xl"><Icon name="bat" /></span> Most Runs
                 </h3>
               </div>
               <div className="overflow-x-auto">
@@ -758,7 +759,7 @@ export default function Series() {
             <div className="bg-cric-card rounded-2xl shadow-sm overflow-hidden border border-cric-border">
               <div className="p-6 border-b border-cric-border bg-gradient-to-r from-green-600 to-green-700 text-white">
                 <h3 className="text-xl font-black uppercase tracking-tight flex items-center gap-2">
-                  <span className="text-2xl">⚾</span> Most Wickets
+                  <span className="text-2xl"><Icon name="ball" /></span> Most Wickets
                 </h3>
               </div>
               <div className="overflow-x-auto">
@@ -809,7 +810,7 @@ export default function Series() {
             <div className="bg-cric-card rounded-2xl shadow-sm overflow-hidden border border-cric-border">
               <div className="p-6 border-b border-cric-border bg-gradient-to-r from-orange-600 to-amber-700 text-white">
                 <h3 className="text-xl font-black uppercase tracking-tight flex items-center gap-2">
-                  <span className="text-2xl">🧤</span> Fielding & Keeping
+                  <span className="text-2xl"><Icon name="glove" /></span> Fielding & Keeping
                 </h3>
               </div>
               <div className="overflow-x-auto">

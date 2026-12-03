@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import TournamentAwardsShowcase from "../../../components/TournamentAwardsShowcase";
+import { Icon } from "@shared/ui/icons";
 
 // ---------------------------------------------------------------------------
 // Player of the Tournament
@@ -114,7 +115,7 @@ export default function PlayerOfTournament({ data, officialAwards, stats = {} })
       <div className="bg-cric-card rounded-2xl shadow-sm overflow-hidden border border-cric-border">
       <div className="p-6 border-b border-cric-border bg-gradient-to-r from-amber-500 to-orange-600 text-white">
         <h3 className="text-xl font-black uppercase tracking-tight flex items-center gap-2">
-          <span className="text-2xl">🌟</span> Player of the Tournament
+          <span className="text-2xl"><Icon name="star" /></span> Player of the Tournament
         </h3>
         <p className="text-xs text-white/80 mt-1">
           Impact ranking, not just runs or wickets · {isCompleted ? "Final ranking" : "provisional until the Final is completed"}

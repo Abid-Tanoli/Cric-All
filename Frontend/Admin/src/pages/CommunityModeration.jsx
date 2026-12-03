@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { useToast } from "../components/Toast";
 import ConfirmModal from "../components/ConfirmModal";
 import * as communityApi from "../services/communityApi";
+import { Icon } from "@shared/ui/icons";
 
 // Community moderation queue.
 //
@@ -213,7 +214,7 @@ export default function CommunityModeration() {
                       rel="noopener noreferrer"
                       className="text-[10px] font-black uppercase tracking-widest text-cric-accent hover:underline"
                     >
-                      Open video ↗
+                      Open video <Icon name="external" />
                     </a>
                   ) : null}
                   {Array.isArray(post.media) && post.media.length > 0 ? (

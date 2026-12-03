@@ -12,20 +12,21 @@ import api from '../services/api';
 import TeamForm from '../components/admin/teams/TeamForm';
 import ConfirmModal from '../components/ConfirmModal';
 import { ORG_TYPES, orgTypeLabel, TEAM_ROLES, teamRoleLabel } from '../../../Shared/orgTypes.js';
+import { Icon } from "@shared/ui/icons";
 
 const CATEGORIES = [
-  { key: 'all', label: 'All', icon: '📋' },
-  { key: 'School', label: 'School', icon: '🏫' },
-  { key: 'College', label: 'College', icon: '🎓' },
-  { key: 'University', label: 'University', icon: '🏛️' },
-  { key: 'Organization', label: 'Organization', icon: '🏢' },
-  { key: 'Business', label: 'Business', icon: '💼' },
-  { key: 'Industry', label: 'Industry', icon: '🏭' },
-  { key: 'Club', label: 'Club', icon: '🏏' },
-  { key: 'Corporate', label: 'Corporate', icon: '🏢' },
-  { key: 'Academy', label: 'Academy', icon: '⭐' },
-  { key: 'International', label: 'International', icon: '🌍' },
-  { key: 'Other', label: 'Other', icon: '📋' },
+  { key: 'all', label: 'All', icon: 'list' },
+  { key: 'School', label: 'School', icon: 'school' },
+  { key: 'College', label: 'College', icon: 'graduation' },
+  { key: 'University', label: 'University', icon: 'landmark' },
+  { key: 'Organization', label: 'Organization', icon: 'building' },
+  { key: 'Business', label: 'Business', icon: 'briefcase' },
+  { key: 'Industry', label: 'Industry', icon: 'factory' },
+  { key: 'Club', label: 'Club', icon: 'bat' },
+  { key: 'Corporate', label: 'Corporate', icon: 'building' },
+  { key: 'Academy', label: 'Academy', icon: 'star' },
+  { key: 'International', label: 'International', icon: 'globe' },
+  { key: 'Other', label: 'Other', icon: 'list' },
 ];
 
 const Teams = () => {
@@ -99,7 +100,7 @@ const Teams = () => {
 
   const getCategoryIcon = (cat) => {
     const found = CATEGORIES.find(c => c.key === cat);
-    return found?.icon || '📋';
+    return found?.icon || 'list';
   };
 
   const openCreateForm = () => {
@@ -203,7 +204,7 @@ const Teams = () => {
                   : 'bg-cric-bg text-cric-muted hover:bg-cric-border'
               }`}
             >
-              {cat.icon} {cat.label}
+              <Icon name={cat.icon} /> {cat.label}
             </button>
           ))}
         </div>
@@ -223,7 +224,7 @@ const Teams = () => {
           >
             <option value="all">All types</option>
             {ORG_TYPES.map((type) => (
-              <option key={type.value} value={type.value}>{type.icon} {type.label}</option>
+              <option key={type.value} value={type.value}>{type.label}</option>
             ))}
           </select>
           <select
@@ -287,7 +288,7 @@ const Teams = () => {
                     {branches.map(branch => (
                       <div key={branch._id} className="flex items-center justify-between p-4 pl-16 hover:bg-cric-bg transition-all">
                         <div className="flex items-center gap-3">
-                          <span className="text-lg">{getCategoryIcon(branch.category)}</span>
+                          <span className="text-lg"><Icon name={getCategoryIcon(branch.category)} /></span>
                           <div>
                             <Link to={`/admin/teams/${branch._id}`} className="font-bold text-cric-text hover:text-cric-accent">
                               {branch.name}
@@ -328,7 +329,7 @@ const Teams = () => {
       {!loading && viewMode === 'grid' && (
         Object.keys(groupedTeams).length === 0 ? (
           <div className="text-center py-20">
-            <p className="text-6xl mb-4">🏏</p>
+            <p className="text-6xl mb-4"><Icon name="bat" /></p>
             <p className="text-xl font-black text-cric-muted">No teams found</p>
             <p className="text-cric-muted text-sm mt-2">Create your first team to get started.</p>
           </div>
@@ -337,7 +338,7 @@ const Teams = () => {
             <div key={category} className="mb-8">
               <div className="flex items-center justify-between mb-4">
                 <h2 className="text-2xl font-bold text-cric-text">
-                  {getCategoryIcon(category)} {category}s ({catTeams.length})
+                  <Icon name={getCategoryIcon(category)} /> {category}s ({catTeams.length})
                 </h2>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -365,7 +366,7 @@ const Teams = () => {
                       </div>
                       <div className="p-4">
                         <div className="flex items-center gap-2 mb-1">
-                          <span className="text-sm">{getCategoryIcon(team.category)}</span>
+                          <span className="text-sm"><Icon name={getCategoryIcon(team.category)} /></span>
                           <h3 className="text-lg font-bold text-cric-text">{team.name}</h3>
                         </div>
                         <p className="text-xs text-cric-muted mb-3">
@@ -375,8 +376,8 @@ const Teams = () => {
                           {team.organization}{team.organization && team.address?.city ? ` • ` : ''}{team.address?.city || ''}
                         </p>
                         <div className="flex items-center gap-4 text-xs text-cric-muted mb-3">
-                          <span>👥 {team.players?.length || 0} players</span>
-                          {org && <span>🏢 {org.organization?.shortName || org.organization?.name}</span>}
+                          <span><Icon name="users" /> {team.players?.length || 0} players</span>
+                          {org && <span><Icon name="building" /> {org.organization?.shortName || org.organization?.name}</span>}
                         </div>
                         <div className="flex gap-2">
                           <button

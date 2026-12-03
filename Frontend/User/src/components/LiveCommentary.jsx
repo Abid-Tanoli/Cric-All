@@ -1,17 +1,18 @@
 import { useEffect, useRef, useState } from "react";
 import { initSocket } from "../services/socket";
+import { Icon } from "@shared/ui/icons";
 
 const BADGE = {
-  6: { emoji: "💥", label: "SIX!", class: "bg-purple-600" },
-  4: { emoji: "🏏", label: "FOUR!", class: "bg-blue-600" },
-  0: { emoji: "⬛", label: "DOT", class: "bg-slate-600" },
-  W: { emoji: "❌", label: "OUT!", class: "bg-red-600" },
-  F: { emoji: "🧤", label: "FIELDED!", class: "bg-green-600" },
+  6: { icon: "six", label: "SIX!", class: "bg-purple-600" },
+  4: { icon: "bat", label: "FOUR!", class: "bg-blue-600" },
+  0: { icon: "square", label: "DOT", class: "bg-slate-600" },
+  W: { icon: "out", label: "OUT!", class: "bg-red-600" },
+  F: { icon: "glove", label: "FIELDED!", class: "bg-green-600" },
 };
 
 function getBadge(runs, isWicket) {
   if (isWicket) return BADGE.W;
-  return BADGE[runs] || { emoji: "", label: `${runs}`, class: "bg-slate-500" };
+  return BADGE[runs] || { icon: "", label: `${runs}`, class: "bg-slate-500" };
 }
 
 export default function LiveCommentary({ matchId, match }) {
@@ -86,7 +87,7 @@ export default function LiveCommentary({ matchId, match }) {
   return (
     <div className="bg-cric-card rounded-xl shadow-sm border border-cric-border overflow-hidden">
       <div className="bg-cric-accent px-6 py-4 flex items-center gap-3">
-        <span className="text-2xl">🎙️</span>
+        <span className="text-2xl"><Icon name="mic" /></span>
         <div>
           <h3 className="text-cric-on-accent font-black uppercase tracking-wider text-sm">LIVE COMMENTARY</h3>
           <p className="text-[10px] text-blue-200 uppercase tracking-widest font-bold">
@@ -98,7 +99,7 @@ export default function LiveCommentary({ matchId, match }) {
       <div ref={scrollRef} className="p-4 space-y-3 max-h-[600px] overflow-y-auto">
         {feed.length === 0 ? (
           <div className="text-center py-12">
-            <div className="text-4xl mb-3">🎙️</div>
+            <div className="text-4xl mb-3"><Icon name="mic" /></div>
             <p className="text-cric-muted font-bold uppercase tracking-wider text-xs">Waiting for first ball...</p>
           </div>
         ) : (
@@ -122,7 +123,7 @@ export default function LiveCommentary({ matchId, match }) {
                     {item.over}
                   </span>
                   <span className={`inline-block px-3 py-1 rounded-full text-[10px] font-black text-white ${badge.class}`}>
-                    {badge.emoji} {badge.label}
+                    <Icon name={badge.icon} /> {badge.label}
                   </span>
                 </div>
 
@@ -142,7 +143,7 @@ export default function LiveCommentary({ matchId, match }) {
 
                 {item.fielderName && (
                   <p className="text-xs text-cric-muted mt-1">
-                    🧤 {item.fielderName}{item.fieldedByPosition ? ` at ${item.fieldedByPosition}` : ""} gives chase
+                    <Icon name="glove" /> {item.fielderName}{item.fieldedByPosition ? ` at ${item.fieldedByPosition}` : ""} gives chase
                   </p>
                 )}
               </div>

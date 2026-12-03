@@ -1,15 +1,16 @@
 import React from 'react';
+import { Icon } from "@shared/ui/icons";
 
 const UmpireSignalPanel = ({ onSignal, disabled }) => {
   const signals = [
-    { id: 'four', label: 'FOUR', icon: '━', color: 'bg-blue-600' },
-    { id: 'six', label: 'SIX', icon: '〇', color: 'bg-purple-600' },
-    { id: 'wide', label: 'WIDE', icon: '〰️', color: 'bg-amber-500' },
-    { id: 'noball', label: 'NO BALL', icon: '—', color: 'bg-amber-600' },
-    { id: 'out', label: 'OUT', icon: '✖', color: 'bg-red-600' },
-    { id: 'notout', label: 'NOT OUT', icon: '✓', color: 'bg-green-600' },
-    { id: 'dead', label: 'DEAD', icon: '⚫', color: 'bg-slate-600' },
-    { id: 'drs', label: 'DRS', icon: '📺', color: 'bg-teal-600' },
+    { id: 'four', label: 'FOUR', icon: 'bat', color: 'bg-blue-600' },
+    { id: 'six', label: 'SIX', icon: 'six', color: 'bg-purple-600' },
+    { id: 'wide', label: 'WIDE', icon: 'wide', color: 'bg-amber-500' },
+    { id: 'noball', label: 'NO BALL', icon: 'ban', color: 'bg-amber-600' },
+    { id: 'out', label: 'OUT', icon: 'close', color: 'bg-red-600' },
+    { id: 'notout', label: 'NOT OUT', icon: 'check', color: 'bg-green-600' },
+    { id: 'dead', label: 'DEAD', icon: 'square', color: 'bg-slate-600' },
+    { id: 'drs', label: 'DRS', icon: 'tv', color: 'bg-teal-600' },
   ];
 
   return (
@@ -24,7 +25,7 @@ const UmpireSignalPanel = ({ onSignal, disabled }) => {
             disabled={disabled}
             className={`${signal.color} disabled:opacity-50 disabled:cursor-not-allowed p-4 rounded-xl flex flex-col items-center justify-center gap-1 transition-all hover:scale-105 active:scale-95 shadow-lg`}
           >
-            <span className="text-2xl">{signal.icon}</span>
+            <span className="text-2xl"><Icon name={signal.icon} /></span>
             <span className="text-[10px] font-black text-white uppercase">{signal.label}</span>
           </button>
         ))}

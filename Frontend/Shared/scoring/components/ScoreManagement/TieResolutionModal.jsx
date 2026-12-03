@@ -1,4 +1,5 @@
 import React from 'react';
+import { Icon } from "../../../ui/icons";
 
 const TieResolutionModal = ({ isOpen, onResolve, matchResult }) => {
     if (!isOpen) return null;
@@ -24,7 +25,7 @@ const TieResolutionModal = ({ isOpen, onResolve, matchResult }) => {
                             className="group relative bg-indigo-600 hover:bg-indigo-700 text-white p-6 rounded-3xl font-black uppercase tracking-widest transition-all hover:scale-[1.02] active:scale-[0.98] shadow-xl shadow-indigo-600/20"
                         >
                             <span className="relative z-10 flex items-center justify-center gap-3">
-                                <span className="text-2xl">⚡</span> Super Over
+                                <span className="text-2xl"><Icon name="zap" /></span> Super Over
                             </span>
                         </button>
 
@@ -32,7 +33,7 @@ const TieResolutionModal = ({ isOpen, onResolve, matchResult }) => {
                             onClick={() => onResolve('declared_tie')}
                             className="bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 p-6 rounded-3xl font-black uppercase tracking-widest transition-all"
                         >
-                            ✅ Declare Tie
+                            <Icon name="check" /> Declare Tie
                         </button>
                     </div>
                 </div>

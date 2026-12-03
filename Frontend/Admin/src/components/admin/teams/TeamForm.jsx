@@ -4,6 +4,7 @@ import api from '../../../services/api';
 import PhotoInput from '../../../../../Shared/components/PhotoInput.jsx';
 import LocationSelect from '../../../../../Shared/components/LocationSelect.jsx';
 import { TEAM_ROLES } from '../../../../../Shared/orgTypes.js';
+import { Icon } from "@shared/ui/icons";
 
 const CATEGORIES = ["School", "College", "University", "Organization", "Business", "Industry", "Club", "Corporate", "Academy", "International", "Other"];
 const AGE_GROUPS = ["U-10", "U-13", "U-15", "U-17", "U-19", "Open"];
@@ -301,7 +302,7 @@ export default function TeamForm({ editMode, currentTeam, onSave, onCancel }) {
           {selectedCategory && (
             <div className="bg-cric-bg rounded-2xl p-6 border border-cric-border">
               <h4 className="text-xs font-black text-cric-text uppercase tracking-widest mb-4 flex items-center gap-2">
-                🏢 Organization / Institution Hierarchy — {selectedCategory}
+                <Icon name="building" /> Organization / Institution Hierarchy — {selectedCategory}
               </h4>
               <p className="text-xs text-cric-muted mb-4">
                 Select the organization chain from top to bottom. Each level filters the next.
@@ -432,7 +433,7 @@ export default function TeamForm({ editMode, currentTeam, onSave, onCancel }) {
           </div>
 
           <div className="bg-cric-bg rounded-2xl p-6 border border-cric-border">
-            <h4 className="font-black text-xs uppercase tracking-widest text-cric-text mb-4">📍 Google Maps Location</h4>
+            <h4 className="font-black text-xs uppercase tracking-widest text-cric-text mb-4"><Icon name="pin" /> Google Maps Location</h4>
             <div className="flex gap-4 mb-4">
               <input
                 {...register('fullAddress')}
@@ -502,7 +503,7 @@ export default function TeamForm({ editMode, currentTeam, onSave, onCancel }) {
       {activeTab === 'media' && (
         <div className="space-y-6">
           <div className="bg-cric-bg rounded-2xl p-6 border border-cric-border">
-            <h4 className="font-black text-xs uppercase tracking-widest text-cric-text mb-4">🖼️ Photo Gallery</h4>
+            <h4 className="font-black text-xs uppercase tracking-widest text-cric-text mb-4"><Icon name="image" /> Photo Gallery</h4>
             <div className="space-y-3">
               {mediaItems.map((item, idx) => (
                 <div key={idx} className="flex flex-col md:flex-row md:items-center gap-3 bg-cric-card rounded-xl p-4 border border-cric-border">
@@ -549,7 +550,7 @@ export default function TeamForm({ editMode, currentTeam, onSave, onCancel }) {
           </div>
 
           <div className="bg-cric-bg rounded-2xl p-6 border border-cric-border">
-            <h4 className="font-black text-xs uppercase tracking-widest text-cric-text mb-4">🎬 Videos</h4>
+            <h4 className="font-black text-xs uppercase tracking-widest text-cric-text mb-4"><Icon name="video" /> Videos</h4>
             <div className="space-y-3">
               {videoItems.map((item, idx) => (
                 <div key={idx} className="flex flex-col md:flex-row md:items-center gap-3 bg-cric-card rounded-xl p-4 border border-cric-border">
@@ -597,7 +598,7 @@ export default function TeamForm({ editMode, currentTeam, onSave, onCancel }) {
           </div>
 
           <div className="bg-cric-bg rounded-2xl p-6 border border-cric-border">
-            <h4 className="font-black text-xs uppercase tracking-widest text-cric-text mb-4">🔗 Social Links</h4>
+            <h4 className="font-black text-xs uppercase tracking-widest text-cric-text mb-4"><Icon name="link" /> Social Links</h4>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {[
                 ['facebook', 'Facebook Profile URL'],
@@ -620,7 +621,7 @@ export default function TeamForm({ editMode, currentTeam, onSave, onCancel }) {
           </div>
 
           <div className="bg-cric-bg rounded-2xl p-6 border border-cric-border">
-            <h4 className="font-black text-xs uppercase tracking-widest text-cric-text mb-2">🔐 Profile Privacy</h4>
+            <h4 className="font-black text-xs uppercase tracking-widest text-cric-text mb-2"><Icon name="lock" /> Profile Privacy</h4>
             <p className="text-xs text-cric-muted mb-4">
               Choose which sections are visible to the public. Hidden sections only appear for admins.
             </p>
@@ -652,7 +653,7 @@ export default function TeamForm({ editMode, currentTeam, onSave, onCancel }) {
       {activeTab === 'players' && (
         <div className="space-y-6">
           <div className="bg-cric-bg rounded-2xl p-6 border border-cric-border">
-            <h4 className="font-black text-xs uppercase tracking-widest text-cric-text mb-4">👥 Current Squad ({selectedPlayers.length})</h4>
+            <h4 className="font-black text-xs uppercase tracking-widest text-cric-text mb-4"><Icon name="users" /> Current Squad ({selectedPlayers.length})</h4>
 
             {/* Captain / Vice-Captain (Terminal A). Labels on the roster, not a
                 playing restriction; a specific fixture can still set its own. */}
@@ -704,7 +705,7 @@ export default function TeamForm({ editMode, currentTeam, onSave, onCancel }) {
           </div>
 
           <div className="bg-cric-bg rounded-2xl p-6 border border-cric-border">
-            <h4 className="font-black text-xs uppercase tracking-widest text-cric-text mb-4">🔓 Free Agents</h4>
+            <h4 className="font-black text-xs uppercase tracking-widest text-cric-text mb-4"><Icon name="unlock" /> Free Agents</h4>
             <input
               type="text"
               placeholder="Search free agents..."

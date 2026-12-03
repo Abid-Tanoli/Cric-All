@@ -270,7 +270,7 @@ export default function Organizations() {
           >
             <option value="all">All types</option>
             {ORG_TYPES.map((type) => (
-              <option key={type.value} value={type.value}>{type.icon} {type.label}</option>
+              <option key={type.value} value={type.value}>{type.label}</option>
             ))}
           </select>
           <select

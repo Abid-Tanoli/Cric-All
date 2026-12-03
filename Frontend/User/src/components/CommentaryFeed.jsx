@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react';
+import { Icon } from "@shared/ui/icons";
 
 // Ball-by-Ball Commentary Feed - CricAll style
 // Professional commentary display with live updates
@@ -146,7 +147,7 @@ const CommentaryFeed = ({ match, live = true }) => {
     <div className="bg-cric-card dark:bg-slate-800 rounded-lg shadow-lg overflow-hidden">
       {/* Header */}
       <div className="bg-gradient-to-r from-slate-800 to-slate-900 dark:from-slate-900 dark:to-black px-6 py-4">
-        <h3 className="font-bold text-white text-lg">📻 Ball-by-Ball Commentary</h3>
+        <h3 className="font-bold text-white text-lg"><Icon name="radio" /> Ball-by-Ball Commentary</h3>
         {live && (
           <div className="flex items-center gap-2 mt-1">
             <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>

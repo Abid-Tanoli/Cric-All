@@ -15,6 +15,7 @@ import { teamShortName } from "../utils/teamDisplay";
 import { inningsOfTeam } from "../utils/matchHelpers";
 import AdSlot from "../components/ads/AdSlot";
 import SimpleHome from "./home/SimpleHome";
+import { Icon } from "@shared/ui/icons";
 
 const statusBadge = (match) => {
   const s = match.status;
@@ -314,7 +315,7 @@ export function Home() {
               {/* No matches state */}
               {!matchesLoading && liveGroups.length === 0 && upcomingGroups.length === 0 && completedGroups.length === 0 && (
                 <div className="bg-cric-card rounded-xl shadow-sm border border-cric-border p-12 text-center">
-                  <p className="text-4xl mb-4">🏏</p>
+                  <p className="text-4xl mb-4"><Icon name="bat" /></p>
                   <p className="text-lg font-bold font-raj text-cric-muted">No matches available</p>
                   <p className="text-sm text-cric-muted mt-1">Check back later for upcoming matches and live scores</p>
                 </div>

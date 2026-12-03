@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { api } from '../services/api';
+import { Icon } from "@shared/ui/icons";
 
 export default function Highlights() {
   const [search, setSearch] = useState('Pakistan highlights');
@@ -54,16 +55,16 @@ export default function Highlights() {
 
   const filters = [
     { id: 'all', label: 'All' },
-    { id: 'search', label: '🔍 Search Results' },
-    { id: 'icc', label: '🏆 ICC' },
-    { id: 'pcb', label: '🇵🇰 PCB' },
+    { id: 'search', label: 'Search Results' },
+    { id: 'icc', label: 'ICC' },
+    { id: 'pcb', label: 'PCB' },
   ];
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-cric-bg to-cric-card dark:from-slate-900 dark:to-slate-950">
       <div className="max-w-7xl mx-auto px-4 py-8">
         <h1 className="text-3xl lg:text-4xl font-black text-cric-accent dark:text-white mb-8">
-          🎬 Cricket Highlights
+          <Icon name="video" /> Cricket Highlights
         </h1>
 
         <form onSubmit={handleSearch} className="flex gap-3 mb-8">
@@ -107,7 +108,7 @@ export default function Highlights() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {getFilteredVideos().length === 0 ? (
               <div className="col-span-full text-center py-16 text-cric-muted">
-                <p className="text-4xl mb-4">🎬</p>
+                <p className="text-4xl mb-4"><Icon name="video" /></p>
                 <p className="text-lg font-bold">No highlights found</p>
                 <p className="text-sm mt-1">Try a different search term</p>
               </div>
@@ -123,7 +124,7 @@ export default function Highlights() {
                   <div className="relative">
                     <img src={video.thumbnail} alt={video.title} className="w-full h-48 object-cover" />
                     <div className="absolute inset-0 bg-black/30 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                      <span className="text-white text-5xl drop-shadow-lg">▶</span>
+                      <span className="text-white text-5xl drop-shadow-lg"><Icon name="play" /></span>
                     </div>
                   </div>
                   <div className="p-4">

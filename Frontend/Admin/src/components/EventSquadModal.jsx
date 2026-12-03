@@ -3,13 +3,14 @@ import api from '../services/api';
 import { useToast } from './Toast';
 import BattingPositionBadge from '@shared/components/BattingPositionBadge';
 import { battingPositionLabel } from '@shared/battingPositions';
+import { Icon } from "@shared/ui/icons";
 
 const REASONS = [
-  { value: 'injury',       label: 'Injury',        color: 'red',    icon: '🤕' },
-  { value: 'illness',      label: 'Illness',       color: 'yellow', icon: '🤒' },
-  { value: 'disciplinary', label: 'Disciplinary',  color: 'orange', icon: '🚫' },
-  { value: 'personal',     label: 'Personal',      color: 'purple', icon: '🏠' },
-  { value: 'other',        label: 'Other',         color: 'slate',  icon: '📝' },
+  { value: 'injury',       label: 'Injury',        color: 'red',    icon: 'bandage' },
+  { value: 'illness',      label: 'Illness',       color: 'yellow', icon: 'thermometer' },
+  { value: 'disciplinary', label: 'Disciplinary',  color: 'orange', icon: 'ban' },
+  { value: 'personal',     label: 'Personal',      color: 'purple', icon: 'house' },
+  { value: 'other',        label: 'Other',         color: 'slate',  icon: 'note' },
 ];
 
 const reasonBadge = (reason) => {
@@ -23,7 +24,7 @@ const reasonBadge = (reason) => {
   };
   return (
     <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider ${colors[r.color]}`}>
-      {r.icon} {r.label}
+      <Icon name={r.icon} /> {r.label}
     </span>
   );
 };
@@ -205,8 +206,8 @@ export default function EventSquadModal({ event, team, onClose, onSuccess }) {
           {/* Tabs */}
           <div className="flex gap-1 mt-4">
             {[
-              { key: 'squad', label: '👥 Squad Selection' },
-              { key: 'change', label: '🔄 Change Player' },
+              { key: 'squad', label: 'Squad Selection' },
+              { key: 'change', label: 'Change Player' },
             ].map(tab => (
               <button
                 key={tab.key}
@@ -374,7 +375,7 @@ export default function EventSquadModal({ event, team, onClose, onSuccess }) {
                 disabled={saving}
                 className="flex-1 bg-[#031d44] hover:bg-slate-800 text-white font-black text-sm uppercase tracking-widest rounded-xl py-3 transition-all disabled:opacity-50"
               >
-                {saving ? 'Saving…' : squadExists ? '✓ Update Event Squad' : '💾 Save Event Squad'}
+                {saving ? 'Saving…' : squadExists ? '✓ Update Event Squad' : 'Save Event Squad'}
               </button>
               <button
                 onClick={onClose}
@@ -394,7 +395,7 @@ export default function EventSquadModal({ event, team, onClose, onSuccess }) {
               {/* Change Player Form */}
               <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
                 <h3 className="text-sm font-black text-slate-800 uppercase tracking-widest mb-4">
-                  🔄 Replace a Player
+                  <Icon name="swap" /> Replace a Player
                 </h3>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
@@ -466,7 +467,7 @@ export default function EventSquadModal({ event, team, onClose, onSuccess }) {
                             : 'border-slate-200 bg-white text-slate-600 hover:border-slate-400'
                         }`}
                       >
-                        {r.icon} {r.label}
+                        <Icon name={r.icon} /> {r.label}
                       </button>
                     ))}
                   </div>
@@ -489,7 +490,7 @@ export default function EventSquadModal({ event, team, onClose, onSuccess }) {
                 {/* Preview */}
                 {outPlayer && inPlayer && (
                   <div className="p-4 bg-amber-50 border border-amber-200 rounded-xl mb-4 flex items-center gap-3">
-                    <span className="text-lg">⚠️</span>
+                    <span className="text-lg"><Icon name="warning" /></span>
                     <div className="text-sm">
                       <span className="font-black text-red-700">
                         {teamPlayers.find(p => p._id === outPlayer)?.name}
@@ -508,7 +509,7 @@ export default function EventSquadModal({ event, team, onClose, onSuccess }) {
                   disabled={changeSaving || !outPlayer || !inPlayer}
                   className="w-full bg-orange-600 hover:bg-orange-700 disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-black text-sm uppercase tracking-widest rounded-xl py-3 transition-all"
                 >
-                  {changeSaving ? 'Processing…' : '🔄 Confirm Player Change'}
+                  {changeSaving ? 'Processing…' : 'Confirm Player Change'}
                 </button>
               </div>
 
@@ -516,7 +517,7 @@ export default function EventSquadModal({ event, team, onClose, onSuccess }) {
               {changeHistory.length > 0 && (
                 <div>
                   <h3 className="text-sm font-black text-slate-700 uppercase tracking-widest mb-3">
-                    📋 Change History ({changeHistory.length})
+                    <Icon name="list" /> Change History ({changeHistory.length})
                   </h3>
                   <div className="space-y-3">
                     {[...changeHistory].reverse().map((change, idx) => {
@@ -548,7 +549,7 @@ export default function EventSquadModal({ event, team, onClose, onSuccess }) {
 
               {changeHistory.length === 0 && (
                 <div className="text-center py-10">
-                  <p className="text-4xl mb-2">🏏</p>
+                  <p className="text-4xl mb-2"><Icon name="bat" /></p>
                   <p className="text-slate-400 font-bold text-sm">No player changes yet</p>
                   <p className="text-xs text-slate-300 mt-1">Changes made during the event will appear here</p>
                 </div>

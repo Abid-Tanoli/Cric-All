@@ -10,15 +10,16 @@ import OrganizationPicker from "../components/OrganizationPicker";
 import { useToast } from "../components/Toast";
 import ConfirmModal from "../components/ConfirmModal";
 import LocationSelect from "../../../Shared/components/LocationSelect.jsx";
+import { Icon } from "@shared/ui/icons";
 
 const EVENT_TYPES = [
-    { value: "single-match", label: "Single Match", icon: "🏏", desc: "One standalone match" },
-    { value: "series", label: "Series", icon: "📅", desc: "2+ teams, multiple matches" },
-    { value: "tri-series", label: "Tri-Series", icon: "🔺", desc: "3 teams competing" },
-    { value: "tournament", label: "Tournament", icon: "🏆", desc: "League/Knockout format" },
-    { value: "league", label: "League", icon: "📊", desc: "Round-robin format" },
-    { value: "world-cup", label: "World Cup", icon: "🌍", desc: "Global championship" },
-    { value: "champions-trophy", label: "Champions Trophy", icon: "👑", desc: "Top teams invitational" },
+    { value: "single-match", label: "Single Match", icon: "bat", desc: "One standalone match" },
+    { value: "series", label: "Series", icon: "calendar", desc: "2+ teams, multiple matches" },
+    { value: "tri-series", label: "Tri-Series", icon: "triangle", desc: "3 teams competing" },
+    { value: "tournament", label: "Tournament", icon: "trophy", desc: "League/Knockout format" },
+    { value: "league", label: "League", icon: "chart", desc: "Round-robin format" },
+    { value: "world-cup", label: "World Cup", icon: "globe", desc: "Global championship" },
+    { value: "champions-trophy", label: "Champions Trophy", icon: "crown", desc: "Top teams invitational" },
 ];
 
 export default function ManageEvents() {
@@ -215,7 +216,7 @@ export default function ManageEvents() {
                 <button onClick={() => setFilterType("")} className={`px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap ${!filterType ? "bg-[#031d44] text-white" : "bg-white border border-slate-200 text-slate-600 hover:bg-slate-50"}`}>All ({events.length})</button>
                 {EVENT_TYPES.map(et => (
                     <button key={et.value} onClick={() => setFilterType(et.value)} className={`px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap ${filterType === et.value ? "bg-[#031d44] text-white" : "bg-white border border-slate-200 text-slate-600 hover:bg-slate-50"}`}>
-                        {et.icon} {et.label} ({events.filter(e => e.eventType === et.value).length})
+                        <Icon name={et.icon} /> {et.label} ({events.filter(e => e.eventType === et.value).length})
                     </button>
                 ))}
             </div>
@@ -234,7 +235,7 @@ export default function ManageEvents() {
                                 {EVENT_TYPES.map(et => (
                                     <label key={et.value} className={`p-3 rounded-xl border-2 cursor-pointer transition-all text-center ${selectedType === et.value ? "border-blue-500 bg-blue-50" : "border-slate-200 hover:border-slate-300"}`}>
                                         <input type="radio" value={et.value} {...register("eventType", { required: true })} className="hidden" />
-                                        <span className="text-2xl block">{et.icon}</span>
+                                        <span className="text-2xl block"><Icon name={et.icon} /></span>
                                         <span className="text-xs font-bold text-slate-800 block mt-1">{et.label}</span>
                                         <span className="text-[9px] text-slate-500">{et.desc}</span>
                                     </label>
@@ -301,7 +302,7 @@ export default function ManageEvents() {
                         {/* Deep Categorization Section */}
                         <div className="bg-blue-50/50 p-6 rounded-2xl border border-blue-100 space-y-4">
                             <h4 className="text-xs font-black text-[#031d44] uppercase tracking-widest flex items-center gap-2">
-                                <span className="text-lg">🏷️</span> Deep Categorization
+                                <span className="text-lg"><Icon name="tag" /></span> Deep Categorization
                             </h4>
                             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                                 <div>
@@ -339,7 +340,7 @@ export default function ManageEvents() {
                         {/* Location / Address Section */}
                         <div className="bg-slate-50 p-6 rounded-2xl border border-slate-200 space-y-4">
                             <h4 className="text-xs font-black text-[#031d44] uppercase tracking-widest flex items-center gap-2">
-                                <span className="text-lg">📍</span> Location Details
+                                <span className="text-lg"><Icon name="pin" /></span> Location Details
                             </h4>
                             <LocationSelect
                                 compact
@@ -464,7 +465,7 @@ export default function ManageEvents() {
                     <div className="flex justify-center py-20"><div className="w-10 h-10 border-4 border-cric-accent border-t-transparent rounded-full animate-spin" /></div>
                 ) : filtered.length === 0 ? (
                     <div className="bg-white rounded-2xl shadow-xl p-16 text-center border border-slate-200">
-                        <span className="text-5xl block mb-4">🏏</span>
+                        <span className="text-5xl block mb-4"><Icon name="bat" /></span>
                         <h4 className="text-xl font-black text-[#031d44] uppercase">No Events Found</h4>
                         <p className="text-slate-500 text-sm mt-2">Create your first event to get started</p>
                     </div>
@@ -482,7 +483,7 @@ export default function ManageEvents() {
                                                 <img src={ev.logo} alt={ev.name} className="w-14 h-14 rounded-xl object-cover border-2 border-slate-200" />
                                             ) : (
                                                 <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-[#031d44] to-blue-700 flex items-center justify-center text-white font-black text-xl">
-                                                    {et?.icon || "🏏"}
+                                                    <Icon name={et?.icon || "bat"} />
                                                 </div>
                                             )}
                                             <div>
@@ -510,7 +511,7 @@ export default function ManageEvents() {
                                     {/* Squad Warning */}
                                     {["series", "tri-series", "tournament", "world-cup", "champions-trophy", "league"].includes(ev.eventType) && squadReady < totalTeams && (
                                         <div className="bg-amber-50 border border-amber-200 rounded-xl p-3 mb-4 flex items-center gap-3">
-                                            <span className="text-xl">⚠️</span>
+                                            <span className="text-xl"><Icon name="warning" /></span>
                                             <div>
                                                 <p className="text-xs font-bold text-amber-900">Squad selection pending</p>
                                                 <p className="text-[10px] text-amber-700">Please select 11-20 players for each team in this event</p>
@@ -521,7 +522,7 @@ export default function ManageEvents() {
                                     {/* Action Buttons */}
                                     <div className="flex flex-wrap gap-2">
                                         <Link to={`/admin/events/${ev._id}`} className="px-3 py-1.5 bg-[#031d44] hover:bg-slate-800 text-white rounded-lg text-xs font-bold transition-colors">
-                                            📋 View Details
+                                            <Icon name="list" /> View Details
                                         </Link>
                                         {/* Squad buttons for multi-team events */}
                                         {["series", "tri-series", "tournament", "world-cup", "champions-trophy", "league"].includes(ev.eventType) && ev.teams?.map(team => {
@@ -540,7 +541,7 @@ export default function ManageEvents() {
                                                     {ev.isFeatured ? "★ Featured" : "☆ Feature"}
                                                 </button>
                                         <button onClick={() => onEdit(ev)} className="px-3 py-1.5 bg-blue-50 border border-blue-200 text-blue-700 hover:bg-blue-100 rounded-lg text-xs font-bold transition-colors">✎ Edit</button>
-                                        <button onClick={() => onDelete(ev._id)} className="px-3 py-1.5 bg-red-50 border border-red-200 text-red-700 hover:bg-red-100 rounded-lg text-xs font-bold transition-colors">🗑 Delete</button>
+                                        <button onClick={() => onDelete(ev._id)} className="px-3 py-1.5 bg-red-50 border border-red-200 text-red-700 hover:bg-red-100 rounded-lg text-xs font-bold transition-colors">Delete</button>
                                     </div>
                                 </div>
                             </div>

@@ -2,6 +2,7 @@ import React, { useEffect, useState, useCallback } from "react";
 import { useSelector } from "react-redux";
 import { api } from "../services/api";
 import { useToast } from "../components/Toast";
+import { Icon } from "@shared/ui/icons";
 
 const initialForm = { name: "", email: "", password: "" };
 
@@ -69,7 +70,7 @@ export default function ManageAdmins() {
     return (
       <div className="min-h-screen bg-gradient-to-b from-slate-100 to-slate-50 p-6 lg:p-10 flex items-center justify-center">
         <div className="text-center">
-          <p className="text-4xl mb-3">🔒</p>
+          <p className="text-4xl mb-3"><Icon name="lock" /></p>
           <h1 className="text-xl font-black text-[#031d44]">Super Admin Access Required</h1>
           <p className="text-slate-500 mt-2 font-medium">
             Only a super admin can manage admins.
@@ -109,7 +110,7 @@ export default function ManageAdmins() {
             </div>
           ) : admins.length === 0 ? (
             <div className="text-center py-12">
-              <p className="text-3xl mb-2">👤</p>
+              <p className="text-3xl mb-2"><Icon name="user" /></p>
               <p className="text-sm text-slate-400 font-medium">No admins found</p>
             </div>
           ) : (

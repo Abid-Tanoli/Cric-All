@@ -18,6 +18,7 @@ import {
   formatDecimal,
 } from "../components/TeamOverviewCards";
 import { Badge, Button, Card, cn } from "@shared/ui/shadcn";
+import { Icon } from "@shared/ui/icons";
 
 function Section({ title, children }) {
   return (
@@ -185,9 +186,9 @@ export default function ClubProfile() {
               </div>
               <div className="mt-2 flex flex-wrap items-center gap-2 text-sm text-ui-muted">
                 <Badge variant="outline" className="bg-ui-surface">
-                  {orgTypeIcon(org)} {orgTypeLabel(org)}
+                  <Icon name={orgTypeIcon(org)} /> {orgTypeLabel(org)}
                 </Badge>
-                {location ? <span>📍 {location}</span> : null}
+                {location ? <span><Icon name="pin" /> {location}</span> : null}
                 {org.foundedYear ? <span>Est. {org.foundedYear}</span> : null}
               </div>
             </div>

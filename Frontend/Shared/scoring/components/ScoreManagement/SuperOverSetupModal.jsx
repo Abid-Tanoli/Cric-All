@@ -1,5 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { useScoringAdapters } from '../../ScoringAdapters';
+import { Icon } from "../../../ui/icons";
 
 const SuperOverSetupModal = ({ isOpen, onStart, selectedMatch, battingTeam, bowlingTeam, battingXI, bowlingXI }) => {
     const [selectedBatsmen, setSelectedBatsmen] = useState([]);
@@ -125,7 +126,7 @@ const SuperOverSetupModal = ({ isOpen, onStart, selectedMatch, battingTeam, bowl
                         onClick={handleStart}
                         className="flex-1 bg-cric-blue hover:bg-cric-blue/90 text-white p-6 rounded-3xl font-black uppercase tracking-widest transition-all shadow-xl shadow-blue-600/20 flex items-center justify-center gap-3"
                     >
-                        ⚡ Start Super Over
+                        <Icon name="zap" /> Start Super Over
                     </button>
                 </div>
             </div>

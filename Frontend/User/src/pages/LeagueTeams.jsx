@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { api } from "../services/api";
+import { Icon } from "@shared/ui/icons";
 
 export default function LeagueTeams() {
   const [leagues, setLeagues] = useState([]);
@@ -34,7 +35,7 @@ export default function LeagueTeams() {
           <div className="flex items-center gap-4 mb-2">
             <Link to="/teams" className="text-green-200 hover:text-white text-sm font-bold">← Back to Categories</Link>
           </div>
-          <h1 className="text-4xl font-black uppercase tracking-tighter italic">🏆 International Leagues</h1>
+          <h1 className="text-4xl font-black uppercase tracking-tighter italic"><Icon name="trophy" /> International Leagues</h1>
           <p className="text-green-200/60 font-black uppercase tracking-widest text-sm mt-2">Professional franchise leagues worldwide</p>
         </div>
       </div>
@@ -46,7 +47,7 @@ export default function LeagueTeams() {
           </div>
         ) : error ? (
           <div className="text-center py-20">
-            <div className="text-5xl mb-4">⚠️</div>
+            <div className="text-5xl mb-4"><Icon name="warning" /></div>
             <p className="text-lg font-black text-red-500 mb-2">Failed to load leagues</p>
             <p className="text-cric-muted text-sm mb-4">{error}</p>
             <button onClick={fetchLeagues} className="px-6 py-3 bg-green-600 text-white rounded-xl font-black text-xs uppercase tracking-widest hover:bg-green-700 transition-all">
@@ -55,7 +56,7 @@ export default function LeagueTeams() {
           </div>
         ) : leagues.length === 0 ? (
           <div className="text-center py-20 text-cric-muted">
-            <div className="text-5xl mb-4">🏆</div>
+            <div className="text-5xl mb-4"><Icon name="trophy" /></div>
             <p className="font-black uppercase tracking-widest text-sm">No leagues registered yet</p>
           </div>
         ) : (

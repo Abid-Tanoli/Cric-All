@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { api } from '../services/api';
+import { Icon } from "@shared/ui/icons";
 
 export default function CricketNews() {
   const [articles, setArticles] = useState([]);
@@ -69,7 +70,7 @@ export default function CricketNews() {
           <div className="space-y-4">
             {getFilteredArticles().length === 0 ? (
               <div className="text-center py-16 text-cric-muted">
-                <p className="text-4xl mb-4">📰</p>
+                <p className="text-4xl mb-4"><Icon name="news" /></p>
                 <p className="text-lg font-bold">No news articles available</p>
               </div>
             ) : (

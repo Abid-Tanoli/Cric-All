@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import api from '../services/api';
+import { Icon } from "@shared/ui/icons";
 
 const TABS = [
   { key: 'overall', label: 'Overall', endpoint: '/rankings-v2/overall' },
@@ -34,9 +35,11 @@ export default function Rankings() {
   };
 
   const getRankBadge = (rank) => {
-    if (rank === 1) return '🥇';
-    if (rank === 2) return '🥈';
-    if (rank === 3) return '🥉';
+    // Gold, silver and bronze medals; the number is in the label for screen readers.
+    if (rank <= 3) {
+      const tone = rank === 1 ? 'text-amber-500' : rank === 2 ? 'text-slate-400' : 'text-amber-700';
+      return <Icon name="medal" label={`Rank ${rank}`} className={tone} />;
+    }
     return `#${rank}`;
   };
 

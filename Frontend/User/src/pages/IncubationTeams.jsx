@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { api } from "../services/api";
+import { Icon } from "@shared/ui/icons";
 
 export default function IncubationTeams() {
   const [groups, setGroups] = useState([]);
@@ -33,7 +34,7 @@ export default function IncubationTeams() {
           <div className="flex items-center gap-4 mb-2">
             <Link to="/teams" className="text-purple-200 hover:text-white text-sm font-bold">← Back to Categories</Link>
           </div>
-          <h1 className="text-4xl font-black uppercase tracking-tighter italic">🚀 Incubation Teams</h1>
+          <h1 className="text-4xl font-black uppercase tracking-tighter italic"><Icon name="rocket" /> Incubation Teams</h1>
           <p className="text-purple-200/60 font-black uppercase tracking-widest text-sm mt-2">Internal training and development teams</p>
         </div>
       </div>
@@ -45,7 +46,7 @@ export default function IncubationTeams() {
           </div>
         ) : error ? (
           <div className="text-center py-20">
-            <div className="text-5xl mb-4">⚠️</div>
+            <div className="text-5xl mb-4"><Icon name="warning" /></div>
             <p className="text-lg font-black text-red-500 mb-2">Failed to load incubation teams</p>
             <p className="text-cric-muted text-sm mb-4">{error}</p>
             <button onClick={fetchGroups} className="px-6 py-3 bg-purple-600 text-white rounded-xl font-black text-xs uppercase tracking-widest hover:bg-purple-700 transition-all">
@@ -54,7 +55,7 @@ export default function IncubationTeams() {
           </div>
         ) : groups.length === 0 ? (
           <div className="text-center py-20 bg-cric-card dark:bg-slate-800 rounded-2xl border border-cric-border dark:border-slate-700">
-            <div className="text-6xl mb-4">🚀</div>
+            <div className="text-6xl mb-4"><Icon name="rocket" /></div>
             <h3 className="text-xl font-black text-cric-text dark:text-white uppercase tracking-tighter">No Incubation Groups</h3>
             <p className="text-cric-muted text-sm mt-2">Internal training teams will appear here once added</p>
           </div>
@@ -69,7 +70,7 @@ export default function IncubationTeams() {
                       {group.logo ? (
                         <img src={group.logo} alt={group.name} className="w-full h-full object-contain" />
                       ) : (
-                        "🚀"
+                        <Icon name="rocket" />
                       )}
                     </div>
                     <div>

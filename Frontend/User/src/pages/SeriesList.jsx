@@ -10,6 +10,7 @@ import AgeFilter from "../components/AgeFilter";
 import { activeAgeGroup } from "../utils/ageGroups";
 import { useCricketProviderStatus, isProviderConfigured } from "../hooks/useCricketProviderStatus";
 import { buildTournamentAwards } from "../utils/tournamentAwards";
+import { Icon } from "@shared/ui/icons";
 
 const LOCAL_TYPES = ["single-match", "series", "tri-series", "tournament", "world-cup", "champions-trophy", "league"];
 
@@ -291,7 +292,7 @@ export default function SeriesList() {
             </div>
           ) : (
             <div className="rounded-2xl border border-cric-border bg-cric-card p-16 text-center shadow-xl">
-              <span className="mb-4 block text-5xl">🏏</span>
+              <span className="mb-4 block text-5xl"><Icon name="bat" /></span>
               <h4 className="text-xl font-black uppercase text-cric-accent">No Events Found</h4>
               <p className="mt-2 text-sm text-cric-muted">Check back later for upcoming series and tournaments.</p>
             </div>

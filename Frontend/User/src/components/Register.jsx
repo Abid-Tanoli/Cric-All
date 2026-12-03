@@ -7,6 +7,7 @@ import PlayerForm from './PlayerForm';
 import RegistrationBranch from './RegistrationBranch';
 import { branchForOrgType, REGISTRATION_BRANCHES } from '../../../Shared/orgTypes.js';
 import BrandMark from '@shared/branding/BrandMark';
+import { Icon } from "@shared/ui/icons";
 
 const hasGoogleClientId = Boolean(import.meta.env.VITE_GOOGLE_CLIENT_ID && import.meta.env.VITE_GOOGLE_CLIENT_ID !== 'your_google_client_id.apps.googleusercontent.com');
 
@@ -248,7 +249,7 @@ export default function Register({ onSuccess, onCancel, embedded = false }) {
             {branch ? (
               <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-cric-border bg-cric-bg px-4 py-3">
                 <p className="text-xs font-black uppercase tracking-widest text-cric-text">
-                  {branch.icon} {branch.label}
+                  <Icon name={branch.icon} /> {branch.label}
                   <span className="ml-2 text-[11px] font-bold text-cric-muted" lang="ur" dir="rtl">{branch.labelUr}</span>
                 </p>
                 <button
