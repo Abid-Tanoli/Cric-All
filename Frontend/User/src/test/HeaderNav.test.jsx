@@ -1,11 +1,10 @@
 import React from 'react'
 import { describe, it, expect, afterEach, beforeEach, vi } from 'vitest'
-import { render, screen, waitFor } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { ThemeProvider } from '../context/ThemeContext'
 import MoreSheet from '../components/MoreSheet'
 import { resetCricketProviderStatusCache } from '../hooks/useCricketProviderStatus'
-import { resetCommunityHasPostsCache } from '../hooks/useCommunityHasPosts'
 import CommunityConfigContext from '../community/CommunityConfigContext'
 import { getFeed } from '../services/communityApi'
 
@@ -22,7 +21,8 @@ vi.mock('../services/communityApi', () => ({
 }))
 
 // Every browse section is listed in the More sheet (the desktop header shows
-// the first two and keeps the rest in a More menu), so the flags are checked there.
+// Community, Teams and Players and keeps the rest in a More menu), so the flags
+// are checked there.
 const header = (
   <ThemeProvider>
     <MemoryRouter>
@@ -92,55 +92,33 @@ describe('Browse sections: feature flags (Task 3)', () => {
   })
 })
 
+// Abid, 4 Dec 2026: Community follows the Admin switch alone. Switched on, the
+// link shows even before the first post; it is the first row of the More sheet.
 describe('Browse sections: community link', () => {
   beforeEach(() => {
-    resetCommunityHasPostsCache()
     resetCricketProviderStatusCache()
     provider.configured = false
     getFeed.mockReset()
   })
 
-  it('shows the link when the community has at least one post', async () => {
-    getFeed.mockResolvedValue({ posts: [{ _id: 'post-1' }], nextCursor: null, hasMore: false })
+  it('shows the link as soon as the community is switched on, first in the list', () => {
     renderHeaderWithCommunity(true)
-    expect(await screen.findByRole('link', { name: 'Community' })).toHaveAttribute('href', '/community')
+    expect(screen.getByRole('link', { name: 'Community' })).toHaveAttribute('href', '/community')
+    const rows = screen.getAllByRole('link').map((a) => a.textContent.trim())
+    expect(rows[0]).toBe('Community')
   })
 
-  it('hides the link when the community is on but has no posts', async () => {
+  it('does not wait for posts: the feed is never asked for the link', async () => {
     getFeed.mockResolvedValue({ posts: [], nextCursor: null, hasMore: false })
     renderHeaderWithCommunity(true)
-    await waitFor(() => expect(getFeed).toHaveBeenCalledTimes(1))
-    await new Promise((resolve) => setTimeout(resolve, 0))
-    expect(screen.queryByRole('link', { name: 'Community' })).not.toBeInTheDocument()
-  })
-
-  it('asks for one post only, and once per page load', async () => {
-    getFeed.mockResolvedValue({ posts: [{ _id: 'post-1' }], nextCursor: null, hasMore: false })
-    const first = renderHeaderWithCommunity(true)
-    await screen.findByRole('link', { name: 'Community' })
-    first.unmount()
-    renderHeaderWithCommunity(true)
-    expect(await screen.findByRole('link', { name: 'Community' })).toBeInTheDocument()
-    expect(getFeed).toHaveBeenCalledTimes(1)
-    expect(getFeed).toHaveBeenCalledWith({ limit: 1 })
-  })
-
-  it('keeps the link when the check fails and asks again on the next mount', async () => {
-    getFeed.mockRejectedValueOnce(new Error('network'))
-    const first = renderHeaderWithCommunity(true)
-    expect(await screen.findByRole('link', { name: 'Community' })).toBeInTheDocument()
-    first.unmount()
-    getFeed.mockResolvedValue({ posts: [], nextCursor: null, hasMore: false })
-    renderHeaderWithCommunity(true)
-    await waitFor(() => expect(getFeed).toHaveBeenCalledTimes(2))
-    await new Promise((resolve) => setTimeout(resolve, 0))
-    expect(screen.queryByRole('link', { name: 'Community' })).not.toBeInTheDocument()
-  })
-
-  it('requests nothing while the community is switched off', async () => {
-    renderHeaderWithCommunity(false)
     await new Promise((resolve) => setTimeout(resolve, 0))
     expect(getFeed).not.toHaveBeenCalled()
+    expect(screen.getByRole('link', { name: 'Community' })).toBeInTheDocument()
+  })
+
+  it('hides the link while the community is switched off', async () => {
+    renderHeaderWithCommunity(false)
+    await new Promise((resolve) => setTimeout(resolve, 0))
     expect(screen.queryByRole('link', { name: 'Community' })).not.toBeInTheDocument()
   })
 })

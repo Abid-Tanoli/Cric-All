@@ -7,6 +7,7 @@ import Header from "../components/Header";
 import BottomNav from "../components/BottomNav";
 import NavRail from "../components/NavRail";
 import MoreSheet from "../components/MoreSheet";
+import CommunityConfigContext from "../community/CommunityConfigContext";
 import { resetCricketProviderStatusCache } from "../hooks/useCricketProviderStatus";
 
 vi.mock("../services/cricApi", () => ({
@@ -97,6 +98,25 @@ describe("Navigation with the simple UI", () => {
     ]);
     expect(within(header()).getByRole("link", { name: "Home" })).toHaveAttribute("aria-current", "page");
     expect(screen.queryByRole("link", { name: "Series" })).not.toBeInTheDocument();
+  });
+
+  it("with the community switched on, Community is a header link and the first row of More", () => {
+    render(
+      <CommunityConfigContext.Provider value={{ status: "ready", enabled: true, postMode: "auto", refresh: () => {} }}>
+        <ThemeProvider>
+          <MemoryRouter>
+            <Nav user={null} onLogout={() => {}} />
+          </MemoryRouter>
+        </ThemeProvider>
+      </CommunityConfigContext.Provider>
+    );
+    const links = within(within(header()).getByRole("navigation", { name: "Main" })).getAllByRole("link");
+    expect(links.map((a) => a.textContent)).toEqual(["Home", "Matches", "Tournaments", "Community", "Teams", "Players"]);
+    expect(within(header()).getByRole("link", { name: "Community" })).toHaveAttribute("href", "/community");
+
+    const sheet = openMore();
+    const sections = within(within(sheet).getByRole("navigation", { name: "More sections" })).getAllByRole("link");
+    expect(sections.map((a) => a.textContent.trim())).toEqual(["Community", "Teams", "Players", "Videos", "Rankings"]);
   });
 
   it("signed out, the header offers Log in and Join free", () => {

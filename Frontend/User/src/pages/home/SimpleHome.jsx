@@ -173,7 +173,8 @@ function CommunityPreview() {
     };
   }, [enabled]);
 
-  // An empty feed stays hidden, like the Community link (siteSections.js).
+  // An empty feed stays off Home (the Community link in the navigation shows as
+  // soon as the switch is on; an empty card here would only be clutter).
   if (!enabled || posts.length === 0) return null;
   return (
     <section aria-labelledby="home-community">

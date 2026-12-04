@@ -96,7 +96,7 @@ function TopLink({ to, active, className, children, ...props }) {
       to={to}
       aria-current={active ? "page" : undefined}
       className={cn(
-        "relative inline-flex h-16 items-center px-2.5 !text-[0.9375rem] font-semibold outline-none transition-colors focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
+        "relative inline-flex h-16 items-center whitespace-nowrap px-2.5 !text-[0.9375rem] font-semibold outline-none transition-colors focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
         active
           ? "text-foreground after:absolute after:inset-x-2.5 after:bottom-0 after:h-[3px] after:rounded-full after:bg-link"
           : "text-muted-foreground hover:text-foreground",
@@ -121,7 +121,8 @@ function AccountMenu({ user, onLogout }) {
           <span aria-hidden="true" className="flex size-8 items-center justify-center rounded-full bg-secondary font-bold text-secondary-foreground">
             {initialOf(user.name)}
           </span>
-          <span className="max-w-[9rem] truncate font-semibold text-foreground">{user.name}</span>
+          {/* The name from 1280px; at 1024 the links leave room for the initial only. */}
+          <span className="hidden max-w-[9rem] truncate font-semibold text-foreground xl:block">{user.name}</span>
           <Icon name="chevronDown" className="text-muted-foreground" />
         </Button>
       </DropdownMenuTrigger>
@@ -164,8 +165,8 @@ function SimpleHeader({ user, onShowLogin, onShowRegister, onLogout, liveNow = f
   const { pathname } = location;
 
   const places = bottomNavTabs(null).slice(0, 3);
-  const inline = browse.slice(0, 2);
-  const overflow = browse.slice(2);
+  const inline = browse.filter((item) => item.desktop);
+  const overflow = browse.filter((item) => !item.desktop);
   const browseActive = (path) => pathname === path || pathname.startsWith(`${path}/`);
   const openLogin = () => (onShowLogin ? onShowLogin() : navigate("/login"));
   const openRegister = () => (onShowRegister ? onShowRegister() : navigate("/register"));
@@ -226,7 +227,13 @@ function SimpleHeader({ user, onShowLogin, onShowRegister, onLogout, liveNow = f
         </nav>
 
         <div className="ml-auto flex items-center gap-2">
-          <InstallAppButton variant="nav" className="hidden lg:inline-flex" />
+          {/* From 1280px only: at 1024 the six links leave no room for it (it shows
+              on iPad landscape too). Below that the footer and the install banner
+              offer it. The wrapper hides it: a `hidden` class on the button itself
+              loses to the button's own `inline-flex`. */}
+          <span className="hidden xl:inline-flex">
+            <InstallAppButton variant="nav" />
+          </span>
           <span className="hidden lg:inline-flex">
             <ThemeToggle />
           </span>
@@ -322,7 +329,10 @@ function LegacyHeader({ user, hasOrg, onShowLogin, onShowRegister, onLogout }) {
         </nav>
 
         <div className="ml-auto flex items-center gap-2">
-          <InstallAppButton variant="nav" className="hidden lg:inline-flex" />
+          {/* Wrapper, not a class on the button: its own inline-flex beats `hidden`. */}
+          <span className="hidden lg:inline-flex">
+            <InstallAppButton variant="nav" />
+          </span>
           <ThemeToggle />
           {user ? (
             <div className="hidden sm:flex items-center gap-1">
