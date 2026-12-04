@@ -57,7 +57,7 @@ function AwardCard({ title, kind, player, rows }) {
   const content = (
     <>
       <div className="flex items-center justify-between gap-2">
-        <span className="text-[10px] font-black uppercase tracking-widest text-amber-700 dark:text-amber-300">
+        <span className="text-sm font-black uppercase tracking-widest text-amber-700 dark:text-amber-300">
           {official ? "Official award" : "Top by stats"}
         </span>
         <span aria-hidden="true" className="text-xl text-amber-500"><Icon name="trophy" /></span>
@@ -80,15 +80,15 @@ function AwardCard({ title, kind, player, rows }) {
         <div className="min-w-0">
           <h3 className="break-words text-base font-black text-cric-text">{title}</h3>
           <p className="mt-1 break-words text-sm font-bold text-cric-text">{player.name}</p>
-          {player.team && <p className="mt-0.5 break-words text-xs text-cric-muted">{player.team}</p>}
+          {player.team && <p className="mt-0.5 break-words text-sm text-cric-muted">{player.team}</p>}
         </div>
       </div>
       {player.citation && (
-        <p className="mt-3 rounded-lg bg-amber-500/10 px-2 py-1 text-[11px] font-semibold italic text-amber-800 dark:text-amber-200">
+        <p className="mt-3 rounded-lg bg-amber-500/10 px-2 py-1 text-sm font-semibold italic text-amber-800 dark:text-amber-200">
           &ldquo;{player.citation}&rdquo;
         </p>
       )}
-      {summary && <p className="mt-3 text-xs font-semibold text-cric-muted">{summary}</p>}
+      {summary && <p className="mt-3 text-sm font-semibold text-cric-muted">{summary}</p>}
     </>
   );
 

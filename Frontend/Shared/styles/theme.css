@@ -105,10 +105,10 @@ h1, h2, h3, .font-raj {
      dark. Light is the default (sunlight); `.dark` on <html> switches.
    - Text is 16px, never below 14px, never uppercase.
    - Targets are at least 48px; buttons and fields 56px; scoring pad 64px.
-   - Every font-size here is !important on purpose: both apps' index.css force
-     `p, li, button, input, select, textarea` to 11px with !important at 360px
-     wide. A class selector with !important wins over those element selectors,
-     so the new components keep their size at 360px. */
+   - Every font-size here is !important: the apps' index.css used to force
+     `p, li, button, input, select, textarea` to 11px at 360px wide (removed in
+     brand refresh step 4). The !important stays so older page rules still
+     cannot shrink the kit. */
 :root {
   /* Colours: names for the tokens.css values (light and dark both follow). */
   --ui-bg: var(--background);

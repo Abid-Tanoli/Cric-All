@@ -48,11 +48,11 @@ const SuperOverSetupModal = ({ isOpen, onStart, selectedMatch, battingTeam, bowl
                 <div className="flex justify-between items-start mb-8">
                     <div>
                         <h2 className="text-4xl font-black text-slate-900 dark:text-white uppercase tracking-tighter">Super Over {superOverNumber} Setup</h2>
-                        <p className="text-slate-500 dark:text-slate-400 font-bold mt-2 uppercase tracking-widest text-xs">
+                        <p className="text-slate-500 dark:text-slate-400 font-bold mt-2 uppercase tracking-widest text-sm">
                             {battingTeam?.name} vs {bowlingTeam?.name}
                         </p>
                     </div>
-                    <div className="bg-amber-500 text-white px-4 py-2 rounded-full font-black text-xs uppercase tracking-widest">
+                    <div className="bg-amber-500 text-white px-4 py-2 rounded-full font-black text-sm uppercase tracking-widest">
                         {battingTeam?.shortName} Batting First
                     </div>
                 </div>
@@ -62,7 +62,7 @@ const SuperOverSetupModal = ({ isOpen, onStart, selectedMatch, battingTeam, bowl
                     <div className="space-y-6">
                         <div className="flex justify-between items-end">
                             <h3 className="text-sm font-black text-slate-400 uppercase tracking-widest">Select 3 Batsmen ({battingTeam?.shortName})</h3>
-                            <span className="text-xs font-bold text-indigo-500">{selectedBatsmen.length}/3 Selected</span>
+                            <span className="text-sm font-bold text-indigo-500">{selectedBatsmen.length}/3 Selected</span>
                         </div>
                         <div className="grid grid-cols-1 gap-2 max-h-[400px] overflow-y-auto pr-2 custom-scrollbar">
                             {battingXI.map(player => (
@@ -77,7 +77,7 @@ const SuperOverSetupModal = ({ isOpen, onStart, selectedMatch, battingTeam, bowl
                                 >
                                     <span className="font-bold">{player.name}</span>
                                     {selectedBatsmen.includes(player._id) && (
-                                        <div className="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center text-[10px]">
+                                        <div className="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center text-sm">
                                             {selectedBatsmen.indexOf(player._id) + 1}
                                         </div>
                                     )}
@@ -107,7 +107,7 @@ const SuperOverSetupModal = ({ isOpen, onStart, selectedMatch, battingTeam, bowl
                                     >
                                         <div className="flex flex-col items-start">
                                             <span className="font-bold">{player.name}</span>
-                                            {isDisabled && <span className="text-[10px] uppercase font-black text-red-500/60 mt-0.5">Cannot bowl consecutive SO</span>}
+                                            {isDisabled && <span className="text-sm uppercase font-black text-red-500/60 mt-0.5">Cannot bowl consecutive SO</span>}
                                         </div>
                                         {selectedBowler === player._id && (
                                             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">

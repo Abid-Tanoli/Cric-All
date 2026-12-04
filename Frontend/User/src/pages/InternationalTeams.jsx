@@ -49,7 +49,7 @@ export default function InternationalTeams() {
             <div className="text-5xl mb-4"><Icon name="warning" /></div>
             <p className="text-lg font-black text-red-500 mb-2">Failed to load teams</p>
             <p className="text-cric-muted text-sm mb-4">{error}</p>
-            <button onClick={fetchTeams} className="px-6 py-3 bg-blue-600 text-white rounded-xl font-black text-xs uppercase tracking-widest hover:bg-blue-700 transition-all">
+            <button onClick={fetchTeams} className="px-6 py-3 bg-blue-600 text-white rounded-xl font-black text-sm uppercase tracking-widest hover:bg-blue-700 transition-all">
               Try Again
             </button>
           </div>
@@ -76,7 +76,7 @@ export default function InternationalTeams() {
                     </div>
                     <div>
                       <h3 className="text-lg font-black text-cric-text dark:text-white uppercase tracking-tighter">{team.name}</h3>
-                      <span className="text-[9px] font-black text-cric-accent bg-cric-bg dark:bg-blue-900/30 px-2 py-0.5 rounded-full uppercase">International</span>
+                      <span className="text-sm font-black text-cric-accent bg-cric-bg dark:bg-blue-900/30 px-2 py-0.5 rounded-full uppercase">International</span>
                     </div>
                   </div>
 
@@ -85,7 +85,7 @@ export default function InternationalTeams() {
                     <span className="font-bold">{team.players?.length || 0}</span>
                   </div>
 
-                  <Link to={`/players?team=${team._id}`} className="block mt-4 py-3 bg-cric-bg dark:bg-slate-700 group-hover:bg-blue-600 group-hover:text-white text-cric-text dark:text-white text-center rounded-xl font-black text-[10px] uppercase tracking-widest transition-all">
+                  <Link to={`/players?team=${team._id}`} className="block mt-4 py-3 bg-cric-bg dark:bg-slate-700 group-hover:bg-blue-600 group-hover:text-white text-cric-text dark:text-white text-center rounded-xl font-black text-sm uppercase tracking-widest transition-all">
                     View Squad →
                   </Link>
                 </div>

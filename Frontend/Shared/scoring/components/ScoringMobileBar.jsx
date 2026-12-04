@@ -24,9 +24,10 @@ export default React.memo(function ScoringMobileBar({ view = "score", onViewChan
   }, [isDark]);
 
   return (
-    <div className="sticky top-0 z-50 mb-3 border-b border-cric-border bg-cric-card shadow-md">
-      <div className="flex items-center justify-between gap-2 px-2 pt-2">
-        <p className="px-1 text-[9px] font-black uppercase tracking-[0.35em] text-cric-muted">
+    // Sideways phone: one row (title, theme, views) so the short screen keeps room for the pad.
+    <div className="sticky top-0 z-50 mb-3 border-b border-cric-border bg-cric-card shadow-md phone-landscape:mb-2 phone-landscape:flex phone-landscape:items-center">
+      <div className="flex items-center justify-between gap-2 px-2 pt-2 phone-landscape:shrink-0 phone-landscape:pt-0">
+        <p className="px-1 text-sm font-black uppercase tracking-[0.35em] text-cric-muted">
           Scoring
         </p>
         <button
@@ -47,14 +48,14 @@ export default React.memo(function ScoringMobileBar({ view = "score", onViewChan
           )}
         </button>
       </div>
-      <div className="grid grid-cols-3 gap-1 border-t border-cric-border p-1.5">
+      <div className="grid grid-cols-3 gap-1 border-t border-cric-border p-1.5 phone-landscape:flex-1 phone-landscape:border-t-0">
         {VIEWS.map((item) => (
           <button
             key={item.id}
             type="button"
             onClick={() => onViewChange?.(item.id)}
             aria-pressed={view === item.id}
-            className={`score-touch-btn rounded-lg py-2.5 text-[10px] font-black uppercase tracking-wider transition-all ${
+            className={`score-touch-btn rounded-lg py-2.5 text-sm font-black uppercase tracking-wider transition-all ${
               view === item.id
                 ? "bg-cric-accent text-cric-on-accent shadow-sm"
                 : "text-cric-muted hover:bg-cric-bg hover:text-cric-text"

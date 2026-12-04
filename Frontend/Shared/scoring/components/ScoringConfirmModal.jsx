@@ -13,10 +13,10 @@ export default function ScoringConfirmModal({ open, title, message, confirmLabel
           <p className="text-sm leading-relaxed text-cric-muted">{message}</p>
         </div>
         <div className="flex gap-3 px-6 pb-6">
-          <button type="button" onClick={onCancel} className="min-h-11 flex-1 rounded-xl bg-black/5 py-3 text-xs font-black uppercase tracking-widest text-cric-muted">
+          <button type="button" onClick={onCancel} className="min-h-11 flex-1 rounded-xl bg-black/5 py-3 text-sm font-black uppercase tracking-widest text-cric-muted">
             {cancelLabel || "Cancel"}
           </button>
-          <button type="button" onClick={onConfirm} className={`min-h-11 flex-1 rounded-xl py-3 text-xs font-black uppercase tracking-widest ${buttonClass}`}>
+          <button type="button" onClick={onConfirm} className={`min-h-11 flex-1 rounded-xl py-3 text-sm font-black uppercase tracking-widest ${buttonClass}`}>
             {confirmLabel || "Confirm"}
           </button>
         </div>

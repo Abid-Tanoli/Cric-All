@@ -17,7 +17,7 @@ function PlayerCell({ row }) {
       ) : (
         <span className="font-bold text-cric-text">{row.name}</span>
       )}
-      <div className="text-[10px] text-cric-muted">
+      <div className="text-sm text-cric-muted">
         {row.team}
         {teams.length > 1 && (
           <span className="ml-1 font-black uppercase text-cric-accent" title={`Most recent match team; also played for ${others.join(", ")}`}>
@@ -26,7 +26,7 @@ function PlayerCell({ row }) {
         )}
       </div>
       {others.length > 0 && (
-        <div className="text-[9px] text-cric-muted/80">Also: {others.join(", ")}</div>
+        <div className="text-sm text-cric-muted/80">Also: {others.join(", ")}</div>
       )}
     </td>
   );
@@ -42,7 +42,7 @@ function Section({ title, icon, color, columns, rows, render, empty }) {
       </div>
       <div className="overflow-x-auto">
         <table className="w-full text-sm text-left">
-          <thead className="bg-cric-bg text-cric-muted uppercase text-[11px] font-bold">
+          <thead className="bg-cric-bg text-cric-muted uppercase text-sm font-bold">
             <tr>
               <th className="px-4 py-3">#</th>
               <th className="px-4 py-3">Player</th>
@@ -234,11 +234,11 @@ export default function StatsTab({ stats = {} }) {
             <h3 className="text-xl font-black uppercase tracking-tight flex items-center gap-2">
               <span className="text-2xl"><Icon name="trophy" /></span> Team Stats
             </h3>
-            <p className="text-xs text-white/60 mt-1">Completed matches only</p>
+            <p className="text-sm text-white/60 mt-1">Completed matches only</p>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-sm text-left">
-              <thead className="bg-cric-bg text-cric-muted uppercase text-[11px] font-bold">
+              <thead className="bg-cric-bg text-cric-muted uppercase text-sm font-bold">
                 <tr>
                   <th className="px-4 py-3">Team</th>
                   <th className="px-2 py-3 text-center">M</th>

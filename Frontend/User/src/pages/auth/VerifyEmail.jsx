@@ -33,7 +33,7 @@ export default function VerifyEmail() {
             >
               Back to site
             </Link>
-            <p className="text-center text-[11px] text-cric-muted">
+            <p className="text-center text-sm text-cric-muted">
               Phone/SMS verification is not available yet — your phone number is shown as not verified.
             </p>
           </div>

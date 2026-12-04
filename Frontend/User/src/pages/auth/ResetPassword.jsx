@@ -46,7 +46,7 @@ export default function ResetPassword() {
 
           <form onSubmit={onSubmit} className="space-y-5">
             <div>
-              <label className="block text-xs font-bold uppercase text-cric-muted mb-2">New Password</label>
+              <label className="block text-sm font-bold uppercase text-cric-muted mb-2">New Password</label>
               <div className="relative">
                 <input
                   type={show ? "text" : "password"}
@@ -69,7 +69,7 @@ export default function ResetPassword() {
             </div>
 
             <div>
-              <label className="block text-xs font-bold uppercase text-cric-muted mb-2">Confirm New Password</label>
+              <label className="block text-sm font-bold uppercase text-cric-muted mb-2">Confirm New Password</label>
               <input
                 type="password"
                 required
@@ -81,7 +81,7 @@ export default function ResetPassword() {
               />
             </div>
 
-            <p className="text-xs text-cric-muted">Use at least 8 characters including a letter and a number.</p>
+            <p className="text-sm text-cric-muted">Use at least 8 characters including a letter and a number.</p>
 
             <button
               type="submit"

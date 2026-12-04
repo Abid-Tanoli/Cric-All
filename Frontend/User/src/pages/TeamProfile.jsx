@@ -115,7 +115,7 @@ export default function TeamProfile() {
       <div className="min-h-screen bg-cric-bg flex items-center justify-center">
         <div className="text-center">
           <div className="w-12 h-12 border-4 border-cric-accent border-t-transparent rounded-full animate-spin mx-auto mb-4" />
-          <p className="text-cric-muted font-black uppercase tracking-widest text-xs">Loading Team...</p>
+          <p className="text-cric-muted font-black uppercase tracking-widest text-sm">Loading Team...</p>
         </div>
       </div>
     );
@@ -171,7 +171,7 @@ export default function TeamProfile() {
         {form.split('').map((ch, i) => (
           <span
             key={i}
-            className={`w-8 h-8 rounded-full text-xs font-bold flex items-center justify-center ${
+            className={`w-8 h-8 rounded-full text-sm font-bold flex items-center justify-center ${
               ch === 'W' ? 'bg-green-500 text-white' :
               ch === 'L' ? 'bg-red-500 text-white' :
               ch === 'D' ? 'bg-blue-500 text-white' :
@@ -192,7 +192,10 @@ export default function TeamProfile() {
   return (
     <div className="min-h-screen bg-cric-bg text-cric-text font-sans">
 
-      <div className="bg-cric-accent text-cric-on-accent py-12 relative overflow-hidden" style={{backgroundColor: primaryColor}}>
+      {/* The hero is always the team colour (dark navy by default), in light and
+          dark theme alike, so its text is white like the chips and links in it.
+          on-accent turns dark in dark mode and hid the team name. */}
+      <div className="bg-cric-accent text-white py-12 relative overflow-hidden" style={{backgroundColor: primaryColor}}>
         <div className="absolute top-0 right-0 w-96 h-96 bg-white/5 rounded-full -mr-48 -mt-48 blur-3xl" />
         <div className="page-container relative">
           <div className="flex items-center justify-between gap-2 mb-4">
@@ -204,7 +207,7 @@ export default function TeamProfile() {
 
           {/* Organization Chain */}
           {orgChain.length > 0 && (
-            <div className="flex items-center gap-1.5 text-[10px] font-bold text-blue-200/70 uppercase tracking-wider mb-3 flex-wrap">
+            <div className="flex items-center gap-1.5 text-sm font-bold text-blue-200/70 uppercase tracking-wider mb-3 flex-wrap">
               {orgChain.map((org, idx) => (
                 <React.Fragment key={org._id}>
                   {idx > 0 && <span className="text-blue-300/40">→</span>}
@@ -281,23 +284,23 @@ export default function TeamProfile() {
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 sm:gap-4">
           <Card className="items-center gap-0 p-4 text-center sm:p-4">
             <div className="text-2xl font-black text-cric-accent tabular-nums leading-tight">{players.length}</div>
-            <div className="text-xs font-bold text-ui-muted uppercase tracking-wide">Players</div>
+            <div className="text-sm font-bold text-ui-muted uppercase tracking-wide">Players</div>
           </Card>
           <Card className="items-center gap-0 p-4 text-center sm:p-4">
             <div className="text-2xl font-black text-green-600 tabular-nums leading-tight">{ranking?.matchesPlayed || 0}</div>
-            <div className="text-xs font-bold text-ui-muted uppercase tracking-wide">Played</div>
+            <div className="text-sm font-bold text-ui-muted uppercase tracking-wide">Played</div>
           </Card>
           <Card className="items-center gap-0 p-4 text-center sm:p-4">
             <div className="text-2xl font-black text-cric-accent tabular-nums leading-tight">{ranking?.matchesWon || 0}</div>
-            <div className="text-xs font-bold text-ui-muted uppercase tracking-wide">Won</div>
+            <div className="text-sm font-bold text-ui-muted uppercase tracking-wide">Won</div>
           </Card>
           <Card className="items-center gap-0 p-4 text-center sm:p-4">
             <div className="text-2xl font-black text-amber-600 tabular-nums leading-tight">{ranking?.points || 0}</div>
-            <div className="text-xs font-bold text-ui-muted uppercase tracking-wide">Points</div>
+            <div className="text-sm font-bold text-ui-muted uppercase tracking-wide">Points</div>
           </Card>
           <Card className="col-span-2 items-center gap-0 p-4 text-center sm:col-span-1 sm:p-4">
             <div className="text-2xl font-black text-purple-600 tabular-nums leading-tight">{ranking?.netRunRate?.toFixed(2) || '0.00'}</div>
-            <div className="text-xs font-bold text-ui-muted uppercase tracking-wide">NRR</div>
+            <div className="text-sm font-bold text-ui-muted uppercase tracking-wide">NRR</div>
           </Card>
         </div>
       </div>
@@ -441,7 +444,7 @@ export default function TeamProfile() {
                           >
                             {performer.name || 'Player'}
                           </Link>
-                          <p className="text-[11px] font-semibold text-cric-muted">
+                          <p className="text-sm font-semibold text-cric-muted">
                             {performer.runs} runs • {performer.wickets} wkts • {performer.matches} mat
                           </p>
                         </div>
@@ -460,7 +463,7 @@ export default function TeamProfile() {
                 <div className="flex flex-wrap items-center gap-2 text-sm">
                   {orgChain.map((org, idx) => (
                     <React.Fragment key={org._id}>
-                      <div className="bg-cric-bg rounded-lg px-3 py-1.5 font-bold text-cric-text text-xs">
+                      <div className="bg-cric-bg rounded-lg px-3 py-1.5 font-bold text-cric-text text-sm">
                         {org.slug && org.isPublic !== false ? (
                           <Link to={`/club/${org.slug}`} className="hover:text-cric-accent hover:underline">
                             {org.name}
@@ -488,7 +491,7 @@ export default function TeamProfile() {
                     <div className="flex items-center gap-3">
                       <span aria-hidden="true" className="w-8 h-8 shrink-0 rounded-lg bg-ui-bg flex items-center justify-center text-cric-accent"><Icon name="phone" /></span>
                       <div>
-                        <p className="text-[10px] font-bold text-cric-muted uppercase">Phone</p>
+                        <p className="text-sm font-bold text-cric-muted uppercase">Phone</p>
                         <p className="font-semibold text-cric-text">{team.contactPhone || team.phone}</p>
                       </div>
                     </div>
@@ -497,7 +500,7 @@ export default function TeamProfile() {
                     <div className="flex items-center gap-3">
                       <span aria-hidden="true" className="w-8 h-8 shrink-0 rounded-lg bg-ui-bg flex items-center justify-center text-cric-accent"><Icon name="mail" /></span>
                       <div>
-                        <p className="text-[10px] font-bold text-cric-muted uppercase">Email</p>
+                        <p className="text-sm font-bold text-cric-muted uppercase">Email</p>
                         <p className="font-semibold text-cric-text">{team.contactEmail || team.email}</p>
                       </div>
                     </div>
@@ -506,7 +509,7 @@ export default function TeamProfile() {
                     <div className="flex items-center gap-3">
                       <span aria-hidden="true" className="w-8 h-8 shrink-0 rounded-lg bg-ui-bg flex items-center justify-center text-cric-accent"><Icon name="globe" /></span>
                       <div>
-                        <p className="text-[10px] font-bold text-cric-muted uppercase">Website</p>
+                        <p className="text-sm font-bold text-cric-muted uppercase">Website</p>
                         <a href={team.website} target="_blank" rel="noopener noreferrer" className="font-semibold text-cric-accent hover:underline">{team.website}</a>
                       </div>
                     </div>
@@ -525,11 +528,11 @@ export default function TeamProfile() {
                   {team.primaryColor && (
                     <div className="flex items-center gap-3">
                       <span className="w-8 h-8 rounded-lg flex items-center justify-center" style={{backgroundColor: primaryColor}}>
-                        <span className="text-white text-xs font-black">C</span>
+                        <span className="text-white text-sm font-black">C</span>
                       </span>
                       <div>
-                        <p className="text-[10px] font-bold text-cric-muted uppercase">Primary Color</p>
-                        <p className="font-semibold text-cric-text text-xs font-mono">{primaryColor}</p>
+                        <p className="text-sm font-bold text-cric-muted uppercase">Primary Color</p>
+                        <p className="font-semibold text-cric-text text-sm font-mono">{primaryColor}</p>
                       </div>
                     </div>
                   )}
@@ -545,19 +548,19 @@ export default function TeamProfile() {
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   {team.adminRef && (
                     <div className="bg-purple-50 rounded-xl p-4 border border-purple-200">
-                      <p className="text-[10px] font-black text-purple-500 uppercase tracking-wider mb-1"><Icon name="shield" /> Admin</p>
+                      <p className="text-sm font-black text-purple-500 uppercase tracking-wider mb-1"><Icon name="shield" /> Admin</p>
                       <p className="font-bold text-cric-text">{typeof team.adminRef === 'object' ? team.adminRef.name || team.adminRef.email : team.adminRef}</p>
                     </div>
                   )}
                   {team.scorerRef && (
                     <div className="bg-green-50 rounded-xl p-4 border border-green-200">
-                      <p className="text-[10px] font-black text-green-500 uppercase tracking-wider mb-1"><Icon name="chart" /> Scorer</p>
+                      <p className="text-sm font-black text-green-500 uppercase tracking-wider mb-1"><Icon name="chart" /> Scorer</p>
                       <p className="font-bold text-cric-text">{typeof team.scorerRef === 'object' ? team.scorerRef.name || team.scorerRef.email : team.scorerRef}</p>
                     </div>
                   )}
                   {team.commentatorRef && (
                     <div className="bg-amber-50 rounded-xl p-4 border border-amber-200">
-                      <p className="text-[10px] font-black text-amber-500 uppercase tracking-wider mb-1"><Icon name="mic" /> Commentator</p>
+                      <p className="text-sm font-black text-amber-500 uppercase tracking-wider mb-1"><Icon name="mic" /> Commentator</p>
                       <p className="font-bold text-cric-text">{typeof team.commentatorRef === 'object' ? team.commentatorRef.name || team.commentatorRef.email : team.commentatorRef}</p>
                     </div>
                   )}
@@ -595,7 +598,7 @@ export default function TeamProfile() {
                   {team.media.map((m, i) => m.url ? (
                     <a key={i} href={m.url} target="_blank" rel="noopener noreferrer" className="group relative rounded-lg overflow-hidden border border-cric-border">
                       <img src={m.url} alt={m.caption || 'photo'} className="w-full h-32 object-cover group-hover:scale-105 transition-transform" />
-                      {m.caption && <span className="absolute bottom-0 inset-x-0 bg-black/60 text-white text-[10px] font-bold px-2 py-1 truncate">{m.caption}</span>}
+                      {m.caption && <span className="absolute bottom-0 inset-x-0 bg-black/60 text-white text-sm font-bold px-2 py-1 truncate">{m.caption}</span>}
                     </a>
                   ) : null)}
                 </div>
@@ -612,7 +615,7 @@ export default function TeamProfile() {
                       <span className="w-10 h-10 rounded-full bg-cric-accent text-cric-on-accent flex items-center justify-center text-sm flex-shrink-0"><Icon name="play" /></span>
                       <div className="min-w-0">
                         <p className="font-bold text-cric-text text-sm truncate">{v.title || 'Watch Video'}</p>
-                        <p className="text-xs text-cric-muted truncate">{v.url}</p>
+                        <p className="text-sm text-cric-muted truncate">{v.url}</p>
                       </div>
                     </a>
                   ) : null)}
@@ -673,14 +676,14 @@ export default function TeamProfile() {
                             <h3 className="font-bold text-cric-accent group-hover:text-cric-accent transition-colors truncate">{player.name}</h3>
                             {player.jerseyNumber != null && (
                               <span
-                                className="shrink-0 rounded-md bg-cric-accent/10 px-1.5 py-0.5 text-[10px] font-black text-cric-accent"
+                                className="shrink-0 rounded-md bg-cric-accent/10 px-1.5 py-0.5 text-sm font-black text-cric-accent"
                                 title="Jersey number"
                               >
                                 #{player.jerseyNumber}
                               </span>
                             )}
                           </div>
-                          <span className={`mt-1 inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold ${getRoleColor(player.playingRole)}`}>
+                          <span className={`mt-1 inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-sm font-bold ${getRoleColor(player.playingRole)}`}>
                             <span>{player.playingRole || player.role || 'Player'}</span>
                             <BattingPositionBadge value={player.battingPosition} />
                           </span>
@@ -689,15 +692,15 @@ export default function TeamProfile() {
                       <div className="grid grid-cols-3 gap-2 text-center">
                         <div>
                           <p className="text-lg font-black text-cric-text">{player.stats?.runs || 0}</p>
-                          <p className="text-[8px] font-bold text-cric-muted uppercase tracking-wider">Runs</p>
+                          <p className="text-sm font-bold text-cric-muted uppercase tracking-wider">Runs</p>
                         </div>
                         <div>
                           <p className="text-lg font-black text-cric-text">{player.stats?.wickets || 0}</p>
-                          <p className="text-[8px] font-bold text-cric-muted uppercase tracking-wider">Wkts</p>
+                          <p className="text-sm font-bold text-cric-muted uppercase tracking-wider">Wkts</p>
                         </div>
                         <div>
                           <p className="text-lg font-black text-cric-text">{player.stats?.matches || 0}</p>
-                          <p className="text-[8px] font-bold text-cric-muted uppercase tracking-wider">Mat</p>
+                          <p className="text-sm font-bold text-cric-muted uppercase tracking-wider">Mat</p>
                         </div>
                       </div>
                     </Link>
@@ -729,27 +732,27 @@ export default function TeamProfile() {
                 <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
                   <div className="bg-cric-bg rounded-xl p-4 text-center">
                     <div className="text-3xl font-black text-cric-accent tabular-nums leading-tight">{ranking.matchesPlayed || 0}</div>
-                    <div className="text-xs font-bold text-ui-muted uppercase tracking-wide">Played</div>
+                    <div className="text-sm font-bold text-ui-muted uppercase tracking-wide">Played</div>
                   </div>
                   <div className="bg-green-50 rounded-xl p-4 text-center">
                     <div className="text-3xl font-black text-green-600 tabular-nums leading-tight">{ranking.matchesWon || 0}</div>
-                    <div className="text-xs font-bold text-ui-muted uppercase tracking-wide">Won</div>
+                    <div className="text-sm font-bold text-ui-muted uppercase tracking-wide">Won</div>
                   </div>
                   <div className="bg-red-50 rounded-xl p-4 text-center">
                     <div className="text-3xl font-black text-red-600 tabular-nums leading-tight">{ranking.matchesLost || 0}</div>
-                    <div className="text-xs font-bold text-ui-muted uppercase tracking-wide">Lost</div>
+                    <div className="text-sm font-bold text-ui-muted uppercase tracking-wide">Lost</div>
                   </div>
                   <div className="bg-amber-50 rounded-xl p-4 text-center">
                     <div className="text-3xl font-black text-amber-600 tabular-nums leading-tight">{ranking.points || 0}</div>
-                    <div className="text-xs font-bold text-ui-muted uppercase tracking-wide">Points</div>
+                    <div className="text-sm font-bold text-ui-muted uppercase tracking-wide">Points</div>
                   </div>
                   <div className="bg-purple-50 rounded-xl p-4 text-center">
                     <div className="text-3xl font-black text-purple-600 tabular-nums leading-tight">{ranking.overallRank ? `#${ranking.overallRank}` : '-'}</div>
-                    <div className="text-xs font-bold text-ui-muted uppercase tracking-wide">Overall Rank</div>
+                    <div className="text-sm font-bold text-ui-muted uppercase tracking-wide">Overall Rank</div>
                   </div>
                   <div className="bg-indigo-50 rounded-xl p-4 text-center">
                     <div className="text-3xl font-black text-indigo-600 tabular-nums leading-tight">{ranking.categoryRank ? `#${ranking.categoryRank}` : '-'}</div>
-                    <div className="text-xs font-bold text-ui-muted uppercase tracking-wide">Category Rank</div>
+                    <div className="text-sm font-bold text-ui-muted uppercase tracking-wide">Category Rank</div>
                   </div>
                 </div>
                 {ranking.form && (
@@ -797,7 +800,7 @@ export default function TeamProfile() {
                   >
                     <p className="font-bold text-cric-accent text-lg">{branch.name}</p>
                     <p className="text-sm text-cric-muted">{branch.branchName}{branch.city ? `, ${branch.city}` : ''}</p>
-                    <p className="text-xs text-cric-muted mt-2">{branch.players?.length || 0} players</p>
+                    <p className="text-sm text-cric-muted mt-2">{branch.players?.length || 0} players</p>
                   </Link>
                 ))}
               </div>
@@ -827,7 +830,7 @@ const socialButtons = (team) => {
     ['whatsapp', 'WhatsApp', '#25D366', 'wa', sl('whatsapp', '')],
   ].filter(([,,, , url]) => url);
   if (links.length === 0) {
-    return <p className="text-cric-muted text-xs">No social links available</p>;
+    return <p className="text-cric-muted text-sm">No social links available</p>;
   }
   return (
     <div className="flex flex-wrap gap-2 mt-2">

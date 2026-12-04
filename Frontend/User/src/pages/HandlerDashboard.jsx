@@ -97,14 +97,14 @@ export default function HandlerDashboard() {
         <div className="bg-cric-card rounded-2xl border border-cric-border p-6 shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <p className="text-[10px] font-black uppercase tracking-widest text-cric-muted">My Dashboard</p>
+              <p className="text-sm font-black uppercase tracking-widest text-cric-muted">My Dashboard</p>
               <h1 className="mt-1 text-2xl font-black uppercase tracking-tight">
                 {storedUser.accountType === "organization_admin" ? "Organization Admin" : "Cricket Handler"}
               </h1>
             </div>
             <button
               onClick={() => setShowForm(v => !v)}
-              className="rounded-lg bg-cric-accent px-6 py-3 text-xs font-black uppercase tracking-widest text-cric-on-accent shadow-sm transition hover:bg-orange-600"
+              className="rounded-lg bg-cric-accent px-6 py-3 text-sm font-black uppercase tracking-widest text-cric-on-accent shadow-sm transition hover:bg-orange-600"
             >
               {showForm ? "Cancel Request" : "+ Request Team / Tournament"}
             </button>
@@ -123,14 +123,14 @@ export default function HandlerDashboard() {
 
             <div className="grid gap-4 md:grid-cols-2">
               <div>
-                <label className="block text-[10px] font-black uppercase tracking-widest text-cric-muted mb-2">Request Type</label>
+                <label className="block text-sm font-black uppercase tracking-widest text-cric-muted mb-2">Request Type</label>
                 <div className="grid grid-cols-2 gap-2">
                   {["team", "tournament"].map(t => (
                     <button
                       key={t}
                       type="button"
                       onClick={() => setType(t)}
-                      className={`rounded-lg border px-4 py-2 text-xs font-black uppercase tracking-widest transition-all ${
+                      className={`rounded-lg border px-4 py-2 text-sm font-black uppercase tracking-widest transition-all ${
                         type === t ? "border-cric-accent bg-cric-accent text-cric-on-accent" : "border-cric-border bg-cric-bg text-cric-muted hover:text-cric-text"
                       }`}
                     >
@@ -140,7 +140,7 @@ export default function HandlerDashboard() {
                 </div>
               </div>
               <div>
-                <label className="block text-[10px] font-black uppercase tracking-widest text-cric-muted mb-2">Category</label>
+                <label className="block text-sm font-black uppercase tracking-widest text-cric-muted mb-2">Category</label>
                 <select
                   value={category}
                   onChange={e => setCategory(e.target.value)}
@@ -153,7 +153,7 @@ export default function HandlerDashboard() {
 
             <div className="grid gap-4 md:grid-cols-2">
               <div>
-                <label className="block text-[10px] font-black uppercase tracking-widest text-cric-muted mb-2">{typeLabel(type)} Name *</label>
+                <label className="block text-sm font-black uppercase tracking-widest text-cric-muted mb-2">{typeLabel(type)} Name *</label>
                 <input
                   value={name}
                   onChange={e => setName(e.target.value)}
@@ -162,7 +162,7 @@ export default function HandlerDashboard() {
                 />
               </div>
               <div>
-                <label className="block text-[10px] font-black uppercase tracking-widest text-cric-muted mb-2">Short Name (optional)</label>
+                <label className="block text-sm font-black uppercase tracking-widest text-cric-muted mb-2">Short Name (optional)</label>
                 <input
                   value={shortName}
                   onChange={e => setShortName(e.target.value)}
@@ -174,7 +174,7 @@ export default function HandlerDashboard() {
 
             <div className="grid gap-4 md:grid-cols-2">
               <div>
-                <label className="block text-[10px] font-black uppercase tracking-widest text-cric-muted mb-2">Organization / Institution / Club</label>
+                <label className="block text-sm font-black uppercase tracking-widest text-cric-muted mb-2">Organization / Institution / Club</label>
                 <input
                   value={organization}
                   onChange={e => setOrganization(e.target.value)}
@@ -185,7 +185,7 @@ export default function HandlerDashboard() {
               {type === "tournament" ? (
                 <div className="grid grid-cols-2 gap-2">
                   <div>
-                    <label className="block text-[10px] font-black uppercase tracking-widest text-cric-muted mb-2">Event Type</label>
+                    <label className="block text-sm font-black uppercase tracking-widest text-cric-muted mb-2">Event Type</label>
                     <select
                       value={eventType}
                       onChange={e => setEventType(e.target.value)}
@@ -195,7 +195,7 @@ export default function HandlerDashboard() {
                     </select>
                   </div>
                   <div>
-                    <label className="block text-[10px] font-black uppercase tracking-widest text-cric-muted mb-2">Format</label>
+                    <label className="block text-sm font-black uppercase tracking-widest text-cric-muted mb-2">Format</label>
                     <select
                       value={format}
                       onChange={e => setFormat(e.target.value)}
@@ -209,7 +209,7 @@ export default function HandlerDashboard() {
             </div>
 
             <div>
-              <label className="block text-[10px] font-black uppercase tracking-widest text-cric-muted mb-2">Notes for the admin team</label>
+              <label className="block text-sm font-black uppercase tracking-widest text-cric-muted mb-2">Notes for the admin team</label>
               <textarea
                 value={description}
                 onChange={e => setDescription(e.target.value)}
@@ -220,13 +220,13 @@ export default function HandlerDashboard() {
             </div>
 
             <div className="flex items-center justify-between gap-3">
-              <p className="text-xs font-semibold text-cric-muted">
+              <p className="text-sm font-semibold text-cric-muted">
                 Submitting a request doesn't create anything live — an admin approves it first.
               </p>
               <button
                 type="submit"
                 disabled={submitting || !name.trim()}
-                className="rounded-lg bg-cric-accent px-6 py-3 text-xs font-black uppercase tracking-widest text-cric-on-accent shadow-sm transition hover:bg-orange-600 disabled:opacity-60"
+                className="rounded-lg bg-cric-accent px-6 py-3 text-sm font-black uppercase tracking-widest text-cric-on-accent shadow-sm transition hover:bg-orange-600 disabled:opacity-60"
               >
                 {submitting ? "Submitting..." : "Submit Request"}
               </button>
@@ -242,7 +242,7 @@ export default function HandlerDashboard() {
           ) : resources.teams.length === 0 && resources.events.length === 0 ? (
             <div className="rounded-xl border border-dashed border-cric-border bg-cric-bg p-6 text-center">
               <p className="text-sm font-bold text-cric-text">Nothing linked to your account yet</p>
-              <p className="mt-1 text-xs font-semibold text-cric-muted">
+              <p className="mt-1 text-sm font-semibold text-cric-muted">
                 Once an admin approves your request, your teams and tournaments will show up here.
               </p>
             </div>
@@ -260,7 +260,7 @@ export default function HandlerDashboard() {
                     </div>
                     <div className="min-w-0">
                       <p className="truncate text-sm font-black text-cric-text">{team.name}</p>
-                      <p className="text-[10px] font-bold uppercase tracking-wider text-cric-muted">
+                      <p className="text-sm font-bold uppercase tracking-wider text-cric-muted">
                         Team · {team.category || "Other"}{team.isActive === false ? " · Inactive" : ""}
                       </p>
                     </div>
@@ -276,12 +276,12 @@ export default function HandlerDashboard() {
                   <div className="flex items-center justify-between gap-3">
                     <div className="min-w-0">
                       <p className="truncate text-sm font-black text-cric-text">{event.name}</p>
-                      <p className="text-[10px] font-bold uppercase tracking-wider text-cric-muted">
+                      <p className="text-sm font-bold uppercase tracking-wider text-cric-muted">
                         {event.eventType?.replace(/-/g, " ") || "Event"} · {event.format || "T20"} · {event.status || "upcoming"}
                       </p>
                     </div>
                     {event.startDate && (
-                      <span className="shrink-0 text-[10px] font-bold text-cric-muted">
+                      <span className="shrink-0 text-sm font-bold text-cric-muted">
                         {new Date(event.startDate).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" })}
                       </span>
                     )}
@@ -298,7 +298,7 @@ export default function HandlerDashboard() {
           {loading ? (
             <p className="text-sm font-semibold text-cric-muted">Loading...</p>
           ) : requests.length === 0 ? (
-            <p className="text-xs font-semibold text-cric-muted">No requests yet — use the button above to request a team or tournament.</p>
+            <p className="text-sm font-semibold text-cric-muted">No requests yet — use the button above to request a team or tournament.</p>
           ) : (
             <ul className="space-y-3">
               {requests.map(r => (
@@ -306,15 +306,15 @@ export default function HandlerDashboard() {
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
                       <p className="text-sm font-black text-cric-text">{r.details?.name}</p>
-                      <p className="text-[10px] font-bold uppercase tracking-wider text-cric-muted">
+                      <p className="text-sm font-bold uppercase tracking-wider text-cric-muted">
                         {typeLabel(r.type)} · submitted {new Date(r.createdAt).toLocaleDateString()}
                       </p>
                     </div>
-                    <span className={`rounded-full border px-3 py-1 text-[10px] font-black uppercase tracking-widest ${statusStyles[r.status] || statusStyles.pending}`}>
+                    <span className={`rounded-full border px-3 py-1 text-sm font-black uppercase tracking-widest ${statusStyles[r.status] || statusStyles.pending}`}>
                       {r.status}
                     </span>
                   </div>
-                  {r.adminNote && <p className="mt-2 text-xs font-semibold text-cric-muted">Note: {r.adminNote}</p>}
+                  {r.adminNote && <p className="mt-2 text-sm font-semibold text-cric-muted">Note: {r.adminNote}</p>}
                 </li>
               ))}
             </ul>

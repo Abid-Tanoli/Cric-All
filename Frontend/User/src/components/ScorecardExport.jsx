@@ -28,7 +28,7 @@ const ScorecardExport = ({ targetRef, filename }) => {
     <button
       onClick={handleDownload}
       disabled={exporting}
-      className="text-xs font-bold text-cric-muted hover:text-cric-accent px-2 py-1 rounded-lg border border-cric-border hover:border-cric-accent/50 transition disabled:opacity-50"
+      className="text-sm font-bold text-cric-muted hover:text-cric-accent px-2 py-1 rounded-lg border border-cric-border hover:border-cric-accent/50 transition disabled:opacity-50"
     >
       {exporting ? "Exporting..." : "Download Image"}
     </button>

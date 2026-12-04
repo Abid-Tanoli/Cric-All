@@ -61,7 +61,7 @@ export default function TeamEdit() {
       <div className="min-h-screen bg-gradient-to-b from-slate-100 to-slate-50 p-6 lg:p-10 flex items-center justify-center">
         <div className="text-center">
           <p className="text-red-600 font-bold text-xl mb-4">{error || 'Team not found'}</p>
-          <button onClick={() => navigate('/admin/teams')} className="bg-[#031d44] text-white font-black text-xs uppercase tracking-widest rounded-xl px-6 py-3">
+          <button onClick={() => navigate('/admin/teams')} className="bg-[#031d44] text-white font-black text-sm uppercase tracking-widest rounded-xl px-6 py-3">
             Back to Teams
           </button>
         </div>

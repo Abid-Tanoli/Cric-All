@@ -10,10 +10,10 @@ import { Icon } from "@shared/ui/icons";
 export default function RegistrationBranch({ onSelect, selectedKey = "", compact = false }) {
   return (
     <section aria-label="Choose what you are registering" className={compact ? "" : "rounded-2xl border border-cric-border bg-cric-card p-4"}>
-      <p className="text-[10px] font-black uppercase tracking-widest text-cric-muted">
+      <p className="text-sm font-black uppercase tracking-widest text-cric-muted">
         Choose what you are registering
       </p>
-      <p className="mt-1 text-xs font-semibold text-cric-muted" lang="ur" dir="rtl">
+      <p className="mt-1 text-sm font-semibold text-cric-muted" lang="ur" dir="rtl">
         آپ کیا رجسٹر کر رہے ہیں؟
       </p>
       <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
@@ -34,11 +34,11 @@ export default function RegistrationBranch({ onSelect, selectedKey = "", compact
             >
               <span className="text-2xl" aria-hidden="true"><Icon name={branch.icon} /></span>
               <span className="min-w-0">
-                <span className="block text-xs font-black uppercase leading-tight tracking-wide">{branch.label}</span>
-                <span className="mt-1 block text-[11px] font-bold text-cric-muted" lang="ur" dir="rtl">
+                <span className="block text-sm font-black uppercase leading-tight tracking-wide">{branch.label}</span>
+                <span className="mt-1 block text-sm font-bold text-cric-muted" lang="ur" dir="rtl">
                   {branch.labelUr}
                 </span>
-                <span className="mt-1 hidden text-[10px] font-semibold leading-snug text-cric-muted sm:block">
+                <span className="mt-1 hidden text-sm font-semibold leading-snug text-cric-muted sm:block">
                   {branch.description}
                 </span>
               </span>

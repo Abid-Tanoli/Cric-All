@@ -25,7 +25,7 @@ export default function TournamentChampionCard({ tournament, overview = {}, matc
     >
       <div className="flex items-center gap-2 text-amber-700 dark:text-amber-300">
         <span aria-hidden="true" className="text-xl leading-none"><Icon name="trophy" /></span>
-        <h2 className="text-[10px] font-black uppercase tracking-widest">Champions</h2>
+        <h2 className="text-sm font-black uppercase tracking-widest">Champions</h2>
       </div>
 
       <div className="mt-3 flex min-w-0 items-center gap-4">
@@ -55,7 +55,7 @@ export default function TournamentChampionCard({ tournament, overview = {}, matc
             <p className="block truncate text-xl font-black text-cric-text">{winner.name}</p>
           )}
           {runnerUp && (
-            <p className="mt-1 break-words text-xs font-semibold text-cric-muted">
+            <p className="mt-1 break-words text-sm font-semibold text-cric-muted">
               Runners-up: {runnerUp.name}
             </p>
           )}

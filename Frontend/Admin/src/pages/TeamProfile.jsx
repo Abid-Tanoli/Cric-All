@@ -61,7 +61,7 @@ const TeamProfile = () => {
                     <p className="text-red-600 font-bold text-xl mb-4">{error || 'Team not found'}</p>
                     <button
                         onClick={() => navigate(-1)}
-                        className="bg-[#031d44] hover:bg-slate-800 text-white font-black text-xs uppercase tracking-widest rounded-xl px-6 py-3"
+                        className="bg-[#031d44] hover:bg-slate-800 text-white font-black text-sm uppercase tracking-widest rounded-xl px-6 py-3"
                     >
                         Go Back
                     </button>
@@ -111,13 +111,13 @@ const TeamProfile = () => {
                             <div className="flex gap-2">
                                 <Link
                                     to={`/teams/${id}/edit`}
-                                    className="bg-[#031d44] hover:bg-slate-800 text-white font-black text-xs uppercase tracking-widest rounded-xl px-6 py-3"
+                                    className="bg-[#031d44] hover:bg-slate-800 text-white font-black text-sm uppercase tracking-widest rounded-xl px-6 py-3"
                                 >
                                     Edit
                                 </Link>
                                 <button
                                     onClick={() => setShowDeleteConfirm(true)}
-                                    className="bg-red-600 hover:bg-red-700 text-white font-black text-xs uppercase tracking-widest rounded-xl px-6 py-3"
+                                    className="bg-red-600 hover:bg-red-700 text-white font-black text-sm uppercase tracking-widest rounded-xl px-6 py-3"
                                 >
                                     Delete
                                 </button>
@@ -183,7 +183,7 @@ const TeamProfile = () => {
                                         </td>
                                         <td className="px-4 py-4">
                                             <span
-                                                className={`px-2 py-1 rounded-full text-xs font-bold ${getPlayerRoleColor(
+                                                className={`px-2 py-1 rounded-full text-sm font-bold ${getPlayerRoleColor(
                                                     player.role
                                                 )}`}
                                             >
@@ -195,7 +195,7 @@ const TeamProfile = () => {
                                         <td className="px-4 py-4 text-center">
                                             <Link
                                                 to={`/players/${player._id}`}
-                                                className="bg-[#031d44] hover:bg-slate-800 text-white font-black text-xs uppercase tracking-widest rounded-lg px-3 py-2"
+                                                className="bg-[#031d44] hover:bg-slate-800 text-white font-black text-sm uppercase tracking-widest rounded-lg px-3 py-2"
                                             >
                                                 View
                                             </Link>
@@ -219,13 +219,13 @@ const TeamProfile = () => {
                         <div className="flex gap-3">
                             <button
                                 onClick={handleDelete}
-                                className="bg-red-600 hover:bg-red-700 text-white font-black text-xs uppercase tracking-widest rounded-xl px-6 py-3 flex-1"
+                                className="bg-red-600 hover:bg-red-700 text-white font-black text-sm uppercase tracking-widest rounded-xl px-6 py-3 flex-1"
                             >
                                 Delete
                             </button>
                             <button
                                 onClick={() => setShowDeleteConfirm(false)}
-                                className="bg-slate-200 hover:bg-slate-300 text-[#031d44] font-black text-xs uppercase tracking-widest rounded-xl px-6 py-3 flex-1"
+                                className="bg-slate-200 hover:bg-slate-300 text-[#031d44] font-black text-sm uppercase tracking-widest rounded-xl px-6 py-3 flex-1"
                             >
                                 Cancel
                             </button>

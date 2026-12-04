@@ -151,7 +151,7 @@ const CommentaryFeed = ({ match, live = true }) => {
         {live && (
           <div className="flex items-center gap-2 mt-1">
             <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
-            <span className="text-xs text-cric-muted">Live Updates</span>
+            <span className="text-sm text-cric-muted">Live Updates</span>
           </div>
         )}
       </div>
@@ -168,12 +168,12 @@ const CommentaryFeed = ({ match, live = true }) => {
                     Over {over.overNumber + 1}
                   </span>
                   {over.balls[0]?.bowler && (
-                    <span className="text-xs font-bold bg-blue-600 text-white px-2 py-1 rounded">
+                    <span className="text-sm font-bold bg-blue-600 text-white px-2 py-1 rounded">
                       {over.balls[0].bowler.name || 'Bowler'}
                     </span>
                   )}
                 </div>
-                <div className="text-xs font-bold text-cric-muted dark:text-slate-300">
+                <div className="text-sm font-bold text-cric-muted dark:text-slate-300">
                   {over.summary || `${over.balls.reduce((sum, ball) => sum + (ball.runs || 0) + (ball.isWide || ball.isNoBall ? 1 : 0), 0)} runs, ${over.balls.filter(ball => ball.isWicket).length} wickets`}
                 </div>
               </div>
@@ -214,17 +214,17 @@ const CommentaryFeed = ({ match, live = true }) => {
                         </p>
                         <div className="flex gap-2 mt-1">
                           {ball.wicketCancelled && (
-                            <span className="inline-flex items-center px-2 py-0.5 rounded text-[9px] font-black bg-red-500/20 text-red-600 dark:text-red-400 uppercase tracking-wider">Wicket cancelled</span>
+                            <span className="inline-flex items-center px-2 py-0.5 rounded text-sm font-black bg-red-500/20 text-red-600 dark:text-red-400 uppercase tracking-wider">Wicket cancelled</span>
                           )}
                           {ball.freeHitNext && (
-                            <span className="inline-flex items-center px-2 py-0.5 rounded text-[9px] font-black bg-purple-500/20 text-purple-600 dark:text-purple-400 uppercase tracking-wider">Free Hit next</span>
+                            <span className="inline-flex items-center px-2 py-0.5 rounded text-sm font-black bg-purple-500/20 text-purple-600 dark:text-purple-400 uppercase tracking-wider">Free Hit next</span>
                           )}
                         </div>
                         {(ball.vividCommentary || ball.commentary) && (
                           <p className="text-sm text-cric-muted dark:text-slate-300 mt-1 leading-relaxed">
                             {ball.vividCommentary || ball.commentary}
                             {ball.isAi && (
-                              <span className="ml-2 inline-flex items-center px-1.5 py-0.5 rounded text-[8px] font-black bg-gradient-to-r from-purple-500/20 to-blue-500/20 text-purple-600 dark:text-purple-400 uppercase tracking-wider border border-purple-500/30">
+                              <span className="ml-2 inline-flex items-center px-1.5 py-0.5 rounded text-sm font-black bg-gradient-to-r from-purple-500/20 to-blue-500/20 text-purple-600 dark:text-purple-400 uppercase tracking-wider border border-purple-500/30">
                                 AI
                               </span>
                             )}
@@ -233,7 +233,7 @@ const CommentaryFeed = ({ match, live = true }) => {
                         {dataPoints.length > 0 && (
                           <div className="mt-2 flex flex-wrap gap-1.5">
                             {dataPoints.map(dp => (
-                              <span key={dp.label} className={`px-2 py-0.5 rounded text-[9px] font-bold border ${tagColors[dp.type] || "bg-cric-bg dark:bg-slate-700 text-cric-muted dark:text-slate-300"} uppercase tracking-wide`}>
+                              <span key={dp.label} className={`px-2 py-0.5 rounded text-sm font-bold border ${tagColors[dp.type] || "bg-cric-bg dark:bg-slate-700 text-cric-muted dark:text-slate-300"} uppercase tracking-wide`}>
                                 {dp.label}
                               </span>
                             ))}

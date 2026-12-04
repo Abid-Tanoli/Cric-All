@@ -200,25 +200,25 @@ const PlayingXISelection = ({ match, team, eventSquad, onClose, onSuccess }) => 
                 <div className="bg-blue-50 border-b border-blue-100 p-4">
                     <div className="grid grid-cols-4 gap-4 text-center">
                         <div>
-                            <p className="text-xs font-bold text-slate-500 uppercase">Selected</p>
+                            <p className="text-sm font-bold text-slate-500 uppercase">Selected</p>
                             <p className={`text-2xl font-black ${selectedXI.length === 11 ? 'text-green-600' : 'text-red-600'}`}>
                                 {selectedXI.length}/11
                             </p>
                         </div>
                         <div>
-                            <p className="text-xs font-bold text-slate-500 uppercase">Captain</p>
+                            <p className="text-sm font-bold text-slate-500 uppercase">Captain</p>
                             <p className={`text-lg font-bold ${captain ? 'text-green-600' : 'text-red-600'}`}>
                                 {captain ? '✓' : '✗'}
                             </p>
                         </div>
                         <div>
-                            <p className="text-xs font-bold text-slate-500 uppercase">V.Captain</p>
+                            <p className="text-sm font-bold text-slate-500 uppercase">V.Captain</p>
                             <p className={`text-lg font-bold ${viceCaptain ? 'text-green-600' : 'text-red-600'}`}>
                                 {viceCaptain ? '✓' : '✗'}
                             </p>
                         </div>
                         <div>
-                            <p className="text-xs font-bold text-slate-500 uppercase">WK</p>
+                            <p className="text-sm font-bold text-slate-500 uppercase">WK</p>
                             <p className={`text-lg font-bold ${wicketKeeper ? 'text-green-600' : 'text-red-600'}`}>
                                 {wicketKeeper ? '✓' : '✗'}
                             </p>
@@ -243,7 +243,7 @@ const PlayingXISelection = ({ match, team, eventSquad, onClose, onSuccess }) => 
                         <div className="text-center py-10">
                             <div className="inline-block animate-spin rounded-full h-8 w-8 border-4 border-blue-600 border-t-transparent"></div>
                             <p className="mt-3 text-sm text-slate-500">Loading squad players...</p>
-                            {sourceLabel && <p className="mt-1 text-xs text-blue-600 font-bold">Source: {sourceLabel}</p>}
+                            {sourceLabel && <p className="mt-1 text-sm text-blue-600 font-bold">Source: {sourceLabel}</p>}
                         </div>
                     ) : filteredPlayers.length === 0 && squadPlayers.length === 0 ? (
                         <div className="text-center py-10">
@@ -251,7 +251,7 @@ const PlayingXISelection = ({ match, team, eventSquad, onClose, onSuccess }) => 
                             <p className="text-sm text-slate-400 mb-3">
                                 Please set up the event squad first at the series level.
                             </p>
-                            <p className="text-xs text-slate-500">
+                            <p className="text-sm text-slate-500">
                                 Go to Admin → Manage Events → Click "{team?.name} Squad" button
                             </p>
                         </div>
@@ -285,16 +285,16 @@ const PlayingXISelection = ({ match, team, eventSquad, onClose, onSuccess }) => 
                                                     <div className="flex items-center gap-2">
                                                         <h3 className="font-bold text-slate-800">{player.name}</h3>
                                                         {isCaptain && (
-                                                            <span className="bg-blue-100 text-blue-700 text-[10px] font-black px-2 py-0.5 rounded uppercase">C</span>
+                                                            <span className="bg-blue-100 text-blue-700 text-sm font-black px-2 py-0.5 rounded uppercase">C</span>
                                                         )}
                                                         {isViceCaptain && (
-                                                            <span className="bg-purple-100 text-purple-700 text-[10px] font-black px-2 py-0.5 rounded uppercase">VC</span>
+                                                            <span className="bg-purple-100 text-purple-700 text-sm font-black px-2 py-0.5 rounded uppercase">VC</span>
                                                         )}
                                                         {isWK && (
-                                                            <span className="bg-orange-100 text-orange-700 text-[10px] font-black px-2 py-0.5 rounded uppercase">WK</span>
+                                                            <span className="bg-orange-100 text-orange-700 text-sm font-black px-2 py-0.5 rounded uppercase">WK</span>
                                                         )}
                                                     </div>
-                                                    <p className="flex flex-wrap items-center gap-1.5 text-xs text-slate-500">
+                                                    <p className="flex flex-wrap items-center gap-1.5 text-sm text-slate-500">
                                                         <span>{player.playingRole || player.role}</span>
                                                         <BattingPositionBadge value={player.battingPosition} />
                                                     </p>
@@ -304,19 +304,19 @@ const PlayingXISelection = ({ match, team, eventSquad, onClose, onSuccess }) => 
                                             <div className="flex gap-2">
                                                 <button
                                                     onClick={() => setCaptain(player._id)}
-                                                    className={`px-3 py-1 rounded text-xs font-black uppercase transition-all ${isCaptain ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-blue-100'}`}
+                                                    className={`px-3 py-1 rounded text-sm font-black uppercase transition-all ${isCaptain ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-blue-100'}`}
                                                 >
                                                     C
                                                 </button>
                                                 <button
                                                     onClick={() => setViceCaptain(player._id)}
-                                                    className={`px-3 py-1 rounded text-xs font-black uppercase transition-all ${isViceCaptain ? 'bg-purple-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-purple-100'}`}
+                                                    className={`px-3 py-1 rounded text-sm font-black uppercase transition-all ${isViceCaptain ? 'bg-purple-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-purple-100'}`}
                                                 >
                                                     VC
                                                 </button>
                                                 <button
                                                     onClick={() => setWicketKeeper(player._id)}
-                                                    className={`px-3 py-1 rounded text-xs font-black uppercase transition-all ${isWK ? 'bg-orange-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-orange-100'}`}
+                                                    className={`px-3 py-1 rounded text-sm font-black uppercase transition-all ${isWK ? 'bg-orange-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-orange-100'}`}
                                                 >
                                                     WK
                                                 </button>

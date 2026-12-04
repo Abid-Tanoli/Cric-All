@@ -70,7 +70,7 @@ const ToastNotifications = ({ events = [] }) => {
             <div>
               <p className="font-black text-sm uppercase">{toast.message || toast.type}</p>
               {toast.player && (
-                <p className="text-xs opacity-90">{toast.player}</p>
+                <p className="text-sm opacity-90">{toast.player}</p>
               )}
             </div>
           </div>

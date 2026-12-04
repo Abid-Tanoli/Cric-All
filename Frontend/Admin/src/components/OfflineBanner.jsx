@@ -22,7 +22,7 @@ export default function OfflineBanner({
   return (
     <div
       role="alert"
-      className="fixed top-0 left-0 right-0 z-[100] bg-red-600 text-white text-center text-xs sm:text-sm font-bold px-4 py-2 shadow-lg"
+      className="fixed top-0 left-0 right-0 z-[100] bg-red-600 text-white text-center text-sm sm:text-sm font-bold px-4 py-2 shadow-lg"
     >
       <Icon name="warning" /> {message}
     </div>

@@ -73,7 +73,7 @@ export default function MatchTabs({ matchId, match }) {
     <div className="bg-cric-bg min-h-screen">
       {/* Match Header - Premium Style */}
       <div className="bg-cric-accent text-cric-on-accent overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between text-[10px] font-bold uppercase tracking-widest text-blue-300/80">
+        <div className="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between text-sm font-bold uppercase tracking-widest text-blue-300/80">
           <div className="flex items-center gap-4">
             {match?.tournament ? (
               <Link to={`/series/${match.tournament._id || match.tournament}`} className="hover:text-white transition-colors underline">{match.tournament.name}</Link>
@@ -140,12 +140,12 @@ export default function MatchTabs({ matchId, match }) {
               {/* Toss Display */}
               {match?.tossWinner && (
                 <div className="bg-white/10 backdrop-blur-sm px-4 py-2 rounded-lg border border-white/20 mb-2">
-                  <p className="text-xs font-bold text-blue-200 uppercase tracking-widest">
+                  <p className="text-sm font-bold text-blue-200 uppercase tracking-widest">
                     Toss: {match.tossWinner.name} elected to {match.tossDecision === 'bat' ? 'bat' : 'bowl'} first
                   </p>
                 </div>
               )}
-              <span className={`px-4 py-1.5 rounded-full text-xs font-black tracking-widest ${match?.status === "live" ? "bg-red-600 text-white animate-pulse" : "bg-white/20 text-white"
+              <span className={`px-4 py-1.5 rounded-full text-sm font-black tracking-widest ${match?.status === "live" ? "bg-red-600 text-white animate-pulse" : "bg-white/20 text-white"
                 }`}>
                 {match?.status?.replace(/_/g, " ").toUpperCase()}
               </span>
@@ -167,7 +167,7 @@ export default function MatchTabs({ matchId, match }) {
                 <button
                   key={t.key}
                   onClick={() => onSelect(t.key)}
-                  className={`px-6 py-4 text-xs font-black uppercase tracking-widest transition-all relative shrink-0 ${isActive ? "text-white" : "text-blue-200/50 hover:text-white"
+                  className={`px-6 py-4 text-sm font-black uppercase tracking-widest transition-all relative shrink-0 ${isActive ? "text-white" : "text-blue-200/50 hover:text-white"
                     }`}
                 >
                   {t.label}
@@ -232,17 +232,17 @@ export default function MatchTabs({ matchId, match }) {
               <h3 className="text-lg font-black text-cric-accent mb-4 uppercase tracking-tight">Match Details</h3>
               <div className="space-y-4">
                 <div>
-                  <label className="text-[10px] font-black uppercase text-cric-muted block mb-1">Toss</label>
+                  <label className="text-sm font-black uppercase text-cric-muted block mb-1">Toss</label>
                   <p className="text-sm font-bold text-cric-text">
                     {match?.tossWinner ? "Winner: " + (match.tossWinner === team1?._id ? team1?.name : team2?.name) : "TBD"}
                   </p>
                 </div>
                 <div>
-                  <label className="text-[10px] font-black uppercase text-cric-muted block mb-1">Series</label>
+                  <label className="text-sm font-black uppercase text-cric-muted block mb-1">Series</label>
                   <p className="text-sm font-bold text-cric-accent">{match?.tournament?.name || "Independent Match"}</p>
                 </div>
                 <div>
-                  <label className="text-[10px] font-black uppercase text-cric-muted block mb-1">Season</label>
+                  <label className="text-sm font-black uppercase text-cric-muted block mb-1">Season</label>
                   <p className="text-sm font-bold text-cric-text">2024/25</p>
                 </div>
               </div>

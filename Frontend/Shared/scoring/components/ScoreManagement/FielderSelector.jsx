@@ -25,15 +25,15 @@ export default React.memo(function FielderSelector({ players, selectedPlayer, on
 
   return (
     <div className="space-y-4 p-5 rounded-3xl border border-cric-border bg-black/5 dark:bg-white/5">
-      <h4 className="text-[10px] font-black uppercase text-slate-500 tracking-[0.3em]">
+      <h4 className="text-sm font-black uppercase text-slate-500 tracking-[0.3em]">
         FIELDER SELECTION
       </h4>
-      <p className="text-[9px] text-cric-muted">
+      <p className="text-sm text-cric-muted">
         Select which fielder fielded the ball
       </p>
 
       <div className="space-y-2">
-        <label className="text-[9px] font-black uppercase text-slate-500 tracking-widest pl-2">
+        <label className="text-sm font-black uppercase text-slate-500 tracking-widest pl-2">
           Fielder
         </label>
         <select
@@ -49,7 +49,7 @@ export default React.memo(function FielderSelector({ players, selectedPlayer, on
       </div>
 
       <div className="space-y-2">
-        <label className="text-[9px] font-black uppercase text-slate-500 tracking-widest pl-2">
+        <label className="text-sm font-black uppercase text-slate-500 tracking-widest pl-2">
           Fielding Position
         </label>
         {loading ? (

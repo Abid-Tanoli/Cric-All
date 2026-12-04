@@ -97,7 +97,7 @@ export default function ManageAdmins() {
             <h2 className="text-lg font-bold text-slate-800">Admins</h2>
             <button
               onClick={fetchAdmins}
-              className="text-xs font-bold text-blue-600 hover:text-blue-800"
+              className="text-sm font-bold text-blue-600 hover:text-blue-800"
             >
               Refresh
             </button>
@@ -117,7 +117,7 @@ export default function ManageAdmins() {
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="text-left text-xs uppercase tracking-wider text-slate-400 border-b border-slate-200">
+                  <tr className="text-left text-sm uppercase tracking-wider text-slate-400 border-b border-slate-200">
                     <th className="py-3 pr-4 font-bold">Name</th>
                     <th className="py-3 pr-4 font-bold">Email</th>
                     <th className="py-3 pr-4 font-bold">Role</th>
@@ -133,7 +133,7 @@ export default function ManageAdmins() {
                         <td className="py-3 pr-4 font-bold text-slate-800">
                           {admin.name}
                           {isSelf && (
-                            <span className="ml-2 text-[10px] font-black uppercase text-blue-600 bg-blue-50 rounded px-1.5 py-0.5">
+                            <span className="ml-2 text-sm font-black uppercase text-blue-600 bg-blue-50 rounded px-1.5 py-0.5">
                               You
                             </span>
                           )}
@@ -141,7 +141,7 @@ export default function ManageAdmins() {
                         <td className="py-3 pr-4 text-slate-500">{admin.email}</td>
                         <td className="py-3 pr-4">
                           <span
-                            className={`text-[10px] font-black uppercase rounded px-2 py-0.5 ${
+                            className={`text-sm font-black uppercase rounded px-2 py-0.5 ${
                               admin.role === "superadmin"
                                 ? "bg-purple-100 text-purple-700"
                                 : "bg-slate-100 text-slate-600"
@@ -160,7 +160,7 @@ export default function ManageAdmins() {
                             onClick={() => handleRemoveAdmin(admin._id, admin.name)}
                             disabled={isSelf || removingId === admin._id}
                             title={isSelf ? "You cannot remove yourself" : "Remove admin"}
-                            className="px-3 py-1.5 bg-red-50 text-red-600 text-xs font-bold rounded-lg hover:bg-red-600 hover:text-white disabled:opacity-40 disabled:cursor-not-allowed transition-all"
+                            className="px-3 py-1.5 bg-red-50 text-red-600 text-sm font-bold rounded-lg hover:bg-red-600 hover:text-white disabled:opacity-40 disabled:cursor-not-allowed transition-all"
                           >
                             {removingId === admin._id ? "..." : "Remove"}
                           </button>
@@ -179,7 +179,7 @@ export default function ManageAdmins() {
           <h2 className="text-lg font-bold text-slate-800 mb-4">Add Admin</h2>
           <form onSubmit={handleAddAdmin} className="space-y-4">
             <div>
-              <label className="block text-xs font-bold text-slate-500 uppercase tracking-wide mb-1">
+              <label className="block text-sm font-bold text-slate-500 uppercase tracking-wide mb-1">
                 Name
               </label>
               <input
@@ -191,7 +191,7 @@ export default function ManageAdmins() {
               />
             </div>
             <div>
-              <label className="block text-xs font-bold text-slate-500 uppercase tracking-wide mb-1">
+              <label className="block text-sm font-bold text-slate-500 uppercase tracking-wide mb-1">
                 Email
               </label>
               <input
@@ -203,7 +203,7 @@ export default function ManageAdmins() {
               />
             </div>
             <div>
-              <label className="block text-xs font-bold text-slate-500 uppercase tracking-wide mb-1">
+              <label className="block text-sm font-bold text-slate-500 uppercase tracking-wide mb-1">
                 Password
               </label>
               <input
@@ -213,7 +213,7 @@ export default function ManageAdmins() {
                 placeholder="Strong password"
                 className="w-full px-4 py-2.5 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
               />
-              <p className="text-[10px] text-slate-400 mt-1">
+              <p className="text-sm text-slate-400 mt-1">
                 New admins are always created with the "admin" role.
               </p>
             </div>

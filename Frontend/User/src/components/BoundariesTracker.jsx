@@ -8,12 +8,12 @@ const BoundariesTracker = ({ inning1 = {}, inning2 = {}, total = {} }) => {
 
   return (
     <div className="bg-[#0d1b2a] dark:bg-[#020617] rounded-3xl p-6 border border-slate-800/50">
-      <h3 className="text-cric-accent text-[10px] font-black uppercase tracking-widest mb-4">Match Boundaries</h3>
+      <h3 className="text-cric-accent text-sm font-black uppercase tracking-widest mb-4">Match Boundaries</h3>
       
       <div className="space-y-4">
         {/* 1st Innings */}
         <div className="p-4 bg-slate-800/30 rounded-2xl">
-          <div className="text-xs text-cric-muted font-black uppercase mb-3">1st Innings</div>
+          <div className="text-sm text-cric-muted font-black uppercase mb-3">1st Innings</div>
           
           <div className="space-y-3">
             <div>
@@ -50,7 +50,7 @@ const BoundariesTracker = ({ inning1 = {}, inning2 = {}, total = {} }) => {
         {/* 2nd Innings */}
         {inning2.totalRuns > 0 && (
           <div className="p-4 bg-slate-800/30 rounded-2xl">
-            <div className="text-xs text-cric-muted font-black uppercase mb-3">2nd Innings</div>
+            <div className="text-sm text-cric-muted font-black uppercase mb-3">2nd Innings</div>
             
             <div className="space-y-3">
               <div>
@@ -88,7 +88,7 @@ const BoundariesTracker = ({ inning1 = {}, inning2 = {}, total = {} }) => {
         {/* Total */}
         <div className="p-4 bg-gradient-to-r from-amber-600/20 to-orange-600/20 rounded-2xl border border-amber-500/30">
           <div className="flex justify-between items-center">
-            <span className="text-xs text-amber-500 font-black uppercase">Total Match</span>
+            <span className="text-sm text-amber-500 font-black uppercase">Total Match</span>
             <div className="text-right">
               <span className="text-white font-black">{total.fours || 0} Fours</span>
               <span className="text-cric-muted mx-2">|</span>
@@ -97,7 +97,7 @@ const BoundariesTracker = ({ inning1 = {}, inning2 = {}, total = {} }) => {
           </div>
           <div className="mt-2 text-center">
             <span className="text-2xl font-black text-amber-400">{total.boundaryRuns || 0}</span>
-            <span className="text-xs text-cric-muted ml-2">Total Boundary Runs</span>
+            <span className="text-sm text-cric-muted ml-2">Total Boundary Runs</span>
           </div>
         </div>
       </div>

@@ -43,10 +43,10 @@ export default function LeagueDetails() {
           <h2 className="text-2xl font-black text-cric-text dark:text-white mb-2">Failed to Load League</h2>
           <p className="text-cric-muted text-sm mb-4">{error}</p>
           <div className="flex gap-3 justify-center">
-            <button onClick={fetchLeague} className="px-6 py-3 bg-green-600 text-white rounded-xl font-black text-xs uppercase tracking-widest hover:bg-green-700 transition-all">
+            <button onClick={fetchLeague} className="px-6 py-3 bg-green-600 text-white rounded-xl font-black text-sm uppercase tracking-widest hover:bg-green-700 transition-all">
               Try Again
             </button>
-            <Link to="/teams/leagues" className="px-6 py-3 bg-cric-card border border-cric-border rounded-xl font-black text-xs uppercase tracking-widest hover:bg-cric-border transition-all">
+            <Link to="/teams/leagues" className="px-6 py-3 bg-cric-card border border-cric-border rounded-xl font-black text-sm uppercase tracking-widest hover:bg-cric-border transition-all">
               ← Back to Leagues
             </Link>
           </div>
@@ -94,8 +94,8 @@ export default function LeagueDetails() {
               <h1 className="text-4xl font-black uppercase tracking-tighter italic">{league.name}</h1>
               <p className="text-green-200/60 text-sm mt-1">{league.description || "Professional cricket league"}</p>
               <div className="flex gap-4 mt-3">
-                <span className="text-xs font-bold bg-white/20 px-3 py-1 rounded-full">{league.format}</span>
-                <span className="text-xs font-bold bg-white/20 px-3 py-1 rounded-full">{league.status}</span>
+                <span className="text-sm font-bold bg-white/20 px-3 py-1 rounded-full">{league.format}</span>
+                <span className="text-sm font-bold bg-white/20 px-3 py-1 rounded-full">{league.status}</span>
               </div>
             </div>
           </div>
@@ -141,12 +141,12 @@ export default function LeagueDetails() {
                   </div>
                   <div>
                     <h3 className="font-black text-cric-text dark:text-white">{team.name}</h3>
-                    <p className="text-xs text-cric-muted">{team.players?.length || 0} players</p>
+                    <p className="text-sm text-cric-muted">{team.players?.length || 0} players</p>
                   </div>
                 </div>
                 <div className="flex -space-x-2 overflow-hidden">
                   {team.players?.slice(0, 6).map((p, i) => (
-                    <div key={i} className="w-8 h-8 rounded-full border-2 border-white dark:border-slate-800 bg-cric-bg flex items-center justify-center text-[10px] font-black text-cric-muted">
+                    <div key={i} className="w-8 h-8 rounded-full border-2 border-white dark:border-slate-800 bg-cric-bg flex items-center justify-center text-sm font-black text-cric-muted">
                       {p.name?.charAt(0)}
                     </div>
                   ))}
@@ -173,9 +173,9 @@ export default function LeagueDetails() {
                   <div className="w-12 h-12 bg-green-600 rounded-full flex items-center justify-center font-black text-white mx-auto mb-2">
                     {player.name?.charAt(0)}
                   </div>
-                  <p className="text-xs font-bold truncate">{player.name}</p>
-                  <p className="text-[9px] text-cric-muted">{player.role}</p>
-                  <p className="text-[8px] text-cric-muted truncate">{player.teamName}</p>
+                  <p className="text-sm font-bold truncate">{player.name}</p>
+                  <p className="text-sm text-cric-muted">{player.role}</p>
+                  <p className="text-sm text-cric-muted truncate">{player.teamName}</p>
                 </div>
               ))}
             </div>
@@ -194,9 +194,9 @@ export default function LeagueDetails() {
                   <div key={idx} className="flex justify-between items-center p-4 bg-cric-bg dark:bg-slate-700 rounded-lg">
                     <div>
                       <p className="font-bold text-sm">Match {idx + 1}</p>
-                      <p className="text-xs text-cric-muted">{match.status}</p>
+                      <p className="text-sm text-cric-muted">{match.status}</p>
                     </div>
-                    <Link to={`/match/${match._id}`} className="text-green-600 hover:underline text-xs font-bold">View →</Link>
+                    <Link to={`/match/${match._id}`} className="text-green-600 hover:underline text-sm font-bold">View →</Link>
                   </div>
                 ))}
               </div>
@@ -215,7 +215,7 @@ export default function LeagueDetails() {
                   <p className="text-sm text-cric-muted dark:text-slate-300">{blog.description || blog.content?.substring(0, 150)}...</p>
                   <div className="flex gap-2 mt-3">
                     {blog.tags?.map((tag, tIdx) => (
-                      <span key={tIdx} className="text-[9px] font-bold bg-green-50 dark:bg-green-900/30 text-green-600 px-2 py-1 rounded-full uppercase">{tag}</span>
+                      <span key={tIdx} className="text-sm font-bold bg-green-50 dark:bg-green-900/30 text-green-600 px-2 py-1 rounded-full uppercase">{tag}</span>
                     ))}
                   </div>
                 </div>

@@ -88,13 +88,13 @@ export default function BlogGallery({ category, relatedId }) {
             )}
             
             {blog.isLive && (
-              <div className="absolute top-4 left-4 bg-red-600 text-white px-3 py-1 rounded-lg text-[9px] font-black uppercase tracking-widest animate-pulse border border-white/20">
+              <div className="absolute top-4 left-4 bg-red-600 text-white px-3 py-1 rounded-lg text-sm font-black uppercase tracking-widest animate-pulse border border-white/20">
                 LIVE NOW
               </div>
             )}
             
             <div className="absolute bottom-4 left-4 right-4 translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
-               <span className="text-[9px] font-black text-white uppercase tracking-widest bg-white/20 backdrop-blur-md px-3 py-1 rounded-full border border-white/10">
+               <span className="text-sm font-black text-white uppercase tracking-widest bg-white/20 backdrop-blur-md px-3 py-1 rounded-full border border-white/10">
                   Read Article →
                </span>
             </div>
@@ -105,11 +105,11 @@ export default function BlogGallery({ category, relatedId }) {
                {blog.title}
              </h3>
              <div className="flex items-center gap-3 mt-3">
-                <p className="text-[10px] text-blue-600 font-black uppercase tracking-widest">
+                <p className="text-sm text-blue-600 font-black uppercase tracking-widest">
                    {blog.category || "General"}
                 </p>
                 <span className="w-1 h-1 bg-cric-border rounded-full" />
-                <p className="text-[9px] text-cric-muted font-bold uppercase tracking-widest">
+                <p className="text-sm text-cric-muted font-bold uppercase tracking-widest">
                    {new Date(blog.createdAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}
                 </p>
              </div>

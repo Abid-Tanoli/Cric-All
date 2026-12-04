@@ -2,7 +2,7 @@ import React from 'react';
 import { WICKET_TYPES, CROSSING_WICKET_TYPES } from './constants';
 
 const inputClass = 'w-full p-3 sm:p-6 bg-cric-bg border border-cric-border rounded-2xl sm:rounded-3xl text-cric-text font-black outline-none focus:border-red-500';
-const labelClass = 'text-[10px] font-black uppercase text-slate-500 tracking-widest pl-2';
+const labelClass = 'text-sm font-black uppercase text-slate-500 tracking-widest pl-2';
 
 export default function WicketDetailsForm({
     selectedWicket,
@@ -42,7 +42,7 @@ export default function WicketDetailsForm({
         <div className="space-y-8">
             <div className="grid grid-cols-2 md:grid-cols-3 gap-2 sm:gap-4">
                 {WICKET_TYPES.map(type => (
-                    <button key={type} onClick={() => setSelectedWicket(type)} className={`score-touch-btn p-3 sm:p-6 rounded-2xl sm:rounded-3xl border-2 font-black uppercase text-[9px] sm:text-xs tracking-widest transition-all ${selectedWicket === type ? 'bg-red-600 border-red-400 text-white shadow-lg' : 'bg-black/5 dark:bg-white/2 border-cric-border text-slate-500 hover:border-cric-border/80'}`}>
+                    <button key={type} onClick={() => setSelectedWicket(type)} className={`score-touch-btn p-3 sm:p-6 rounded-2xl sm:rounded-3xl border-2 font-black uppercase text-sm sm:text-sm tracking-widest transition-all ${selectedWicket === type ? 'bg-red-600 border-red-400 text-white shadow-lg' : 'bg-black/5 dark:bg-white/2 border-cric-border text-slate-500 hover:border-cric-border/80'}`}>
                         {type}
                     </button>
                 ))}
@@ -107,7 +107,7 @@ export default function WicketDetailsForm({
                                 onChange={(e) => setSetupState(s => ({ ...s, wicketDidCross: e.target.checked }))}
                                 className="h-5 w-5 accent-red-600"
                             />
-                            <span className="text-[10px] font-black uppercase text-slate-500 tracking-widest">Batters Crossed</span>
+                            <span className="text-sm font-black uppercase text-slate-500 tracking-widest">Batters Crossed</span>
                         </label>
                     </div>
                 </div>

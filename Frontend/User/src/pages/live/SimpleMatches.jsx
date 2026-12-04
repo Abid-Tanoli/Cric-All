@@ -56,17 +56,19 @@ function matchLabel(match) {
 }
 
 function TeamLine({ match, team, index, live }) {
-  const innings = inningsOfTeam(match, team, index);
+  const found = inningsOfTeam(match, team, index);
+  // A match that has not started carries empty innings; show no 0/0 for it.
+  const innings = found && (Number(found.balls) > 0 || Number(found.runs) > 0 || Number(found.wickets) > 0) ? found : null;
   const overs = innings?.balls ? formatOvers(innings.balls) : innings?.overs ? String(innings.overs) : "";
   return (
     <li className="flex items-baseline justify-between gap-3">
-      <span className="min-w-0 truncate text-lg font-semibold text-[var(--ui-text)]">{longTeamName(team)}</span>
+      <span className="min-w-0 truncate text-base font-semibold text-[var(--ui-text)] @sm:text-lg">{longTeamName(team)}</span>
       {innings ? (
         <span className="shrink-0 text-right">
-          <span className="text-xl font-bold tabular-nums text-[var(--ui-text)]">
+          <span className="font-display text-score-row font-bold tabular-nums text-[var(--ui-text)]">
             {innings.runs || 0}/{innings.wickets ?? 0}
           </span>
-          {overs ? <span className="ml-1 text-base tabular-nums text-[var(--ui-text-muted)]">({overs} ov)</span> : null}
+          {overs ? <span className="ml-1 text-sm tabular-nums text-[var(--ui-text-muted)] @sm:text-base">({overs} ov)</span> : null}
         </span>
       ) : live ? (
         <span className="shrink-0 text-base text-[var(--ui-text-muted)]">Yet to bat</span>
@@ -82,7 +84,7 @@ function MatchRow({ match }) {
   const finished = match.status === "completed" || match.status === "abandoned";
   const resultLine = finished ? match.result?.description || match.resultText : "";
   return (
-    <li>
+    <li className="@container">
       <Link to={`/match/${match._id}`} className="block px-4 py-3 hover:bg-[var(--ui-bg)] focus-visible:outline focus-visible:outline-3 focus-visible:outline-[var(--ui-focus)]">
         <span className="flex flex-wrap items-center gap-2">
           <span className={`rounded-full px-3 py-0.5 text-base font-bold ${badgeClass(match, status)}`}>{status.text}</span>

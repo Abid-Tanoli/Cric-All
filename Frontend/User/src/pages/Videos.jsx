@@ -58,7 +58,7 @@ export default function Videos() {
                   </div>
 
                   <div className="absolute bottom-6 left-8 right-8">
-                    <span className="text-[10px] font-black text-red-600 uppercase tracking-widest bg-white px-3 py-1 rounded-full mb-3 inline-block shadow-lg">
+                    <span className="text-sm font-black text-red-600 uppercase tracking-widest bg-white px-3 py-1 rounded-full mb-3 inline-block shadow-lg">
                       Watch Now
                     </span>
                     <h3 className="text-xl font-black text-cric-on-accent uppercase italic tracking-tighter leading-tight drop-shadow-lg">

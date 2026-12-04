@@ -65,7 +65,7 @@ export default function WormGraph({ match, compact = false }) {
 
   return (
     <div className="bg-gray-900 dark:bg-cric-card rounded-lg p-3 w-full max-w-full">
-      <div className="flex flex-wrap items-center gap-3 sm:gap-4 mb-3 text-xs">
+      <div className="flex flex-wrap items-center gap-3 sm:gap-4 mb-3 text-sm">
         <span className="flex items-center gap-1.5">
           <span className="w-5 h-0.5 rounded" style={{backgroundColor: COLORS.line1}}></span>{team1Name}
         </span>
@@ -79,11 +79,11 @@ export default function WormGraph({ match, compact = false }) {
         {yTicks.map((t, i) => (
           <g key={i}>
             <line x1={PAD.left} y1={yScale(t)} x2={W - PAD.right} y2={yScale(t)} stroke="#374151" strokeWidth="0.5" />
-            <text x={PAD.left - 6} y={yScale(t) + 3} textAnchor="end" className="text-[8px]" fill="#6b7280">{t}</text>
+            <text x={PAD.left - 6} y={yScale(t) + 3} textAnchor="end" className="text-sm" fill="#6b7280">{t}</text>
           </g>
         ))}
         {Array.from({ length: data.maxOver + 1 }).map((_, i) => i % 2 === 0 && (
-          <text key={i} x={xScale(i)} y={H - 6} textAnchor="middle" className="text-[8px]" fill="#6b7280">{i}</text>
+          <text key={i} x={xScale(i)} y={H - 6} textAnchor="middle" className="text-sm" fill="#6b7280">{i}</text>
         ))}
         {fillPath1 && <path d={fillPath1} fill={COLORS.fill1} />}
         <path d={linePath1} fill="none" stroke={COLORS.line1} strokeWidth="2" strokeLinejoin="round" />
@@ -100,7 +100,7 @@ export default function WormGraph({ match, compact = false }) {
         )}
       </svg>
       {!compact && (
-        <div className="flex justify-between mt-2 text-xs text-gray-400">
+        <div className="flex justify-between mt-2 text-sm text-gray-400">
           <span>{team1Name}: {data.pts1.length > 0 ? `${data.pts1[data.pts1.length - 1].cum}/${match?.innings?.[0]?.wickets || 0}` : '0/0'}</span>
           {data.pts2.length > 0 && (
             <span>{team2Name}: {data.pts2[data.pts2.length - 1].cum}/{match?.innings?.[1]?.wickets || 0}</span>

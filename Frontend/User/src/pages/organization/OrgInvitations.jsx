@@ -112,7 +112,7 @@ export default function OrgInvitations({ orgId, access }) {
     <div className="space-y-4">
       <form onSubmit={send} className={card}>
         <h2 className={sectionTitle}>Invite somebody</h2>
-        <p className="mt-1 text-xs font-semibold text-cric-muted">
+        <p className="mt-1 text-sm font-semibold text-cric-muted">
           Give an email address, a phone number, or both. They receive a single-use link, join with
           the roles you pick, and the invitation expires in 14 days. Ownership is never granted by
           invitation.
@@ -211,23 +211,23 @@ export default function OrgInvitations({ orgId, access }) {
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div className="min-w-0">
                       <p className="truncate text-sm font-black text-cric-text">{addressOf(inv)}</p>
-                      <p className="truncate text-[10px] font-bold uppercase tracking-wider text-cric-muted">
+                      <p className="truncate text-sm font-bold uppercase tracking-wider text-cric-muted">
                         {inv.channel === "phone" ? "by SMS" : "by email"} ·{" "}
                         {(inv.roles || []).map(roleLabel).join(", ")} · invited {formatDate(inv.createdAt)}
                         {inv.inviter?.name ? ` by ${inv.inviter.name}` : ""}
                       </p>
                       {inv.message ? (
-                        <p className="mt-1 text-xs font-semibold italic text-cric-muted">“{inv.message}”</p>
+                        <p className="mt-1 text-sm font-semibold italic text-cric-muted">“{inv.message}”</p>
                       ) : null}
                       {inv.status === "pending" && remaining !== null && (
-                        <p className="mt-1 text-[10px] font-bold uppercase tracking-wider text-cric-muted">
+                        <p className="mt-1 text-sm font-bold uppercase tracking-wider text-cric-muted">
                           {remaining <= 0 ? "Expires today" : `Expires in ${remaining} day${remaining === 1 ? "" : "s"}`}
                         </p>
                       )}
                     </div>
                     <div className="flex items-center gap-2">
                       <span
-                        className={`rounded-full border px-3 py-1 text-[10px] font-black uppercase tracking-widest ${
+                        className={`rounded-full border px-3 py-1 text-sm font-black uppercase tracking-widest ${
                           invitationStatusStyles[inv.status] || invitationStatusStyles.pending
                         }`}
                       >

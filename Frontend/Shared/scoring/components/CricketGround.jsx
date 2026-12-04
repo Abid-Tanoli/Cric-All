@@ -172,7 +172,7 @@ export default function CricketGround({ onShotSelect, activeZone }) {
 
     return (
         <div className="flex flex-col items-center gap-2">
-            <div className="flex flex-wrap gap-3 justify-center text-[9px] font-black uppercase tracking-widest">
+            <div className="flex flex-wrap gap-3 justify-center text-sm font-black uppercase tracking-widest">
                 {[
                     { color: "bg-purple-500", label: "Over Boundary" },
                     { color: "bg-blue-500", label: "Outfield" },
@@ -285,7 +285,7 @@ export default function CricketGround({ onShotSelect, activeZone }) {
 
                 {hoverInfo && (
                     <div className="absolute bottom-1 left-1/2 -translate-x-1/2 pointer-events-none z-10">
-                        <div className="text-[9px] font-black px-3 py-1 rounded-full uppercase tracking-widest shadow-lg whitespace-nowrap"
+                        <div className="text-sm font-black px-3 py-1 rounded-full uppercase tracking-widest shadow-lg whitespace-nowrap"
                             style={{ background: getZoneStyle(hoverInfo.zone).color, color: "white" }}>
                             {getZoneStyle(hoverInfo.zone).label}
                         </div>
@@ -296,19 +296,19 @@ export default function CricketGround({ onShotSelect, activeZone }) {
             {activeZone ? (
                 <div className="w-full bg-black/30 rounded-2xl p-3 border border-white/5 space-y-1">
                     <div className="flex items-center justify-between">
-                        <span className="text-[9px] font-black uppercase tracking-widest text-slate-500">Shot</span>
-                        <span className="text-[10px] font-black" style={{ color: activeStyle?.color }}>
+                        <span className="text-sm font-black uppercase tracking-widest text-slate-500">Shot</span>
+                        <span className="text-sm font-black" style={{ color: activeStyle?.color }}>
                             {getZoneStyle(activeZone.zone).label}
                         </span>
                     </div>
-                    <div className="text-xs font-bold text-white">{activeZone.shotName}</div>
-                    <div className="text-[9px] text-slate-400">
+                    <div className="text-sm font-bold text-white">{activeZone.shotName}</div>
+                    <div className="text-sm text-slate-400">
                         {activeZone.side}
                         {activeZone.nearestPosition && ` | near ${activeZone.nearestPosition}`}
                     </div>
                 </div>
             ) : (
-                <div className="text-[9px] text-slate-600 uppercase tracking-widest font-black">
+                <div className="text-sm text-slate-600 uppercase tracking-widest font-black">
                     Click anywhere on the ground
                 </div>
             )}

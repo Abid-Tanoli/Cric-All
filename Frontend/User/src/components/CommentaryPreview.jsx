@@ -31,7 +31,7 @@ export default function CommentaryPreview({
         <div className="flex items-center justify-between">
           <h3 className="text-base font-black text-cric-text sm:text-lg">Match Centre</h3>
         </div>
-        <p className="mt-2 text-xs text-cric-muted sm:mt-3 sm:text-sm">
+        <p className="mt-2 text-sm text-cric-muted sm:mt-3 sm:text-sm">
           Commentary will appear here after the first ball.
         </p>
       </div>
@@ -46,7 +46,7 @@ export default function CommentaryPreview({
           <button
             type="button"
             onClick={() => onSwitchTab("commentary")}
-            className="text-[10px] font-black uppercase tracking-widest text-cric-accent hover:underline"
+            className="text-sm font-black uppercase tracking-widest text-cric-accent hover:underline"
           >
             View All
           </button>
@@ -59,10 +59,10 @@ export default function CommentaryPreview({
             key={over.overNumber}
             className="min-w-[9.5rem] shrink-0 rounded-xl bg-cric-bg p-2.5 ring-1 ring-cric-border"
           >
-            <div className="text-[9px] font-black uppercase tracking-widest text-cric-muted">
+            <div className="text-sm font-black uppercase tracking-widest text-cric-muted">
               Over {over.overNumber}
             </div>
-            <div className="mt-0.5 text-xs font-black text-cric-text">
+            <div className="mt-0.5 text-sm font-black text-cric-text">
               {over.runs} RUN{over.runs === 1 ? "" : "S"}
             </div>
             <div className="mt-1.5 flex flex-wrap gap-1.5">

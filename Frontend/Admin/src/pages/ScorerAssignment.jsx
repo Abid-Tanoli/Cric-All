@@ -151,7 +151,7 @@ export default function ScorerAssignment() {
 
       <div className="mt-5 grid gap-5 lg:grid-cols-2">
         <section className="rounded-xl border border-cric-border bg-cric-card p-4">
-          <label className="text-xs font-bold text-cric-muted" htmlFor="scorer-match">
+          <label className="text-sm font-bold text-cric-muted" htmlFor="scorer-match">
             Fixture
           </label>
           <select
@@ -173,7 +173,7 @@ export default function ScorerAssignment() {
           </select>
 
           {match && (
-            <p className="mt-3 text-xs text-cric-muted">
+            <p className="mt-3 text-sm text-cric-muted">
               Currently assigned:{" "}
               {selected.length
                 ? selected
@@ -190,7 +190,7 @@ export default function ScorerAssignment() {
         </section>
 
         <section className="rounded-xl border border-cric-border bg-cric-card p-4">
-          <h2 className="text-xs font-bold text-cric-muted">Club scorers</h2>
+          <h2 className="text-sm font-bold text-cric-muted">Club scorers</h2>
           {!match && (
             <p className="mt-2 text-sm text-cric-muted">
               Select a fixture to list its club&apos;s members.

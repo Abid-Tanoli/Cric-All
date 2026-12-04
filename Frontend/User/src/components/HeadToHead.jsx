@@ -41,7 +41,7 @@ const HeadToHead = ({ batsmanId, bowlerId }) => {
   if (error || !data || !data.ballsFaced) {
     return (
       <div className="bg-cric-card rounded-xl border border-cric-border p-6 text-center">
-        <p className="text-cric-muted text-xs font-bold uppercase tracking-widest">
+        <p className="text-cric-muted text-sm font-bold uppercase tracking-widest">
           No head-to-head data available
         </p>
       </div>
@@ -65,14 +65,14 @@ const HeadToHead = ({ batsmanId, bowlerId }) => {
         <div className="flex items-center justify-between">
           <div className="text-center flex-1">
             <p className="text-sm font-black text-cric-text uppercase truncate">{batsman.name}</p>
-            <p className="text-[10px] font-bold text-cric-muted uppercase tracking-widest">Batter</p>
+            <p className="text-sm font-bold text-cric-muted uppercase tracking-widest">Batter</p>
           </div>
           <div className="px-4">
-            <span className="text-xs font-black text-purple-500 uppercase tracking-widest">VS</span>
+            <span className="text-sm font-black text-purple-500 uppercase tracking-widest">VS</span>
           </div>
           <div className="text-center flex-1">
             <p className="text-sm font-black text-cric-text uppercase truncate">{bowler.name}</p>
-            <p className="text-[10px] font-bold text-cric-muted uppercase tracking-widest">Bowler</p>
+            <p className="text-sm font-bold text-cric-muted uppercase tracking-widest">Bowler</p>
           </div>
         </div>
 
@@ -80,15 +80,15 @@ const HeadToHead = ({ batsmanId, bowlerId }) => {
         <div className="grid grid-cols-3 gap-3">
           <div className="bg-cric-bg rounded-lg p-3 text-center">
             <p className="text-xl font-black text-cric-text">{ballsFaced}</p>
-            <p className="text-[9px] font-bold text-cric-muted uppercase tracking-widest mt-1">Balls</p>
+            <p className="text-sm font-bold text-cric-muted uppercase tracking-widest mt-1">Balls</p>
           </div>
           <div className="bg-cric-bg rounded-lg p-3 text-center">
             <p className="text-xl font-black text-cric-text">{runsScored}</p>
-            <p className="text-[9px] font-bold text-cric-muted uppercase tracking-widest mt-1">Runs</p>
+            <p className="text-sm font-bold text-cric-muted uppercase tracking-widest mt-1">Runs</p>
           </div>
           <div className="bg-cric-bg rounded-lg p-3 text-center">
             <p className="text-xl font-black text-red-500">{dismissals}</p>
-            <p className="text-[9px] font-bold text-cric-muted uppercase tracking-widest mt-1">Dismissals</p>
+            <p className="text-sm font-bold text-cric-muted uppercase tracking-widest mt-1">Dismissals</p>
           </div>
         </div>
 
@@ -96,29 +96,29 @@ const HeadToHead = ({ batsmanId, bowlerId }) => {
         <div className="grid grid-cols-2 gap-4">
           <div className="space-y-3">
             <div className="flex justify-between items-center border-b border-cric-border pb-1">
-              <span className="text-[10px] font-bold text-cric-muted uppercase">Strike Rate</span>
+              <span className="text-sm font-bold text-cric-muted uppercase">Strike Rate</span>
               <span className="text-sm font-black text-cric-text">{strikeRate}</span>
             </div>
             <div className="flex justify-between items-center border-b border-cric-border pb-1">
-              <span className="text-[10px] font-bold text-cric-muted uppercase">Average</span>
+              <span className="text-sm font-bold text-cric-muted uppercase">Average</span>
               <span className="text-sm font-black text-cric-text">{average}</span>
             </div>
             <div className="flex justify-between items-center border-b border-cric-border pb-1">
-              <span className="text-[10px] font-bold text-cric-muted uppercase">Boundary %</span>
+              <span className="text-sm font-bold text-cric-muted uppercase">Boundary %</span>
               <span className="text-sm font-black text-cric-text">{boundaryPercent}%</span>
             </div>
           </div>
           <div className="space-y-3">
             <div className="flex justify-between items-center border-b border-cric-border pb-1">
-              <span className="text-[10px] font-bold text-cric-muted uppercase">4s</span>
+              <span className="text-sm font-bold text-cric-muted uppercase">4s</span>
               <span className="text-sm font-black text-blue-600">{fours}</span>
             </div>
             <div className="flex justify-between items-center border-b border-cric-border pb-1">
-              <span className="text-[10px] font-bold text-cric-muted uppercase">6s</span>
+              <span className="text-sm font-bold text-cric-muted uppercase">6s</span>
               <span className="text-sm font-black text-purple-600">{sixes}</span>
             </div>
             <div className="flex justify-between items-center border-b border-cric-border pb-1">
-              <span className="text-[10px] font-bold text-cric-muted uppercase">Dot Ball %</span>
+              <span className="text-sm font-bold text-cric-muted uppercase">Dot Ball %</span>
               <span className="text-sm font-black text-cric-text">{dotPercent}%</span>
             </div>
           </div>
@@ -127,10 +127,10 @@ const HeadToHead = ({ batsmanId, bowlerId }) => {
         {/* Dismissal Types */}
         {dismissalTypes.length > 0 && (
           <div className="bg-cric-bg rounded-lg p-3">
-            <p className="text-[9px] font-bold text-cric-muted uppercase tracking-widest mb-2">Dismissal Types</p>
+            <p className="text-sm font-bold text-cric-muted uppercase tracking-widest mb-2">Dismissal Types</p>
             <div className="flex flex-wrap gap-1.5">
               {dismissalTypes.map((type, idx) => (
-                <span key={idx} className="text-[10px] font-bold bg-purple-100 text-purple-700 px-2 py-0.5 rounded-full">
+                <span key={idx} className="text-sm font-bold bg-purple-100 text-purple-700 px-2 py-0.5 rounded-full">
                   {type}
                 </span>
               ))}

@@ -37,7 +37,7 @@ export default function WagonWheel({ battingData, innings }) {
 
   return (
     <div className="bg-[#1e293b] rounded-xl border border-[#334155] p-6">
-      <h3 className="text-[#94a3b8] text-xs font-bold uppercase tracking-widest mb-4">Wagon Wheel</h3>
+      <h3 className="text-[#94a3b8] text-sm font-bold uppercase tracking-widest mb-4">Wagon Wheel</h3>
 
       <div className="flex flex-col lg:flex-row items-center gap-8">
         <div className="relative w-64 h-64">
@@ -72,33 +72,33 @@ export default function WagonWheel({ battingData, innings }) {
               );
             })}
 
-            <text x="100" y="105" textAnchor="middle" fill="#fff" fontSize="8" fontWeight="bold">Batsman</text>
+            <text x="100" y="105" textAnchor="middle" fill="#fff" fontSize="11" fontWeight="bold">Batsman</text>
           </svg>
         </div>
 
         <div className="space-y-4">
           <div className="grid grid-cols-2 gap-4">
             <div className="bg-[#0f172a] p-3 rounded">
-              <div className="text-xs text-[#94a3b8] uppercase">Total Balls</div>
+              <div className="text-sm text-[#94a3b8] uppercase">Total Balls</div>
               <div className="text-xl font-rajdhani font-bold text-white">{totalBalls}</div>
             </div>
             <div className="bg-[#0f172a] p-3 rounded">
-              <div className="text-xs text-[#94a3b8] uppercase">Boundaries</div>
+              <div className="text-sm text-[#94a3b8] uppercase">Boundaries</div>
               <div className="text-xl font-rajdhani font-bold text-[#3b82f6]">{boundaries}</div>
             </div>
             <div className="bg-[#0f172a] p-3 rounded">
-              <div className="text-xs text-[#94a3b8] uppercase">Dot Balls</div>
+              <div className="text-sm text-[#94a3b8] uppercase">Dot Balls</div>
               <div className="text-xl font-rajdhani font-bold text-white">{dotBalls}</div>
             </div>
             <div className="bg-[#0f172a] p-3 rounded">
-              <div className="text-xs text-[#94a3b8] uppercase">Boundary %</div>
+              <div className="text-sm text-[#94a3b8] uppercase">Boundary %</div>
               <div className="text-xl font-rajdhani font-bold text-[#22c55e]">
                 {((boundaries / totalBalls) * 100).toFixed(1)}%
               </div>
             </div>
           </div>
 
-          <div className="flex gap-2 text-xs">
+          <div className="flex gap-2 text-sm">
             <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-[#f59e0b]"></span> 6s</span>
             <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-[#3b82f6]"></span> 4s</span>
             <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-[#94a3b8]"></span> Other</span>

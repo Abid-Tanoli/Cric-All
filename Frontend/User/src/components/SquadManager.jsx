@@ -32,11 +32,11 @@ const TABS = [
 
 const inputClass =
   "min-h-12 w-full rounded-xl border border-cric-border bg-cric-bg px-3 py-3 text-sm font-bold text-cric-text outline-none focus:border-cric-accent";
-const labelClass = "mb-1 block text-[10px] font-black uppercase tracking-widest text-cric-muted";
+const labelClass = "mb-1 block text-sm font-black uppercase tracking-widest text-cric-muted";
 const primaryClass =
-  "inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-cric-accent px-5 py-3 text-[11px] font-black uppercase tracking-widest text-cric-on-accent transition-all hover:bg-cric-accent/90 active:scale-95 disabled:opacity-60";
+  "inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-cric-accent px-5 py-3 text-sm font-black uppercase tracking-widest text-cric-on-accent transition-all hover:bg-cric-accent/90 active:scale-95 disabled:opacity-60";
 const secondaryClass =
-  "inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-cric-border bg-cric-bg px-5 py-3 text-[11px] font-black uppercase tracking-widest text-cric-text disabled:opacity-60";
+  "inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-cric-border bg-cric-bg px-5 py-3 text-sm font-black uppercase tracking-widest text-cric-text disabled:opacity-60";
 
 export default function SquadManager({ orgId, teamId, onChanged, refreshSignal = 0 }) {
   const [open, setOpen] = useState(false);
@@ -185,7 +185,7 @@ export default function SquadManager({ orgId, teamId, onChanged, refreshSignal =
             setOpen(false);
             reset();
           }}
-          className="min-h-10 rounded-lg border border-cric-border px-3 py-2 text-[10px] font-black uppercase tracking-widest text-cric-muted"
+          className="min-h-10 rounded-lg border border-cric-border px-3 py-2 text-sm font-black uppercase tracking-widest text-cric-muted"
         >
           Close
         </button>
@@ -202,7 +202,7 @@ export default function SquadManager({ orgId, teamId, onChanged, refreshSignal =
               setTab(entry.id);
               reset();
             }}
-            className={`min-h-11 rounded-xl px-4 py-2 text-[10px] font-black uppercase tracking-widest ${
+            className={`min-h-11 rounded-xl px-4 py-2 text-sm font-black uppercase tracking-widest ${
               tab === entry.id
                 ? "bg-cric-accent text-cric-on-accent"
                 : "border border-cric-border bg-cric-bg text-cric-muted"
@@ -214,12 +214,12 @@ export default function SquadManager({ orgId, teamId, onChanged, refreshSignal =
       </div>
 
       {error ? (
-        <p role="alert" className="mt-3 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs font-bold text-red-700">
+        <p role="alert" className="mt-3 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-sm font-bold text-red-700">
           {error}
         </p>
       ) : null}
       {notice ? (
-        <p role="status" className="mt-3 rounded-xl border border-green-200 bg-green-50 px-3 py-2 text-xs font-bold text-green-700">
+        <p role="status" className="mt-3 rounded-xl border border-green-200 bg-green-50 px-3 py-2 text-sm font-bold text-green-700">
           {notice}
         </p>
       ) : null}
@@ -324,7 +324,7 @@ export default function SquadManager({ orgId, teamId, onChanged, refreshSignal =
               onChange={(refs, labels) => setForm((prev) => ({ ...prev, locationRefs: refs, locationLabels: labels }))}
             />
           </div>
-          <p className="text-[11px] font-semibold text-cric-muted">
+          <p className="text-sm font-semibold text-cric-muted">
             No CricAll account is needed. The player is created straight into this squad.
           </p>
           <button type="submit" disabled={busy || !form.name.trim()} className={primaryClass}>
@@ -353,9 +353,9 @@ export default function SquadManager({ orgId, teamId, onChanged, refreshSignal =
               Search
             </button>
           </form>
-          {busy ? <p className="text-xs font-bold text-cric-muted">Searching…</p> : null}
+          {busy ? <p className="text-sm font-bold text-cric-muted">Searching…</p> : null}
           {!busy && candidatesLoaded && candidates.length === 0 ? (
-            <p className="text-xs font-semibold text-cric-muted">
+            <p className="text-sm font-semibold text-cric-muted">
               Nobody free to add. Create a new player instead.
             </p>
           ) : null}
@@ -367,7 +367,7 @@ export default function SquadManager({ orgId, teamId, onChanged, refreshSignal =
               >
                 <div className="min-w-0">
                   <p className="truncate text-sm font-black text-cric-text">{player.name}</p>
-                  <p className="truncate text-[10px] font-bold uppercase tracking-wider text-cric-muted">
+                  <p className="truncate text-sm font-bold uppercase tracking-wider text-cric-muted">
                     {player.playingRole || player.role || "Player"}
                     {player.team?.name ? ` · ${player.team.name}` : " · free agent"}
                     {player.phone ? ` · ${player.phone}` : ""}
@@ -421,7 +421,7 @@ export default function SquadManager({ orgId, teamId, onChanged, refreshSignal =
                 Will add {bulkPreview.length} player{bulkPreview.length === 1 ? "" : "s"}
               </p>
               {bulkPreview.length === 0 ? (
-                <p className="text-xs font-semibold text-cric-muted">No names found in that list.</p>
+                <p className="text-sm font-semibold text-cric-muted">No names found in that list.</p>
               ) : (
                 <ol className="list-decimal space-y-1 pl-5 text-sm font-bold text-cric-text">
                   {bulkPreview.map((name) => (

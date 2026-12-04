@@ -15,7 +15,7 @@ const UmpireSignalPanel = ({ onSignal, disabled }) => {
 
   return (
     <div className="bg-[#0d1b2a] dark:bg-[#020617] rounded-3xl p-6 border border-slate-800/50">
-      <h3 className="text-cric-accent text-[10px] font-black uppercase tracking-widest mb-4">Umpire Signals</h3>
+      <h3 className="text-cric-accent text-sm font-black uppercase tracking-widest mb-4">Umpire Signals</h3>
       
       <div className="grid grid-cols-4 gap-3">
         {signals.map((signal) => (
@@ -26,7 +26,7 @@ const UmpireSignalPanel = ({ onSignal, disabled }) => {
             className={`${signal.color} disabled:opacity-50 disabled:cursor-not-allowed p-4 rounded-xl flex flex-col items-center justify-center gap-1 transition-all hover:scale-105 active:scale-95 shadow-lg`}
           >
             <span className="text-2xl"><Icon name={signal.icon} /></span>
-            <span className="text-[10px] font-black text-white uppercase">{signal.label}</span>
+            <span className="text-sm font-black text-white uppercase">{signal.label}</span>
           </button>
         ))}
       </div>
@@ -37,7 +37,7 @@ const UmpireSignalPanel = ({ onSignal, disabled }) => {
 const DRSReviewPanel = ({ reviewsRemaining = { batting: 2, bowling: 2 }, onReview, disabled }) => {
   return (
     <div className="bg-[#0d1b2a] dark:bg-[#020617] rounded-3xl p-6 border border-slate-800/50">
-      <h3 className="text-cric-accent text-[10px] font-black uppercase tracking-widest mb-4">DRS Reviews</h3>
+      <h3 className="text-cric-accent text-sm font-black uppercase tracking-widest mb-4">DRS Reviews</h3>
       
       <div className="space-y-4">
         <div className="flex items-center justify-between p-3 bg-slate-800/50 rounded-xl">
@@ -86,17 +86,17 @@ const MatchRefereePanel = ({ matchStatus, onStatusChange, onAwardMOM }) => {
 
   return (
     <div className="bg-[#0d1b2a] dark:bg-[#020617] rounded-3xl p-6 border border-slate-800/50">
-      <h3 className="text-cric-accent text-[10px] font-black uppercase tracking-widest mb-4">Match Referee</h3>
+      <h3 className="text-cric-accent text-sm font-black uppercase tracking-widest mb-4">Match Referee</h3>
       
       <div className="space-y-4">
         <div>
-          <label className="text-xs text-cric-muted font-black uppercase mb-2 block">Match Status</label>
+          <label className="text-sm text-cric-muted font-black uppercase mb-2 block">Match Status</label>
           <div className="grid grid-cols-2 gap-2">
             {statusOptions.map((opt) => (
               <button
                 key={opt.value}
                 onClick={() => onStatusChange?.(opt.value)}
-                className={`${opt.color} ${matchStatus === opt.value ? 'ring-2 ring-white' : ''} py-2 px-3 rounded-lg text-xs font-black uppercase text-white transition-all`}
+                className={`${opt.color} ${matchStatus === opt.value ? 'ring-2 ring-white' : ''} py-2 px-3 rounded-lg text-sm font-black uppercase text-white transition-all`}
               >
                 {opt.label}
               </button>

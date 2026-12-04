@@ -16,8 +16,8 @@ export default function CurrentPlayers({ striker, nonStriker, bowler, strikerId,
   return (
     <div className="overflow-hidden">
       <div className="overflow-x-auto match-table-scroll">
-        <table className="w-full min-w-[360px] sm:min-w-[520px] text-xs sm:text-sm text-left">
-          <thead className="bg-cric-bg text-[10px] sm:text-[11px] font-black uppercase tracking-[0.18em] text-cric-muted">
+        <table className="w-full min-w-[360px] sm:min-w-[520px] text-sm sm:text-sm text-left">
+          <thead className="bg-cric-bg text-sm sm:text-sm font-black uppercase tracking-[0.18em] text-cric-muted">
             <tr>
               <th className="px-2 sm:px-3 py-1.5 sm:py-2">Batters</th>
               <th className="px-1 sm:px-2 py-1.5 sm:py-2 text-right">R</th>
@@ -49,11 +49,11 @@ export default function CurrentPlayers({ striker, nonStriker, bowler, strikerId,
               );
             }) : (
               <tr>
-                <td className="px-3 py-3 text-cric-muted text-xs" colSpan={6}>Batters will appear after scoring starts.</td>
+                <td className="px-3 py-3 text-cric-muted text-sm" colSpan={6}>Batters will appear after scoring starts.</td>
               </tr>
             )}
           </tbody>
-          <thead className="bg-cric-bg text-[10px] sm:text-[11px] font-black uppercase tracking-[0.18em] text-cric-muted">
+          <thead className="bg-cric-bg text-sm sm:text-sm font-black uppercase tracking-[0.18em] text-cric-muted">
             <tr>
               <th className="px-2 sm:px-3 py-1.5 sm:py-2">Bowlers</th>
               <th className="px-1 sm:px-2 py-1.5 sm:py-2 text-right">O</th>
@@ -70,7 +70,7 @@ export default function CurrentPlayers({ striker, nonStriker, bowler, strikerId,
               bowlerRows.map((row, index) => (
                 <tr key={`${idOf(row?.player)}-${index}`}>
                   <td className="px-2 sm:px-3 py-1.5 sm:py-2 font-black text-cric-text">
-                    <span className="mr-1 text-[9px] sm:text-[10px] uppercase tracking-widest text-cric-muted">{index === 0 ? "Now" : "Prev"}</span>
+                    <span className="mr-1 text-sm sm:text-sm uppercase tracking-widest text-cric-muted">{index === 0 ? "Now" : "Prev"}</span>
                     {playerName(row?.player, players)}
                   </td>
                   <td className="px-1 sm:px-2 py-1.5 sm:py-2 text-right tabular-nums">{formatBowlerOvers(row)}</td>
@@ -84,7 +84,7 @@ export default function CurrentPlayers({ striker, nonStriker, bowler, strikerId,
               ))
             ) : (
               <tr>
-                <td className="px-3 py-3 text-cric-muted text-xs" colSpan={6}>Bowler will appear after scoring starts.</td>
+                <td className="px-3 py-3 text-cric-muted text-sm" colSpan={6}>Bowler will appear after scoring starts.</td>
               </tr>
             )}
           </tbody>

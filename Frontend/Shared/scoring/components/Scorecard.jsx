@@ -271,7 +271,7 @@ export default function Scorecard({
                         <h3 className="text-xl sm:text-2xl font-black tracking-tight text-slate-950">
                             {battingTeamName}
                         </h3>
-                        <p className="text-xs sm:text-sm text-slate-500 font-semibold mt-1">
+                        <p className="text-sm sm:text-sm text-slate-500 font-semibold mt-1">
                             {tossInfo || "Toss details unavailable."}
                         </p>
                     </div>
@@ -279,7 +279,7 @@ export default function Scorecard({
                         <div className="text-2xl sm:text-3xl font-black text-slate-950">
                             {curInn.runs || 0}/{curInn.wickets || 0}
                         </div>
-                        <div className="text-xs font-bold text-slate-500">
+                        <div className="text-sm font-bold text-slate-500">
                             ({scorecard.oversDisplay}/{selectedMatch?.totalOvers || 20} ov)
                         </div>
                     </div>
@@ -290,22 +290,22 @@ export default function Scorecard({
                 <table className="w-full min-w-[420px] sm:min-w-[720px] text-left">
                     <thead className="bg-slate-50 border-b border-slate-200">
                         <tr>
-                            <th className="py-2.5 pl-4 text-[10px] font-black text-slate-500 uppercase tracking-[0.2em]">Batting</th>
-                            <th className="py-2.5 text-[10px] font-black text-slate-500 uppercase tracking-[0.2em]">&nbsp;</th>
-                            <th className="py-3 text-right text-[10px] font-black text-slate-500 uppercase tracking-widest">R</th>
-                            <th className="py-3 text-right text-[10px] font-black text-slate-500 uppercase tracking-widest">B</th>
-                            <th className="py-3 text-right text-[10px] font-black text-slate-500 uppercase tracking-widest">4s</th>
-                            <th className="py-3 text-right text-[10px] font-black text-slate-500 uppercase tracking-widest">6s</th>
-                            <th className="py-3 pr-5 text-right text-[10px] font-black text-slate-500 uppercase tracking-widest">SR</th>
+                            <th className="py-2.5 pl-4 text-sm font-black text-slate-500 uppercase tracking-[0.2em]">Batting</th>
+                            <th className="py-2.5 text-sm font-black text-slate-500 uppercase tracking-[0.2em]">&nbsp;</th>
+                            <th className="py-3 text-right text-sm font-black text-slate-500 uppercase tracking-widest">R</th>
+                            <th className="py-3 text-right text-sm font-black text-slate-500 uppercase tracking-widest">B</th>
+                            <th className="py-3 text-right text-sm font-black text-slate-500 uppercase tracking-widest">4s</th>
+                            <th className="py-3 text-right text-sm font-black text-slate-500 uppercase tracking-widest">6s</th>
+                            <th className="py-3 pr-5 text-right text-sm font-black text-slate-500 uppercase tracking-widest">SR</th>
                         </tr>
                     </thead>
                     <tbody>
                         {scorecard.batting.map((row, idx) => (
                             <tr key={`${row.id}-${idx}`} className={`${idx % 2 ? "bg-slate-50/40" : "bg-white"} ${row.isNotOut ? "border-l-2 border-l-blue-500" : "border-l-2 border-l-transparent"}`}>
                                 <td className="py-3 pl-4 w-[23%]">
-                                    <div className="font-black text-xs text-slate-950">{row.name}</div>
+                                    <div className="font-black text-sm text-slate-950">{row.name}</div>
                                 </td>
-                                <td className="py-3 text-xs text-slate-500 w-[42%]">{row.dismissal}</td>
+                                <td className="py-3 text-sm text-slate-500 w-[42%]">{row.dismissal}</td>
                                 <td className="py-3 text-right font-black text-sm text-slate-950">{row.runs}</td>
                                 <td className="py-3 text-right text-sm text-slate-600">{row.balls}</td>
                                 <td className="py-3 text-right text-sm text-slate-600">{row.fours}</td>
@@ -318,9 +318,9 @@ export default function Scorecard({
             </div>
 
             <div className="grid grid-cols-[23%_1fr_auto] gap-4 items-center px-4 py-3 bg-white">
-                <div className="text-xs font-black text-slate-950">Extras</div>
+                <div className="text-sm font-black text-slate-950">Extras</div>
                 <div>
-                    <span className="ml-2 text-xs text-slate-500">
+                    <span className="ml-2 text-sm text-slate-500">
                         (w {scorecard.extras.wides || 0}, nb {scorecard.extras.noBalls || 0}, b {scorecard.extras.byes || 0}, lb {scorecard.extras.legByes || 0})
                     </span>
                 </div>
@@ -336,7 +336,7 @@ export default function Scorecard({
             </div>
 
             <div className="px-4 py-3 border-b border-slate-200">
-                <div className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500 mb-2">Yet To Bat</div>
+                <div className="text-sm font-black uppercase tracking-[0.2em] text-slate-500 mb-2">Yet To Bat</div>
                 <div className="text-sm font-semibold leading-relaxed text-slate-800">
                     {scorecard.yetToBat.length > 0
                         ? scorecard.yetToBat.map((player) => getPlayerName(player, scorecard.playerPool)).join(", ")
@@ -345,7 +345,7 @@ export default function Scorecard({
             </div>
 
             <div className="px-4 py-3 border-b border-slate-200">
-                <div className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500 mb-2">Fall Of Wickets</div>
+                <div className="text-sm font-black uppercase tracking-[0.2em] text-slate-500 mb-2">Fall Of Wickets</div>
                 <div className="text-sm font-semibold leading-relaxed text-slate-800">
                     {scorecard.fallOfWickets.length > 0
                         ? scorecard.fallOfWickets.map((wicket) => {
@@ -361,16 +361,16 @@ export default function Scorecard({
                     <table className="w-full min-w-[500px] sm:min-w-[760px] text-left">
                         <thead className="bg-slate-50 border-y border-slate-200">
                             <tr>
-                                <th className="py-2.5 pl-4 text-[10px] font-black text-slate-500 uppercase tracking-[0.2em]">Bowling</th>
-                                <th className="py-3 text-right text-[10px] font-black text-slate-500 uppercase tracking-widest">O</th>
-                                <th className="py-3 text-right text-[10px] font-black text-slate-500 uppercase tracking-widest">M</th>
-                                <th className="py-3 text-right text-[10px] font-black text-slate-500 uppercase tracking-widest">R</th>
-                                <th className="py-3 text-right text-[10px] font-black text-slate-500 uppercase tracking-widest">W</th>
-                                <th className="py-3 text-right text-[10px] font-black text-slate-500 uppercase tracking-widest">ECON</th>
-                                <th className="py-3 text-right text-[10px] font-black text-slate-500 uppercase tracking-widest">0S</th>
-                                <th className="py-3 text-right text-[10px] font-black text-slate-500 uppercase tracking-widest">WD</th>
-                                <th className="py-3 text-right text-[10px] font-black text-slate-500 uppercase tracking-widest">NB</th>
-                                <th className="py-3 pr-4 text-right text-[10px] font-black text-slate-500 uppercase tracking-widest">&nbsp;</th>
+                                <th className="py-2.5 pl-4 text-sm font-black text-slate-500 uppercase tracking-[0.2em]">Bowling</th>
+                                <th className="py-3 text-right text-sm font-black text-slate-500 uppercase tracking-widest">O</th>
+                                <th className="py-3 text-right text-sm font-black text-slate-500 uppercase tracking-widest">M</th>
+                                <th className="py-3 text-right text-sm font-black text-slate-500 uppercase tracking-widest">R</th>
+                                <th className="py-3 text-right text-sm font-black text-slate-500 uppercase tracking-widest">W</th>
+                                <th className="py-3 text-right text-sm font-black text-slate-500 uppercase tracking-widest">ECON</th>
+                                <th className="py-3 text-right text-sm font-black text-slate-500 uppercase tracking-widest">0S</th>
+                                <th className="py-3 text-right text-sm font-black text-slate-500 uppercase tracking-widest">WD</th>
+                                <th className="py-3 text-right text-sm font-black text-slate-500 uppercase tracking-widest">NB</th>
+                                <th className="py-3 pr-4 text-right text-sm font-black text-slate-500 uppercase tracking-widest">&nbsp;</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -381,7 +381,7 @@ export default function Scorecard({
                                 return (
                                     <React.Fragment key={`${row.id}-${idx}`}>
                                         <tr className={`${idx % 2 ? "bg-slate-50/40" : "bg-white"} border-b border-slate-100`}>
-                                            <td className="py-3 pl-4 font-black text-xs text-slate-950">{row.name}</td>
+                                            <td className="py-3 pl-4 font-black text-sm text-slate-950">{row.name}</td>
                                             <td className="py-3 text-right font-bold text-sm text-slate-800">{row.overs}</td>
                                             <td className="py-3 text-right text-sm text-slate-600">{row.maidens}</td>
                                             <td className="py-3 text-right text-sm text-slate-600">{row.runs}</td>
@@ -406,12 +406,12 @@ export default function Scorecard({
                                         {isExpanded && hasWicketDetails && (
                                             <tr className="bg-orange-50/70 border-b border-orange-100">
                                                 <td colSpan="10" className="px-4 py-3">
-                                                    <div className="text-[10px] font-black uppercase tracking-[0.2em] text-orange-700 mb-2">
+                                                    <div className="text-sm font-black uppercase tracking-[0.2em] text-orange-700 mb-2">
                                                         Wicket Details
                                                     </div>
                                                     <div className="space-y-1">
                                                         {row.wicketDetails.map((detail, detailIdx) => (
-                                                            <div key={`${detail.dismissedId}-${detailIdx}`} className="text-xs sm:text-sm text-slate-700">
+                                                            <div key={`${detail.dismissedId}-${detailIdx}`} className="text-sm sm:text-sm text-slate-700">
                                                                 <span className="font-black text-slate-950">{detail.batterName}</span>
                                                                 <span className="text-slate-500"> at {detail.over} ov, </span>
                                                                 <span className="font-semibold">{detail.dismissal}</span>
@@ -430,7 +430,7 @@ export default function Scorecard({
             </div>
 
             <div className="px-4 py-4 bg-white border-t border-slate-200">
-                <div className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500 mb-2">
+                <div className="text-sm font-black uppercase tracking-[0.2em] text-slate-500 mb-2">
                     {bowlingTeamName} Playing XI
                 </div>
                 <div className="text-sm font-semibold leading-relaxed text-slate-800">

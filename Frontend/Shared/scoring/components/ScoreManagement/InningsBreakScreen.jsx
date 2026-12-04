@@ -21,7 +21,7 @@ const notationFor = (ball) => {
 
 const StatRow = ({ label, value }) => (
     <div className="flex items-center justify-between gap-3 border-b border-cric-border/60 py-2 last:border-0">
-        <span className="text-xs font-bold uppercase tracking-wider text-cric-muted">{label}</span>
+        <span className="text-sm font-bold uppercase tracking-wider text-cric-muted">{label}</span>
         <span className="text-sm font-black text-cric-text">{value}</span>
     </div>
 );
@@ -55,12 +55,12 @@ export default function InningsBreakScreen({
             <div className="sticky top-0 z-40 border-b border-cric-border bg-cric-card px-3 py-3 shadow-sm">
                 <div className="mx-auto flex max-w-5xl items-center justify-between gap-3">
                     <div className="min-w-0">
-                        <p className="text-[10px] font-black uppercase tracking-[0.35em] text-cric-accent">Innings break</p>
+                        <p className="text-sm font-black uppercase tracking-[0.35em] text-cric-accent">Innings break</p>
                         <h1 className="truncate text-lg font-black uppercase leading-tight sm:text-2xl">
                             {finishedTeam?.name || 'First innings'} innings complete
                         </h1>
                     </div>
-                    <span className="shrink-0 rounded-full bg-amber-500/15 px-3 py-1 text-[9px] font-black uppercase tracking-widest text-amber-600">
+                    <span className="shrink-0 rounded-full bg-amber-500/15 px-3 py-1 text-sm font-black uppercase tracking-widest text-amber-600">
                         Review
                     </span>
                 </div>
@@ -69,7 +69,7 @@ export default function InningsBreakScreen({
             <div className="mx-auto max-w-5xl space-y-3 p-3 sm:p-5">
                 <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,380px)]">
                     <section className="rounded-2xl border border-cric-border bg-cric-card p-4 shadow-sm">
-                        <p className="text-[10px] font-black uppercase tracking-[0.3em] text-cric-muted">
+                        <p className="text-sm font-black uppercase tracking-[0.3em] text-cric-muted">
                             {finishedTeam?.name || 'Batting team'} · 1st innings
                         </p>
                         <div className="mt-2 flex flex-wrap items-end gap-x-4 gap-y-1">
@@ -78,7 +78,7 @@ export default function InningsBreakScreen({
                             </p>
                             <p className="text-base font-bold text-cric-muted">({score?.overs || '0.0'} ov)</p>
                         </div>
-                        <div className="mt-3 flex flex-wrap gap-2 text-[11px] font-bold">
+                        <div className="mt-3 flex flex-wrap gap-2 text-sm font-bold">
                             <span className="rounded-full bg-cric-bg px-3 py-1">Extras {extras?.total || 0}</span>
                             <span className="rounded-full bg-cric-bg px-3 py-1">w {extras?.wides || 0}</span>
                             <span className="rounded-full bg-cric-bg px-3 py-1">nb {extras?.noBalls || 0}</span>
@@ -88,17 +88,17 @@ export default function InningsBreakScreen({
                     </section>
 
                     <section className="rounded-2xl border border-cric-accent/30 bg-cric-card p-4 shadow-sm">
-                        <p className="text-[10px] font-black uppercase tracking-[0.3em] text-cric-accent">Target</p>
+                        <p className="text-sm font-black uppercase tracking-[0.3em] text-cric-accent">Target</p>
                         <p className="mt-1 text-xl font-black leading-tight sm:text-2xl">
                             {chasingTeam?.name || 'Chasing team'} need {chase?.runsNeeded || 0} runs from {chase?.ballsRemaining || 0} balls
                         </p>
                         <div className="mt-2 grid grid-cols-2 gap-2 text-center">
                             <div className="rounded-xl bg-cric-bg p-2">
-                                <p className="text-[9px] font-black uppercase tracking-widest text-cric-muted">Target</p>
+                                <p className="text-sm font-black uppercase tracking-widest text-cric-muted">Target</p>
                                 <p className="text-lg font-black">{chase?.target || 0}</p>
                             </div>
                             <div className="rounded-xl bg-cric-bg p-2">
-                                <p className="text-[9px] font-black uppercase tracking-widest text-cric-muted">Req. rate</p>
+                                <p className="text-sm font-black uppercase tracking-widest text-cric-muted">Req. rate</p>
                                 <p className="text-lg font-black">{(chase?.requiredRunRate || 0).toFixed(2)}</p>
                             </div>
                         </div>
@@ -118,7 +118,7 @@ export default function InningsBreakScreen({
                         >
                             {reverting ? 'Undoing…' : 'Undo last ball'}
                         </button>
-                        <p className="mt-2 text-center text-[10px] font-bold text-cric-muted">
+                        <p className="mt-2 text-center text-sm font-bold text-cric-muted">
                             Undo the final ball if the innings ended on a mistake.
                         </p>
                     </section>
@@ -131,7 +131,7 @@ export default function InningsBreakScreen({
                             type="button"
                             onClick={() => setSection(item.id)}
                             aria-pressed={section === item.id}
-                            className={`score-touch-btn shrink-0 rounded-full px-4 py-2.5 text-[10px] font-black uppercase tracking-wider transition-all ${
+                            className={`score-touch-btn shrink-0 rounded-full px-4 py-2.5 text-sm font-black uppercase tracking-wider transition-all ${
                                 section === item.id
                                     ? 'bg-cric-accent text-cric-on-accent'
                                     : 'border border-cric-border bg-cric-card text-cric-muted hover:text-cric-text'
@@ -145,22 +145,22 @@ export default function InningsBreakScreen({
                 {section === 'summary' && (
                     <div className="grid gap-3 md:grid-cols-2">
                         <section className="rounded-2xl border border-cric-border bg-cric-card p-4 shadow-sm">
-                            <h2 className="text-xs font-black uppercase tracking-[0.25em] text-cric-accent">Top batters</h2>
+                            <h2 className="text-sm font-black uppercase tracking-[0.25em] text-cric-accent">Top batters</h2>
                             <div className="mt-2">
                                 {(data?.topBatters || []).length === 0 && (
-                                    <p className="py-2 text-xs font-semibold text-cric-muted">No batting data.</p>
+                                    <p className="py-2 text-sm font-semibold text-cric-muted">No batting data.</p>
                                 )}
                                 {(data?.topBatters || []).map((row) => (
                                     <div key={row.id || row.name} className="flex items-center justify-between gap-3 border-b border-cric-border/60 py-2 last:border-0">
                                         <div className="min-w-0">
                                             <p className="truncate text-sm font-black">{row.name}</p>
-                                            <p className="text-[10px] font-bold text-cric-muted">
+                                            <p className="text-sm font-bold text-cric-muted">
                                                 {row.balls} balls · {row.fours}×4 · {row.sixes}×6
                                             </p>
                                         </div>
                                         <div className="shrink-0 text-right">
                                             <p className="text-base font-black">{row.runs}</p>
-                                            <p className="text-[10px] font-bold text-cric-muted">SR {row.strikeRate.toFixed(2)}</p>
+                                            <p className="text-sm font-bold text-cric-muted">SR {row.strikeRate.toFixed(2)}</p>
                                         </div>
                                     </div>
                                 ))}
@@ -168,22 +168,22 @@ export default function InningsBreakScreen({
                         </section>
 
                         <section className="rounded-2xl border border-cric-border bg-cric-card p-4 shadow-sm">
-                            <h2 className="text-xs font-black uppercase tracking-[0.25em] text-blue-500">Top bowlers</h2>
+                            <h2 className="text-sm font-black uppercase tracking-[0.25em] text-blue-500">Top bowlers</h2>
                             <div className="mt-2">
                                 {(data?.topBowlers || []).length === 0 && (
-                                    <p className="py-2 text-xs font-semibold text-cric-muted">No bowling data.</p>
+                                    <p className="py-2 text-sm font-semibold text-cric-muted">No bowling data.</p>
                                 )}
                                 {(data?.topBowlers || []).map((row) => (
                                     <div key={row.id || row.name} className="flex items-center justify-between gap-3 border-b border-cric-border/60 py-2 last:border-0">
                                         <div className="min-w-0">
                                             <p className="truncate text-sm font-black">{row.name}</p>
-                                            <p className="text-[10px] font-bold text-cric-muted">
+                                            <p className="text-sm font-bold text-cric-muted">
                                                 {row.overs}-{row.maidens}-{row.runs}-{row.wickets} · Econ {row.economy.toFixed(2)}
                                             </p>
                                         </div>
                                         <div className="shrink-0 text-right">
                                             <p className="text-base font-black">{row.wickets}w</p>
-                                            <p className="text-[10px] font-bold text-cric-muted">{row.overs} ov</p>
+                                            <p className="text-sm font-bold text-cric-muted">{row.overs} ov</p>
                                         </div>
                                     </div>
                                 ))}
@@ -191,13 +191,13 @@ export default function InningsBreakScreen({
                         </section>
 
                         <section className="rounded-2xl border border-cric-border bg-cric-card p-4 shadow-sm">
-                            <h2 className="text-xs font-black uppercase tracking-[0.25em] text-cric-accent">Fall of wickets</h2>
+                            <h2 className="text-sm font-black uppercase tracking-[0.25em] text-cric-accent">Fall of wickets</h2>
                             <div className="mt-2 flex flex-wrap gap-2">
                                 {(data?.fallOfWickets || []).length === 0 && (
-                                    <p className="py-2 text-xs font-semibold text-cric-muted">No wickets.</p>
+                                    <p className="py-2 text-sm font-semibold text-cric-muted">No wickets.</p>
                                 )}
                                 {(data?.fallOfWickets || []).map((wicket) => (
-                                    <span key={wicket.key} className="rounded-full bg-cric-bg px-3 py-1.5 text-[11px] font-bold">
+                                    <span key={wicket.key} className="rounded-full bg-cric-bg px-3 py-1.5 text-sm font-bold">
                                         {wicket.wickets}-{wicket.runs} ({wicket.name}{wicket.overs ? `, ${wicket.overs}` : ''})
                                     </span>
                                 ))}
@@ -205,10 +205,10 @@ export default function InningsBreakScreen({
                         </section>
 
                         <section className="rounded-2xl border border-cric-border bg-cric-card p-4 shadow-sm">
-                            <h2 className="text-xs font-black uppercase tracking-[0.25em] text-cric-muted">Overs summary</h2>
+                            <h2 className="text-sm font-black uppercase tracking-[0.25em] text-cric-muted">Overs summary</h2>
                             <div className="mt-2">
                                 {(data?.oversSummary || []).length === 0 && (
-                                    <p className="py-2 text-xs font-semibold text-cric-muted">No overs bowled.</p>
+                                    <p className="py-2 text-sm font-semibold text-cric-muted">No overs bowled.</p>
                                 )}
                                 {(data?.oversSummary || []).map((row) => (
                                     <StatRow
@@ -269,9 +269,9 @@ export default function InningsBreakScreen({
                                     <div className="mb-2 flex items-center justify-between gap-2">
                                         <div className="min-w-0">
                                             <p className="text-sm font-black text-cric-accent">Over {(Number(over.overNumber) || 0) + 1}</p>
-                                            <p className="truncate text-[10px] font-bold text-cric-muted">{bowler}</p>
+                                            <p className="truncate text-sm font-bold text-cric-muted">{bowler}</p>
                                         </div>
-                                        <p className="shrink-0 text-xs font-black">
+                                        <p className="shrink-0 text-sm font-black">
                                             {runs} run{runs === 1 ? '' : 's'}
                                             {wickets > 0 && <span className="ml-2 text-red-500">{wickets}w</span>}
                                         </p>
@@ -280,7 +280,7 @@ export default function InningsBreakScreen({
                                         {(over.balls || []).map((ball, ballIndex) => (
                                             <span
                                                 key={ball._id || ballIndex}
-                                                className={`flex h-8 w-8 items-center justify-center rounded-lg text-[10px] font-black ${
+                                                className={`flex h-8 w-8 items-center justify-center rounded-lg text-sm font-black ${
                                                     ball.isWicket ? 'bg-red-600 text-white'
                                                         : Number(ball.runs) === 6 && !ball.isWide && !ball.isNoBall ? 'bg-purple-600 text-white'
                                                             : Number(ball.runs) === 4 && !ball.isWide && !ball.isNoBall ? 'bg-blue-600 text-white'

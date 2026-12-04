@@ -48,7 +48,7 @@ export default function PlayerProfile() {
             <div className="min-h-screen bg-gradient-to-b from-slate-100 to-slate-50 p-6 lg:p-10 flex items-center justify-center">
                 <div className="text-center">
                     <div className="inline-block animate-spin rounded-full h-12 w-12 border-4 border-blue-600 border-t-transparent"></div>
-                    <p className="mt-4 text-xs font-black text-slate-400 uppercase tracking-widest">
+                    <p className="mt-4 text-sm font-black text-slate-400 uppercase tracking-widest">
                         Loading player...
                     </p>
                 </div>
@@ -109,21 +109,21 @@ export default function PlayerProfile() {
             {/* Info Cards */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
                 <div className="bg-white rounded-xl shadow-lg p-4 text-center border border-slate-100">
-                    <p className="text-xs font-black uppercase tracking-widest text-slate-400">Team</p>
+                    <p className="text-sm font-black uppercase tracking-widest text-slate-400">Team</p>
                     <p className="text-lg font-black text-[#031d44] mt-1">
                         {player.team?.name || "Unassigned"}
                     </p>
                 </div>
                 <div className="bg-white rounded-xl shadow-lg p-4 text-center border border-slate-100">
-                    <p className="text-xs font-black uppercase tracking-widest text-slate-400">Campus</p>
+                    <p className="text-sm font-black uppercase tracking-widest text-slate-400">Campus</p>
                     <p className="text-lg font-black text-[#031d44] mt-1">{player.Campus || "-"}</p>
                 </div>
                 <div className="bg-white rounded-xl shadow-lg p-4 text-center border border-slate-100">
-                    <p className="text-xs font-black uppercase tracking-widest text-slate-400">Matches</p>
+                    <p className="text-sm font-black uppercase tracking-widest text-slate-400">Matches</p>
                     <p className="text-lg font-black text-[#031d44] mt-1">{battingStats.matches || 0}</p>
                 </div>
                 <div className="bg-white rounded-xl shadow-lg p-4 text-center border border-slate-100">
-                    <p className="text-xs font-black uppercase tracking-widest text-slate-400">Average</p>
+                    <p className="text-sm font-black uppercase tracking-widest text-slate-400">Average</p>
                     <p className="text-lg font-black text-[#031d44] mt-1">
                         {(battingStats.average || 0).toFixed(1)}
                     </p>
@@ -145,7 +145,7 @@ export default function PlayerProfile() {
                     ].map((stat) => (
                         <div key={stat.label} className="text-center p-4 bg-slate-50 rounded-xl">
                             <p className="text-2xl font-black text-[#031d44]">{stat.value}</p>
-                            <p className="text-slate-500 text-xs font-bold uppercase mt-1">{stat.label}</p>
+                            <p className="text-slate-500 text-sm font-bold uppercase mt-1">{stat.label}</p>
                         </div>
                     ))}
                 </div>
@@ -166,7 +166,7 @@ export default function PlayerProfile() {
                     ].map((stat) => (
                         <div key={stat.label} className="text-center p-4 bg-slate-50 rounded-xl">
                             <p className="text-2xl font-black text-[#031d44]">{stat.value}</p>
-                            <p className="text-slate-500 text-xs font-bold uppercase mt-1">{stat.label}</p>
+                            <p className="text-slate-500 text-sm font-bold uppercase mt-1">{stat.label}</p>
                         </div>
                     ))}
                 </div>
@@ -179,21 +179,21 @@ export default function PlayerProfile() {
                     <div className="flex items-center gap-4 p-4 bg-slate-50 rounded-xl">
                         <span className="text-3xl"><Icon name="bat" /></span>
                         <div>
-                            <p className="text-xs font-black uppercase tracking-widest text-slate-400">Batting Stance</p>
+                            <p className="text-sm font-black uppercase tracking-widest text-slate-400">Batting Stance</p>
                             <p className="font-bold text-slate-800">{player.battingStyle}</p>
                         </div>
                     </div>
                     <div className="flex items-center gap-4 p-4 bg-slate-50 rounded-xl">
                         <span className="text-3xl"><Icon name="ball" /></span>
                         <div>
-                            <p className="text-xs font-black uppercase tracking-widest text-slate-400">Bowling Arm</p>
+                            <p className="text-sm font-black uppercase tracking-widest text-slate-400">Bowling Arm</p>
                             <p className="font-bold text-slate-800">{player.bowlingStyle}</p>
                         </div>
                     </div>
                     <div className="flex items-center gap-4 p-4 bg-slate-50 rounded-xl">
                         <span className="text-3xl"><Icon name={roleIcon} /></span>
                         <div>
-                            <p className="text-xs font-black uppercase tracking-widest text-slate-400">Playing Role</p>
+                            <p className="text-sm font-black uppercase tracking-widest text-slate-400">Playing Role</p>
                             <p className="font-bold text-slate-800">{player.playingRole}</p>
                         </div>
                     </div>

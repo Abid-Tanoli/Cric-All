@@ -177,7 +177,7 @@ export default function SeriesList() {
 
       <main className="mx-auto max-w-7xl space-y-10 px-4 py-6">
         <section className="rounded-2xl bg-cric-card p-4 shadow-sm ring-1 ring-cric-border">
-          <label htmlFor="series-search" className="mb-2 block text-[10px] font-black uppercase tracking-widest text-cric-muted">Search Series & Tournaments</label>
+          <label htmlFor="series-search" className="mb-2 block text-sm font-black uppercase tracking-widest text-cric-muted">Search Series & Tournaments</label>
           <input
             id="series-search"
             value={search}
@@ -197,9 +197,9 @@ export default function SeriesList() {
             <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
               <div>
                 <h2 className="text-xl font-black uppercase tracking-tight text-cric-accent">Current Live Series & Tournaments</h2>
-                <p className="text-xs font-semibold text-cric-muted">Uses CricAll backend live cricket provider data.</p>
+                <p className="text-sm font-semibold text-cric-muted">Uses CricAll backend live cricket provider data.</p>
               </div>
-              <button onClick={loadData} className="rounded-xl bg-cric-accent px-4 py-2 text-[10px] font-black uppercase tracking-widest text-cric-on-accent">
+              <button onClick={loadData} className="rounded-xl bg-cric-accent px-4 py-2 text-sm font-black uppercase tracking-widest text-cric-on-accent">
                 Refresh
               </button>
             </div>
@@ -227,7 +227,7 @@ export default function SeriesList() {
         <section>
           <div className="mb-4">
             <h2 className="text-xl font-black uppercase tracking-tight text-cric-accent">CricAll Local Events</h2>
-            <p className="text-xs font-semibold text-cric-muted">Your own app events, tournaments, leagues and created matches.</p>
+            <p className="text-sm font-semibold text-cric-muted">Your own app events, tournaments, leagues and created matches.</p>
           </div>
 
           <div className="mb-3 flex gap-2 overflow-x-auto pb-2" aria-label="Filter by status">
@@ -238,7 +238,7 @@ export default function SeriesList() {
                   key={key || "all"}
                   onClick={() => setStatusFilter(key)}
                   aria-label={`Status: ${label}`}
-                  className={`whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-bold ${statusFilter === key ? "bg-cric-accent text-cric-on-accent" : "border border-cric-border bg-cric-card text-cric-muted hover:bg-cric-bg"}`}
+                  className={`whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-bold ${statusFilter === key ? "bg-cric-accent text-cric-on-accent" : "border border-cric-border bg-cric-card text-cric-muted hover:bg-cric-bg"}`}
                 >
                   {label} ({count})
                 </button>
@@ -247,11 +247,11 @@ export default function SeriesList() {
           </div>
 
           <div className="mb-6 flex gap-2 overflow-x-auto pb-3" aria-label="Filter by event type">
-            <button onClick={() => setFilter("")} className={`whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-bold ${!filter ? "bg-cric-accent text-cric-on-accent" : "border border-cric-border bg-cric-card text-cric-muted hover:bg-cric-bg"}`}>
+            <button onClick={() => setFilter("")} className={`whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-bold ${!filter ? "bg-cric-accent text-cric-on-accent" : "border border-cric-border bg-cric-card text-cric-muted hover:bg-cric-bg"}`}>
               All ({events.length})
             </button>
             {LOCAL_TYPES.map((type) => (
-              <button key={type} onClick={() => setFilter(type)} className={`whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-bold capitalize ${filter === type ? "bg-cric-accent text-cric-on-accent" : "border border-cric-border bg-cric-card text-cric-muted hover:bg-cric-bg"}`}>
+              <button key={type} onClick={() => setFilter(type)} className={`whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-bold capitalize ${filter === type ? "bg-cric-accent text-cric-on-accent" : "border border-cric-border bg-cric-card text-cric-muted hover:bg-cric-bg"}`}>
                 {type.replace("-", " ")} ({events.filter((event) => event.eventType === type).length})
               </button>
             ))}
@@ -269,22 +269,22 @@ export default function SeriesList() {
                     {event.logo ? <img src={event.logo} alt={event.name} className="h-full w-full object-contain" /> : <span className="text-6xl font-black text-white/80">{event.name?.charAt(0)}</span>}
                     <span
                       data-testid={`local-status-${event._id}`}
-                      className={`absolute right-3 top-3 rounded-full px-2 py-0.5 text-[9px] font-bold uppercase ${event.status === "live" ? "bg-red-600 text-white animate-pulse" : event.status === "ongoing" ? "bg-red-600 text-white" : event.status === "completed" ? "bg-green-600 text-white" : "bg-blue-500/30 text-blue-200"}`}
+                      className={`absolute right-3 top-3 rounded-full px-2 py-0.5 text-sm font-bold uppercase ${event.status === "live" ? "bg-red-600 text-white animate-pulse" : event.status === "ongoing" ? "bg-red-600 text-white" : event.status === "completed" ? "bg-green-600 text-white" : "bg-blue-500/30 text-blue-200"}`}
                     >
                       {event.status === "ongoing" ? "in progress" : (event.status || "upcoming")}
                     </span>
                   </div>
                   <div className="p-4">
-                  <p className="text-[10px] font-bold uppercase text-cric-muted">{event.eventType?.replace("-", " ") || "event"}</p>
+                  <p className="text-sm font-bold uppercase text-cric-muted">{event.eventType?.replace("-", " ") || "event"}</p>
                   <h3 className="truncate text-base font-black uppercase tracking-tight text-cric-accent transition-colors group-hover:text-cric-accent">{event.name}</h3>
-                  <div className="mt-2 flex items-center gap-3 text-[10px] font-bold text-cric-muted">
+                  <div className="mt-2 flex items-center gap-3 text-sm font-bold text-cric-muted">
                       <span>{event.teams?.length || 0} Teams</span>
                       <span>-</span>
                       <span>{event.matches?.length || 0} Matches</span>
                       {event.startDate && <><span>-</span><span>{new Date(event.startDate).toLocaleDateString()}</span></>}
                     </div>
                     {championByEvent.get(String(event._id)) && (
-                      <p data-testid={`local-champion-${event._id}`} className="mt-2 truncate text-xs font-bold text-amber-600 dark:text-amber-400">
+                      <p data-testid={`local-champion-${event._id}`} className="mt-2 truncate text-sm font-bold text-amber-600 dark:text-amber-400">
                         Champions: <span className="text-cric-text">{championByEvent.get(String(event._id))}</span>
                       </p>
                     )}

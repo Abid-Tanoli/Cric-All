@@ -133,7 +133,7 @@ export default function ChangePassword() {
                   required={hasPassword}
                 />
                 {passwordStateUnknown ? (
-                  <p className="mt-1 text-[10px] font-semibold text-cric-muted">
+                  <p className="mt-1 text-sm font-semibold text-cric-muted">
                     Leave blank if you have never set a password.
                   </p>
                 ) : null}
@@ -173,7 +173,7 @@ export default function ChangePassword() {
               />
             </div>
 
-            <label className="flex items-center gap-2 text-xs font-bold text-cric-muted">
+            <label className="flex items-center gap-2 text-sm font-bold text-cric-muted">
               <input
                 type="checkbox"
                 checked={showPasswords}
@@ -183,7 +183,7 @@ export default function ChangePassword() {
               Show passwords
             </label>
 
-            <p className="text-xs font-semibold text-cric-muted">
+            <p className="text-sm font-semibold text-cric-muted">
               Use at least 8 characters, including a letter and a number.
             </p>
 

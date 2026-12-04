@@ -57,11 +57,11 @@ export default function Navbar({ onMenuClick, compact = false }) {
 
         <div className="text-right hidden sm:block min-w-0">
           <p className="text-sm font-semibold text-cric-text truncate">{user?.name || "Admin"}</p>
-          <p className="text-xs text-cric-muted truncate max-w-[140px]">{user?.email}</p>
+          <p className="text-sm text-cric-muted truncate max-w-[140px]">{user?.email}</p>
         </div>
         <button
           onClick={handleLogout}
-          className="px-4 py-2 bg-cric-accent hover:bg-orange-600 text-cric-on-accent text-xs font-bold uppercase rounded-lg transition-colors"
+          className="px-4 py-2 bg-cric-accent hover:bg-orange-600 text-cric-on-accent text-sm font-bold uppercase rounded-lg transition-colors"
         >
           Logout
         </button>

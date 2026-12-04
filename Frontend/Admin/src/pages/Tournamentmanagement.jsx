@@ -12,8 +12,8 @@ const FIXTURE_FORMATS = [
 ];
 
 const inputCls = 'border border-slate-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#031d44] w-full';
-const btnPrimary = 'bg-[#031d44] hover:bg-slate-800 text-white font-black text-xs uppercase tracking-widest rounded-xl px-4 py-2 disabled:opacity-50';
-const btnGhost = 'bg-slate-200 hover:bg-slate-300 text-[#031d44] font-black text-xs uppercase tracking-widest rounded-xl px-4 py-2';
+const btnPrimary = 'bg-[#031d44] hover:bg-slate-800 text-white font-black text-sm uppercase tracking-widest rounded-xl px-4 py-2 disabled:opacity-50';
+const btnGhost = 'bg-slate-200 hover:bg-slate-300 text-[#031d44] font-black text-sm uppercase tracking-widest rounded-xl px-4 py-2';
 
 const emptyForm = {
     name: '',
@@ -547,7 +547,7 @@ export default function TournamentManagement() {
                     </select>
                     <input className={inputCls} aria-label="Manual fixture stage label" placeholder="Slot label (QF1, SF2, Final)" value={manual.stageLabel} onChange={(e) => setManual({ ...manual, stageLabel: e.target.value })} />
                 </div>
-                <p className="text-xs text-slate-500 mb-3">
+                <p className="text-sm text-slate-500 mb-3">
                     Leave the date empty for a TBD fixture. A semi-final may only be drawn from quarter-final winners and the final from semi-final winners.
                 </p>
                 <button className={btnPrimary} onClick={createManualFixture} disabled={!manual.team1 || !manual.team2}>Add fixture</button>
@@ -573,7 +573,7 @@ export default function TournamentManagement() {
                         <p className="text-slate-500">No fixtures match these filters.</p>
                     ) : groupedFixtures.map((grp) => (
                         <div key={`${grp.group}-${grp.round}`}>
-                            <h5 className="font-black text-xs uppercase tracking-widest text-slate-500 mb-2">
+                            <h5 className="font-black text-sm uppercase tracking-widest text-slate-500 mb-2">
                                 {grp.group ? `Group ${grp.group} · ` : ''}Round {grp.round}
                             </h5>
                             <div className="space-y-3">
@@ -585,7 +585,7 @@ export default function TournamentManagement() {
                                                     {teamName(m.teams?.[0])} vs {teamName(m.teams?.[1])}
                                                 </p>
                                                 <p className="text-sm text-slate-500">{fmtDate(m.startAt)} · {m.venue || 'Venue TBD'}</p>
-                                                <span className="inline-block mt-1 text-xs font-bold uppercase tracking-widest text-slate-600">{m.status}</span>
+                                                <span className="inline-block mt-1 text-sm font-bold uppercase tracking-widest text-slate-600">{m.status}</span>
                                             </div>
                                             <div className="flex flex-wrap gap-2">
                                                 <Link className={btnPrimary} to={`/admin/score/${m._id}`}>Open scoring</Link>
@@ -664,7 +664,7 @@ export default function TournamentManagement() {
                 Set the end-of-tournament honours. Choose &ldquo;Not awarded&rdquo; to clear one.
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <label className="flex flex-col gap-1 text-xs font-bold text-slate-600">
+                <label className="flex flex-col gap-1 text-sm font-bold text-slate-600">
                     Champion
                     <select
                         aria-label="Tournament champion"
@@ -676,7 +676,7 @@ export default function TournamentManagement() {
                         {tournamentTeams.map((t) => <option key={t._id} value={t._id}>{teamName(t)}</option>)}
                     </select>
                 </label>
-                <label className="flex flex-col gap-1 text-xs font-bold text-slate-600">
+                <label className="flex flex-col gap-1 text-sm font-bold text-slate-600">
                     Runner-up
                     <select
                         aria-label="Tournament runner-up"
@@ -688,7 +688,7 @@ export default function TournamentManagement() {
                         {tournamentTeams.map((t) => <option key={t._id} value={t._id}>{teamName(t)}</option>)}
                     </select>
                 </label>
-                <label className="flex flex-col gap-1 text-xs font-bold text-slate-600">
+                <label className="flex flex-col gap-1 text-sm font-bold text-slate-600">
                     Player of the Tournament
                     <select
                         aria-label="Player of the tournament"
@@ -700,7 +700,7 @@ export default function TournamentManagement() {
                         {awardPlayerOptions.map((p) => <option key={p.id} value={p.id}>{p.name} ({p.team})</option>)}
                     </select>
                 </label>
-                <label className="flex flex-col gap-1 text-xs font-bold text-slate-600">
+                <label className="flex flex-col gap-1 text-sm font-bold text-slate-600">
                     Best Batsman
                     <select
                         aria-label="Best batsman"
@@ -712,7 +712,7 @@ export default function TournamentManagement() {
                         {awardPlayerOptions.map((p) => <option key={p.id} value={p.id}>{p.name} ({p.team})</option>)}
                     </select>
                 </label>
-                <label className="flex flex-col gap-1 text-xs font-bold text-slate-600">
+                <label className="flex flex-col gap-1 text-sm font-bold text-slate-600">
                     Best Bowler
                     <select
                         aria-label="Best bowler"
@@ -726,7 +726,7 @@ export default function TournamentManagement() {
                 </label>
             </div>
             {awardPlayerOptions.length === 0 && (
-                <p className="text-xs text-slate-500">
+                <p className="text-sm text-slate-500">
                     No squads have been imported for this tournament, so the player awards will stay empty.
                 </p>
             )}
@@ -735,17 +735,17 @@ export default function TournamentManagement() {
             <div className="border-t border-slate-200 pt-5 mt-2 space-y-4">
                 <div>
                     <h3 className="text-sm font-black uppercase tracking-wide text-[#031d44]">Official awards</h3>
-                    <p className="text-xs text-slate-500 mt-1">
+                    <p className="text-sm text-slate-500 mt-1">
                         Organiser-confirmed honours. Empty picks are suggested from the tournament stats, but the final choice is
                         yours and is labelled &ldquo;Official&rdquo; on the public page. They never change points or ranking order
                         and stay private until you publish them.
                     </p>
                 </div>
                 <div>
-                    <p className="text-xs font-bold text-slate-600 mb-2">Official Top 3 podium</p>
+                    <p className="text-sm font-bold text-slate-600 mb-2">Official Top 3 podium</p>
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                         {['1st', '2nd', '3rd'].map((place, index) => (
-                            <div key={place} className="flex flex-col gap-1 text-xs font-bold text-slate-600">
+                            <div key={place} className="flex flex-col gap-1 text-sm font-bold text-slate-600">
                                 <label htmlFor={`official-place-${index}`}>{place} place</label>
                                 <div className="flex gap-2">
                                     <select
@@ -761,7 +761,7 @@ export default function TournamentManagement() {
                                     <button
                                         type="button"
                                         aria-label={`Clear official ${place} place`}
-                                        className="px-3 py-2 rounded-lg border border-slate-300 text-xs font-bold text-slate-600 hover:bg-slate-100"
+                                        className="px-3 py-2 rounded-lg border border-slate-300 text-sm font-bold text-slate-600 hover:bg-slate-100"
                                         onClick={() => setPodiumPlace(index, '')}
                                     >
                                         Clear
@@ -771,7 +771,7 @@ export default function TournamentManagement() {
                         ))}
                     </div>
                     <div className="mt-2 flex flex-wrap items-center gap-3">
-                        <p className="text-[11px] text-slate-500">
+                        <p className="text-sm text-slate-500">
                             The 1st-place pick is the official Player of the Tournament. Leave 2nd and 3rd empty for a one-player podium.
                         </p>
                         <input
@@ -798,7 +798,7 @@ export default function TournamentManagement() {
                             || (field === 'emergingPlayer' ? awardStats?.playerOfTournament?.rows?.[0]?.playerId : null);
                         return (
                             <div key={field} className="rounded-lg border border-slate-200 p-3 space-y-2">
-                                <label htmlFor={`official-${field}`} className="text-xs font-bold text-slate-600">{label}</label>
+                                <label htmlFor={`official-${field}`} className="text-sm font-bold text-slate-600">{label}</label>
                                 <div className="flex gap-2">
                                     <select
                                         id={`official-${field}`}
@@ -813,7 +813,7 @@ export default function TournamentManagement() {
                                     <button
                                         type="button"
                                         aria-label={`Clear ${label.toLowerCase()}`}
-                                        className="px-3 py-2 rounded-lg border border-slate-300 text-xs font-bold text-slate-600 hover:bg-slate-100"
+                                        className="px-3 py-2 rounded-lg border border-slate-300 text-sm font-bold text-slate-600 hover:bg-slate-100"
                                         onClick={() => setOfficialAwardsForm({ ...officialAwardsForm, [field]: '' })}
                                     >
                                         Clear
@@ -830,7 +830,7 @@ export default function TournamentManagement() {
                                 {suggestedId && suggestedId !== officialAwardsForm[field] ? (
                                     <button
                                         type="button"
-                                        className="text-[11px] font-bold text-blue-700 hover:underline"
+                                        className="text-sm font-bold text-blue-700 hover:underline"
                                         aria-label={`Use stats suggestion for ${label}`}
                                         onClick={() => setOfficialAwardsForm({ ...officialAwardsForm, [field]: suggestedId })}
                                     >
@@ -840,7 +840,7 @@ export default function TournamentManagement() {
                             </div>
                         );
                     })}
-                    <label className="flex flex-col gap-1 text-xs font-bold text-slate-600 md:col-span-2">
+                    <label className="flex flex-col gap-1 text-sm font-bold text-slate-600 md:col-span-2">
                         Note (optional)
                         <textarea
                             aria-label="Official awards note"
@@ -853,7 +853,7 @@ export default function TournamentManagement() {
                     </label>
                 </div>
                 <div className="rounded-lg border border-slate-200 p-3 space-y-3">
-                    <p className="text-xs font-bold text-slate-600">Custom awards</p>
+                    <p className="text-sm font-bold text-slate-600">Custom awards</p>
                     {officialAwardsForm.customAwards.map((award, index) => (
                         <div key={index} className="grid grid-cols-1 md:grid-cols-[1fr_1fr_1fr_auto] gap-2 items-end">
                             <input
@@ -884,7 +884,7 @@ export default function TournamentManagement() {
                             <button
                                 type="button"
                                 aria-label={`Remove custom award ${index + 1}`}
-                                className="px-3 py-2 rounded-lg border border-red-300 text-xs font-bold text-red-600 hover:bg-red-50"
+                                className="px-3 py-2 rounded-lg border border-red-300 text-sm font-bold text-red-600 hover:bg-red-50"
                                 onClick={() => removeCustomAward(index)}
                             >
                                 Remove
@@ -901,7 +901,7 @@ export default function TournamentManagement() {
                         Add custom award
                     </button>
                 </div>
-                <label className="flex items-start gap-2 text-xs text-slate-600">
+                <label className="flex items-start gap-2 text-sm text-slate-600">
                     <input
                         type="checkbox"
                         aria-label="Publish official awards"
@@ -937,7 +937,7 @@ export default function TournamentManagement() {
                     <input type="date" className={inputCls} value={form.startDate} onChange={(e) => setForm({ ...form, startDate: e.target.value })} required />
                     <input type="date" className={inputCls} value={form.endDate} onChange={(e) => setForm({ ...form, endDate: e.target.value })} required />
                     <input className={inputCls} placeholder="Venue" value={form.venue} onChange={(e) => setForm({ ...form, venue: e.target.value })} />
-                    <label className="flex items-center gap-2 text-xs font-bold text-slate-600">
+                    <label className="flex items-center gap-2 text-sm font-bold text-slate-600">
                         <input
                             type="checkbox"
                             checked={form.rules?.twelfthManEnabled === true}
@@ -952,7 +952,7 @@ export default function TournamentManagement() {
                         )}
                     </div>
                     <div className="md:col-span-2 lg:col-span-4">
-                        <p className="text-xs font-bold uppercase tracking-widest text-slate-500 mb-2">Teams ({form.teams.length} selected)</p>
+                        <p className="text-sm font-bold uppercase tracking-widest text-slate-500 mb-2">Teams ({form.teams.length} selected)</p>
                         <div className="flex flex-wrap gap-2 max-h-40 overflow-y-auto">
                             {allTeams.map((t) => {
                                 const active = form.teams.includes(t._id);
@@ -961,7 +961,7 @@ export default function TournamentManagement() {
                                         type="button"
                                         key={t._id}
                                         onClick={() => toggleTeam(t._id)}
-                                        className={`px-3 py-1 rounded-lg text-xs font-bold border ${active ? 'bg-[#031d44] text-white border-[#031d44]' : 'bg-white text-slate-600 border-slate-300'}`}
+                                        className={`px-3 py-1 rounded-lg text-sm font-bold border ${active ? 'bg-[#031d44] text-white border-[#031d44]' : 'bg-white text-slate-600 border-slate-300'}`}
                                     >
                                         {teamName(t)}
                                     </button>
@@ -985,7 +985,7 @@ export default function TournamentManagement() {
                                 <div>
                                     <p className="font-bold text-[#031d44]">{t.name}</p>
                                     <p className="text-sm text-slate-500">{t.type} · {t.format} · {t.venue || 'Venue TBD'}</p>
-                                    <p className="text-xs text-slate-400">{fmtDate(t.startDate)} – {fmtDate(t.endDate)}</p>
+                                    <p className="text-sm text-slate-400">{fmtDate(t.startDate)} – {fmtDate(t.endDate)}</p>
                                 </div>
                                 <div className="flex flex-wrap gap-2">
                                     <button className={btnPrimary} onClick={() => setSelectedId(t._id)}>Manage</button>

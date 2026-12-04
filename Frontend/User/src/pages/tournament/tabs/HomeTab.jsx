@@ -9,7 +9,7 @@ function StatBox({ value, label, tone = "text-cric-text" }) {
   return (
     <div className="bg-cric-card rounded-xl p-4 border border-cric-border text-center">
       <div className={`text-2xl font-black ${tone}`}>{value}</div>
-      <div className="text-[10px] font-bold text-cric-muted uppercase tracking-widest mt-1">{label}</div>
+      <div className="text-sm font-bold text-cric-muted uppercase tracking-widest mt-1">{label}</div>
     </div>
   );
 }
@@ -20,7 +20,7 @@ function MiniMatchLink({ match }) {
       <p className="font-bold text-sm text-cric-text">
         {(match.teams || []).map(teamShortName).filter(Boolean).join(" vs ") || match.title}
       </p>
-      <p className="text-xs text-cric-muted">
+      <p className="text-sm text-cric-muted">
         {match.result?.description || (match.startAt ? new Date(match.startAt).toLocaleString() : "Date TBD")}
       </p>
     </Link>
@@ -43,7 +43,7 @@ export default function HomeTab({ tournament, content, matches = [], stats = {},
         <div className="bg-cric-card rounded-2xl shadow-sm p-6 border border-cric-border">
           {overview.shortDescription && <p className="text-sm text-cric-text">{overview.shortDescription}</p>}
           {overview.city && (
-            <p className="text-xs font-bold text-cric-muted uppercase tracking-widest mt-2">{overview.city}</p>
+            <p className="text-sm font-bold text-cric-muted uppercase tracking-widest mt-2">{overview.city}</p>
           )}
         </div>
       )}

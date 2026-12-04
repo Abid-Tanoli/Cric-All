@@ -47,7 +47,7 @@ export default function ArticleDetail({ tournamentId, slug, basePath }) {
           <h1 className="text-2xl sm:text-3xl font-black text-cric-text leading-tight">{article.title}</h1>
           <ShareButton title={article.title} />
         </div>
-        <p className="mt-2 text-[10px] font-bold text-cric-muted uppercase tracking-widest">
+        <p className="mt-2 text-sm font-bold text-cric-muted uppercase tracking-widest">
           {article.publishedAt ? new Date(article.publishedAt).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }) : ""}
         </p>
         {/* The backend sanitizes the body; render it as text, never as HTML. */}

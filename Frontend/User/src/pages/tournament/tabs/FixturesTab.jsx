@@ -73,7 +73,7 @@ export default function FixturesTab({ matches = [] }) {
               key={option.value}
               type="button"
               onClick={() => setStatus(option.value)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider border transition ${
+              className={`px-3 py-1.5 rounded-lg text-sm font-bold uppercase tracking-wider border transition ${
                 status === option.value
                   ? "bg-cric-accent text-cric-on-accent border-cric-accent"
                   : "bg-cric-bg text-cric-muted border-cric-border hover:text-cric-text"

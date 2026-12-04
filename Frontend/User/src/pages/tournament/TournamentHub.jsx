@@ -147,13 +147,13 @@ export default function TournamentHub() {
                 <h1 className="text-3xl font-black uppercase tracking-tight mb-2 truncate">{tournament.name}</h1>
                 <div className="flex items-center gap-3 text-sm text-white/70 flex-wrap">
                   {tournament.type && (
-                    <span className="px-3 py-1 bg-white/10 rounded-full text-xs font-bold uppercase">{String(tournament.type).replace("-", " ")}</span>
+                    <span className="px-3 py-1 bg-white/10 rounded-full text-sm font-bold uppercase">{String(tournament.type).replace("-", " ")}</span>
                   )}
                   {(overview.format || tournament.format) && (
-                    <span className="px-3 py-1 bg-white/10 rounded-full text-xs font-bold uppercase">{overview.format || tournament.format}</span>
+                    <span className="px-3 py-1 bg-white/10 rounded-full text-sm font-bold uppercase">{overview.format || tournament.format}</span>
                   )}
                   <span
-                    className={`px-3 py-1 rounded-full text-xs font-bold uppercase ${
+                    className={`px-3 py-1 rounded-full text-sm font-bold uppercase ${
                       displayStatus === "live" ? "bg-red-600 text-white animate-pulse"
                         : displayStatus === "ongoing" ? "bg-red-600 text-white"
                           : displayStatus === "completed" ? "bg-green-600 text-white"
@@ -162,7 +162,7 @@ export default function TournamentHub() {
                   >
                     {displayStatus}
                   </span>
-                  <span className="text-xs">{counts.matches} Matches</span>
+                  <span className="text-sm">{counts.matches} Matches</span>
                   <ShareButton title={tournament.name} />
                 </div>
                 <p className="text-sm text-white/60 mt-2">
@@ -189,7 +189,7 @@ export default function TournamentHub() {
                   key={t.key}
                   to={to}
                   aria-current={active ? "page" : undefined}
-                  className={`px-6 py-4 text-xs font-black uppercase tracking-widest transition-all relative shrink-0 ${
+                  className={`px-6 py-4 text-sm font-black uppercase tracking-widest transition-all relative shrink-0 ${
                     active ? "text-white" : "text-white/50 hover:text-white"
                   }`}
                 >

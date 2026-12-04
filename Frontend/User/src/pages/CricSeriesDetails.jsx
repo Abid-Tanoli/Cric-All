@@ -42,10 +42,10 @@ export default function CricSeriesDetails() {
 
       <section className="bg-gradient-to-r from-cric-accent via-cric-accent to-cric-accent py-8 text-white">
         <div className="mx-auto max-w-7xl px-4">
-          <Link to="/series" className="text-xs font-black uppercase tracking-widest text-blue-200 hover:text-white">Back to series</Link>
+          <Link to="/series" className="text-sm font-black uppercase tracking-widest text-blue-200 hover:text-white">Back to series</Link>
           <h1 className="mt-4 text-3xl font-black uppercase tracking-tight">{series?.name || "Series Details"}</h1>
           {series && (
-            <div className="mt-3 flex flex-wrap gap-2 text-xs font-bold text-blue-100">
+            <div className="mt-3 flex flex-wrap gap-2 text-sm font-bold text-blue-100">
               <span className="rounded-full bg-white/10 px-3 py-1">{formatDate(series.startDate)} - {formatDate(series.endDate)}</span>
               <span className="rounded-full bg-white/10 px-3 py-1">ODI {series.odi}</span>
               <span className="rounded-full bg-white/10 px-3 py-1">T20 {series.t20}</span>

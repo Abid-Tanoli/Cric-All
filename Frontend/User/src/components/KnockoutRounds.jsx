@@ -19,7 +19,7 @@ function SlotCard({ match }) {
   if (!match) {
     return (
       <div className="rounded-xl border border-dashed border-cric-border bg-cric-card/60 p-4 text-center">
-        <p className="text-[10px] font-black uppercase tracking-widest text-cric-muted">To be decided</p>
+        <p className="text-sm font-black uppercase tracking-widest text-cric-muted">To be decided</p>
       </div>
     );
   }
@@ -33,10 +33,10 @@ function SlotCard({ match }) {
       className="block rounded-xl border border-cric-border bg-cric-card shadow-sm p-3 hover:border-cric-text/40 transition"
     >
       <div className="flex items-center justify-between mb-2">
-        <span className="text-[10px] font-black uppercase tracking-widest text-cric-muted">
+        <span className="text-sm font-black uppercase tracking-widest text-cric-muted">
           {match.stageLabel || "\u00A0"}
         </span>
-        <span className="text-[10px] font-bold text-cric-muted">{whenLabel(match.startAt)}</span>
+        <span className="text-sm font-bold text-cric-muted">{whenLabel(match.startAt)}</span>
       </div>
       {teams.map((team, index) => {
         const isWinner = Boolean(winnerId && team.id === winnerId);
@@ -48,7 +48,7 @@ function SlotCard({ match }) {
             }`}
           >
             <span className="truncate">{team.name}</span>
-            {isWinner && <span className="text-[10px] font-black text-green-600">WON</span>}
+            {isWinner && <span className="text-sm font-black text-green-600">WON</span>}
           </div>
         );
       })}

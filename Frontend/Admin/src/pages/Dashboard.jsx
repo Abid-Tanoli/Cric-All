@@ -62,19 +62,19 @@ export default function Dashboard() {
             {/* Stats Grid */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
                 <div className="bg-cric-card rounded-2xl shadow-lg p-6 border border-cric-border">
-                    <p className="text-xs font-black uppercase tracking-widest text-cric-muted">Total Matches</p>
+                    <p className="text-sm font-black uppercase tracking-widest text-cric-muted">Total Matches</p>
                     <p className="text-4xl font-black text-cric-text mt-2">{stats.totalMatches}</p>
                 </div>
                 <div className="bg-cric-card rounded-2xl shadow-lg p-6 border border-cric-border">
-                    <p className="text-xs font-black uppercase tracking-widest text-cric-muted">Live Matches</p>
+                    <p className="text-sm font-black uppercase tracking-widest text-cric-muted">Live Matches</p>
                     <p className="text-4xl font-black text-green-600 mt-2">{stats.liveMatches}</p>
                 </div>
                 <div className="bg-cric-card rounded-2xl shadow-lg p-6 border border-cric-border">
-                    <p className="text-xs font-black uppercase tracking-widest text-cric-muted">Total Teams</p>
+                    <p className="text-sm font-black uppercase tracking-widest text-cric-muted">Total Teams</p>
                     <p className="text-4xl font-black text-blue-600 mt-2">{teams.length}</p>
                 </div>
                 <div className="bg-cric-card rounded-2xl shadow-lg p-6 border border-cric-border">
-                    <p className="text-xs font-black uppercase tracking-widest text-cric-muted">Total Players</p>
+                    <p className="text-sm font-black uppercase tracking-widest text-cric-muted">Total Players</p>
                     <p className="text-4xl font-black text-purple-600 mt-2">{players.length}</p>
                 </div>
             </div>
@@ -86,21 +86,21 @@ export default function Dashboard() {
                     className="p-6 bg-gradient-to-br from-[#031d44] to-slate-800 text-white rounded-2xl shadow-xl hover:shadow-2xl transition-all active:scale-95"
                 >
                     <h3 className="text-sm font-black uppercase tracking-widest">Create Match / Tournament</h3>
-                    <p className="text-xs text-slate-300 mt-2">Schedule events across all categories</p>
+                    <p className="text-sm text-slate-300 mt-2">Schedule events across all categories</p>
                 </Link>
                 <Link
                     to="/admin/live"
                     className="p-6 bg-gradient-to-br from-green-600 to-green-800 text-white rounded-2xl shadow-xl hover:shadow-2xl transition-all active:scale-95"
                 >
                     <h3 className="text-sm font-black uppercase tracking-widest">Live Scores</h3>
-                    <p className="text-xs text-green-100 mt-2">View ongoing matches</p>
+                    <p className="text-sm text-green-100 mt-2">View ongoing matches</p>
                 </Link>
                 <Link
                     to="/admin/players"
                     className="p-6 bg-gradient-to-br from-blue-600 to-blue-800 text-white rounded-2xl shadow-xl hover:shadow-2xl transition-all active:scale-95"
                 >
                     <h3 className="text-sm font-black uppercase tracking-widest">Manage Players</h3>
-                    <p className="text-xs text-blue-100 mt-2">Add or edit players</p>
+                    <p className="text-sm text-blue-100 mt-2">Add or edit players</p>
                 </Link>
             </div>
 
@@ -110,7 +110,7 @@ export default function Dashboard() {
                     <h2 className="text-lg font-black text-cric-text uppercase tracking-widest">
                         Recent Matches
                     </h2>
-                    <Link to="/admin/events" className="text-xs font-bold text-cric-accent hover:underline">
+                    <Link to="/admin/events" className="text-sm font-bold text-cric-accent hover:underline">
                         View All →
                     </Link>
                 </div>
@@ -126,7 +126,7 @@ export default function Dashboard() {
                                     {match.teams?.[0]?.name || "Team A"} vs{" "}
                                     {match.teams?.[1]?.name || "Team B"}
                                 </p>
-                                <p className="text-xs text-cric-muted mt-1">
+                                <p className="text-sm text-cric-muted mt-1">
                                     {new Date(match.startAt).toLocaleDateString()}
                                 </p>
                             </div>
@@ -137,7 +137,7 @@ export default function Dashboard() {
                                     {match.innings?.[1]?.runs || 0}/{match.innings?.[1]?.wickets || 0}
                                 </p>
                                 <span
-                                    className={`px-3 py-1 rounded-lg text-[10px] font-black uppercase tracking-widest ${match.status === "live"
+                                    className={`px-3 py-1 rounded-lg text-sm font-black uppercase tracking-widest ${match.status === "live"
                                         ? "bg-green-100 text-green-700"
                                         : match.status === "completed"
                                             ? "bg-slate-200 text-slate-600"

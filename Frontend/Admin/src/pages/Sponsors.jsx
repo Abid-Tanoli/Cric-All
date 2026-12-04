@@ -21,11 +21,11 @@ const BLANK_FORM = {
 const inputCls =
   "border border-slate-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#031d44] w-full";
 const btnPrimary =
-  "bg-[#031d44] hover:bg-slate-800 text-white font-black text-xs uppercase tracking-widest rounded-xl px-4 py-2 disabled:opacity-50";
+  "bg-[#031d44] hover:bg-slate-800 text-white font-black text-sm uppercase tracking-widest rounded-xl px-4 py-2 disabled:opacity-50";
 const btnGhost =
-  "bg-slate-200 hover:bg-slate-300 text-[#031d44] font-black text-xs uppercase tracking-widest rounded-xl px-4 py-2 disabled:opacity-50";
+  "bg-slate-200 hover:bg-slate-300 text-[#031d44] font-black text-sm uppercase tracking-widest rounded-xl px-4 py-2 disabled:opacity-50";
 const btnDanger =
-  "bg-red-600 hover:bg-red-700 text-white font-black text-xs uppercase tracking-widest rounded-xl px-4 py-2 disabled:opacity-50";
+  "bg-red-600 hover:bg-red-700 text-white font-black text-sm uppercase tracking-widest rounded-xl px-4 py-2 disabled:opacity-50";
 
 const API_ORIGIN = API_BASE_URL.replace(/\/api\/?$/, "");
 const assetUrl = (url) => {
@@ -52,9 +52,9 @@ const formFromSponsor = (sponsor) => ({
 function Field({ label, children, hint }) {
   return (
     <label className="block">
-      <span className="block text-xs font-bold uppercase tracking-widest text-slate-500 mb-1">{label}</span>
+      <span className="block text-sm font-bold uppercase tracking-widest text-slate-500 mb-1">{label}</span>
       {children}
-      {hint ? <span className="block text-[11px] text-slate-500 mt-1">{hint}</span> : null}
+      {hint ? <span className="block text-sm text-slate-500 mt-1">{hint}</span> : null}
     </label>
   );
 }
@@ -302,11 +302,11 @@ export default function Sponsors() {
               </select>
             </Field>
           </div>
-          <p className="text-xs font-bold text-slate-500 pb-3">
+          <p className="text-sm font-bold text-slate-500 pb-3">
             Showing {sponsors.length} sponsor(s) · {titleCount} active title · {supportingCount} active supporting
           </p>
         </div>
-        <p className="text-[11px] text-slate-500 mt-3">
+        <p className="text-sm text-slate-500 mt-3">
           A tournament filter shows that tournament&apos;s sponsors plus platform-wide sponsors. Only one
           active title and six active supporting sponsors are allowed per tournament view.
         </p>
@@ -426,7 +426,7 @@ export default function Sponsors() {
             className="mt-4 h-20 w-20 rounded-xl border border-slate-200 bg-white object-contain"
           />
         ) : null}
-        <label className="flex items-center gap-2 mt-4 text-xs font-bold text-slate-600">
+        <label className="flex items-center gap-2 mt-4 text-sm font-bold text-slate-600">
           <input
             type="checkbox"
             checked={form.active}
@@ -464,7 +464,7 @@ export default function Sponsors() {
                   </span>
                   <div className="min-w-0">
                     <p className="font-bold text-[#031d44] truncate">{sponsor.name}</p>
-                    <p className="text-[11px] text-slate-500">
+                    <p className="text-sm text-slate-500">
                       {sponsor.tier} · {sponsor.scope === "platform" ? "platform-wide" : "tournament"} ·{" "}
                       {sponsor.active ? "active" : "inactive"} · order {sponsor.order || 0}
                       {sponsor.linkUrl ? ` · ${sponsor.linkUrl}` : ""}

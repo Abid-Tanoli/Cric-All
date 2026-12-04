@@ -105,7 +105,7 @@ function ScoreStrip({ scores, teams }) {
         <div key={`${scoreTeam(score)}-${index}`} className="rounded-lg border border-cric-border bg-cric-card p-4 shadow-sm dark:border-slate-700 dark:bg-slate-900">
           <div className="flex items-center justify-between gap-4">
             <div>
-              <p className="text-[11px] font-black uppercase tracking-widest text-cric-muted">Team</p>
+              <p className="text-sm font-black uppercase tracking-widest text-cric-muted">Team</p>
               <h3 className="mt-1 text-lg font-black text-cric-accent dark:text-white">{scoreTeam(score)}</h3>
             </div>
             <p className="text-right text-2xl font-black text-cric-accent dark:text-white">{getScoreLine(score)}</p>
@@ -197,7 +197,7 @@ export default function InternationalMatchDetail() {
       <ScoreStrip scores={scores} teams={teams} />
 
       <section className="rounded-lg border border-cric-border bg-cric-card p-5 shadow-sm dark:border-slate-700 dark:bg-slate-900">
-        <p className="text-[11px] font-black uppercase tracking-widest text-cric-muted">Match Status</p>
+        <p className="text-sm font-black uppercase tracking-widest text-cric-muted">Match Status</p>
         <h2 className="mt-2 text-xl font-black text-cric-accent dark:text-white">
           {matchData.status || stats.status || liveScore.status || 'Live status will appear from the original API'}
         </h2>
@@ -216,7 +216,7 @@ export default function InternationalMatchDetail() {
                 <div key={`${batter.name}-${index}`} className="flex items-center justify-between border-b border-cric-border py-3 last:border-0 dark:border-slate-800">
                   <div>
                     <p className="font-black text-cric-text dark:text-slate-100">{batter.name}{batter.isStriker ? ' *' : ''}</p>
-                    <p className="text-xs font-bold text-cric-muted">SR {batter.sr || '-'}</p>
+                    <p className="text-sm font-bold text-cric-muted">SR {batter.sr || '-'}</p>
                   </div>
                   <p className="text-xl font-black text-cric-accent dark:text-white">{batter.runs}<span className="text-sm text-cric-muted"> ({batter.balls})</span></p>
                 </div>
@@ -231,7 +231,7 @@ export default function InternationalMatchDetail() {
                 <div key={`${bowler.name}-${index}`} className="flex items-center justify-between border-b border-cric-border py-3 last:border-0 dark:border-slate-800">
                   <div>
                     <p className="font-black text-cric-text dark:text-slate-100">{bowler.name}</p>
-                    <p className="text-xs font-bold text-cric-muted">{bowler.overs} ov, eco {bowler.economy || '-'}</p>
+                    <p className="text-sm font-bold text-cric-muted">{bowler.overs} ov, eco {bowler.economy || '-'}</p>
                   </div>
                   <p className="text-xl font-black text-cric-accent dark:text-white">{bowler.wickets}<span className="text-sm text-cric-muted">/{bowler.runs}</span></p>
                 </div>
@@ -244,8 +244,8 @@ export default function InternationalMatchDetail() {
       {latestComment ? (
         <section className="rounded-lg border border-cric-border bg-cric-card p-5 shadow-sm dark:border-slate-700 dark:bg-slate-900">
           <div className="mb-3 flex items-center justify-between gap-3">
-            <p className="text-[11px] font-black uppercase tracking-widest text-cric-muted">Latest Ball</p>
-            {latestComment.over && <span className="rounded-full bg-cric-accent px-3 py-1 text-xs font-black text-cric-on-accent">{latestComment.over}</span>}
+            <p className="text-sm font-black uppercase tracking-widest text-cric-muted">Latest Ball</p>
+            {latestComment.over && <span className="rounded-full bg-cric-accent px-3 py-1 text-sm font-black text-cric-on-accent">{latestComment.over}</span>}
           </div>
           <p className="text-base font-bold leading-7 text-cric-text dark:text-slate-200">{latestComment.text}</p>
         </section>
@@ -269,7 +269,7 @@ export default function InternationalMatchDetail() {
             <section key={`${inningsData.inning || index}`} className="rounded-lg border border-cric-border bg-cric-card p-5 shadow-sm dark:border-slate-700 dark:bg-slate-900">
               <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
                 <div>
-                  <p className="text-[11px] font-black uppercase tracking-widest text-cric-muted">Innings</p>
+                  <p className="text-sm font-black uppercase tracking-widest text-cric-muted">Innings</p>
                   <h2 className="mt-1 text-xl font-black text-cric-accent dark:text-white">{inningsData.inning || scoreTeam(inningsData)}</h2>
                 </div>
                 {(inningsData.r !== undefined || inningsData.runs !== undefined) && (
@@ -283,12 +283,12 @@ export default function InternationalMatchDetail() {
                 <table className="w-full min-w-[620px] text-sm">
                   <thead>
                     <tr className="border-b-2 border-cric-border dark:border-slate-700">
-                      <th className="py-2 pr-3 text-left text-[10px] font-black uppercase tracking-widest text-cric-muted">Batter</th>
-                      <th className="px-3 py-2 text-right text-[10px] font-black uppercase tracking-widest text-cric-muted">R</th>
-                      <th className="px-3 py-2 text-right text-[10px] font-black uppercase tracking-widest text-cric-muted">B</th>
-                      <th className="px-3 py-2 text-right text-[10px] font-black uppercase tracking-widest text-cric-muted">4s</th>
-                      <th className="px-3 py-2 text-right text-[10px] font-black uppercase tracking-widest text-cric-muted">6s</th>
-                      <th className="py-2 pl-3 text-right text-[10px] font-black uppercase tracking-widest text-cric-muted">SR</th>
+                      <th className="py-2 pr-3 text-left text-sm font-black uppercase tracking-widest text-cric-muted">Batter</th>
+                      <th className="px-3 py-2 text-right text-sm font-black uppercase tracking-widest text-cric-muted">R</th>
+                      <th className="px-3 py-2 text-right text-sm font-black uppercase tracking-widest text-cric-muted">B</th>
+                      <th className="px-3 py-2 text-right text-sm font-black uppercase tracking-widest text-cric-muted">4s</th>
+                      <th className="px-3 py-2 text-right text-sm font-black uppercase tracking-widest text-cric-muted">6s</th>
+                      <th className="py-2 pl-3 text-right text-sm font-black uppercase tracking-widest text-cric-muted">SR</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -296,7 +296,7 @@ export default function InternationalMatchDetail() {
                       <tr key={`${playerName(batter, 'batsman')}-${batterIndex}`} className="border-b border-cric-border last:border-0 dark:border-slate-800">
                         <td className="py-3 pr-3">
                           <div className="font-black text-cric-text dark:text-slate-100">{playerName(batter, 'batsman')}</div>
-                          <div className="text-xs font-semibold text-cric-muted">{batter.dismissal || batter.outDesc || 'not out'}</div>
+                          <div className="text-sm font-semibold text-cric-muted">{batter.dismissal || batter.outDesc || 'not out'}</div>
                         </td>
                         <td className="px-3 py-3 text-right font-black text-cric-accent dark:text-white">{batter.r ?? batter.runs ?? 0}</td>
                         <td className="px-3 py-3 text-right font-semibold text-cric-muted">{batter.b ?? batter.balls ?? 0}</td>
@@ -314,12 +314,12 @@ export default function InternationalMatchDetail() {
                   <table className="w-full min-w-[560px] text-sm">
                     <thead>
                       <tr className="border-b-2 border-cric-border dark:border-slate-700">
-                        <th className="py-2 pr-3 text-left text-[10px] font-black uppercase tracking-widest text-cric-muted">Bowler</th>
-                        <th className="px-3 py-2 text-right text-[10px] font-black uppercase tracking-widest text-cric-muted">O</th>
-                        <th className="px-3 py-2 text-right text-[10px] font-black uppercase tracking-widest text-cric-muted">M</th>
-                        <th className="px-3 py-2 text-right text-[10px] font-black uppercase tracking-widest text-cric-muted">R</th>
-                        <th className="px-3 py-2 text-right text-[10px] font-black uppercase tracking-widest text-cric-muted">W</th>
-                        <th className="py-2 pl-3 text-right text-[10px] font-black uppercase tracking-widest text-cric-muted">Eco</th>
+                        <th className="py-2 pr-3 text-left text-sm font-black uppercase tracking-widest text-cric-muted">Bowler</th>
+                        <th className="px-3 py-2 text-right text-sm font-black uppercase tracking-widest text-cric-muted">O</th>
+                        <th className="px-3 py-2 text-right text-sm font-black uppercase tracking-widest text-cric-muted">M</th>
+                        <th className="px-3 py-2 text-right text-sm font-black uppercase tracking-widest text-cric-muted">R</th>
+                        <th className="px-3 py-2 text-right text-sm font-black uppercase tracking-widest text-cric-muted">W</th>
+                        <th className="py-2 pl-3 text-right text-sm font-black uppercase tracking-widest text-cric-muted">Eco</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -352,7 +352,7 @@ export default function InternationalMatchDetail() {
             <div className="flex gap-4">
               <div className="w-16 shrink-0 text-sm font-black text-cric-accent dark:text-white">{item.over || item.ball || '-'}</div>
               <div>
-                {item.event && item.event !== 'NONE' && <p className="mb-1 text-xs font-black uppercase tracking-widest text-cric-accent">{item.event}</p>}
+                {item.event && item.event !== 'NONE' && <p className="mb-1 text-sm font-black uppercase tracking-widest text-cric-accent">{item.event}</p>}
                 <p className="text-sm font-semibold leading-6 text-cric-text dark:text-slate-200">{item.text}</p>
               </div>
             </div>
@@ -369,13 +369,13 @@ export default function InternationalMatchDetail() {
       <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
         {asArray(stats.inningsSummary).map((item, index) => (
           <div key={`${item.team}-${index}`} className="rounded-lg border border-cric-border bg-cric-card p-4 shadow-sm dark:border-slate-700 dark:bg-slate-900">
-            <p className="text-[11px] font-black uppercase tracking-widest text-cric-muted">{item.team}</p>
+            <p className="text-sm font-black uppercase tracking-widest text-cric-muted">{item.team}</p>
             <p className="mt-2 text-2xl font-black text-cric-accent dark:text-white">{item.runs}/{item.wickets}</p>
             <p className="text-sm font-bold text-cric-muted">{item.overs} overs</p>
           </div>
         ))}
         <div className="rounded-lg border border-cric-border bg-cric-card p-4 shadow-sm dark:border-slate-700 dark:bg-slate-900">
-          <p className="text-[11px] font-black uppercase tracking-widest text-cric-muted">Overs Tracked</p>
+          <p className="text-sm font-black uppercase tracking-widest text-cric-muted">Overs Tracked</p>
           <p className="mt-2 text-2xl font-black text-cric-accent dark:text-white">{stats.oversCount || 0}</p>
           <p className="text-sm font-bold text-cric-muted">from original feed</p>
         </div>
@@ -389,9 +389,9 @@ export default function InternationalMatchDetail() {
               <div key={`${player.name}-${player.team}`} className="flex items-center justify-between border-b border-cric-border py-3 last:border-0 dark:border-slate-800">
                 <div>
                   <p className="font-black text-cric-text dark:text-slate-100">{player.name}</p>
-                  <p className="text-xs font-bold text-cric-muted">{player.team}</p>
+                  <p className="text-sm font-bold text-cric-muted">{player.team}</p>
                 </div>
-                <p className="text-lg font-black text-cric-accent dark:text-white">{player.runs} <span className="text-xs text-cric-muted">({player.balls})</span></p>
+                <p className="text-lg font-black text-cric-accent dark:text-white">{player.runs} <span className="text-sm text-cric-muted">({player.balls})</span></p>
               </div>
             ))}
           </section>
@@ -401,7 +401,7 @@ export default function InternationalMatchDetail() {
               <div key={`${player.name}-${player.overs}`} className="flex items-center justify-between border-b border-cric-border py-3 last:border-0 dark:border-slate-800">
                 <div>
                   <p className="font-black text-cric-text dark:text-slate-100">{player.name}</p>
-                  <p className="text-xs font-bold text-cric-muted">{player.overs} ov, eco {player.eco || '-'}</p>
+                  <p className="text-sm font-bold text-cric-muted">{player.overs} ov, eco {player.eco || '-'}</p>
                 </div>
                 <p className="text-lg font-black text-cric-accent dark:text-white">{player.wickets}/{player.runs}</p>
               </div>
@@ -423,10 +423,10 @@ export default function InternationalMatchDetail() {
               <h2 className="text-base font-black text-cric-accent dark:text-white">Over {over.over}</h2>
               {(over.runs !== '' || over.wickets !== '') && <p className="text-sm font-black text-cric-muted">{over.runs} runs {over.wickets !== '' ? `${over.wickets} wkts` : ''}</p>}
             </div>
-            {over.bowler && <p className="mb-3 text-xs font-bold text-cric-muted">Bowler: {over.bowler}</p>}
+            {over.bowler && <p className="mb-3 text-sm font-bold text-cric-muted">Bowler: {over.bowler}</p>}
             <div className="flex flex-wrap gap-2">
               {asArray(over.balls).length ? asArray(over.balls).map((ball, ballIndex) => (
-                <span key={ball.id || ballIndex} className="grid h-9 min-w-9 place-items-center rounded-full bg-cric-bg px-3 text-xs font-black text-cric-accent dark:bg-slate-800 dark:text-white">
+                <span key={ball.id || ballIndex} className="grid h-9 min-w-9 place-items-center rounded-full bg-cric-bg px-3 text-sm font-black text-cric-accent dark:bg-slate-800 dark:text-white">
                   {ball.value || ball}
                 </span>
               )) : <p className="text-sm font-semibold text-cric-muted">{over.summary || 'Over details from API'}</p>}
@@ -451,12 +451,12 @@ export default function InternationalMatchDetail() {
                   {normalizeImage(player.image) ? (
                     <img src={player.image} alt={player.name} className="h-9 w-9 rounded-full object-cover" />
                   ) : (
-                    <div className="grid h-9 w-9 place-items-center rounded-full bg-cric-bg text-xs font-black text-cric-muted dark:bg-slate-800">{player.name?.[0] || 'P'}</div>
+                    <div className="grid h-9 w-9 place-items-center rounded-full bg-cric-bg text-sm font-black text-cric-muted dark:bg-slate-800">{player.name?.[0] || 'P'}</div>
                   )}
                   <div>
                     <p className="font-black text-cric-text dark:text-slate-100">{player.name}</p>
                     {(player.role || player.captain || player.keeper) && (
-                      <p className="text-xs font-bold text-cric-muted">
+                      <p className="text-sm font-bold text-cric-muted">
                         {[player.role, player.captain ? 'C' : '', player.keeper ? 'WK' : ''].filter(Boolean).join(' - ')}
                       </p>
                     )}
@@ -480,7 +480,7 @@ export default function InternationalMatchDetail() {
             {photo.image && <img src={photo.image} alt={photo.title} className="h-44 w-full object-cover" />}
             <div className="p-4">
               <h2 className="line-clamp-2 text-sm font-black text-cric-accent dark:text-white">{photo.title}</h2>
-              {photo.publishedAt && <p className="mt-2 text-xs font-bold text-cric-muted">{formatDate(photo.publishedAt)}</p>}
+              {photo.publishedAt && <p className="mt-2 text-sm font-bold text-cric-muted">{formatDate(photo.publishedAt)}</p>}
             </div>
           </a>
         ))}
@@ -499,7 +499,7 @@ export default function InternationalMatchDetail() {
             <div>
               <h2 className="text-base font-black text-cric-accent dark:text-white">{article.title}</h2>
               {article.description && <p className="mt-2 line-clamp-2 text-sm font-semibold leading-6 text-cric-muted">{article.description}</p>}
-              <p className="mt-2 text-xs font-black uppercase tracking-widest text-cric-muted">{article.source || 'Original API'}</p>
+              <p className="mt-2 text-sm font-black uppercase tracking-widest text-cric-muted">{article.source || 'Original API'}</p>
             </div>
           </a>
         ))}
@@ -518,7 +518,7 @@ export default function InternationalMatchDetail() {
             <div className="p-4">
               <h2 className="line-clamp-2 text-base font-black text-cric-accent dark:text-white">{video.title}</h2>
               {video.description && <p className="mt-2 line-clamp-2 text-sm font-semibold text-cric-muted">{video.description}</p>}
-              <p className="mt-3 text-xs font-black uppercase tracking-widest text-cric-muted">{video.source || 'Original API'}</p>
+              <p className="mt-3 text-sm font-black uppercase tracking-widest text-cric-muted">{video.source || 'Original API'}</p>
             </div>
           </a>
         ))}
@@ -568,13 +568,13 @@ export default function InternationalMatchDetail() {
     <div className="min-h-screen bg-cric-bg dark:bg-slate-950">
       <main className="mx-auto max-w-6xl px-4 py-7">
         <div className="mb-5 flex items-center justify-between gap-4">
-          <Link to="/international" className="text-xs font-black uppercase tracking-widest text-cric-accent hover:text-cric-accent">
+          <Link to="/international" className="text-sm font-black uppercase tracking-widest text-cric-accent hover:text-cric-accent">
             Back to International
           </Link>
           <button
             type="button"
             onClick={fetchData}
-            className="rounded-lg bg-cric-accent px-4 py-2 text-xs font-black uppercase tracking-widest text-cric-on-accent shadow-sm transition hover:bg-cric-accent"
+            className="rounded-lg bg-cric-accent px-4 py-2 text-sm font-black uppercase tracking-widest text-cric-on-accent shadow-sm transition hover:bg-cric-accent"
           >
             Refresh
           </button>
@@ -584,10 +584,10 @@ export default function InternationalMatchDetail() {
 
         <section className="mb-5 rounded-lg border border-cric-border bg-cric-card p-5 shadow-sm dark:border-slate-700 dark:bg-slate-900">
           <div className="mb-4 flex flex-wrap items-center gap-3">
-            <span className={`rounded-full px-3 py-1 text-[11px] font-black uppercase tracking-widest ${stateClass(matchData)}`}>
+            <span className={`rounded-full px-3 py-1 text-sm font-black uppercase tracking-widest ${stateClass(matchData)}`}>
               {stateLabel(matchData)}
             </span>
-            {matchData.matchType && <span className="text-xs font-black uppercase tracking-widest text-cric-muted">{matchData.matchType}</span>}
+            {matchData.matchType && <span className="text-sm font-black uppercase tracking-widest text-cric-muted">{matchData.matchType}</span>}
           </div>
           <h1 className="text-2xl font-black text-cric-accent dark:text-white lg:text-3xl">
             {matchData.name || 'International match centre'}
@@ -606,7 +606,7 @@ export default function InternationalMatchDetail() {
                 <button
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`flex h-11 items-center gap-2 rounded-lg px-4 text-[11px] font-black uppercase tracking-widest transition-all ${
+                  className={`flex h-11 items-center gap-2 rounded-lg px-4 text-sm font-black uppercase tracking-widest transition-all ${
                     activeTab === tab.id
                       ? 'bg-cric-accent text-cric-on-accent shadow-lg'
                       : 'border border-cric-border bg-cric-card text-cric-muted hover:text-cric-accent dark:border-slate-700 dark:bg-slate-900'

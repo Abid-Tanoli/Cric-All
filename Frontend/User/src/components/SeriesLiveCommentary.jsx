@@ -89,7 +89,7 @@ export default function SeriesLiveCommentary({ seriesId }) {
   if (!isLive) {
     return (
       <div className="bg-cric-card rounded-xl shadow-sm border border-cric-border p-6 text-center">
-        <p className="text-cric-muted font-bold uppercase tracking-wider text-xs">Match not live</p>
+        <p className="text-cric-muted font-bold uppercase tracking-wider text-sm">Match not live</p>
       </div>
     );
   }
@@ -106,7 +106,7 @@ export default function SeriesLiveCommentary({ seriesId }) {
 
       <div className="p-4 space-y-3">
         {feed.length === 0 ? (
-          <p className="text-cric-muted text-xs font-bold uppercase tracking-wider text-center py-4">
+          <p className="text-cric-muted text-sm font-bold uppercase tracking-wider text-center py-4">
             Waiting for first ball...
           </p>
         ) : (
@@ -120,18 +120,18 @@ export default function SeriesLiveCommentary({ seriesId }) {
                 }`}
               >
                 <div className="flex items-center justify-between mb-1">
-                  <span className="text-[10px] font-bold text-cric-muted uppercase tracking-wider">
+                  <span className="text-sm font-bold text-cric-muted uppercase tracking-wider">
                     {item.over}
                   </span>
-                  <span className={`inline-block px-2 py-0.5 rounded-full text-[9px] font-black text-white ${badge.class}`}>
+                  <span className={`inline-block px-2 py-0.5 rounded-full text-sm font-black text-white ${badge.class}`}>
                     {badge.marker} {badge.label}
                   </span>
                 </div>
-                <p className="text-xs font-bold text-cric-text">
+                <p className="text-sm font-bold text-cric-text">
                   {item.bowlerName} to {item.batsmanName}
                 </p>
                 {item.commentary && (
-                  <p className="text-xs text-cric-muted mt-0.5">{item.commentary}</p>
+                  <p className="text-sm text-cric-muted mt-0.5">{item.commentary}</p>
                 )}
               </div>
             );

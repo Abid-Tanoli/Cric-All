@@ -40,7 +40,7 @@ export default function PartnershipBuilder({ batting, ballByBall }) {
 
   return (
     <div className="bg-[#1e293b] rounded-xl border border-[#334155] p-6">
-      <h3 className="text-[#94a3b8] text-xs font-bold uppercase tracking-widest mb-4">Partnership Builder</h3>
+      <h3 className="text-[#94a3b8] text-sm font-bold uppercase tracking-widest mb-4">Partnership Builder</h3>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div>
@@ -69,7 +69,7 @@ export default function PartnershipBuilder({ batting, ballByBall }) {
                     </span>
                     <span className="font-rajdhani font-bold text-lg text-white">{p.runs} runs</span>
                   </div>
-                  <div className="flex justify-between items-center mt-1 text-xs text-[#94a3b8]">
+                  <div className="flex justify-between items-center mt-1 text-sm text-[#94a3b8]">
                     <span>{p.balls} balls</span>
                     <span>SR: {p.balls > 0 ? ((p.runs / p.balls) * 100).toFixed(1) : 0}</span>
                   </div>
@@ -81,18 +81,18 @@ export default function PartnershipBuilder({ batting, ballByBall }) {
 
         <div>
           <div className="bg-[#0f172a] rounded-lg p-4 mb-4">
-            <div className="text-xs text-[#94a3b8] uppercase mb-3">Partnership Distribution</div>
+            <div className="text-sm text-[#94a3b8] uppercase mb-3">Partnership Distribution</div>
             <div className="space-y-2">
               {partnerships.slice(0, 5).map((p, idx) => (
                 <div key={`${p.runs}-${p.balls}-dist-${idx}`} className="flex items-center gap-3">
-                  <span className="text-xs text-[#94a3b8] w-4">#{idx + 1}</span>
+                  <span className="text-sm text-[#94a3b8] w-4">#{idx + 1}</span>
                   <div className="flex-1 h-4 bg-[#334155] rounded-full overflow-hidden">
                     <div
                       className="h-full bg-gradient-to-r from-[#22c55e] to-[#3b82f6] rounded-full"
                       style={{ width: `${(p.runs / (partnerships[0]?.runs || 1)) * 100}%` }}
                     />
                   </div>
-                  <span className="text-xs font-bold text-white w-12 text-right">{p.runs}</span>
+                  <span className="text-sm font-bold text-white w-12 text-right">{p.runs}</span>
                 </div>
               ))}
             </div>
@@ -100,13 +100,13 @@ export default function PartnershipBuilder({ batting, ballByBall }) {
 
           <div className="grid grid-cols-2 gap-3">
             <div className="bg-[#0f172a] p-3 rounded">
-              <div className="text-xs text-[#94a3b8] uppercase">Biggest</div>
+              <div className="text-sm text-[#94a3b8] uppercase">Biggest</div>
               <div className="font-rajdhani font-bold text-[#22c55e] text-lg">
                 {partnerships[0]?.runs || 0} runs
               </div>
             </div>
             <div className="bg-[#0f172a] p-3 rounded">
-              <div className="text-xs text-[#94a3b8] uppercase">Total Runs</div>
+              <div className="text-sm text-[#94a3b8] uppercase">Total Runs</div>
               <div className="font-rajdhani font-bold text-white text-lg">{totalRuns}</div>
             </div>
           </div>

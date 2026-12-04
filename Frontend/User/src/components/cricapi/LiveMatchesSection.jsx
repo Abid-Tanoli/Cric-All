@@ -48,9 +48,9 @@ export default function LiveMatchesSection() {
             <span className="h-6 w-2 rounded-full bg-red-600" />
             CricAll Live Matches
           </h2>
-          <p className="text-xs font-semibold text-cric-muted">Live scores are cached briefly to protect API quota.</p>
+          <p className="text-sm font-semibold text-cric-muted">Live scores are cached briefly to protect API quota.</p>
         </div>
-        <button onClick={loadLiveMatches} className="rounded-xl bg-cric-accent px-4 py-2 text-[10px] font-black uppercase tracking-widest text-cric-on-accent">
+        <button onClick={loadLiveMatches} className="rounded-xl bg-cric-accent px-4 py-2 text-sm font-black uppercase tracking-widest text-cric-on-accent">
           Refresh
         </button>
       </div>

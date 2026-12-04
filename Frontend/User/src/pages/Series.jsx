@@ -363,12 +363,12 @@ export default function Series() {
             <div>
               <h1 className="text-3xl font-black uppercase tracking-tight mb-2">{series.name}</h1>
               <div className="flex items-center gap-4 text-sm text-white/60 flex-wrap">
-                <span className="px-3 py-1 bg-white/10 rounded-full text-xs font-bold uppercase">{series.eventType?.replace('-', ' ') || series.type}</span>
-                <span className="px-3 py-1 bg-white/10 rounded-full text-xs font-bold uppercase">{series.format}</span>
-                <span className={`px-3 py-1 rounded-full text-xs font-bold uppercase ${series.status === "live" ? "bg-red-600 text-white animate-pulse" :
+                <span className="px-3 py-1 bg-white/10 rounded-full text-sm font-bold uppercase">{series.eventType?.replace('-', ' ') || series.type}</span>
+                <span className="px-3 py-1 bg-white/10 rounded-full text-sm font-bold uppercase">{series.format}</span>
+                <span className={`px-3 py-1 rounded-full text-sm font-bold uppercase ${series.status === "live" ? "bg-red-600 text-white animate-pulse" :
                     series.status === "completed" ? "bg-green-600 text-white" : "bg-cric-card0 text-white"
                   }`}>{series.status}</span>
-                <span className="text-xs">{series.totalMatches || matches.length} Matches</span>
+                <span className="text-sm">{series.totalMatches || matches.length} Matches</span>
                 <ShareButton title={series.name} />
               </div>
               <p className="text-sm text-white/60 mt-2">
@@ -387,7 +387,7 @@ export default function Series() {
               <button
                 key={t.key}
                 onClick={() => setActiveTab(t.key)}
-                className={`px-6 py-4 text-xs font-black uppercase tracking-widest transition-all relative shrink-0 ${activeTab === t.key ? "text-white" : "text-white/50 hover:text-white"
+                className={`px-6 py-4 text-sm font-black uppercase tracking-widest transition-all relative shrink-0 ${activeTab === t.key ? "text-white" : "text-white/50 hover:text-white"
                   }`}
               >
                 {t.label}
@@ -404,25 +404,25 @@ export default function Series() {
         <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-3 mb-8">
           <div className="bg-cric-card rounded-xl p-4 border border-cric-border text-center">
             <div className="text-2xl font-black text-cric-text">{matches.length}</div>
-            <div className="text-[10px] font-bold text-cric-muted uppercase tracking-widest mt-1">Total Matches</div>
+            <div className="text-sm font-bold text-cric-muted uppercase tracking-widest mt-1">Total Matches</div>
           </div>
           <div className="bg-cric-card rounded-xl p-4 border border-red-200 text-center">
             <div className="text-2xl font-black text-red-600">{liveMatches.length}</div>
-            <div className="text-[10px] font-bold text-red-600 uppercase tracking-widest mt-1">Live</div>
+            <div className="text-sm font-bold text-red-600 uppercase tracking-widest mt-1">Live</div>
           </div>
           <div className="bg-cric-card rounded-xl p-4 border border-green-200 text-center">
             <div className="text-2xl font-black text-green-600">{completedMatches.length}</div>
-            <div className="text-[10px] font-bold text-green-600 uppercase tracking-widest mt-1">Completed</div>
+            <div className="text-sm font-bold text-green-600 uppercase tracking-widest mt-1">Completed</div>
           </div>
           <div className="bg-cric-card rounded-xl p-4 border border-blue-200 text-center">
             <div className="text-2xl font-black text-blue-600">{upcomingMatches.length}</div>
-            <div className="text-[10px] font-bold text-blue-600 uppercase tracking-widest mt-1">Upcoming</div>
+            <div className="text-sm font-bold text-blue-600 uppercase tracking-widest mt-1">Upcoming</div>
           </div>
           <div className="bg-cric-card rounded-xl p-4 border border-purple-200 text-center col-span-2 sm:col-span-2 lg:col-span-1">
             <div className="text-2xl font-black text-purple-600">
               {stats.boundaryMeter?.sixes || 0}/{stats.boundaryMeter?.fours || 0}
             </div>
-            <div className="text-[10px] font-bold text-purple-600 uppercase tracking-widest mt-1">6s / 4s</div>
+            <div className="text-sm font-bold text-purple-600 uppercase tracking-widest mt-1">6s / 4s</div>
           </div>
         </div>
         {/* Home Tab */}
@@ -438,7 +438,7 @@ export default function Series() {
                     {completedMatches.slice(0, 5).map(match => (
                       <Link key={match._id} to={`/match/${match._id}`} className="block p-3 rounded-lg hover:bg-cric-bg transition-colors">
                         <p className="font-bold text-sm text-cric-text">{match.teams?.map(teamShortName).join(" vs ")}</p>
-                        <p className="text-xs text-cric-muted">{match.result?.description || "Completed"}</p>
+                        <p className="text-sm text-cric-muted">{match.result?.description || "Completed"}</p>
                       </Link>
                     ))}
                   </div>
@@ -453,7 +453,7 @@ export default function Series() {
                     {upcomingMatches.slice(0, 5).map(match => (
                       <Link key={match._id} to={`/match/${match._id}`} className="block p-3 rounded-lg hover:bg-cric-bg transition-colors">
                         <p className="font-bold text-sm text-cric-text">{match.teams?.map(teamShortName).join(" vs ")}</p>
-                        <p className="text-xs text-cric-muted">{match.startAt ? new Date(match.startAt).toLocaleString() : "Date TBD"}</p>
+                        <p className="text-sm text-cric-muted">{match.startAt ? new Date(match.startAt).toLocaleString() : "Date TBD"}</p>
                       </Link>
                     ))}
                   </div>
@@ -481,10 +481,10 @@ export default function Series() {
                     >
                       <div className="p-4">
                         <div className="flex items-center justify-between mb-3">
-                          <span className="text-[10px] font-bold text-red-600 uppercase tracking-wider">
+                          <span className="text-sm font-bold text-red-600 uppercase tracking-wider">
                             {match.matchNumber ? `Match ${match.matchNumber}` : match.title}
                           </span>
-                          <span className="px-2 py-0.5 bg-red-600 text-white rounded-full text-[9px] font-bold uppercase">
+                          <span className="px-2 py-0.5 bg-red-600 text-white rounded-full text-sm font-bold uppercase">
                             {normalizeStatus(match.status).replace("_", " ")}
                           </span>
                         </div>
@@ -498,7 +498,7 @@ export default function Series() {
                                   <span className="font-bold text-sm text-cric-text uppercase">{team.shortName || team.name}</span>
                                 </div>
                                 <span className="font-black text-sm text-cric-text">
-                                  {inn.runs || 0}/{inn.wickets || 0} <span className="text-xs text-cric-muted font-bold">({Math.floor((inn.balls || 0) / 6)}.{(inn.balls || 0) % 6})</span>
+                                  {inn.runs || 0}/{inn.wickets || 0} <span className="text-sm text-cric-muted font-bold">({Math.floor((inn.balls || 0) / 6)}.{(inn.balls || 0) % 6})</span>
                                 </span>
                               </div>
                             );
@@ -527,10 +527,10 @@ export default function Series() {
                     >
                       <div className="p-4">
                         <div className="flex items-center justify-between mb-3">
-                          <span className="text-[10px] font-bold text-cric-muted uppercase tracking-wider">
+                          <span className="text-sm font-bold text-cric-muted uppercase tracking-wider">
                             {match.matchNumber ? `Match ${match.matchNumber}` : match.title}
                           </span>
-                          <span className="text-[10px] font-bold text-cric-muted">
+                          <span className="text-sm font-bold text-cric-muted">
                             {match.venue}
                           </span>
                         </div>
@@ -544,7 +544,7 @@ export default function Series() {
                                   <span className="font-bold text-sm text-cric-text uppercase">{team.shortName || team.name}</span>
                                 </div>
                                 <span className="font-black text-sm text-cric-text">
-                                  {inn.runs || 0}/{inn.wickets || 0} <span className="text-xs text-cric-muted font-bold">({inn.overs || 0}.{inn.balls % 6 || 0})</span>
+                                  {inn.runs || 0}/{inn.wickets || 0} <span className="text-sm text-cric-muted font-bold">({inn.overs || 0}.{inn.balls % 6 || 0})</span>
                                 </span>
                               </div>
                             );
@@ -578,10 +578,10 @@ export default function Series() {
                     >
                       <div className="p-4">
                         <div className="flex items-center justify-between mb-3">
-                          <span className="text-[10px] font-bold text-cric-muted uppercase tracking-wider">
+                          <span className="text-sm font-bold text-cric-muted uppercase tracking-wider">
                             {match.matchNumber ? `Match ${match.matchNumber}` : match.title}
                           </span>
-                          <span className="px-2 py-0.5 bg-blue-100 text-blue-700 rounded-full text-[9px] font-bold uppercase">
+                          <span className="px-2 py-0.5 bg-blue-100 text-blue-700 rounded-full text-sm font-bold uppercase">
                             {new Date(match.startAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
                           </span>
                         </div>
@@ -594,7 +594,7 @@ export default function Series() {
                           ))}
                           <span className="text-2xl font-black text-cric-muted">VS</span>
                         </div>
-                        <p className="text-center text-[10px] text-cric-muted font-bold mt-2">
+                        <p className="text-center text-sm text-cric-muted font-bold mt-2">
                           {new Date(match.startAt).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })} - {match.venue}
                         </p>
                       </div>
@@ -615,11 +615,11 @@ export default function Series() {
             <div className="bg-cric-card rounded-2xl shadow-sm overflow-hidden border border-cric-border">
               <div className="p-6 border-b border-cric-border bg-gradient-to-r from-cric-text to-slate-800 text-white">
                 <h3 className="text-xl font-black uppercase tracking-tight">Points Table</h3>
-                <p className="text-xs text-white/60 mt-1">{series.name}</p>
+                <p className="text-sm text-white/60 mt-1">{series.name}</p>
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full text-sm text-left">
-                  <thead className="bg-cric-bg text-cric-muted uppercase text-[11px] font-bold">
+                  <thead className="bg-cric-bg text-cric-muted uppercase text-sm font-bold">
                     <tr>
                       <th className="px-4 py-3">Pos</th>
                       <th className="px-4 py-3">Team</th>
@@ -643,7 +643,7 @@ export default function Series() {
                           <td className="px-4 py-4">
                             <div className="flex items-center gap-3">
                               <div className="w-8 h-8 rounded bg-white border flex items-center justify-center overflow-hidden">
-                                {entry.team?.logo ? <img src={entry.team.logo} className="w-6 h-6 object-contain" /> : <div className="text-[10px] font-bold">{entry.team?.shortName || entry.teamName || "T"}</div>}
+                                {entry.team?.logo ? <img src={entry.team.logo} className="w-6 h-6 object-contain" /> : <div className="text-sm font-bold">{entry.team?.shortName || entry.teamName || "T"}</div>}
                               </div>
                               <span className="font-bold text-cric-text">{entry.team?.name || entry.teamName}</span>
                             </div>
@@ -653,11 +653,11 @@ export default function Series() {
                           <td className="px-2 py-4 text-center text-red-600 font-bold">{entry.lost || 0}</td>
                           <td className="px-2 py-4 text-center text-cric-muted font-medium">{(entry.tied || 0) + (entry.noResult || 0)}</td>
                           <td className="px-4 py-4 text-center font-bold text-cric-accent">{(entry.netRunRate || 0).toFixed(3)}</td>
-                          <td className="px-4 py-4 text-center text-[11px]">
+                          <td className="px-4 py-4 text-center text-sm">
                             <span className="block font-bold">{entry.for || 0}</span>
                             <span className="text-cric-muted">{entry.wicketsAgainst || 0} wkts</span>
                           </td>
-                          <td className="px-4 py-4 text-center text-[11px]">
+                          <td className="px-4 py-4 text-center text-sm">
                             <span className="block font-bold">{entry.against || 0}</span>
                             <span className="text-cric-muted">{entry.wicketsFor || 0} wkts</span>
                           </td>
@@ -665,11 +665,11 @@ export default function Series() {
                           <td className="px-4 py-4">
                             <div className="flex gap-1">
                               {entry.seriesForm?.map((f, i) => (
-                                <span key={i} className={`w-5 h-5 rounded flex items-center justify-center text-[10px] font-bold text-white ${f === "W" ? "bg-green-500" : f === "L" ? "bg-red-500" : "bg-slate-400"}`}>
+                                <span key={i} className={`w-5 h-5 rounded flex items-center justify-center text-sm font-bold text-white ${f === "W" ? "bg-green-500" : f === "L" ? "bg-red-500" : "bg-slate-400"}`}>
                                   {f}
                                 </span>
                               ))}
-                              {!entry.seriesForm?.length && <span className="text-xs text-slate-300">-</span>}
+                              {!entry.seriesForm?.length && <span className="text-sm text-slate-300">-</span>}
                             </div>
                           </td>
                         </tr>
@@ -678,7 +678,7 @@ export default function Series() {
                 </table>
               </div>
               <div className="p-4 bg-cric-bg border-t border-cric-border">
-                <p className="text-xs text-cric-muted">Top 4 teams qualify for playoffs</p>
+                <p className="text-sm text-cric-muted">Top 4 teams qualify for playoffs</p>
               </div>
             </div>
           </div>
@@ -709,7 +709,7 @@ export default function Series() {
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full text-sm text-left">
-                  <thead className="bg-cric-bg text-cric-muted uppercase text-[11px] font-bold">
+                  <thead className="bg-cric-bg text-cric-muted uppercase text-sm font-bold">
                     <tr>
                       <th className="px-4 py-3">#</th>
                       <th className="px-4 py-3">Player</th>
@@ -732,7 +732,7 @@ export default function Series() {
                         <td className="px-4 py-3 font-bold text-cric-muted">{idx + 1}</td>
                         <td className="px-4 py-3">
                           <Link to={`/players/${s.playerId}`} className="font-bold text-cric-text hover:text-cric-accent">{s.name}</Link>
-                          <div className="text-[10px] text-cric-muted">{s.team}</div>
+                          <div className="text-sm text-cric-muted">{s.team}</div>
                         </td>
                         <td className="px-2 py-3 text-center">{s.matches}</td>
                         <td className="px-2 py-3 text-center">{s.innings}</td>
@@ -764,7 +764,7 @@ export default function Series() {
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full text-sm text-left">
-                  <thead className="bg-cric-bg text-cric-muted uppercase text-[11px] font-bold">
+                  <thead className="bg-cric-bg text-cric-muted uppercase text-sm font-bold">
                     <tr>
                       <th className="px-4 py-3">#</th>
                       <th className="px-4 py-3">Player</th>
@@ -785,7 +785,7 @@ export default function Series() {
                         <td className="px-4 py-3 font-bold text-cric-muted">{idx + 1}</td>
                         <td className="px-4 py-3">
                           <Link to={`/players/${s.playerId}`} className="font-bold text-cric-text hover:text-cric-accent">{s.name}</Link>
-                          <div className="text-[10px] text-cric-muted">{s.team}</div>
+                          <div className="text-sm text-cric-muted">{s.team}</div>
                         </td>
                         <td className="px-2 py-3 text-center">{s.matches}</td>
                         <td className="px-2 py-3 text-center">{s.overs}</td>
@@ -815,7 +815,7 @@ export default function Series() {
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full text-sm text-left">
-                  <thead className="bg-cric-bg text-cric-muted uppercase text-[11px] font-bold">
+                  <thead className="bg-cric-bg text-cric-muted uppercase text-sm font-bold">
                     <tr>
                       <th className="px-4 py-3">#</th>
                       <th className="px-4 py-3">Player</th>
@@ -832,7 +832,7 @@ export default function Series() {
                         <td className="px-4 py-3 font-bold text-cric-muted">{idx + 1}</td>
                         <td className="px-4 py-3">
                           <Link to={`/players/${s.playerId}`} className="font-bold text-cric-text hover:text-cric-accent">{s.name}</Link>
-                          <div className="text-[10px] text-cric-muted">{s.team}</div>
+                          <div className="text-sm text-cric-muted">{s.team}</div>
                         </td>
                         <td className="px-2 py-3 text-center">{s.matches}</td>
                         <td className="px-4 py-3 text-center font-black text-orange-800 bg-orange-50/50 text-lg">{s.catches}</td>
@@ -873,14 +873,14 @@ export default function Series() {
                         {squad.team?.logo && <img src={squad.team.logo} alt={squad.team.name} className="w-10 h-10 rounded-lg object-cover" />}
                         <div>
                           <h3 className="text-lg font-black uppercase">{squad.team?.name || squad.name}</h3>
-                          <p className="text-[10px] text-blue-200 font-bold">{squad.players?.length || 0} Players</p>
+                          <p className="text-sm text-blue-200 font-bold">{squad.players?.length || 0} Players</p>
                         </div>
                       </div>
                     </div>
                     <div className="p-4">
                       {/* Captain & VC */}
                       {(squad.captain || squad.viceCaptain || squad.wicketKeepers?.length > 0) && (
-                        <div className="flex items-center gap-4 mb-3 text-xs font-bold">
+                        <div className="flex items-center gap-4 mb-3 text-sm font-bold">
                           <span className="text-cric-accent">C: {squad.players?.find(p => (p._id || p.id) === squad.captain)?.name || "TBD"}</span>
                           <span className="text-green-600">VC: {squad.players?.find(p => (p._id || p.id) === squad.viceCaptain)?.name || "TBD"}</span>
                           <span className="text-orange-600">WK: {squad.wicketKeepers?.length || 0}</span>
@@ -897,7 +897,7 @@ export default function Series() {
                             <Link
                               key={playerId}
                               to={`/players/${playerId}`}
-                              className="px-3 py-1.5 bg-cric-bg hover:bg-cric-card hover:text-cric-accent rounded-lg text-xs font-bold transition-colors flex items-center gap-1"
+                              className="px-3 py-1.5 bg-cric-bg hover:bg-cric-card hover:text-cric-accent rounded-lg text-sm font-bold transition-colors flex items-center gap-1"
                             >
                               {p.name}
                               {isC && <span className="text-cric-accent">(C)</span>}
@@ -921,9 +921,9 @@ export default function Series() {
           <div className="space-y-8">
             {tournamentAwards.length > 0 && (
               <div data-testid="tournament-awards">
-                <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-cric-muted mb-3">Tournament Honours</h3>
+                <h3 className="text-sm font-black uppercase tracking-[0.2em] text-cric-muted mb-3">Tournament Honours</h3>
                 {officialAwardsNote ? (
-                  <p className="mb-4 text-xs text-cric-muted">{officialAwardsNote}</p>
+                  <p className="mb-4 text-sm text-cric-muted">{officialAwardsNote}</p>
                 ) : null}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                   {tournamentAwards.map(award => (
@@ -931,23 +931,23 @@ export default function Series() {
                       key={award.key}
                       className="bg-cric-card rounded-2xl shadow-sm p-6 border border-cric-border"
                     >
-                      <p className="text-[10px] font-black uppercase tracking-widest text-cric-accent mb-2">{award.title}</p>
+                      <p className="text-sm font-black uppercase tracking-widest text-cric-accent mb-2">{award.title}</p>
                       {award.official ? (
-                        <p className="mb-2 inline-block rounded-full bg-amber-100 px-2 py-0.5 text-[9px] font-black uppercase tracking-widest text-amber-700">
+                        <p className="mb-2 inline-block rounded-full bg-amber-100 px-2 py-0.5 text-sm font-black uppercase tracking-widest text-amber-700">
                           Official award
                         </p>
                       ) : null}
                       {award.derived ? (
-                        <p className="mb-2 text-[9px] font-bold uppercase tracking-widest text-cric-muted">
+                        <p className="mb-2 text-sm font-bold uppercase tracking-widest text-cric-muted">
                           Derived from stats
                         </p>
                       ) : null}
                       <p className="text-lg font-black text-cric-text">{award.name || "To be decided"}</p>
-                      {award.subtitle ? <p className="text-xs text-cric-muted">{award.subtitle}</p> : null}
-                      {award.team ? <p className="text-xs text-cric-muted">{award.team}</p> : null}
+                      {award.subtitle ? <p className="text-sm text-cric-muted">{award.subtitle}</p> : null}
+                      {award.team ? <p className="text-sm text-cric-muted">{award.team}</p> : null}
                       {award.value ? <p className="mt-1 text-sm font-bold text-cric-text">{award.value}</p> : null}
                       {award.playerId ? (
-                        <Link to={`/players/${award.playerId}`} className="mt-3 inline-block text-xs font-black uppercase tracking-widest text-cric-accent">
+                        <Link to={`/players/${award.playerId}`} className="mt-3 inline-block text-sm font-black uppercase tracking-widest text-cric-accent">
                           View profile
                         </Link>
                       ) : null}
@@ -965,9 +965,9 @@ export default function Series() {
                     to={`/players/${award.playerId}`}
                     className="bg-cric-card rounded-2xl shadow-sm p-6 border border-cric-border hover:shadow-md transition-all"
                   >
-                    <p className="text-[10px] font-black uppercase tracking-widest text-cric-accent mb-2">{award.title}</p>
+                    <p className="text-sm font-black uppercase tracking-widest text-cric-accent mb-2">{award.title}</p>
                     <p className="text-lg font-black text-cric-text">{award.name}</p>
-                    <p className="text-xs text-cric-muted mb-3">{award.team}</p>
+                    <p className="text-sm text-cric-muted mb-3">{award.team}</p>
                     <p className="text-sm font-bold text-cric-text">{award.value}</p>
                   </Link>
                 ))}

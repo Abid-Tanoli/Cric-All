@@ -49,7 +49,7 @@ export default function IncubationTeams() {
             <div className="text-5xl mb-4"><Icon name="warning" /></div>
             <p className="text-lg font-black text-red-500 mb-2">Failed to load incubation teams</p>
             <p className="text-cric-muted text-sm mb-4">{error}</p>
-            <button onClick={fetchGroups} className="px-6 py-3 bg-purple-600 text-white rounded-xl font-black text-xs uppercase tracking-widest hover:bg-purple-700 transition-all">
+            <button onClick={fetchGroups} className="px-6 py-3 bg-purple-600 text-white rounded-xl font-black text-sm uppercase tracking-widest hover:bg-purple-700 transition-all">
               Try Again
             </button>
           </div>
@@ -79,8 +79,8 @@ export default function IncubationTeams() {
                         <p className="text-sm text-purple-600 dark:text-purple-400">{group.parentOrganization}</p>
                       )}
                       <div className="flex gap-2 mt-2">
-                        <span className="text-[9px] font-black text-purple-600 bg-purple-200 dark:bg-purple-900/50 dark:text-purple-300 px-3 py-0.5 rounded-full uppercase">Incubation Team</span>
-                        <span className="text-[9px] font-black text-blue-600 bg-blue-200 dark:bg-blue-900/50 dark:text-blue-300 px-3 py-0.5 rounded-full uppercase">Internal / Training</span>
+                        <span className="text-sm font-black text-purple-600 bg-purple-200 dark:bg-purple-900/50 dark:text-purple-300 px-3 py-0.5 rounded-full uppercase">Incubation Team</span>
+                        <span className="text-sm font-black text-blue-600 bg-blue-200 dark:bg-blue-900/50 dark:text-blue-300 px-3 py-0.5 rounded-full uppercase">Internal / Training</span>
                       </div>
                     </div>
                   </div>
@@ -99,27 +99,27 @@ export default function IncubationTeams() {
                               {team.logo ? (
                                 <img src={team.logo} alt={team.name} className="w-full h-full object-contain" />
                               ) : (
-                                <div className="w-full h-full bg-purple-600 rounded-lg flex items-center justify-center font-black text-white text-xs">
+                                <div className="w-full h-full bg-purple-600 rounded-lg flex items-center justify-center font-black text-white text-sm">
                                   {team.shortName || team.name?.substring(0, 2).toUpperCase()}
                                 </div>
                               )}
                             </div>
                             <div>
                               <h4 className="font-black text-sm text-purple-800 dark:text-purple-200">{team.name}</h4>
-                              <p className="text-[9px] text-purple-600 dark:text-purple-400">{team.players?.length || 0} players</p>
+                              <p className="text-sm text-purple-600 dark:text-purple-400">{team.players?.length || 0} players</p>
                             </div>
                           </div>
 
                           {/* Player Avatars */}
                           <div className="flex -space-x-1 mb-3 overflow-hidden">
                             {team.players?.slice(0, 5).map((p, i) => (
-                              <div key={i} className="w-7 h-7 rounded-full border border-white dark:border-slate-700 bg-purple-200 dark:bg-purple-800 flex items-center justify-center text-[8px] font-black text-purple-600 dark:text-purple-300">
+                              <div key={i} className="w-7 h-7 rounded-full border border-white dark:border-slate-700 bg-purple-200 dark:bg-purple-800 flex items-center justify-center text-sm font-black text-purple-600 dark:text-purple-300">
                                 {p.name?.charAt(0)}
                               </div>
                             ))}
                           </div>
 
-                          <Link to={`/players?team=${team._id}`} className="block py-2 bg-purple-200 dark:bg-purple-800 group-hover:bg-purple-600 group-hover:text-white text-purple-700 dark:text-purple-300 text-center rounded-lg font-black text-[9px] uppercase tracking-widest transition-all">
+                          <Link to={`/players?team=${team._id}`} className="block py-2 bg-purple-200 dark:bg-purple-800 group-hover:bg-purple-600 group-hover:text-white text-purple-700 dark:text-purple-300 text-center rounded-lg font-black text-sm uppercase tracking-widest transition-all">
                             View Squad →
                           </Link>
                         </div>
@@ -127,7 +127,7 @@ export default function IncubationTeams() {
                     </div>
                   ) : (
                     <div className="text-center py-12 text-cric-muted">
-                      <p className="font-black uppercase tracking-widest text-xs">No teams in this incubation group yet</p>
+                      <p className="font-black uppercase tracking-widest text-sm">No teams in this incubation group yet</p>
                     </div>
                   )}
                 </div>

@@ -18,30 +18,30 @@ export default function CommentaryBall({ delivery, useAiCommentary = false, comp
         compact ? "py-2" : "min-h-[44px] py-2.5 sm:py-3"
       } last:border-b-0 ${wicket ? "bg-red-50/70 dark:bg-red-900/15" : ""}`}
     >
-      <span className="pt-1 text-[10px] font-bold tabular-nums text-cric-muted sm:text-[11px]">
+      <span className="pt-1 text-sm font-bold tabular-nums text-cric-muted sm:text-sm">
         {label}
       </span>
       <CommentaryChip chip={chip} tone={tone} />
       <div className="min-w-0">
         <p
           className={`${
-            compact ? "text-[11px] sm:text-xs" : "text-xs sm:text-sm"
+            compact ? "text-sm sm:text-sm" : "text-sm sm:text-sm"
           } font-semibold leading-snug text-cric-text`}
         >
           {text}
         </p>
 
         {dismissal && (
-          <p className="mt-1 text-[11px] font-black leading-snug text-red-700 dark:text-red-300 sm:text-xs">
+          <p className="mt-1 text-sm font-black leading-snug text-red-700 dark:text-red-300 sm:text-sm">
             {dismissal}
           </p>
         )}
 
         {note && (
           <div className="mt-1 flex items-start gap-1.5">
-            <p className="text-[11px] italic leading-snug text-cric-muted sm:text-xs">{note}</p>
+            <p className="text-sm italic leading-snug text-cric-muted sm:text-sm">{note}</p>
             {ball?.isAi && (
-              <span className="shrink-0 rounded border border-violet-300 px-1 py-0.5 text-[8px] font-bold uppercase text-violet-600 dark:border-violet-700 dark:text-violet-300">
+              <span className="shrink-0 rounded border border-violet-300 px-1 py-0.5 text-sm font-bold uppercase text-violet-600 dark:border-violet-700 dark:text-violet-300">
                 AI
               </span>
             )}

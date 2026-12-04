@@ -155,7 +155,7 @@ const BulkImport = () => {
                 <div className="mb-6">
                     <button
                         onClick={downloadTemplate}
-                        className="bg-[#031d44] hover:bg-slate-800 text-white font-black text-xs uppercase tracking-widest rounded-xl px-6 py-3"
+                        className="bg-[#031d44] hover:bg-slate-800 text-white font-black text-sm uppercase tracking-widest rounded-xl px-6 py-3"
                     >
                         Download {activeTab === 'players' ? 'Players' : 'Teams'} Template
                     </button>
@@ -219,7 +219,7 @@ const BulkImport = () => {
                                 Drag & Drop your Excel file here
                             </p>
                             <p className="text-slate-500 mb-4">or</p>
-                            <label className="bg-[#031d44] hover:bg-slate-800 text-white font-black text-xs uppercase tracking-widest rounded-xl px-6 py-3 cursor-pointer inline-block">
+                            <label className="bg-[#031d44] hover:bg-slate-800 text-white font-black text-sm uppercase tracking-widest rounded-xl px-6 py-3 cursor-pointer inline-block">
                                 Browse Files
                                 <input
                                     type="file"
@@ -251,7 +251,7 @@ const BulkImport = () => {
                     <button
                         onClick={handleUpload}
                         disabled={!file || uploading}
-                        className={`w-full font-black text-xs uppercase tracking-widest rounded-xl px-6 py-4 ${file && !uploading
+                        className={`w-full font-black text-sm uppercase tracking-widest rounded-xl px-6 py-4 ${file && !uploading
                                 ? 'bg-[#031d44] hover:bg-slate-800 text-white'
                                 : 'bg-slate-300 text-slate-500 cursor-not-allowed'
                             }`}

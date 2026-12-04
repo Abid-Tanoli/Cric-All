@@ -103,8 +103,8 @@ const EnhancedMatchTabs = ({ match, matchId }) => {
   return (
     <main className="min-h-screen bg-cric-bg text-cric-text overflow-x-clip">
       <section ref={heroRef} className="bg-cric-accent text-cric-on-accent shadow-sm">
-        <div className="page-container py-3">
-          <div className="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-semibold uppercase tracking-wider text-cric-on-accent/85">
+        <div className="@container page-container py-3">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-sm sm:text-sm font-semibold uppercase tracking-wider text-cric-on-accent/85">
             <span className="min-w-0 truncate">{match.tournament?.name || match.matchType || "Live Cricket"}</span>
             {banner?.text ? (
               <Badge variant="outline" className={cn("border-cric-on-accent/40 text-cric-on-accent", banner.tone)}>
@@ -122,8 +122,8 @@ const EnhancedMatchTabs = ({ match, matchId }) => {
               {getResultLine(match) && <p className="mt-1.5 text-sm font-semibold text-cric-on-accent">{getResultLine(match)}</p>}
             </div>
             <Card className="match-score-card gap-0 border-transparent px-4 py-3 shadow-lg sm:px-4 sm:py-3 w-full sm:w-auto sm:min-w-[160px] lg:text-right">
-              <div className="text-xs font-bold uppercase tracking-wide text-ui-muted truncate">{longTeamName(battingTeam)}</div>
-              <div className="text-3xl lg:text-4xl font-black tabular-nums leading-none mt-1">
+              <div className="text-sm font-bold uppercase tracking-wide text-ui-muted truncate">{longTeamName(battingTeam)}</div>
+              <div className="mt-1 font-display text-score-hero font-bold tabular-nums">
                 {number(currentInnings?.runs)}/{number(currentInnings?.wickets)}
               </div>
               <div className="text-sm font-semibold text-ui-muted mt-1">
@@ -131,7 +131,7 @@ const EnhancedMatchTabs = ({ match, matchId }) => {
                 {target > 0 && <span className="ml-1.5 text-ui-accent">T:{target}</span>}
               </div>
               {rrr && target > 0 && (
-                <div className="text-xs font-semibold text-ui-muted mt-0.5">RRR {rrr}</div>
+                <div className="text-sm font-semibold text-ui-muted mt-0.5">RRR {rrr}</div>
               )}
             </Card>
           </div>

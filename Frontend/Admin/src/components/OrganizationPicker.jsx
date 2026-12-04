@@ -162,9 +162,9 @@ export default function OrganizationPicker({
   return (
     <div className="space-y-3">
       {loading ? (
-        <p className="text-xs text-slate-500">Loading organizations...</p>
+        <p className="text-sm text-slate-500">Loading organizations...</p>
       ) : chain.length === 0 ? (
-        <p className="text-xs text-slate-500">
+        <p className="text-sm text-slate-500">
           No organizations yet — add one below.
         </p>
       ) : (
@@ -172,7 +172,7 @@ export default function OrganizationPicker({
           const isDeepest = i === chain.length - 1;
           return (
             <div key={i} className="space-y-1">
-              <label className="text-[10px] font-black uppercase text-slate-400 block mb-1">
+              <label className="text-sm font-black uppercase text-slate-400 block mb-1">
                 {i === 0 ? "Organization" : `Sub Level ${i}`}
               </label>
               <div className="flex flex-wrap items-center gap-2">
@@ -197,7 +197,7 @@ export default function OrganizationPicker({
                       setAddingAt(addingAt === i ? null : i);
                       setAddError("");
                     }}
-                    className="px-3 py-3 text-xs font-black uppercase tracking-wider text-blue-700 bg-blue-50 border border-blue-200 rounded-xl hover:bg-blue-100 transition-colors"
+                    className="px-3 py-3 text-sm font-black uppercase tracking-wider text-blue-700 bg-blue-50 border border-blue-200 rounded-xl hover:bg-blue-100 transition-colors"
                   >
                     {leaf ? "+ Add sub-organization" : "+ Add organization"}
                   </button>
@@ -217,7 +217,7 @@ export default function OrganizationPicker({
                     type="button"
                     onClick={submitAdd}
                     disabled={!newOrgName.trim()}
-                    className="px-4 py-3 text-xs font-black uppercase tracking-wider text-white bg-blue-600 hover:bg-blue-500 rounded-xl disabled:opacity-40 transition-colors"
+                    className="px-4 py-3 text-sm font-black uppercase tracking-wider text-white bg-blue-600 hover:bg-blue-500 rounded-xl disabled:opacity-40 transition-colors"
                   >
                     Add
                   </button>
@@ -228,10 +228,10 @@ export default function OrganizationPicker({
         })
       )}
 
-      {addError && <p className="text-xs text-red-500 font-bold">{addError}</p>}
+      {addError && <p className="text-sm text-red-500 font-bold">{addError}</p>}
 
       {!loading && chain.length > 0 && (
-        <p className="text-xs text-slate-500 italic">
+        <p className="text-sm text-slate-500 italic">
           Chain:{" "}
           {chain.filter((l) => l.selected).map((l) => l.selected.name).join(" → ") ||
             "None"}
@@ -239,7 +239,7 @@ export default function OrganizationPicker({
       )}
 
       {!loading && valueName && !leaf && (
-        <p className="text-xs text-slate-500">Previously selected: {valueName}</p>
+        <p className="text-sm text-slate-500">Previously selected: {valueName}</p>
       )}
     </div>
   );

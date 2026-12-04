@@ -90,7 +90,7 @@ export default function LiveCommentary({ matchId, match }) {
         <span className="text-2xl"><Icon name="mic" /></span>
         <div>
           <h3 className="text-cric-on-accent font-black uppercase tracking-wider text-sm">LIVE COMMENTARY</h3>
-          <p className="text-[10px] text-blue-200 uppercase tracking-widest font-bold">
+          <p className="text-sm text-blue-200 uppercase tracking-widest font-bold">
             {feed.length} balls recorded
           </p>
         </div>
@@ -100,7 +100,7 @@ export default function LiveCommentary({ matchId, match }) {
         {feed.length === 0 ? (
           <div className="text-center py-12">
             <div className="text-4xl mb-3"><Icon name="mic" /></div>
-            <p className="text-cric-muted font-bold uppercase tracking-wider text-xs">Waiting for first ball...</p>
+            <p className="text-cric-muted font-bold uppercase tracking-wider text-sm">Waiting for first ball...</p>
           </div>
         ) : (
           feed.slice(0, 30).map((item, idx) => {
@@ -119,10 +119,10 @@ export default function LiveCommentary({ matchId, match }) {
                 }`}
               >
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-[11px] font-black text-cric-muted uppercase tracking-widest">
+                  <span className="text-sm font-black text-cric-muted uppercase tracking-widest">
                     {item.over}
                   </span>
-                  <span className={`inline-block px-3 py-1 rounded-full text-[10px] font-black text-white ${badge.class}`}>
+                  <span className={`inline-block px-3 py-1 rounded-full text-sm font-black text-white ${badge.class}`}>
                     <Icon name={badge.icon} /> {badge.label}
                   </span>
                 </div>
@@ -142,7 +142,7 @@ export default function LiveCommentary({ matchId, match }) {
                 )}
 
                 {item.fielderName && (
-                  <p className="text-xs text-cric-muted mt-1">
+                  <p className="text-sm text-cric-muted mt-1">
                     <Icon name="glove" /> {item.fielderName}{item.fieldedByPosition ? ` at ${item.fieldedByPosition}` : ""} gives chase
                   </p>
                 )}

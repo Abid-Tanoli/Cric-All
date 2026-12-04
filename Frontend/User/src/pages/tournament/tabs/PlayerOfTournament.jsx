@@ -24,7 +24,7 @@ const Breakdown = ({ row }) => {
     <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
       {items.map(([label, value]) => (
         <div key={label} className="rounded-lg bg-cric-bg px-3 py-2">
-          <div className="text-[9px] uppercase tracking-wide text-cric-muted font-bold">{label}</div>
+          <div className="text-sm uppercase tracking-wide text-cric-muted font-bold">{label}</div>
           <div className={`text-sm font-black ${(value || 0) < 0 ? "text-red-600" : "text-cric-text"}`}>
             {value == null ? "—" : Number(value).toFixed(2)}
           </div>
@@ -52,7 +52,7 @@ const PodiumPlayer = ({ player, position }) => {
       }`}
       data-testid={`podium-place-${position}`}
     >
-      <span className="rounded-full bg-amber-500 px-3 py-1 text-[10px] font-black uppercase text-white">
+      <span className="rounded-full bg-amber-500 px-3 py-1 text-sm font-black uppercase text-white">
         {position === 1 ? "1st place" : position === 2 ? "2nd place" : "3rd place"}
       </span>
       {player.imageUrl ? (
@@ -78,7 +78,7 @@ const PodiumPlayer = ({ player, position }) => {
         ) : (
           <span className="break-words font-black text-cric-text">{player.name || "Player"}</span>
         )}
-        <div className="mt-1 break-words text-xs text-cric-muted">{player.team || ""}</div>
+        <div className="mt-1 break-words text-sm text-cric-muted">{player.team || ""}</div>
       </div>
     </div>
   );
@@ -117,10 +117,10 @@ export default function PlayerOfTournament({ data, officialAwards, stats = {} })
         <h3 className="text-xl font-black uppercase tracking-tight flex items-center gap-2">
           <span className="text-2xl"><Icon name="star" /></span> Player of the Tournament
         </h3>
-        <p className="text-xs text-white/80 mt-1">
+        <p className="text-sm text-white/80 mt-1">
           Impact ranking, not just runs or wickets · {isCompleted ? "Final ranking" : "provisional until the Final is completed"}
         </p>
-        <p className="text-xs text-white/90 mt-2 max-w-3xl">
+        <p className="text-sm text-white/90 mt-2 max-w-3xl">
           Points reward runs, wickets, fielding and your share of the team&apos;s runs and
           wickets, with extra credit for finishing an unbeaten chase and for winning.
         </p>
@@ -128,7 +128,7 @@ export default function PlayerOfTournament({ data, officialAwards, stats = {} })
 
       {podiumPlayers.length > 0 && (
         <section className="border-b border-cric-border px-4 py-5 sm:px-6" data-testid="tournament-podium">
-          <h4 className="mb-4 text-center text-xs font-black uppercase tracking-widest text-cric-muted">
+          <h4 className="mb-4 text-center text-sm font-black uppercase tracking-widest text-cric-muted">
             {isOfficialPodium ? "Official Top 3" : "Top 3 by impact points"}
           </h4>
           <div className="mx-auto grid max-w-4xl grid-cols-1 items-end gap-3 md:grid-cols-3">
@@ -141,7 +141,7 @@ export default function PlayerOfTournament({ data, officialAwards, stats = {} })
             ))}
           </div>
           {officialNote && isOfficialPodium ? (
-            <p className="mx-auto mt-3 max-w-3xl text-center text-xs text-cric-muted">{officialNote}</p>
+            <p className="mx-auto mt-3 max-w-3xl text-center text-sm text-cric-muted">{officialNote}</p>
           ) : null}
         </section>
       )}
@@ -167,7 +167,7 @@ export default function PlayerOfTournament({ data, officialAwards, stats = {} })
               </div>
             )}
             <div className="min-w-0 flex-1">
-              <div className="text-[10px] font-black uppercase tracking-widest text-amber-700">Leader</div>
+              <div className="text-sm font-black uppercase tracking-widest text-amber-700">Leader</div>
               {leader.playerId ? (
                 <Link to={`/players/${leader.playerId}`} className="text-xl font-black text-cric-text hover:text-cric-accent">
                   {leader.name}
@@ -175,13 +175,13 @@ export default function PlayerOfTournament({ data, officialAwards, stats = {} })
               ) : (
                 <span className="text-xl font-black text-cric-text">{leader.name}</span>
               )}
-              <div className="text-xs text-cric-muted">
+              <div className="text-sm text-cric-muted">
                 {leader.team}
                 {leader.matches ? ` · ${leader.matches} matches` : ""}
               </div>
             </div>
             <div className="text-left sm:text-right">
-              <div className="text-[10px] font-black uppercase tracking-widest text-cric-muted">Impact</div>
+              <div className="text-sm font-black uppercase tracking-widest text-cric-muted">Impact</div>
               <div className="text-3xl font-black text-amber-700">{leader.impact}</div>
             </div>
           </div>
@@ -194,7 +194,7 @@ export default function PlayerOfTournament({ data, officialAwards, stats = {} })
       {rows.length > 0 && (
         <div className="overflow-x-auto">
           <table className="w-full text-sm text-left">
-            <thead className="bg-cric-bg text-cric-muted uppercase text-[11px] font-bold">
+            <thead className="bg-cric-bg text-cric-muted uppercase text-sm font-bold">
               <tr>
                 <th className="px-3 py-3">#</th>
                 <th className="px-4 py-3">Player</th>
@@ -228,7 +228,7 @@ export default function PlayerOfTournament({ data, officialAwards, stats = {} })
                         ) : (
                           <span className="font-bold text-cric-text">{row.name}</span>
                         )}
-                        <div className="text-[10px] text-cric-muted">{row.team}</div>
+                        <div className="text-sm text-cric-muted">{row.team}</div>
                       </td>
                       <td className="px-3 py-3 text-center" title="Matches played">{row.matches || 0}</td>
                       <td className="px-3 py-3 text-center">{row.runs || 0}</td>
@@ -239,7 +239,7 @@ export default function PlayerOfTournament({ data, officialAwards, stats = {} })
                       <tr className="bg-cric-bg/70">
                         <td colSpan={6} className="px-4 py-3">
                           <Breakdown row={row} />
-                          <div className="mt-2 text-[10px] text-cric-muted">
+                          <div className="mt-2 text-sm text-cric-muted">
                             {row.innings ? `${row.innings} innings · ${row.runs} runs` : "No innings"}
                             {row.ballsBowled ? ` · ${row.oversText} overs · ${row.wickets} wickets` : ""}
                             {row.manOfMatchAwards ? ` · ${row.manOfMatchAwards}x Player of the Match` : ""}
@@ -257,15 +257,15 @@ export default function PlayerOfTournament({ data, officialAwards, stats = {} })
 
       {explanation.length > 0 && (
         <details className="border-t border-cric-border px-4 py-3">
-          <summary className="cursor-pointer text-xs font-black uppercase tracking-wide text-cric-muted">
+          <summary className="cursor-pointer text-sm font-black uppercase tracking-wide text-cric-muted">
             How points are calculated
           </summary>
-          <ul className="mt-3 space-y-1 text-xs text-cric-muted list-disc pl-5">
+          <ul className="mt-3 space-y-1 text-sm text-cric-muted list-disc pl-5">
             {explanation.map((line) => (
               <li key={line}>{line}</li>
             ))}
           </ul>
-          <p className="mt-3 text-[10px] text-cric-muted/80">
+          <p className="mt-3 text-sm text-cric-muted/80">
             Tap any row in the top 10 to see its breakdown. Fielding is only counted where the scorecard records it.
           </p>
         </details>

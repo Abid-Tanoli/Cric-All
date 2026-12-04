@@ -56,7 +56,7 @@ export default function CommentaryTab({
             <button
               key={f.key}
               onClick={() => setFilter(f.key)}
-              className={`px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg text-[9px] sm:text-[10px] font-black uppercase tracking-wider transition-all ${
+              className={`px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg text-sm sm:text-sm font-black uppercase tracking-wider transition-all ${
                 filter === f.key
                   ? `${f.color || 'bg-cric-accent'} text-cric-on-accent`
                   : 'text-cric-muted hover:text-cric-text bg-cric-bg'
@@ -68,7 +68,7 @@ export default function CommentaryTab({
         </div>
         <button
           onClick={() => setCompact(c => !c)}
-          className={`px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg text-[9px] sm:text-[10px] font-black uppercase tracking-wider transition-all ${
+          className={`px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg text-sm sm:text-sm font-black uppercase tracking-wider transition-all ${
             compact ? 'bg-cric-accent text-cric-on-accent' : 'text-cric-muted hover:text-cric-text bg-cric-bg'
           }`}
         >
@@ -106,11 +106,11 @@ export default function CommentaryTab({
       }) : (
         <div className="rounded-xl bg-cric-card p-6 sm:p-8 text-center shadow-sm ring-1 ring-cric-border">
           <p className="text-2xl sm:text-3xl mb-2 sm:mb-3">Commentary</p>
-          <p className="text-xs sm:text-sm font-black text-cric-muted">
+          <p className="text-sm sm:text-sm font-black text-cric-muted">
             {filter === 'all' ? 'No commentary yet.' : `No ${filter} in this match.`}
           </p>
           {filter !== 'all' && (
-            <button onClick={() => setFilter('all')} className="mt-2 text-xs font-bold text-cric-accent hover:underline">
+            <button onClick={() => setFilter('all')} className="mt-2 text-sm font-bold text-cric-accent hover:underline">
               Show all commentary
             </button>
           )}
@@ -121,7 +121,7 @@ export default function CommentaryTab({
         <button
           type="button"
           onClick={onLoadMore}
-          className="w-full rounded-xl bg-cric-accent px-4 py-3 font-black text-cric-on-accent text-xs sm:text-sm hover:opacity-90 transition-all shadow-md"
+          className="w-full rounded-xl bg-cric-accent px-4 py-3 font-black text-cric-on-accent text-sm sm:text-sm hover:opacity-90 transition-all shadow-md"
         >
           Load More Commentary
         </button>

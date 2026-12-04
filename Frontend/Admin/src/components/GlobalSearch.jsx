@@ -87,14 +87,14 @@ export default function GlobalSearch() {
                     {results.events.length > 0 && (
                         <div>
                             <div className="bg-slate-50 px-4 py-2 border-b border-slate-100">
-                                <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Matches & Events</span>
+                                <span className="text-sm font-black text-slate-400 uppercase tracking-widest">Matches & Events</span>
                             </div>
                             {results.events.map(ev => (
                                 <div key={ev._id} onClick={() => handleSelect('event', ev)} className="px-4 py-3 hover:bg-blue-50 cursor-pointer flex items-center gap-3 transition-colors">
                                     <div className="w-8 h-8 rounded bg-blue-100 flex items-center justify-center text-blue-600 text-sm"><Icon name="bat" /></div>
                                     <div>
                                         <p className="text-sm font-black text-slate-800 uppercase tracking-tight">{ev.name}</p>
-                                        <p className="text-[9px] font-bold text-slate-400 uppercase">{ev.category} | {ev.organization?.name || 'No Institution'}</p>
+                                        <p className="text-sm font-bold text-slate-400 uppercase">{ev.category} | {ev.organization?.name || 'No Institution'}</p>
                                     </div>
                                 </div>
                             ))}
@@ -104,7 +104,7 @@ export default function GlobalSearch() {
                     {results.teams.length > 0 && (
                         <div>
                             <div className="bg-slate-50 px-4 py-2 border-b border-slate-100">
-                                <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Teams & Schools</span>
+                                <span className="text-sm font-black text-slate-400 uppercase tracking-widest">Teams & Schools</span>
                             </div>
                             {results.teams.map(team => (
                                 <div key={team._id} onClick={() => handleSelect('team', team)} className="px-4 py-3 hover:bg-blue-50 cursor-pointer flex items-center gap-3 transition-colors">
@@ -115,7 +115,7 @@ export default function GlobalSearch() {
                                     )}
                                     <div>
                                         <p className="text-sm font-black text-slate-800 uppercase tracking-tight">{team.name}</p>
-                                        <p className="text-[9px] font-bold text-slate-400 uppercase">{team.category} | {team.organization || 'Independent'}</p>
+                                        <p className="text-sm font-bold text-slate-400 uppercase">{team.category} | {team.organization || 'Independent'}</p>
                                     </div>
                                 </div>
                             ))}
@@ -125,18 +125,18 @@ export default function GlobalSearch() {
                     {results.players.length > 0 && (
                         <div>
                             <div className="bg-slate-50 px-4 py-2 border-b border-slate-100">
-                                <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Players</span>
+                                <span className="text-sm font-black text-slate-400 uppercase tracking-widest">Players</span>
                             </div>
                             {results.players.map(player => (
                                 <div key={player._id} onClick={() => handleSelect('player', player)} className="px-4 py-3 hover:bg-blue-50 cursor-pointer flex items-center gap-3 transition-colors">
                                     {player.imageUrl ? (
                                         <SafeImage src={player.imageUrl} alt={player.name} className="w-8 h-8 rounded-full object-cover" />
                                     ) : (
-                                        <div className="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-400 text-xs font-black">{player.name.substring(0, 2)}</div>
+                                        <div className="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-400 text-sm font-black">{player.name.substring(0, 2)}</div>
                                     )}
                                     <div>
                                         <p className="text-sm font-black text-slate-800 uppercase tracking-tight">{player.name}</p>
-                                        <p className="text-[9px] font-bold text-slate-400 uppercase">{player.playingRole} | {player.team?.name || 'Free Agent'}</p>
+                                        <p className="text-sm font-bold text-slate-400 uppercase">{player.playingRole} | {player.team?.name || 'Free Agent'}</p>
                                     </div>
                                 </div>
                             ))}

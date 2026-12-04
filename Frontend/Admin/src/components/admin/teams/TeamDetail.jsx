@@ -73,7 +73,7 @@ export default function TeamDetail() {
     return (
       <div className="text-center py-20">
         <p className="text-red-600 font-bold text-xl">Team not found</p>
-        <button onClick={() => navigate('/admin/teams')} className="mt-4 bg-[#031d44] text-white px-6 py-3 rounded-xl font-black text-xs uppercase tracking-widest">
+        <button onClick={() => navigate('/admin/teams')} className="mt-4 bg-[#031d44] text-white px-6 py-3 rounded-xl font-black text-sm uppercase tracking-widest">
           Go Back
         </button>
       </div>
@@ -124,16 +124,16 @@ export default function TeamDetail() {
             <div className="flex-1">
               <h1 className="text-3xl lg:text-4xl font-black text-[#031d44]">{team.name}</h1>
               <div className="flex flex-wrap gap-2 mt-2">
-                <span className="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-xs font-bold">
+                <span className="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm font-bold">
                   {team.category || 'Uncategorized'}
                 </span>
                 {team.organization && (
-                  <span className="px-3 py-1 bg-purple-100 text-purple-800 rounded-full text-xs font-bold">
+                  <span className="px-3 py-1 bg-purple-100 text-purple-800 rounded-full text-sm font-bold">
                     {team.organization}
                   </span>
                 )}
                 {team.branchName && (
-                  <span className="px-3 py-1 bg-green-100 text-green-800 rounded-full text-xs font-bold">
+                  <span className="px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm font-bold">
                     {team.branchName}
                   </span>
                 )}
@@ -145,13 +145,13 @@ export default function TeamDetail() {
             <div className="flex gap-2">
               <Link
                 to={`/admin/teams/${id}/edit`}
-                className="bg-[#031d44] hover:bg-slate-800 text-white font-black text-xs uppercase tracking-widest rounded-xl px-6 py-3"
+                className="bg-[#031d44] hover:bg-slate-800 text-white font-black text-sm uppercase tracking-widest rounded-xl px-6 py-3"
               >
                 Edit
               </Link>
               <button
                 onClick={() => setShowDeleteConfirm(true)}
-                className="bg-red-600 hover:bg-red-700 text-white font-black text-xs uppercase tracking-widest rounded-xl px-6 py-3"
+                className="bg-red-600 hover:bg-red-700 text-white font-black text-sm uppercase tracking-widest rounded-xl px-6 py-3"
               >
                 Delete
               </button>
@@ -164,29 +164,29 @@ export default function TeamDetail() {
       <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4 mb-8">
         <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-4 text-center">
           <p className="text-2xl font-black text-[#031d44]">{players.length}</p>
-          <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Players</p>
+          <p className="text-sm font-bold text-slate-400 uppercase tracking-wider">Players</p>
         </div>
         {ranking && (
           <>
             <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-4 text-center">
               <p className="text-2xl font-black text-green-600">{ranking.matchesPlayed || 0}</p>
-              <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Played</p>
+              <p className="text-sm font-bold text-slate-400 uppercase tracking-wider">Played</p>
             </div>
             <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-4 text-center">
               <p className="text-2xl font-black text-blue-600">{ranking.matchesWon || 0}</p>
-              <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Won</p>
+              <p className="text-sm font-bold text-slate-400 uppercase tracking-wider">Won</p>
             </div>
             <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-4 text-center">
               <p className="text-2xl font-black text-amber-600">{ranking.points || 0}</p>
-              <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Points</p>
+              <p className="text-sm font-bold text-slate-400 uppercase tracking-wider">Points</p>
             </div>
             <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-4 text-center">
               <p className="text-2xl font-black text-purple-600">{ranking.overallRank ? `#${ranking.overallRank}` : '-'}</p>
-              <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Overall Rank</p>
+              <p className="text-sm font-bold text-slate-400 uppercase tracking-wider">Overall Rank</p>
             </div>
             <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-4 text-center">
               <p className="text-2xl font-black text-indigo-600">{ranking.categoryRank ? `#${ranking.categoryRank}` : '-'}</p>
-              <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Category Rank</p>
+              <p className="text-sm font-bold text-slate-400 uppercase tracking-wider">Category Rank</p>
             </div>
           </>
         )}
@@ -198,7 +198,7 @@ export default function TeamDetail() {
           <button
             key={tab.key}
             onClick={() => setActiveTab(tab.key)}
-            className={`flex items-center gap-2 px-6 py-3 font-bold text-xs uppercase tracking-wider whitespace-nowrap transition-all ${
+            className={`flex items-center gap-2 px-6 py-3 font-bold text-sm uppercase tracking-wider whitespace-nowrap transition-all ${
               activeTab === tab.key
                 ? 'bg-[#031d44] text-white rounded-t-xl'
                 : 'text-slate-500 hover:text-slate-800'
@@ -228,7 +228,7 @@ export default function TeamDetail() {
                 </select>
                 <button
                   onClick={assignPlayer}
-                  className="bg-green-600 hover:bg-green-700 text-white font-black text-xs uppercase tracking-widest rounded-xl px-4 py-2"
+                  className="bg-green-600 hover:bg-green-700 text-white font-black text-sm uppercase tracking-widest rounded-xl px-4 py-2"
                 >
                   + Add
                 </button>
@@ -262,11 +262,11 @@ export default function TeamDetail() {
                               {player.name}
                             </Link>
                             {pr?.teamBattingRank && (
-                              <span className="ml-2 text-[10px] font-bold text-purple-600">Rank #{pr.teamBattingRank}</span>
+                              <span className="ml-2 text-sm font-bold text-purple-600">Rank #{pr.teamBattingRank}</span>
                             )}
                           </td>
                           <td className="px-4 py-4">
-                            <span className={`inline-flex items-center gap-1.5 px-2 py-1 rounded-full text-xs font-bold ${getRoleBadge(player.playingRole)}`}>
+                            <span className={`inline-flex items-center gap-1.5 px-2 py-1 rounded-full text-sm font-bold ${getRoleBadge(player.playingRole)}`}>
                               <span>{player.playingRole || player.role || 'Player'}</span>
                               <BattingPositionBadge value={player.battingPosition} />
                             </span>
@@ -277,7 +277,7 @@ export default function TeamDetail() {
                           <td className="px-4 py-4 text-center">
                             <button
                               onClick={() => removePlayer(player._id)}
-                              className="text-red-600 hover:text-red-800 font-bold text-xs uppercase tracking-wider"
+                              className="text-red-600 hover:text-red-800 font-bold text-sm uppercase tracking-wider"
                             >
                               Remove
                             </button>
@@ -294,7 +294,7 @@ export default function TeamDetail() {
           {/* Free Agents Section */}
           {freeAgents.length > 0 && (
             <div className="bg-amber-50 rounded-2xl border border-amber-200 p-6">
-              <h3 className="font-black text-xs uppercase tracking-widest text-amber-800 mb-3">
+              <h3 className="font-black text-sm uppercase tracking-widest text-amber-800 mb-3">
                 <Icon name="unlock" /> Free Agents Available ({freeAgents.length})
               </h3>
               <div className="flex flex-wrap gap-2">
@@ -311,7 +311,7 @@ export default function TeamDetail() {
                   </button>
                 ))}
                 {freeAgents.length > 10 && (
-                  <span className="text-xs text-slate-400 self-center">+{freeAgents.length - 10} more</span>
+                  <span className="text-sm text-slate-400 self-center">+{freeAgents.length - 10} more</span>
                 )}
               </div>
             </div>
@@ -331,9 +331,9 @@ export default function TeamDetail() {
                 <div key={match._id} className="flex items-center justify-between bg-slate-50 rounded-xl px-4 py-3 border border-slate-200">
                   <div>
                     <p className="font-bold text-slate-800">{match.title}</p>
-                    <p className="text-xs text-slate-500">{new Date(match.startAt).toLocaleDateString()}</p>
+                    <p className="text-sm text-slate-500">{new Date(match.startAt).toLocaleDateString()}</p>
                   </div>
-                  <span className={`px-3 py-1 rounded-full text-xs font-bold ${
+                  <span className={`px-3 py-1 rounded-full text-sm font-bold ${
                     match.result?.winner?.toString() === id ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'
                   }`}>
                     {match.result?.winner?.toString() === id ? 'Won' : 'Lost'}
@@ -353,23 +353,23 @@ export default function TeamDetail() {
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
               <div className="bg-slate-50 rounded-xl p-4 text-center">
                 <p className="text-3xl font-black text-[#031d44]">{ranking.matchesPlayed || 0}</p>
-                <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Played</p>
+                <p className="text-sm font-bold text-slate-400 uppercase tracking-wider">Played</p>
               </div>
               <div className="bg-green-50 rounded-xl p-4 text-center">
                 <p className="text-3xl font-black text-green-600">{ranking.matchesWon || 0}</p>
-                <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Won</p>
+                <p className="text-sm font-bold text-slate-400 uppercase tracking-wider">Won</p>
               </div>
               <div className="bg-red-50 rounded-xl p-4 text-center">
                 <p className="text-3xl font-black text-red-600">{ranking.matchesLost || 0}</p>
-                <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Lost</p>
+                <p className="text-sm font-bold text-slate-400 uppercase tracking-wider">Lost</p>
               </div>
               <div className="bg-amber-50 rounded-xl p-4 text-center">
                 <p className="text-3xl font-black text-amber-600">{ranking.points || 0}</p>
-                <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Points</p>
+                <p className="text-sm font-bold text-slate-400 uppercase tracking-wider">Points</p>
               </div>
               <div className="bg-purple-50 rounded-xl p-4 text-center">
                 <p className="text-3xl font-black text-purple-600">{ranking.rating ? ranking.rating.toFixed(2) : '0'}</p>
-                <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Rating</p>
+                <p className="text-sm font-bold text-slate-400 uppercase tracking-wider">Rating</p>
               </div>
             </div>
           ) : (
@@ -395,19 +395,19 @@ export default function TeamDetail() {
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <p className="text-xs font-bold text-slate-400 uppercase tracking-wider">Full Address</p>
+                  <p className="text-sm font-bold text-slate-400 uppercase tracking-wider">Full Address</p>
                   <p className="font-bold text-slate-800">{team.fullAddress || 'N/A'}</p>
                 </div>
                 <div>
-                  <p className="text-xs font-bold text-slate-400 uppercase tracking-wider">Coordinates</p>
+                  <p className="text-sm font-bold text-slate-400 uppercase tracking-wider">Coordinates</p>
                   <p className="font-bold text-slate-800">{team.latitude}, {team.longitude}</p>
                 </div>
                 <div>
-                  <p className="text-xs font-bold text-slate-400 uppercase tracking-wider">City</p>
+                  <p className="text-sm font-bold text-slate-400 uppercase tracking-wider">City</p>
                   <p className="font-bold text-slate-800">{team.address?.city || team.city || 'N/A'}</p>
                 </div>
                 <div>
-                  <p className="text-xs font-bold text-slate-400 uppercase tracking-wider">Area</p>
+                  <p className="text-sm font-bold text-slate-400 uppercase tracking-wider">Area</p>
                   <p className="font-bold text-slate-800">{team.area || 'N/A'}</p>
                 </div>
               </div>
@@ -416,7 +416,7 @@ export default function TeamDetail() {
                   href={team.googleMapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-block mt-4 bg-blue-600 hover:bg-blue-700 text-white font-black text-xs uppercase tracking-widest rounded-xl px-6 py-3"
+                  className="inline-block mt-4 bg-blue-600 hover:bg-blue-700 text-white font-black text-sm uppercase tracking-widest rounded-xl px-6 py-3"
                 >
                   Open in Google Maps <Icon name="external" />
                 </a>
@@ -443,8 +443,8 @@ export default function TeamDetail() {
                   className="bg-slate-50 hover:bg-blue-50 border border-slate-200 rounded-xl p-4 transition-all"
                 >
                   <p className="font-bold text-[#031d44]">{branch.name}</p>
-                  <p className="text-xs text-slate-500">{branch.branchName}{branch.city ? `, ${branch.city}` : ''}</p>
-                  <p className="text-xs text-slate-400 mt-1">{branch.players?.length || 0} players</p>
+                  <p className="text-sm text-slate-500">{branch.branchName}{branch.city ? `, ${branch.city}` : ''}</p>
+                  <p className="text-sm text-slate-400 mt-1">{branch.players?.length || 0} players</p>
                 </Link>
               ))}
             </div>
@@ -463,10 +463,10 @@ export default function TeamDetail() {
               Are you sure you want to delete <strong>{team.name}</strong>? All player assignments will be removed.
             </p>
             <div className="flex gap-3">
-              <button onClick={handleDelete} className="bg-red-600 hover:bg-red-700 text-white font-black text-xs uppercase tracking-widest rounded-xl px-6 py-3 flex-1">
+              <button onClick={handleDelete} className="bg-red-600 hover:bg-red-700 text-white font-black text-sm uppercase tracking-widest rounded-xl px-6 py-3 flex-1">
                 Delete
               </button>
-              <button onClick={() => setShowDeleteConfirm(false)} className="bg-slate-200 hover:bg-slate-300 text-[#031d44] font-black text-xs uppercase tracking-widest rounded-xl px-6 py-3 flex-1">
+              <button onClick={() => setShowDeleteConfirm(false)} className="bg-slate-200 hover:bg-slate-300 text-[#031d44] font-black text-sm uppercase tracking-widest rounded-xl px-6 py-3 flex-1">
                 Cancel
               </button>
             </div>

@@ -3,7 +3,7 @@ import { ballChipText, ballChipTone } from "@shared/scoring/utils/plainCommentar
 export default function BallBadge({ ball, small = false }) {
   const tone = ballChipTone(ball);
   const notation = ballChipText(ball);
-  const base = small ? "w-5 h-5 sm:w-6 sm:h-6 text-[8px] sm:text-[9px] rounded" : "w-8 h-8 sm:w-9 sm:h-9 text-[11px] sm:text-xs rounded-lg";
+  const base = small ? "w-5 h-5 sm:w-6 sm:h-6 text-sm sm:text-sm rounded" : "w-8 h-8 sm:w-9 sm:h-9 text-sm sm:text-sm rounded-lg";
   const color = ball.wicketCancelled
     ? "bg-orange-600 text-white ring-2 ring-red-500"
     : tone === "wicket"

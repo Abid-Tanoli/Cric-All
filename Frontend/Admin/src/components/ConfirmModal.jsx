@@ -15,13 +15,13 @@ export default function ConfirmModal({ open, title, message, confirmLabel, cance
         <div className="flex gap-3 px-6 pb-6">
           <button
             onClick={onCancel}
-            className="flex-1 py-3 rounded-xl font-black text-xs uppercase tracking-widest bg-black/5 dark:bg-white/5 text-cric-muted hover:bg-black/10 dark:hover:bg-white/10 transition-all"
+            className="flex-1 py-3 rounded-xl font-black text-sm uppercase tracking-widest bg-black/5 dark:bg-white/5 text-cric-muted hover:bg-black/10 dark:hover:bg-white/10 transition-all"
           >
             {cancelLabel || 'Cancel'}
           </button>
           <button
             onClick={onConfirm}
-            className={`flex-1 py-3 rounded-xl font-black text-xs uppercase tracking-widest transition-all ${btnClass}`}
+            className={`flex-1 py-3 rounded-xl font-black text-sm uppercase tracking-widest transition-all ${btnClass}`}
           >
             {confirmLabel || 'Confirm'}
           </button>

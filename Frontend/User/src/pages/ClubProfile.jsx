@@ -107,7 +107,7 @@ export default function ClubProfile() {
       <div className="flex min-h-screen items-center justify-center bg-cric-bg">
         <div className="text-center">
           <div className="mx-auto mb-4 h-12 w-12 animate-spin rounded-full border-4 border-cric-accent border-t-transparent" />
-          <p className="text-xs font-black uppercase tracking-widest text-cric-muted">
+          <p className="text-sm font-black uppercase tracking-widest text-cric-muted">
             Loading club...
           </p>
         </div>
@@ -251,7 +251,7 @@ export default function ClubProfile() {
                   </div>
                   <div className="min-w-0">
                     <p className="truncate font-bold text-ui-text">{team.name}</p>
-                    <p className="text-xs text-ui-muted">
+                    <p className="text-sm text-ui-muted">
                       {teamRoleLabel(team.teamRole)}
                       {team.branchName ? ` • ${team.branchName}` : ""}
                     </p>

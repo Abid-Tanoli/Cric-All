@@ -95,7 +95,7 @@ const ageGroups = ["U-10", "U-13", "U-15", "U-17", "U-19", "Open"];
 function FormField({ label, children }) {
   return (
     <div>
-      <label className="block text-[9px] font-black uppercase tracking-widest text-cric-muted mb-2">
+      <label className="block text-sm font-black uppercase tracking-widest text-cric-muted mb-2">
         {label}
       </label>
       {children}
@@ -113,7 +113,7 @@ function Select({ register, name, children, error, ...props }) {
       >
         {children}
       </select>
-      {error && <p className="mt-1 text-[10px] font-bold text-red-500">{error}</p>}
+      {error && <p className="mt-1 text-sm font-bold text-red-500">{error}</p>}
     </>
   );
 }
@@ -128,7 +128,7 @@ function Input({ register, name, type = "text", placeholder, error, ...props }) 
         placeholder={placeholder}
         {...props}
       />
-      {error && <p className="mt-1 text-[10px] font-bold text-red-500">{error}</p>}
+      {error && <p className="mt-1 text-sm font-bold text-red-500">{error}</p>}
     </>
   );
 }
@@ -290,7 +290,7 @@ export default function PlayerForm({
             <FormField label="Part-time bowler">
               <label className="flex items-center gap-2 p-3 bg-cric-bg border border-cric-border rounded-xl cursor-pointer">
                 <input type="checkbox" {...register("isPartTimeBowler")} className="w-4 h-4 accent-cric-accent" />
-                <span className="text-xs font-bold text-cric-text">Yes</span>
+                <span className="text-sm font-bold text-cric-text">Yes</span>
               </label>
             </FormField>
           </div>
@@ -300,7 +300,7 @@ export default function PlayerForm({
       {mode === "admin" && (
         <>
           <div className="bg-cric-bg p-4 rounded-xl border border-cric-border space-y-3">
-            <label className="block text-[9px] font-black uppercase tracking-widest text-cric-text mb-1">
+            <label className="block text-sm font-black uppercase tracking-widest text-cric-text mb-1">
               Photo Gallery
             </label>
             <div className="space-y-3">
@@ -324,12 +324,12 @@ export default function PlayerForm({
                       setGallery(next);
                     }}
                     placeholder="Caption"
-                    className="w-full p-2 bg-cric-card border border-cric-border rounded-lg text-xs font-bold text-cric-text"
+                    className="w-full p-2 bg-cric-card border border-cric-border rounded-lg text-sm font-bold text-cric-text"
                   />
                   <button
                     type="button"
                     onClick={() => setGallery(gallery.filter((_, i) => i !== idx))}
-                    className="self-end text-red-600 hover:text-red-800 font-black text-[10px] uppercase tracking-widest"
+                    className="self-end text-red-600 hover:text-red-800 font-black text-sm uppercase tracking-widest"
                   >
                     Remove
                   </button>
@@ -339,14 +339,14 @@ export default function PlayerForm({
             <button
               type="button"
               onClick={() => setGallery([...gallery, { url: "", caption: "" }])}
-              className="w-full py-2 bg-cric-card border border-dashed border-cric-border rounded-xl text-[10px] font-black uppercase tracking-widest text-cric-muted hover:text-cric-accent"
+              className="w-full py-2 bg-cric-card border border-dashed border-cric-border rounded-xl text-sm font-black uppercase tracking-widest text-cric-muted hover:text-cric-accent"
             >
               + Add Photo
             </button>
           </div>
 
           <div className="bg-cric-bg p-4 rounded-xl border border-cric-border space-y-3">
-            <label className="block text-[9px] font-black uppercase tracking-widest text-cric-text mb-1">
+            <label className="block text-sm font-black uppercase tracking-widest text-cric-text mb-1">
               Videos
             </label>
             {videos.map((item, idx) => (
@@ -359,7 +359,7 @@ export default function PlayerForm({
                     setVideos(next);
                   }}
                   placeholder="Video URL (YouTube / direct)"
-                  className="w-full p-2 bg-cric-card border border-cric-border rounded-lg text-xs font-bold text-cric-text"
+                  className="w-full p-2 bg-cric-card border border-cric-border rounded-lg text-sm font-bold text-cric-text"
                 />
                 <div className="flex items-center gap-2">
                   <input
@@ -370,12 +370,12 @@ export default function PlayerForm({
                       setVideos(next);
                     }}
                     placeholder="Title"
-                    className="flex-1 p-2 bg-cric-card border border-cric-border rounded-lg text-xs font-bold text-cric-text"
+                    className="flex-1 p-2 bg-cric-card border border-cric-border rounded-lg text-sm font-bold text-cric-text"
                   />
                   <button
                     type="button"
                     onClick={() => setVideos(videos.filter((_, i) => i !== idx))}
-                    className="text-red-600 hover:text-red-800 font-black text-[10px] uppercase tracking-widest"
+                    className="text-red-600 hover:text-red-800 font-black text-sm uppercase tracking-widest"
                   >
                     Remove
                   </button>
@@ -385,14 +385,14 @@ export default function PlayerForm({
             <button
               type="button"
               onClick={() => setVideos([...videos, { url: "", title: "" }])}
-              className="w-full py-2 bg-cric-card border border-dashed border-cric-border rounded-xl text-[10px] font-black uppercase tracking-widest text-cric-muted hover:text-cric-accent"
+              className="w-full py-2 bg-cric-card border border-dashed border-cric-border rounded-xl text-sm font-black uppercase tracking-widest text-cric-muted hover:text-cric-accent"
             >
               + Add Video
             </button>
           </div>
 
           <div className="bg-cric-bg p-4 rounded-xl border border-cric-border space-y-3">
-            <label className="block text-[9px] font-black uppercase tracking-widest text-cric-text mb-1">
+            <label className="block text-sm font-black uppercase tracking-widest text-cric-text mb-1">
               Social Links
             </label>
             <div className="grid grid-cols-1 gap-2">
@@ -402,23 +402,23 @@ export default function PlayerForm({
                   value={social[key] || ""}
                   onChange={(e) => setSocial({ ...social, [key]: e.target.value })}
                   placeholder={key === "whatsapp" ? "WhatsApp number / link" : `${key.charAt(0).toUpperCase() + key.slice(1)} profile URL`}
-                  className="w-full p-2 bg-cric-card border border-cric-border rounded-lg text-xs font-bold text-cric-text"
+                  className="w-full p-2 bg-cric-card border border-cric-border rounded-lg text-sm font-bold text-cric-text"
                 />
               ))}
             </div>
           </div>
 
           <div className="bg-cric-bg p-4 rounded-xl border border-cric-border space-y-3">
-            <label className="block text-[9px] font-black uppercase tracking-widest text-cric-text mb-1">
+            <label className="block text-sm font-black uppercase tracking-widest text-cric-text mb-1">
               Profile Privacy
             </label>
             {PRIVACY_KEYS.map(([key, label]) => (
               <div key={key} className="flex items-center justify-between gap-2">
-                <span className="text-xs font-bold text-cric-muted">{label}</span>
+                <span className="text-sm font-bold text-cric-muted">{label}</span>
                 <select
                   value={privacy[key]}
                   onChange={(e) => setPrivacy({ ...privacy, [key]: e.target.value })}
-                  className="p-2 bg-cric-card border border-cric-border rounded-lg text-xs font-bold text-cric-text"
+                  className="p-2 bg-cric-card border border-cric-border rounded-lg text-sm font-bold text-cric-text"
                 >
                   <option value="public">Public</option>
                   <option value="hidden">Hidden</option>
@@ -430,21 +430,21 @@ export default function PlayerForm({
       )}
 
       <div className="bg-cric-bg p-4 rounded-xl border border-cric-border space-y-3">
-        <label className="block text-[9px] font-black uppercase tracking-widest text-cric-text mb-1">
+        <label className="block text-sm font-black uppercase tracking-widest text-cric-text mb-1">
           Categorization
         </label>
-        <select {...register("category")} className="w-full p-2 bg-cric-card border border-cric-border rounded-lg text-xs font-bold text-cric-text">
+        <select {...register("category")} className="w-full p-2 bg-cric-card border border-cric-border rounded-lg text-sm font-bold text-cric-text">
           {categories.map(c => <option key={c} value={c}>{c}</option>)}
         </select>
         <Input register={register} name="subCategory" placeholder="Sub-Category (e.g. CS, Eng)" />
-        <select {...register("ageGroup")} className="w-full p-2 bg-cric-card border border-cric-border rounded-lg text-xs font-bold text-cric-text">
+        <select {...register("ageGroup")} className="w-full p-2 bg-cric-card border border-cric-border rounded-lg text-sm font-bold text-cric-text">
           {ageGroups.map(a => <option key={a} value={a}>{a}</option>)}
         </select>
         <Input register={register} name="organization" placeholder="Institution Name" />
       </div>
 
       <div className="bg-cric-bg p-4 rounded-xl border border-cric-border space-y-2">
-        <label className="block text-[9px] font-black uppercase tracking-widest text-cric-muted mb-1">
+        <label className="block text-sm font-black uppercase tracking-widest text-cric-muted mb-1">
           Location
         </label>
         <LocationSelect
@@ -467,7 +467,7 @@ export default function PlayerForm({
       <button
         type="submit"
         disabled={loading}
-        className="w-full py-4 bg-cric-accent hover:bg-[#e55a2b] text-cric-on-accent font-black text-xs uppercase tracking-widest rounded-xl transition-all shadow-xl active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed"
+        className="w-full py-4 bg-cric-accent hover:bg-[#e55a2b] text-cric-on-accent font-black text-sm uppercase tracking-widest rounded-xl transition-all shadow-xl active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed"
       >
         {loading ? "Submitting..." : buttonText}
       </button>
@@ -476,7 +476,7 @@ export default function PlayerForm({
         <button
           type="button"
           onClick={onCancel}
-          className="w-full py-4 bg-cric-bg hover:bg-cric-border text-cric-text font-black text-xs uppercase tracking-widest rounded-xl transition-all"
+          className="w-full py-4 bg-cric-bg hover:bg-cric-border text-cric-text font-black text-sm uppercase tracking-widest rounded-xl transition-all"
         >
           Cancel
         </button>

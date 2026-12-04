@@ -186,7 +186,7 @@ export default function Live() {
             <button
               key={tab.key}
               onClick={() => setActiveTab(tab.key)}
-              className={`px-6 py-4 text-xs font-black uppercase tracking-widest transition-all relative whitespace-nowrap ${activeTab === tab.key ? 'text-cric-text' : 'text-cric-muted hover:text-cric-text'}`}
+              className={`px-6 py-4 text-sm font-black uppercase tracking-widest transition-all relative whitespace-nowrap ${activeTab === tab.key ? 'text-cric-text' : 'text-cric-muted hover:text-cric-text'}`}
             >
               {tab.label}
               {activeTab === tab.key && <div className="absolute bottom-0 left-0 right-0 h-1 bg-cric-accent rounded-t" />}
@@ -227,10 +227,10 @@ export default function Live() {
                 >
                   <div className="p-5">
                     <div className="flex items-center justify-between mb-4">
-                      <span className="text-[10px] font-bold text-cric-muted uppercase tracking-wider">
+                      <span className="text-sm font-bold text-cric-muted uppercase tracking-wider">
                         {match.matchSubcategory || match.series} • {formatDate(match.startAt)}
                       </span>
-                      <span className="px-2 py-0.5 bg-green-100 text-green-700 rounded-full text-[9px] font-bold uppercase">
+                      <span className="px-2 py-0.5 bg-green-100 text-green-700 rounded-full text-sm font-bold uppercase">
                         Complete
                       </span>
                     </div>
@@ -244,7 +244,7 @@ export default function Live() {
                               <span className="font-bold text-base text-cric-text">{team.shortName || team.name}</span>
                             </div>
                             <span className="font-black text-base text-cric-text">
-                              {inn.runs || 0}/{inn.wickets || 0} <span className="text-xs text-cric-muted font-bold">({inn.overs || 0}.{(inn.balls || 0) % 6} ov)</span>
+                              {inn.runs || 0}/{inn.wickets || 0} <span className="text-sm text-cric-muted font-bold">({inn.overs || 0}.{(inn.balls || 0) % 6} ov)</span>
                             </span>
                           </div>
                         );
@@ -255,7 +255,7 @@ export default function Live() {
                         <p className="text-sm font-bold text-green-700">{match.result.description}</p>
                       </div>
                     )}
-                    <div className="mt-3 flex gap-2 text-xs text-cric-muted">
+                    <div className="mt-3 flex gap-2 text-sm text-cric-muted">
                       <span>Report</span>
                       <span>•</span>
                       <span>Scorecard</span>
@@ -285,13 +285,13 @@ export default function Live() {
                 >
                   <div className="p-5">
                     <div className="flex items-center justify-between mb-4">
-                      <span className="text-[10px] font-bold text-cric-muted uppercase tracking-wider">
+                      <span className="text-sm font-bold text-cric-muted uppercase tracking-wider">
                         {[
                           match.matchSubcategory || match.series || match.tournament?.name || match.matchType,
                           match.startAt && formatDate(match.startAt),
                         ].filter(Boolean).join(' • ')}
                       </span>
-                      <span className="px-3 py-1 bg-red-600 text-white rounded-full text-[9px] font-bold uppercase animate-pulse">
+                      <span className="px-3 py-1 bg-red-600 text-white rounded-full text-sm font-bold uppercase animate-pulse">
                         {isInningsBreak(match) ? 'Innings Break' : 'LIVE'}
                       </span>
                     </div>
@@ -308,18 +308,18 @@ export default function Live() {
                               {isBatting && <span className="text-green-600 text-sm">*</span>}
                             </div>
                             <span className="font-black text-base text-cric-text">
-                              {inn.runs || 0}/{inn.wickets || 0} <span className="text-xs text-cric-muted font-bold">({inn.overs || 0}.{(inn.balls || 0) % 6} ov)</span>
+                              {inn.runs || 0}/{inn.wickets || 0} <span className="text-sm text-cric-muted font-bold">({inn.overs || 0}.{(inn.balls || 0) % 6} ov)</span>
                             </span>
                           </div>
                         );
                       })}
                     </div>
                     {match.tossWinner && (
-                      <p className="mt-3 text-xs text-cric-muted font-bold">
+                      <p className="mt-3 text-sm text-cric-muted font-bold">
                         Toss: {getTeamById(match, match.tossWinner)?.shortName || getTeamById(match, match.tossWinner)?.name || 'Team'} elected to {match.tossDecision}
                       </p>
                     )}
-                    <div className="mt-3 flex gap-2 text-xs text-cric-accent font-bold">
+                    <div className="mt-3 flex gap-2 text-sm text-cric-accent font-bold">
                       <span>Live Commentary</span>
                       <span>•</span>
                       <span>Scorecard</span>
@@ -349,10 +349,10 @@ export default function Live() {
                 >
                   <div className="p-5">
                     <div className="flex items-center justify-between mb-3">
-                      <span className="text-[10px] font-bold text-cric-muted uppercase tracking-wider">
+                      <span className="text-sm font-bold text-cric-muted uppercase tracking-wider">
                         {match.matchSubcategory || match.series}
                       </span>
-                      <span className="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-[9px] font-bold uppercase">
+                      <span className="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm font-bold uppercase">
                         {formatTime(match.startAt)}
                       </span>
                     </div>
@@ -365,7 +365,7 @@ export default function Live() {
                       ))}
                       <span className="text-3xl font-black text-cric-muted">VS</span>
                     </div>
-                    <p className="text-center text-xs text-cric-muted font-bold mt-2">
+                    <p className="text-center text-sm text-cric-muted font-bold mt-2">
                       {match.venue || 'Venue TBA'}
                     </p>
                   </div>
@@ -398,8 +398,8 @@ export default function Live() {
                       ))}
                     </div>
                     <div className="text-right">
-                      <span className="text-xs font-bold text-cric-muted">{formatTime(match.startAt)}</span>
-                      <p className="text-[10px] text-cric-muted mt-1">{match.venue || 'Venue TBA'}</p>
+                      <span className="text-sm font-bold text-cric-muted">{formatTime(match.startAt)}</span>
+                      <p className="text-sm text-cric-muted mt-1">{match.venue || 'Venue TBA'}</p>
                     </div>
                   </div>
                 </div>
@@ -415,9 +415,9 @@ export default function Live() {
               {matches.length === 0 ? "No matches available" : EMPTY_TEXT[activeTab]}
             </p>
             {matches.length === 0 ? (
-              <p className="text-xs text-cric-muted mt-2">Check back later for upcoming matches</p>
+              <p className="text-sm text-cric-muted mt-2">Check back later for upcoming matches</p>
             ) : (
-              <Link to="/" className="mt-3 inline-block text-xs font-bold text-cric-accent hover:underline">See all matches</Link>
+              <Link to="/" className="mt-3 inline-block text-sm font-bold text-cric-accent hover:underline">See all matches</Link>
             )}
           </div>
         )}

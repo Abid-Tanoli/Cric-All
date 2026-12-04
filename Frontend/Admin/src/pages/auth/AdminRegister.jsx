@@ -66,7 +66,7 @@ export default function AdminRegister() {
 
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
             <div>
-              <label className="block text-xs font-bold uppercase text-cric-muted mb-2">
+              <label className="block text-sm font-bold uppercase text-cric-muted mb-2">
                 Full Name
               </label>
               <input
@@ -76,12 +76,12 @@ export default function AdminRegister() {
                 placeholder="John Doe"
               />
               {errors.name && (
-                <p className="mt-2 text-xs text-red-500 font-bold">{errors.name.message}</p>
+                <p className="mt-2 text-sm text-red-500 font-bold">{errors.name.message}</p>
               )}
             </div>
 
             <div>
-              <label className="block text-xs font-bold uppercase text-cric-muted mb-2">
+              <label className="block text-sm font-bold uppercase text-cric-muted mb-2">
                 Email Address
               </label>
               <input
@@ -91,7 +91,7 @@ export default function AdminRegister() {
                 placeholder="admin@cricall.com"
               />
               {errors.email && (
-                <p className="mt-2 text-xs text-red-500 font-bold">{errors.email.message}</p>
+                <p className="mt-2 text-sm text-red-500 font-bold">{errors.email.message}</p>
               )}
             </div>
 

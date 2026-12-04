@@ -29,10 +29,10 @@ const PlayerCard = ({ player }) => {
           <div className="flex-1 min-w-0">
               <h4 className="font-black text-cric-text uppercase tracking-tighter truncate leading-tight group-hover:text-cric-accent transition-colors">{player.name}</h4>
               <div className="mb-1 flex flex-wrap items-center gap-1.5">
-                <p className="text-[9px] font-black text-cric-muted uppercase tracking-widest">{playerRoleOf(player) || "Prospect"}</p>
+                <p className="text-sm font-black text-cric-muted uppercase tracking-widest">{playerRoleOf(player) || "Prospect"}</p>
                 <BattingPositionBadge value={player.battingPosition} />
               </div>
-              <p className="text-[8px] font-bold text-cric-accent bg-cric-bg px-2 py-0.5 rounded-full inline-block uppercase tracking-wider">
+              <p className="text-sm font-bold text-cric-accent bg-cric-bg px-2 py-0.5 rounded-full inline-block uppercase tracking-wider">
                {player.team?.name || player.team || "Free Agent"}
              </p>
           </div>
@@ -41,18 +41,18 @@ const PlayerCard = ({ player }) => {
         {/* Stats Grid */}
         <div className="grid grid-cols-2 gap-3 mb-6">
             <div className="bg-cric-bg rounded-2xl p-3 border border-cric-border group-hover:bg-cric-card transition-colors">
-               <p className="text-[8px] font-black text-cric-muted uppercase tracking-widest mb-1">Career Runs</p>
+               <p className="text-sm font-black text-cric-muted uppercase tracking-widest mb-1">Career Runs</p>
                <p className="text-lg font-black text-cric-accent">{player.stats?.runs || 0}</p>
             </div>
             <div className="bg-cric-bg rounded-2xl p-3 border border-cric-border group-hover:bg-cric-card transition-colors">
-               <p className="text-[8px] font-black text-cric-muted uppercase tracking-widest mb-1">Wickets</p>
+               <p className="text-sm font-black text-cric-muted uppercase tracking-widest mb-1">Wickets</p>
               <p className="text-lg font-black text-red-600">{player.stats?.wickets || 0}</p>
            </div>
         </div>
 
         <Link
           to={`/players/${player._id}`}
-          className="block w-full py-3 bg-cric-bg hover:bg-cric-accent hover:text-cric-on-accent text-cric-accent font-black text-[9px] uppercase tracking-widest rounded-xl transition-all text-center border border-cric-border group-hover:border-transparent"
+          className="block w-full py-3 bg-cric-bg hover:bg-cric-accent hover:text-cric-on-accent text-cric-accent font-black text-sm uppercase tracking-widest rounded-xl transition-all text-center border border-cric-border group-hover:border-transparent"
         >
           Full Bio & Stats
         </Link>

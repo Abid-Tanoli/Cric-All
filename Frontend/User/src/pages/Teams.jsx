@@ -192,29 +192,29 @@ export default function Teams() {
                         <h3 className="font-bold text-cric-accent group-hover:text-cric-accent transition-colors">
                           {team.name}
                         </h3>
-                        <span className="text-xs opacity-50"><Icon name={ICONS[category]} /></span>
+                        <span className="text-sm opacity-50"><Icon name={ICONS[category]} /></span>
                       </div>
-                      <div className="flex flex-wrap items-center gap-2 text-xs text-cric-muted">
+                      <div className="flex flex-wrap items-center gap-2 text-sm text-cric-muted">
                         {team.organization && <span><Icon name="building" /> {team.organization}</span>}
-                        <span className="rounded-full border border-cric-border bg-cric-bg px-2 py-0.5 text-[10px] font-black uppercase tracking-wider">
+                        <span className="rounded-full border border-cric-border bg-cric-bg px-2 py-0.5 text-sm font-black uppercase tracking-wider">
                           {teamRoleLabel(team.teamRole)}
                         </span>
                         {team.branchName && <span><Icon name="pin" /> {team.branchName}</span>}
                         {team.organizationRef ? (
-                          <span className="rounded-full border border-cric-border bg-cric-bg px-2 py-0.5 text-[10px] font-black uppercase tracking-wider">
+                          <span className="rounded-full border border-cric-border bg-cric-bg px-2 py-0.5 text-sm font-black uppercase tracking-wider">
                             <Icon name={orgTypeIcon(team.organizationRef)} /> {orgTypeLabel(team.organizationRef)}
                           </span>
                         ) : null}
                         {team.organizationRef?.verificationStatus === "verified" ? (
-                          <span className={`rounded-full border px-2 py-0.5 text-[10px] font-black uppercase tracking-wider ${verificationBadge("verified").className}`}>
+                          <span className={`rounded-full border px-2 py-0.5 text-sm font-black uppercase tracking-wider ${verificationBadge("verified").className}`}>
                             ✓ Verified
                           </span>
                         ) : null}
                       </div>
                       <div className="flex items-center justify-between mt-3 pt-3 border-t border-ui-divider">
-                        <span className="text-xs text-cric-muted"><Icon name="users" /> {team.players?.length || 0} players</span>
+                        <span className="text-sm text-cric-muted"><Icon name="users" /> {team.players?.length || 0} players</span>
                         {team.address?.city && (
-                          <span className="text-xs text-cric-muted"><Icon name="pin" /> {team.address.city}</span>
+                          <span className="text-sm text-cric-muted"><Icon name="pin" /> {team.address.city}</span>
                         )}
                       </div>
                     </div>
@@ -223,7 +223,7 @@ export default function Teams() {
                       <div className="border-t border-ui-divider px-4 py-2">
                         <Link
                           to={`/club/${team.organizationRef.slug}`}
-                          className="text-[10px] font-black uppercase tracking-wider text-cric-accent hover:underline"
+                          className="text-sm font-black uppercase tracking-wider text-cric-accent hover:underline"
                         >
                           <Icon name="ground" /> {team.organizationRef.name || "Club"} page
                         </Link>

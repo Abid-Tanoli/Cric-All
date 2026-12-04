@@ -19,7 +19,7 @@ export default function ScorecardTable({ scorecard = [] }) {
           <section key={innings.inning || index} className="overflow-hidden rounded-2xl bg-cric-card shadow-sm ring-1 ring-cric-border">
             <div className="bg-cric-accent px-4 py-3 text-cric-on-accent">
               <h3 className="text-base font-black">{innings.inning || innings.team || `Innings ${index + 1}`}</h3>
-              <p className="text-xs font-bold text-cric-accent">
+              <p className="text-sm font-bold text-cric-accent">
                 {valueOf(totals.R || totals.runs || innings.runs, 0)}/{valueOf(totals.W || totals.wickets || innings.wickets, 0)}
                 {totals.O || innings.overs ? ` (${totals.O || innings.overs} ov)` : ""}
               </p>
@@ -28,7 +28,7 @@ export default function ScorecardTable({ scorecard = [] }) {
             <TableTitle title="Batting" />
             <div className="overflow-x-auto">
               <table className="w-full min-w-[640px] text-sm">
-                <thead className="bg-cric-bg text-[10px] uppercase tracking-widest text-cric-muted">
+                <thead className="bg-cric-bg text-sm uppercase tracking-widest text-cric-muted">
                   <tr>
                     <th className="px-4 py-3 text-left">Batter</th>
                     <th className="px-4 py-3 text-left">How Out</th>
@@ -62,7 +62,7 @@ export default function ScorecardTable({ scorecard = [] }) {
             <TableTitle title="Bowling" />
             <div className="overflow-x-auto">
               <table className="w-full min-w-[620px] text-sm">
-                <thead className="bg-cric-bg text-[10px] uppercase tracking-widest text-cric-muted">
+                <thead className="bg-cric-bg text-sm uppercase tracking-widest text-cric-muted">
                   <tr>
                     <th className="px-4 py-3 text-left">Bowler</th>
                     <th className="px-2 py-3 text-right">O</th>
@@ -98,5 +98,5 @@ export default function ScorecardTable({ scorecard = [] }) {
 }
 
 function TableTitle({ title }) {
-  return <h4 className="border-t border-cric-border px-4 py-3 text-[10px] font-black uppercase tracking-widest text-cric-muted">{title}</h4>;
+  return <h4 className="border-t border-cric-border px-4 py-3 text-sm font-black uppercase tracking-widest text-cric-muted">{title}</h4>;
 }

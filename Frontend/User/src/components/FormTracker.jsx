@@ -60,7 +60,7 @@ const FormTracker = ({ recentMatches, playerId }) => {
         <h3 className="text-lg font-black text-cric-on-accent uppercase tracking-tight">
           Form Tracker
         </h3>
-        <p className="text-xs text-cric-on-accent/60 font-bold">
+        <p className="text-sm text-cric-on-accent/60 font-bold">
           Last {lastInnings.length} innings
         </p>
       </div>
@@ -73,16 +73,16 @@ const FormTracker = ({ recentMatches, playerId }) => {
             className="mx-auto"
           >
             {/* Y-axis labels */}
-            <text x="-8" y={chartHeight + 4} textAnchor="end" fontSize="10" fill="#94a3b8" fontWeight="bold">
+            <text x="-8" y={chartHeight + 4} textAnchor="end" fontSize="14" fill="#94a3b8" fontWeight="bold">
               0
             </text>
-            <text x="-8" y={chartHeight * 0.25 + 4} textAnchor="end" fontSize="10" fill="#94a3b8" fontWeight="bold">
+            <text x="-8" y={chartHeight * 0.25 + 4} textAnchor="end" fontSize="14" fill="#94a3b8" fontWeight="bold">
               {Math.round(maxRuns * 0.75)}
             </text>
-            <text x="-8" y={chartHeight * 0.5 + 4} textAnchor="end" fontSize="10" fill="#94a3b8" fontWeight="bold">
+            <text x="-8" y={chartHeight * 0.5 + 4} textAnchor="end" fontSize="14" fill="#94a3b8" fontWeight="bold">
               {Math.round(maxRuns * 0.5)}
             </text>
-            <text x="-8" y={chartHeight * 0.75 + 4} textAnchor="end" fontSize="10" fill="#94a3b8" fontWeight="bold">
+            <text x="-8" y={chartHeight * 0.75 + 4} textAnchor="end" fontSize="14" fill="#94a3b8" fontWeight="bold">
               {Math.round(maxRuns * 0.25)}
             </text>
 
@@ -130,7 +130,7 @@ const FormTracker = ({ recentMatches, playerId }) => {
                     x={x + barWidth / 2}
                     y={y - 6}
                     textAnchor="middle"
-                    fontSize="11"
+                    fontSize="14"
                     fontWeight="bold"
                     fill="#1e293b"
                   >
@@ -141,7 +141,7 @@ const FormTracker = ({ recentMatches, playerId }) => {
                       x={x + barWidth / 2}
                       y={chartHeight + 14}
                       textAnchor="middle"
-                      fontSize="9"
+                      fontSize="14"
                       fill="#8b5cf6"
                       fontWeight="bold"
                     >
@@ -152,7 +152,7 @@ const FormTracker = ({ recentMatches, playerId }) => {
                     x={x + barWidth / 2}
                     y={chartHeight + 30}
                     textAnchor="middle"
-                    fontSize="8"
+                    fontSize="14"
                     fill="#94a3b8"
                     fontWeight="bold"
                     style={{ textTransform: "uppercase" }}
@@ -166,7 +166,7 @@ const FormTracker = ({ recentMatches, playerId }) => {
         </div>
 
         {/* Legend */}
-        <div className="flex items-center justify-center gap-6 mt-4 text-[10px] font-bold text-cric-muted">
+        <div className="flex items-center justify-center gap-6 mt-4 text-sm font-bold text-cric-muted">
           <div className="flex items-center gap-2">
             <span className="w-3 h-3 rounded-sm bg-green-500" />
             50+

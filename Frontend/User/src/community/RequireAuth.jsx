@@ -17,7 +17,7 @@ export default function RequireAuth({ children, message = "Please sign in to con
         <p className="text-sm font-bold text-cric-text">{message}</p>
         <Link
           to={`/login?next=${next}`}
-          className="mt-4 inline-block rounded-lg bg-cric-accent px-6 py-3 text-xs font-black uppercase tracking-widest text-cric-on-accent"
+          className="mt-4 inline-block rounded-lg bg-cric-accent px-6 py-3 text-sm font-black uppercase tracking-widest text-cric-on-accent"
         >
           Sign in
         </Link>

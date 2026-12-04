@@ -14,7 +14,7 @@ function BallBadge({ ball, small = false }) {
     const isWide = ball.isWide;
     const isNoBall = ball.isNoBall;
 
-    const base = small ? "w-7 h-7 text-[10px]" : "w-9 h-9 text-xs";
+    const base = small ? "w-7 h-7 text-sm" : "w-9 h-9 text-sm";
     const color = ball.wicketCancelled
         ? "bg-orange-600 text-white shadow-orange-500/40 ring-2 ring-red-500"
         : isWicket
@@ -55,7 +55,7 @@ function BallHeader({ ball, overNum, ballNum, onEdit }) {
             {onEdit && (
                 <button
                     onClick={() => onEdit(ball)}
-                    className="opacity-0 group-hover:opacity-100 text-[9px] font-black text-slate-500 hover:text-[#ff6b35] border border-white/5 hover:border-[#ff6b35]/50 px-3 py-1 rounded-full uppercase tracking-widest transition-all shrink-0"
+                    className="opacity-0 group-hover:opacity-100 text-sm font-black text-slate-500 hover:text-[#ff6b35] border border-white/5 hover:border-[#ff6b35]/50 px-3 py-1 rounded-full uppercase tracking-widest transition-all shrink-0"
                 >
                     Edit
                 </button>
@@ -79,17 +79,17 @@ function OverBlock({ over, balls, onEdit, showReadMore, onReadMore, allPlayers, 
                 <div className="flex justify-between items-start flex-wrap gap-2">
                     <div>
                         <span className="text-[#ff6b35] font-black text-base">Over {over.overNumber + 1}</span>
-                        <span className="text-slate-400 text-[11px] ml-3">
+                        <span className="text-slate-400 text-sm ml-3">
                             {overRuns} run{overRuns !== 1 ? "s" : ""}
                             {overWickets > 0 && <span className="text-red-400"> | {overWickets} wkt{overWickets !== 1 ? "s" : ""}</span>}
                         </span>
                     </div>
-                    <div className="text-right text-[10px] text-slate-500 font-bold uppercase tracking-widest">
+                    <div className="text-right text-sm text-slate-500 font-bold uppercase tracking-widest">
                         {bowlerName}
                     </div>
                 </div>
                 {over.summary && (
-                    <p className="text-slate-400 text-[11px] italic mt-2 leading-relaxed border-t border-white/5 pt-2">
+                    <p className="text-slate-400 text-sm italic mt-2 leading-relaxed border-t border-white/5 pt-2">
                         {over.summary}
                     </p>
                 )}
@@ -113,19 +113,19 @@ function OverBlock({ over, balls, onEdit, showReadMore, onReadMore, allPlayers, 
                         />
                         {ball.wicketCancelled && (
                             <div className="ml-12 mt-2 flex gap-2">
-                                <span className="inline-flex items-center px-2 py-0.5 rounded text-[9px] font-black bg-red-500/20 text-red-400 uppercase tracking-wider">Wicket cancelled</span>
+                                <span className="inline-flex items-center px-2 py-0.5 rounded text-sm font-black bg-red-500/20 text-red-400 uppercase tracking-wider">Wicket cancelled</span>
                             </div>
                         )}
                         {ball.freeHitNext && (
                             <div className="ml-12 mt-1 flex gap-2">
-                                <span className="inline-flex items-center px-2 py-0.5 rounded text-[9px] font-black bg-purple-500/20 text-purple-400 uppercase tracking-wider">Free Hit next</span>
+                                <span className="inline-flex items-center px-2 py-0.5 rounded text-sm font-black bg-purple-500/20 text-purple-400 uppercase tracking-wider">Free Hit next</span>
                             </div>
                         )}
                         {/* AI off: the plain line above is the whole commentary,
                             built by the shared helper. AI on: stored vivid text. */}
                         {!basicCommentary && (ball.vividCommentary || ball.commentary) && (
                             <div className="ml-12 mt-2">
-                                <p className="text-[12px] text-slate-600 italic leading-relaxed">
+                                <p className="text-sm text-slate-600 italic leading-relaxed">
                                     {ball.vividCommentary || ball.commentary}
                                 </p>
                             </div>
@@ -137,7 +137,7 @@ function OverBlock({ over, balls, onEdit, showReadMore, onReadMore, allPlayers, 
             {showReadMore && (
                 <button
                     onClick={onReadMore}
-                    className="mt-3 text-[10px] font-black text-[#ff6b35] uppercase tracking-widest hover:underline"
+                    className="mt-3 text-sm font-black text-[#ff6b35] uppercase tracking-widest hover:underline"
                 >
                     Read full commentary →
                 </button>
@@ -197,13 +197,13 @@ function EditBallModal({ ball, overNum, ballNum, displayBallNum, onSave, onClose
                     {/* Runs & Extras */}
                     <div className="grid grid-cols-2 gap-4">
                         <div>
-                            <label className="text-[10px] font-black uppercase text-slate-500 tracking-widest mb-2 block">Runs</label>
+                            <label className="text-sm font-black uppercase text-slate-500 tracking-widest mb-2 block">Runs</label>
                             <select value={runs} onChange={e => setRuns(Number(e.target.value))} className="w-full bg-white/5 border border-white/10 rounded-xl p-3 text-white font-bold outline-none">
                                 {[0, 1, 2, 3, 4, 5, 6].map(r => <option key={r} value={r} className="bg-[#141b24]">{r}</option>)}
                             </select>
                         </div>
                         <div>
-                            <label className="text-[10px] font-black uppercase text-slate-500 tracking-widest mb-2 block">Extra</label>
+                            <label className="text-sm font-black uppercase text-slate-500 tracking-widest mb-2 block">Extra</label>
                             <select value={extra} onChange={e => setExtra(e.target.value)} className="w-full bg-white/5 border border-white/10 rounded-xl p-3 text-white font-bold outline-none uppercase">
                                 {["", "WIDE", "NO BALL", "BYE", "LEG BYE"].map(e => <option key={e} value={e} className="bg-[#141b24]">{e || "None"}</option>)}
                             </select>
@@ -212,7 +212,7 @@ function EditBallModal({ ball, overNum, ballNum, displayBallNum, onSave, onClose
 
                     {/* Wicket */}
                     <div>
-                        <label className="text-[10px] font-black uppercase text-slate-500 tracking-widest mb-2 block">Wicket</label>
+                        <label className="text-sm font-black uppercase text-slate-500 tracking-widest mb-2 block">Wicket</label>
                         <select value={wicket} onChange={e => setWicket(e.target.value)} className="w-full bg-white/5 border border-white/10 rounded-xl p-3 text-white font-bold outline-none uppercase">
                             {["", "bowled", "caught", "lbw", "run out", "stumped", "hit wicket"].map(w => <option key={w} value={w} className="bg-[#141b24]">{w || "No Wicket"}</option>)}
                         </select>
@@ -220,7 +220,7 @@ function EditBallModal({ ball, overNum, ballNum, displayBallNum, onSave, onClose
 
                     {/* Commentary Fields */}
                     <div>
-                        <label className="text-[10px] font-black uppercase text-slate-500 tracking-widest mb-2 block">Broadcast Line (Main)</label>
+                        <label className="text-sm font-black uppercase text-slate-500 tracking-widest mb-2 block">Broadcast Line (Main)</label>
                         <textarea
                             value={commentary}
                             onChange={e => setCommentary(e.target.value)}
@@ -231,7 +231,7 @@ function EditBallModal({ ball, overNum, ballNum, displayBallNum, onSave, onClose
                     </div>
 
                     <div>
-                        <label className="text-[10px] font-black uppercase text-slate-500 tracking-widest mb-2 block">Technical Analysis (Next line)</label>
+                        <label className="text-sm font-black uppercase text-slate-500 tracking-widest mb-2 block">Technical Analysis (Next line)</label>
                         <textarea
                             value={vividCommentary}
                             onChange={e => setVividCommentary(e.target.value)}

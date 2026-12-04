@@ -205,12 +205,12 @@ function ManualMatchRow({ match, action, onOpen }) {
     <div className="flex flex-col gap-2 rounded-lg border border-cric-border bg-cric-bg/60 p-3 sm:flex-row sm:items-center sm:justify-between">
       <div className="min-w-0">
         <p className="truncate text-sm font-black">{matchHeading(match)}</p>
-        <p className="mt-0.5 text-xs text-cric-muted">{details.join(" · ")}</p>
+        <p className="mt-0.5 text-sm text-cric-muted">{details.join(" · ")}</p>
       </div>
       <button
         type="button"
         onClick={() => onOpen(match)}
-        className="shrink-0 rounded-lg border border-cric-border px-3 py-1.5 text-xs font-black text-cric-accent"
+        className="shrink-0 rounded-lg border border-cric-border px-3 py-1.5 text-sm font-black text-cric-accent"
       >
         {action}
       </button>
@@ -501,7 +501,7 @@ export default function ManualScorecard() {
         <header className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h1 className="text-xl sm:text-2xl font-black">{editId ? "Edit manual scorecard" : "Manual scorecard entry"}</h1>
-            <p className="text-xs text-cric-muted mt-1">Enter a completed match from the paper scorebook.</p>
+            <p className="text-sm text-cric-muted mt-1">Enter a completed match from the paper scorebook.</p>
           </div>
           <div className="flex flex-wrap gap-2">
             {editId && (
@@ -539,26 +539,26 @@ export default function ManualScorecard() {
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h2 className="text-sm font-black uppercase tracking-wider text-cric-muted">Manual scorecards</h2>
-                <p className="mt-1 text-xs text-cric-muted">Drafts stay out of the public site until you publish them.</p>
+                <p className="mt-1 text-sm text-cric-muted">Drafts stay out of the public site until you publish them.</p>
               </div>
-              <button type="button" onClick={loadManualMatches} disabled={matchesLoading} className="rounded-lg border border-cric-border px-3 py-1.5 text-xs font-bold disabled:opacity-50">
+              <button type="button" onClick={loadManualMatches} disabled={matchesLoading} className="rounded-lg border border-cric-border px-3 py-1.5 text-sm font-bold disabled:opacity-50">
                 {matchesLoading ? "Loading…" : "Refresh"}
               </button>
             </div>
 
             {matchesError && (
-              <p role="alert" className="mb-3 rounded-lg border border-red-500/40 bg-red-500/10 p-2 text-xs">
+              <p role="alert" className="mb-3 rounded-lg border border-red-500/40 bg-red-500/10 p-2 text-sm">
                 {matchesError}
               </p>
             )}
 
             <div className="space-y-3">
               <div>
-                <h3 className="mb-2 text-xs font-black uppercase tracking-wider text-cric-muted">
+                <h3 className="mb-2 text-sm font-black uppercase tracking-wider text-cric-muted">
                   Drafts ({drafts.length})
                 </h3>
                 {drafts.length === 0 ? (
-                  <p className="text-xs text-cric-muted">No manual drafts.</p>
+                  <p className="text-sm text-cric-muted">No manual drafts.</p>
                 ) : (
                   <div className="space-y-2">
                     {drafts.map((match) => (
@@ -574,11 +574,11 @@ export default function ManualScorecard() {
               </div>
 
               <div>
-                <h3 className="mb-2 text-xs font-black uppercase tracking-wider text-cric-muted">
+                <h3 className="mb-2 text-sm font-black uppercase tracking-wider text-cric-muted">
                   Published ({published.length})
                 </h3>
                 {published.length === 0 ? (
-                  <p className="text-xs text-cric-muted">No published manual scorecards.</p>
+                  <p className="text-sm text-cric-muted">No published manual scorecards.</p>
                 ) : (
                   <div className="space-y-2">
                     {published.map((match) => (
@@ -599,50 +599,50 @@ export default function ManualScorecard() {
         <section className="rounded-xl border border-cric-border bg-cric-card p-4">
           <h2 className="text-sm font-black uppercase tracking-wider text-cric-muted mb-3">Match</h2>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            <label className="text-xs font-bold">
+            <label className="text-sm font-bold">
               Tournament
               <select aria-label="Tournament" value={meta.tournamentId} onChange={(e) => setMetaField("tournamentId", e.target.value)} className="mt-1 w-full rounded-lg border border-cric-border bg-cric-bg px-2 py-2 text-sm font-normal">
                 <option value="">— none —</option>
                 {tournaments.map((t) => <option key={t._id} value={t._id}>{t.name}</option>)}
               </select>
             </label>
-            <label className="text-xs font-bold">
+            <label className="text-sm font-bold">
               Stage
               <select aria-label="Stage" value={meta.stage} onChange={(e) => setMetaField("stage", e.target.value)} className="mt-1 w-full rounded-lg border border-cric-border bg-cric-bg px-2 py-2 text-sm font-normal">
                 {STAGES.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}
               </select>
             </label>
-            <label className="text-xs font-bold">
+            <label className="text-sm font-bold">
               Stage label
               <input aria-label="Stage label" value={meta.stageLabel} onChange={(e) => setMetaField("stageLabel", e.target.value)} placeholder="QF1" className="mt-1 w-full rounded-lg border border-cric-border bg-cric-bg px-2 py-2 text-sm font-normal" />
             </label>
-            <label className="text-xs font-bold">
+            <label className="text-sm font-bold">
               Team A (bats first)
               <select aria-label="Team A" value={meta.teamA} onChange={(e) => setMetaField("teamA", e.target.value)} className="mt-1 w-full rounded-lg border border-cric-border bg-cric-bg px-2 py-2 text-sm font-normal">
                 <option value="">— select —</option>
                 {teamOptions.map((t) => <option key={t.value} value={t.value}>{t.label}</option>)}
               </select>
             </label>
-            <label className="text-xs font-bold">
+            <label className="text-sm font-bold">
               Team B
               <select aria-label="Team B" value={meta.teamB} onChange={(e) => setMetaField("teamB", e.target.value)} className="mt-1 w-full rounded-lg border border-cric-border bg-cric-bg px-2 py-2 text-sm font-normal">
                 <option value="">— select —</option>
                 {teamOptions.map((t) => <option key={t.value} value={t.value}>{t.label}</option>)}
               </select>
             </label>
-            <label className="text-xs font-bold">
+            <label className="text-sm font-bold">
               Date
               <input aria-label="Date" type="datetime-local" value={meta.startAt} onChange={(e) => setMetaField("startAt", e.target.value)} className="mt-1 w-full rounded-lg border border-cric-border bg-cric-bg px-2 py-2 text-sm font-normal" />
             </label>
-            <label className="text-xs font-bold">
+            <label className="text-sm font-bold">
               Overs
               <input aria-label="Overs" type="number" min="1" value={meta.totalOvers} onChange={(e) => setMetaField("totalOvers", e.target.value)} className="mt-1 w-full rounded-lg border border-cric-border bg-cric-bg px-2 py-2 text-sm font-normal" />
             </label>
-            <label className="text-xs font-bold">
+            <label className="text-sm font-bold">
               Venue
               <input aria-label="Venue" value={meta.venue} onChange={(e) => setMetaField("venue", e.target.value)} className="mt-1 w-full rounded-lg border border-cric-border bg-cric-bg px-2 py-2 text-sm font-normal" />
             </label>
-            <label className="text-xs font-bold">
+            <label className="text-sm font-bold">
               Toss winner
               <select aria-label="Toss winner" value={meta.tossWinner} onChange={(e) => setMetaField("tossWinner", e.target.value)} className="mt-1 w-full rounded-lg border border-cric-border bg-cric-bg px-2 py-2 text-sm font-normal">
                 <option value="">— select —</option>
@@ -651,7 +651,7 @@ export default function ManualScorecard() {
                 ))}
               </select>
             </label>
-            <label className="text-xs font-bold">
+            <label className="text-sm font-bold">
               Toss decision
               <select aria-label="Toss decision" value={meta.tossDecision} onChange={(e) => setMetaField("tossDecision", e.target.value)} className="mt-1 w-full rounded-lg border border-cric-border bg-cric-bg px-2 py-2 text-sm font-normal">
                 <option value="bat">Bat</option>
@@ -671,17 +671,17 @@ export default function ManualScorecard() {
                 <h2 className="text-sm font-black uppercase tracking-wider text-cric-muted">
                   Innings {index + 1} — {battingTeam?.label || "batting team TBD"}
                 </h2>
-                <span className="text-xs font-bold text-cric-muted">
+                <span className="text-sm font-bold text-cric-muted">
                   {inningsRuns(inn)}/{inningsWickets(inn)}
                 </span>
               </div>
 
               <div className="flex items-center justify-between">
-                <h3 className="text-xs font-black uppercase text-cric-muted">Batting</h3>
-                <button type="button" onClick={() => addBatsman(index)} className="text-xs font-bold text-cric-accent">+ Add batsman</button>
+                <h3 className="text-sm font-black uppercase text-cric-muted">Batting</h3>
+                <button type="button" onClick={() => addBatsman(index)} className="text-sm font-bold text-cric-accent">+ Add batsman</button>
               </div>
               <div className="overflow-x-auto">
-                <table className="w-full text-xs">
+                <table className="w-full text-sm">
                   <thead>
                     <tr className="text-left text-cric-muted">
                       <th className="py-1">Player</th><th>R</th><th>B</th><th>4s</th><th>6s</th>
@@ -716,11 +716,11 @@ export default function ManualScorecard() {
               </div>
 
               <div className="flex items-center justify-between">
-                <h3 className="text-xs font-black uppercase text-cric-muted">Bowling — {bowlingTeam?.label || "bowling team TBD"}</h3>
-                <button type="button" onClick={() => addBowler(index)} className="text-xs font-bold text-cric-accent">+ Add bowler</button>
+                <h3 className="text-sm font-black uppercase text-cric-muted">Bowling — {bowlingTeam?.label || "bowling team TBD"}</h3>
+                <button type="button" onClick={() => addBowler(index)} className="text-sm font-bold text-cric-accent">+ Add bowler</button>
               </div>
               <div className="overflow-x-auto">
-                <table className="w-full text-xs">
+                <table className="w-full text-sm">
                   <thead>
                     <tr className="text-left text-cric-muted">
                       <th className="py-1">Bowler</th><th>O</th><th>M</th><th>R</th><th>W</th><th />
@@ -747,11 +747,11 @@ export default function ManualScorecard() {
               </div>
 
               <div className="grid gap-3 sm:grid-cols-5">
-                <label className="text-xs font-bold">Overs<input aria-label={`innings overs ${index}`} value={inn.overs} onChange={(e) => updateInnings(index, { overs: e.target.value })} placeholder={`${totalOvers}`} className="mt-1 w-full rounded border border-cric-border bg-cric-bg px-2 py-1.5 text-sm font-normal" /></label>
-                <label className="text-xs font-bold">Wides<input aria-label={`wides ${index}`} type="number" min="0" value={inn.extras.wides} onChange={(e) => updateInnings(index, { extras: { ...inn.extras, wides: e.target.value } })} className="mt-1 w-full rounded border border-cric-border bg-cric-bg px-2 py-1.5 text-sm font-normal" /></label>
-                <label className="text-xs font-bold">No-balls<input aria-label={`no balls ${index}`} type="number" min="0" value={inn.extras.noBalls} onChange={(e) => updateInnings(index, { extras: { ...inn.extras, noBalls: e.target.value } })} className="mt-1 w-full rounded border border-cric-border bg-cric-bg px-2 py-1.5 text-sm font-normal" /></label>
-                <label className="text-xs font-bold">Byes<input aria-label={`byes ${index}`} type="number" min="0" value={inn.extras.byes} onChange={(e) => updateInnings(index, { extras: { ...inn.extras, byes: e.target.value } })} className="mt-1 w-full rounded border border-cric-border bg-cric-bg px-2 py-1.5 text-sm font-normal" /></label>
-                <label className="text-xs font-bold">Leg-byes<input aria-label={`leg byes ${index}`} type="number" min="0" value={inn.extras.legByes} onChange={(e) => updateInnings(index, { extras: { ...inn.extras, legByes: e.target.value } })} className="mt-1 w-full rounded border border-cric-border bg-cric-bg px-2 py-1.5 text-sm font-normal" /></label>
+                <label className="text-sm font-bold">Overs<input aria-label={`innings overs ${index}`} value={inn.overs} onChange={(e) => updateInnings(index, { overs: e.target.value })} placeholder={`${totalOvers}`} className="mt-1 w-full rounded border border-cric-border bg-cric-bg px-2 py-1.5 text-sm font-normal" /></label>
+                <label className="text-sm font-bold">Wides<input aria-label={`wides ${index}`} type="number" min="0" value={inn.extras.wides} onChange={(e) => updateInnings(index, { extras: { ...inn.extras, wides: e.target.value } })} className="mt-1 w-full rounded border border-cric-border bg-cric-bg px-2 py-1.5 text-sm font-normal" /></label>
+                <label className="text-sm font-bold">No-balls<input aria-label={`no balls ${index}`} type="number" min="0" value={inn.extras.noBalls} onChange={(e) => updateInnings(index, { extras: { ...inn.extras, noBalls: e.target.value } })} className="mt-1 w-full rounded border border-cric-border bg-cric-bg px-2 py-1.5 text-sm font-normal" /></label>
+                <label className="text-sm font-bold">Byes<input aria-label={`byes ${index}`} type="number" min="0" value={inn.extras.byes} onChange={(e) => updateInnings(index, { extras: { ...inn.extras, byes: e.target.value } })} className="mt-1 w-full rounded border border-cric-border bg-cric-bg px-2 py-1.5 text-sm font-normal" /></label>
+                <label className="text-sm font-bold">Leg-byes<input aria-label={`leg byes ${index}`} type="number" min="0" value={inn.extras.legByes} onChange={(e) => updateInnings(index, { extras: { ...inn.extras, legByes: e.target.value } })} className="mt-1 w-full rounded border border-cric-border bg-cric-bg px-2 py-1.5 text-sm font-normal" /></label>
               </div>
             </section>
           );
@@ -760,7 +760,7 @@ export default function ManualScorecard() {
         <section className="rounded-xl border border-cric-border bg-cric-card p-4 space-y-3">
           <h2 className="text-sm font-black uppercase tracking-wider text-cric-muted">Result</h2>
           <div className="grid gap-3 sm:grid-cols-3">
-            <label className="text-xs font-bold">
+            <label className="text-sm font-bold">
               Outcome
               <select aria-label="Outcome" value={result.resultType} onChange={(e) => setResult((prev) => ({ ...prev, resultType: e.target.value }))} className="mt-1 w-full rounded border border-cric-border bg-cric-bg px-2 py-1.5 text-sm font-normal">
                 <option value="normal">Win</option>
@@ -770,7 +770,7 @@ export default function ManualScorecard() {
               </select>
             </label>
             {result.resultType === "normal" && (
-              <label className="text-xs font-bold">
+              <label className="text-sm font-bold">
                 Winner
                 <select aria-label="Winner" value={result.winner} onChange={(e) => setResult((prev) => ({ ...prev, winner: e.target.value }))} className="mt-1 w-full rounded border border-cric-border bg-cric-bg px-2 py-1.5 text-sm font-normal">
                   <option value="">— select —</option>
@@ -780,11 +780,11 @@ export default function ManualScorecard() {
                 </select>
               </label>
             )}
-            <label className="text-xs font-bold">
+            <label className="text-sm font-bold">
               Margin
               <input aria-label="Margin" value={result.margin} onChange={(e) => setResult((prev) => ({ ...prev, margin: e.target.value }))} placeholder="35 runs / 4 wickets" className="mt-1 w-full rounded border border-cric-border bg-cric-bg px-2 py-1.5 text-sm font-normal" />
             </label>
-            <label className="text-xs font-bold">
+            <label className="text-sm font-bold">
               Player of the match
               <select aria-label="Player of the match" value={manOfMatch} onChange={(e) => setManOfMatch(e.target.value)} className="mt-1 w-full rounded border border-cric-border bg-cric-bg px-2 py-1.5 text-sm font-normal">
                 <option value="">— select —</option>
@@ -794,7 +794,7 @@ export default function ManualScorecard() {
               </select>
             </label>
           </div>
-          <label className="block text-xs font-bold">
+          <label className="block text-sm font-bold">
             Note / description
             <input aria-label="Note" value={result.note} onChange={(e) => setResult((prev) => ({ ...prev, note: e.target.value }))} className="mt-1 w-full rounded border border-cric-border bg-cric-bg px-2 py-1.5 text-sm font-normal" />
           </label>
@@ -811,7 +811,7 @@ export default function ManualScorecard() {
                     {battingTeam?.label || `Team ${index + 1}`} — {inningsRuns(inn)}/{inningsWickets(inn)}
                     {inn.overs ? ` (${inn.overs} ov)` : ""}
                   </p>
-                  <ul className="text-xs text-cric-muted">
+                  <ul className="text-sm text-cric-muted">
                     {inn.batting.filter((r) => r.player).map((r, i) => (
                       <li key={i}>
                         {playersFor(inn.team).find((p) => p._id === r.player)?.name || "Player"} {r.runs} ({r.balls})

@@ -114,7 +114,7 @@ export default function Scoreboard({ matchId }) {
     <div className="space-y-6">
       {/* Match Summary Header */}
       <div className="bg-cric-accent text-cric-on-accent p-6 rounded-2xl">
-        <h2 className="text-xs font-black uppercase tracking-widest text-blue-300 mb-4">Match Summary</h2>
+        <h2 className="text-sm font-black uppercase tracking-widest text-blue-300 mb-4">Match Summary</h2>
 
         {/* Innings Summary */}
         <div className="space-y-3">
@@ -132,7 +132,7 @@ export default function Scoreboard({ matchId }) {
                 </div>
                 <div className="text-right">
                   <p className="text-sm text-blue-200">{inn.overs}.{inn.balls % 6} ov</p>
-                  {inn.runRate > 0 && <p className="text-xs text-blue-300 mt-1">RR: {inn.runRate}</p>}
+                  {inn.runRate > 0 && <p className="text-sm text-blue-300 mt-1">RR: {inn.runRate}</p>}
                 </div>
               </div>
             </button>
@@ -160,7 +160,7 @@ export default function Scoreboard({ matchId }) {
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
-              <tr className="bg-cric-bg text-[10px] font-black uppercase tracking-widest text-cric-muted">
+              <tr className="bg-cric-bg text-sm font-black uppercase tracking-widest text-cric-muted">
                 <th className="py-3 px-4 text-left">Batter</th>
                 <th className="py-3 px-2 text-center">R</th>
                 <th className="py-3 px-2 text-center">B</th>
@@ -179,9 +179,9 @@ export default function Scoreboard({ matchId }) {
                         {b.player?.name || 'Unknown'}
                       </Link>
                       {b.isOut ? (
-                        <span className="block text-[9px] text-cric-muted uppercase mt-0.5">{b.dismissalType || 'out'}</span>
+                        <span className="block text-sm text-cric-muted uppercase mt-0.5">{b.dismissalType || 'out'}</span>
                       ) : (
-                        <span className="block text-[9px] text-green-600 uppercase mt-0.5 font-bold">not out</span>
+                        <span className="block text-sm text-green-600 uppercase mt-0.5 font-bold">not out</span>
                       )}
                     </td>
                     <td className="py-3 px-2 text-center font-black text-cric-accent">{b.runs}</td>
@@ -189,7 +189,7 @@ export default function Scoreboard({ matchId }) {
                     <td className="py-3 px-2 text-center text-cric-muted">{b.fours}</td>
                     <td className="py-3 px-2 text-center text-cric-muted">{b.sixes}</td>
                     <td className="py-3 px-2 text-center text-cric-muted">{b.dotBalls || 0}</td>
-                    <td className="py-3 px-4 text-right text-cric-muted text-xs">{b.strikeRate}</td>
+                    <td className="py-3 px-4 text-right text-cric-muted text-sm">{b.strikeRate}</td>
                   </tr>
                 ))
               ) : (
@@ -213,7 +213,7 @@ export default function Scoreboard({ matchId }) {
         {/* Yet to Bat / Did not bat */}
         {yetToBat.length > 0 && (
           <div className="px-6 py-4 border-t border-cric-border">
-            <p className="text-[10px] font-black uppercase text-cric-muted tracking-widest mb-2">
+            <p className="text-sm font-black uppercase text-cric-muted tracking-widest mb-2">
               {isMatchCompleted ? 'Did not bat' : 'Yet to bat'}
             </p>
             <div className="flex flex-wrap gap-2">
@@ -221,7 +221,7 @@ export default function Scoreboard({ matchId }) {
                 <Link
                   key={p._id}
                   to={`/players/${p._id}`}
-                  className="px-3 py-1.5 bg-cric-bg rounded-full text-xs font-bold text-cric-muted hover:bg-cric-card hover:text-cric-accent transition-colors"
+                  className="px-3 py-1.5 bg-cric-bg rounded-full text-sm font-bold text-cric-muted hover:bg-cric-card hover:text-cric-accent transition-colors"
                 >
                   {p.name}
                 </Link>
@@ -233,10 +233,10 @@ export default function Scoreboard({ matchId }) {
         {/* Fall of Wickets */}
         {currentInnings.fallOfWickets?.length > 0 && (
           <div className="px-6 py-4 border-t border-cric-border bg-red-50">
-            <p className="text-[10px] font-black uppercase text-red-400 tracking-widest mb-2">Fall of Wickets</p>
+            <p className="text-sm font-black uppercase text-red-400 tracking-widest mb-2">Fall of Wickets</p>
             <div className="flex flex-wrap gap-2">
               {currentInnings.fallOfWickets.map((fow, idx) => (
-                <span key={idx} className="px-3 py-1.5 bg-white rounded-full text-xs font-bold text-red-600 border border-red-200">
+                <span key={idx} className="px-3 py-1.5 bg-white rounded-full text-sm font-bold text-red-600 border border-red-200">
                   {fow.player?.name}: {fow.runs}-{fow.wickets}
                   {formatOverFigure(fow.overs) ? ` (${formatOverFigure(fow.overs)} ov)` : ""}
                 </span>
@@ -255,7 +255,7 @@ export default function Scoreboard({ matchId }) {
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
-              <tr className="bg-cric-bg text-[10px] font-black uppercase tracking-widest text-cric-muted">
+              <tr className="bg-cric-bg text-sm font-black uppercase tracking-widest text-cric-muted">
                 <th className="py-3 px-4 text-left">Bowler</th>
                 <th className="py-3 px-2 text-center">O</th>
                 <th className="py-3 px-2 text-center">M</th>
@@ -283,7 +283,7 @@ export default function Scoreboard({ matchId }) {
                     <td className="py-3 px-2 text-center text-cric-muted">{b.dotBalls || 0}</td>
                     <td className="py-3 px-2 text-center text-cric-muted">{b.wides}</td>
                     <td className="py-3 px-2 text-center text-cric-muted">{b.noBalls}</td>
-                    <td className="py-3 px-4 text-right text-cric-muted text-xs">{b.economy}</td>
+                    <td className="py-3 px-4 text-right text-cric-muted text-sm">{b.economy}</td>
                   </tr>
                 ))
               ) : (
@@ -296,13 +296,13 @@ export default function Scoreboard({ matchId }) {
         {/* Bowling XI - Who can bowl */}
         {match.bowlingXI?.find(xi => (xi.team?._id || xi.team) !== battingTeamId)?.players?.length > 0 && (
           <div className="px-6 py-4 border-t border-cric-border bg-cric-bg">
-            <p className="text-[10px] font-black uppercase text-cric-accent tracking-widest mb-2">Bowling Options</p>
+            <p className="text-sm font-black uppercase text-cric-accent tracking-widest mb-2">Bowling Options</p>
             <div className="flex flex-wrap gap-2">
               {match.bowlingXI.find(xi => (xi.team?._id || xi.team) !== battingTeamId).players.map(p => (
                 <Link
                   key={p._id}
                   to={`/players/${p._id}`}
-                  className="px-3 py-1.5 bg-cric-card rounded-full text-xs font-bold text-cric-accent border border-cric-border hover:bg-cric-bg transition-colors"
+                  className="px-3 py-1.5 bg-cric-card rounded-full text-sm font-bold text-cric-accent border border-cric-border hover:bg-cric-bg transition-colors"
                 >
                   {p.name}
                 </Link>
@@ -319,7 +319,7 @@ export default function Scoreboard({ matchId }) {
           <p className="text-green-700 font-bold">{match.result.description}</p>
           {match.manOfMatch && (
             <div className="mt-4 pt-4 border-t border-green-200">
-              <p className="text-[10px] font-black uppercase text-green-400 tracking-widest mb-2">Player of the Match</p>
+              <p className="text-sm font-black uppercase text-green-400 tracking-widest mb-2">Player of the Match</p>
               <Link to={`/players/${match.manOfMatch._id}`} className="inline-block px-4 py-2 bg-white rounded-full text-green-700 font-bold hover:bg-green-100 transition-colors">
                 {match.manOfMatch.name}
               </Link>

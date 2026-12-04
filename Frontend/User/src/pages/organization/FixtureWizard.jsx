@@ -152,7 +152,7 @@ export default function FixtureWizard({ orgId, tournamentId, detail, onSaved, on
                   <span lang="ur" dir="rtl" className="mt-1 block text-sm text-cric-muted">
                     {f.urdu}
                   </span>
-                  <span className="mt-2 block text-xs font-bold text-cric-text">
+                  <span className="mt-2 block text-sm font-bold text-cric-text">
                     {picked.length} teams → {est.matches} matches, {est.rounds} rounds
                   </span>
                 </button>
@@ -174,7 +174,7 @@ export default function FixtureWizard({ orgId, tournamentId, detail, onSaved, on
                     <label className="flex min-h-[44px] cursor-pointer items-center gap-3 rounded-xl border border-cric-border px-3">
                       <input type="checkbox" checked={seed >= 0} onChange={() => toggleTeam(id)} className="h-5 w-5" />
                       <span className="min-w-0 flex-1 truncate text-sm font-semibold">{teamName(team)}</span>
-                      {seed >= 0 ? <span className="text-xs font-bold text-cric-muted">Seed {seed + 1}</span> : null}
+                      {seed >= 0 ? <span className="text-sm font-bold text-cric-muted">Seed {seed + 1}</span> : null}
                     </label>
                   </li>
                 );
@@ -352,7 +352,7 @@ export default function FixtureWizard({ orgId, tournamentId, detail, onSaved, on
                       </span>
                       <span className={match.isTbd ? "text-cric-muted" : "font-semibold"}>{slotText(match, byId)}</span>
                     </span>
-                    {match.startAt && !match.bye ? <span className="text-xs text-cric-muted">{formatDateTime(match.startAt)}</span> : null}
+                    {match.startAt && !match.bye ? <span className="text-sm text-cric-muted">{formatDateTime(match.startAt)}</span> : null}
                   </li>
                 ))}
               </ol>

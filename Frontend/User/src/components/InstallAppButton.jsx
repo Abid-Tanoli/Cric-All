@@ -6,11 +6,11 @@ const BASE_CLASS =
   'inline-flex items-center justify-center gap-2 rounded-lg font-black uppercase tracking-widest transition-colors min-h-[44px] focus:outline-none focus-visible:ring-2 focus-visible:ring-cric-accent/60'
 
 const VARIANTS = {
-  nav: 'px-4 py-2 text-[10px] border border-cric-accent/50 text-cric-accent hover:bg-cric-accent hover:text-cric-on-accent dark:border-cric-accent/60',
-  menu: 'mb-3 w-full rounded-xl border border-cric-accent/50 px-4 py-3 text-xs text-cric-accent hover:bg-cric-accent hover:text-cric-on-accent',
-  banner: 'shrink-0 rounded-xl bg-cric-accent px-4 py-3 text-[11px] text-cric-on-accent hover:bg-orange-600',
+  nav: 'px-4 py-2 text-sm border border-cric-accent/50 text-cric-accent hover:bg-cric-accent hover:text-cric-on-accent dark:border-cric-accent/60',
+  menu: 'mb-3 w-full rounded-xl border border-cric-accent/50 px-4 py-3 text-sm text-cric-accent hover:bg-cric-accent hover:text-cric-on-accent',
+  banner: 'shrink-0 rounded-xl bg-cric-accent px-4 py-3 text-sm text-cric-on-accent hover:bg-orange-600',
   footer:
-    'min-h-[44px] px-0 py-1 text-xs font-bold normal-case tracking-normal text-cric-text hover:text-cric-accent',
+    'min-h-[44px] px-0 py-1 text-sm font-bold normal-case tracking-normal text-cric-text hover:text-cric-accent',
 }
 
 function InstallIcon({ className = 'h-4 w-4' }) {
@@ -63,12 +63,12 @@ function IosInstallGuide({ onClose }) {
         >
           Install CricAll
         </h2>
-        <p className="mt-2 text-xs leading-relaxed text-cric-muted">
+        <p className="mt-2 text-sm leading-relaxed text-cric-muted">
           Add CricAll to your home screen for full-screen live scores.
         </p>
-        <ol className="mt-4 space-y-3 text-xs text-cric-text">
+        <ol className="mt-4 space-y-3 text-sm text-cric-text">
           <li className="flex items-start gap-3">
-            <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-cric-accent/15 text-[10px] font-black text-cric-accent">
+            <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-cric-accent/15 text-sm font-black text-cric-accent">
               1
             </span>
             <span className="flex items-center gap-2">
@@ -76,13 +76,13 @@ function IosInstallGuide({ onClose }) {
             </span>
           </li>
           <li className="flex items-start gap-3">
-            <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-cric-accent/15 text-[10px] font-black text-cric-accent">
+            <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-cric-accent/15 text-sm font-black text-cric-accent">
               2
             </span>
             <span>Scroll down and tap &quot;Add to Home Screen&quot;.</span>
           </li>
           <li className="flex items-start gap-3">
-            <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-cric-accent/15 text-[10px] font-black text-cric-accent">
+            <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-cric-accent/15 text-sm font-black text-cric-accent">
               3
             </span>
             <span>Tap &quot;Add&quot; — CricAll opens like an app.</span>
@@ -92,7 +92,7 @@ function IosInstallGuide({ onClose }) {
           ref={closeRef}
           type="button"
           onClick={onClose}
-          className="mt-5 min-h-[44px] w-full rounded-xl bg-cric-accent px-4 py-3 text-xs font-black uppercase tracking-widest text-cric-on-accent transition-colors hover:bg-orange-600"
+          className="mt-5 min-h-[44px] w-full rounded-xl bg-cric-accent px-4 py-3 text-sm font-black uppercase tracking-widest text-cric-on-accent transition-colors hover:bg-orange-600"
         >
           Got it
         </button>

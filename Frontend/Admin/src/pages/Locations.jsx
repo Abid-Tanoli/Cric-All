@@ -15,11 +15,11 @@ const parentTypeOf = (type) => TYPES.find((item) => item.value === type)?.parent
 const inputCls =
   "w-full rounded-xl border border-slate-300 px-4 py-3 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#031d44]";
 const btnPrimary =
-  "rounded-xl bg-[#031d44] px-4 py-2 text-xs font-black uppercase tracking-widest text-white hover:bg-slate-800 disabled:opacity-50";
+  "rounded-xl bg-[#031d44] px-4 py-2 text-sm font-black uppercase tracking-widest text-white hover:bg-slate-800 disabled:opacity-50";
 const btnGhost =
-  "rounded-xl bg-slate-200 px-4 py-2 text-xs font-black uppercase tracking-widest text-[#031d44] hover:bg-slate-300 disabled:opacity-50";
+  "rounded-xl bg-slate-200 px-4 py-2 text-sm font-black uppercase tracking-widest text-[#031d44] hover:bg-slate-300 disabled:opacity-50";
 const btnDanger =
-  "rounded-xl bg-red-600 px-4 py-2 text-xs font-black uppercase tracking-widest text-white hover:bg-red-700 disabled:opacity-50";
+  "rounded-xl bg-red-600 px-4 py-2 text-sm font-black uppercase tracking-widest text-white hover:bg-red-700 disabled:opacity-50";
 
 const errorMessage = (error, fallback) => error?.response?.data?.message || error?.message || fallback;
 
@@ -182,7 +182,7 @@ export default function Locations() {
     <div className="min-h-screen bg-slate-100 p-4 sm:p-6">
       <div className="mx-auto max-w-6xl space-y-5">
         <header>
-          <p className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-500">Admin</p>
+          <p className="text-sm font-black uppercase tracking-[0.3em] text-slate-500">Admin</p>
           <h1 className="mt-1 text-2xl font-black uppercase tracking-tight text-slate-900">Locations</h1>
           <p className="mt-1 text-sm font-semibold text-slate-600">
             Curated country / province / district / city / town tree and the user suggestion queue.
@@ -218,7 +218,7 @@ export default function Locations() {
           <>
             <section className="rounded-2xl bg-white p-4 shadow-sm">
               <div className="grid gap-3 md:grid-cols-4">
-                <label className="text-xs font-bold uppercase tracking-widest text-slate-500">
+                <label className="text-sm font-bold uppercase tracking-widest text-slate-500">
                   Level
                   <select
                     aria-label="Location level"
@@ -233,7 +233,7 @@ export default function Locations() {
                     ))}
                   </select>
                 </label>
-                <label className="text-xs font-bold uppercase tracking-widest text-slate-500">
+                <label className="text-sm font-bold uppercase tracking-widest text-slate-500">
                   Parent id (optional)
                   <input
                     aria-label="Parent id"
@@ -243,7 +243,7 @@ export default function Locations() {
                     className={`${inputCls} mt-1`}
                   />
                 </label>
-                <label className="text-xs font-bold uppercase tracking-widest text-slate-500">
+                <label className="text-sm font-bold uppercase tracking-widest text-slate-500">
                   Search
                   <input
                     aria-label="Search locations"
@@ -264,7 +264,7 @@ export default function Locations() {
             <section className="rounded-2xl bg-white p-4 shadow-sm">
               <h2 className="text-sm font-black uppercase tracking-widest text-slate-900">Add a location</h2>
               <form onSubmit={submitAdd} className="mt-3 grid gap-3 md:grid-cols-4">
-                <label className="text-xs font-bold uppercase tracking-widest text-slate-500">
+                <label className="text-sm font-bold uppercase tracking-widest text-slate-500">
                   Level
                   <select
                     aria-label="New location level"
@@ -279,7 +279,7 @@ export default function Locations() {
                     ))}
                   </select>
                 </label>
-                <label className="text-xs font-bold uppercase tracking-widest text-slate-500">
+                <label className="text-sm font-bold uppercase tracking-widest text-slate-500">
                   Parent
                   <select
                     aria-label="New location parent"
@@ -296,7 +296,7 @@ export default function Locations() {
                     ))}
                   </select>
                 </label>
-                <label className="text-xs font-bold uppercase tracking-widest text-slate-500">
+                <label className="text-sm font-bold uppercase tracking-widest text-slate-500">
                   Name
                   <input
                     aria-label="New location name"
@@ -324,7 +324,7 @@ export default function Locations() {
                 <div className="mt-3 overflow-x-auto">
                   <table className="w-full min-w-[640px] text-left text-sm">
                     <thead>
-                      <tr className="text-[10px] font-black uppercase tracking-widest text-slate-500">
+                      <tr className="text-sm font-black uppercase tracking-widest text-slate-500">
                         <th className="py-2">Name</th>
                         <th className="py-2">Parent</th>
                         <th className="py-2">Source</th>
@@ -338,23 +338,23 @@ export default function Locations() {
                           <td className="py-2 font-bold text-slate-900">
                             {row.name}
                             {row.aliases?.length ? (
-                              <span className="ml-2 text-[11px] font-semibold text-slate-400">
+                              <span className="ml-2 text-sm font-semibold text-slate-400">
                                 ({row.aliases.join(", ")})
                               </span>
                             ) : null}
                           </td>
                           <td className="py-2 text-slate-600">{row.parent ? parentName(row.parent) || row.parent : "—"}</td>
-                          <td className="py-2 text-[11px] text-slate-500">{row.source || "—"}</td>
+                          <td className="py-2 text-sm text-slate-500">{row.source || "—"}</td>
                           <td className="py-2">
                             <span
-                              className={`rounded-full px-2 py-1 text-[10px] font-black uppercase tracking-widest ${
+                              className={`rounded-full px-2 py-1 text-sm font-black uppercase tracking-widest ${
                                 row.active ? "bg-green-100 text-green-700" : "bg-slate-200 text-slate-600"
                               }`}
                             >
                               {row.active ? "Active" : "Inactive"}
                             </span>
                             {!row.approved && (
-                              <span className="ml-1 rounded-full bg-amber-100 px-2 py-1 text-[10px] font-black uppercase tracking-widest text-amber-700">
+                              <span className="ml-1 rounded-full bg-amber-100 px-2 py-1 text-sm font-black uppercase tracking-widest text-amber-700">
                                 Unapproved
                               </span>
                             )}
@@ -380,7 +380,7 @@ export default function Locations() {
                 </div>
               )}
               {grouped.size > 1 && (
-                <p className="mt-3 text-[11px] font-semibold text-slate-500">
+                <p className="mt-3 text-sm font-semibold text-slate-500">
                   Rows span {grouped.size} parents; use the parent filter to narrow the tree.
                 </p>
               )}
@@ -393,7 +393,7 @@ export default function Locations() {
             <h2 className="text-sm font-black uppercase tracking-widest text-slate-900">
               Suggested locations {suggestionsLoading ? "· loading…" : `· ${suggestions.length}`}
             </h2>
-            <p className="mt-1 text-xs font-semibold text-slate-500">
+            <p className="mt-1 text-sm font-semibold text-slate-500">
               Unapproved nodes are hidden from everyone except their creator and admins.
             </p>
             {suggestions.length === 0 && !suggestionsLoading ? (
@@ -405,9 +405,9 @@ export default function Locations() {
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div>
                         <p className="font-bold text-slate-900">
-                          {row.name} <span className="text-[11px] font-black uppercase text-slate-400">{row.type}</span>
+                          {row.name} <span className="text-sm font-black uppercase text-slate-400">{row.type}</span>
                         </p>
-                        <p className="text-[11px] text-slate-500">
+                        <p className="text-sm text-slate-500">
                           Parent {row.parent || "—"}
                           {row.createdBy?.name ? ` · by ${row.createdBy.name}` : ""}
                           {row.createdAt ? ` · ${new Date(row.createdAt).toLocaleDateString()}` : ""}
@@ -423,7 +423,7 @@ export default function Locations() {
                       </div>
                     </div>
                     <div className="mt-2 flex flex-wrap items-end gap-2">
-                      <label className="text-[10px] font-black uppercase tracking-widest text-slate-500">
+                      <label className="text-sm font-black uppercase tracking-widest text-slate-500">
                         Merge into (target id)
                         <input
                           aria-label={`Merge ${row.name} into`}

@@ -39,7 +39,7 @@ export default function CricketNews() {
           </div>
           <button
             onClick={fetchNews}
-            className="bg-cric-accent hover:bg-cric-text text-cric-on-accent text-[10px] font-black uppercase tracking-widest px-5 py-2.5 rounded-xl transition-all"
+            className="bg-cric-accent hover:bg-cric-text text-cric-on-accent text-sm font-black uppercase tracking-widest px-5 py-2.5 rounded-xl transition-all"
           >
             Refresh
           </button>
@@ -50,7 +50,7 @@ export default function CricketNews() {
             <button
               key={source}
               onClick={() => setActiveFilter(source)}
-              className={`px-5 py-2.5 rounded-xl text-[11px] font-black uppercase tracking-widest whitespace-nowrap transition-all ${
+              className={`px-5 py-2.5 rounded-xl text-sm font-black uppercase tracking-widest whitespace-nowrap transition-all ${
                 activeFilter === source
                   ? 'bg-cric-accent text-cric-on-accent shadow-lg'
                   : 'bg-cric-card dark:bg-slate-800 text-cric-muted hover:text-cric-accent border border-cric-border dark:border-slate-700'
@@ -93,11 +93,11 @@ export default function CricketNews() {
                     )}
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-3 mb-2">
-                        <span className="text-[10px] font-black uppercase tracking-widest text-blue-600 bg-blue-50 dark:bg-blue-900/30 px-3 py-1 rounded-full">
+                        <span className="text-sm font-black uppercase tracking-widest text-blue-600 bg-blue-50 dark:bg-blue-900/30 px-3 py-1 rounded-full">
                           {article.source}
                         </span>
                         {article.pubDate && (
-                          <span className="text-[10px] text-cric-muted">
+                          <span className="text-sm text-cric-muted">
                             {new Date(article.pubDate).toLocaleDateString()} - {new Date(article.pubDate).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                           </span>
                         )}
@@ -108,7 +108,7 @@ export default function CricketNews() {
                       {article.description && (
                         <p className="text-sm text-cric-muted mt-2 line-clamp-3">{article.description}</p>
                       )}
-                      <span className="text-xs font-bold text-blue-600 mt-3 inline-block group-hover:underline">Read full story</span>
+                      <span className="text-sm font-bold text-blue-600 mt-3 inline-block group-hover:underline">Read full story</span>
                     </div>
                   </div>
                 </a>

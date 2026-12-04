@@ -90,10 +90,10 @@ export default function LiveScores() {
         >
             <div className="p-4">
                 <div className="flex items-center justify-between mb-3">
-                    <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">
+                    <span className="text-sm font-bold text-slate-500 uppercase tracking-wider">
                         {match.matchSubcategory || match.series} &bull; {formatDate(match.startAt)}
                     </span>
-                    <span className="px-2 py-0.5 bg-green-100 text-green-700 rounded-full text-[9px] font-bold uppercase">
+                    <span className="px-2 py-0.5 bg-green-100 text-green-700 rounded-full text-sm font-bold uppercase">
                         Complete
                     </span>
                 </div>
@@ -107,7 +107,7 @@ export default function LiveScores() {
                                     <span className="font-bold text-sm text-slate-800 uppercase">{teamShortName(team)}</span>
                                 </div>
                                 <span className="font-black text-sm text-slate-800">
-                                    {inn.runs || 0}/{inn.wickets || 0} <span className="text-xs text-slate-500 font-bold">({inn.overs || 0}.{(inn.balls || 0) % 6})</span>
+                                    {inn.runs || 0}/{inn.wickets || 0} <span className="text-sm text-slate-500 font-bold">({inn.overs || 0}.{(inn.balls || 0) % 6})</span>
                                 </span>
                             </div>
                         );
@@ -129,10 +129,10 @@ export default function LiveScores() {
         >
             <div className="p-4">
                 <div className="flex items-center justify-between mb-3">
-                    <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">
+                    <span className="text-sm font-bold text-slate-500 uppercase tracking-wider">
                         {match.matchSubcategory || match.series}
                     </span>
-                    <span className="px-2 py-0.5 bg-blue-100 text-blue-700 rounded-full text-[9px] font-bold uppercase">
+                    <span className="px-2 py-0.5 bg-blue-100 text-blue-700 rounded-full text-sm font-bold uppercase">
                         {formatTime(match.startAt)}
                     </span>
                 </div>
@@ -145,19 +145,19 @@ export default function LiveScores() {
                     ))}
                     <span className="text-2xl font-black text-slate-300">VS</span>
                 </div>
-                <p className="text-center text-[10px] text-slate-500 font-bold mt-1">
+                <p className="text-center text-sm text-slate-500 font-bold mt-1">
                     {match.venue || 'Venue TBA'} &bull; {match.matchType}
                 </p>
                 <div className="mt-3 flex gap-2">
                     <button
                         onClick={() => navigate(`/admin/score/${match._id}`)}
-                        className="flex-1 bg-[#031d44] hover:bg-slate-800 text-white py-2 rounded-lg font-black text-xs uppercase tracking-widest"
+                        className="flex-1 bg-[#031d44] hover:bg-slate-800 text-white py-2 rounded-lg font-black text-sm uppercase tracking-widest"
                     >
                         Manage Match
                     </button>
                     <button
                         onClick={() => navigate(`/admin/score/${match._id}`)}
-                        className="px-4 bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-lg font-black text-xs uppercase tracking-widest"
+                        className="px-4 bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-lg font-black text-sm uppercase tracking-widest"
                     >
                         Setup
                     </button>
@@ -187,7 +187,7 @@ export default function LiveScores() {
                         <button
                             key={tab.key}
                             onClick={() => setView(tab.key)}
-                            className={`px-6 py-4 text-xs font-black uppercase tracking-widest transition-all relative whitespace-nowrap ${view === tab.key ? 'text-[#031d44]' : 'text-slate-500 hover:text-slate-700'}`}
+                            className={`px-6 py-4 text-sm font-black uppercase tracking-widest transition-all relative whitespace-nowrap ${view === tab.key ? 'text-[#031d44]' : 'text-slate-500 hover:text-slate-700'}`}
                         >
                             {tab.label}
                             {view === tab.key && <div className="absolute bottom-0 left-0 right-0 h-1 bg-[#031d44] rounded-t" />}
@@ -201,7 +201,7 @@ export default function LiveScores() {
                 {matchesLoading ? (
                     <div className="text-center py-20">
                         <div className="inline-block animate-spin rounded-full h-12 w-12 border-4 border-[#031d44] border-t-transparent"></div>
-                        <p className="mt-4 text-xs font-black text-slate-400 uppercase tracking-widest">Loading matches...</p>
+                        <p className="mt-4 text-sm font-black text-slate-400 uppercase tracking-widest">Loading matches...</p>
                     </div>
                 ) : (
                     <>
@@ -247,10 +247,10 @@ export default function LiveScores() {
                                         >
                                             <div className="p-4">
                                                 <div className="flex items-center justify-between mb-3">
-                                                    <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">
+                                                    <span className="text-sm font-bold text-slate-500 uppercase tracking-wider">
                                                         {match.matchSubcategory || match.series}
                                                     </span>
-                                                    <span className="px-2 py-0.5 bg-red-600 text-white rounded-full text-[9px] font-bold uppercase animate-pulse">
+                                                    <span className="px-2 py-0.5 bg-red-600 text-white rounded-full text-sm font-bold uppercase animate-pulse">
                                                         LIVE
                                                     </span>
                                                 </div>
@@ -263,18 +263,18 @@ export default function LiveScores() {
                                                                     {team.logo && <img src={team.logo} alt={team.name} className="w-6 h-6 rounded-full object-cover" />}
                                                                     <span className="font-bold text-sm text-slate-800 uppercase">{teamShortName(team)}</span>
                                                                     {match.innings?.[idx]?.batting?.filter(b => !b.isOut).length > 0 && (
-                                                                        <span className="text-[10px] text-blue-600 font-bold">*</span>
+                                                                        <span className="text-sm text-blue-600 font-bold">*</span>
                                                                     )}
                                                                 </div>
                                                                 <span className="font-black text-sm text-slate-800">
-                                                                    {inn.runs || 0}/{inn.wickets || 0} <span className="text-xs text-slate-500 font-bold">({inn.overs || 0}.{(inn.balls || 0) % 6})</span>
+                                                                    {inn.runs || 0}/{inn.wickets || 0} <span className="text-sm text-slate-500 font-bold">({inn.overs || 0}.{(inn.balls || 0) % 6})</span>
                                                                 </span>
                                                             </div>
                                                         );
                                                     })}
                                                 </div>
                                                 {match.tossWinner && (
-                                                    <p className="mt-2 text-xs text-slate-500 font-bold">
+                                                    <p className="mt-2 text-sm text-slate-500 font-bold">
                                                         Toss: {teamShortName(match.teams?.find(t => String(t._id) === String(match.tossWinner?._id || match.tossWinner)))} elected to {match.tossDecision}
                                                     </p>
                                                 )}
@@ -284,7 +284,7 @@ export default function LiveScores() {
                                                             e.stopPropagation();
                                                             navigate('/admin/score/' + match._id);
                                                         }}
-                                                        className="flex-1 bg-[#031d44] hover:bg-slate-800 text-white py-2 rounded-lg font-black text-xs uppercase tracking-widest"
+                                                        className="flex-1 bg-[#031d44] hover:bg-slate-800 text-white py-2 rounded-lg font-black text-sm uppercase tracking-widest"
                                                     >
                                                         Score Match
                                                     </button>
@@ -293,7 +293,7 @@ export default function LiveScores() {
                                                             e.stopPropagation();
                                                             navigate(`/admin/live/${match._id}`);
                                                         }}
-                                                        className="px-4 bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-lg font-black text-xs uppercase tracking-widest"
+                                                        className="px-4 bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-lg font-black text-sm uppercase tracking-widest"
                                                     >
                                                         View
                                                     </button>
@@ -336,20 +336,20 @@ export default function LiveScores() {
                                                     <p className="font-bold text-sm text-slate-800">
                                                         {teamShortName(match.teams?.[0])} vs {teamShortName(match.teams?.[1])}
                                                     </p>
-                                                    <p className="text-xs text-slate-500">{match.matchSubcategory || match.series}</p>
+                                                    <p className="text-sm text-slate-500">{match.matchSubcategory || match.series}</p>
                                                 </div>
-                                                <span className="text-xs font-bold text-slate-400">{formatTime(match.startAt)}</span>
+                                                <span className="text-sm font-bold text-slate-400">{formatTime(match.startAt)}</span>
                                             </div>
                                             <div className="flex gap-2">
                                                 <button
                                                     onClick={() => navigate(`/admin/score/${match._id}`)}
-                                                    className="flex-1 bg-[#031d44] hover:bg-slate-800 text-white py-2 rounded-lg font-black text-xs uppercase tracking-widest"
+                                                    className="flex-1 bg-[#031d44] hover:bg-slate-800 text-white py-2 rounded-lg font-black text-sm uppercase tracking-widest"
                                                 >
                                                     Manage Match
                                                 </button>
                                                 <button
                                                     onClick={() => navigate(`/admin/score/${match._id}`)}
-                                                    className="px-4 bg-slate-100 hover:bg-slate-200 text-slate-700 py-2 rounded-lg font-black text-xs uppercase tracking-widest"
+                                                    className="px-4 bg-slate-100 hover:bg-slate-200 text-slate-700 py-2 rounded-lg font-black text-sm uppercase tracking-widest"
                                                 >
                                                     Setup
                                                 </button>
@@ -378,22 +378,22 @@ export default function LiveScores() {
                                                     <p className="font-bold text-sm text-slate-800">
                                                         {teamShortName(match.teams?.[0])} vs {teamShortName(match.teams?.[1])}
                                                     </p>
-                                                    <p className="text-xs text-slate-500">{formatDate(match.startAt)} &bull; {formatTime(match.startAt)}</p>
+                                                    <p className="text-sm text-slate-500">{formatDate(match.startAt)} &bull; {formatTime(match.startAt)}</p>
                                                 </div>
-                                                <span className="shrink-0 px-2 py-0.5 bg-amber-100 text-amber-700 rounded-full text-[9px] font-bold uppercase">
+                                                <span className="shrink-0 px-2 py-0.5 bg-amber-100 text-amber-700 rounded-full text-sm font-bold uppercase">
                                                     Awaiting start
                                                 </span>
                                             </div>
                                             <div className="flex gap-2">
                                                 <button
                                                     onClick={() => navigate(`/admin/score/${match._id}`)}
-                                                    className="flex-1 bg-[#031d44] hover:bg-slate-800 text-white py-2 rounded-lg font-black text-xs uppercase tracking-widest"
+                                                    className="flex-1 bg-[#031d44] hover:bg-slate-800 text-white py-2 rounded-lg font-black text-sm uppercase tracking-widest"
                                                 >
                                                     Manage Match
                                                 </button>
                                                 <button
                                                     onClick={() => navigate(`/admin/score/${match._id}`)}
-                                                    className="px-4 bg-slate-100 hover:bg-slate-200 text-slate-700 py-2 rounded-lg font-black text-xs uppercase tracking-widest"
+                                                    className="px-4 bg-slate-100 hover:bg-slate-200 text-slate-700 py-2 rounded-lg font-black text-sm uppercase tracking-widest"
                                                 >
                                                     Setup
                                                 </button>
@@ -421,7 +421,7 @@ export default function LiveScores() {
                         {matches.length === 0 && (
                             <div className="text-center py-20 bg-white rounded-2xl border border-slate-100">
                                 <p className="text-sm font-black text-slate-300 uppercase tracking-widest">No matches available</p>
-                                <Link to="/admin/events" className="mt-4 inline-block px-6 py-3 bg-[#031d44] hover:bg-slate-800 text-white rounded-xl font-black text-xs uppercase tracking-widest">
+                                <Link to="/admin/events" className="mt-4 inline-block px-6 py-3 bg-[#031d44] hover:bg-slate-800 text-white rounded-xl font-black text-sm uppercase tracking-widest">
                                     Create Match
                                 </Link>
                             </div>

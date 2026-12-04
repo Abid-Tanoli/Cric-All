@@ -14,14 +14,14 @@ const BoundaryMeter = ({ stats }) => {
                 <div className="p-4 text-center border-r border-cric-border">
                     <div className="flex items-center justify-center gap-2 mb-2">
                         <span className="text-2xl"><Icon name="six" /></span>
-                        <span className="text-xs font-bold text-cric-muted uppercase">6s</span>
+                        <span className="text-sm font-bold text-cric-muted uppercase">6s</span>
                     </div>
                     <p className="text-4xl font-black text-purple-600">{sixes}</p>
                 </div>
                 <div className="p-4 text-center">
                     <div className="flex items-center justify-center gap-2 mb-2">
                         <span className="text-2xl"><Icon name="bat" /></span>
-                        <span className="text-xs font-bold text-cric-muted uppercase">4s</span>
+                        <span className="text-sm font-bold text-cric-muted uppercase">4s</span>
                     </div>
                     <p className="text-4xl font-black text-pink-600">{fours}</p>
                 </div>
@@ -29,13 +29,13 @@ const BoundaryMeter = ({ stats }) => {
 
             {sixes === 0 && fours === 0 && mostSixes.length === 0 && mostFours.length === 0 && (
                 <div className="p-6 text-center">
-                    <p className="text-xs font-bold text-cric-muted uppercase">No boundaries recorded yet</p>
+                    <p className="text-sm font-bold text-cric-muted uppercase">No boundaries recorded yet</p>
                 </div>
             )}
 
             {mostSixes.length > 0 && (
                 <div className="p-4 border-b border-cric-border">
-                    <h4 className="text-xs font-black text-cric-muted uppercase mb-3">Most 6s</h4>
+                    <h4 className="text-sm font-black text-cric-muted uppercase mb-3">Most 6s</h4>
                     <div className="space-y-2">
                         {mostSixes.slice(0, 5).map((player, idx) => (
                             <div key={player.playerId} className="flex items-center justify-between p-2 bg-cric-bg rounded-lg">
@@ -43,7 +43,7 @@ const BoundaryMeter = ({ stats }) => {
                                     <span className="text-sm font-bold text-cric-muted w-6">#{idx + 1}</span>
                                     <div>
                                         <p className="text-sm font-bold text-cric-text">{player.name}</p>
-                                        <p className="text-[10px] text-cric-muted">{player.team}</p>
+                                        <p className="text-sm text-cric-muted">{player.team}</p>
                                     </div>
                                 </div>
                                 <span className="text-lg font-black text-purple-600">{player.count}</span>
@@ -55,7 +55,7 @@ const BoundaryMeter = ({ stats }) => {
 
             {mostFours.length > 0 && (
                 <div className="p-4">
-                    <h4 className="text-xs font-black text-cric-muted uppercase mb-3">Most 4s</h4>
+                    <h4 className="text-sm font-black text-cric-muted uppercase mb-3">Most 4s</h4>
                     <div className="space-y-2">
                         {mostFours.slice(0, 5).map((player, idx) => (
                             <div key={player.playerId} className="flex items-center justify-between p-2 bg-cric-bg rounded-lg">
@@ -63,7 +63,7 @@ const BoundaryMeter = ({ stats }) => {
                                     <span className="text-sm font-bold text-cric-muted w-6">#{idx + 1}</span>
                                     <div>
                                         <p className="text-sm font-bold text-cric-text">{player.name}</p>
-                                        <p className="text-[10px] text-cric-muted">{player.team}</p>
+                                        <p className="text-sm text-cric-muted">{player.team}</p>
                                     </div>
                                 </div>
                                 <span className="text-lg font-black text-pink-600">{player.count}</span>

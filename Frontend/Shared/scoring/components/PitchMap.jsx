@@ -179,8 +179,8 @@ export default React.memo(function PitchMap({
     return (
         <div className="flex w-full min-w-0 flex-col items-center gap-1.5">
             <div className="flex items-baseline gap-2 px-0.5">
-                <h4 className="text-[10px] font-black tracking-[0.25em] uppercase text-[#ff6b35] m-0">Pitch Map</h4>
-                <span className="truncate text-[9px] font-bold tracking-[0.15em] uppercase text-slate-500">{bowlerName && batsmanName ? `${bowlerName} to ${batsmanName}` : "Bowling Length Map"}</span>
+                <h4 className="text-sm font-black tracking-[0.25em] uppercase text-[#ff6b35] m-0">Pitch Map</h4>
+                <span className="truncate text-sm font-bold tracking-[0.15em] uppercase text-slate-500">{bowlerName && batsmanName ? `${bowlerName} to ${batsmanName}` : "Bowling Length Map"}</span>
             </div>
 
             <div className="relative flex w-full justify-center">
@@ -300,7 +300,7 @@ export default React.memo(function PitchMap({
             </div>
 
             {hoverPos && (
-                <div className="text-center text-[9px] font-black uppercase tracking-[0.15em] text-[#ff6b35] px-3 py-1 bg-black/30 rounded-full self-center border border-[#ff6b35]/20">
+                <div className="text-center text-sm font-black uppercase tracking-[0.15em] text-[#ff6b35] px-3 py-1 bg-black/30 rounded-full self-center border border-[#ff6b35]/20">
                     {hoverLengthLabel} | {hoverLineLabel}
                 </div>
             )}
@@ -315,7 +315,7 @@ export default React.memo(function PitchMap({
                 ].map(item => (
                     <div key={item.label} className="flex items-center gap-1">
                         <span className="w-4 h-4 rounded-full border-[1.5px] shrink-0" style={{ background: item.color, borderColor: item.border }} />
-                        <span className="text-[13px] font-black uppercase tracking-[0.1em] text-slate-400">{item.label}</span>
+                        <span className="text-sm font-black uppercase tracking-[0.1em] text-slate-400">{item.label}</span>
                     </div>
                 ))}
             </div>
@@ -323,9 +323,9 @@ export default React.memo(function PitchMap({
             {(selectedLine || selectedLength || selectedShot) && (
                 <div className="bg-black/15 border border-white/5 rounded-2xl px-3 py-2">
                     <div className="flex flex-wrap gap-1.5 items-center">
-                        {selectedLine && <span className="text-[9px] font-black uppercase tracking-[0.1em] px-2.5 py-[3px] rounded-full bg-blue-500/15 text-blue-400 border border-blue-500/20">{LINE_ZONES.find(z => z.id === selectedLine)?.label}</span>}
-                        {selectedLength && <span className="text-[9px] font-black uppercase tracking-[0.1em] px-2.5 py-[3px] rounded-full bg-green-500/15 text-green-400 border border-green-500/20">{LENGTH_ZONES.find(z => z.id === selectedLength)?.label}</span>}
-                        {selectedShot && <span className="text-[9px] font-black uppercase tracking-[0.1em] px-2.5 py-[3px] rounded-full bg-[#ff6b35]/15 text-[#ff6b35] border border-[#ff6b35]/20">{shotLabel(selectedShot)}</span>}
+                        {selectedLine && <span className="text-sm font-black uppercase tracking-[0.1em] px-2.5 py-[3px] rounded-full bg-blue-500/15 text-blue-400 border border-blue-500/20">{LINE_ZONES.find(z => z.id === selectedLine)?.label}</span>}
+                        {selectedLength && <span className="text-sm font-black uppercase tracking-[0.1em] px-2.5 py-[3px] rounded-full bg-green-500/15 text-green-400 border border-green-500/20">{LENGTH_ZONES.find(z => z.id === selectedLength)?.label}</span>}
+                        {selectedShot && <span className="text-sm font-black uppercase tracking-[0.1em] px-2.5 py-[3px] rounded-full bg-[#ff6b35]/15 text-[#ff6b35] border border-[#ff6b35]/20">{shotLabel(selectedShot)}</span>}
                     </div>
                 </div>
             )}

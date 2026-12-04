@@ -23,7 +23,7 @@ const reasonBadge = (reason) => {
     slate:  'bg-slate-100 text-slate-600',
   };
   return (
-    <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider ${colors[r.color]}`}>
+    <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-sm font-black uppercase tracking-wider ${colors[r.color]}`}>
       <Icon name={r.icon} /> {r.label}
     </span>
   );
@@ -190,7 +190,7 @@ export default function EventSquadModal({ event, team, onClose, onSuccess }) {
             </div>
             <div className="flex items-center gap-3">
               {squadExists && (
-                <span className="flex items-center gap-1.5 bg-green-500/20 border border-green-400/40 text-green-300 text-xs font-black px-3 py-1.5 rounded-lg uppercase tracking-widest">
+                <span className="flex items-center gap-1.5 bg-green-500/20 border border-green-400/40 text-green-300 text-sm font-black px-3 py-1.5 rounded-lg uppercase tracking-widest">
                   ✓ Squad Set
                 </span>
               )}
@@ -212,7 +212,7 @@ export default function EventSquadModal({ event, team, onClose, onSuccess }) {
               <button
                 key={tab.key}
                 onClick={() => setActiveTab(tab.key)}
-                className={`px-4 py-2 rounded-lg text-xs font-black uppercase tracking-widest transition-all ${
+                className={`px-4 py-2 rounded-lg text-sm font-black uppercase tracking-widest transition-all ${
                   activeTab === tab.key
                     ? 'bg-white text-[#031d44]'
                     : 'text-blue-200 hover:bg-white/10'
@@ -220,7 +220,7 @@ export default function EventSquadModal({ event, team, onClose, onSuccess }) {
               >
                 {tab.label}
                 {tab.key === 'change' && changeHistory.length > 0 && (
-                  <span className="ml-1.5 bg-orange-500 text-white text-[9px] px-1.5 py-0.5 rounded-full">
+                  <span className="ml-1.5 bg-orange-500 text-white text-sm px-1.5 py-0.5 rounded-full">
                     {changeHistory.length}
                   </span>
                 )}
@@ -236,34 +236,34 @@ export default function EventSquadModal({ event, team, onClose, onSuccess }) {
             <div className="bg-blue-50 border-b border-blue-100 p-4 flex-shrink-0">
               <div className="grid grid-cols-4 gap-3 text-center">
                 <div>
-                  <p className="text-[10px] font-black text-slate-500 uppercase">Players</p>
+                  <p className="text-sm font-black text-slate-500 uppercase">Players</p>
                   <p className={`text-2xl font-black ${badgeColor}`}>{badgeCount}</p>
-                  <p className="text-[9px] text-slate-400">11–20</p>
+                  <p className="text-sm text-slate-400">11–20</p>
                 </div>
                 <div>
-                  <p className="text-[10px] font-black text-slate-500 uppercase">Captain</p>
+                  <p className="text-sm font-black text-slate-500 uppercase">Captain</p>
                   <p className={`text-xl font-black ${captain ? 'text-green-600' : 'text-red-500'}`}>
                     {captain ? '✓' : '✗'}
                   </p>
-                  <p className="text-[9px] text-slate-400 truncate">
+                  <p className="text-sm text-slate-400 truncate">
                     {captain ? (teamPlayers.find(p => p._id === captain)?.name || '—') : 'Not set'}
                   </p>
                 </div>
                 <div>
-                  <p className="text-[10px] font-black text-slate-500 uppercase">V.Captain</p>
+                  <p className="text-sm font-black text-slate-500 uppercase">V.Captain</p>
                   <p className={`text-xl font-black ${viceCaptain ? 'text-green-600' : 'text-red-500'}`}>
                     {viceCaptain ? '✓' : '✗'}
                   </p>
-                  <p className="text-[9px] text-slate-400 truncate">
+                  <p className="text-sm text-slate-400 truncate">
                     {viceCaptain ? (teamPlayers.find(p => p._id === viceCaptain)?.name || '—') : 'Not set'}
                   </p>
                 </div>
                 <div>
-                  <p className="text-[10px] font-black text-slate-500 uppercase">Keepers</p>
+                  <p className="text-sm font-black text-slate-500 uppercase">Keepers</p>
                   <p className={`text-2xl font-black ${wicketKeepers.length > 0 ? 'text-green-600' : 'text-red-500'}`}>
                     {wicketKeepers.length}
                   </p>
-                  <p className="text-[9px] text-slate-400">Min 1</p>
+                  <p className="text-sm text-slate-400">Min 1</p>
                 </div>
               </div>
             </div>
@@ -289,7 +289,7 @@ export default function EventSquadModal({ event, team, onClose, onSuccess }) {
               ) : teamPlayers.length === 0 ? (
                 <div className="text-center py-16">
                   <p className="text-slate-400 font-bold">No players found in this team</p>
-                  <p className="text-xs text-slate-300 mt-1">Add players to the team first</p>
+                  <p className="text-sm text-slate-300 mt-1">Add players to the team first</p>
                 </div>
               ) : (
                 <div className="space-y-2">
@@ -321,11 +321,11 @@ export default function EventSquadModal({ event, team, onClose, onSuccess }) {
                               <div className="min-w-0">
                                 <div className="flex items-center gap-1.5 flex-wrap">
                                   <h3 className="font-bold text-slate-800 text-sm">{player.name}</h3>
-                                  {isCap && <span className="bg-blue-600 text-white text-[9px] font-black px-1.5 py-0.5 rounded uppercase">C</span>}
-                                  {isVC && <span className="bg-purple-600 text-white text-[9px] font-black px-1.5 py-0.5 rounded uppercase">VC</span>}
-                                  {isWK && <span className="bg-orange-500 text-white text-[9px] font-black px-1.5 py-0.5 rounded uppercase">WK</span>}
+                                  {isCap && <span className="bg-blue-600 text-white text-sm font-black px-1.5 py-0.5 rounded uppercase">C</span>}
+                                  {isVC && <span className="bg-purple-600 text-white text-sm font-black px-1.5 py-0.5 rounded uppercase">VC</span>}
+                                  {isWK && <span className="bg-orange-500 text-white text-sm font-black px-1.5 py-0.5 rounded uppercase">WK</span>}
                                 </div>
-                                <p className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[11px] text-slate-400">
+                                <p className="mt-0.5 flex flex-wrap items-center gap-1.5 text-sm text-slate-400">
                                   <span>{player.playingRole || player.role || 'Player'}</span>
                                   <BattingPositionBadge value={player.battingPosition} />
                                 </p>
@@ -336,7 +336,7 @@ export default function EventSquadModal({ event, team, onClose, onSuccess }) {
                               <div className="flex gap-1 flex-shrink-0 ml-2">
                                 <button
                                   onClick={() => setCaptain(isCap ? '' : player._id)}
-                                  className={`px-2.5 py-1 rounded text-[10px] font-black uppercase transition-all ${
+                                  className={`px-2.5 py-1 rounded text-sm font-black uppercase transition-all ${
                                     isCap ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-500 hover:bg-blue-100'
                                   }`}
                                 >
@@ -344,7 +344,7 @@ export default function EventSquadModal({ event, team, onClose, onSuccess }) {
                                 </button>
                                 <button
                                   onClick={() => setViceCaptain(isVC ? '' : player._id)}
-                                  className={`px-2.5 py-1 rounded text-[10px] font-black uppercase transition-all ${
+                                  className={`px-2.5 py-1 rounded text-sm font-black uppercase transition-all ${
                                     isVC ? 'bg-purple-600 text-white' : 'bg-slate-100 text-slate-500 hover:bg-purple-100'
                                   }`}
                                 >
@@ -352,7 +352,7 @@ export default function EventSquadModal({ event, team, onClose, onSuccess }) {
                                 </button>
                                 <button
                                   onClick={() => toggleWicketKeeper(player._id)}
-                                  className={`px-2.5 py-1 rounded text-[10px] font-black uppercase transition-all ${
+                                  className={`px-2.5 py-1 rounded text-sm font-black uppercase transition-all ${
                                     isWK ? 'bg-orange-500 text-white' : 'bg-slate-100 text-slate-500 hover:bg-orange-100'
                                   }`}
                                 >
@@ -401,7 +401,7 @@ export default function EventSquadModal({ event, team, onClose, onSuccess }) {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                   {/* Player OUT */}
                   <div>
-                    <label className="block text-[10px] font-black text-slate-500 uppercase mb-2">
+                    <label className="block text-sm font-black text-slate-500 uppercase mb-2">
                       Player Going OUT (from squad)
                     </label>
                     <select
@@ -420,7 +420,7 @@ export default function EventSquadModal({ event, team, onClose, onSuccess }) {
 
                   {/* Player IN */}
                   <div>
-                    <label className="block text-[10px] font-black text-slate-500 uppercase mb-2">
+                    <label className="block text-sm font-black text-slate-500 uppercase mb-2">
                       Replacement Player (coming IN)
                     </label>
                     <input
@@ -446,14 +446,14 @@ export default function EventSquadModal({ event, team, onClose, onSuccess }) {
                         ))}
                     </select>
                     {nonSquadPlayers.length === 0 && (
-                      <p className="text-xs text-slate-400 mt-1">All team players are already in the squad.</p>
+                      <p className="text-sm text-slate-400 mt-1">All team players are already in the squad.</p>
                     )}
                   </div>
                 </div>
 
                 {/* Reason */}
                 <div className="mb-4">
-                  <label className="block text-[10px] font-black text-slate-500 uppercase mb-2">
+                  <label className="block text-sm font-black text-slate-500 uppercase mb-2">
                     Reason for Change
                   </label>
                   <div className="flex flex-wrap gap-2">
@@ -461,7 +461,7 @@ export default function EventSquadModal({ event, team, onClose, onSuccess }) {
                       <button
                         key={r.value}
                         onClick={() => setChangeReason(r.value)}
-                        className={`px-4 py-2 rounded-xl text-xs font-black uppercase tracking-widest border-2 transition-all ${
+                        className={`px-4 py-2 rounded-xl text-sm font-black uppercase tracking-widest border-2 transition-all ${
                           changeReason === r.value
                             ? 'border-[#031d44] bg-[#031d44] text-white'
                             : 'border-slate-200 bg-white text-slate-600 hover:border-slate-400'
@@ -475,7 +475,7 @@ export default function EventSquadModal({ event, team, onClose, onSuccess }) {
 
                 {/* Notes */}
                 <div className="mb-4">
-                  <label className="block text-[10px] font-black text-slate-500 uppercase mb-2">
+                  <label className="block text-sm font-black text-slate-500 uppercase mb-2">
                     Additional Notes (optional)
                   </label>
                   <textarea
@@ -535,10 +535,10 @@ export default function EventSquadModal({ event, team, onClose, onSuccess }) {
                               <span className="font-black text-green-700 text-sm">{inName}</span>
                               {reasonBadge(change.reason)}
                             </div>
-                            <span className="text-[10px] text-slate-400 font-bold flex-shrink-0">{dateStr}</span>
+                            <span className="text-sm text-slate-400 font-bold flex-shrink-0">{dateStr}</span>
                           </div>
                           {change.notes && (
-                            <p className="text-xs text-slate-500 italic">"{change.notes}"</p>
+                            <p className="text-sm text-slate-500 italic">"{change.notes}"</p>
                           )}
                         </div>
                       );
@@ -551,7 +551,7 @@ export default function EventSquadModal({ event, team, onClose, onSuccess }) {
                 <div className="text-center py-10">
                   <p className="text-4xl mb-2"><Icon name="bat" /></p>
                   <p className="text-slate-400 font-bold text-sm">No player changes yet</p>
-                  <p className="text-xs text-slate-300 mt-1">Changes made during the event will appear here</p>
+                  <p className="text-sm text-slate-300 mt-1">Changes made during the event will appear here</p>
                 </div>
               )}
             </div>

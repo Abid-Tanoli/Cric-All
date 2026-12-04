@@ -154,7 +154,7 @@ export default function SeriesDetail() {
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full text-left">
-                  <thead className="bg-[#1e293b] text-[#94a3b8] text-xs uppercase border-b border-[#334155]">
+                  <thead className="bg-[#1e293b] text-[#94a3b8] text-sm uppercase border-b border-[#334155]">
                     <tr>
                       <th className="px-4 py-3 font-semibold text-center w-12">#</th>
                       <th className="px-4 py-3 font-semibold">Team</th>
@@ -195,7 +195,7 @@ export default function SeriesDetail() {
                   </tbody>
                 </table>
               </div>
-              <div className="p-4 bg-[#0f172a] border-t border-[#334155] text-xs text-[#94a3b8]">
+              <div className="p-4 bg-[#0f172a] border-t border-[#334155] text-sm text-[#94a3b8]">
                 P: Played, W: Won, L: Lost, T: Tied, NR: No Result, Pts: Points, NRR: Net Run Rate
               </div>
             </div>
@@ -217,7 +217,7 @@ export default function SeriesDetail() {
                             {match.teams?.[0]?.logo ? (
                               <img src={match.teams[0].logo} alt="" className="w-6 h-6 rounded-full" />
                             ) : (
-                              <div className="w-6 h-6 bg-gray-700 rounded-full flex items-center justify-center text-xs font-bold">
+                              <div className="w-6 h-6 bg-gray-700 rounded-full flex items-center justify-center text-sm font-bold">
                                 {match.teams?.[0]?.name?.charAt(0) || 'T'}
                               </div>
                             )}
@@ -228,7 +228,7 @@ export default function SeriesDetail() {
                             {match.teams?.[1]?.logo ? (
                               <img src={match.teams[1].logo} alt="" className="w-6 h-6 rounded-full" />
                             ) : (
-                              <div className="w-6 h-6 bg-gray-700 rounded-full flex items-center justify-center text-xs font-bold">
+                              <div className="w-6 h-6 bg-gray-700 rounded-full flex items-center justify-center text-sm font-bold">
                                 {match.teams?.[1]?.name?.charAt(0) || 'T'}
                               </div>
                             )}
@@ -241,7 +241,7 @@ export default function SeriesDetail() {
                       </div>
                       <div className="flex items-center gap-4">
                         <div className="text-right">
-                          <span className={`px-2 py-1 rounded text-xs font-bold ${
+                          <span className={`px-2 py-1 rounded text-sm font-bold ${
                             match.status === 'completed' ? 'bg-[#22c55e]/10 text-[#22c55e]' :
                             match.status === 'live' ? 'bg-[#ef4444]/10 text-[#ef4444]' :
                             'bg-[#94a3b8]/10 text-[#94a3b8]'
@@ -249,7 +249,7 @@ export default function SeriesDetail() {
                             {getMatchStatus(match)}
                           </span>
                           {match.result && (
-                            <div className="text-xs text-[#94a3b8] mt-1">{getMatchResult(match)}</div>
+                            <div className="text-sm text-[#94a3b8] mt-1">{getMatchResult(match)}</div>
                           )}
                         </div>
                         {match.status !== 'completed' && (

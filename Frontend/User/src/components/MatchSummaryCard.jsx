@@ -86,10 +86,10 @@ const MatchSummaryCard = ({ match }) => {
         />
 
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "24px" }}>
-          <div style={{ fontSize: "10px", fontWeight: 700, letterSpacing: "4px", textTransform: "uppercase", color: "#ff6b35" }}>
+          <div style={{ fontSize: "14px", fontWeight: 700, letterSpacing: "4px", textTransform: "uppercase", color: "#ff6b35" }}>
             Match Summary
           </div>
-          <div style={{ fontSize: "10px", fontWeight: 700, letterSpacing: "2px", textTransform: "uppercase", color: "rgba(255,255,255,0.5)" }}>
+          <div style={{ fontSize: "14px", fontWeight: 700, letterSpacing: "2px", textTransform: "uppercase", color: "rgba(255,255,255,0.5)" }}>
             CricAll
           </div>
         </div>
@@ -106,17 +106,17 @@ const MatchSummaryCard = ({ match }) => {
               </div>
             )}
             {inn1 && (
-              <div style={{ fontSize: "11px", color: "rgba(255,255,255,0.5)", marginTop: "2px" }}>
+              <div style={{ fontSize: "14px", color: "rgba(255,255,255,0.5)", marginTop: "2px" }}>
                 {inn1.overs}.{inn1.balls % 6} ov
               </div>
             )}
           </div>
 
           <div style={{ padding: "0 16px", textAlign: "center" }}>
-            <div style={{ fontSize: "12px", fontWeight: 700, color: "#ff6b35", letterSpacing: "3px", textTransform: "uppercase" }}>VS</div>
+            <div style={{ fontSize: "14px", fontWeight: 700, color: "#ff6b35", letterSpacing: "3px", textTransform: "uppercase" }}>VS</div>
             <div style={{ width: "40px", height: "2px", background: "#ff6b35", margin: "8px auto" }} />
             {match.matchType && (
-              <div style={{ fontSize: "10px", fontWeight: 700, color: "rgba(255,255,255,0.4)", textTransform: "uppercase" }}>
+              <div style={{ fontSize: "14px", fontWeight: 700, color: "rgba(255,255,255,0.4)", textTransform: "uppercase" }}>
                 {match.matchType}
               </div>
             )}
@@ -133,7 +133,7 @@ const MatchSummaryCard = ({ match }) => {
               </div>
             )}
             {inn2 && (
-              <div style={{ fontSize: "11px", color: "rgba(255,255,255,0.5)", marginTop: "2px" }}>
+              <div style={{ fontSize: "14px", color: "rgba(255,255,255,0.5)", marginTop: "2px" }}>
                 {inn2.overs}.{inn2.balls % 6} ov
               </div>
             )}
@@ -151,7 +151,7 @@ const MatchSummaryCard = ({ match }) => {
               marginBottom: "16px",
             }}
           >
-            <div style={{ fontSize: "13px", fontWeight: 700, color: "#ffb400" }}>{result.description}</div>
+            <div style={{ fontSize: "14px", fontWeight: 700, color: "#ffb400" }}>{result.description}</div>
           </div>
         )}
 
@@ -173,7 +173,7 @@ const MatchSummaryCard = ({ match }) => {
               {match.manOfMatch.name?.charAt(0) || "M"}
             </div>
             <div>
-              <div style={{ fontSize: "10px", fontWeight: 700, color: "rgba(255,255,255,0.5)", textTransform: "uppercase", letterSpacing: "2px" }}>
+              <div style={{ fontSize: "14px", fontWeight: 700, color: "rgba(255,255,255,0.5)", textTransform: "uppercase", letterSpacing: "2px" }}>
                 Player of the Match
               </div>
               <div style={{ fontSize: "14px", fontWeight: 700 }}>{match.manOfMatch.name}</div>
@@ -182,7 +182,7 @@ const MatchSummaryCard = ({ match }) => {
         )}
 
         <div style={{ marginTop: "20px", paddingTop: "16px", borderTop: "1px solid rgba(255,255,255,0.1)", textAlign: "center" }}>
-          <div style={{ fontSize: "11px", color: "rgba(255,255,255,0.4)" }}>
+          <div style={{ fontSize: "14px", color: "rgba(255,255,255,0.4)" }}>
             {match.venue} &bull; {match.startAt ? new Date(match.startAt).toLocaleDateString("en-GB") : ""}
           </div>
         </div>
@@ -192,7 +192,7 @@ const MatchSummaryCard = ({ match }) => {
       <div className="flex gap-3 mt-4">
         <button
           onClick={handleShare}
-          className="px-6 py-3 bg-cric-accent text-cric-on-accent rounded-2xl font-black uppercase tracking-widest text-xs hover:bg-cric-accent/90 transition-all shadow-xl shadow-cric-accent/20 flex items-center gap-2"
+          className="px-6 py-3 bg-cric-accent text-cric-on-accent rounded-2xl font-black uppercase tracking-widest text-sm hover:bg-cric-accent/90 transition-all shadow-xl shadow-cric-accent/20 flex items-center gap-2"
         >
           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
@@ -201,7 +201,7 @@ const MatchSummaryCard = ({ match }) => {
         </button>
         <button
           onClick={handleDownload}
-          className="px-6 py-3 bg-white/10 text-white rounded-2xl font-black uppercase tracking-widest text-xs hover:bg-white/20 transition-all border border-white/20 flex items-center gap-2"
+          className="px-6 py-3 bg-white/10 text-white rounded-2xl font-black uppercase tracking-widest text-sm hover:bg-white/20 transition-all border border-white/20 flex items-center gap-2"
         >
           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />

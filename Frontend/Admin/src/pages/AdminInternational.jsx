@@ -51,7 +51,7 @@ export default function AdminInternational() {
         </div>
         <button
           onClick={fetchData}
-          className="bg-[#031d44] hover:bg-slate-800 text-white text-[10px] font-black uppercase tracking-widest px-5 py-2.5 rounded-xl transition-all"
+          className="bg-[#031d44] hover:bg-slate-800 text-white text-sm font-black uppercase tracking-widest px-5 py-2.5 rounded-xl transition-all"
         >
           Refresh
         </button>
@@ -62,7 +62,7 @@ export default function AdminInternational() {
           <button
             key={tab.id}
             onClick={() => setActiveTab(tab.id)}
-            className={`px-5 py-2.5 rounded-xl text-[11px] font-black uppercase tracking-widest whitespace-nowrap transition-all ${
+            className={`px-5 py-2.5 rounded-xl text-sm font-black uppercase tracking-widest whitespace-nowrap transition-all ${
               activeTab === tab.id
                 ? 'bg-[#031d44] text-white shadow-lg'
                 : 'bg-white text-slate-500 hover:text-[#031d44] border border-slate-200'
@@ -91,10 +91,10 @@ export default function AdminInternational() {
                 liveMatches.map(match => (
                   <div key={match.id} className="bg-white rounded-2xl shadow border border-slate-200 p-5">
                     <div className="flex items-center justify-between mb-3">
-                      <span className="bg-red-600 text-white text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full animate-pulse">
+                      <span className="bg-red-600 text-white text-sm font-black uppercase tracking-widest px-3 py-1 rounded-full animate-pulse">
                         <Icon name="live" /> LIVE
                       </span>
-                      <span className="text-[10px] text-slate-400 font-bold">{match.matchType}</span>
+                      <span className="text-sm text-slate-400 font-bold">{match.matchType}</span>
                     </div>
                     <h3 className="text-base font-black text-[#031d44] mb-3">{match.name}</h3>
                     {match.score?.map((inn, i) => (
@@ -103,7 +103,7 @@ export default function AdminInternational() {
                         <span className="text-sm font-black text-[#031d44]">{inn.r}/{inn.w} ({inn.o})</span>
                       </div>
                     ))}
-                    <p className="text-xs text-slate-500 mt-3">{match.status}</p>
+                    <p className="text-sm text-slate-500 mt-3">{match.status}</p>
                   </div>
                 ))
               )}
@@ -121,10 +121,10 @@ export default function AdminInternational() {
                 series.slice(0, 12).map(s => (
                   <div key={s.id} className="bg-white rounded-2xl shadow border border-slate-200 p-5">
                     <h3 className="text-base font-black text-[#031d44]">{s.name}</h3>
-                    <p className="text-xs text-slate-500 mt-2">
+                    <p className="text-sm text-slate-500 mt-2">
                       {s.startDate ? new Date(s.startDate).toLocaleDateString() : ''} — {s.endDate ? new Date(s.endDate).toLocaleDateString() : ''}
                     </p>
-                    <p className="text-xs text-slate-400 mt-1">{s.matchType || 'T20'}</p>
+                    <p className="text-sm text-slate-400 mt-1">{s.matchType || 'T20'}</p>
                   </div>
                 ))
               )}
@@ -155,7 +155,7 @@ export default function AdminInternational() {
                     </div>
                     <div className="p-4">
                       <h4 className="text-sm font-bold text-[#031d44] line-clamp-2">{video.title}</h4>
-                      <p className="text-xs text-slate-500 mt-1">{video.channelName}</p>
+                      <p className="text-sm text-slate-500 mt-1">{video.channelName}</p>
                     </div>
                   </a>
                 ))
@@ -185,11 +185,11 @@ export default function AdminInternational() {
                       )}
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-2 mb-1">
-                          <span className="text-[10px] font-black uppercase tracking-widest text-blue-600">{article.source}</span>
-                          <span className="text-[10px] text-slate-400">{article.pubDate ? new Date(article.pubDate).toLocaleDateString() : ''}</span>
+                          <span className="text-sm font-black uppercase tracking-widest text-blue-600">{article.source}</span>
+                          <span className="text-sm text-slate-400">{article.pubDate ? new Date(article.pubDate).toLocaleDateString() : ''}</span>
                         </div>
                         <h4 className="text-sm font-bold text-[#031d44] group-hover:text-blue-600 transition-colors line-clamp-2">{article.title}</h4>
-                        <p className="text-xs text-slate-500 mt-1 line-clamp-2">{article.description}</p>
+                        <p className="text-sm text-slate-500 mt-1 line-clamp-2">{article.description}</p>
                       </div>
                     </div>
                   </a>

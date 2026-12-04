@@ -64,7 +64,7 @@ export default function WagonZone({ matchId, match, innings = 0 }) {
         <select
           value={filter}
           onChange={e => setFilter(e.target.value)}
-          className="bg-gray-800 text-gray-300 text-xs rounded px-2 py-1 border border-gray-700"
+          className="bg-gray-800 text-gray-300 text-sm rounded px-2 py-1 border border-gray-700"
         >
           <option value="all">All Runs</option>
           <option value="boundaries">Boundaries Only</option>
@@ -84,14 +84,14 @@ export default function WagonZone({ matchId, match, innings = 0 }) {
                 borderLeft: `3px solid ${zone.color}`,
               }}
             >
-              <div className="text-[10px] text-gray-400 uppercase tracking-wide">{zone.label}</div>
+              <div className="text-sm text-gray-400 uppercase tracking-wide">{zone.label}</div>
               <div className="text-lg font-bold text-white">{zone.runs}</div>
-              <div className="flex justify-center gap-2 text-[9px] text-gray-400">
+              <div className="flex justify-center gap-2 text-sm text-gray-400">
                 <span>{zone.balls} balls</span>
                 <span>{zone.boundaries} 4s</span>
               </div>
               {zone.balls > 0 && (
-                <div className="text-[10px] text-gray-300 mt-0.5">
+                <div className="text-sm text-gray-300 mt-0.5">
                   SR: {((zone.runs / zone.balls) * 100).toFixed(1)}
                 </div>
               )}

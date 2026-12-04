@@ -102,7 +102,7 @@ export default function CommunityFeed() {
             role="tab"
             aria-selected={kind === option.value}
             onClick={() => setKind(option.value)}
-            className={`min-h-[40px] rounded-full border px-4 text-[10px] font-black uppercase tracking-widest transition ${
+            className={`min-h-[40px] rounded-full border px-4 text-sm font-black uppercase tracking-widest transition ${
               kind === option.value
                 ? "border-cric-accent bg-cric-accent text-cric-on-accent"
                 : "border-cric-border bg-cric-card text-cric-muted hover:text-cric-text"

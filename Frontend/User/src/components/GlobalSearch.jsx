@@ -87,7 +87,7 @@ export default function GlobalSearch() {
                     {results.events.length > 0 && (
                         <div>
                             <div className="bg-slate-50 px-4 py-2 border-b border-slate-100">
-                                <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Events & Tournaments</span>
+                                <span className="text-sm font-black text-slate-400 uppercase tracking-widest">Events & Tournaments</span>
                             </div>
                             {results.events.map(ev => (
                                 <div key={ev._id} onClick={() => handleSelect('event', ev)} className="px-4 py-3 hover:bg-blue-50 cursor-pointer flex items-center gap-3 transition-colors border-b border-slate-50 last:border-0">
@@ -95,8 +95,8 @@ export default function GlobalSearch() {
                                     <div className="flex-1">
                                         <p className="text-sm font-black text-slate-800 uppercase tracking-tight">{ev.name}</p>
                                         <div className="flex items-center gap-2 mt-0.5">
-                                            <span className="text-[9px] font-bold bg-blue-100 text-blue-600 px-1.5 py-0.5 rounded uppercase">{ev.category}</span>
-                                            <span className="text-[9px] font-medium text-slate-400 uppercase tracking-tighter truncate">{ev.organization?.name || 'Independent'}</span>
+                                            <span className="text-sm font-bold bg-blue-100 text-blue-600 px-1.5 py-0.5 rounded uppercase">{ev.category}</span>
+                                            <span className="text-sm font-medium text-slate-400 uppercase tracking-tighter truncate">{ev.organization?.name || 'Independent'}</span>
                                         </div>
                                     </div>
                                 </div>
@@ -107,7 +107,7 @@ export default function GlobalSearch() {
                     {results.teams.length > 0 && (
                         <div>
                             <div className="bg-slate-50 px-4 py-2 border-b border-slate-100 mt-2">
-                                <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Teams & Institutions</span>
+                                <span className="text-sm font-black text-slate-400 uppercase tracking-widest">Teams & Institutions</span>
                             </div>
                             {results.teams.map(team => (
                                 <div key={team._id} onClick={() => handleSelect('team', team)} className="px-4 py-3 hover:bg-blue-50 cursor-pointer flex items-center gap-3 transition-colors border-b border-slate-50 last:border-0">
@@ -119,8 +119,8 @@ export default function GlobalSearch() {
                                     <div className="flex-1">
                                         <p className="text-sm font-black text-slate-800 uppercase tracking-tight">{team.name}</p>
                                         <div className="flex items-center gap-2 mt-0.5">
-                                            <span className="text-[9px] font-bold bg-purple-100 text-purple-600 px-1.5 py-0.5 rounded uppercase">{team.category}</span>
-                                            <span className="text-[9px] font-medium text-slate-400 uppercase tracking-tighter truncate">{team.organization || team.address?.city || 'Team'}</span>
+                                            <span className="text-sm font-bold bg-purple-100 text-purple-600 px-1.5 py-0.5 rounded uppercase">{team.category}</span>
+                                            <span className="text-sm font-medium text-slate-400 uppercase tracking-tighter truncate">{team.organization || team.address?.city || 'Team'}</span>
                                         </div>
                                     </div>
                                 </div>
@@ -131,18 +131,18 @@ export default function GlobalSearch() {
                     {results.players.length > 0 && (
                         <div>
                             <div className="bg-slate-50 px-4 py-2 border-b border-slate-100 mt-2">
-                                <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Players</span>
+                                <span className="text-sm font-black text-slate-400 uppercase tracking-widest">Players</span>
                             </div>
                             {results.players.map(player => (
                                 <div key={player._id} onClick={() => handleSelect('player', player)} className="px-4 py-3 hover:bg-blue-50 cursor-pointer flex items-center gap-3 transition-colors border-b border-slate-50 last:border-0">
                                     {player.imageUrl ? (
                                         <SafeImage src={player.imageUrl} alt={player.name} className="w-10 h-10 rounded-full object-cover shadow-sm" />
                                     ) : (
-                                        <div className="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-400 text-xs font-black shadow-inner">{player.name.substring(0, 2)}</div>
+                                        <div className="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-400 text-sm font-black shadow-inner">{player.name.substring(0, 2)}</div>
                                     )}
                                     <div className="flex-1">
                                         <p className="text-sm font-black text-slate-800 uppercase tracking-tight">{player.name}</p>
-                                        <p className="text-[9px] font-bold text-slate-400 uppercase mt-0.5">{player.playingRole} | {player.team?.name || 'Free Agent'}</p>
+                                        <p className="text-sm font-bold text-slate-400 uppercase mt-0.5">{player.playingRole} | {player.team?.name || 'Free Agent'}</p>
                                     </div>
                                 </div>
                             ))}

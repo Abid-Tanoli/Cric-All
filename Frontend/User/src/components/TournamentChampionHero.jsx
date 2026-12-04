@@ -35,7 +35,7 @@ export default function TournamentChampionHero({ tournament, overview = {} }) {
         </div>
       )}
       <div className="min-w-0 flex-1">
-        <p className="text-[10px] font-black uppercase tracking-widest text-amber-300">Champions</p>
+        <p className="text-sm font-black uppercase tracking-widest text-amber-300">Champions</p>
         {winnerId ? (
           <Link
             to={`/teams/${winnerId}`}
@@ -48,7 +48,7 @@ export default function TournamentChampionHero({ tournament, overview = {} }) {
         )}
       </div>
       {runnerUp && (
-        <p className="w-full text-xs font-semibold text-white/70 sm:ml-auto sm:w-auto sm:max-w-[45%] sm:text-right">
+        <p className="w-full text-sm font-semibold text-white/70 sm:ml-auto sm:w-auto sm:max-w-[45%] sm:text-right">
           Runners-up: <span className="break-words">{runnerUp.name}</span>
         </p>
       )}

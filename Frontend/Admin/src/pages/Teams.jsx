@@ -140,20 +140,20 @@ const Teams = () => {
           <div className="bg-cric-card rounded-xl border border-cric-border flex">
             <button
               onClick={() => setViewMode('grid')}
-              className={`px-4 py-2 font-black text-xs uppercase tracking-wider rounded-l-xl transition-all ${viewMode === 'grid' ? 'bg-cric-accent text-cric-on-accent' : 'text-cric-muted hover:text-cric-text'}`}
+              className={`px-4 py-2 font-black text-sm uppercase tracking-wider rounded-l-xl transition-all ${viewMode === 'grid' ? 'bg-cric-accent text-cric-on-accent' : 'text-cric-muted hover:text-cric-text'}`}
             >
               Grid
             </button>
             <button
               onClick={() => setViewMode('org')}
-              className={`px-4 py-2 font-black text-xs uppercase tracking-wider rounded-r-xl transition-all ${viewMode === 'org' ? 'bg-cric-accent text-cric-on-accent' : 'text-cric-muted hover:text-cric-text'}`}
+              className={`px-4 py-2 font-black text-sm uppercase tracking-wider rounded-r-xl transition-all ${viewMode === 'org' ? 'bg-cric-accent text-cric-on-accent' : 'text-cric-muted hover:text-cric-text'}`}
             >
               Org Tree
             </button>
           </div>
           <button
             onClick={openCreateForm}
-            className="bg-cric-accent hover:bg-[#e55a2b] text-cric-on-accent font-black text-xs uppercase tracking-widest rounded-xl px-6 py-3 transition-all"
+            className="bg-cric-accent hover:bg-[#e55a2b] text-cric-on-accent font-black text-sm uppercase tracking-widest rounded-xl px-6 py-3 transition-all"
           >
             {showForm ? 'Close Form' : '+ Add Team'}
           </button>
@@ -179,15 +179,15 @@ const Teams = () => {
       <div className="grid grid-cols-3 gap-4 mb-6">
         <div className="bg-cric-card rounded-2xl border border-cric-border p-4 text-center">
           <p className="text-3xl font-black text-cric-text">{totalClubs}</p>
-          <p className="text-[10px] font-black uppercase tracking-widest text-cric-muted mt-1">Clubs</p>
+          <p className="text-sm font-black uppercase tracking-widest text-cric-muted mt-1">Clubs</p>
         </div>
         <div className="bg-cric-card rounded-2xl border border-cric-border p-4 text-center">
           <p className="text-3xl font-black text-cric-text">{totalTeams}</p>
-          <p className="text-[10px] font-black uppercase tracking-widest text-cric-muted mt-1">Teams</p>
+          <p className="text-sm font-black uppercase tracking-widest text-cric-muted mt-1">Teams</p>
         </div>
         <div className="bg-cric-card rounded-2xl border border-cric-border p-4 text-center">
           <p className="text-3xl font-black text-cric-text">{totalPlayers}</p>
-          <p className="text-[10px] font-black uppercase tracking-widest text-cric-muted mt-1">Players</p>
+          <p className="text-sm font-black uppercase tracking-widest text-cric-muted mt-1">Players</p>
         </div>
       </div>
 
@@ -198,7 +198,7 @@ const Teams = () => {
             <button
               key={cat.key}
               onClick={() => setFilterCategory(cat.key)}
-              className={`px-4 py-2 rounded-xl font-black text-xs uppercase tracking-wider transition-all ${
+              className={`px-4 py-2 rounded-xl font-black text-sm uppercase tracking-wider transition-all ${
                 filterCategory === cat.key
                   ? 'bg-cric-accent text-cric-on-accent'
                   : 'bg-cric-bg text-cric-muted hover:bg-cric-border'
@@ -277,7 +277,7 @@ const Teams = () => {
                     )}
                     <div className="text-left">
                       <h3 className="text-xl font-bold text-cric-text">{organization.name}</h3>
-                      <p className="text-xs text-cric-muted">{branchCount} branches • {totalPlayers} players</p>
+                      <p className="text-sm text-cric-muted">{branchCount} branches • {totalPlayers} players</p>
                     </div>
                   </div>
                   <span className="text-2xl text-cric-muted">{expandedOrgs[organization._id] ? '−' : '+'}</span>
@@ -293,12 +293,12 @@ const Teams = () => {
                             <Link to={`/admin/teams/${branch._id}`} className="font-bold text-cric-text hover:text-cric-accent">
                               {branch.name}
                             </Link>
-                            <p className="text-xs text-cric-muted">
+                            <p className="text-sm text-cric-muted">
                               {branch.branchName}{branch.address?.city ? `, ${branch.address.city}` : ''}
                             </p>
                           </div>
                         </div>
-                        <div className="flex items-center gap-4 text-xs text-cric-muted">
+                        <div className="flex items-center gap-4 text-sm text-cric-muted">
                           <span>{branch.players?.length || 0} players</span>
                           <div className="flex gap-2">
                             <Link
@@ -359,7 +359,7 @@ const Teams = () => {
                           <span className="text-3xl font-black text-white/80">{team.shortName || team.name.substring(0, 3).toUpperCase()}</span>
                         )}
                         {team.branchName && (
-                          <span className="absolute top-2 right-2 bg-white/20 text-white text-[10px] font-bold px-2 py-1 rounded-full">
+                          <span className="absolute top-2 right-2 bg-white/20 text-white text-sm font-bold px-2 py-1 rounded-full">
                             {team.branchName}
                           </span>
                         )}
@@ -369,32 +369,32 @@ const Teams = () => {
                           <span className="text-sm"><Icon name={getCategoryIcon(team.category)} /></span>
                           <h3 className="text-lg font-bold text-cric-text">{team.name}</h3>
                         </div>
-                        <p className="text-xs text-cric-muted mb-3">
+                        <p className="text-sm text-cric-muted mb-3">
                           <span className="mr-2 rounded-full border border-cric-border bg-cric-bg px-2 py-0.5 font-black">
                             {teamRoleLabel(team.teamRole)}
                           </span>
                           {team.organization}{team.organization && team.address?.city ? ` • ` : ''}{team.address?.city || ''}
                         </p>
-                        <div className="flex items-center gap-4 text-xs text-cric-muted mb-3">
+                        <div className="flex items-center gap-4 text-sm text-cric-muted mb-3">
                           <span><Icon name="users" /> {team.players?.length || 0} players</span>
                           {org && <span><Icon name="building" /> {org.organization?.shortName || org.organization?.name}</span>}
                         </div>
                         <div className="flex gap-2">
                           <button
                             onClick={() => navigate(`/admin/teams/${team._id}`)}
-                            className="flex-1 bg-cric-accent hover:bg-[#e55a2b] text-cric-on-accent font-black text-[10px] uppercase tracking-widest rounded-xl py-2 transition-all"
+                            className="flex-1 bg-cric-accent hover:bg-[#e55a2b] text-cric-on-accent font-black text-sm uppercase tracking-widest rounded-xl py-2 transition-all"
                           >
                             View
                           </button>
                           <Link
                             to={`/admin/teams/${team._id}/edit`}
-                            className="flex-1 bg-cric-accent hover:bg-[#e55a2b] text-cric-on-accent font-black text-[10px] uppercase tracking-widest rounded-xl py-2 text-center block transition-all"
+                            className="flex-1 bg-cric-accent hover:bg-[#e55a2b] text-cric-on-accent font-black text-sm uppercase tracking-widest rounded-xl py-2 text-center block transition-all"
                           >
                             Edit
                           </Link>
                           <button
                             onClick={() => handleDelete(team._id)}
-                            className="flex-1 bg-red-600 hover:bg-red-700 text-white font-black text-[10px] uppercase tracking-widest rounded-xl py-2 transition-all"
+                            className="flex-1 bg-red-600 hover:bg-red-700 text-white font-black text-sm uppercase tracking-widest rounded-xl py-2 transition-all"
                           >
                             Delete
                           </button>

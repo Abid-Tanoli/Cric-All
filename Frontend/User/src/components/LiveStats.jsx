@@ -88,7 +88,7 @@ function StatsTable({ title, columns, rows, empty }) {
       </div>
       <div className="overflow-x-auto">
         <table className="w-full min-w-[620px] text-left text-sm">
-          <thead className="bg-slate-50 text-[11px] uppercase tracking-widest text-slate-500">
+          <thead className="bg-slate-50 text-sm uppercase tracking-widest text-slate-500">
             <tr>
               {columns.map((column, index) => (
                 <th key={column} className={`px-4 py-3 ${index > 0 ? "text-right" : ""}`}>{column}</th>

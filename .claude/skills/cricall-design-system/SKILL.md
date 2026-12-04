@@ -37,12 +37,15 @@ Some pages still have hard-coded orange (`orange-*` classes, `#ff6b35` in charts
 ## Type
 - `font-sans` = Atkinson Hyperlegible Next (body default). `font-display` = Barlow Semi Condensed, for scores and headings of 20px and up (`h1`-`h3` and the old `.font-raj` already use it).
 - Both are self-hosted (Fontsource, imported in each app's `main.jsx`) and precached by the service worker. Do not add Google Fonts links.
-- Body `text-base` (16px); smallest `text-sm` (14px). No `text-xs` or `text-[11px]`, no `uppercase`, no wide `tracking-*` in new code.
-- Every changing number (score, overs, run rate, table cells) gets `tabular-nums`. Scores: `font-display text-3xl font-bold tabular-nums`, hero `text-5xl`.
+- Body `text-base` (16px); smallest `text-sm` (14px), on every screen width. No `text-xs`, no `text-[7px]`-`text-[13px]`, no inline `fontSize` under 14 (SVG chart labels included), no `uppercase`, no wide `tracking-*` in new code. Printed reports (`PDFReport`) are the only exception.
+- No global font sizes: the apps' `index.css` sets no sizes on `h1`-`h3`, `p`, `td` or `li` and has no small-screen shrink rules. Unlayered CSS like that beats Tailwind classes, so it silently overrode them; size text with classes only.
+- Every changing number (score, overs, run rate, table cells) gets `tabular-nums`. Scores use the fluid utilities from tokens.css, which grow with the nearest `@container` parent (at most 2.5x min): `font-display font-bold tabular-nums` plus `text-score-row` in list rows (20-28px), `text-score` on score cards (24-32px), `text-score-hero` in the match header (32-56px). Put `@container` on the card or row that holds the score.
 - Urdu only in forms, confirmations, errors, connection status and help: `<UrduHint>` (sets `lang="ur" dir="rtl"`). Everything else English.
 
 ## Layout, touch, motion
-- One `.page-container` per page; breakpoints `sm`/`md` tablet, `lg` desktop, `wide:` 1440.
+- One `.page-container` per page; breakpoints `sm`/`md` tablet, `lg` desktop, `wide:` 1440. Page layout follows the screen (`md:grid-cols-2` from 768); a card's inside follows the card: `@container` on the card, then `@sm:` / `@[16rem]:` variants (initials, bigger names) so it looks right in a one-, two- or three-column grid alike.
+- `phone-landscape:` (tokens.css) is a phone turned sideways (landscape, at most 500px tall). The scoring screen uses it to put the score beside the pad and bring runs, extras and Wicket / Submit to the top.
+- No sideways scroll at 360, 412, 768, 1024, 1280 or 1440. Long tables scroll inside their own wrapper, never the page.
 - Targets at least 48px, main buttons 56px, scoring pad 64px. The main action fits a 360x640 screen without scrolling.
 - Cards use a border, not a shadow; shadows only on floating things. `rounded-lg` controls, `rounded-xl` cards, `rounded-full` chips.
 - Motion only in answer to a tap, 150-300ms. Reduce-motion users get none (tokens.css).
@@ -53,7 +56,7 @@ Some pages still have hard-coded orange (`orange-*` classes, `#ff6b35` in charts
 - **One navigation model:** the same five places everywhere: Home, Matches, Tournaments, My club (Join when signed out), More. Phones (< 640px): `BottomNav`; tablets (640-1023px): `NavRail` on the left (the page shifts by its 100px); desktop: links in `Header`. Other sections, the theme switch and the account live in `MoreSheet`; the desktop header shows Teams and Players inline and the rest in its More menu. Add a section through `useBrowseSections` (siteSections.js), not by editing the bars.
 - Active place: a Tape Yellow pill behind the icon (bars) or a Boundary Blue underline (desktop links). Never a big filled button for "current page".
 - Live matches: `App.jsx` asks `useHasLiveMatch` once a minute and passes `liveNow` to the bars; they draw `<LiveDot>` on Matches plus `<LiveNowText>` (", live now") for screen readers. The dot does not blink.
-- Sticky bars: the header publishes its height as `--app-header-h`; anything that sticks below it uses `sticky top-[var(--app-header-h,0px)]` (see the match tabs and `MatchMiniScore`). Never put `overflow-x-hidden` on a page wrapper or `html`/`body`/`#root`: it turns them into scroll boxes and switches sticky off. Use `overflow-x-clip`.
+- Sticky bars: the header publishes its height as `--app-header-h`; anything that sticks below it uses `sticky top-[var(--app-header-h,0px)]` (see the match tabs and `MatchMiniScore`). Never put `overflow-x-hidden` (or `overflow-y-auto` on something that does not have a fixed height) on a page wrapper, the Admin `Layout` / `<main>`, or `html`/`body`/`#root`: it turns them into scroll boxes that never scroll and switches sticky off (it broke the scoring Submit bar). Use `overflow-x-clip`.
 - Admin: `Admin/src/components/Sidebar.jsx` groups tools under headings, one `<Icon>` per tool, the current page marked with a `bg-sidebar-primary` icon chip on `bg-sidebar-accent`. Add a tool to `SECTIONS` there.
 - **Filters on list pages:** one `FilterBar` row (components/FilterBar.jsx) holding `FilterSelect`s (native selects: the phone's own picker), `LevelFilter`, `AgeFilter`, `LocationFilters` (a Place button opening a dialog) and `ClearFilters`. No stacks of pill chips and no filter sidebars. Keep filter state in the URL so a shared link reproduces the view.
 - Status switches (All / Live / Upcoming / Results) are a neutral segmented control (`bg-muted` track, selected `bg-card`), not yellow.
@@ -66,7 +69,7 @@ Import from the kit: `import { Button, Card, CardHeader, CardTitle, CardContent,
 1. `cd Frontend/User`, `npx shadcn@latest add <name> --dry-run`, then without `--dry-run`.
 2. A new npm dependency goes into `Frontend/Admin` too, with an alias in all four `vite.config.js` / `vitest.config.js` files (Shared has no node_modules; see the `cn` and `lucide-react` entries).
 3. Admin runs React 18: wrap components that take a `ref` in `React.forwardRef`, like the other kit files.
-4. Fit our rules: controls `min-h-11`+, 16px text. If an app-wide small-text rule shrinks it, add its `data-slot` to `Frontend/Shared/styles/ui-kit.css`.
+4. Fit our rules: controls `min-h-11`+, 16px text (14px for small parts). If old page CSS still changes its size, add its `data-slot` to `Frontend/Shared/styles/ui-kit.css`.
 5. Export it from `index.js`.
 
 ## Before a UI task is done

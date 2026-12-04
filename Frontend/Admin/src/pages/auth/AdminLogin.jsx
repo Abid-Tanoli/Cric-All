@@ -97,7 +97,7 @@ export default function AdminLogin() {
                 <div className="absolute inset-0 flex items-center">
                   <div className="w-full border-t border-cric-border" />
                 </div>
-                <div className="relative flex justify-center text-xs uppercase">
+                <div className="relative flex justify-center text-sm uppercase">
                   <span className="bg-cric-card px-4 text-cric-muted font-bold">or continue with email</span>
                 </div>
               </div>
@@ -106,7 +106,7 @@ export default function AdminLogin() {
 
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
             <div>
-              <label className="block text-xs font-bold uppercase text-cric-muted mb-2">
+              <label className="block text-sm font-bold uppercase text-cric-muted mb-2">
                 Email Address
               </label>
               <input
@@ -116,7 +116,7 @@ export default function AdminLogin() {
                 placeholder="admin@cricall.com"
               />
               {errors.email && (
-                <p className="mt-2 text-xs text-red-500 font-bold">{errors.email.message}</p>
+                <p className="mt-2 text-sm text-red-500 font-bold">{errors.email.message}</p>
               )}
             </div>
 
@@ -128,7 +128,7 @@ export default function AdminLogin() {
                 inputProps={register("password")}
               />
               <div className="mt-2 text-right">
-                <Link to="/admin/forgot-password" className="text-xs font-bold text-cric-accent hover:underline">
+                <Link to="/admin/forgot-password" className="text-sm font-bold text-cric-accent hover:underline">
                   Forgot password?
                 </Link>
               </div>

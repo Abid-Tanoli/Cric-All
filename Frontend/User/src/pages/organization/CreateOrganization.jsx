@@ -235,7 +235,7 @@ export default function CreateOrganization() {
                 >
                   {retryBusy ? "Creating…" : "Create team now"}
                 </Button>
-                {retryError ? <p className="mt-2 text-xs font-bold text-red-600">{retryError}</p> : null}
+                {retryError ? <p className="mt-2 text-sm font-bold text-red-600">{retryError}</p> : null}
               </div>
             )}
           </Card>
@@ -298,13 +298,13 @@ export default function CreateOrganization() {
           </div>
 
           <div className="mt-4 rounded-xl border border-cric-border bg-cric-bg p-4">
-            <p className="text-xs font-black uppercase tracking-widest text-cric-text">
+            <p className="text-sm font-black uppercase tracking-widest text-cric-text">
               A first team will be created automatically
             </p>
-            <p className="mt-1 text-xs font-semibold text-cric-muted">
+            <p className="mt-1 text-sm font-semibold text-cric-muted">
               “{form.name.trim() || "Your organization"}” · 1st XI · your account becomes its manager.
             </p>
-            <label className="mt-3 flex items-start gap-3 text-xs font-semibold text-cric-text">
+            <label className="mt-3 flex items-start gap-3 text-sm font-semibold text-cric-text">
               <input
                 type="checkbox"
                 checked={form.createDefaultTeam}
@@ -322,7 +322,7 @@ export default function CreateOrganization() {
           <div className="mt-4">
             <OrgTypeDetails orgType={form.orgType} value={form.typeDetails} onChange={setDetail} />
             {typeDetailsError ? (
-              <p role="alert" className="mt-1 text-xs font-bold text-red-600">
+              <p role="alert" className="mt-1 text-sm font-bold text-red-600">
                 {typeDetailsError}
               </p>
             ) : null}
@@ -338,7 +338,7 @@ export default function CreateOrganization() {
               />
               <span>
                 Request verification after saving
-                <span className="mt-1 block text-[11px] font-semibold text-cric-muted">
+                <span className="mt-1 block text-sm font-semibold text-cric-muted">
                   A platform admin reviews the registration number. Nothing is shown publicly except the badge.
                 </span>
               </span>
@@ -409,7 +409,7 @@ export default function CreateOrganization() {
 
         <Card className="gap-0 sm:p-6">
           <h2 className="text-sm font-black uppercase tracking-widest text-cric-text">Social links</h2>
-          <p className="mt-1 text-xs font-semibold text-cric-muted">Optional. You can add more later.</p>
+          <p className="mt-1 text-sm font-semibold text-cric-muted">Optional. You can add more later.</p>
           <div className="mt-4 space-y-3">
             {form.socialLinks.map(([key, value], index) => (
               <div key={index} className="grid gap-3 md:grid-cols-[200px_1fr_auto] md:items-center">
@@ -434,7 +434,7 @@ export default function CreateOrganization() {
             ))}
           </div>
           {socialLinksError ? (
-            <p role="alert" className="mt-1 text-xs font-bold text-red-600">
+            <p role="alert" className="mt-1 text-sm font-bold text-red-600">
               {socialLinksError}
             </p>
           ) : null}

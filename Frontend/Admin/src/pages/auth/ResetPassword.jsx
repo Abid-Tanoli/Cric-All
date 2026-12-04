@@ -66,7 +66,7 @@ export default function ResetPassword() {
               }}
             />
 
-            <p className="text-xs text-cric-muted">Use at least 8 characters including a letter and a number.</p>
+            <p className="text-sm text-cric-muted">Use at least 8 characters including a letter and a number.</p>
 
             <button
               type="submit"

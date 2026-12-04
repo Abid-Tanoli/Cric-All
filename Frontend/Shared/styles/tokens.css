@@ -241,6 +241,30 @@
   --font-display: var(--font-score);
 }
 
+/* Brand refresh step 4.4: scores grow with their card, not with the screen.
+   `cqi` is 1% of the nearest `@container` parent's width (the viewport when
+   there is none). The largest size is at most 2.5x the smallest. Use with
+   `font-display font-bold tabular-nums`.
+   text-score-row: scores in a list row (20-28px)
+   text-score: a score card, e.g. the Home live card (24-32px)
+   text-score-hero: the match page header (32-56px) */
+@utility text-score-row {
+  font-size: clamp(1.25rem, 1rem + 1.5cqi, 1.75rem);
+  line-height: 1.1;
+}
+@utility text-score {
+  font-size: clamp(1.5rem, 1.125rem + 2cqi, 2rem);
+  line-height: 1.1;
+}
+@utility text-score-hero {
+  font-size: clamp(2rem, 1.25rem + 6cqi, 3.5rem);
+  line-height: 1;
+}
+
+/* `phone-landscape:` is a phone turned sideways (short and wide), where the
+   scoring screen puts the score and the pad side by side (step 4.6). */
+@custom-variant phone-landscape (@media (orientation: landscape) and (max-height: 31.25rem));
+
 /* `dark:` utilities follow the theme button (the `.dark` class on <html>), not
    the phone's own setting. Kept last: a statement, not a block. */
 @custom-variant dark (&:where(.dark, .dark *));

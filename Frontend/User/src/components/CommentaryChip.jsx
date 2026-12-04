@@ -10,7 +10,7 @@ const TONE_CLASS = {
 export default function CommentaryChip({ chip, tone = "normal", className = "" }) {
   return (
     <span
-      className={`inline-flex h-6 min-w-6 shrink-0 items-center justify-center rounded-md px-1.5 text-[10px] font-black tabular-nums sm:h-7 sm:min-w-7 sm:text-[11px] ${
+      className={`inline-flex h-6 min-w-6 shrink-0 items-center justify-center rounded-md px-1.5 text-sm font-black tabular-nums sm:h-7 sm:min-w-7 sm:text-sm ${
         TONE_CLASS[tone] || TONE_CLASS.normal
       } ${className}`}
     >

@@ -131,12 +131,12 @@ function PlayerRow({ player, onEdit, onDelete, busyId }) {
           <p className="truncate text-sm font-black uppercase tracking-wide text-cric-text">{player.name}</p>
           <BattingPositionBadge value={player.battingPosition} />
         </div>
-        <p className="mt-1 text-xs font-semibold text-cric-muted">
+        <p className="mt-1 text-sm font-semibold text-cric-muted">
           {[player.playingRole, player.battingStyle, player.category, player.ageGroup]
             .filter(Boolean)
             .join(" · ") || "No role set yet"}
         </p>
-        <p className="mt-1 text-[10px] font-bold uppercase tracking-widest text-cric-muted">
+        <p className="mt-1 text-sm font-bold uppercase tracking-widest text-cric-muted">
           {player.team?.name ? `Plays for ${player.team.name}` : "Free agent — not in a squad yet"}
         </p>
       </div>
@@ -272,7 +272,7 @@ export default function MyPlayers() {
         <div className={card}>
           <p className={eyebrow}>Player profiles</p>
           <h1 className="mt-1 text-2xl font-black uppercase tracking-tight">My players</h1>
-          <p className="mt-2 text-xs font-semibold text-cric-muted">
+          <p className="mt-2 text-sm font-semibold text-cric-muted">
             A profile you create here belongs to you: you can edit or delete it at any time. Career
             statistics are not editable here — they are produced by scoring real matches. To put a
             player into a squad, ask a manager of that team, or manage the team yourself under{" "}
@@ -340,7 +340,7 @@ export default function MyPlayers() {
         <div className="fixed inset-0 z-[80] flex items-center justify-center bg-cric-text/70 px-4 backdrop-blur-sm">
           <div className="w-full max-w-md rounded-2xl border border-cric-border bg-cric-card p-6 shadow-sm">
             <h2 className="text-sm font-black uppercase tracking-widest">Delete {confirming.name}?</h2>
-            <p className="mt-2 text-xs font-semibold text-cric-muted">
+            <p className="mt-2 text-sm font-semibold text-cric-muted">
               This removes the profile for good, along with its place in any squad. Matches that
               already record this player keep their scorecard.
             </p>

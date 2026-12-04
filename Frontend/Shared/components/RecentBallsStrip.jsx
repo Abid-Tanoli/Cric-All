@@ -99,13 +99,13 @@ export default function RecentBallsStrip({
   const visibleOvers = latestOversForDisplay({ overs, history });
 
   if (visibleOvers.length === 0) {
-    return <p className="text-xs text-cric-muted">{emptyText}</p>;
+    return <p className="text-sm text-cric-muted">{emptyText}</p>;
   }
 
   return (
     <div className={className || "space-y-3"}>
       {showLegend && (
-        <div className="flex gap-2 text-[8px] font-black uppercase text-cric-muted">
+        <div className="flex gap-2 text-sm font-black uppercase text-cric-muted">
           <span className="inline-flex items-center gap-1">
             <span className="h-2 w-2 rounded-full bg-cric-accent" /> Boundary
           </span>
@@ -123,7 +123,7 @@ export default function RecentBallsStrip({
                 key={over._id || over.overNumber}
                 className={`flex shrink-0 items-center gap-3 rounded-xl bg-cric-bg p-3 ring-1 ring-cric-border ${overClassName}`}
               >
-                <div className="shrink-0 whitespace-nowrap text-[10px] font-black uppercase tracking-widest text-cric-muted">
+                <div className="shrink-0 whitespace-nowrap text-sm font-black uppercase tracking-widest text-cric-muted">
                   Over {number(over.overNumber) + 1}: {summary.runs} run{summary.runs === 1 ? "" : "s"}
                   {summary.wickets > 0 ? `, ${summary.wickets} wkt` : ""}
                 </div>
@@ -132,7 +132,7 @@ export default function RecentBallsStrip({
                     <span
                       key={ball._id || `${over.overNumber}-${index}`}
                       title={`${number(over.overNumber)}.${ball.displayBallNumber || ball.ballNumber || index + 1}`}
-                      className={`flex h-8 min-w-8 shrink-0 items-center justify-center rounded-lg px-2 text-xs font-black ${ballClass(ball)}`}
+                      className={`flex h-8 min-w-8 shrink-0 items-center justify-center rounded-lg px-2 text-sm font-black ${ballClass(ball)}`}
                     >
                       {ballLabel(ball)}
                     </span>

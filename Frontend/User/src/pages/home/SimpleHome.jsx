@@ -58,7 +58,7 @@ export const LEVEL_TILES = Object.keys(PLURAL).map((value) => ({
 
 function Initials({ team }) {
   return (
-    <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ui-bg text-sm font-bold text-ui-text">
+    <span aria-hidden="true" className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ui-bg text-sm font-bold text-ui-text @[16rem]:flex">
       {teamShortName(team).slice(0, 3)}
     </span>
   );
@@ -68,7 +68,8 @@ function LiveCard({ match }) {
   const breakTime = String(match.status).startsWith("innings");
   return (
     <li className="min-w-0">
-      <Card className="h-full gap-0">
+      {/* @container: the card sizes its own text, in a one-column phone list or a three-column desktop grid. */}
+      <Card className="@container h-full gap-0">
       <p className="flex min-w-0 items-center gap-2 text-sm font-semibold">
         <Badge variant="destructive" className="gap-1.5">
           <span aria-hidden="true" className="h-2 w-2 shrink-0 animate-pulse rounded-full bg-current" />
@@ -83,10 +84,10 @@ function LiveCard({ match }) {
           return (
             <li key={team?._id || index} className="flex items-center gap-3">
               <Initials team={team} />
-              <span className="min-w-0 flex-1 truncate text-lg font-semibold text-ui-text">{fullName(team)}</span>
+              <span className="min-w-0 flex-1 truncate text-base font-semibold text-ui-text @sm:text-lg">{fullName(team)}</span>
               {innings ? (
                 <span className="shrink-0 text-right">
-                  <span className="block text-2xl font-bold tabular-nums leading-none text-ui-text">
+                  <span className="block font-display text-score font-bold tabular-nums text-ui-text">
                     {innings.runs || 0}/{innings.wickets ?? 0}
                   </span>
                   {overs ? <span className="block text-sm text-ui-muted">{overs} overs</span> : null}
@@ -253,7 +254,8 @@ export default function SimpleHome({ matches = [], loading = false, tournaments 
         <div className="min-w-0 space-y-6">
         {live.length > 0 ? (
           <Section id="home-live" title="Live now">
-            <ul className="grid gap-3 md:grid-cols-2">
+            {/* One live match takes the full width; two or more share columns. */}
+            <ul className={`grid gap-3 ${live.length > 1 ? "md:grid-cols-2" : ""}`}>
               {live.map((match) => (
                 <LiveCard key={match._id} match={match} />
               ))}

@@ -200,14 +200,14 @@ const ManageMatches = () => {
                         placeholder="Powerplay Overs"
                         className="border border-slate-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#031d44]"
                     />
-                    <label className="flex items-center gap-2 text-xs font-bold text-slate-700 col-span-full">
+                    <label className="flex items-center gap-2 text-sm font-bold text-slate-700 col-span-full">
                         <input type="checkbox" {...register('useAiCommentary')} />
                         Enable AI commentary (default OFF; applies to everyone scoring this match)
                     </label>
                     <div className="flex gap-2 col-span-full">
                         <button
                             type="submit"
-                            className="bg-[#031d44] hover:bg-slate-800 text-white font-black text-xs uppercase tracking-widest rounded-xl px-6 py-3"
+                            className="bg-[#031d44] hover:bg-slate-800 text-white font-black text-sm uppercase tracking-widest rounded-xl px-6 py-3"
                         >
                             {editMode ? 'Update Match' : 'Create Match'}
                         </button>
@@ -219,7 +219,7 @@ const ManageMatches = () => {
                                     setEditMode(false);
                                     setCurrentMatch(null);
                                 }}
-                                className="bg-slate-200 hover:bg-slate-300 text-[#031d44] font-black text-xs uppercase tracking-widest rounded-xl px-6 py-3"
+                                className="bg-slate-200 hover:bg-slate-300 text-[#031d44] font-black text-sm uppercase tracking-widest rounded-xl px-6 py-3"
                             >
                                 Cancel
                             </button>
@@ -238,7 +238,7 @@ const ManageMatches = () => {
                         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                             <div className="flex-1">
                                 <div className="flex items-center gap-4 mb-2">
-                                    <span className="bg-[#031d44] text-white text-xs font-black uppercase tracking-widest px-3 py-1 rounded-lg">
+                                    <span className="bg-[#031d44] text-white text-sm font-black uppercase tracking-widest px-3 py-1 rounded-lg">
                                         {match.matchType}
                                     </span>
                                     <span className="text-slate-500 text-sm">{match.venue}</span>
@@ -254,7 +254,7 @@ const ManageMatches = () => {
                                 {match.team1 && (
                                     <button
                                         onClick={() => openXIModal(match, match.team1._id)}
-                                        className="bg-blue-600 hover:bg-blue-700 text-white font-black text-xs uppercase tracking-widest rounded-xl px-4 py-2"
+                                        className="bg-blue-600 hover:bg-blue-700 text-white font-black text-sm uppercase tracking-widest rounded-xl px-4 py-2"
                                     >
                                         XI: {match.team1.name}
                                     </button>
@@ -262,7 +262,7 @@ const ManageMatches = () => {
                                 {match.team2 && (
                                     <button
                                         onClick={() => openXIModal(match, match.team2._id)}
-                                        className="bg-blue-600 hover:bg-blue-700 text-white font-black text-xs uppercase tracking-widest rounded-xl px-4 py-2"
+                                        className="bg-blue-600 hover:bg-blue-700 text-white font-black text-sm uppercase tracking-widest rounded-xl px-4 py-2"
                                     >
                                         XI: {match.team2.name}
                                     </button>
@@ -270,19 +270,19 @@ const ManageMatches = () => {
                                 <button
                                     onClick={() => handleFeature(match)}
                                     title={match.isFeatured ? 'Unfeature match' : 'Feature match'}
-                                    className={`font-black text-xs uppercase tracking-widest rounded-xl px-4 py-2 ${match.isFeatured ? 'bg-amber-500 hover:bg-amber-600 text-white' : 'bg-slate-200 hover:bg-slate-300 text-slate-600'}`}
+                                    className={`font-black text-sm uppercase tracking-widest rounded-xl px-4 py-2 ${match.isFeatured ? 'bg-amber-500 hover:bg-amber-600 text-white' : 'bg-slate-200 hover:bg-slate-300 text-slate-600'}`}
                                 >
                                     {match.isFeatured ? '★ Featured' : '☆ Feature'}
                                 </button>
                                 <button
                                     onClick={() => handleEdit(match)}
-                                    className="bg-[#031d44] hover:bg-slate-800 text-white font-black text-xs uppercase tracking-widest rounded-xl px-4 py-2"
+                                    className="bg-[#031d44] hover:bg-slate-800 text-white font-black text-sm uppercase tracking-widest rounded-xl px-4 py-2"
                                 >
                                     Edit
                                 </button>
                                 <button
                                     onClick={() => handleDelete(match._id)}
-                                    className="bg-red-600 hover:bg-red-700 text-white font-black text-xs uppercase tracking-widest rounded-xl px-4 py-2"
+                                    className="bg-red-600 hover:bg-red-700 text-white font-black text-sm uppercase tracking-widest rounded-xl px-4 py-2"
                                 >
                                     Delete
                                 </button>
@@ -343,7 +343,7 @@ const ManageMatches = () => {
                                                 }`}
                                         >
                                             {selectedXI.includes(player._id || player) && (
-                                                <span className="text-white text-xs">&#10003;</span>
+                                                <span className="text-white text-sm">&#10003;</span>
                                             )}
                                         </div>
                                     </div>
@@ -353,7 +353,7 @@ const ManageMatches = () => {
                             <button
                                 onClick={saveXI}
                                 disabled={selectedXI.length !== 11}
-                                className={`w-full font-black text-xs uppercase tracking-widest rounded-xl px-6 py-3 ${selectedXI.length === 11
+                                className={`w-full font-black text-sm uppercase tracking-widest rounded-xl px-6 py-3 ${selectedXI.length === 11
                                         ? 'bg-[#031d44] hover:bg-slate-800 text-white'
                                         : 'bg-slate-300 text-slate-500 cursor-not-allowed'
                                     }`}

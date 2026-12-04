@@ -20,14 +20,14 @@ import { Icon } from "@shared/ui/icons";
 const statusBadge = (match) => {
   const s = match.status;
   if (s === "live" || s === "in_progress")
-    return <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-red-600 text-white font-bold text-[10px] uppercase tracking-wider"><span className="w-1.5 h-1.5 bg-white rounded-full animate-pulse" />Live</span>;
+    return <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-red-600 text-white font-bold text-sm uppercase tracking-wider"><span className="w-1.5 h-1.5 bg-white rounded-full animate-pulse" />Live</span>;
   if (s === "innings-break")
-    return <span className="px-2 py-0.5 rounded bg-amber-600 text-white font-bold text-[10px] uppercase">Innings Break</span>;
+    return <span className="px-2 py-0.5 rounded bg-amber-600 text-white font-bold text-sm uppercase">Innings Break</span>;
   if (s === "completed")
-    return <span className="px-2 py-0.5 rounded bg-green-700 text-white font-bold text-[10px] uppercase">RESULT</span>;
+    return <span className="px-2 py-0.5 rounded bg-green-700 text-white font-bold text-sm uppercase">RESULT</span>;
   if (s === "abandoned")
-    return <span className="px-2 py-0.5 rounded bg-slate-500 text-white font-bold text-[10px] uppercase">ABANDONED</span>;
-  return <span className="px-2 py-0.5 rounded bg-cric-blue text-white font-bold text-[10px] uppercase">{s === "upcoming" ? "Today" : s.replace(/_/g, " ")}</span>;
+    return <span className="px-2 py-0.5 rounded bg-slate-500 text-white font-bold text-sm uppercase">ABANDONED</span>;
+  return <span className="px-2 py-0.5 rounded bg-cric-blue text-white font-bold text-sm uppercase">{s === "upcoming" ? "Today" : s.replace(/_/g, " ")}</span>;
 };
 
 const formatOvers = (balls = 0) => `${Math.floor(balls / 6)}.${balls % 6}`;
@@ -125,7 +125,7 @@ export function Home() {
     >
       {!isCompact && (
         <div className="flex items-center justify-between mb-1.5">
-          <span className="text-[10px] font-bold text-cric-muted uppercase tracking-wider">{m.tournament?.name || m.matchType}</span>
+          <span className="text-sm font-bold text-cric-muted uppercase tracking-wider">{m.tournament?.name || m.matchType}</span>
           {statusBadge(m)}
         </div>
       )}
@@ -135,7 +135,7 @@ export function Home() {
           return (
             <div key={team?._id || idx} className="flex items-center justify-between">
               <div className="flex items-center gap-2 min-w-0 flex-1">
-                <div className="w-5 h-5 rounded-full bg-cric-muted/20 flex-shrink-0 flex items-center justify-center text-[9px] font-bold text-cric-muted overflow-hidden">
+                <div className="w-5 h-5 rounded-full bg-cric-muted/20 flex-shrink-0 flex items-center justify-center text-sm font-bold text-cric-muted overflow-hidden">
                   {team?.logo ? <img src={team.logo} alt="" className="w-full h-full object-cover" /> : (team?.shortName || team?.name || "T")?.charAt(0)}
                 </div>
                 <span className="text-sm font-bold text-cric-text truncate">{teamShortName(team)}</span>
@@ -148,10 +148,10 @@ export function Home() {
         })}
       </div>
       {!isCompact && m.result?.description && (
-        <p className="text-[11px] font-bold text-cric-accent mt-1.5 italic leading-tight">{m.result.description}</p>
+        <p className="text-sm font-bold text-cric-accent mt-1.5 italic leading-tight">{m.result.description}</p>
       )}
       {!isCompact && (m.status === "upcoming" || m.status === "scheduled") && m.startAt && (
-        <p className="text-[11px] font-semibold text-cric-muted mt-1">
+        <p className="text-sm font-semibold text-cric-muted mt-1">
           {new Date(m.startAt).toLocaleString(undefined, { weekday: "short", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })}
         </p>
       )}
@@ -162,14 +162,14 @@ export function Home() {
     <div key={group.name} className="bg-cric-card rounded-xl shadow-sm border border-cric-border overflow-hidden">
       <div className="flex items-center justify-between px-4 py-2.5 bg-cric-bg/50 border-b border-cric-border">
         {group.key && group.key !== "Other" ? (
-          <Link to={`/series/${group.key}`} className="text-xs font-black text-cric-text hover:text-cric-accent uppercase tracking-wider">{group.name}</Link>
+          <Link to={`/series/${group.key}`} className="text-sm font-black text-cric-text hover:text-cric-accent uppercase tracking-wider">{group.name}</Link>
         ) : (
-          <span className="text-xs font-black text-cric-text uppercase tracking-wider">{group.name}</span>
+          <span className="text-sm font-black text-cric-text uppercase tracking-wider">{group.name}</span>
         )}
         {group.key && group.key !== "Other" ? (
-          <Link to={`/series/${group.key}`} className="text-[10px] font-bold text-cric-accent hover:text-orange-600">{group.matches.length > 1 ? `See all (${group.matches.length})` : "View"}</Link>
+          <Link to={`/series/${group.key}`} className="text-sm font-bold text-cric-accent hover:text-orange-600">{group.matches.length > 1 ? `See all (${group.matches.length})` : "View"}</Link>
         ) : (
-          <span className="text-[10px] font-bold text-cric-muted">{group.matches.length > 1 ? `See all (${group.matches.length})` : "View"}</span>
+          <span className="text-sm font-bold text-cric-muted">{group.matches.length > 1 ? `See all (${group.matches.length})` : "View"}</span>
         )}
       </div>
       <div className={compact ? "" : "divide-y divide-cric-border/30"}>
@@ -192,8 +192,8 @@ export function Home() {
         {seriesLoading || series.length > 0 ? (
           <div className="mb-6">
             <div className="flex items-center justify-between mb-3">
-              <h2 className="text-xs font-black text-cric-muted uppercase tracking-widest">Featured Series</h2>
-              <Link to="/series" className="text-[10px] font-bold text-cric-accent hover:text-orange-600">All Series →</Link>
+              <h2 className="text-sm font-black text-cric-muted uppercase tracking-widest">Featured Series</h2>
+              <Link to="/series" className="text-sm font-bold text-cric-accent hover:text-orange-600">All Series →</Link>
             </div>
             <div className="flex gap-3 overflow-x-auto pb-2 no-scrollbar">
               {seriesLoading ? (
@@ -209,8 +209,8 @@ export function Home() {
                           {ev.logo ? <img src={ev.logo} alt="" className="w-full h-full object-cover" /> : <span className="text-lg font-black text-cric-muted">{ev.name?.charAt(0)}</span>}
                         </div>
                         <div className="min-w-0">
-                          <p className="text-[10px] font-black text-cric-text uppercase truncate">{ev.shortName || ev.name}</p>
-                          <p className="text-[8px] font-bold text-cric-muted uppercase">{ev.eventType?.replace(/-/g, " ") || ev.format}{ev.isFeatured ? " ★" : ""}</p>
+                          <p className="text-sm font-black text-cric-text uppercase truncate">{ev.shortName || ev.name}</p>
+                          <p className="text-sm font-bold text-cric-muted uppercase">{ev.eventType?.replace(/-/g, " ") || ev.format}{ev.isFeatured ? " ★" : ""}</p>
                         </div>
                       </div>
                     </div>
@@ -247,7 +247,7 @@ export function Home() {
                         className="cursor-pointer bg-cric-card rounded-xl border border-cric-accent/30 border-l-4 border-l-cric-accent p-4 hover:shadow-md transition-all"
                       >
                         <div className="flex items-center justify-between mb-2">
-                          <span className="text-[10px] font-bold text-cric-muted uppercase tracking-wider truncate">{m.tournament?.name || m.matchType}</span>
+                          <span className="text-sm font-bold text-cric-muted uppercase tracking-wider truncate">{m.tournament?.name || m.matchType}</span>
                           {statusBadge(m)}
                         </div>
                         {(m.teams || []).slice(0, 2).map((team, idx) => {
@@ -259,9 +259,9 @@ export function Home() {
                             </div>
                           );
                         })}
-                        {m.result?.description && <p className="text-[11px] font-bold text-cric-accent mt-1.5 italic leading-tight">{m.result.description}</p>}
+                        {m.result?.description && <p className="text-sm font-bold text-cric-accent mt-1.5 italic leading-tight">{m.result.description}</p>}
                         {(m.status === "upcoming" || m.status === "scheduled") && m.startAt && (
-                          <p className="text-[11px] font-semibold text-cric-muted mt-1">
+                          <p className="text-sm font-semibold text-cric-muted mt-1">
                             {new Date(m.startAt).toLocaleString(undefined, { weekday: "short", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })}
                           </p>
                         )}
@@ -326,7 +326,7 @@ export function Home() {
                 <section>
                   <div className="flex items-center justify-between mb-3">
                     <h2 className="text-sm font-black font-raj text-cric-text uppercase tracking-wider">Recent Results</h2>
-                    <button onClick={() => setCollapseCompleted(!collapseCompleted)} className="text-[10px] font-bold text-cric-accent hover:text-orange-600">
+                    <button onClick={() => setCollapseCompleted(!collapseCompleted)} className="text-sm font-bold text-cric-accent hover:text-orange-600">
                       {collapseCompleted ? "Show" : "Hide"}
                     </button>
                   </div>
@@ -343,7 +343,7 @@ export function Home() {
                 <section>
                   <div className="flex items-center justify-between mb-3">
                     <h2 className="text-sm font-black font-raj text-cric-text uppercase tracking-wider">Top Stories</h2>
-                    <Link to="/news" className="text-[10px] font-bold text-cric-accent hover:text-orange-600">More News →</Link>
+                    <Link to="/news" className="text-sm font-bold text-cric-accent hover:text-orange-600">More News →</Link>
                   </div>
                   <BlogGallery category="General" />
                 </section>
@@ -356,7 +356,7 @@ export function Home() {
 
             {/* Quick Links */}
             <div className="bg-cric-card rounded-xl border border-cric-border p-4">
-              <h3 className="text-[10px] font-black text-cric-muted uppercase tracking-widest mb-3">Quick Links</h3>
+              <h3 className="text-sm font-black text-cric-muted uppercase tracking-widest mb-3">Quick Links</h3>
               <div className="grid grid-cols-2 gap-2">
                 {[
                   { label: "Live Scores", accent: "bg-red-500", path: "/live" },
@@ -368,31 +368,31 @@ export function Home() {
                 ].map(link => (
                   <Link key={link.path} to={link.path} className="flex items-center gap-2 p-2 rounded-lg hover:bg-cric-bg transition-all">
                     <span className={`h-7 w-7 rounded-lg ${link.accent} shadow-sm`} />
-                    <span className="text-[11px] font-bold text-cric-text uppercase tracking-tight">{link.label}</span>
+                    <span className="text-sm font-bold text-cric-text uppercase tracking-tight">{link.label}</span>
                   </Link>
                 ))}
               </div>
             </div>
 
             <div className="bg-cric-card rounded-xl border border-cric-border p-4 text-cric-text">
-              <h3 className="text-[10px] font-black text-cric-muted uppercase tracking-widest mb-3">Join CricAll</h3>
+              <h3 className="text-sm font-black text-cric-muted uppercase tracking-widest mb-3">Join CricAll</h3>
               <p className="text-sm font-bold leading-relaxed text-cric-text">
                 Players can create profiles. Clubs, schools, colleges, universities, companies and NGOs can register as organizations.
               </p>
-              <p className="mt-2 text-xs font-semibold leading-relaxed text-cric-muted/80">
+              <p className="mt-2 text-sm font-semibold leading-relaxed text-cric-muted/80">
                 You manage your own teams, squads, playing XI, matches and tournaments. CricAll provides the scoring and ranking platform.
               </p>
               {authUser ? (
                 <button
                   onClick={() => setShowCreatePlayer(true)}
-                  className="mt-4 w-full rounded-xl bg-cric-accent px-4 py-3 text-[10px] font-black uppercase tracking-widest text-cric-on-accent hover:bg-orange-600"
+                  className="mt-4 w-full rounded-xl bg-cric-accent px-4 py-3 text-sm font-black uppercase tracking-widest text-cric-on-accent hover:bg-orange-600"
                 >
                   Create Player Profile
                 </button>
               ) : (
                 <button
                   onClick={() => { setShowRegister(true); }}
-                  className="mt-4 w-full rounded-xl bg-cric-accent px-4 py-3 text-[10px] font-black uppercase tracking-widest text-cric-on-accent hover:bg-orange-600"
+                  className="mt-4 w-full rounded-xl bg-cric-accent px-4 py-3 text-sm font-black uppercase tracking-widest text-cric-on-accent hover:bg-orange-600"
                 >
                   Join as Player or Organization
                 </button>
@@ -402,7 +402,7 @@ export function Home() {
             {/* Series sidebar */}
             {series.length > 0 && (
               <div className="bg-cric-card rounded-xl border border-cric-border p-4">
-                <h3 className="text-[10px] font-black text-cric-muted uppercase tracking-widest mb-3">Series & Tournaments</h3>
+                <h3 className="text-sm font-black text-cric-muted uppercase tracking-widest mb-3">Series & Tournaments</h3>
                 <div className="space-y-2">
                   {series.slice(0, 5).map(ev => (
                     <Link key={ev._id} to={`/series/${ev.slug || ev._id}`} className="flex items-center gap-3 p-2 rounded-lg hover:bg-cric-bg transition-all">
@@ -410,8 +410,8 @@ export function Home() {
                         {ev.logo ? <img src={ev.logo} alt="" className="w-full h-full object-cover" /> : <span className="text-sm font-black text-cric-muted">{ev.name?.charAt(0)}</span>}
                       </div>
                       <div className="min-w-0">
-                        <p className="text-xs font-bold text-cric-text truncate">{ev.shortName || ev.name}</p>
-                        <p className="text-[9px] font-bold text-cric-muted uppercase">{ev.eventType?.replace(/-/g, " ") || ev.format} • {ev.status}</p>
+                        <p className="text-sm font-bold text-cric-text truncate">{ev.shortName || ev.name}</p>
+                        <p className="text-sm font-bold text-cric-muted uppercase">{ev.eventType?.replace(/-/g, " ") || ev.format} • {ev.status}</p>
                       </div>
                     </Link>
                   ))}
@@ -422,10 +422,10 @@ export function Home() {
             {/* Abandoned matches */}
             {abandonedMatches.length > 0 && (
               <div className="bg-cric-card rounded-xl border border-cric-border p-4">
-                <h3 className="text-[10px] font-black text-cric-muted uppercase tracking-widest mb-3">Abandoned / Postponed</h3>
+                <h3 className="text-sm font-black text-cric-muted uppercase tracking-widest mb-3">Abandoned / Postponed</h3>
                 <div className="space-y-2">
                   {abandonedMatches.slice(0, 3).map(m => (
-                    <div key={m._id} className="text-xs font-semibold text-cric-muted truncate">
+                    <div key={m._id} className="text-sm font-semibold text-cric-muted truncate">
                       {m.teams?.map(t => t.shortName || t.name).join(" vs ")}
                     </div>
                   ))}

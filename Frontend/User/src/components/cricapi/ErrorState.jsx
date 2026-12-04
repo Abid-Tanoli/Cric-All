@@ -14,7 +14,7 @@ export default function ErrorState({ title = "Cricket API unavailable", message,
         <button
           type="button"
           onClick={onRetry}
-          className="mt-4 rounded-xl bg-amber-600 px-5 py-2 text-xs font-black uppercase tracking-widest text-white hover:bg-amber-700"
+          className="mt-4 rounded-xl bg-amber-600 px-5 py-2 text-sm font-black uppercase tracking-widest text-white hover:bg-amber-700"
         >
           Retry
         </button>

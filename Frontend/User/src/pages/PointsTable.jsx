@@ -74,7 +74,7 @@ export default function PointsTable({ tournamentId, eventId, title = "Standings"
     return (
       <div className="py-12 text-center">
         <h4 className="mb-2 text-lg font-black text-cric-accent">Knockout tournament - no league table</h4>
-        <p className="text-xs text-cric-muted">
+        <p className="text-sm text-cric-muted">
           Teams advance by winning their bracket fixture, so there are no standings to rank.
         </p>
       </div>
@@ -85,7 +85,7 @@ export default function PointsTable({ tournamentId, eventId, title = "Standings"
     return (
       <div className="flex flex-col items-center justify-center py-12">
         <div className="mb-4 h-10 w-10 animate-spin rounded-full border-4 border-blue-600 border-t-transparent" />
-        <p className="text-xs font-black uppercase tracking-widest text-cric-muted">Fetching Standings...</p>
+        <p className="text-sm font-black uppercase tracking-widest text-cric-muted">Fetching Standings...</p>
       </div>
     );
   }
@@ -94,7 +94,7 @@ export default function PointsTable({ tournamentId, eventId, title = "Standings"
     return (
       <div className="py-12 text-center">
         <h4 className="mb-2 text-lg font-black text-cric-accent">No Points Table Available</h4>
-        <p className="text-xs text-cric-muted">
+        <p className="text-sm text-cric-muted">
           Standings appear once matches begin for this competition.
         </p>
       </div>
@@ -108,15 +108,15 @@ export default function PointsTable({ tournamentId, eventId, title = "Standings"
         <table className="w-full min-w-[720px] text-left">
           <thead>
             <tr className="bg-cric-accent text-cric-on-accent">
-              <th className="px-6 py-5 text-[10px] font-black uppercase tracking-widest">Pos</th>
-              <th className="px-6 py-5 text-[10px] font-black uppercase tracking-widest">Team</th>
-              <th className="px-4 py-5 text-center text-[10px] font-black uppercase tracking-widest">M</th>
-              <th className="px-4 py-5 text-center text-[10px] font-black uppercase tracking-widest text-green-300">W</th>
-              <th className="px-4 py-5 text-center text-[10px] font-black uppercase tracking-widest text-red-300">L</th>
-              <th className="px-4 py-5 text-center text-[10px] font-black uppercase tracking-widest">T/NR</th>
-              <th className="px-4 py-5 text-center text-[10px] font-black uppercase tracking-widest">NRR</th>
-              <th className="px-6 py-5 text-center text-[10px] font-black uppercase tracking-widest">PTS</th>
-              <th className="px-4 py-5 text-[10px] font-black uppercase tracking-widest">Form</th>
+              <th className="px-6 py-5 text-sm font-black uppercase tracking-widest">Pos</th>
+              <th className="px-6 py-5 text-sm font-black uppercase tracking-widest">Team</th>
+              <th className="px-4 py-5 text-center text-sm font-black uppercase tracking-widest">M</th>
+              <th className="px-4 py-5 text-center text-sm font-black uppercase tracking-widest text-green-300">W</th>
+              <th className="px-4 py-5 text-center text-sm font-black uppercase tracking-widest text-red-300">L</th>
+              <th className="px-4 py-5 text-center text-sm font-black uppercase tracking-widest">T/NR</th>
+              <th className="px-4 py-5 text-center text-sm font-black uppercase tracking-widest">NRR</th>
+              <th className="px-6 py-5 text-center text-sm font-black uppercase tracking-widest">PTS</th>
+              <th className="px-4 py-5 text-sm font-black uppercase tracking-widest">Form</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-cric-bg">
@@ -131,7 +131,7 @@ export default function PointsTable({ tournamentId, eventId, title = "Standings"
                         {row.team?.logo ? (
                           <img src={row.team.logo} alt="" className="h-full w-full object-contain" />
                         ) : (
-                          <div className="flex h-full w-full items-center justify-center rounded-lg bg-cric-accent text-xs font-black text-cric-on-accent">
+                          <div className="flex h-full w-full items-center justify-center rounded-lg bg-cric-accent text-sm font-black text-cric-on-accent">
                             {row.team?.name?.charAt(0) || "T"}
                           </div>
                         )}
@@ -157,7 +157,7 @@ export default function PointsTable({ tournamentId, eventId, title = "Standings"
                           return (
                             <span
                               key={i}
-                              className={`flex h-6 w-6 items-center justify-center rounded text-xs font-bold text-white ${formClass(letter)}`}
+                              className={`flex h-6 w-6 items-center justify-center rounded text-sm font-bold text-white ${formClass(letter)}`}
                             >
                               {letter}
                             </span>
@@ -165,7 +165,7 @@ export default function PointsTable({ tournamentId, eventId, title = "Standings"
                         })}
                       </div>
                     ) : (
-                      <span className="text-xs text-cric-muted">-</span>
+                      <span className="text-sm text-cric-muted">-</span>
                     )}
                   </td>
                 </tr>
@@ -175,8 +175,8 @@ export default function PointsTable({ tournamentId, eventId, title = "Standings"
         </table>
       </div>
       <div className="mt-4 rounded-2xl border border-cric-border bg-cric-card p-4">
-        <p className="text-xs font-bold text-cric-accent">Qualification Rules</p>
-        <p className="mt-1 text-xs text-cric-accent">
+        <p className="text-sm font-bold text-cric-accent">Qualification Rules</p>
+        <p className="mt-1 text-sm text-cric-accent">
           Top 4 teams qualify for playoffs. When points are tied, Net Run Rate (NRR) is the primary tie-breaker.
         </p>
       </div>

@@ -15,20 +15,20 @@ const ProjectedScoreWidget = ({
     <div className="bg-[#0d1b2a] dark:bg-[#020617] rounded-3xl p-6 border border-slate-800/50">
       <div className="flex justify-between items-start mb-4">
         <div>
-          <h3 className="text-cric-accent text-[10px] font-black uppercase tracking-widest mb-2">Projected Score</h3>
+          <h3 className="text-cric-accent text-sm font-black uppercase tracking-widest mb-2">Projected Score</h3>
           <p className="text-cric-muted text-sm">
             {currentScore}/{currentWickets} ({currentOvers} ov)
           </p>
         </div>
         <div className="text-right">
-          <span className="text-xs text-cric-muted">CRR</span>
+          <span className="text-sm text-cric-muted">CRR</span>
           <p className="text-xl font-black text-white">{runRate}</p>
         </div>
       </div>
 
       <div className="bg-gradient-to-r from-blue-600/20 via-purple-600/20 to-blue-600/20 rounded-2xl p-4 mb-4 border border-blue-500/30">
         <div className="text-center">
-          <span className="text-[10px] text-cric-muted font-black uppercase tracking-widest">Projected Final</span>
+          <span className="text-sm text-cric-muted font-black uppercase tracking-widest">Projected Final</span>
           <div className="text-4xl font-black text-white mt-1 tracking-tighter">
             {rangeLow} - {rangeHigh}
           </div>
@@ -37,15 +37,15 @@ const ProjectedScoreWidget = ({
 
       <div className="grid grid-cols-3 gap-3 text-center">
         <div className="bg-green-500/10 rounded-xl p-3 border border-green-500/20">
-          <div className="text-[10px] text-cric-muted font-black uppercase">Best</div>
+          <div className="text-sm text-cric-muted font-black uppercase">Best</div>
           <div className="text-lg font-black text-green-400">{rangeHigh}</div>
         </div>
         <div className="bg-blue-500/10 rounded-xl p-3 border border-blue-500/20">
-          <div className="text-[10px] text-cric-muted font-black uppercase">Likely</div>
+          <div className="text-sm text-cric-muted font-black uppercase">Likely</div>
           <div className="text-lg font-black text-blue-400">{projectedScore}</div>
         </div>
         <div className="bg-red-500/10 rounded-xl p-3 border border-red-500/20">
-          <div className="text-[10px] text-cric-muted font-black uppercase">Worst</div>
+          <div className="text-sm text-cric-muted font-black uppercase">Worst</div>
           <div className="text-lg font-black text-red-400">{rangeLow}</div>
         </div>
       </div>

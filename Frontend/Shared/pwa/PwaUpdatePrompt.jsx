@@ -38,21 +38,21 @@ export default function PwaUpdatePrompt({ bottomOffset = '0px' }) {
       <div className="pointer-events-auto flex w-full max-w-md items-center gap-3 rounded-xl border border-cric-border bg-cric-card px-4 py-3 shadow-2xl">
         <div className="min-w-0 flex-1">
           <p className="text-sm font-bold text-cric-text">A new version is ready.</p>
-          <p lang="ur" dir="rtl" className="text-xs text-cric-muted">
+          <p lang="ur" dir="rtl" className="text-sm text-cric-muted">
             نیا ورژن تیار ہے، اپڈیٹ دبائیں۔
           </p>
         </div>
         <button
           type="button"
           onClick={() => snoozePwaUpdate()}
-          className="min-h-[44px] shrink-0 rounded-lg px-3 text-xs font-bold text-cric-muted transition-colors hover:text-cric-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-cric-accent"
+          className="min-h-[44px] shrink-0 rounded-lg px-3 text-sm font-bold text-cric-muted transition-colors hover:text-cric-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-cric-accent"
         >
           Later
         </button>
         <button
           type="button"
           onClick={() => applyPwaUpdate()}
-          className="min-h-[44px] shrink-0 rounded-lg bg-cric-accent px-4 text-xs font-black uppercase tracking-widest text-cric-on-accent transition-colors hover:bg-orange-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cric-accent"
+          className="min-h-[44px] shrink-0 rounded-lg bg-cric-accent px-4 text-sm font-black uppercase tracking-widest text-cric-on-accent transition-colors hover:bg-orange-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cric-accent"
         >
           Update
         </button>

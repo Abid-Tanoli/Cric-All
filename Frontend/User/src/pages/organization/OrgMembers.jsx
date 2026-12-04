@@ -35,7 +35,7 @@ function RoleEditor({ member, grantable, canManage, isSelf, onSave, busy }) {
     return (
       <div className="flex flex-wrap items-center gap-2">
         {(member.roles || []).map((role) => (
-          <span key={role} className="rounded-full border border-cric-border bg-cric-bg px-2 py-1 text-[10px] font-black uppercase tracking-widest text-cric-text">
+          <span key={role} className="rounded-full border border-cric-border bg-cric-bg px-2 py-1 text-sm font-black uppercase tracking-widest text-cric-text">
             {roleLabel(role)}
           </span>
         ))}
@@ -207,7 +207,7 @@ export default function OrgMembers({ orgId, access, currentUserId, onChanged }) 
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className={sectionTitle}>Members</h2>
-            <p className="mt-1 text-xs font-semibold text-cric-muted">
+            <p className="mt-1 text-sm font-semibold text-cric-muted">
               {data.total} active member{data.total === 1 ? "" : "s"} Â· a person can hold several roles
             </p>
           </div>
@@ -219,7 +219,7 @@ export default function OrgMembers({ orgId, access, currentUserId, onChanged }) 
                 setPage(1);
               }}
               placeholder="Search name, email or phone"
-              className="w-56 rounded-lg border border-cric-border bg-cric-bg px-3 py-2 text-xs font-semibold text-cric-text focus:outline-none focus:border-cric-accent"
+              className="w-56 rounded-lg border border-cric-border bg-cric-bg px-3 py-2 text-sm font-semibold text-cric-text focus:outline-none focus:border-cric-accent"
             />
             <select
               value={roleFilter}
@@ -227,7 +227,7 @@ export default function OrgMembers({ orgId, access, currentUserId, onChanged }) 
                 setRoleFilter(e.target.value);
                 setPage(1);
               }}
-              className="rounded-lg border border-cric-border bg-cric-bg px-3 py-2 text-[10px] font-black uppercase tracking-widest text-cric-text"
+              className="rounded-lg border border-cric-border bg-cric-bg px-3 py-2 text-sm font-black uppercase tracking-widest text-cric-text"
             >
               <option value="">All roles</option>
               {Object.keys(ORG_ROLE_LABELS).map((role) => (
@@ -248,7 +248,7 @@ export default function OrgMembers({ orgId, access, currentUserId, onChanged }) 
           ) : data.items.length === 0 ? (
             <div className="rounded-xl border border-dashed border-cric-border bg-cric-bg p-6 text-center">
               <p className="text-sm font-bold text-cric-text">No members match</p>
-              <p className="mt-1 text-xs font-semibold text-cric-muted">
+              <p className="mt-1 text-sm font-semibold text-cric-muted">
                 Try clearing the search or role filter.
               </p>
             </div>
@@ -264,7 +264,7 @@ export default function OrgMembers({ orgId, access, currentUserId, onChanged }) 
                         {member.user?.name || "Unknown user"}
                         {isSelf ? " (you)" : ""}
                       </p>
-                      <p className="truncate text-[10px] font-bold uppercase tracking-wider text-cric-muted">
+                      <p className="truncate text-sm font-bold uppercase tracking-wider text-cric-muted">
                         {member.user?.email ||
                           (member.user?.phone ? `+${member.user.phone}` : "no contact on file")}{" "}
                         · joined {formatDate(member.joinedAt || member.createdAt)}
@@ -382,7 +382,7 @@ export default function OrgMembers({ orgId, access, currentUserId, onChanged }) 
       {canInvite && (
         <form onSubmit={addDirect} className={card}>
           <h2 className={sectionTitle}>Add an existing account</h2>
-          <p className="mt-1 text-xs font-semibold text-cric-muted">
+          <p className="mt-1 text-sm font-semibold text-cric-muted">
             This joins somebody immediately, so the address must already have a CricAll account with a
             verified email or phone number. For anybody else use the Invitations tab.
           </p>
@@ -425,7 +425,7 @@ export default function OrgMembers({ orgId, access, currentUserId, onChanged }) 
           </div>
 
           {!callerIsOwner && (
-            <p className="mt-3 text-[10px] font-semibold text-cric-muted">
+            <p className="mt-3 text-sm font-semibold text-cric-muted">
               Only an owner can grant the owner or admin role.
             </p>
           )}

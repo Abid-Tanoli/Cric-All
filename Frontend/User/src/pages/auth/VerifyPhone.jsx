@@ -18,11 +18,11 @@ export default function VerifyPhone() {
         </p>
         <Link
           to="/verify-email"
-          className="mt-6 block w-full rounded-lg bg-cric-accent px-6 py-3 text-xs font-black uppercase tracking-widest text-cric-on-accent"
+          className="mt-6 block w-full rounded-lg bg-cric-accent px-6 py-3 text-sm font-black uppercase tracking-widest text-cric-on-accent"
         >
           Verify email
         </Link>
-        <Link to="/" className="mt-3 block text-[10px] font-black uppercase tracking-widest text-cric-muted underline">
+        <Link to="/" className="mt-3 block text-sm font-black uppercase tracking-widest text-cric-muted underline">
           Back to site
         </Link>
       </div>

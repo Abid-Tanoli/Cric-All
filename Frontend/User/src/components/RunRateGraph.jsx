@@ -49,7 +49,7 @@ export default function RunRateGraph({ match, compact = false }) {
 
   return (
     <div className="bg-gray-900 rounded-lg p-3 overflow-x-auto">
-      <div className="flex items-center gap-4 mb-3 text-xs">
+      <div className="flex items-center gap-4 mb-3 text-sm">
         <span className="flex items-center gap-1.5"><span className="w-5 h-0.5 rounded" style={{backgroundColor: COLORS.crr}}></span>CRR</span>
         <span className="flex items-center gap-1.5"><span className="w-5 h-0.5 rounded" style={{backgroundColor: COLORS.rrr}}></span>RRR</span>
       </div>
@@ -57,11 +57,11 @@ export default function RunRateGraph({ match, compact = false }) {
         {yTicks.map((t, i) => (
           <g key={i}>
             <line x1={PAD.left} y1={y(t)} x2={W - PAD.right} y2={y(t)} stroke="#374151" strokeWidth="0.5" />
-            <text x={PAD.left - 4} y={y(t) + 3} textAnchor="end" className="text-[8px]" fill="#6b7280">{t}</text>
+            <text x={PAD.left - 4} y={y(t) + 3} textAnchor="end" className="text-sm" fill="#6b7280">{t}</text>
           </g>
         ))}
         {Array.from({ length: maxOver + 1 }).map((_, i) => i % 2 === 0 && (
-          <text key={i} x={x(i)} y={H - 6} textAnchor="middle" className="text-[8px]" fill="#6b7280">{i}</text>
+          <text key={i} x={x(i)} y={H - 6} textAnchor="middle" className="text-sm" fill="#6b7280">{i}</text>
         ))}
         <path d={crrPath} fill="none" stroke={COLORS.crr} strokeWidth="2" strokeLinejoin="round" />
         {data.points.map((p, i) => (
@@ -73,7 +73,7 @@ export default function RunRateGraph({ match, compact = false }) {
         ))}
       </svg>
       {!compact && (
-        <div className="grid grid-cols-2 gap-3 mt-2 text-xs">
+        <div className="grid grid-cols-2 gap-3 mt-2 text-sm">
           <div className="bg-gray-800 rounded p-2">
             <div className="text-gray-400">Current RR</div>
             <div className="text-green-400 font-semibold text-sm">

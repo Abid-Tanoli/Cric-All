@@ -23,17 +23,17 @@ function BowlerRow({ option, disabled, onSelect }) {
           {option.overs}-{option.maidens}-{option.runs}-{option.wickets}
         </span>
       </div>
-      <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] font-bold uppercase tracking-wider text-cric-muted">
+      <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-bold uppercase tracking-wider text-cric-muted">
         <span>O-M-R-W</span>
         {option.oversRemaining != null && <span>{option.oversRemaining} overs left</span>}
       </div>
       {option.overNumbers?.length > 0 && (
-        <div className="mt-1 text-[10px] font-bold uppercase tracking-wider text-cric-muted">
+        <div className="mt-1 text-sm font-bold uppercase tracking-wider text-cric-muted">
           Overs: {option.overNumbers.join(', ')}
         </div>
       )}
       {option.reasons?.length > 0 && (
-        <div className="mt-1 text-[10px] font-bold text-red-500">{option.reasons.join(' • ')}</div>
+        <div className="mt-1 text-sm font-bold text-red-500">{option.reasons.join(' • ')}</div>
       )}
     </button>
   );
@@ -115,14 +115,14 @@ export default function NextBowlerModal({
       <div className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-t-2xl border border-cric-border bg-cric-card p-4 shadow-2xl sm:rounded-3xl sm:p-6">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <p className="text-[10px] font-black uppercase tracking-[0.3em] text-cric-accent">
+            <p className="text-sm font-black uppercase tracking-[0.3em] text-cric-accent">
               {required ? 'Over complete' : 'Bowler change'}
             </p>
             <h3 className="mt-1 text-xl font-black uppercase tracking-tight text-cric-text sm:text-2xl">
               {required ? 'Select next bowler' : 'Change bowler'}
             </h3>
             {required && (
-              <p className="mt-1 text-[11px] font-semibold text-cric-muted">
+              <p className="mt-1 text-sm font-semibold text-cric-muted">
                 Scoring is paused until the next bowler is selected.
               </p>
             )}
@@ -137,7 +137,7 @@ export default function NextBowlerModal({
           </button>
         </div>
 
-        <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 rounded-xl border border-cric-border bg-cric-bg px-3 py-2 text-[10px] font-black uppercase tracking-wider text-cric-muted">
+        <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 rounded-xl border border-cric-border bg-cric-bg px-3 py-2 text-sm font-black uppercase tracking-wider text-cric-muted">
           <span>Innings {summary.bowled}/{summary.totalOvers || '-'}</span>
           <span>Bowler quota {summary.quota || '-'} overs</span>
           <span>{availableCount} available</span>
@@ -148,7 +148,7 @@ export default function NextBowlerModal({
             <button
               type="button"
               onClick={() => setShowNewPlayer((current) => !current)}
-              className="score-touch-btn w-full rounded-xl border border-dashed border-cric-accent/50 bg-cric-accent/5 px-3 py-3 text-xs font-black uppercase tracking-widest text-cric-accent hover:bg-cric-accent/10"
+              className="score-touch-btn w-full rounded-xl border border-dashed border-cric-accent/50 bg-cric-accent/5 px-3 py-3 text-sm font-black uppercase tracking-widest text-cric-accent hover:bg-cric-accent/10"
             >
               + New player
             </button>
@@ -167,12 +167,12 @@ export default function NextBowlerModal({
                 >
                   {ROLES.map((item) => <option key={item} value={item}>{item}</option>)}
                 </select>
-                {error && <p className="text-[11px] font-bold text-red-500">{error}</p>}
+                {error && <p className="text-sm font-bold text-red-500">{error}</p>}
                 <button
                   type="button"
                   onClick={handleCreate}
                   disabled={saving}
-                  className="score-touch-btn w-full rounded-xl bg-cric-accent px-3 py-3 text-xs font-black uppercase tracking-widest text-cric-on-accent disabled:opacity-60"
+                  className="score-touch-btn w-full rounded-xl bg-cric-accent px-3 py-3 text-sm font-black uppercase tracking-widest text-cric-on-accent disabled:opacity-60"
                 >
                   {saving ? 'Creating…' : 'Create & select'}
                 </button>
@@ -183,10 +183,10 @@ export default function NextBowlerModal({
 
         {overList.length > 0 && (
           <div className="mt-4 rounded-2xl border border-cric-border bg-cric-bg p-3">
-            <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-cric-muted">
+            <h4 className="text-sm font-black uppercase tracking-[0.3em] text-cric-muted">
               Over by over
             </h4>
-            <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[11px] font-bold text-cric-text">
+            <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-sm font-bold text-cric-text">
               {overList.map((entry) => (
                 <span key={entry.overNumber} className="whitespace-nowrap">
                   Over {entry.overNumber}: <span className="text-cric-muted">{entry.name || 'Bowler'}</span>
@@ -197,11 +197,11 @@ export default function NextBowlerModal({
         )}
 
         <div className="mt-4 space-y-2">
-          <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-cric-muted">
+          <h4 className="text-sm font-black uppercase tracking-[0.3em] text-cric-muted">
             Already bowled
           </h4>
           {bowled.length === 0 ? (
-            <p className="rounded-xl border border-cric-border bg-cric-bg px-3 py-3 text-xs font-semibold text-cric-muted">
+            <p className="rounded-xl border border-cric-border bg-cric-bg px-3 py-3 text-sm font-semibold text-cric-muted">
               No one has bowled yet.
             </p>
           ) : (
@@ -217,11 +217,11 @@ export default function NextBowlerModal({
         </div>
 
         <div className="mt-5 space-y-2 border-t border-cric-border pt-4">
-          <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-cric-muted">
+          <h4 className="text-sm font-black uppercase tracking-[0.3em] text-cric-muted">
             Yet to bowl
           </h4>
           {yetToBowl.length === 0 ? (
-            <p className="rounded-xl border border-cric-border bg-cric-bg px-3 py-3 text-xs font-semibold text-cric-muted">
+            <p className="rounded-xl border border-cric-border bg-cric-bg px-3 py-3 text-sm font-semibold text-cric-muted">
               Everyone in the squad has bowled. Add a player or undo the last ball.
             </p>
           ) : (

@@ -64,7 +64,7 @@ const LiveNavbar = () => {
             <Link
               key={item.key}
               to={item.path}
-              className={`relative flex items-center gap-2 whitespace-nowrap px-4 py-3 text-xs font-black uppercase tracking-widest transition-all ${
+              className={`relative flex items-center gap-2 whitespace-nowrap px-4 py-3 text-sm font-black uppercase tracking-widest transition-all ${
                 isActive(item.path) ? 'text-cric-text' : 'text-cric-muted hover:text-cric-text'
               }`}
             >
@@ -80,10 +80,10 @@ const LiveNavbar = () => {
               onMouseEnter={() => setShowSeriesDropdown(true)}
               onMouseLeave={() => setShowSeriesDropdown(false)}
             >
-              <button className="flex items-center gap-2 px-4 py-3 text-xs font-black uppercase tracking-widest text-cric-muted hover:text-cric-text">
+              <button className="flex items-center gap-2 px-4 py-3 text-sm font-black uppercase tracking-widest text-cric-muted hover:text-cric-text">
                 <span className="h-2 w-2 rounded-full bg-orange-500" />
                 <span>{trendingSeries[0]?.name || 'Trending'}</span>
-                <span className="text-[10px]">v</span>
+                <span className="text-sm">v</span>
               </button>
 
               {showSeriesDropdown && (
@@ -97,13 +97,13 @@ const LiveNavbar = () => {
                       {series.logo ? (
                         <img src={series.logo} alt={series.name} className="h-8 w-8 rounded object-cover" />
                       ) : (
-                        <div className="flex h-8 w-8 items-center justify-center rounded bg-cric-border text-xs font-bold text-cric-text">
+                        <div className="flex h-8 w-8 items-center justify-center rounded bg-cric-border text-sm font-bold text-cric-text">
                           {series.name?.charAt(0)}
                         </div>
                       )}
                       <div>
                         <p className="text-sm font-bold text-cric-text">{series.name}</p>
-                        <p className="text-[10px] capitalize text-cric-muted">{series.eventType} - {series.status}</p>
+                        <p className="text-sm capitalize text-cric-muted">{series.eventType} - {series.status}</p>
                       </div>
                     </Link>
                   ))}
@@ -117,12 +117,12 @@ const LiveNavbar = () => {
       {runningSeries.length > 0 && (
         <div className="border-b border-cric-border bg-cric-bg">
           <div className="mx-auto flex max-w-7xl items-center gap-4 overflow-x-auto px-4 py-2">
-            <span className="whitespace-nowrap text-xs font-bold uppercase text-cric-accent">Live Series:</span>
+            <span className="whitespace-nowrap text-sm font-bold uppercase text-cric-accent">Live Series:</span>
             {runningSeries.map((series) => (
               <Link
                 key={series._id}
                 to={`/series/${series._id}`}
-                className="whitespace-nowrap rounded-full border border-cric-border bg-cric-card px-3 py-1 text-xs font-bold text-cric-text transition-colors hover:bg-cric-bg"
+                className="whitespace-nowrap rounded-full border border-cric-border bg-cric-card px-3 py-1 text-sm font-bold text-cric-text transition-colors hover:bg-cric-bg"
               >
                 {series.shortName || series.name}
               </Link>

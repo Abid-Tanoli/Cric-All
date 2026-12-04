@@ -142,24 +142,24 @@ const SquadSelectionModal = ({ match, team, onClose, onSuccess }) => {
                 <div className="bg-blue-50 border-b border-blue-100 p-4">
                     <div className="grid grid-cols-3 gap-4 text-center">
                         <div>
-                            <p className="text-xs font-bold text-slate-500 uppercase">Selected</p>
+                            <p className="text-sm font-bold text-slate-500 uppercase">Selected</p>
                             <p className={`text-2xl font-black ${selectedPlayers.length >= 11 && selectedPlayers.length <= 20 ? 'text-green-600' : 'text-red-600'}`}>
                                 {selectedPlayers.length}
                             </p>
-                            <p className="text-[10px] text-slate-400">Min: 11, Max: 20</p>
+                            <p className="text-sm text-slate-400">Min: 11, Max: 20</p>
                         </div>
                         <div>
-                            <p className="text-xs font-bold text-slate-500 uppercase">Captain</p>
+                            <p className="text-sm font-bold text-slate-500 uppercase">Captain</p>
                             <p className={`text-lg font-bold ${captain ? 'text-green-600' : 'text-red-600'}`}>
                                 {captain ? '✓' : '✗'}
                             </p>
                         </div>
                         <div>
-                            <p className="text-xs font-bold text-slate-500 uppercase">Wicket-Keepers</p>
+                            <p className="text-sm font-bold text-slate-500 uppercase">Wicket-Keepers</p>
                             <p className={`text-2xl font-black ${wicketKeepers.length > 0 ? 'text-green-600' : 'text-red-600'}`}>
                                 {wicketKeepers.length}
                             </p>
-                            <p className="text-[10px] text-slate-400">Min: 1</p>
+                            <p className="text-sm text-slate-400">Min: 1</p>
                         </div>
                     </div>
                 </div>
@@ -211,16 +211,16 @@ const SquadSelectionModal = ({ match, team, onClose, onSuccess }) => {
                                                     <div className="flex items-center gap-2">
                                                         <h3 className="font-bold text-slate-800">{player.name}</h3>
                                                         {isCaptain && (
-                                                            <span className="bg-blue-100 text-blue-700 text-[10px] font-black px-2 py-0.5 rounded uppercase">C</span>
+                                                            <span className="bg-blue-100 text-blue-700 text-sm font-black px-2 py-0.5 rounded uppercase">C</span>
                                                         )}
                                                         {isViceCaptain && (
-                                                            <span className="bg-purple-100 text-purple-700 text-[10px] font-black px-2 py-0.5 rounded uppercase">VC</span>
+                                                            <span className="bg-purple-100 text-purple-700 text-sm font-black px-2 py-0.5 rounded uppercase">VC</span>
                                                         )}
                                                         {isKeeper && (
-                                                            <span className="bg-orange-100 text-orange-700 text-[10px] font-black px-2 py-0.5 rounded uppercase">WK</span>
+                                                            <span className="bg-orange-100 text-orange-700 text-sm font-black px-2 py-0.5 rounded uppercase">WK</span>
                                                         )}
                                                     </div>
-                                                    <p className="flex flex-wrap items-center gap-1.5 text-xs text-slate-500">
+                                                    <p className="flex flex-wrap items-center gap-1.5 text-sm text-slate-500">
                                                         <span>{player.playingRole || player.role}</span>
                                                         <BattingPositionBadge value={player.battingPosition} />
                                                     </p>
@@ -233,7 +233,7 @@ const SquadSelectionModal = ({ match, team, onClose, onSuccess }) => {
                                                         e.stopPropagation();
                                                         handleCaptainChange(player._id);
                                                     }}
-                                                    className={`px-3 py-1 rounded text-xs font-black uppercase transition-all ${isCaptain ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-blue-100'
+                                                    className={`px-3 py-1 rounded text-sm font-black uppercase transition-all ${isCaptain ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-blue-100'
                                                         }`}
                                                 >
                                                     Captain
@@ -243,7 +243,7 @@ const SquadSelectionModal = ({ match, team, onClose, onSuccess }) => {
                                                         e.stopPropagation();
                                                         handleViceCaptainChange(player._id);
                                                     }}
-                                                    className={`px-3 py-1 rounded text-xs font-black uppercase transition-all ${isViceCaptain ? 'bg-purple-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-purple-100'
+                                                    className={`px-3 py-1 rounded text-sm font-black uppercase transition-all ${isViceCaptain ? 'bg-purple-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-purple-100'
                                                         }`}
                                                 >
                                                     V.Captain
@@ -253,7 +253,7 @@ const SquadSelectionModal = ({ match, team, onClose, onSuccess }) => {
                                                         e.stopPropagation();
                                                         toggleWicketKeeper(player._id);
                                                     }}
-                                                    className={`px-3 py-1 rounded text-xs font-black uppercase transition-all ${isKeeper ? 'bg-orange-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-orange-100'
+                                                    className={`px-3 py-1 rounded text-sm font-black uppercase transition-all ${isKeeper ? 'bg-orange-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-orange-100'
                                                         }`}
                                                 >
                                                     WK

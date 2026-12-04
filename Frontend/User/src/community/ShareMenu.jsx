@@ -93,7 +93,7 @@ export default function ShareMenu({ kind = "post", id, title = "", onShare, disa
         disabled={disabled}
         aria-haspopup="menu"
         aria-expanded={open}
-        className="min-h-[40px] rounded-lg px-3 text-xs font-black uppercase tracking-widest text-cric-muted transition hover:text-cric-accent disabled:opacity-60"
+        className="min-h-[40px] rounded-lg px-3 text-sm font-black uppercase tracking-widest text-cric-muted transition hover:text-cric-accent disabled:opacity-60"
       >
         Share
       </button>
@@ -148,7 +148,7 @@ export default function ShareMenu({ kind = "post", id, title = "", onShare, disa
               <span aria-hidden="true"><Icon name="link" /></span>
               {copied ? "Copied!" : "Copy link"}
             </button>
-            <p className="border-t border-cric-border px-4 py-2 text-[10px] font-semibold text-cric-muted">
+            <p className="border-t border-cric-border px-4 py-2 text-sm font-semibold text-cric-muted">
               Instagram: use “Share via device” or copy the link.
             </p>
           </div>

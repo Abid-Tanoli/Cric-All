@@ -31,7 +31,7 @@ export default React.memo(function ShotTypePicker({ isOpen, onClose, onSelect, c
         <div className="sticky top-0 bg-cric-card z-10 border-b border-cric-border/30 px-8 pt-6 pb-5 flex items-center justify-between gap-4">
           <div>
             <h2 className="text-2xl font-black text-cric-text uppercase tracking-tight">Pick Shot</h2>
-            <p className="text-[9px] font-black text-cric-muted uppercase tracking-[0.3em] mt-1">
+            <p className="text-sm font-black text-cric-muted uppercase tracking-[0.3em] mt-1">
               Select the shot played
             </p>
           </div>
@@ -47,7 +47,7 @@ export default React.memo(function ShotTypePicker({ isOpen, onClose, onSelect, c
             <button
               key={catId}
               onClick={() => setActiveTab(catId)}
-              className={`px-4 py-3 text-[10px] font-black uppercase tracking-widest rounded-t-xl transition-all whitespace-nowrap ${
+              className={`px-4 py-3 text-sm font-black uppercase tracking-widest rounded-t-xl transition-all whitespace-nowrap ${
                 activeTab === catId
                   ? "text-white shadow-lg"
                   : "text-cric-muted hover:text-cric-text bg-black/5 dark:bg-white/5"
@@ -80,9 +80,9 @@ export default React.memo(function ShotTypePicker({ isOpen, onClose, onSelect, c
                   </div>
                   <div className="min-w-0">
                     <h4 className="font-black text-sm text-cric-text leading-tight uppercase">{shot.name}</h4>
-                    <p className="text-[10px] text-slate-500 mt-1.5 leading-relaxed">{shot.desc}</p>
+                    <p className="text-sm text-slate-500 mt-1.5 leading-relaxed">{shot.desc}</p>
                     <span
-                      className="inline-block mt-2 text-[8px] font-black px-2 py-0.5 rounded-full uppercase tracking-widest"
+                      className="inline-block mt-2 text-sm font-black px-2 py-0.5 rounded-full uppercase tracking-widest"
                       style={{ background: `${category?.color || "#6b7280"}20`, color: category?.color || "#6b7280" }}
                     >
                       {category?.label || "Shot"}

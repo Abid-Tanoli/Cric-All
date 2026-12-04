@@ -130,8 +130,8 @@ const TossManager = ({ match, onClose, onSuccess }) => {
                                 <p className={`font-bold text-sm ${withinWindow ? 'text-green-700' : 'text-orange-700'}`}>
                                     {withinWindow ? 'Toss Window is OPEN' : 'Toss Window Status'}
                                 </p>
-                                <p className="text-xs text-slate-600 mt-1">{timeUntilToss()}</p>
-                                <p className="text-xs text-slate-500 mt-1">
+                                <p className="text-sm text-slate-600 mt-1">{timeUntilToss()}</p>
+                                <p className="text-sm text-slate-500 mt-1">
                                     Opens: {tossTime.start.toLocaleTimeString()} | Closes: {tossTime.end.toLocaleTimeString()}
                                 </p>
                             </div>
@@ -156,13 +156,13 @@ const TossManager = ({ match, onClose, onSuccess }) => {
                     <div className="bg-orange-50 border border-orange-200 rounded-xl p-4 mb-6">
                         <p className="font-bold text-orange-700"><Icon name="warning" /> Toss Interrupted</p>
                         <p className="text-sm text-orange-600 mt-1">Reason: {interruptReason}</p>
-                        <p className="text-xs text-orange-500 mt-2">You can retry the toss when conditions improve</p>
+                        <p className="text-sm text-orange-500 mt-2">You can retry the toss when conditions improve</p>
                     </div>
                 )}
 
                 {/* Toss Winner */}
                 <div className="mb-4">
-                    <label className="text-xs font-bold text-slate-500 uppercase mb-2 block">Toss Winner</label>
+                    <label className="text-sm font-bold text-slate-500 uppercase mb-2 block">Toss Winner</label>
                     <div className="grid grid-cols-2 gap-3">
                         {match.teams?.map(team => (
                             <button
@@ -178,7 +178,7 @@ const TossManager = ({ match, onClose, onSuccess }) => {
 
                 {/* Toss Decision */}
                 <div className="mb-6">
-                    <label className="text-xs font-bold text-slate-500 uppercase mb-2 block">Decision</label>
+                    <label className="text-sm font-bold text-slate-500 uppercase mb-2 block">Decision</label>
                     <div className="grid grid-cols-2 gap-3">
                         <button
                             onClick={() => setTossDecision('bat')}
@@ -198,13 +198,13 @@ const TossManager = ({ match, onClose, onSuccess }) => {
                 {/* Interrupt Section */}
                 {!tossCompleted && (
                     <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-xl">
-                        <p className="text-xs font-bold text-red-600 uppercase mb-3"><Icon name="warning" /> Toss Interrupt (Bad Light/Rain)</p>
+                        <p className="text-sm font-bold text-red-600 uppercase mb-3"><Icon name="warning" /> Toss Interrupt (Bad Light/Rain)</p>
                         <div className="grid grid-cols-2 gap-2 mb-3">
                             {['Bad Light', 'Rain', 'Wet Outfield', 'Other'].map(reason => (
                                 <button
                                     key={reason}
                                     onClick={() => setInterruptReason(reason)}
-                                    className={`py-2 rounded-lg text-xs font-bold transition-all ${interruptReason === reason ? 'bg-red-600 text-white' : 'bg-white text-slate-600 hover:bg-red-100 border border-red-200'}`}
+                                    className={`py-2 rounded-lg text-sm font-bold transition-all ${interruptReason === reason ? 'bg-red-600 text-white' : 'bg-white text-slate-600 hover:bg-red-100 border border-red-200'}`}
                                 >
                                     {reason}
                                 </button>
@@ -213,7 +213,7 @@ const TossManager = ({ match, onClose, onSuccess }) => {
                         <button
                             onClick={handleInterrupt}
                             disabled={!interruptReason || saving}
-                            className="w-full bg-red-600 hover:bg-red-700 text-white py-2 rounded-xl font-black text-xs uppercase tracking-widest disabled:opacity-50"
+                            className="w-full bg-red-600 hover:bg-red-700 text-white py-2 rounded-xl font-black text-sm uppercase tracking-widest disabled:opacity-50"
                         >
                             Record Interrupt
                         </button>

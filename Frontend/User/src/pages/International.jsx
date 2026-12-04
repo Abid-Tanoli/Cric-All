@@ -118,7 +118,7 @@ export default function International() {
     return (
       <section className="mb-8 overflow-hidden rounded-2xl border border-cric-border bg-cric-card shadow-sm dark:border-slate-700 dark:bg-slate-800">
         <div className="bg-cric-accent px-5 py-4 text-cric-on-accent">
-          <p className="text-[10px] font-black uppercase tracking-[0.25em] text-blue-200">{providerLabel}</p>
+          <p className="text-sm font-black uppercase tracking-[0.25em] text-blue-200">{providerLabel}</p>
           <h2 className="mt-1 text-2xl font-black uppercase tracking-tight">Real cricket data</h2>
         </div>
         <div className="grid gap-0 lg:grid-cols-[1fr_1.2fr]">
@@ -133,18 +133,18 @@ export default function International() {
             ].map(([label, value]) => (
               <div key={label} className="rounded-xl bg-cric-bg p-4 dark:bg-slate-700">
                 <p className="text-2xl font-black text-cric-accent dark:text-white">{value}</p>
-                <p className="mt-1 text-[10px] font-black uppercase tracking-widest text-cric-muted">{label}</p>
+                <p className="mt-1 text-sm font-black uppercase tracking-widest text-cric-muted">{label}</p>
               </div>
             ))}
           </div>
           <div className="p-5">
             {topMatch ? (
               <Link to={`/international/match/${getMatchId(topMatch)}`} className="block rounded-xl border border-cric-border p-4 transition hover:border-blue-300 hover:bg-cric-bg dark:border-slate-700 dark:hover:bg-slate-700">
-                <p className="text-[10px] font-black uppercase tracking-widest text-cric-accent">{getMatchState(topMatch)} match</p>
+                <p className="text-sm font-black uppercase tracking-widest text-cric-accent">{getMatchState(topMatch)} match</p>
                 <h3 className="mt-2 text-xl font-black text-cric-accent dark:text-white">{topMatch.name}</h3>
                 <p className="mt-2 text-sm font-bold text-cric-muted">{topMatch.series?.name || topMatch.description || providerLabel}</p>
                 <p className="mt-2 text-sm font-semibold text-cric-muted dark:text-slate-300">{topMatch.status}</p>
-                <p className="mt-1 text-xs font-semibold text-cric-muted">{formatDate(topMatch.dateTimeGMT || topMatch.date)}{topMatch.venue ? ` - ${topMatch.venue}` : ''}</p>
+                <p className="mt-1 text-sm font-semibold text-cric-muted">{formatDate(topMatch.dateTimeGMT || topMatch.date)}{topMatch.venue ? ` - ${topMatch.venue}` : ''}</p>
               </Link>
             ) : (
               <div className="rounded-xl border border-dashed border-cric-border p-8 text-center text-sm font-bold text-cric-muted">
@@ -164,9 +164,9 @@ export default function International() {
           <p className="text-lg font-black">{emptyTitle}</p>
           {apiWarning ? (
             <div className="mx-auto mt-4 max-w-2xl rounded-xl border border-amber-200 bg-amber-50 p-4 text-amber-900">
-              <p className="text-xs font-black uppercase tracking-widest">{providerLabel} issue</p>
+              <p className="text-sm font-black uppercase tracking-widest">{providerLabel} issue</p>
               <p className="mt-2 text-sm font-bold">{apiWarning}</p>
-              <p className="mt-1 text-xs font-semibold">Data tabhi ayega jab API source reachable ho ya working base URL set ho.</p>
+              <p className="mt-1 text-sm font-semibold">Data tabhi ayega jab API source reachable ho ya working base URL set ho.</p>
             </div>
           ) : emptySubtitle && <p className="mt-1 text-sm">{emptySubtitle}</p>}
         </div>
@@ -178,7 +178,7 @@ export default function International() {
             className="group rounded-2xl border border-cric-border bg-cric-card p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-xl dark:border-slate-700 dark:bg-slate-800"
           >
             <div className="mb-3 flex items-center justify-between gap-3">
-              <span className={`rounded-full px-3 py-1 text-[10px] font-black uppercase tracking-widest ${
+              <span className={`rounded-full px-3 py-1 text-sm font-black uppercase tracking-widest ${
                 getMatchState(match) === 'live'
                   ? 'bg-red-600 text-white'
                   : getMatchState(match) === 'result'
@@ -187,7 +187,7 @@ export default function International() {
               }`}>
                 {getMatchState(match)}
               </span>
-              <span className="text-[10px] font-bold uppercase text-cric-muted">{match.matchType || match.type || 'Match'}</span>
+              <span className="text-sm font-bold uppercase text-cric-muted">{match.matchType || match.type || 'Match'}</span>
             </div>
             <h3 className="mb-3 line-clamp-2 text-lg font-black text-cric-accent transition-colors group-hover:text-cric-accent dark:text-white">
               {match.name}
@@ -198,9 +198,9 @@ export default function International() {
                 <span className="font-black text-cric-accent dark:text-white">{scoreLine(score)}</span>
               </div>
             ))}
-            <p className="mt-3 text-xs font-semibold text-cric-muted">{formatDate(match.dateTimeGMT || match.date)}</p>
-            {match.status && <p className="mt-1 text-xs font-bold text-cric-muted">{match.status}</p>}
-            {match.venue && <p className="mt-1 text-xs text-cric-muted">{match.venue}</p>}
+            <p className="mt-3 text-sm font-semibold text-cric-muted">{formatDate(match.dateTimeGMT || match.date)}</p>
+            {match.status && <p className="mt-1 text-sm font-bold text-cric-muted">{match.status}</p>}
+            {match.venue && <p className="mt-1 text-sm text-cric-muted">{match.venue}</p>}
           </Link>
         ))
       )}
@@ -223,12 +223,12 @@ export default function International() {
               to={`/international/series/${item.id}`}
               className="group rounded-2xl border border-cric-border bg-cric-card p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-xl dark:border-slate-700 dark:bg-slate-800"
             >
-              <p className="text-[10px] font-black uppercase tracking-widest text-cric-muted">Series/Tournament</p>
+              <p className="text-sm font-black uppercase tracking-widest text-cric-muted">Series/Tournament</p>
               <h3 className="mt-2 line-clamp-2 text-lg font-black text-cric-accent transition-colors group-hover:text-cric-accent dark:text-white">{item.name}</h3>
-              <p className="mt-3 text-xs font-semibold text-cric-muted">
+              <p className="mt-3 text-sm font-semibold text-cric-muted">
                 {formatSeriesDate(item, 'startDate')} - {formatSeriesDate(item, 'endDate')}
               </p>
-              <p className="mt-1 text-xs font-bold text-cric-muted">{[item.category, `${matchCount} matches`].filter(Boolean).join(' - ')}</p>
+              <p className="mt-1 text-sm font-bold text-cric-muted">{[item.category, `${matchCount} matches`].filter(Boolean).join(' - ')}</p>
             </Link>
           );
         })
@@ -260,8 +260,8 @@ export default function International() {
             )}
             <div className="p-4">
               <h4 className="line-clamp-2 text-sm font-black text-cric-accent group-hover:text-cric-accent dark:text-white">{video.title}</h4>
-              <p className="mt-1 text-xs font-semibold text-cric-muted">{video.matchName || video.channelName}</p>
-              {video.matchDate && <p className="mt-1 text-[10px] font-bold uppercase tracking-widest text-cric-muted">{formatDate(video.matchDate)}</p>}
+              <p className="mt-1 text-sm font-semibold text-cric-muted">{video.matchName || video.channelName}</p>
+              {video.matchDate && <p className="mt-1 text-sm font-bold uppercase tracking-widest text-cric-muted">{formatDate(video.matchDate)}</p>}
             </div>
           </a>
         ))
@@ -286,7 +286,7 @@ export default function International() {
           >
             {article.image && <img src={article.image} alt="" className="h-24 w-24 flex-shrink-0 rounded-xl object-cover" />}
             <div className="min-w-0 flex-1">
-              <p className="text-[10px] font-black uppercase tracking-widest text-cric-accent">{article.source}</p>
+              <p className="text-sm font-black uppercase tracking-widest text-cric-accent">{article.source}</p>
               <h4 className="mt-1 line-clamp-2 text-base font-black text-cric-accent dark:text-white">{article.title}</h4>
               <p className="mt-1 line-clamp-2 text-sm text-cric-muted">{article.description}</p>
             </div>
@@ -307,8 +307,8 @@ export default function International() {
             Live international scores come from an external data provider that is not configured on this site yet. CricAll's own tournaments, teams, players and scores keep working as usual.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Link to="/" className="rounded-xl bg-cric-accent px-5 py-2.5 text-[10px] font-black uppercase tracking-widest text-cric-on-accent hover:bg-orange-600">Home</Link>
-            <Link to="/live" className="rounded-xl border border-cric-border px-5 py-2.5 text-[10px] font-black uppercase tracking-widest text-cric-muted hover:text-cric-text">Live scores</Link>
+            <Link to="/" className="rounded-xl bg-cric-accent px-5 py-2.5 text-sm font-black uppercase tracking-widest text-cric-on-accent hover:bg-orange-600">Home</Link>
+            <Link to="/live" className="rounded-xl border border-cric-border px-5 py-2.5 text-sm font-black uppercase tracking-widest text-cric-muted hover:text-cric-text">Live scores</Link>
           </div>
         </main>
       </div>
@@ -325,7 +325,7 @@ export default function International() {
           </div>
           <button
             onClick={fetchData}
-            className="rounded-xl bg-cric-accent px-5 py-2.5 text-[10px] font-black uppercase tracking-widest text-cric-on-accent transition-all hover:bg-slate-800"
+            className="rounded-xl bg-cric-accent px-5 py-2.5 text-sm font-black uppercase tracking-widest text-cric-on-accent transition-all hover:bg-slate-800"
           >
             Refresh
           </button>
@@ -335,9 +335,9 @@ export default function International() {
 
         {apiWarning && (
           <div className="mb-8 rounded-2xl border border-amber-200 bg-amber-50 p-5 text-amber-900">
-            <p className="text-xs font-black uppercase tracking-widest">{providerLabel} unavailable</p>
+            <p className="text-sm font-black uppercase tracking-widest">{providerLabel} unavailable</p>
             <p className="mt-2 text-sm font-bold">{apiWarning}</p>
-            <p className="mt-1 text-xs font-semibold">CricAll is not showing fallback/demo cricket data here.</p>
+            <p className="mt-1 text-sm font-semibold">CricAll is not showing fallback/demo cricket data here.</p>
           </div>
         )}
 
@@ -346,7 +346,7 @@ export default function International() {
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`whitespace-nowrap rounded-xl px-5 py-2.5 text-[11px] font-black uppercase tracking-widest transition-all ${
+              className={`whitespace-nowrap rounded-xl px-5 py-2.5 text-sm font-black uppercase tracking-widest transition-all ${
                 activeTab === tab.id
                   ? 'bg-cric-accent text-cric-on-accent shadow-lg'
                   : 'border border-cric-border bg-cric-card text-cric-muted hover:text-cric-accent dark:border-slate-700 dark:bg-slate-800'

@@ -178,7 +178,7 @@ export default function OrgTeams({ orgId, access, onChanged }) {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className={sectionTitle}>Teams</h2>
-            <p className="mt-1 text-xs font-semibold text-cric-muted">
+            <p className="mt-1 text-sm font-semibold text-cric-muted">
               Teams created here belong to this organization only. {TEAM_NAME_HINT}
             </p>
           </div>
@@ -188,7 +188,7 @@ export default function OrgTeams({ orgId, access, onChanged }) {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search teams"
-                className="w-48 rounded-lg border border-cric-border bg-cric-bg px-3 py-2 text-xs font-semibold text-cric-text focus:outline-none focus:border-cric-accent"
+                className="w-48 rounded-lg border border-cric-border bg-cric-bg px-3 py-2 text-sm font-semibold text-cric-text focus:outline-none focus:border-cric-accent"
               />
               <Button
                 type="button"
@@ -230,7 +230,7 @@ export default function OrgTeams({ orgId, access, onChanged }) {
               <p className="text-sm font-bold text-cric-text">
                 {search.trim() ? "No teams match your search" : "No teams yet"}
               </p>
-              <p className="mt-1 text-xs font-semibold text-cric-muted">
+              <p className="mt-1 text-sm font-semibold text-cric-muted">
                 {canManageTeams
                   ? "Create the first team for this organization above."
                   : "Your roles do not include creating teams."}
@@ -265,21 +265,21 @@ export default function OrgTeams({ orgId, access, onChanged }) {
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div className="min-w-0">
                         <p className="truncate text-sm font-black text-cric-text">{team.name}</p>
-                        <p className="truncate text-[10px] font-bold uppercase tracking-wider text-cric-muted">
+                        <p className="truncate text-sm font-bold uppercase tracking-wider text-cric-muted">
                           {team.shortName ? `${team.shortName} · ` : ""}
                           {teamRoleLabel(team.teamRole)} · {team.category || "Uncategorised"} · {team.ageGroup || "Open"}
                           {team.isActive === false ? " · inactive" : ""}
                         </p>
                         {team.homeGround ? (
-                          <p className="mt-1 text-[10px] font-bold uppercase tracking-wider text-cric-muted">
+                          <p className="mt-1 text-sm font-bold uppercase tracking-wider text-cric-muted">
                             {team.homeGround}
                           </p>
                         ) : null}
-                        <p className="mt-1 text-[10px] font-bold uppercase tracking-wider text-cric-muted">
+                        <p className="mt-1 text-sm font-bold uppercase tracking-wider text-cric-muted">
                           {Array.isArray(team.players) ? team.players.length : 0} player(s) · created{" "}
                           {formatDate(team.createdAt)}
                         </p>
-                        <p className="mt-1 text-[10px] font-black uppercase tracking-wider">
+                        <p className="mt-1 text-sm font-black uppercase tracking-wider">
                           {team.isPublic === false ? (
                             <span className="text-amber-600">Hidden from public</span>
                           ) : (
@@ -290,7 +290,7 @@ export default function OrgTeams({ orgId, access, onChanged }) {
                       <div className="flex flex-wrap items-center gap-2">
                         <Link
                           to={`/teams/${team._id}`}
-                          className="rounded-lg border border-cric-border bg-cric-bg px-3 py-2 text-[10px] font-black uppercase tracking-widest text-cric-muted hover:text-cric-text"
+                          className="rounded-lg border border-cric-border bg-cric-bg px-3 py-2 text-sm font-black uppercase tracking-widest text-cric-muted hover:text-cric-text"
                         >
                           View
                         </Link>

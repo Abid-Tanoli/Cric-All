@@ -125,7 +125,7 @@ const Blogs = () => {
                 <h1 className="text-4xl lg:text-5xl font-black text-[#031d44]">Blog Management</h1>
                 <button
                     onClick={openCreateModal}
-                    className="bg-[#031d44] hover:bg-slate-800 text-white font-black text-xs uppercase tracking-widest rounded-xl px-6 py-3"
+                    className="bg-[#031d44] hover:bg-slate-800 text-white font-black text-sm uppercase tracking-widest rounded-xl px-6 py-3"
                 >
                     Create Blog
                 </button>
@@ -148,11 +148,11 @@ const Blogs = () => {
                             )}
                             <div className="p-4">
                                 <div className="flex items-center gap-2 mb-2">
-                                    <span className="bg-[#031d44] text-white text-xs font-black uppercase tracking-widest px-2 py-1 rounded-lg">
+                                    <span className="bg-[#031d44] text-white text-sm font-black uppercase tracking-widest px-2 py-1 rounded-lg">
                                         {blog.category}
                                     </span>
                                     {blog.isLive && (
-                                        <span className="bg-red-600 text-white text-xs font-bold px-2 py-1 rounded-lg animate-pulse">
+                                        <span className="bg-red-600 text-white text-sm font-bold px-2 py-1 rounded-lg animate-pulse">
                                             LIVE
                                         </span>
                                     )}
@@ -162,7 +162,7 @@ const Blogs = () => {
                                 {blog.tags?.length > 0 && (
                                     <div className="flex flex-wrap gap-1 mb-3">
                                         {blog.tags.map((tag, idx) => (
-                                            <span key={idx} className="bg-slate-100 text-slate-600 text-xs px-2 py-1 rounded-full">
+                                            <span key={idx} className="bg-slate-100 text-slate-600 text-sm px-2 py-1 rounded-full">
                                                 #{tag}
                                             </span>
                                         ))}
@@ -171,13 +171,13 @@ const Blogs = () => {
                                 <div className="flex gap-2">
                                     <button
                                         onClick={() => openEditModal(blog)}
-                                        className="bg-[#031d44] hover:bg-slate-800 text-white font-black text-xs uppercase tracking-widest rounded-xl px-4 py-2 flex-1"
+                                        className="bg-[#031d44] hover:bg-slate-800 text-white font-black text-sm uppercase tracking-widest rounded-xl px-4 py-2 flex-1"
                                     >
                                         Edit
                                     </button>
                                     <button
                                         onClick={() => setShowDeleteConfirm(blog._id)}
-                                        className="bg-red-600 hover:bg-red-700 text-white font-black text-xs uppercase tracking-widest rounded-xl px-4 py-2"
+                                        className="bg-red-600 hover:bg-red-700 text-white font-black text-sm uppercase tracking-widest rounded-xl px-4 py-2"
                                     >
                                         Delete
                                     </button>
@@ -276,14 +276,14 @@ const Blogs = () => {
                             <div className="flex gap-2">
                                 <button
                                     type="submit"
-                                    className="bg-[#031d44] hover:bg-slate-800 text-white font-black text-xs uppercase tracking-widest rounded-xl px-6 py-3 flex-1"
+                                    className="bg-[#031d44] hover:bg-slate-800 text-white font-black text-sm uppercase tracking-widest rounded-xl px-6 py-3 flex-1"
                                 >
                                     {editMode ? 'Update Blog' : 'Create Blog'}
                                 </button>
                                 <button
                                     type="button"
                                     onClick={() => setShowModal(false)}
-                                    className="bg-slate-200 hover:bg-slate-300 text-[#031d44] font-black text-xs uppercase tracking-widest rounded-xl px-6 py-3"
+                                    className="bg-slate-200 hover:bg-slate-300 text-[#031d44] font-black text-sm uppercase tracking-widest rounded-xl px-6 py-3"
                                 >
                                     Cancel
                                 </button>
@@ -304,13 +304,13 @@ const Blogs = () => {
                         <div className="flex gap-3">
                             <button
                                 onClick={() => handleDelete(showDeleteConfirm)}
-                                className="bg-red-600 hover:bg-red-700 text-white font-black text-xs uppercase tracking-widest rounded-xl px-6 py-3 flex-1"
+                                className="bg-red-600 hover:bg-red-700 text-white font-black text-sm uppercase tracking-widest rounded-xl px-6 py-3 flex-1"
                             >
                                 Delete
                             </button>
                             <button
                                 onClick={() => setShowDeleteConfirm(null)}
-                                className="bg-slate-200 hover:bg-slate-300 text-[#031d44] font-black text-xs uppercase tracking-widest rounded-xl px-6 py-3 flex-1"
+                                className="bg-slate-200 hover:bg-slate-300 text-[#031d44] font-black text-sm uppercase tracking-widest rounded-xl px-6 py-3 flex-1"
                             >
                                 Cancel
                             </button>

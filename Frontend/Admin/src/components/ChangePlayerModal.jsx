@@ -108,21 +108,21 @@ const ChangePlayerModal = ({ event, team, currentSquad, onClose, onSuccess }) =>
                 <div className="p-6 space-y-6 overflow-y-auto max-h-[600px]">
                     {/* Change Type */}
                     <div>
-                        <label className="text-xs font-bold text-slate-500 uppercase mb-3 block">Change Type</label>
+                        <label className="text-sm font-bold text-slate-500 uppercase mb-3 block">Change Type</label>
                         <div className="grid grid-cols-2 gap-3">
                             <button
                                 onClick={() => setChangeType('replace')}
                                 className={`p-4 rounded-xl border-2 transition-all text-left ${changeType === 'replace' ? 'border-blue-500 bg-blue-50' : 'border-slate-200 hover:border-slate-300'}`}
                             >
                                 <p className="font-bold text-slate-800"><Icon name="swap" /> Replace Player</p>
-                                <p className="text-xs text-slate-500 mt-1">Swap one player with another</p>
+                                <p className="text-sm text-slate-500 mt-1">Swap one player with another</p>
                             </button>
                             <button
                                 onClick={() => setChangeType('injury')}
                                 className={`p-4 rounded-xl border-2 transition-all text-left ${changeType === 'injury' ? 'border-red-500 bg-red-50' : 'border-slate-200 hover:border-slate-300'}`}
                             >
                                 <p className="font-bold text-slate-800"><Icon name="hospital" /> Injury Report</p>
-                                <p className="text-xs text-slate-500 mt-1">Player injured, may return</p>
+                                <p className="text-sm text-slate-500 mt-1">Player injured, may return</p>
                             </button>
                         </div>
                     </div>
@@ -131,7 +131,7 @@ const ChangePlayerModal = ({ event, team, currentSquad, onClose, onSuccess }) =>
                     {changeType && (
                         <>
                             <div>
-                                <label className="text-xs font-bold text-slate-500 uppercase mb-3 block">
+                                <label className="text-sm font-bold text-slate-500 uppercase mb-3 block">
                                     Player Leaving Squad
                                 </label>
                                 <select
@@ -159,7 +159,7 @@ const ChangePlayerModal = ({ event, team, currentSquad, onClose, onSuccess }) =>
                             {/* Player In (for replace type) */}
                             {changeType === 'replace' && (
                                 <div>
-                                    <label className="text-xs font-bold text-slate-500 uppercase mb-3 block">
+                                    <label className="text-sm font-bold text-slate-500 uppercase mb-3 block">
                                         Replacement Player
                                     </label>
                                     <select
@@ -180,7 +180,7 @@ const ChangePlayerModal = ({ event, team, currentSquad, onClose, onSuccess }) =>
                                         })}
                                     </select>
                                     {availablePlayers.length === 0 && (
-                                        <p className="text-xs text-red-500 mt-2">No available players outside squad</p>
+                                        <p className="text-sm text-red-500 mt-2">No available players outside squad</p>
                                     )}
                                 </div>
                             )}
@@ -188,14 +188,14 @@ const ChangePlayerModal = ({ event, team, currentSquad, onClose, onSuccess }) =>
                             {/* Preview */}
                             {playerOutData && playerOutData.name && (
                                 <div className="bg-red-50 border border-red-200 rounded-xl p-4">
-                                    <p className="text-xs font-bold text-red-600 mb-2">PLAYER LEAVING</p>
+                                    <p className="text-sm font-bold text-red-600 mb-2">PLAYER LEAVING</p>
                                     <div className="flex items-center gap-3">
                                         <div className="w-12 h-12 rounded-full bg-red-200 flex items-center justify-center text-xl font-black text-red-700">
                                             {playerOutData.name.charAt(0)}
                                         </div>
                                         <div>
                                             <p className="font-bold text-slate-800">{playerOutData.name}</p>
-                                            <p className="text-xs text-slate-500">{playerOutData.playingRole || playerOutData.role || 'Player'}</p>
+                                            <p className="text-sm text-slate-500">{playerOutData.playingRole || playerOutData.role || 'Player'}</p>
                                         </div>
                                     </div>
                                 </div>
@@ -203,14 +203,14 @@ const ChangePlayerModal = ({ event, team, currentSquad, onClose, onSuccess }) =>
 
                             {playerInData && playerInData.name && (
                                 <div className="bg-green-50 border border-green-200 rounded-xl p-4">
-                                    <p className="text-xs font-bold text-green-600 mb-2">PLAYER JOINING</p>
+                                    <p className="text-sm font-bold text-green-600 mb-2">PLAYER JOINING</p>
                                     <div className="flex items-center gap-3">
                                         <div className="w-12 h-12 rounded-full bg-green-200 flex items-center justify-center text-xl font-black text-green-700">
                                             {playerInData.name.charAt(0)}
                                         </div>
                                         <div>
                                             <p className="font-bold text-slate-800">{playerInData.name}</p>
-                                            <p className="text-xs text-slate-500">{playerInData.playingRole || playerInData.role || 'Player'}</p>
+                                            <p className="text-sm text-slate-500">{playerInData.playingRole || playerInData.role || 'Player'}</p>
                                         </div>
                                     </div>
                                 </div>
@@ -218,7 +218,7 @@ const ChangePlayerModal = ({ event, team, currentSquad, onClose, onSuccess }) =>
 
                             {/* Reason */}
                             <div>
-                                <label className="text-xs font-bold text-slate-500 uppercase mb-3 block">
+                                <label className="text-sm font-bold text-slate-500 uppercase mb-3 block">
                                     Reason for Change
                                 </label>
                                 <div className="grid grid-cols-2 gap-2 mb-3">
@@ -226,7 +226,7 @@ const ChangePlayerModal = ({ event, team, currentSquad, onClose, onSuccess }) =>
                                         <button
                                             key={r}
                                             onClick={() => setReason(r)}
-                                            className={`py-2 px-3 rounded-lg text-xs font-bold transition-all text-left ${reason === r ? 'bg-orange-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-orange-100'}`}
+                                            className={`py-2 px-3 rounded-lg text-sm font-bold transition-all text-left ${reason === r ? 'bg-orange-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-orange-100'}`}
                                         >
                                             {r === 'Injury' && <Icon name="hospital" className="mr-1" />}
                                             {r === 'Illness' && <Icon name="thermometer" className="mr-1" />}

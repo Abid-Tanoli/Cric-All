@@ -16,7 +16,7 @@ const statusClass = {
 const label = (value) => String(value || "").replace(/_/g, " ");
 const panel = "rounded-2xl border border-cric-border bg-cric-card p-5 shadow-sm";
 const fieldClass = "min-h-11 rounded-lg border border-cric-border bg-cric-bg px-3 py-2 text-sm font-semibold text-cric-text";
-const buttonClass = "min-h-11 rounded-lg border border-cric-border px-4 py-2 text-xs font-black uppercase tracking-widest text-cric-text disabled:opacity-50";
+const buttonClass = "min-h-11 rounded-lg border border-cric-border px-4 py-2 text-sm font-black uppercase tracking-widest text-cric-text disabled:opacity-50";
 
 export default function Issues() {
   const [status, setStatus] = useState("open");
@@ -189,20 +189,20 @@ export default function Issues() {
     <div className="space-y-5">
       <header>
         <h1 className="text-xl font-black uppercase tracking-tight text-cric-text">Issues inbox</h1>
-        <p className="mt-1 text-xs font-semibold text-cric-muted">
+        <p className="mt-1 text-sm font-semibold text-cric-muted">
           Review organization issues and deletion requests.
         </p>
       </header>
 
       <div className={`${panel} flex flex-wrap items-end gap-3`}>
-        <label className="flex flex-col gap-1 text-[10px] font-black uppercase tracking-widest text-cric-muted">
+        <label className="flex flex-col gap-1 text-sm font-black uppercase tracking-widest text-cric-muted">
           Status
           <select value={status} onChange={(event) => setStatus(event.target.value)} className={fieldClass}>
             <option value="">All statuses</option>
             {STATUSES.map((value) => <option key={value} value={value}>{label(value)}</option>)}
           </select>
         </label>
-        <label className="flex flex-col gap-1 text-[10px] font-black uppercase tracking-widest text-cric-muted">
+        <label className="flex flex-col gap-1 text-sm font-black uppercase tracking-widest text-cric-muted">
           Type
           <select value={type} onChange={(event) => setType(event.target.value)} className={fieldClass}>
             <option value="">All types</option>
@@ -210,7 +210,7 @@ export default function Issues() {
             <option value="deletion_request">Deletion request</option>
           </select>
         </label>
-        <label className="flex min-w-56 flex-col gap-1 text-[10px] font-black uppercase tracking-widest text-cric-muted">
+        <label className="flex min-w-56 flex-col gap-1 text-sm font-black uppercase tracking-widest text-cric-muted">
           Organization ID
           <input value={organization} onChange={(event) => setOrganization(event.target.value)} className={fieldClass} />
         </label>
@@ -233,9 +233,9 @@ export default function Issues() {
             >
               <span className="flex flex-wrap items-center justify-between gap-2">
                 <span className="break-words text-sm font-black text-cric-text">{item.subject}</span>
-                <span className={`rounded-full border px-2 py-1 text-[9px] font-black uppercase ${statusClass[item.status] || ""}`}>{label(item.status)}</span>
+                <span className={`rounded-full border px-2 py-1 text-sm font-black uppercase ${statusClass[item.status] || ""}`}>{label(item.status)}</span>
               </span>
-              <span className="mt-1 block text-[10px] font-bold uppercase tracking-wider text-cric-muted">
+              <span className="mt-1 block text-sm font-bold uppercase tracking-wider text-cric-muted">
                 {item.organization?.name || "Organization"} · {label(item.type)}
               </span>
             </button>
@@ -249,33 +249,33 @@ export default function Issues() {
             <div className="space-y-4">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="text-[10px] font-black uppercase tracking-widest text-cric-muted">
+                  <p className="text-sm font-black uppercase tracking-widest text-cric-muted">
                     {detail.organization?.name || "Organization"} · {label(detail.type)}
                   </p>
                   <h2 className="mt-1 break-words text-lg font-black text-cric-text">{detail.subject}</h2>
-                  <p className="mt-1 text-xs font-semibold text-cric-muted">
+                  <p className="mt-1 text-sm font-semibold text-cric-muted">
                     By {detail.reporter?.name || "Unknown"} · {new Date(detail.createdAt).toLocaleString()}
                   </p>
                 </div>
-                <span className={`rounded-full border px-3 py-1 text-[10px] font-black uppercase ${statusClass[detail.status] || ""}`}>{label(detail.status)}</span>
+                <span className={`rounded-full border px-3 py-1 text-sm font-black uppercase ${statusClass[detail.status] || ""}`}>{label(detail.status)}</span>
               </div>
               <p className="whitespace-pre-wrap break-words rounded-xl border border-cric-border bg-cric-bg p-4 text-sm font-semibold text-cric-text">{detail.description}</p>
               {detail.targetType ? (
-                <p className="break-all text-xs font-bold text-cric-muted">Target: {detail.targetType} · {String(detail.targetId || "not linked")}</p>
+                <p className="break-all text-sm font-bold text-cric-muted">Target: {detail.targetType} · {String(detail.targetId || "not linked")}</p>
               ) : null}
 
               <form onSubmit={sendReply} className="space-y-2">
-                <label className="block text-xs font-black text-cric-text">
+                <label className="block text-sm font-black text-cric-text">
                   Admin reply
                   <textarea value={reply} onChange={(event) => setReply(event.target.value)} maxLength={5000} rows={4} className={`${fieldClass} mt-1 w-full`} />
                 </label>
-                <button type="submit" disabled={busy || !reply.trim()} className="min-h-11 rounded-lg bg-cric-accent px-4 py-2 text-xs font-black uppercase tracking-widest text-cric-on-accent disabled:opacity-50">
+                <button type="submit" disabled={busy || !reply.trim()} className="min-h-11 rounded-lg bg-cric-accent px-4 py-2 text-sm font-black uppercase tracking-widest text-cric-on-accent disabled:opacity-50">
                   {busy ? "Saving…" : "Save reply"}
                 </button>
               </form>
 
               <div className="flex flex-wrap items-end gap-2 border-t border-cric-border pt-4">
-                <label className="flex flex-col gap-1 text-[10px] font-black uppercase tracking-widest text-cric-muted">
+                <label className="flex flex-col gap-1 text-sm font-black uppercase tracking-widest text-cric-muted">
                   Change status
                   <select value={nextStatus} onChange={(event) => setNextStatus(event.target.value)} className={fieldClass}>
                     {STATUSES.map((value) => <option key={value} value={value}>{label(value)}</option>)}
@@ -297,13 +297,13 @@ export default function Issues() {
                     type="button"
                     onClick={openConfirmDelete}
                     disabled={busy}
-                    className="min-h-11 rounded-lg bg-red-600 px-4 py-2 text-xs font-black uppercase tracking-widest text-white disabled:opacity-50"
+                    className="min-h-11 rounded-lg bg-red-600 px-4 py-2 text-sm font-black uppercase tracking-widest text-white disabled:opacity-50"
                   >
                     Approve and delete
                   </button>
                 ) : null}
                 {detail.type === "deletion_request" && !DELETABLE_TARGETS.has(detail.targetType) ? (
-                  <p className="basis-full text-xs font-semibold text-cric-muted">
+                  <p className="basis-full text-sm font-semibold text-cric-muted">
                     This target must be handled through its Admin management page.
                   </p>
                 ) : null}
@@ -311,10 +311,10 @@ export default function Issues() {
 
               {detail.statusHistory?.length ? (
                 <div className="border-t border-cric-border pt-3">
-                  <p className="text-[10px] font-black uppercase tracking-widest text-cric-muted">Status history</p>
+                  <p className="text-sm font-black uppercase tracking-widest text-cric-muted">Status history</p>
                   <ul className="mt-2 space-y-1">
                     {detail.statusHistory.map((entry, index) => (
-                      <li key={`${entry.status}-${entry.changedAt}-${index}`} className="text-xs font-semibold text-cric-muted">
+                      <li key={`${entry.status}-${entry.changedAt}-${index}`} className="text-sm font-semibold text-cric-muted">
                         {label(entry.status)} · {new Date(entry.changedAt).toLocaleString()} {entry.note ? `· ${entry.note}` : ""}
                       </li>
                     ))}
@@ -336,12 +336,12 @@ export default function Issues() {
             {namedDeletion ? (
               <div className="mt-4 space-y-3">
                 {impactLoading ? (
-                  <p className="text-xs font-bold text-cric-muted">Loading deletion impact…</p>
+                  <p className="text-sm font-bold text-cric-muted">Loading deletion impact…</p>
                 ) : impact?.impact ? (
                   <>
                     <div className="rounded-xl border border-cric-border bg-cric-bg p-3">
-                      <p className="text-[10px] font-black uppercase tracking-widest text-cric-muted">What will be removed or affected</p>
-                      <ul className="mt-2 grid grid-cols-2 gap-1 text-xs font-semibold text-cric-text">
+                      <p className="text-sm font-black uppercase tracking-widest text-cric-muted">What will be removed or affected</p>
+                      <ul className="mt-2 grid grid-cols-2 gap-1 text-sm font-semibold text-cric-text">
                         <li>Players: {impact.impact.players}</li>
                         <li>Memberships: {impact.impact.memberships}</li>
                         <li>Matches: {impact.impact.matches}</li>
@@ -352,11 +352,11 @@ export default function Issues() {
                       </ul>
                     </div>
                     {hasBlockers ? (
-                      <div role="alert" className="rounded-xl border border-red-300 bg-red-50 p-3 text-xs font-bold text-red-800">
+                      <div role="alert" className="rounded-xl border border-red-300 bg-red-50 p-3 text-sm font-bold text-red-800">
                         Cannot delete: {impact.impact.blockers.join(", ")}. Remove or reassign them before approving.
                       </div>
                     ) : null}
-                    <label className="block text-xs font-black text-cric-text">
+                    <label className="block text-sm font-black text-cric-text">
                       Type “{impact.target.name}” to confirm
                       <input
                         value={confirmName}
@@ -371,7 +371,7 @@ export default function Issues() {
             ) : null}
             <div className="mt-4 flex justify-end gap-2">
               <button type="button" onClick={() => setConfirmDelete(false)} className={buttonClass}>Cancel</button>
-              <button type="button" onClick={approveDelete} disabled={confirmDisabled} className="min-h-11 rounded-lg bg-red-600 px-4 py-2 text-xs font-black uppercase tracking-widest text-white disabled:opacity-50">
+              <button type="button" onClick={approveDelete} disabled={confirmDisabled} className="min-h-11 rounded-lg bg-red-600 px-4 py-2 text-sm font-black uppercase tracking-widest text-white disabled:opacity-50">
                 {busy ? "Deleting…" : "Confirm delete"}
               </button>
             </div>
