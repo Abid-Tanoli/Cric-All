@@ -5,7 +5,13 @@ Research: [01-RESEARCH.md](01-RESEARCH.md) · Brief: [02-BRAND-BRIEF.md](02-BRAN
 
 **Halat (3 Dec 2026):** Marhala 2 (tokens + fonts) ho gaya, branch `feat/brand-tokens`. Us mein emojis ki jagah ek icon set (Lucide, `<Icon name>`) bhi aa gaya, aur ek test naye emojis rokta hai. Purani bekaar docs `chore/docs-cleanup` branch par hata di gayin.
 
-**Marhala 3 mukammal (3 Dec 2026, branch `feat/brand-navbar`, `feat/brand-tokens` ke upar):** 3.1 AppShell, 3.2 phone ke 5 tabs + More sheet (theme switch yahan), 3.3 tablet rail, 3.4 desktop header (links, More menu, account menu), 3.5 live match ho to Matches par laal nuqta (har minute check), 3.6 match page par score header guzar jaye to tabs ke neeche chhoti score patti, 3.7 scoring par navbar nahi, 3.8 Admin sidebar naye rang, Lucide icons aur hisson (headings) ke saath. Saath mein Matches, Teams, Tournaments aur Players ke filters ek patli line (selects + Place + Clear filters) mein; chips ke dher aur filter sidebar khatam. Ek purana bug bhi theek: `html/body/#root` par `overflow-x: hidden` ki wajah se upar ki bar kisi page par chipakti nahi thi; ab `clip`. **Marhala 4 ke liye:** footer ke Legal links 9px; 360px par `p` ko 11-13px karne wala rule Admin mein bhi lagta hai.
+**Marhala 3 mukammal (3 Dec 2026, branch `feat/brand-navbar`, `feat/brand-tokens` ke upar):** 3.1 AppShell, 3.2 phone ke 5 tabs + More sheet (theme switch yahan), 3.3 tablet rail, 3.4 desktop header (links, More menu, account menu), 3.5 live match ho to Matches par laal nuqta (har minute check), 3.6 match page par score header guzar jaye to tabs ke neeche chhoti score patti, 3.7 scoring par navbar nahi, 3.8 Admin sidebar naye rang, Lucide icons aur hisson (headings) ke saath. Saath mein Matches, Teams, Tournaments aur Players ke filters ek patli line (selects + Place + Clear filters) mein; chips ke dher aur filter sidebar khatam. Ek purana bug bhi theek: `html/body/#root` par `overflow-x: hidden` ki wajah se upar ki bar kisi page par chipakti nahi thi; ab `clip`. **Marhala 4 ke liye:** footer ke Legal links 9px; 360px par `p` ko 11-13px karne wala rule Admin mein bhi lagta hai. (Dono Marhala 4 mein theek.)
+
+**Marhala 4 mukammal (4 Dec 2026, branch `feat/brand-responsive`, `feat/brand-navbar` ke upar, commit `bbba4cb`):** 4.1 breakpoints skill mein; 4.2 dono apps ke global font rules (h1-h3/p/td/li aur 360px wale chhote rules) khatam, takreeban 2,500 jagah chhota text 14px (`text-sm`) par; 4.3 Home live card, Matches row, match header aur score summary `@container`; 4.4 `text-score-row` (20-28px), `text-score` (24-32px), `text-score-hero` (32-56px), clamp + cqi; 4.5 Home par live matches 768 se do column; 4.6 `phone-landscape:` variant: leta phone scoring par score aur pad saath saath, runs/extras aur Wicket/Submit upar. Jaanch: 21 User + 6 Admin pages, 360/412/768/1024/1280/1440 par 14px se chhota text 0, sideways scroll 0. Saath mein theek: Admin scoring ki Wicket/Submit patti phir chipakti hai (Admin Layout ka `overflow-x-hidden`), team page ka naam dark mode mein nazar aata hai, Matches par na khele team ka "0/0" nahi.
+
+**Community nav mein (4 Dec 2026, aap ka faisla, isi branch par):** Admin → Community switch ON ho to desktop header mein Teams aur Players ke saath seedha link aur phone/tablet ki More sheet mein sab se upar, chahe ek bhi post na ho. Switch OFF to chhupa. Neeche ke 5 tabs wahi.
+
+**Marhala 6 ke liye notes (Marhala 4 mein dekhe):** scoring ground (CricketGround) ke labels chhote, 6.4 mein naya design; Tournaments aur Community page par abhi bhi pill chips (FilterBar par lana); uppercase/tracking wale labels 14px par bhaari lagte hain; team page hero safed text maan kar chalta hai, halka team rang ho to text ka rang rang se nikalna; Install app button purane style (uppercase) mein; Club page 768 par data na hone ki wajah se nahi dekha.
 
 **Aap ka faisla (3 Dec 2026): jab tak poora design mukammal na ho, koi branch merge nahi hogi.** Har marhala apni branch par banta rahega; aakhir mein sab ek saath review aur merge.
 
@@ -62,7 +68,7 @@ Research: [01-RESEARCH.md](01-RESEARCH.md) · Brief: [02-BRAND-BRIEF.md](02-BRAN
 
 **Mukammal jab:** 360, 412, 768, 1024, 1280, 1440 par screenshots; keyboard se har link; `aria-current` sahi; safe-area (iPhone notch, Android gesture bar) theek; navigation ka koi test fail nahi (BottomNav aur header ke maujooda tests naye structure par).
 
-## Marhala 4: Responsiveness (1-2 PR)
+## Marhala 4: Responsiveness (1-2 PR) ✅
 
 | Task | Kaam |
 |---|---|
