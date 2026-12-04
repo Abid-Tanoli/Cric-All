@@ -106,7 +106,7 @@ export default function EmailCodeForm({ email: initialEmail = '', onVerified, co
 
   return (
     <div className={compact ? '' : 'text-left'} data-testid="email-code-form">
-      <p className="text-sm font-black uppercase tracking-widest text-cric-muted">
+      <p className="text-sm font-black capitalize text-cric-muted">
         Verify your email <span lang="ur" dir="rtl">اپنا ای میل تصدیق کریں</span>
       </p>
       <p className="mt-2 text-sm font-semibold leading-relaxed text-cric-muted">
@@ -127,13 +127,13 @@ export default function EmailCodeForm({ email: initialEmail = '', onVerified, co
           onChange={(event) => setCode(event.target.value.replace(/\D/g, ''))}
           className="w-full rounded-lg border border-cric-border bg-cric-bg px-3 py-3 text-center text-lg font-black tracking-[0.4em] text-cric-text focus:outline-none focus:ring-2 focus:ring-cric-accent/30 focus:border-cric-accent"
         />
-        {error && <p role="alert" className="text-sm font-bold text-red-500">{error}</p>}
-        {message && <p className="text-sm font-bold text-green-600">{message}</p>}
+        {error && <p role="alert" className="text-sm font-bold text-destructive">{error}</p>}
+        {message && <p className="text-sm font-bold text-success">{message}</p>}
         <div className="flex flex-wrap items-center gap-3">
           <button
             type="submit"
             disabled={busy || !/^\d{6}$/.test(code)}
-            className="rounded-lg bg-cric-accent px-6 py-3 text-sm font-black uppercase tracking-widest text-cric-on-accent shadow-sm transition hover:bg-orange-600 disabled:opacity-60"
+            className="rounded-lg bg-cric-accent px-6 py-3 text-sm font-black capitalize text-cric-on-accent shadow-sm transition hover:bg-primary/90 disabled:opacity-60"
           >
             {busy ? 'Verifying...' : 'Verify email'}
           </button>
@@ -141,7 +141,7 @@ export default function EmailCodeForm({ email: initialEmail = '', onVerified, co
             type="button"
             onClick={resend}
             disabled={busy || resendIn > 0 || !email}
-            className="rounded-lg bg-cric-bg px-6 py-3 text-sm font-black uppercase tracking-widest text-cric-muted transition hover:bg-cric-border disabled:opacity-60"
+            className="rounded-lg bg-cric-bg px-6 py-3 text-sm font-black capitalize text-cric-muted transition hover:bg-cric-border disabled:opacity-60"
           >
             {resendIn > 0 ? `Resend in ${resendIn}s` : 'Resend code'}
           </button>
@@ -149,7 +149,7 @@ export default function EmailCodeForm({ email: initialEmail = '', onVerified, co
             type="button"
             onClick={() => setChanging((value) => !value)}
             disabled={busy}
-            className="text-sm font-black uppercase tracking-widest text-cric-accent underline disabled:opacity-60"
+            className="text-sm font-black capitalize text-cric-accent underline disabled:opacity-60"
           >
             Change email
           </button>
@@ -158,7 +158,7 @@ export default function EmailCodeForm({ email: initialEmail = '', onVerified, co
 
       {changing && (
         <form onSubmit={submitNewEmail} className="mt-4 rounded-lg border border-cric-border bg-cric-card p-4">
-          <label htmlFor="new-email" className="block text-sm font-black uppercase tracking-widest text-cric-muted">
+          <label htmlFor="new-email" className="block text-sm font-black capitalize text-cric-muted">
             New email address
           </label>
           <input
@@ -172,7 +172,7 @@ export default function EmailCodeForm({ email: initialEmail = '', onVerified, co
           <button
             type="submit"
             disabled={busy || !newEmail.trim()}
-            className="mt-3 rounded-lg bg-cric-accent px-5 py-2 text-sm font-black uppercase tracking-widest text-cric-on-accent disabled:opacity-60"
+            className="mt-3 rounded-lg bg-cric-accent px-5 py-2 text-sm font-black capitalize text-cric-on-accent disabled:opacity-60"
           >
             Send new code
           </button>

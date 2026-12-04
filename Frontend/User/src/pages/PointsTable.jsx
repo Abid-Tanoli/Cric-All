@@ -14,10 +14,10 @@ const formLetter = (value) => {
 };
 
 const formClass = (letter) => {
-  if (letter === "W") return "bg-green-500";
-  if (letter === "L") return "bg-red-500";
+  if (letter === "W") return "bg-success";
+  if (letter === "L") return "bg-destructive";
   if (letter === "T") return "bg-slate-400";
-  return "bg-amber-500";
+  return "bg-primary";
 };
 
 const normalizeForm = (seriesForm) => {
@@ -84,8 +84,8 @@ export default function PointsTable({ tournamentId, eventId, title = "Standings"
   if (loading) {
     return (
       <div className="flex flex-col items-center justify-center py-12">
-        <div className="mb-4 h-10 w-10 animate-spin rounded-full border-4 border-blue-600 border-t-transparent" />
-        <p className="text-sm font-black uppercase tracking-widest text-cric-muted">Fetching Standings...</p>
+        <div className="mb-4 h-10 w-10 animate-spin rounded-full border-4 border-link border-t-transparent" />
+        <p className="text-sm font-black text-cric-muted">Fetching Standings...</p>
       </div>
     );
   }
@@ -103,20 +103,20 @@ export default function PointsTable({ tournamentId, eventId, title = "Standings"
 
   return (
     <div>
-      <h3 className="mb-4 text-lg font-black uppercase tracking-tight text-cric-accent">{title}</h3>
+      <h3 className="mb-4 text-lg font-black capitalize tracking-tight text-cric-accent">{title}</h3>
       <div className="overflow-hidden overflow-x-auto rounded-2xl border border-cric-border bg-cric-card">
         <table className="w-full min-w-[720px] text-left">
           <thead>
             <tr className="bg-cric-accent text-cric-on-accent">
-              <th className="px-6 py-5 text-sm font-black uppercase tracking-widest">Pos</th>
-              <th className="px-6 py-5 text-sm font-black uppercase tracking-widest">Team</th>
-              <th className="px-4 py-5 text-center text-sm font-black uppercase tracking-widest">M</th>
-              <th className="px-4 py-5 text-center text-sm font-black uppercase tracking-widest text-green-300">W</th>
-              <th className="px-4 py-5 text-center text-sm font-black uppercase tracking-widest text-red-300">L</th>
-              <th className="px-4 py-5 text-center text-sm font-black uppercase tracking-widest">T/NR</th>
-              <th className="px-4 py-5 text-center text-sm font-black uppercase tracking-widest">NRR</th>
-              <th className="px-6 py-5 text-center text-sm font-black uppercase tracking-widest">PTS</th>
-              <th className="px-4 py-5 text-sm font-black uppercase tracking-widest">Form</th>
+              <th className="px-6 py-5 text-sm font-black">Pos</th>
+              <th className="px-6 py-5 text-sm font-black">Team</th>
+              <th className="px-4 py-5 text-center text-sm font-black">M</th>
+              <th className="px-4 py-5 text-center text-sm font-black text-green-300">W</th>
+              <th className="px-4 py-5 text-center text-sm font-black text-red-300">L</th>
+              <th className="px-4 py-5 text-center text-sm font-black">T/NR</th>
+              <th className="px-4 py-5 text-center text-sm font-black">NRR</th>
+              <th className="px-6 py-5 text-center text-sm font-black">PTS</th>
+              <th className="px-4 py-5 text-sm font-black">Form</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-cric-bg">
@@ -140,8 +140,8 @@ export default function PointsTable({ tournamentId, eventId, title = "Standings"
                     </div>
                   </td>
                   <td className="px-4 py-5 text-center font-bold text-cric-muted">{row.matchesPlayed || 0}</td>
-                  <td className="px-4 py-5 text-center font-bold text-green-600">{row.won || 0}</td>
-                  <td className="px-4 py-5 text-center font-bold text-red-600">{row.lost || 0}</td>
+                  <td className="px-4 py-5 text-center font-bold text-success">{row.won || 0}</td>
+                  <td className="px-4 py-5 text-center font-bold text-destructive">{row.lost || 0}</td>
                   <td className="px-4 py-5 text-center font-bold text-cric-muted">
                     {(row.tied || 0) + (row.noResult || 0)}
                   </td>

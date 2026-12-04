@@ -3,14 +3,15 @@ import { usePwaInstall } from '../hooks/usePwaInstall'
 import { promptInstall } from '../pwa/installPrompt'
 
 const BASE_CLASS =
-  'inline-flex items-center justify-center gap-2 rounded-lg font-black uppercase tracking-widest transition-colors min-h-[44px] focus:outline-none focus-visible:ring-2 focus-visible:ring-cric-accent/60'
+  'inline-flex items-center justify-center gap-2 rounded-lg font-semibold transition-colors min-h-[44px] focus:outline-none focus-visible:ring-2 focus-visible:ring-ring'
 
 const VARIANTS = {
-  nav: 'px-4 py-2 text-sm border border-cric-accent/50 text-cric-accent hover:bg-cric-accent hover:text-cric-on-accent dark:border-cric-accent/60',
-  menu: 'mb-3 w-full rounded-xl border border-cric-accent/50 px-4 py-3 text-sm text-cric-accent hover:bg-cric-accent hover:text-cric-on-accent',
-  banner: 'shrink-0 rounded-xl bg-cric-accent px-4 py-3 text-sm text-cric-on-accent hover:bg-orange-600',
+  // Same quiet outline as the theme button beside it in the header.
+  nav: 'px-3 py-2 text-sm border border-border bg-card text-foreground hover:bg-accent',
+  menu: 'mb-3 w-full rounded-xl border border-border bg-card px-4 py-3 text-sm text-foreground hover:bg-accent',
+  banner: 'shrink-0 rounded-xl bg-primary px-4 py-3 text-sm text-primary-foreground hover:bg-primary/90',
   footer:
-    'min-h-[44px] px-0 py-1 text-sm font-bold normal-case tracking-normal text-cric-text hover:text-cric-accent',
+    'min-h-[44px] px-0 py-1 text-sm font-bold text-cric-text hover:text-cric-accent',
 }
 
 function InstallIcon({ className = 'h-4 w-4' }) {
@@ -59,7 +60,7 @@ function IosInstallGuide({ onClose }) {
       >
         <h2
           id="cricall-install-title"
-          className="text-sm font-black uppercase tracking-widest text-cric-text"
+          className="text-lg font-bold text-cric-text"
         >
           Install CricAll
         </h2>
@@ -92,7 +93,7 @@ function IosInstallGuide({ onClose }) {
           ref={closeRef}
           type="button"
           onClick={onClose}
-          className="mt-5 min-h-[44px] w-full rounded-xl bg-cric-accent px-4 py-3 text-sm font-black uppercase tracking-widest text-cric-on-accent transition-colors hover:bg-orange-600"
+          className="mt-5 min-h-[44px] w-full rounded-xl bg-primary px-4 py-3 text-base font-bold text-primary-foreground transition-colors hover:bg-primary/90"
         >
           Got it
         </button>

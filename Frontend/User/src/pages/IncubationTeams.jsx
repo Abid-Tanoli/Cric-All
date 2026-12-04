@@ -26,16 +26,16 @@ export default function IncubationTeams() {
   };
 
   return (
-    <div className="min-h-screen bg-cric-bg dark:bg-slate-900 text-cric-text dark:text-white font-sans">
+    <div className="min-h-screen bg-cric-bg text-cric-text font-sans">
       {/* Hero */}
-      <div className="bg-gradient-to-r from-purple-600 to-purple-800 text-white py-12 relative overflow-hidden">
+      <div className="bg-link text-link-foreground py-12 relative overflow-hidden">
         <div className="absolute top-0 right-0 w-96 h-96 bg-white/10 rounded-full -mr-48 -mt-48 blur-3xl" />
         <div className="max-w-7xl mx-auto px-4 relative">
           <div className="flex items-center gap-4 mb-2">
             <Link to="/teams" className="text-purple-200 hover:text-white text-sm font-bold">← Back to Categories</Link>
           </div>
-          <h1 className="text-4xl font-black uppercase tracking-tighter italic"><Icon name="rocket" /> Incubation Teams</h1>
-          <p className="text-purple-200/60 font-black uppercase tracking-widest text-sm mt-2">Internal training and development teams</p>
+          <h1 className="text-4xl font-black capitalize tracking-tighter italic"><Icon name="rocket" /> Incubation Teams</h1>
+          <p className="text-purple-200/60 font-black text-sm mt-2">Internal training and development teams</p>
         </div>
       </div>
 
@@ -47,24 +47,24 @@ export default function IncubationTeams() {
         ) : error ? (
           <div className="text-center py-20">
             <div className="text-5xl mb-4"><Icon name="warning" /></div>
-            <p className="text-lg font-black text-red-500 mb-2">Failed to load incubation teams</p>
+            <p className="text-lg font-black text-destructive mb-2">Failed to load incubation teams</p>
             <p className="text-cric-muted text-sm mb-4">{error}</p>
-            <button onClick={fetchGroups} className="px-6 py-3 bg-purple-600 text-white rounded-xl font-black text-sm uppercase tracking-widest hover:bg-purple-700 transition-all">
+            <button onClick={fetchGroups} className="px-6 py-3 bg-purple-600 text-white rounded-xl font-black text-sm capitalize hover:bg-purple-700 transition-all">
               Try Again
             </button>
           </div>
         ) : groups.length === 0 ? (
-          <div className="text-center py-20 bg-cric-card dark:bg-slate-800 rounded-2xl border border-cric-border dark:border-slate-700">
+          <div className="text-center py-20 bg-cric-card rounded-2xl border border-cric-border">
             <div className="text-6xl mb-4"><Icon name="rocket" /></div>
-            <h3 className="text-xl font-black text-cric-text dark:text-white uppercase tracking-tighter">No Incubation Groups</h3>
+            <h3 className="text-xl font-black text-cric-text dark:text-white tracking-tighter">No Incubation Groups</h3>
             <p className="text-cric-muted text-sm mt-2">Internal training teams will appear here once added</p>
           </div>
         ) : (
           <div className="space-y-8">
             {groups.map((group) => (
-              <div key={group._id} className="bg-cric-card dark:bg-slate-800 rounded-2xl shadow-lg border border-purple-100 dark:border-purple-900 overflow-hidden">
+              <div key={group._id} className="bg-cric-card rounded-2xl shadow-lg border border-purple-100 dark:border-purple-900 overflow-hidden">
                 {/* Group Header */}
-                <div className="bg-gradient-to-r from-purple-50 to-purple-100 dark:from-purple-900/30 dark:to-purple-800/30 p-6 border-b border-purple-200 dark:border-purple-700">
+                <div className="bg-muted p-6 border-b border-purple-200 dark:border-purple-700">
                   <div className="flex items-center gap-4">
                     <div className="w-16 h-16 bg-purple-600 rounded-xl flex items-center justify-center text-white text-2xl">
                       {group.logo ? (
@@ -74,13 +74,13 @@ export default function IncubationTeams() {
                       )}
                     </div>
                     <div>
-                      <h2 className="text-2xl font-black text-purple-800 dark:text-purple-200 uppercase tracking-tighter">{group.name}</h2>
+                      <h2 className="text-2xl font-black text-purple-800 dark:text-purple-200 capitalize tracking-tighter">{group.name}</h2>
                       {group.parentOrganization && (
                         <p className="text-sm text-purple-600 dark:text-purple-400">{group.parentOrganization}</p>
                       )}
                       <div className="flex gap-2 mt-2">
-                        <span className="text-sm font-black text-purple-600 bg-purple-200 dark:bg-purple-900/50 dark:text-purple-300 px-3 py-0.5 rounded-full uppercase">Incubation Team</span>
-                        <span className="text-sm font-black text-blue-600 bg-blue-200 dark:bg-blue-900/50 dark:text-blue-300 px-3 py-0.5 rounded-full uppercase">Internal / Training</span>
+                        <span className="text-sm font-black text-purple-600 bg-purple-200 dark:bg-purple-900/50 dark:text-purple-300 px-3 py-0.5 rounded-full">Incubation Team</span>
+                        <span className="text-sm font-black text-link bg-link/20 px-3 py-0.5 rounded-full">Internal / Training</span>
                       </div>
                     </div>
                   </div>
@@ -88,14 +88,14 @@ export default function IncubationTeams() {
 
                 {/* Teams Grid */}
                 <div className="p-6">
-                  <h3 className="font-bold text-sm text-cric-muted dark:text-slate-400 mb-4 uppercase tracking-widest">Teams ({group.teams?.length || 0})</h3>
+                  <h3 className="font-bold text-sm text-cric-muted mb-4 capitalize">Teams ({group.teams?.length || 0})</h3>
                   
                   {group.teams?.length > 0 ? (
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                       {group.teams.map((team) => (
                         <div key={team._id} className="group bg-purple-50 dark:bg-purple-900/20 rounded-xl border-2 border-purple-200 dark:border-purple-700 hover:border-purple-400 dark:hover:border-purple-500 transition-all p-4">
                           <div className="flex items-center gap-3 mb-3">
-                            <div className="w-12 h-12 bg-cric-card dark:bg-slate-700 rounded-lg flex items-center justify-center p-2 group-hover:scale-110 transition-transform">
+                            <div className="w-12 h-12 bg-cric-card rounded-lg flex items-center justify-center p-2 group-hover:scale-110 transition-transform">
                               {team.logo ? (
                                 <img src={team.logo} alt={team.name} className="w-full h-full object-contain" />
                               ) : (
@@ -119,7 +119,7 @@ export default function IncubationTeams() {
                             ))}
                           </div>
 
-                          <Link to={`/players?team=${team._id}`} className="block py-2 bg-purple-200 dark:bg-purple-800 group-hover:bg-purple-600 group-hover:text-white text-purple-700 dark:text-purple-300 text-center rounded-lg font-black text-sm uppercase tracking-widest transition-all">
+                          <Link to={`/players?team=${team._id}`} className="block py-2 bg-purple-200 dark:bg-purple-800 group-hover:bg-purple-600 group-hover:text-white text-purple-700 dark:text-purple-300 text-center rounded-lg font-black text-sm capitalize transition-all">
                             View Squad →
                           </Link>
                         </div>
@@ -127,7 +127,7 @@ export default function IncubationTeams() {
                     </div>
                   ) : (
                     <div className="text-center py-12 text-cric-muted">
-                      <p className="font-black uppercase tracking-widest text-sm">No teams in this incubation group yet</p>
+                      <p className="font-black text-sm">No teams in this incubation group yet</p>
                     </div>
                   )}
                 </div>

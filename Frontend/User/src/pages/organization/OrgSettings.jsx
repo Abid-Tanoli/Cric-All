@@ -247,7 +247,7 @@ export default function OrgSettings({ org, access, onSaved }) {
           <OrgTypePicker value={form.orgType} onChange={chooseType} />
           <OrgTypeDetails orgType={form.orgType} value={form.typeDetails} onChange={setDetail} />
           {typeDetailsError ? (
-            <p role="alert" className="mt-1 text-sm font-bold text-red-600">
+            <p role="alert" className="mt-1 text-sm font-bold text-destructive">
               {typeDetailsError}
             </p>
           ) : null}
@@ -366,7 +366,7 @@ export default function OrgSettings({ org, access, onSaved }) {
             ))
           )}
           {socialLinksError ? (
-            <p role="alert" className="mt-1 text-sm font-bold text-red-600">
+            <p role="alert" className="mt-1 text-sm font-bold text-destructive">
               {socialLinksError}
             </p>
           ) : null}
@@ -416,7 +416,7 @@ export default function OrgSettings({ org, access, onSaved }) {
               <h2 className={sectionTitle}>Verification</h2>
               <p className="mt-1 text-sm font-semibold text-cric-muted">
                 Current status:{" "}
-                <span className={`rounded-full border px-2 py-0.5 text-sm font-black uppercase tracking-widest ${verificationBadge(org?.verificationStatus).className}`}>
+                <span className={`rounded-full border px-2 py-0.5 text-sm font-black capitalize ${verificationBadge(org?.verificationStatus).className}`}>
                   {verificationBadge(org?.verificationStatus).label}
                 </span>
               </p>

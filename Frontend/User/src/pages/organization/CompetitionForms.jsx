@@ -188,7 +188,7 @@ export function TournamentForm({ initial, availableTeams = [], onSave, onCancel 
               setForm((prev) => ({ ...prev, twelfthManEnabled: event.target.checked }))
             }
           />
-          <span className="text-sm font-black uppercase tracking-widest text-cric-muted">
+          <span className="text-sm font-black capitalize text-cric-muted">
             12th Man for this tournament
           </span>
         </label>

@@ -29,7 +29,7 @@ export default function VerifyEmail() {
           <div className="mt-6 space-y-3">
             <Link
               to="/"
-              className="block w-full py-3 border border-cric-border text-cric-muted hover:text-cric-text font-black text-sm uppercase tracking-widest rounded-xl transition-all text-center"
+              className="block w-full py-3 border border-cric-border text-cric-muted hover:text-cric-text font-black text-sm capitalize rounded-xl transition-all text-center"
             >
               Back to site
             </Link>

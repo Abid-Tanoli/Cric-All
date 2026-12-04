@@ -265,32 +265,32 @@ export default function OrgTeams({ orgId, access, onChanged }) {
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div className="min-w-0">
                         <p className="truncate text-sm font-black text-cric-text">{team.name}</p>
-                        <p className="truncate text-sm font-bold uppercase tracking-wider text-cric-muted">
+                        <p className="truncate text-sm font-bold capitalize text-cric-muted">
                           {team.shortName ? `${team.shortName} · ` : ""}
                           {teamRoleLabel(team.teamRole)} · {team.category || "Uncategorised"} · {team.ageGroup || "Open"}
                           {team.isActive === false ? " · inactive" : ""}
                         </p>
                         {team.homeGround ? (
-                          <p className="mt-1 text-sm font-bold uppercase tracking-wider text-cric-muted">
+                          <p className="mt-1 text-sm font-bold capitalize text-cric-muted">
                             {team.homeGround}
                           </p>
                         ) : null}
-                        <p className="mt-1 text-sm font-bold uppercase tracking-wider text-cric-muted">
+                        <p className="mt-1 text-sm font-bold capitalize text-cric-muted">
                           {Array.isArray(team.players) ? team.players.length : 0} player(s) · created{" "}
                           {formatDate(team.createdAt)}
                         </p>
-                        <p className="mt-1 text-sm font-black uppercase tracking-wider">
+                        <p className="mt-1 text-sm font-black capitalize">
                           {team.isPublic === false ? (
-                            <span className="text-amber-600">Hidden from public</span>
+                            <span className="text-warning">Hidden from public</span>
                           ) : (
-                            <span className="text-emerald-600">Public</span>
+                            <span className="text-success">Public</span>
                           )}
                         </p>
                       </div>
                       <div className="flex flex-wrap items-center gap-2">
                         <Link
                           to={`/teams/${team._id}`}
-                          className="rounded-lg border border-cric-border bg-cric-bg px-3 py-2 text-sm font-black uppercase tracking-widest text-cric-muted hover:text-cric-text"
+                          className="rounded-lg border border-cric-border bg-cric-bg px-3 py-2 text-sm font-black capitalize text-cric-muted hover:text-cric-text"
                         >
                           View
                         </Link>

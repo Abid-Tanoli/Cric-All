@@ -20,7 +20,7 @@ function PlayerCell({ row }) {
       <div className="text-sm text-cric-muted">
         {row.team}
         {teams.length > 1 && (
-          <span className="ml-1 font-black uppercase text-cric-accent" title={`Most recent match team; also played for ${others.join(", ")}`}>
+          <span className="ml-1 font-black capitalize text-cric-accent" title={`Most recent match team; also played for ${others.join(", ")}`}>
             (latest)
           </span>
         )}
@@ -32,17 +32,17 @@ function PlayerCell({ row }) {
   );
 }
 
-function Section({ title, icon, color, columns, rows, render, empty }) {
+function Section({ title, icon, columns, rows, render, empty }) {
   return (
     <div className="bg-cric-card rounded-2xl shadow-sm overflow-hidden border border-cric-border">
-      <div className={`p-6 border-b border-cric-border bg-gradient-to-r ${color} text-white`}>
-        <h3 className="text-xl font-black uppercase tracking-tight flex items-center gap-2">
-          <span className="text-2xl"><Icon name={icon} /></span> {title}
+      <div className="p-6 border-b border-cric-border bg-muted text-foreground">
+        <h3 className="text-xl font-black capitalize tracking-tight flex items-center gap-2">
+          <span className="text-2xl text-link"><Icon name={icon} /></span> {title}
         </h3>
       </div>
       <div className="overflow-x-auto">
         <table className="w-full text-sm text-left">
-          <thead className="bg-cric-bg text-cric-muted uppercase text-sm font-bold">
+          <thead className="bg-cric-bg text-cric-muted capitalize text-sm font-bold">
             <tr>
               <th className="px-4 py-3">#</th>
               <th className="px-4 py-3">Player</th>
@@ -53,7 +53,7 @@ function Section({ title, icon, color, columns, rows, render, empty }) {
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-100">
+          <tbody className="divide-y divide-border">
             {(rows || []).map((row, idx) => (
               <tr key={`${row.playerId || row._id || idx}-${idx}`} className="hover:bg-cric-bg transition-colors">
                 <td className="px-4 py-3 font-bold text-cric-muted">{idx + 1}</td>
@@ -98,7 +98,6 @@ export default function StatsTab({ stats = {} }) {
       <Section
         title="Most Runs"
         icon="bat"
-        color="from-blue-600 to-blue-700"
         columns={["Mat", "Inn", "NO", "Runs", "HS", "Avg", "SR", "50s", "100s", "4s", "6s"]}
         rows={stats.topRunScorers}
         empty="No batting stats available yet"
@@ -107,7 +106,7 @@ export default function StatsTab({ stats = {} }) {
             <td className="px-4 py-3 text-center" title="Matches played">{s.matches || 0}</td>
             <td className="px-4 py-3 text-center">{s.innings || 0}</td>
             <td className="px-4 py-3 text-center">{s.notOuts || 0}</td>
-            <td className="px-4 py-3 text-center font-black text-blue-800 bg-cric-card/50">{s.runs || 0}</td>
+            <td className="px-4 py-3 text-center font-black text-link bg-cric-card/50">{s.runs || 0}</td>
             <td className="px-4 py-3 text-center font-bold">{s.highestText ?? s.highest}</td>
             <td className="px-4 py-3 text-center">{s.average ?? "-"}</td>
             <td className="px-4 py-3 text-center">{s.strikeRate ?? "-"}</td>
@@ -122,7 +121,6 @@ export default function StatsTab({ stats = {} }) {
       <Section
         title="Most Wickets"
         icon="ball"
-        color="from-green-600 to-green-700"
         columns={["Mat", "Ov", "Wkts", "BBI", "Avg", "Econ", "4W", "5W", ...(hasDiscipline ? ["Wd", "NB"] : [])]}
         rows={stats.topWicketTakers}
         empty="No bowling stats available yet"
@@ -130,7 +128,7 @@ export default function StatsTab({ stats = {} }) {
           <>
             <td className="px-4 py-3 text-center" title="Matches played">{s.matches || 0}</td>
             <td className="px-4 py-3 text-center">{s.oversText ?? "-"}</td>
-            <td className="px-4 py-3 text-center font-black text-green-800 bg-green-50/50">{s.wickets || 0}</td>
+            <td className="px-4 py-3 text-center font-black text-success bg-success/50">{s.wickets || 0}</td>
             <td className="px-4 py-3 text-center font-bold">{s.bestFigures || "-"}</td>
             <td className="px-4 py-3 text-center">{s.average ?? "-"}</td>
             <td className="px-4 py-3 text-center">{s.economy ?? "-"}</td>
@@ -145,14 +143,13 @@ export default function StatsTab({ stats = {} }) {
       <Section
         title="Fielding & Keeping"
         icon="glove"
-        color="from-orange-600 to-amber-700"
         columns={["Mat", "Catches", "Stumpings", "Run Outs", "Total"]}
         rows={stats.topFielders}
         empty="No fielding stats available yet"
         render={(s) => (
           <>
             <td className="px-4 py-3 text-center">{s.matches || 0}</td>
-            <td className="px-4 py-3 text-center font-black text-orange-800">{s.catches || 0}</td>
+            <td className="px-4 py-3 text-center font-black text-link">{s.catches || 0}</td>
             <td className="px-4 py-3 text-center">{s.stumpings || 0}</td>
             <td className="px-4 py-3 text-center">{s.runOuts || 0}</td>
             <td className="px-4 py-3 text-center font-black">{s.total || 0}</td>
@@ -164,7 +161,6 @@ export default function StatsTab({ stats = {} }) {
         <Section
           title="Highest Scores"
           icon="rocket"
-          color="from-purple-600 to-purple-700"
           columns={["Mat", "Runs", "Balls", "4s", "6s"]}
           rows={(stats.highestScores || []).slice(0, 10)}
           empty="No innings recorded yet"
@@ -181,7 +177,6 @@ export default function StatsTab({ stats = {} }) {
         <Section
           title="Best Bowling"
           icon="target"
-          color="from-teal-600 to-teal-700"
           columns={["Mat", "Figures", "Runs", "Overs"]}
           rows={(stats.bestBowling || []).slice(0, 10)}
           empty="No spells recorded yet"
@@ -197,7 +192,6 @@ export default function StatsTab({ stats = {} }) {
         <Section
           title="Best Strike Rate"
           icon="zap"
-          color="from-indigo-600 to-indigo-700"
           columns={["Mat", "SR", "Runs", "Balls"]}
           rows={stats.bestStrikeRates}
           empty="No qualified batting yet"
@@ -213,7 +207,6 @@ export default function StatsTab({ stats = {} }) {
         <Section
           title="Best Economy"
           icon="snow"
-          color="from-cyan-600 to-cyan-700"
           columns={["Mat", "Econ", "Overs", "Wkts"]}
           rows={stats.bestEconomy}
           empty="No qualified bowling yet"
@@ -230,15 +223,15 @@ export default function StatsTab({ stats = {} }) {
 
       {(stats.teamStats || []).length > 0 && (
         <div className="bg-cric-card rounded-2xl shadow-sm overflow-hidden border border-cric-border">
-          <div className="p-6 border-b border-cric-border bg-gradient-to-r from-slate-700 to-slate-900 text-white">
-            <h3 className="text-xl font-black uppercase tracking-tight flex items-center gap-2">
+          <div className="p-6 border-b border-cric-border bg-night text-white">
+            <h3 className="text-xl font-black capitalize tracking-tight flex items-center gap-2">
               <span className="text-2xl"><Icon name="trophy" /></span> Team Stats
             </h3>
             <p className="text-sm text-white/60 mt-1">Completed matches only</p>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-sm text-left">
-              <thead className="bg-cric-bg text-cric-muted uppercase text-sm font-bold">
+              <thead className="bg-cric-bg text-cric-muted capitalize text-sm font-bold">
                 <tr>
                   <th className="px-4 py-3">Team</th>
                   <th className="px-2 py-3 text-center">M</th>
@@ -253,7 +246,7 @@ export default function StatsTab({ stats = {} }) {
                   <th className="px-3 py-3 text-center">RR</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-border">
                 {stats.teamStats.map((row) => (
                   <tr key={row.teamId} className="hover:bg-cric-bg transition-colors">
                     <td className="px-4 py-3">
@@ -262,9 +255,9 @@ export default function StatsTab({ stats = {} }) {
                       </Link>
                     </td>
                     <td className="px-2 py-3 text-center">{row.played || 0}</td>
-                    <td className="px-2 py-3 text-center text-green-600 font-bold">{row.won || 0}</td>
-                    <td className="px-2 py-3 text-center text-red-600 font-bold">{row.lost || 0}</td>
-                    <td className="px-2 py-3 text-center font-black text-blue-800">{row.runs ?? 0}</td>
+                    <td className="px-2 py-3 text-center text-success font-bold">{row.won || 0}</td>
+                    <td className="px-2 py-3 text-center text-destructive font-bold">{row.lost || 0}</td>
+                    <td className="px-2 py-3 text-center font-black text-link">{row.runs ?? 0}</td>
                     <td className="px-2 py-3 text-center font-bold">{row.wickets ?? 0}</td>
                     <td className="px-2 py-3 text-center">{row.fours || 0}</td>
                     <td className="px-2 py-3 text-center">{row.sixes || 0}</td>

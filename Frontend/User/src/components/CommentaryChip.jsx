@@ -1,7 +1,7 @@
 // One chip look for every commentary surface: over strip, ball rows and the
 // end-of-over card all read the same tone from the shared builder.
 const TONE_CLASS = {
-  wicket: "bg-red-600 text-white",
+  wicket: "bg-destructive text-destructive-foreground",
   boundary: "bg-cric-accent text-cric-on-accent",
   extra: "bg-cric-bg text-cric-text ring-1 ring-cric-border",
   normal: "bg-cric-bg text-cric-text ring-1 ring-cric-border",

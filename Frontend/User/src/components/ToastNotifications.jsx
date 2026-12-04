@@ -20,24 +20,24 @@ const ToastNotifications = ({ events = [] }) => {
   const getToastStyle = (type) => {
     switch (type) {
       case 'wicket':
-        return 'bg-red-600 border-red-400 text-white';
+        return 'bg-destructive border-destructive text-destructive-foreground';
       case 'four':
-        return 'bg-blue-600 border-blue-400 text-white';
+        return 'bg-link border-link text-link-foreground';
       case 'six':
         return 'bg-purple-600 border-purple-400 text-white';
       case '50':
       case '100':
-        return 'bg-amber-500 border-amber-400 text-white';
+        return 'bg-primary border-warning text-primary-foreground';
       case 'over':
-        return 'bg-slate-600 border-slate-400 text-white';
+        return 'bg-slate-600 border-input text-white';
       case 'innings':
         return 'bg-purple-600 border-purple-400 text-white';
       case 'result':
-        return 'bg-green-600 border-green-400 text-white';
+        return 'bg-success border-success text-success-foreground';
       case 'drs':
         return 'bg-teal-600 border-teal-400 text-white';
       default:
-        return 'bg-slate-700 border-slate-500 text-white';
+        return 'bg-night border-input text-night-foreground';
     }
   };
 
@@ -68,7 +68,7 @@ const ToastNotifications = ({ events = [] }) => {
           <div className="flex items-center gap-3">
             <span className="text-lg"><Icon name={getIcon(toast.type)} /></span>
             <div>
-              <p className="font-black text-sm uppercase">{toast.message || toast.type}</p>
+              <p className="font-black text-sm capitalize">{toast.message || toast.type}</p>
               {toast.player && (
                 <p className="text-sm opacity-90">{toast.player}</p>
               )}

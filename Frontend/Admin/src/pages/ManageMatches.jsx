@@ -142,18 +142,18 @@ const ManageMatches = () => {
     const team1 = teams.find((t) => t._id === team1Id);
 
     return (
-        <div className="min-h-screen bg-gradient-to-b from-slate-100 to-slate-50 p-6 lg:p-10">
-            <h1 className="text-4xl lg:text-5xl font-black text-[#031d44] mb-8">Manage Matches</h1>
+        <div className="min-h-screen bg-muted p-6 lg:p-10">
+            <h1 className="text-4xl lg:text-5xl font-black text-foreground mb-8">Manage Matches</h1>
 
             {/* Match Form */}
-            <div className="bg-white rounded-2xl shadow-xl border border-slate-100 p-6 mb-8">
-                <h2 className="text-2xl font-bold text-[#031d44] mb-4">
+            <div className="bg-white rounded-2xl shadow-xl border border-border p-6 mb-8">
+                <h2 className="text-2xl font-bold text-foreground mb-4">
                     {editMode ? 'Edit Match' : 'Create New Match'}
                 </h2>
                 <form onSubmit={handleSubmit(onSubmit)} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                     <select
                         {...register('team1', { required: true })}
-                        className="border border-slate-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#031d44]"
+                        className="border border-border rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-ring"
                     >
                         <option value="">Select Team 1</option>
                         {teams.map((t) => (
@@ -162,7 +162,7 @@ const ManageMatches = () => {
                     </select>
                     <select
                         {...register('team2', { required: true })}
-                        className="border border-slate-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#031d44]"
+                        className="border border-border rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-ring"
                     >
                         <option value="">Select Team 2</option>
                         {teams.map((t) => (
@@ -171,7 +171,7 @@ const ManageMatches = () => {
                     </select>
                     <select
                         {...register('matchType', { required: true })}
-                        className="border border-slate-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#031d44]"
+                        className="border border-border rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-ring"
                     >
                         <option value="">Match Type</option>
                         {matchTypes.map((type) => (
@@ -181,33 +181,33 @@ const ManageMatches = () => {
                     <input
                         {...register('venue', { required: true })}
                         placeholder="Venue"
-                        className="border border-slate-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#031d44]"
+                        className="border border-border rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-ring"
                     />
                     <input
                         {...register('startTime', { required: true })}
                         type="datetime-local"
-                        className="border border-slate-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#031d44]"
+                        className="border border-border rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-ring"
                     />
                     <input
                         {...register('overs')}
                         type="number"
                         placeholder="Overs (optional)"
-                        className="border border-slate-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#031d44]"
+                        className="border border-border rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-ring"
                     />
                     <input
                         {...register('powerplayOvers')}
                         type="number"
                         placeholder="Powerplay Overs"
-                        className="border border-slate-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#031d44]"
+                        className="border border-border rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-ring"
                     />
-                    <label className="flex items-center gap-2 text-sm font-bold text-slate-700 col-span-full">
+                    <label className="flex items-center gap-2 text-sm font-bold text-muted-foreground col-span-full">
                         <input type="checkbox" {...register('useAiCommentary')} />
                         Enable AI commentary (default OFF; applies to everyone scoring this match)
                     </label>
                     <div className="flex gap-2 col-span-full">
                         <button
                             type="submit"
-                            className="bg-[#031d44] hover:bg-slate-800 text-white font-black text-sm uppercase tracking-widest rounded-xl px-6 py-3"
+                            className="bg-night hover:bg-night/90 text-night-foreground font-black text-sm capitalize rounded-xl px-6 py-3"
                         >
                             {editMode ? 'Update Match' : 'Create Match'}
                         </button>
@@ -219,7 +219,7 @@ const ManageMatches = () => {
                                     setEditMode(false);
                                     setCurrentMatch(null);
                                 }}
-                                className="bg-slate-200 hover:bg-slate-300 text-[#031d44] font-black text-sm uppercase tracking-widest rounded-xl px-6 py-3"
+                                className="bg-border hover:bg-slate-300 text-foreground font-black text-sm capitalize rounded-xl px-6 py-3"
                             >
                                 Cancel
                             </button>
@@ -233,20 +233,20 @@ const ManageMatches = () => {
                 {matches.map((match) => (
                     <div
                         key={match._id}
-                        className="bg-white rounded-2xl shadow-xl border border-slate-100 p-6"
+                        className="bg-white rounded-2xl shadow-xl border border-border p-6"
                     >
                         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                             <div className="flex-1">
                                 <div className="flex items-center gap-4 mb-2">
-                                    <span className="bg-[#031d44] text-white text-sm font-black uppercase tracking-widest px-3 py-1 rounded-lg">
+                                    <span className="bg-night text-night-foreground text-sm font-black capitalize px-3 py-1 rounded-lg">
                                         {match.matchType}
                                     </span>
-                                    <span className="text-slate-500 text-sm">{match.venue}</span>
+                                    <span className="text-muted-foreground text-sm">{match.venue}</span>
                                 </div>
-                                <h3 className="text-xl font-bold text-[#031d44]">
+                                <h3 className="text-xl font-bold text-foreground">
                                     {match.team1?.name || 'TBD'} vs {match.team2?.name || 'TBD'}
                                 </h3>
-                                <p className="text-slate-500 text-sm">
+                                <p className="text-muted-foreground text-sm">
                                     {new Date(match.startTime).toLocaleString()}
                                 </p>
                             </div>
@@ -254,7 +254,7 @@ const ManageMatches = () => {
                                 {match.team1 && (
                                     <button
                                         onClick={() => openXIModal(match, match.team1._id)}
-                                        className="bg-blue-600 hover:bg-blue-700 text-white font-black text-sm uppercase tracking-widest rounded-xl px-4 py-2"
+                                        className="bg-link hover:bg-link/90 text-link-foreground font-black text-sm capitalize rounded-xl px-4 py-2"
                                     >
                                         XI: {match.team1.name}
                                     </button>
@@ -262,7 +262,7 @@ const ManageMatches = () => {
                                 {match.team2 && (
                                     <button
                                         onClick={() => openXIModal(match, match.team2._id)}
-                                        className="bg-blue-600 hover:bg-blue-700 text-white font-black text-sm uppercase tracking-widest rounded-xl px-4 py-2"
+                                        className="bg-link hover:bg-link/90 text-link-foreground font-black text-sm capitalize rounded-xl px-4 py-2"
                                     >
                                         XI: {match.team2.name}
                                     </button>
@@ -270,19 +270,19 @@ const ManageMatches = () => {
                                 <button
                                     onClick={() => handleFeature(match)}
                                     title={match.isFeatured ? 'Unfeature match' : 'Feature match'}
-                                    className={`font-black text-sm uppercase tracking-widest rounded-xl px-4 py-2 ${match.isFeatured ? 'bg-amber-500 hover:bg-amber-600 text-white' : 'bg-slate-200 hover:bg-slate-300 text-slate-600'}`}
+                                    className={`font-black text-sm capitalize rounded-xl px-4 py-2 ${match.isFeatured ? 'bg-primary hover:bg-primary/90 text-primary-foreground' : 'bg-border hover:bg-slate-300 text-muted-foreground'}`}
                                 >
                                     {match.isFeatured ? '★ Featured' : '☆ Feature'}
                                 </button>
                                 <button
                                     onClick={() => handleEdit(match)}
-                                    className="bg-[#031d44] hover:bg-slate-800 text-white font-black text-sm uppercase tracking-widest rounded-xl px-4 py-2"
+                                    className="bg-night hover:bg-night/90 text-night-foreground font-black text-sm capitalize rounded-xl px-4 py-2"
                                 >
                                     Edit
                                 </button>
                                 <button
                                     onClick={() => handleDelete(match._id)}
-                                    className="bg-red-600 hover:bg-red-700 text-white font-black text-sm uppercase tracking-widest rounded-xl px-4 py-2"
+                                    className="bg-destructive hover:bg-destructive/90 text-destructive-foreground font-black text-sm capitalize rounded-xl px-4 py-2"
                                 >
                                     Delete
                                 </button>
@@ -296,7 +296,7 @@ const ManageMatches = () => {
             {showXIModal && xiTeam && (
                 <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4">
                     <div className="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-hidden">
-                        <div className="bg-[#031d44] text-white p-4 flex justify-between items-center">
+                        <div className="bg-night text-night-foreground p-4 flex justify-between items-center">
                             <h2 className="text-xl font-bold">Select Playing XI - {xiTeam.name}</h2>
                             <button
                                 onClick={() => setShowXIModal(false)}
@@ -305,15 +305,15 @@ const ManageMatches = () => {
                                 &times;
                             </button>
                         </div>
-                        <div className="p-4 border-b border-slate-200">
+                        <div className="p-4 border-b border-border">
                             <input
                                 type="text"
                                 placeholder="Search players..."
                                 value={xiSearch}
                                 onChange={(e) => setXiSearch(e.target.value)}
-                                className="w-full border border-slate-300 rounded-xl px-4 py-2 focus:outline-none focus:ring-2 focus:ring-[#031d44]"
+                                className="w-full border border-border rounded-xl px-4 py-2 focus:outline-none focus:ring-2 focus:ring-ring"
                             />
-                            <p className="text-sm text-slate-500 mt-2">
+                            <p className="text-sm text-muted-foreground mt-2">
                                 Selected: {selectedXI.length}/11
                             </p>
                         </div>
@@ -325,21 +325,21 @@ const ManageMatches = () => {
                                         key={player._id || player}
                                         onClick={() => toggleXIPlayer(player._id || player)}
                                         className={`flex items-center justify-between p-3 mb-2 rounded-xl cursor-pointer border-2 transition-all ${selectedXI.includes(player._id || player)
-                                                ? 'border-[#031d44] bg-blue-50'
-                                                : 'border-slate-200 hover:border-slate-400'
+                                                ? 'border-foreground bg-link/10'
+                                                : 'border-border hover:border-input'
                                             }`}
                                     >
                                         <div>
-                                            <p className="font-bold text-[#031d44]">{player.name || 'Player'}</p>
-                                            <p className="flex flex-wrap items-center gap-1.5 text-sm text-slate-500">
+                                            <p className="font-bold text-foreground">{player.name || 'Player'}</p>
+                                            <p className="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
                                                 <span>{player.playingRole || player.role || 'Player'}</span>
                                                 <BattingPositionBadge value={player.battingPosition} />
                                             </p>
                                         </div>
                                         <div
                                             className={`w-6 h-6 rounded-full border-2 flex items-center justify-center ${selectedXI.includes(player._id || player)
-                                                    ? 'bg-[#031d44] border-[#031d44]'
-                                                    : 'border-slate-300'
+                                                    ? 'bg-slate-900 border-slate-900'
+                                                    : 'border-border'
                                                 }`}
                                         >
                                             {selectedXI.includes(player._id || player) && (
@@ -349,13 +349,13 @@ const ManageMatches = () => {
                                     </div>
                                 ))}
                         </div>
-                        <div className="p-4 border-t border-slate-200">
+                        <div className="p-4 border-t border-border">
                             <button
                                 onClick={saveXI}
                                 disabled={selectedXI.length !== 11}
-                                className={`w-full font-black text-sm uppercase tracking-widest rounded-xl px-6 py-3 ${selectedXI.length === 11
-                                        ? 'bg-[#031d44] hover:bg-slate-800 text-white'
-                                        : 'bg-slate-300 text-slate-500 cursor-not-allowed'
+                                className={`w-full font-black text-sm capitalize rounded-xl px-6 py-3 ${selectedXI.length === 11
+                                        ? 'bg-night hover:bg-night/90 text-night-foreground'
+                                        : 'bg-border text-muted-foreground cursor-not-allowed'
                                     }`}
                             >
                                 Save Playing XI

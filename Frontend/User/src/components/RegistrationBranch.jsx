@@ -10,7 +10,7 @@ import { Icon } from "@shared/ui/icons";
 export default function RegistrationBranch({ onSelect, selectedKey = "", compact = false }) {
   return (
     <section aria-label="Choose what you are registering" className={compact ? "" : "rounded-2xl border border-cric-border bg-cric-card p-4"}>
-      <p className="text-sm font-black uppercase tracking-widest text-cric-muted">
+      <p className="text-sm font-black capitalize text-cric-muted">
         Choose what you are registering
       </p>
       <p className="mt-1 text-sm font-semibold text-cric-muted" lang="ur" dir="rtl">
@@ -34,7 +34,7 @@ export default function RegistrationBranch({ onSelect, selectedKey = "", compact
             >
               <span className="text-2xl" aria-hidden="true"><Icon name={branch.icon} /></span>
               <span className="min-w-0">
-                <span className="block text-sm font-black uppercase leading-tight tracking-wide">{branch.label}</span>
+                <span className="block text-sm font-black capitalize leading-tight">{branch.label}</span>
                 <span className="mt-1 block text-sm font-bold text-cric-muted" lang="ur" dir="rtl">
                   {branch.labelUr}
                 </span>

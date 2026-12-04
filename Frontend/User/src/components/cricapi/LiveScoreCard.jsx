@@ -5,14 +5,14 @@ export default function LiveScoreCard({ match }) {
   return (
     <Link
       to={`/cricket/match/${match.id}`}
-      className="block rounded-2xl border-2 border-red-500 bg-cric-card p-5 shadow-sm transition hover:shadow-xl"
+      className="block rounded-2xl border-2 border-destructive bg-cric-card p-5 shadow-sm transition hover:shadow-xl"
     >
       <div className="mb-4 flex items-start justify-between gap-3">
         <div>
-          <p className="text-sm font-black uppercase tracking-widest text-cric-muted">{match.matchType || "Match"}</p>
+          <p className="text-sm font-black capitalize text-cric-muted">{match.matchType || "Match"}</p>
           <h3 className="mt-1 text-base font-black text-cric-accent">{match.name}</h3>
         </div>
-        <span className="inline-flex items-center gap-1 rounded-full bg-red-600 px-3 py-1 text-sm font-black uppercase tracking-widest text-white">
+        <span className="inline-flex items-center gap-1 rounded-full bg-destructive px-3 py-1 text-sm font-black capitalize text-destructive-foreground">
           <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-white" />
           Live
         </span>

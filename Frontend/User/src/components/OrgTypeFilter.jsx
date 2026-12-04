@@ -33,7 +33,7 @@ export default function OrgTypeFilter({
   };
 
   return (
-    <label className={`flex flex-col gap-1 text-sm font-black uppercase tracking-widest text-cric-muted ${className}`}>
+    <label className={`flex flex-col gap-1 text-sm font-black capitalize text-cric-muted ${className}`}>
       {label}
       <select
         aria-label={ariaLabel}

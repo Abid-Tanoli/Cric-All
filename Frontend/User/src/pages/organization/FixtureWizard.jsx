@@ -181,7 +181,7 @@ export default function FixtureWizard({ orgId, tournamentId, detail, onSaved, on
               })}
             </ul>
           )}
-          {problem ? <p className="mt-2 text-sm font-semibold text-red-600">{problem}</p> : null}
+          {problem ? <p className="mt-2 text-sm font-semibold text-destructive">{problem}</p> : null}
         </Step>
 
         <Step number={3} title="Rules and schedule" urdu="قواعد اور شیڈول، پہلے سے بہتر انتخاب موجود ہے">
@@ -335,7 +335,7 @@ export default function FixtureWizard({ orgId, tournamentId, detail, onSaved, on
                 </ul>
               ) : null}
               {preview.warnings?.length ? (
-                <p role="alert" className="text-sm font-semibold text-red-600">
+                <p role="alert" className="text-sm font-semibold text-destructive">
                   {preview.warnings.join(" ")}
                 </p>
               ) : null}

@@ -103,11 +103,11 @@ const ImpactPlayerSetup = ({ match, matchId }) => {
         return (
             <div key={teamId} className="rounded-2xl border border-cric-border bg-cric-bg p-4">
                 <div className="flex items-center justify-between gap-2">
-                    <h4 className="text-sm font-black uppercase tracking-widest text-cric-accent">{team.name}</h4>
+                    <h4 className="text-sm font-black capitalize text-cric-accent">{team.name}</h4>
                     <span
-                        className={`rounded-full px-3 py-1 text-sm font-black uppercase tracking-widest ${
+                        className={`rounded-full px-3 py-1 text-sm font-black capitalize ${
                             impactEntry
-                                ? 'bg-green-100 text-green-700'
+                                ? 'bg-success/5 text-success'
                                 : 'bg-cric-muted/15 text-cric-muted'
                         }`}
                     >
@@ -129,7 +129,7 @@ const ImpactPlayerSetup = ({ match, matchId }) => {
                         ) : (
                             <>
                                 <label className="block">
-                                    <span className="text-sm font-black uppercase tracking-widest text-cric-muted">
+                                    <span className="text-sm font-black capitalize text-cric-muted">
                                         12th Man
                                     </span>
                                     <select
@@ -158,7 +158,7 @@ const ImpactPlayerSetup = ({ match, matchId }) => {
                                     <button
                                         onClick={() => nominate(teamId)}
                                         disabled={busy}
-                                        className="w-full rounded-xl border border-cric-border px-3 py-2 text-sm font-black uppercase tracking-widest text-cric-text hover:bg-cric-card disabled:opacity-50"
+                                        className="w-full rounded-xl border border-cric-border px-3 py-2 text-sm font-black capitalize text-cric-text hover:bg-cric-card disabled:opacity-50"
                                     >
                                         Nominate 12th Man
                                     </button>
@@ -166,7 +166,7 @@ const ImpactPlayerSetup = ({ match, matchId }) => {
 
                                 {existingTwelfthId && (
                                     <label className="block">
-                                        <span className="text-sm font-black uppercase tracking-widest text-cric-muted">
+                                        <span className="text-sm font-black capitalize text-cric-muted">
                                             Replace from Playing XI
                                         </span>
                                         <select
@@ -191,7 +191,7 @@ const ImpactPlayerSetup = ({ match, matchId }) => {
                                     <button
                                         onClick={() => applySuperSub(teamId)}
                                         disabled={busy}
-                                        className="w-full rounded-xl bg-cric-accent px-3 py-2 text-sm font-black uppercase tracking-widest text-cric-on-accent hover:opacity-90 disabled:opacity-50"
+                                        className="w-full rounded-xl bg-cric-accent px-3 py-2 text-sm font-black capitalize text-cric-on-accent hover:opacity-90 disabled:opacity-50"
                                     >
                                         Apply 12th Man
                                     </button>
@@ -208,7 +208,7 @@ const ImpactPlayerSetup = ({ match, matchId }) => {
         <div className="mt-6 space-y-3 rounded-2xl border border-cric-border bg-cric-card p-5">
             <div className="flex items-center justify-between gap-2">
                 <div>
-                    <h3 className="text-sm font-black uppercase tracking-widest text-cric-text">
+                    <h3 className="text-sm font-black capitalize text-cric-text">
                         12th Man
                     </h3>
                     <p className="mt-1 text-sm font-bold text-cric-muted">
@@ -218,20 +218,20 @@ const ImpactPlayerSetup = ({ match, matchId }) => {
                 <button
                     onClick={loadMatch}
                     disabled={loading || busy}
-                    className="rounded-xl border border-cric-border px-3 py-2 text-sm font-black uppercase tracking-widest text-cric-muted hover:bg-cric-bg disabled:opacity-50"
+                    className="rounded-xl border border-cric-border px-3 py-2 text-sm font-black capitalize text-cric-muted hover:bg-cric-bg disabled:opacity-50"
                 >
                     Refresh
                 </button>
             </div>
 
             {error && (
-                <p className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm font-bold text-red-600">
+                <p className="rounded-xl border border-destructive/40 bg-destructive/10 p-3 text-sm font-bold text-destructive">
                     {error}
                 </p>
             )}
 
             {loading ? (
-                <p className="py-4 text-center text-sm font-black uppercase tracking-widest text-cric-muted">
+                <p className="py-4 text-center text-sm font-black capitalize text-cric-muted">
                     Loading 12th Man state...
                 </p>
             ) : (

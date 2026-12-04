@@ -30,7 +30,7 @@ export default function CricketNews() {
   const sources = ['all', ...new Set(articles.map(a => a.source))];
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-cric-bg to-cric-card dark:from-slate-900 dark:to-slate-950">
+    <div className="min-h-screen bg-background">
       <div className="max-w-4xl mx-auto px-4 py-8">
         <div className="flex items-center justify-between mb-8">
           <div>
@@ -39,7 +39,7 @@ export default function CricketNews() {
           </div>
           <button
             onClick={fetchNews}
-            className="bg-cric-accent hover:bg-cric-text text-cric-on-accent text-sm font-black uppercase tracking-widest px-5 py-2.5 rounded-xl transition-all"
+            className="bg-cric-accent hover:bg-cric-text text-cric-on-accent text-sm font-black capitalize px-5 py-2.5 rounded-xl transition-all"
           >
             Refresh
           </button>
@@ -50,10 +50,10 @@ export default function CricketNews() {
             <button
               key={source}
               onClick={() => setActiveFilter(source)}
-              className={`px-5 py-2.5 rounded-xl text-sm font-black uppercase tracking-widest whitespace-nowrap transition-all ${
+              className={`px-5 py-2.5 rounded-xl text-sm font-black capitalize whitespace-nowrap transition-all ${
                 activeFilter === source
                   ? 'bg-cric-accent text-cric-on-accent shadow-lg'
-                  : 'bg-cric-card dark:bg-slate-800 text-cric-muted hover:text-cric-accent border border-cric-border dark:border-slate-700'
+                  : 'bg-cric-card text-cric-muted hover:text-cric-accent border border-cric-border'
               }`}
             >
               {source === 'all' ? 'All' : source}
@@ -80,7 +80,7 @@ export default function CricketNews() {
                   href={article.link}
                   target="_blank"
                   rel="noreferrer"
-                  className="block bg-cric-card dark:bg-slate-800 rounded-2xl shadow border border-cric-border dark:border-slate-700 overflow-hidden hover:shadow-xl transition-all group"
+                  className="block bg-cric-card rounded-2xl shadow border border-cric-border overflow-hidden hover:shadow-xl transition-all group"
                 >
                   <div className="flex gap-5 p-6">
                     {article.image && (
@@ -93,7 +93,7 @@ export default function CricketNews() {
                     )}
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-3 mb-2">
-                        <span className="text-sm font-black uppercase tracking-widest text-blue-600 bg-blue-50 dark:bg-blue-900/30 px-3 py-1 rounded-full">
+                        <span className="text-sm font-black capitalize text-link bg-link/10 px-3 py-1 rounded-full">
                           {article.source}
                         </span>
                         {article.pubDate && (
@@ -102,13 +102,13 @@ export default function CricketNews() {
                           </span>
                         )}
                       </div>
-                      <h3 className="text-lg font-bold text-cric-accent dark:text-white group-hover:text-blue-600 transition-colors line-clamp-2">
+                      <h3 className="text-lg font-bold text-cric-accent group-hover:text-link transition-colors line-clamp-2">
                         {article.title}
                       </h3>
                       {article.description && (
                         <p className="text-sm text-cric-muted mt-2 line-clamp-3">{article.description}</p>
                       )}
-                      <span className="text-sm font-bold text-blue-600 mt-3 inline-block group-hover:underline">Read full story</span>
+                      <span className="text-sm font-bold text-link mt-3 inline-block group-hover:underline">Read full story</span>
                     </div>
                   </div>
                 </a>

@@ -30,7 +30,7 @@ export default function PhotosTab({ tournamentId }) {
   const { loading, error, items } = useMediaList(`/tournaments/${tournamentId}/photos`, "items");
 
   if (loading) return <Panel><p className="text-cric-muted font-bold">Loading photos…</p></Panel>;
-  if (error) return <Panel><p className="text-red-600 font-bold">Could not load photos</p><p className="text-sm text-cric-muted mt-1">{error}</p></Panel>;
+  if (error) return <Panel><p className="text-destructive font-bold">Could not load photos</p><p className="text-sm text-cric-muted mt-1">{error}</p></Panel>;
   if (!items.length) return <Panel><p className="text-cric-muted font-bold">No photos yet.</p></Panel>;
 
   return (

@@ -61,7 +61,7 @@ export default function Account() {
       ) : null}
 
       <div className={`${card} mt-6`}>
-        <h2 className="text-sm font-black uppercase tracking-widest">Verification</h2>
+        <h2 className="text-sm font-black">Verification</h2>
         <dl className="mt-4 space-y-3 text-sm font-semibold text-cric-muted">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <dt>
@@ -71,8 +71,8 @@ export default function Account() {
               <span
                 className={
                   emailVerified
-                    ? "rounded-full bg-green-500/15 px-3 py-1 text-sm font-black uppercase tracking-widest text-green-600"
-                    : "rounded-full bg-cric-accent/15 px-3 py-1 text-sm font-black uppercase tracking-widest text-cric-accent"
+                    ? "rounded-full bg-success/15 px-3 py-1 text-sm font-black capitalize text-success"
+                    : "rounded-full bg-cric-accent/15 px-3 py-1 text-sm font-black capitalize text-cric-accent"
                 }
               >
                 {emailVerified ? "Verified" : "Not verified"}
@@ -84,7 +84,7 @@ export default function Account() {
               Phone <span className="text-cric-text">{user.phone || "(none)"}</span>
             </dt>
             <dd>
-              <span className="rounded-full bg-cric-border/50 px-3 py-1 text-sm font-black uppercase tracking-widest text-cric-muted">
+              <span className="rounded-full bg-cric-border/50 px-3 py-1 text-sm font-black capitalize text-cric-muted">
                 Not verified
               </span>
             </dd>
@@ -104,7 +104,7 @@ export default function Account() {
       </div>
 
       <div className={`${card} mt-6`}>
-        <h2 className="text-sm font-black uppercase tracking-widest">Password</h2>
+        <h2 className="text-sm font-black">Password</h2>
         <p className="mt-2 text-sm font-semibold text-cric-muted">
           Change the password you use to sign in. If you signed in with a temporary password, change
           it here so only you know it. Changing it signs out your other devices.
@@ -117,7 +117,7 @@ export default function Account() {
       </div>
 
       <div className={`${card} mt-6`}>
-        <h2 className="text-sm font-black uppercase tracking-widest">Delete this account</h2>
+        <h2 className="text-sm font-black">Delete this account</h2>
         <p className="mt-2 text-sm font-semibold text-cric-muted">
           This removes your account for good: your memberships, your pending invitations and your
           handler requests go with it. Player profiles, teams and events you created stay on the
@@ -137,7 +137,7 @@ export default function Account() {
       {confirming ? (
         <div className="fixed inset-0 z-[80] flex items-center justify-center bg-cric-text/70 px-4 backdrop-blur-sm">
           <div className="w-full max-w-md rounded-2xl border border-cric-border bg-cric-card p-6 shadow-sm">
-            <h2 className="text-sm font-black uppercase tracking-widest">Delete your account?</h2>
+            <h2 className="text-sm font-black">Delete your account?</h2>
             <p className="mt-2 text-sm font-semibold text-cric-muted">
               You will be signed out and will have to register again from scratch. This cannot be
               undone.

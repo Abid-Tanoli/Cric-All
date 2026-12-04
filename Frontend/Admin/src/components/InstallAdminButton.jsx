@@ -29,7 +29,7 @@ export default function InstallAdminButton({ className = '' }) {
       type="button"
       onClick={() => promptInstall()}
       aria-label="Install the CricAll Admin app"
-      className={`mx-3 mb-2 flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-cric-accent/50 px-4 py-2 text-sm font-bold uppercase tracking-wider text-cric-accent transition-colors hover:bg-cric-accent hover:text-cric-on-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-cric-accent/60 ${className}`}
+      className={`mx-3 mb-2 flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-cric-accent/50 px-4 py-2 text-sm font-bold capitalize text-cric-accent transition-colors hover:bg-cric-accent hover:text-cric-on-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-cric-accent/60 ${className}`}
     >
       <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true">
         <path strokeLinecap="round" strokeLinejoin="round" d="M12 3v11m0 0 4-4m-4 4-4-4" />

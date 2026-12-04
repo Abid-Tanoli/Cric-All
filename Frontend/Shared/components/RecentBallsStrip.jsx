@@ -42,10 +42,10 @@ export const ballLabel = (ball) => {
 };
 
 export const ballClass = (ball) => {
-  if (ball?.wicketCancelled) return "bg-orange-500 text-white ring-2 ring-red-500";
-  if (ball?.isWicket) return "bg-red-600 text-white";
+  if (ball?.wicketCancelled) return "bg-primary text-primary-foreground ring-2 ring-destructive";
+  if (ball?.isWicket) return "bg-destructive text-destructive-foreground";
   if (ball?.isWide || ball?.isNoBall || ball?.isLegBye || ball?.isBye) {
-    return "bg-orange-100 text-orange-700 ring-1 ring-orange-200 dark:bg-orange-900/30 dark:text-orange-300 dark:ring-orange-800";
+    return "bg-primary/15 text-link ring-1 ring-warning/40";
   }
   if (ballRuns(ball) === 4) return "bg-cric-accent text-cric-on-accent";
   if (ballRuns(ball) === 6) return "bg-purple-600 text-white";
@@ -105,12 +105,12 @@ export default function RecentBallsStrip({
   return (
     <div className={className || "space-y-3"}>
       {showLegend && (
-        <div className="flex gap-2 text-sm font-black uppercase text-cric-muted">
+        <div className="flex gap-2 text-sm font-black capitalize text-cric-muted">
           <span className="inline-flex items-center gap-1">
             <span className="h-2 w-2 rounded-full bg-cric-accent" /> Boundary
           </span>
           <span className="inline-flex items-center gap-1">
-            <span className="h-2 w-2 rounded-full bg-red-600" /> Wicket
+            <span className="h-2 w-2 rounded-full bg-destructive" /> Wicket
           </span>
         </div>
       )}
@@ -123,7 +123,7 @@ export default function RecentBallsStrip({
                 key={over._id || over.overNumber}
                 className={`flex shrink-0 items-center gap-3 rounded-xl bg-cric-bg p-3 ring-1 ring-cric-border ${overClassName}`}
               >
-                <div className="shrink-0 whitespace-nowrap text-sm font-black uppercase tracking-widest text-cric-muted">
+                <div className="shrink-0 whitespace-nowrap text-sm font-black capitalize text-cric-muted">
                   Over {number(over.overNumber) + 1}: {summary.runs} run{summary.runs === 1 ? "" : "s"}
                   {summary.wickets > 0 ? `, ${summary.wickets} wkt` : ""}
                 </div>

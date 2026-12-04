@@ -178,7 +178,7 @@ export default function ChangePassword() {
                 type="checkbox"
                 checked={showPasswords}
                 onChange={(e) => setShowPasswords(e.target.checked)}
-                className="h-4 w-4 accent-[var(--color-cric-accent,#f97316)]"
+                className="h-4 w-4 accent-[var(--link)]"
               />
               Show passwords
             </label>

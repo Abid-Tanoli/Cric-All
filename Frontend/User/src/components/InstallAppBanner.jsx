@@ -60,7 +60,7 @@ export default function InstallAppBanner({ delayMs = 2500 }) {
     >
       <div className="mx-auto flex max-w-3xl items-center gap-3 pb-1">
         <div className="min-w-0 flex-1">
-          <p className="text-sm font-black uppercase tracking-widest text-cric-text">
+          <p className="text-sm font-black capitalize text-cric-text">
             Install CricAll
           </p>
           <p className="mt-0.5 text-sm leading-snug text-cric-muted">
@@ -71,7 +71,7 @@ export default function InstallAppBanner({ delayMs = 2500 }) {
         <button
           type="button"
           onClick={dismiss}
-          className="min-h-[44px] min-w-[44px] shrink-0 rounded-xl border border-cric-border px-3 text-sm font-black uppercase tracking-widest text-cric-muted transition-colors hover:text-cric-text"
+          className="min-h-[44px] min-w-[44px] shrink-0 rounded-xl border border-cric-border px-3 text-sm font-black capitalize text-cric-muted transition-colors hover:text-cric-text"
         >
           Not now
         </button>

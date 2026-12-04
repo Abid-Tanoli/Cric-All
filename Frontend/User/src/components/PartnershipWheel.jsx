@@ -1,7 +1,7 @@
 import React from 'react';
 
 const PartnershipWheel = ({ partnerships = [], totalScore = 0 }) => {
-  const colors = ['#3b82f6', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#ec4899', '#06b6d4', '#84cc16', '#f97316', '#6366f1'];
+  const colors = ['#3b82f6', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#ec4899', '#06b6d4', '#84cc16', '#eb6834', '#6366f1'];
   
   const segments = partnerships.map((p, idx) => {
     const percentage = totalScore > 0 ? (p.runs / totalScore) * 100 : 0;
@@ -27,8 +27,8 @@ const PartnershipWheel = ({ partnerships = [], totalScore = 0 }) => {
   };
 
   return (
-    <div className="bg-[#0d1b2a] dark:bg-[#020617] rounded-3xl p-6 border border-slate-800/50">
-      <h3 className="text-cric-accent text-sm font-black uppercase tracking-widest mb-4">Partnership Distribution</h3>
+    <div className="bg-slate-900 dark:bg-slate-950 rounded-3xl p-6 border border-slate-800/50">
+      <h3 className="text-cric-accent text-sm font-black mb-4">Partnership Distribution</h3>
       
       <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
         <div className="relative w-full max-w-[12rem] mx-auto sm:mx-0 sm:w-48 sm:h-48 shrink-0 aspect-square">

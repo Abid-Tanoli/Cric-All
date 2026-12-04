@@ -216,13 +216,13 @@ export default function OrgEvents({ orgId, events = [], loading, error, onChange
             <div key={event._id} className={cardSubtle}>
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-black uppercase tracking-wide">{event.name}</p>
+                  <p className="truncate text-sm font-black capitalize">{event.name}</p>
                   <p className="mt-1 text-sm font-semibold text-cric-muted">
                     {event.eventType}
                     {event.format ? ` · ${event.format}` : ""}
                     {event.venue ? ` · ${event.venue}` : ""}
                   </p>
-                  <p className="mt-1 text-sm font-black uppercase tracking-widest text-cric-muted">
+                  <p className="mt-1 text-sm font-black capitalize text-cric-muted">
                     {event.status}
                     {event.startDate ? ` · ${formatDate(event.startDate)}` : ""}
                     {event.totalTeams ? ` · ${event.totalTeams} teams` : ""}

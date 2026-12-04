@@ -75,7 +75,7 @@ export default function InvitationAccept() {
       <div className="min-h-screen bg-cric-bg px-4 py-12 text-cric-text">
         <Card className="gap-0 sm:p-6  mx-auto max-w-lg text-center">
           <p className={eyebrow}>Organization invitation</p>
-          <h1 className="mt-2 text-xl font-black uppercase tracking-tight">Sign in to continue</h1>
+          <h1 className="mt-2 text-xl font-black tracking-tight">Sign in to continue</h1>
           <p className="mt-3 text-sm font-semibold text-cric-muted">
             You need the CricAll account this invitation was sent to. We will bring you straight back
             here afterwards.
@@ -105,7 +105,7 @@ export default function InvitationAccept() {
         ) : invitation ? (
           <>
             <div>
-              <h1 className="text-xl font-black uppercase tracking-tight">
+              <h1 className="text-xl font-black capitalize tracking-tight">
                 Join {invitation.organization?.name || "this organization"}?
               </h1>
               <p className="mt-2 text-sm font-semibold text-cric-muted">

@@ -259,7 +259,7 @@ export default function OrgMatchScoring() {
         <SharedManageScore matchId={matchId} tabId={tab || "live"} />
         <div className="fixed right-3 top-3 z-[10000] flex max-w-sm flex-col gap-2" aria-live="polite">
           {toasts.map((toast) => (
-            <div key={toast.id} role="status" className={`rounded-xl border px-4 py-3 text-sm font-bold shadow-lg ${toast.type === "error" ? "border-red-300 bg-red-50 text-red-800" : "border-cric-border bg-cric-card text-cric-text"}`}>
+            <div key={toast.id} role="status" className={`rounded-xl border px-4 py-3 text-sm font-bold shadow-lg ${toast.type === "error" ? "border-destructive/40 bg-destructive/10 text-destructive" : "border-cric-border bg-cric-card text-cric-text"}`}>
               {toast.message}
             </div>
           ))}

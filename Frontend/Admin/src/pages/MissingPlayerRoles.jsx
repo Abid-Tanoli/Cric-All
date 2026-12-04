@@ -138,7 +138,7 @@ export default function MissingPlayerRoles() {
     <div className="min-h-screen bg-cric-bg p-6 lg:p-10">
       <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-black uppercase tracking-widest text-cric-text">
+          <h1 className="text-3xl font-black capitalize text-cric-text">
             Players missing role
           </h1>
           <p className="mt-2 text-sm text-cric-muted">
@@ -151,7 +151,7 @@ export default function MissingPlayerRoles() {
           <button
             type="button"
             onClick={applyAllSuggestions}
-            className="rounded-xl border border-cric-border px-4 py-3 text-sm font-black uppercase tracking-widest text-cric-text hover:bg-cric-card"
+            className="rounded-xl border border-cric-border px-4 py-3 text-sm font-black capitalize text-cric-text hover:bg-cric-card"
           >
             Apply all suggestions
           </button>
@@ -159,7 +159,7 @@ export default function MissingPlayerRoles() {
             type="button"
             onClick={startBulkSave}
             disabled={busy}
-            className="rounded-xl bg-cric-accent px-4 py-3 text-sm font-black uppercase tracking-widest text-cric-on-accent disabled:opacity-50"
+            className="rounded-xl bg-cric-accent px-4 py-3 text-sm font-black capitalize text-cric-on-accent disabled:opacity-50"
           >
             Set role for selected
           </button>
@@ -167,7 +167,7 @@ export default function MissingPlayerRoles() {
       </div>
 
       {error && (
-        <div role="alert" className="mb-4 rounded-xl border border-red-300 bg-red-50 p-4 text-sm text-red-700">
+        <div role="alert" className="mb-4 rounded-xl border border-destructive/40 bg-destructive/10 p-4 text-sm text-destructive">
           {error}
         </div>
       )}
@@ -201,7 +201,7 @@ export default function MissingPlayerRoles() {
       <div className="overflow-x-auto rounded-2xl border border-cric-border bg-cric-card">
         <table className="min-w-full text-sm">
           <thead>
-            <tr className="text-sm font-black uppercase tracking-widest text-cric-muted">
+            <tr className="text-sm font-black capitalize text-cric-muted">
               <th className="p-3"><span className="sr-only">Select</span></th>
               <th className="p-3 text-left">Player</th>
               <th className="p-3 text-left">Team / Organization</th>
@@ -276,7 +276,7 @@ export default function MissingPlayerRoles() {
         </table>
       </div>
 
-      <div className="mt-4 flex items-center justify-between text-sm font-black uppercase tracking-widest text-cric-muted">
+      <div className="mt-4 flex items-center justify-between text-sm font-black capitalize text-cric-muted">
         <button
           type="button"
           onClick={() => setPage((value) => Math.max(1, value - 1))}

@@ -140,20 +140,20 @@ const Teams = () => {
           <div className="bg-cric-card rounded-xl border border-cric-border flex">
             <button
               onClick={() => setViewMode('grid')}
-              className={`px-4 py-2 font-black text-sm uppercase tracking-wider rounded-l-xl transition-all ${viewMode === 'grid' ? 'bg-cric-accent text-cric-on-accent' : 'text-cric-muted hover:text-cric-text'}`}
+              className={`px-4 py-2 font-black text-sm capitalize rounded-l-xl transition-all ${viewMode === 'grid' ? 'bg-cric-accent text-cric-on-accent' : 'text-cric-muted hover:text-cric-text'}`}
             >
               Grid
             </button>
             <button
               onClick={() => setViewMode('org')}
-              className={`px-4 py-2 font-black text-sm uppercase tracking-wider rounded-r-xl transition-all ${viewMode === 'org' ? 'bg-cric-accent text-cric-on-accent' : 'text-cric-muted hover:text-cric-text'}`}
+              className={`px-4 py-2 font-black text-sm capitalize rounded-r-xl transition-all ${viewMode === 'org' ? 'bg-cric-accent text-cric-on-accent' : 'text-cric-muted hover:text-cric-text'}`}
             >
               Org Tree
             </button>
           </div>
           <button
             onClick={openCreateForm}
-            className="bg-cric-accent hover:bg-[#e55a2b] text-cric-on-accent font-black text-sm uppercase tracking-widest rounded-xl px-6 py-3 transition-all"
+            className="bg-cric-accent hover:bg-primary/90 text-cric-on-accent font-black text-sm capitalize rounded-xl px-6 py-3 transition-all"
           >
             {showForm ? 'Close Form' : '+ Add Team'}
           </button>
@@ -179,15 +179,15 @@ const Teams = () => {
       <div className="grid grid-cols-3 gap-4 mb-6">
         <div className="bg-cric-card rounded-2xl border border-cric-border p-4 text-center">
           <p className="text-3xl font-black text-cric-text">{totalClubs}</p>
-          <p className="text-sm font-black uppercase tracking-widest text-cric-muted mt-1">Clubs</p>
+          <p className="text-sm font-black text-cric-muted mt-1">Clubs</p>
         </div>
         <div className="bg-cric-card rounded-2xl border border-cric-border p-4 text-center">
           <p className="text-3xl font-black text-cric-text">{totalTeams}</p>
-          <p className="text-sm font-black uppercase tracking-widest text-cric-muted mt-1">Teams</p>
+          <p className="text-sm font-black text-cric-muted mt-1">Teams</p>
         </div>
         <div className="bg-cric-card rounded-2xl border border-cric-border p-4 text-center">
           <p className="text-3xl font-black text-cric-text">{totalPlayers}</p>
-          <p className="text-sm font-black uppercase tracking-widest text-cric-muted mt-1">Players</p>
+          <p className="text-sm font-black text-cric-muted mt-1">Players</p>
         </div>
       </div>
 
@@ -198,7 +198,7 @@ const Teams = () => {
             <button
               key={cat.key}
               onClick={() => setFilterCategory(cat.key)}
-              className={`px-4 py-2 rounded-xl font-black text-sm uppercase tracking-wider transition-all ${
+              className={`px-4 py-2 rounded-xl font-black text-sm capitalize transition-all ${
                 filterCategory === cat.key
                   ? 'bg-cric-accent text-cric-on-accent'
                   : 'bg-cric-bg text-cric-muted hover:bg-cric-border'
@@ -309,7 +309,7 @@ const Teams = () => {
                             </Link>
                             <button
                               onClick={() => handleDelete(branch._id)}
-                              className="text-red-600 hover:text-red-800 font-bold"
+                              className="text-destructive hover:text-destructive font-bold"
                             >
                               Delete
                             </button>
@@ -351,7 +351,7 @@ const Teams = () => {
                     >
                       <div
                         className="h-24 flex items-center justify-center relative"
-                        style={{ background: `linear-gradient(135deg, ${team.teamColorPrimary || '#FF6B35'}, ${team.teamColorSecondary || '#e55a2b'})` }}
+                        style={{ background: `linear-gradient(135deg, ${team.teamColorPrimary || 'var(--night)'}, ${team.teamColorSecondary || team.teamColorPrimary || 'var(--night)'})` }}
                       >
                         {team.logo ? (
                           <img src={team.logo} alt={team.name} className="h-16 w-16 object-contain rounded-full bg-white/20 p-1" />
@@ -382,19 +382,19 @@ const Teams = () => {
                         <div className="flex gap-2">
                           <button
                             onClick={() => navigate(`/admin/teams/${team._id}`)}
-                            className="flex-1 bg-cric-accent hover:bg-[#e55a2b] text-cric-on-accent font-black text-sm uppercase tracking-widest rounded-xl py-2 transition-all"
+                            className="flex-1 bg-cric-accent hover:bg-primary/90 text-cric-on-accent font-black text-sm capitalize rounded-xl py-2 transition-all"
                           >
                             View
                           </button>
                           <Link
                             to={`/admin/teams/${team._id}/edit`}
-                            className="flex-1 bg-cric-accent hover:bg-[#e55a2b] text-cric-on-accent font-black text-sm uppercase tracking-widest rounded-xl py-2 text-center block transition-all"
+                            className="flex-1 bg-cric-accent hover:bg-primary/90 text-cric-on-accent font-black text-sm capitalize rounded-xl py-2 text-center block transition-all"
                           >
                             Edit
                           </Link>
                           <button
                             onClick={() => handleDelete(team._id)}
-                            className="flex-1 bg-red-600 hover:bg-red-700 text-white font-black text-sm uppercase tracking-widest rounded-xl py-2 transition-all"
+                            className="flex-1 bg-destructive hover:bg-destructive/90 text-destructive-foreground font-black text-sm capitalize rounded-xl py-2 transition-all"
                           >
                             Delete
                           </button>

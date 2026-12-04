@@ -216,7 +216,7 @@ export default function PostForm({ mode = "create", initial = null, onCreated, o
               type="button"
               onClick={() => setKind(k)}
               aria-pressed={kind === k}
-              className={`min-h-[40px] rounded-lg border px-4 text-sm font-black uppercase tracking-widest transition ${
+              className={`min-h-[40px] rounded-lg border px-4 text-sm font-black capitalize transition ${
                 kind === k
                   ? "border-cric-accent bg-cric-accent text-cric-on-accent"
                   : "border-cric-border bg-cric-bg text-cric-muted hover:text-cric-text"
@@ -240,7 +240,7 @@ export default function PostForm({ mode = "create", initial = null, onCreated, o
           className={input}
           placeholder="A short headline"
         />
-        <p className={`mt-1 text-sm font-semibold ${titleLeft < 0 ? "text-red-600" : "text-cric-muted"}`}>
+        <p className={`mt-1 text-sm font-semibold ${titleLeft < 0 ? "text-destructive" : "text-cric-muted"}`}>
           {titleLeft} characters left
         </p>
       </div>
@@ -257,7 +257,7 @@ export default function PostForm({ mode = "create", initial = null, onCreated, o
           className={input}
           placeholder="Write your story…"
         />
-        <p className={`mt-1 text-sm font-semibold ${bodyLeft < 0 ? "text-red-600" : "text-cric-muted"}`}>
+        <p className={`mt-1 text-sm font-semibold ${bodyLeft < 0 ? "text-destructive" : "text-cric-muted"}`}>
           {bodyLeft} characters left
         </p>
       </div>

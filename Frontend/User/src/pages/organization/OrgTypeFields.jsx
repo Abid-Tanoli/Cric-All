@@ -52,7 +52,7 @@ export function OrgTypeDetails({ orgType, value = {}, onChange, disabled = false
 
   return (
     <div className={cardSubtle}>
-      <p className="text-sm font-black uppercase tracking-widest text-cric-muted">
+      <p className="text-sm font-black capitalize text-cric-muted">
         {ORG_TYPES.find((type) => type.value === orgType)?.label} details
       </p>
       <div className="mt-3 grid gap-4 sm:grid-cols-2">

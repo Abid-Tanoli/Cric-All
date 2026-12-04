@@ -6,10 +6,10 @@ const MatchCardComponent = ({ match }) => {
   
   return (
     <Link to={`/match/${match?._id}`}>
-      <div className="border p-4 rounded shadow hover:bg-gray-50 transition-colors">
+      <div className="border p-4 rounded shadow hover:bg-accent transition-colors">
         <h3 className="font-bold">{matchTitle}</h3>
-        <p className="text-sm text-slate-500">Status: {match?.status || 'Unknown'}</p>
-        <p className="text-sm text-slate-500">Overs: {match?.totalOvers || 20}</p>
+        <p className="text-sm text-muted-foreground">Status: {match?.status || 'Unknown'}</p>
+        <p className="text-sm text-muted-foreground">Overs: {match?.totalOvers || 20}</p>
       </div>
     </Link>
   );

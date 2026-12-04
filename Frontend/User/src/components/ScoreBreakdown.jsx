@@ -51,7 +51,7 @@ export default function ScoreBreakdown({ match }) {
       </div>
       <div className="mt-3 sm:mt-4 grid gap-2 sm:gap-3">
         <div className="rounded-lg border border-cric-border bg-cric-bg p-2 sm:p-3">
-          <div className="text-sm sm:text-sm font-black uppercase tracking-widest text-cric-muted">Current Partnership</div>
+          <div className="text-sm sm:text-sm font-black text-cric-muted">Current Partnership</div>
           <div className="mt-0.5 sm:mt-1 text-lg sm:text-xl font-black text-cric-text">
             {number(currentPartnership?.runs)} <span className="text-sm font-bold text-cric-muted">runs</span>
           </div>
@@ -63,14 +63,14 @@ export default function ScoreBreakdown({ match }) {
           <div className="grid gap-2 sm:gap-3 sm:grid-cols-2">
             {currentBatters.map((row) => (
               <div key={idOf(row.player)} className="rounded-lg border border-cric-border bg-cric-card p-2 sm:p-3">
-                <div className="text-sm sm:text-sm font-black uppercase tracking-widest text-cric-muted">{playerName(row.player)}</div>
+                <div className="text-sm sm:text-sm font-black capitalize text-cric-muted">{playerName(row.player)}</div>
                 <MiniWagonWheel shots={row.shots || []} />
               </div>
             ))}
           </div>
         )}
         <div className="rounded-lg border border-cric-border bg-cric-card p-2 sm:p-3">
-          <div className="text-sm sm:text-sm font-black uppercase tracking-widest text-cric-muted">Current Bowler Stats</div>
+          <div className="text-sm sm:text-sm font-black text-cric-muted">Current Bowler Stats</div>
           {currentBowler ? (
             <div className="mt-1.5 sm:mt-2 grid grid-cols-5 gap-1 sm:gap-2 text-center text-sm sm:text-sm">
               <MetricSmall label="O" value={formatBowlerOvers(currentBowler)} />

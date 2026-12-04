@@ -24,7 +24,7 @@ export default function Footer() {
             </p>
           </div>
           <div>
-            <h4 className="text-sm font-black uppercase tracking-[0.2em] text-cric-muted mb-3">Matches</h4>
+            <h4 className="text-sm font-black text-cric-muted mb-3">Matches</h4>
             <ul className="space-y-2">
               <li><Link to="/live" className="text-sm sm:text-sm text-cric-text hover:text-cric-accent transition-colors">Live Scores</Link></li>
               <li><Link to="/series" className="text-sm sm:text-sm text-cric-text hover:text-cric-accent transition-colors">Series</Link></li>
@@ -34,7 +34,7 @@ export default function Footer() {
             </ul>
           </div>
           <div>
-            <h4 className="text-sm font-black uppercase tracking-[0.2em] text-cric-muted mb-3">Teams</h4>
+            <h4 className="text-sm font-black text-cric-muted mb-3">Teams</h4>
             <ul className="space-y-2">
               <li><Link to="/teams" className="text-sm sm:text-sm text-cric-text hover:text-cric-accent transition-colors">All Teams</Link></li>
               {showInternational && (
@@ -44,7 +44,7 @@ export default function Footer() {
             </ul>
           </div>
           <div>
-            <h4 className="text-sm font-black uppercase tracking-[0.2em] text-cric-muted mb-3">More</h4>
+            <h4 className="text-sm font-black text-cric-muted mb-3">More</h4>
             <ul className="space-y-2">
               <li><Link to="/players" className="text-sm sm:text-sm text-cric-text hover:text-cric-accent transition-colors">Players</Link></li>
               <li><Link to="/rankings" className="text-sm sm:text-sm text-cric-text hover:text-cric-accent transition-colors">Rankings</Link></li>

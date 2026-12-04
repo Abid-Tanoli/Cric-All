@@ -28,7 +28,7 @@ export default function ScorecardTable({ scorecard = [] }) {
             <TableTitle title="Batting" />
             <div className="overflow-x-auto">
               <table className="w-full min-w-[640px] text-sm">
-                <thead className="bg-cric-bg text-sm uppercase tracking-widest text-cric-muted">
+                <thead className="bg-cric-bg text-sm capitalize text-cric-muted">
                   <tr>
                     <th className="px-4 py-3 text-left">Batter</th>
                     <th className="px-4 py-3 text-left">How Out</th>
@@ -62,7 +62,7 @@ export default function ScorecardTable({ scorecard = [] }) {
             <TableTitle title="Bowling" />
             <div className="overflow-x-auto">
               <table className="w-full min-w-[620px] text-sm">
-                <thead className="bg-cric-bg text-sm uppercase tracking-widest text-cric-muted">
+                <thead className="bg-cric-bg text-sm capitalize text-cric-muted">
                   <tr>
                     <th className="px-4 py-3 text-left">Bowler</th>
                     <th className="px-2 py-3 text-right">O</th>
@@ -98,5 +98,5 @@ export default function ScorecardTable({ scorecard = [] }) {
 }
 
 function TableTitle({ title }) {
-  return <h4 className="border-t border-cric-border px-4 py-3 text-sm font-black uppercase tracking-widest text-cric-muted">{title}</h4>;
+  return <h4 className="border-t border-cric-border px-4 py-3 text-sm font-black capitalize text-cric-muted">{title}</h4>;
 }

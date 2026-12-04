@@ -11,9 +11,9 @@ const FIXTURE_FORMATS = [
     { value: 'knockout', label: 'Knockout' },
 ];
 
-const inputCls = 'border border-slate-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#031d44] w-full';
-const btnPrimary = 'bg-[#031d44] hover:bg-slate-800 text-white font-black text-sm uppercase tracking-widest rounded-xl px-4 py-2 disabled:opacity-50';
-const btnGhost = 'bg-slate-200 hover:bg-slate-300 text-[#031d44] font-black text-sm uppercase tracking-widest rounded-xl px-4 py-2';
+const inputCls = 'border border-border rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-ring w-full';
+const btnPrimary = 'bg-night hover:bg-night/90 text-night-foreground font-black text-sm capitalize rounded-xl px-4 py-2 disabled:opacity-50';
+const btnGhost = 'bg-border hover:bg-slate-300 text-foreground font-black text-sm capitalize rounded-xl px-4 py-2';
 
 const emptyForm = {
     name: '',
@@ -473,8 +473,8 @@ export default function TournamentManagement() {
 
     const renderFixtures = () => (
         <div className="space-y-6">
-            <div className="bg-slate-50 rounded-xl p-4 border border-slate-200">
-                <h4 className="font-bold text-[#031d44] mb-3">Auto-generate fixtures</h4>
+            <div className="bg-muted rounded-xl p-4 border border-border">
+                <h4 className="font-bold text-foreground mb-3">Auto-generate fixtures</h4>
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-3 mb-3">
                     <select
                         className={inputCls}
@@ -511,15 +511,15 @@ export default function TournamentManagement() {
                     <button className={btnPrimary} onClick={applyFixtures}>Apply</button>
                 </div>
                 {preview && (
-                    <p className="text-sm text-slate-600 mt-3">
+                    <p className="text-sm text-muted-foreground mt-3">
                         {preview.format}: {preview.totalMatches} concrete match(es), {preview.tbdMatches} TBD
                         {preview.warnings?.length ? ` — ${preview.warnings.join(' ')}` : ''}
                     </p>
                 )}
             </div>
 
-            <div className="bg-slate-50 rounded-xl p-4 border border-slate-200">
-                <h4 className="font-bold text-[#031d44] mb-3">Add a fixture manually</h4>
+            <div className="bg-muted rounded-xl p-4 border border-border">
+                <h4 className="font-bold text-foreground mb-3">Add a fixture manually</h4>
                 <div className="grid grid-cols-1 md:grid-cols-5 gap-3 mb-3">
                     <select aria-label="Manual fixture team A" className={inputCls} value={manual.team1} onChange={(e) => setManual({ ...manual, team1: e.target.value })}>
                         <option value="">Team A</option>
@@ -547,14 +547,14 @@ export default function TournamentManagement() {
                     </select>
                     <input className={inputCls} aria-label="Manual fixture stage label" placeholder="Slot label (QF1, SF2, Final)" value={manual.stageLabel} onChange={(e) => setManual({ ...manual, stageLabel: e.target.value })} />
                 </div>
-                <p className="text-sm text-slate-500 mb-3">
+                <p className="text-sm text-muted-foreground mb-3">
                     Leave the date empty for a TBD fixture. A semi-final may only be drawn from quarter-final winners and the final from semi-final winners.
                 </p>
                 <button className={btnPrimary} onClick={createManualFixture} disabled={!manual.team1 || !manual.team2}>Add fixture</button>
             </div>
 
             {fixtures.length === 0 ? (
-                <p className="text-slate-500">No fixtures yet.</p>
+                <p className="text-muted-foreground">No fixtures yet.</p>
             ) : (
                 <div className="space-y-4">
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
@@ -570,22 +570,22 @@ export default function TournamentManagement() {
                     </div>
 
                     {groupedFixtures.length === 0 ? (
-                        <p className="text-slate-500">No fixtures match these filters.</p>
+                        <p className="text-muted-foreground">No fixtures match these filters.</p>
                     ) : groupedFixtures.map((grp) => (
                         <div key={`${grp.group}-${grp.round}`}>
-                            <h5 className="font-black text-sm uppercase tracking-widest text-slate-500 mb-2">
+                            <h5 className="font-black text-sm capitalize text-muted-foreground mb-2">
                                 {grp.group ? `Group ${grp.group} · ` : ''}Round {grp.round}
                             </h5>
                             <div className="space-y-3">
                                 {grp.matches.map((m) => (
-                                    <div key={m._id} className="bg-white rounded-xl p-4 border border-slate-200">
+                                    <div key={m._id} className="bg-white rounded-xl p-4 border border-border">
                                         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
                                             <div>
-                                                <p className="font-bold text-[#031d44]">
+                                                <p className="font-bold text-foreground">
                                                     {teamName(m.teams?.[0])} vs {teamName(m.teams?.[1])}
                                                 </p>
-                                                <p className="text-sm text-slate-500">{fmtDate(m.startAt)} · {m.venue || 'Venue TBD'}</p>
-                                                <span className="inline-block mt-1 text-sm font-bold uppercase tracking-widest text-slate-600">{m.status}</span>
+                                                <p className="text-sm text-muted-foreground">{fmtDate(m.startAt)} · {m.venue || 'Venue TBD'}</p>
+                                                <span className="inline-block mt-1 text-sm font-bold capitalize text-muted-foreground">{m.status}</span>
                                             </div>
                                             <div className="flex flex-wrap gap-2">
                                                 <Link className={btnPrimary} to={`/admin/score/${m._id}`}>Open scoring</Link>
@@ -610,7 +610,7 @@ export default function TournamentManagement() {
             <div className="overflow-x-auto">
                 <table className="w-full text-sm">
                     <thead>
-                        <tr className="bg-[#031d44] text-white">
+                        <tr className="bg-night text-night-foreground">
                             <th className="px-4 py-3 text-left">Pos</th>
                             <th className="px-4 py-3 text-left">Team</th>
                             <th className="px-4 py-3 text-center">M</th>
@@ -623,9 +623,9 @@ export default function TournamentManagement() {
                     </thead>
                     <tbody>
                         {(detail?.pointsTable || []).map((row, idx) => (
-                            <tr key={String(row.team?._id || row.team || idx)} className="border-b border-slate-200 hover:bg-slate-50">
+                            <tr key={String(row.team?._id || row.team || idx)} className="border-b border-border hover:bg-accent">
                                 <td className="px-4 py-3 font-bold">{idx + 1}</td>
-                                <td className="px-4 py-3 font-bold text-[#031d44]">{teamName(row.team)}</td>
+                                <td className="px-4 py-3 font-bold text-foreground">{teamName(row.team)}</td>
                                 <td className="px-4 py-3 text-center">{row.matchesPlayed}</td>
                                 <td className="px-4 py-3 text-center">{row.won}</td>
                                 <td className="px-4 py-3 text-center">{row.lost}</td>
@@ -642,10 +642,10 @@ export default function TournamentManagement() {
 
     const renderGroups = () => (
         <div className="space-y-3">
-            <p className="text-sm text-slate-600">Type a group name (A, B, ...) next to each team, then save.</p>
+            <p className="text-sm text-muted-foreground">Type a group name (A, B, ...) next to each team, then save.</p>
             {tournamentTeams.map((t) => (
                 <div key={t._id} className="flex items-center gap-3">
-                    <span className="flex-1 font-bold text-[#031d44]">{teamName(t)}</span>
+                    <span className="flex-1 font-bold text-foreground">{teamName(t)}</span>
                     <input
                         className={`${inputCls} max-w-[140px]`}
                         placeholder="Group"
@@ -660,11 +660,11 @@ export default function TournamentManagement() {
 
     const renderAwards = () => (
         <div className="space-y-4">
-            <p className="text-sm text-slate-600">
+            <p className="text-sm text-muted-foreground">
                 Set the end-of-tournament honours. Choose &ldquo;Not awarded&rdquo; to clear one.
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <label className="flex flex-col gap-1 text-sm font-bold text-slate-600">
+                <label className="flex flex-col gap-1 text-sm font-bold text-muted-foreground">
                     Champion
                     <select
                         aria-label="Tournament champion"
@@ -676,7 +676,7 @@ export default function TournamentManagement() {
                         {tournamentTeams.map((t) => <option key={t._id} value={t._id}>{teamName(t)}</option>)}
                     </select>
                 </label>
-                <label className="flex flex-col gap-1 text-sm font-bold text-slate-600">
+                <label className="flex flex-col gap-1 text-sm font-bold text-muted-foreground">
                     Runner-up
                     <select
                         aria-label="Tournament runner-up"
@@ -688,7 +688,7 @@ export default function TournamentManagement() {
                         {tournamentTeams.map((t) => <option key={t._id} value={t._id}>{teamName(t)}</option>)}
                     </select>
                 </label>
-                <label className="flex flex-col gap-1 text-sm font-bold text-slate-600">
+                <label className="flex flex-col gap-1 text-sm font-bold text-muted-foreground">
                     Player of the Tournament
                     <select
                         aria-label="Player of the tournament"
@@ -700,7 +700,7 @@ export default function TournamentManagement() {
                         {awardPlayerOptions.map((p) => <option key={p.id} value={p.id}>{p.name} ({p.team})</option>)}
                     </select>
                 </label>
-                <label className="flex flex-col gap-1 text-sm font-bold text-slate-600">
+                <label className="flex flex-col gap-1 text-sm font-bold text-muted-foreground">
                     Best Batsman
                     <select
                         aria-label="Best batsman"
@@ -712,7 +712,7 @@ export default function TournamentManagement() {
                         {awardPlayerOptions.map((p) => <option key={p.id} value={p.id}>{p.name} ({p.team})</option>)}
                     </select>
                 </label>
-                <label className="flex flex-col gap-1 text-sm font-bold text-slate-600">
+                <label className="flex flex-col gap-1 text-sm font-bold text-muted-foreground">
                     Best Bowler
                     <select
                         aria-label="Best bowler"
@@ -726,26 +726,26 @@ export default function TournamentManagement() {
                 </label>
             </div>
             {awardPlayerOptions.length === 0 && (
-                <p className="text-sm text-slate-500">
+                <p className="text-sm text-muted-foreground">
                     No squads have been imported for this tournament, so the player awards will stay empty.
                 </p>
             )}
             <button className={btnPrimary} onClick={saveAwards}>Save awards</button>
 
-            <div className="border-t border-slate-200 pt-5 mt-2 space-y-4">
+            <div className="border-t border-border pt-5 mt-2 space-y-4">
                 <div>
-                    <h3 className="text-sm font-black uppercase tracking-wide text-[#031d44]">Official awards</h3>
-                    <p className="text-sm text-slate-500 mt-1">
+                    <h3 className="text-sm font-black text-foreground">Official awards</h3>
+                    <p className="text-sm text-muted-foreground mt-1">
                         Organiser-confirmed honours. Empty picks are suggested from the tournament stats, but the final choice is
                         yours and is labelled &ldquo;Official&rdquo; on the public page. They never change points or ranking order
                         and stay private until you publish them.
                     </p>
                 </div>
                 <div>
-                    <p className="text-sm font-bold text-slate-600 mb-2">Official Top 3 podium</p>
+                    <p className="text-sm font-bold text-muted-foreground mb-2">Official Top 3 podium</p>
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                         {['1st', '2nd', '3rd'].map((place, index) => (
-                            <div key={place} className="flex flex-col gap-1 text-sm font-bold text-slate-600">
+                            <div key={place} className="flex flex-col gap-1 text-sm font-bold text-muted-foreground">
                                 <label htmlFor={`official-place-${index}`}>{place} place</label>
                                 <div className="flex gap-2">
                                     <select
@@ -761,7 +761,7 @@ export default function TournamentManagement() {
                                     <button
                                         type="button"
                                         aria-label={`Clear official ${place} place`}
-                                        className="px-3 py-2 rounded-lg border border-slate-300 text-sm font-bold text-slate-600 hover:bg-slate-100"
+                                        className="px-3 py-2 rounded-lg border border-border text-sm font-bold text-muted-foreground hover:bg-accent"
                                         onClick={() => setPodiumPlace(index, '')}
                                     >
                                         Clear
@@ -771,7 +771,7 @@ export default function TournamentManagement() {
                         ))}
                     </div>
                     <div className="mt-2 flex flex-wrap items-center gap-3">
-                        <p className="text-sm text-slate-500">
+                        <p className="text-sm text-muted-foreground">
                             The 1st-place pick is the official Player of the Tournament. Leave 2nd and 3rd empty for a one-player podium.
                         </p>
                         <input
@@ -797,8 +797,8 @@ export default function TournamentManagement() {
                             || (field === 'bestFielder' ? awardStats?.topFielders?.[0]?.playerId : null)
                             || (field === 'emergingPlayer' ? awardStats?.playerOfTournament?.rows?.[0]?.playerId : null);
                         return (
-                            <div key={field} className="rounded-lg border border-slate-200 p-3 space-y-2">
-                                <label htmlFor={`official-${field}`} className="text-sm font-bold text-slate-600">{label}</label>
+                            <div key={field} className="rounded-lg border border-border p-3 space-y-2">
+                                <label htmlFor={`official-${field}`} className="text-sm font-bold text-muted-foreground">{label}</label>
                                 <div className="flex gap-2">
                                     <select
                                         id={`official-${field}`}
@@ -813,7 +813,7 @@ export default function TournamentManagement() {
                                     <button
                                         type="button"
                                         aria-label={`Clear ${label.toLowerCase()}`}
-                                        className="px-3 py-2 rounded-lg border border-slate-300 text-sm font-bold text-slate-600 hover:bg-slate-100"
+                                        className="px-3 py-2 rounded-lg border border-border text-sm font-bold text-muted-foreground hover:bg-accent"
                                         onClick={() => setOfficialAwardsForm({ ...officialAwardsForm, [field]: '' })}
                                     >
                                         Clear
@@ -830,7 +830,7 @@ export default function TournamentManagement() {
                                 {suggestedId && suggestedId !== officialAwardsForm[field] ? (
                                     <button
                                         type="button"
-                                        className="text-sm font-bold text-blue-700 hover:underline"
+                                        className="text-sm font-bold text-link hover:underline"
                                         aria-label={`Use stats suggestion for ${label}`}
                                         onClick={() => setOfficialAwardsForm({ ...officialAwardsForm, [field]: suggestedId })}
                                     >
@@ -840,7 +840,7 @@ export default function TournamentManagement() {
                             </div>
                         );
                     })}
-                    <label className="flex flex-col gap-1 text-sm font-bold text-slate-600 md:col-span-2">
+                    <label className="flex flex-col gap-1 text-sm font-bold text-muted-foreground md:col-span-2">
                         Note (optional)
                         <textarea
                             aria-label="Official awards note"
@@ -852,8 +852,8 @@ export default function TournamentManagement() {
                         />
                     </label>
                 </div>
-                <div className="rounded-lg border border-slate-200 p-3 space-y-3">
-                    <p className="text-sm font-bold text-slate-600">Custom awards</p>
+                <div className="rounded-lg border border-border p-3 space-y-3">
+                    <p className="text-sm font-bold text-muted-foreground">Custom awards</p>
                     {officialAwardsForm.customAwards.map((award, index) => (
                         <div key={index} className="grid grid-cols-1 md:grid-cols-[1fr_1fr_1fr_auto] gap-2 items-end">
                             <input
@@ -884,7 +884,7 @@ export default function TournamentManagement() {
                             <button
                                 type="button"
                                 aria-label={`Remove custom award ${index + 1}`}
-                                className="px-3 py-2 rounded-lg border border-red-300 text-sm font-bold text-red-600 hover:bg-red-50"
+                                className="px-3 py-2 rounded-lg border border-destructive/40 text-sm font-bold text-destructive hover:bg-destructive/10"
                                 onClick={() => removeCustomAward(index)}
                             >
                                 Remove
@@ -901,7 +901,7 @@ export default function TournamentManagement() {
                         Add custom award
                     </button>
                 </div>
-                <label className="flex items-start gap-2 text-sm text-slate-600">
+                <label className="flex items-start gap-2 text-sm text-muted-foreground">
                     <input
                         type="checkbox"
                         aria-label="Publish official awards"
@@ -920,11 +920,11 @@ export default function TournamentManagement() {
     );
 
     return (
-        <div className="min-h-screen bg-gradient-to-b from-slate-100 to-slate-50 p-6 lg:p-10">
-            <h1 className="text-4xl lg:text-5xl font-black text-[#031d44] mb-8">Tournament Management</h1>
+        <div className="min-h-screen bg-muted p-6 lg:p-10">
+            <h1 className="text-4xl lg:text-5xl font-black text-foreground mb-8">Tournament Management</h1>
 
-            <div className="bg-white rounded-2xl shadow-xl border border-slate-100 p-6 mb-8">
-                <h2 className="text-2xl font-bold text-[#031d44] mb-4">{editId ? 'Edit Tournament' : 'Create New Tournament'}</h2>
+            <div className="bg-white rounded-2xl shadow-xl border border-border p-6 mb-8">
+                <h2 className="text-2xl font-bold text-foreground mb-4">{editId ? 'Edit Tournament' : 'Create New Tournament'}</h2>
                 <form onSubmit={submitForm} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
                     <input className={inputCls} placeholder="Tournament Name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required />
                     <input className={inputCls} placeholder="Short Name" value={form.shortName} onChange={(e) => setForm({ ...form, shortName: e.target.value })} />
@@ -937,7 +937,7 @@ export default function TournamentManagement() {
                     <input type="date" className={inputCls} value={form.startDate} onChange={(e) => setForm({ ...form, startDate: e.target.value })} required />
                     <input type="date" className={inputCls} value={form.endDate} onChange={(e) => setForm({ ...form, endDate: e.target.value })} required />
                     <input className={inputCls} placeholder="Venue" value={form.venue} onChange={(e) => setForm({ ...form, venue: e.target.value })} />
-                    <label className="flex items-center gap-2 text-sm font-bold text-slate-600">
+                    <label className="flex items-center gap-2 text-sm font-bold text-muted-foreground">
                         <input
                             type="checkbox"
                             checked={form.rules?.twelfthManEnabled === true}
@@ -952,7 +952,7 @@ export default function TournamentManagement() {
                         )}
                     </div>
                     <div className="md:col-span-2 lg:col-span-4">
-                        <p className="text-sm font-bold uppercase tracking-widest text-slate-500 mb-2">Teams ({form.teams.length} selected)</p>
+                        <p className="text-sm font-bold capitalize text-muted-foreground mb-2">Teams ({form.teams.length} selected)</p>
                         <div className="flex flex-wrap gap-2 max-h-40 overflow-y-auto">
                             {allTeams.map((t) => {
                                 const active = form.teams.includes(t._id);
@@ -961,7 +961,7 @@ export default function TournamentManagement() {
                                         type="button"
                                         key={t._id}
                                         onClick={() => toggleTeam(t._id)}
-                                        className={`px-3 py-1 rounded-lg text-sm font-bold border ${active ? 'bg-[#031d44] text-white border-[#031d44]' : 'bg-white text-slate-600 border-slate-300'}`}
+                                        className={`px-3 py-1 rounded-lg text-sm font-bold border ${active ? 'bg-night text-night-foreground border-slate-900' : 'bg-white text-muted-foreground border-border'}`}
                                     >
                                         {teamName(t)}
                                     </button>
@@ -972,20 +972,20 @@ export default function TournamentManagement() {
                 </form>
             </div>
 
-            <div className="bg-white rounded-2xl shadow-xl border border-slate-100 p-6 mb-8">
-                <h2 className="text-2xl font-bold text-[#031d44] mb-4">Tournaments</h2>
+            <div className="bg-white rounded-2xl shadow-xl border border-border p-6 mb-8">
+                <h2 className="text-2xl font-bold text-foreground mb-4">Tournaments</h2>
                 {loading ? (
-                    <p className="text-slate-500">Loading...</p>
+                    <p className="text-muted-foreground">Loading...</p>
                 ) : tournaments.length === 0 ? (
-                    <p className="text-slate-500">No tournaments yet.</p>
+                    <p className="text-muted-foreground">No tournaments yet.</p>
                 ) : (
                     <div className="space-y-3">
                         {tournaments.map((t) => (
-                            <div key={t._id} className="flex flex-col md:flex-row md:items-center justify-between gap-3 border border-slate-200 rounded-xl p-4">
+                            <div key={t._id} className="flex flex-col md:flex-row md:items-center justify-between gap-3 border border-border rounded-xl p-4">
                                 <div>
-                                    <p className="font-bold text-[#031d44]">{t.name}</p>
-                                    <p className="text-sm text-slate-500">{t.type} · {t.format} · {t.venue || 'Venue TBD'}</p>
-                                    <p className="text-sm text-slate-400">{fmtDate(t.startDate)} – {fmtDate(t.endDate)}</p>
+                                    <p className="font-bold text-foreground">{t.name}</p>
+                                    <p className="text-sm text-muted-foreground">{t.type} · {t.format} · {t.venue || 'Venue TBD'}</p>
+                                    <p className="text-sm text-muted-foreground">{fmtDate(t.startDate)} – {fmtDate(t.endDate)}</p>
                                 </div>
                                 <div className="flex flex-wrap gap-2">
                                     <button className={btnPrimary} onClick={() => setSelectedId(t._id)}>Manage</button>
@@ -1000,17 +1000,17 @@ export default function TournamentManagement() {
             </div>
 
             {selectedId && detail && (
-                <div className="bg-white rounded-2xl shadow-xl border border-slate-100 p-6">
+                <div className="bg-white rounded-2xl shadow-xl border border-border p-6">
                     <div className="flex items-center justify-between mb-4">
-                        <h2 className="text-2xl font-bold text-[#031d44]">{detail.name}</h2>
+                        <h2 className="text-2xl font-bold text-foreground">{detail.name}</h2>
                         <button className={btnGhost} onClick={() => setSelectedId(null)}>Close</button>
                     </div>
-                    <div className="flex border-b border-slate-200 mb-4">
+                    <div className="flex border-b border-border mb-4">
                         {['fixtures', 'points', 'groups', 'awards'].map((name) => (
                             <button
                                 key={name}
                                 onClick={() => setTab(name)}
-                                className={`px-6 py-3 font-bold text-sm uppercase tracking-wider ${tab === name ? 'bg-[#031d44] text-white' : 'text-slate-600 hover:bg-slate-100'}`}
+                                className={`px-6 py-3 font-bold text-sm capitalize ${tab === name ? 'bg-night text-night-foreground' : 'text-muted-foreground hover:bg-accent'}`}
                             >
                                 {{ fixtures: 'Fixtures', points: 'Points Table', groups: 'Groups', awards: 'Awards' }[name]}
                             </button>

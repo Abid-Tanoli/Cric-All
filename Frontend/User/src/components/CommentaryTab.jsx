@@ -51,12 +51,12 @@ export default function CommentaryTab({
             { key: 'all', label: 'All' },
             { key: 'fours', label: 'Fours', color: 'bg-cric-accent' },
             { key: 'sixes', label: 'Sixes', color: 'bg-purple-600' },
-            { key: 'wickets', label: 'Wickets', color: 'bg-red-600' },
+            { key: 'wickets', label: 'Wickets', color: 'bg-destructive' },
           ].map(f => (
             <button
               key={f.key}
               onClick={() => setFilter(f.key)}
-              className={`px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg text-sm sm:text-sm font-black uppercase tracking-wider transition-all ${
+              className={`px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg text-sm sm:text-sm font-black capitalize transition-all ${
                 filter === f.key
                   ? `${f.color || 'bg-cric-accent'} text-cric-on-accent`
                   : 'text-cric-muted hover:text-cric-text bg-cric-bg'
@@ -68,7 +68,7 @@ export default function CommentaryTab({
         </div>
         <button
           onClick={() => setCompact(c => !c)}
-          className={`px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg text-sm sm:text-sm font-black uppercase tracking-wider transition-all ${
+          className={`px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg text-sm sm:text-sm font-black capitalize transition-all ${
             compact ? 'bg-cric-accent text-cric-on-accent' : 'text-cric-muted hover:text-cric-text bg-cric-bg'
           }`}
         >

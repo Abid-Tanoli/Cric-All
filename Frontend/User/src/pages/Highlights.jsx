@@ -61,7 +61,7 @@ export default function Highlights() {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-cric-bg to-cric-card dark:from-slate-900 dark:to-slate-950">
+    <div className="min-h-screen bg-background">
       <div className="max-w-7xl mx-auto px-4 py-8">
         <h1 className="text-3xl lg:text-4xl font-black text-cric-accent dark:text-white mb-8">
           <Icon name="video" /> Cricket Highlights
@@ -73,11 +73,11 @@ export default function Highlights() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search highlights... (e.g., Pakistan vs Australia)"
-            className="flex-1 bg-cric-card dark:bg-slate-800 border border-cric-border dark:border-slate-700 rounded-xl px-5 py-3 text-sm font-bold text-cric-accent dark:text-white placeholder:text-cric-muted focus:outline-none focus:ring-2 focus:ring-cric-accent"
+            className="flex-1 bg-cric-card border border-cric-border rounded-xl px-5 py-3 text-sm font-bold text-cric-accent placeholder:text-cric-muted focus:outline-none focus:ring-2 focus:ring-cric-accent"
           />
           <button
             type="submit"
-            className="bg-cric-accent hover:bg-cric-text text-cric-on-accent text-sm font-black uppercase tracking-widest px-6 py-3 rounded-xl transition-all"
+            className="bg-cric-accent hover:bg-cric-text text-cric-on-accent text-sm font-black capitalize px-6 py-3 rounded-xl transition-all"
           >
             Search
           </button>
@@ -88,10 +88,10 @@ export default function Highlights() {
             <button
               key={f.id}
               onClick={() => setActiveFilter(f.id)}
-              className={`px-5 py-2.5 rounded-xl text-sm font-black uppercase tracking-widest whitespace-nowrap transition-all ${
+              className={`px-5 py-2.5 rounded-xl text-sm font-black capitalize whitespace-nowrap transition-all ${
                 activeFilter === f.id
                   ? 'bg-cric-accent text-cric-on-accent shadow-lg'
-                  : 'bg-cric-card dark:bg-slate-800 text-cric-muted hover:text-cric-accent border border-cric-border dark:border-slate-700'
+                  : 'bg-cric-card text-cric-muted hover:text-cric-accent border border-cric-border'
               }`}
             >
               {f.label}
@@ -119,7 +119,7 @@ export default function Highlights() {
                   href={video.watchUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="bg-cric-card dark:bg-slate-800 rounded-2xl shadow border border-cric-border dark:border-slate-700 overflow-hidden hover:shadow-xl transition-all group"
+                  className="bg-cric-card rounded-2xl shadow border border-cric-border overflow-hidden hover:shadow-xl transition-all group"
                 >
                   <div className="relative">
                     <img src={video.thumbnail} alt={video.title} className="w-full h-48 object-cover" />

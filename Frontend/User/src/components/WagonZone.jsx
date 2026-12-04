@@ -9,7 +9,7 @@ const ZONES = [
   { id: 'straight', label: 'Straight', angle: 0, color: '#ec4899' },
   { id: 'long-on', label: 'Long On', angle: -15, color: '#f43f5e' },
   { id: 'mid-wicket', label: 'Mid Wkt', angle: -25, color: '#ef4444' },
-  { id: 'square-leg', label: 'Sq Leg', angle: -35, color: '#f97316' },
+  { id: 'square-leg', label: 'Sq Leg', angle: -35, color: '#eb6834' },
   { id: 'fine-leg', label: 'Fine Leg', angle: -50, color: '#eab308' },
 ];
 
@@ -53,7 +53,7 @@ export default function WagonZone({ matchId, match, innings = 0 }) {
     return ZONES.map(z => ({ ...z, ...stats[z.id] }));
   }, [data, filter]);
 
-  if (loading) return <div className="text-center text-gray-400 text-sm py-8">Loading zone data...</div>;
+  if (loading) return <div className="text-center text-muted-foreground text-sm py-8">Loading zone data...</div>;
 
   const maxRuns = Math.max(...zoneStats.map(z => z.runs), 1);
 
@@ -84,9 +84,9 @@ export default function WagonZone({ matchId, match, innings = 0 }) {
                 borderLeft: `3px solid ${zone.color}`,
               }}
             >
-              <div className="text-sm text-gray-400 uppercase tracking-wide">{zone.label}</div>
+              <div className="text-sm text-muted-foreground capitalize">{zone.label}</div>
               <div className="text-lg font-bold text-white">{zone.runs}</div>
-              <div className="flex justify-center gap-2 text-sm text-gray-400">
+              <div className="flex justify-center gap-2 text-sm text-muted-foreground">
                 <span>{zone.balls} balls</span>
                 <span>{zone.boundaries} 4s</span>
               </div>

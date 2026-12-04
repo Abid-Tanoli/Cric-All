@@ -74,7 +74,7 @@ export default function AdminLogin() {
           </div>
 
           {(sessionMessage || error) && (
-            <div className="mb-6 p-4 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-xl text-red-700 dark:text-red-400 text-sm">
+            <div className="mb-6 p-4 bg-destructive/10 border border-destructive/40 rounded-xl text-destructive text-sm">
               {sessionMessage || error}
             </div>
           )}
@@ -97,7 +97,7 @@ export default function AdminLogin() {
                 <div className="absolute inset-0 flex items-center">
                   <div className="w-full border-t border-cric-border" />
                 </div>
-                <div className="relative flex justify-center text-sm uppercase">
+                <div className="relative flex justify-center text-sm capitalize">
                   <span className="bg-cric-card px-4 text-cric-muted font-bold">or continue with email</span>
                 </div>
               </div>
@@ -106,7 +106,7 @@ export default function AdminLogin() {
 
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
             <div>
-              <label className="block text-sm font-bold uppercase text-cric-muted mb-2">
+              <label className="block text-sm font-bold capitalize text-cric-muted mb-2">
                 Email Address
               </label>
               <input
@@ -116,7 +116,7 @@ export default function AdminLogin() {
                 placeholder="admin@cricall.com"
               />
               {errors.email && (
-                <p className="mt-2 text-sm text-red-500 font-bold">{errors.email.message}</p>
+                <p className="mt-2 text-sm text-destructive font-bold">{errors.email.message}</p>
               )}
             </div>
 
@@ -137,7 +137,7 @@ export default function AdminLogin() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3 bg-cric-accent hover:bg-orange-600 disabled:opacity-50 text-cric-on-accent font-black text-sm uppercase tracking-widest rounded-xl transition-all shadow-lg"
+              className="w-full py-3 bg-cric-accent hover:bg-primary/90 disabled:opacity-50 text-cric-on-accent font-black text-sm capitalize rounded-xl transition-all shadow-lg"
             >
               {loading ? "Signing in..." : "Sign In"}
             </button>

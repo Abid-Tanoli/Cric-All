@@ -19,14 +19,14 @@ const STATUS_TABS = [
 ];
 
 const statusStyles = {
-  pending: "bg-amber-100 text-amber-800 border-amber-300",
-  published: "bg-green-100 text-green-800 border-green-300",
-  hidden: "bg-orange-100 text-orange-800 border-orange-300",
-  removed: "bg-red-100 text-red-800 border-red-300",
+  pending: "bg-warning-soft text-warning border-warning/40",
+  published: "bg-success/5 text-success border-success/40",
+  hidden: "bg-primary/15 text-link border-warning/40",
+  removed: "bg-destructive/10 text-destructive border-destructive/40",
 };
 
 const btn =
-  "px-4 py-2 rounded-lg text-sm font-black uppercase tracking-widest transition-all disabled:opacity-50";
+  "px-4 py-2 rounded-lg text-sm font-black capitalize transition-all disabled:opacity-50";
 
 export default function CommunityModeration() {
   const { showToast } = useToast();
@@ -132,14 +132,14 @@ export default function CommunityModeration() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-black uppercase tracking-tight text-cric-text">Community Moderation</h1>
+          <h1 className="text-xl font-black tracking-tight text-cric-text">Community Moderation</h1>
           <p className="mt-1 text-sm font-semibold text-cric-muted">
             Approve new posts, review reported ones, hide or remove content and ban repeat offenders.
           </p>
         </div>
         <button
           onClick={() => navigate("/admin/community/settings")}
-          className="rounded-lg border border-cric-border bg-cric-card px-4 py-2 text-sm font-black uppercase tracking-widest text-cric-muted hover:text-cric-text"
+          className="rounded-lg border border-cric-border bg-cric-card px-4 py-2 text-sm font-black capitalize text-cric-muted hover:text-cric-text"
         >
           Community settings
         </button>
@@ -150,7 +150,7 @@ export default function CommunityModeration() {
           <button
             key={t.value}
             onClick={() => setStatus(t.value)}
-            className={`rounded-lg border px-4 py-2 text-sm font-black uppercase tracking-widest transition-all ${
+            className={`rounded-lg border px-4 py-2 text-sm font-black capitalize transition-all ${
               status === t.value
                 ? "border-cric-accent bg-cric-accent text-cric-on-accent"
                 : "border-cric-border bg-cric-card text-cric-muted hover:text-cric-text"
@@ -162,7 +162,7 @@ export default function CommunityModeration() {
       </div>
 
       {error && (
-        <div className="rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-sm font-bold text-red-700">{error}</div>
+        <div className="rounded-xl border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm font-bold text-destructive">{error}</div>
       )}
 
       {loading && posts.length === 0 ? (
@@ -183,17 +183,17 @@ export default function CommunityModeration() {
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className={`rounded-full border px-2.5 py-0.5 text-sm font-black uppercase tracking-widest ${statusStyles[post.status] || statusStyles.pending}`}>
+                    <span className={`rounded-full border px-2.5 py-0.5 text-sm font-black capitalize ${statusStyles[post.status] || statusStyles.pending}`}>
                       {post.status}
                     </span>
-                    <span className="text-sm font-black uppercase tracking-widest text-cric-muted">{post.kind}</span>
+                    <span className="text-sm font-black capitalize text-cric-muted">{post.kind}</span>
                     {post.reportCount > 0 && (
-                      <span className="rounded-full border border-red-300 bg-red-50 px-2.5 py-0.5 text-sm font-black uppercase tracking-widest text-red-700">
+                      <span className="rounded-full border border-destructive/40 bg-destructive/10 px-2.5 py-0.5 text-sm font-black capitalize text-destructive">
                         {post.reportCount} report{post.reportCount === 1 ? "" : "s"}
                       </span>
                     )}
                     {isBanned(post) && (
-                      <span className="rounded-full border border-slate-300 bg-slate-100 px-2.5 py-0.5 text-sm font-black uppercase tracking-widest text-slate-600">
+                      <span className="rounded-full border border-border bg-muted px-2.5 py-0.5 text-sm font-black capitalize text-muted-foreground">
                         poster banned
                       </span>
                     )}
@@ -202,7 +202,7 @@ export default function CommunityModeration() {
                   <p className="mt-1 line-clamp-3 whitespace-pre-wrap break-words text-sm font-semibold text-cric-muted">
                     {post.body || "(no text)"}
                   </p>
-                  <p className="mt-2 text-sm font-bold uppercase tracking-wider text-cric-muted">
+                  <p className="mt-2 text-sm font-bold capitalize text-cric-muted">
                     {authorName(post)} · {subjectLabel(post)} · {new Date(post.createdAt).toLocaleString()}
                   </p>
                 </div>
@@ -212,7 +212,7 @@ export default function CommunityModeration() {
                       href={post.videoUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-sm font-black uppercase tracking-widest text-cric-accent hover:underline"
+                      className="text-sm font-black capitalize text-cric-accent hover:underline"
                     >
                       Open video <Icon name="external" />
                     </a>
@@ -228,7 +228,7 @@ export default function CommunityModeration() {
                   <button
                     disabled={busyId === post._id}
                     onClick={() => act(post, "approve")}
-                    className={`${btn} bg-green-600 text-white hover:bg-green-700`}
+                    className={`${btn} bg-success text-success-foreground hover:bg-success/90`}
                   >
                     Approve
                   </button>
@@ -237,7 +237,7 @@ export default function CommunityModeration() {
                   <button
                     disabled={busyId === post._id}
                     onClick={() => act(post, "hide")}
-                    className={`${btn} border border-amber-300 bg-amber-50 text-amber-700 hover:bg-amber-100`}
+                    className={`${btn} border border-warning/40 bg-warning-soft text-warning hover:bg-warning-soft`}
                   >
                     Hide
                   </button>
@@ -257,7 +257,7 @@ export default function CommunityModeration() {
                         },
                       })
                     }
-                    className={`${btn} bg-red-50 text-red-700 hover:bg-red-100 border border-red-200`}
+                    className={`${btn} bg-destructive/10 text-destructive hover:bg-destructive/10 border border-destructive/40`}
                   >
                     Remove
                   </button>
@@ -287,7 +287,7 @@ export default function CommunityModeration() {
                       },
                     })
                   }
-                  className={`${btn} border border-slate-300 bg-white text-slate-700 hover:bg-slate-50`}
+                  className={`${btn} border border-border bg-white text-muted-foreground hover:bg-accent`}
                 >
                   {isBanned(post) ? "Unban poster" : "Ban poster"}
                 </button>
@@ -299,7 +299,7 @@ export default function CommunityModeration() {
 
       {hasMore ? (
         <div className="flex justify-center">
-          <button onClick={() => load()} disabled={loading} className="rounded-lg border border-cric-border bg-cric-card px-6 py-3 text-sm font-black uppercase tracking-widest text-cric-muted hover:text-cric-text disabled:opacity-50">
+          <button onClick={() => load()} disabled={loading} className="rounded-lg border border-cric-border bg-cric-card px-6 py-3 text-sm font-black capitalize text-cric-muted hover:text-cric-text disabled:opacity-50">
             {loading ? "Loading..." : "Load more"}
           </button>
         </div>

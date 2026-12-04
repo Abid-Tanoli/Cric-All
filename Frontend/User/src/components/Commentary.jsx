@@ -11,13 +11,13 @@ const overRunsAndWickets = (over) => {
 };
 
 const ballClass = (ball) => {
-  if (ball?.wicketCancelled) return "bg-orange-600 text-white ring-2 ring-red-400";
-  if (ball?.isWicket) return "bg-red-600 text-white";
-  if (ball?.isWide || ball?.isNoBall) return "bg-orange-500 text-white";
+  if (ball?.wicketCancelled) return "bg-primary text-primary-foreground ring-2 ring-destructive";
+  if (ball?.isWicket) return "bg-destructive text-destructive-foreground";
+  if (ball?.isWide || ball?.isNoBall) return "bg-primary text-primary-foreground";
   if (ball?.runs === 6) return "bg-purple-600 text-white";
-  if (ball?.runs === 4) return "bg-blue-600 text-white";
-  if ((ball?.runs || 0) > 0) return "bg-slate-700 text-white";
-  return "bg-slate-300 text-slate-700";
+  if (ball?.runs === 4) return "bg-link text-link-foreground";
+  if ((ball?.runs || 0) > 0) return "bg-night text-night-foreground";
+  return "bg-border text-muted-foreground";
 };
 
 const ballLabel = (ball) => {
@@ -277,7 +277,7 @@ export default function Commentary({ matchId, className = "" }) {
               <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z" />
             </svg>
             <div>
-              <h2 className="text-lg font-black text-cric-on-accent uppercase tracking-tight">
+              <h2 className="text-lg font-black text-cric-on-accent capitalize tracking-tight">
                 Commentary
               </h2>
               {match && (
@@ -308,7 +308,7 @@ export default function Commentary({ matchId, className = "" }) {
             <svg className="w-16 h-16 mx-auto mb-4 opacity-30 text-cric-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
             </svg>
-            <p className="text-cric-muted font-bold uppercase tracking-widest text-sm">No commentary yet</p>
+            <p className="text-cric-muted font-bold text-sm">No commentary yet</p>
             <p className="text-sm text-cric-muted mt-2">Match hasn't started or no balls bowled</p>
           </div>
         ) : (
@@ -317,14 +317,14 @@ export default function Commentary({ matchId, className = "" }) {
               <div key={group.overNumber} className="py-3">
                 {gi === 0 && (
                   <div className="px-4 mb-3">
-                    <span className="inline-flex items-center gap-1.5 bg-emerald-100 text-emerald-800 text-sm font-black uppercase tracking-wider px-2.5 py-1 rounded-full">
-                      <span className="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse" />
+                    <span className="inline-flex items-center gap-1.5 bg-success/5 text-success text-sm font-black capitalize px-2.5 py-1 rounded-full">
+                      <span className="w-1.5 h-1.5 bg-success rounded-full animate-pulse" />
                       Latest
                     </span>
                   </div>
                 )}
                 <div className="px-4 mb-3">
-                  <div className="bg-gradient-to-r from-cric-bg to-cric-bg rounded-xl border border-cric-border p-3">
+                  <div className="bg-muted rounded-xl border border-cric-border p-3">
                     <div className="flex items-center justify-between gap-3">
                       <div className="flex items-center gap-2">
                         <span className="text-cric-accent font-black text-lg">Over {group.overNumber}</span>
@@ -338,7 +338,7 @@ export default function Commentary({ matchId, className = "" }) {
                         {overRunsAndWickets({ balls: group.balls }).wickets > 0 && (
                           <>
                             <span className="text-cric-muted">|</span>
-                            <span className="text-red-600 font-bold">{overRunsAndWickets({ balls: group.balls }).wickets} wkt</span>
+                            <span className="text-destructive font-bold">{overRunsAndWickets({ balls: group.balls }).wickets} wkt</span>
                           </>
                         )}
                       </div>
@@ -358,9 +358,9 @@ export default function Commentary({ matchId, className = "" }) {
                     const lines = c.text.split('\n').filter(Boolean);
                     const dataPoints = ballDataPoints(c);
                     const tagColors = {
-                      "line-length": "bg-blue-900/40 text-blue-300 border-blue-500/30",
-                      movement: "bg-emerald-900/40 text-emerald-300 border-emerald-500/30",
-                      shot: "bg-amber-900/40 text-amber-300 border-amber-500/30",
+                      "line-length": "bg-link/40 text-blue-300 border-link/30",
+                      movement: "bg-success/40 text-emerald-300 border-success/30",
+                      shot: "bg-warning/40 text-amber-300 border-warning/30",
                       direction: "bg-violet-900/40 text-violet-300 border-violet-500/30",
                     };
                     return (
@@ -386,12 +386,12 @@ export default function Commentary({ matchId, className = "" }) {
                             </p>
                           ))}
                           {c.freeHitNext && (
-                            <span className="inline-flex items-center gap-1 mt-1 px-2 py-0.5 rounded text-sm font-black bg-purple-100 text-purple-700 uppercase tracking-wider">
+                            <span className="inline-flex items-center gap-1 mt-1 px-2 py-0.5 rounded text-sm font-black bg-purple-100 text-purple-700 capitalize">
                               Free Hit next
                             </span>
                           )}
                           {c.wicketCancelled && (
-                            <span className="inline-flex items-center gap-1 mt-1 px-2 py-0.5 rounded text-sm font-black bg-red-100 text-red-700 uppercase tracking-wider">
+                            <span className="inline-flex items-center gap-1 mt-1 px-2 py-0.5 rounded text-sm font-black bg-destructive/10 text-destructive capitalize">
                               Wicket cancelled
                             </span>
                           )}
@@ -403,7 +403,7 @@ export default function Commentary({ matchId, className = "" }) {
                           {dataPoints.length > 0 && (
                             <div className="mt-2 flex flex-wrap gap-1.5">
                               {dataPoints.map((dp) => (
-                                <span key={dp.label} className={`px-2 py-0.5 rounded text-sm font-bold border ${tagColors[dp.type] || "bg-cric-bg text-cric-muted"} uppercase tracking-wide`}>
+                                <span key={dp.label} className={`px-2 py-0.5 rounded text-sm font-bold border ${tagColors[dp.type] || "bg-cric-bg text-cric-muted"} capitalize`}>
                                   {dp.label}
                                 </span>
                               ))}
@@ -424,8 +424,8 @@ export default function Commentary({ matchId, className = "" }) {
         <div className="bg-cric-bg px-6 py-4 border-t border-cric-border">
           <div className="flex items-center justify-between text-sm">
             <div className="flex items-center gap-2">
-              <span className={`w-2 h-2 rounded-full ${match.status === 'live' ? 'bg-red-500 animate-pulse' : 'bg-cric-muted'}`} />
-              <span className="font-bold text-cric-muted uppercase">{match.status}</span>
+              <span className={`w-2 h-2 rounded-full ${match.status === 'live' ? 'bg-destructive animate-pulse' : 'bg-cric-muted'}`} />
+              <span className="font-bold text-cric-muted capitalize">{match.status}</span>
             </div>
             {match.tossWinner && (
               <p className="text-cric-muted">
@@ -438,7 +438,7 @@ export default function Commentary({ matchId, className = "" }) {
             <div className="mt-4 pt-4 border-t border-cric-border">
               <button
                 onClick={() => navigate(`/match/${matchId}#commentary`)}
-                className="w-full bg-cric-accent hover:bg-blue-700 text-cric-on-accent py-3 rounded-lg font-bold uppercase tracking-widest text-sm transition-colors flex items-center justify-center gap-2"
+                className="w-full bg-cric-accent hover:bg-link/90 text-cric-on-accent py-3 rounded-lg font-bold capitalize text-sm transition-colors flex items-center justify-center gap-2"
               >
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />

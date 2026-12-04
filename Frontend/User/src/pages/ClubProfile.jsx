@@ -24,7 +24,7 @@ function Section({ title, children }) {
   return (
     <section>
       <Card className="gap-0">
-        <h2 className="mb-3 text-sm font-bold uppercase tracking-wide text-ui-muted">
+        <h2 className="mb-3 text-sm font-bold capitalize text-ui-muted">
           {title}
         </h2>
         {children}
@@ -107,7 +107,7 @@ export default function ClubProfile() {
       <div className="flex min-h-screen items-center justify-center bg-cric-bg">
         <div className="text-center">
           <div className="mx-auto mb-4 h-12 w-12 animate-spin rounded-full border-4 border-cric-accent border-t-transparent" />
-          <p className="text-sm font-black uppercase tracking-widest text-cric-muted">
+          <p className="text-sm font-black capitalize text-cric-muted">
             Loading club...
           </p>
         </div>
@@ -149,7 +149,7 @@ export default function ClubProfile() {
     <div className="min-h-screen bg-cric-bg font-sans text-cric-text">
       {/* Cover + identity. Mobile first: a shorter cover and a stacked header. */}
       <header className="relative">
-        <div className="h-36 w-full overflow-hidden bg-gradient-to-br from-[#031d44] to-[#003087] sm:h-48 md:h-60">
+        <div className="h-36 w-full overflow-hidden bg-night sm:h-48 md:h-60">
           {org.coverUrl ? (
             <SafeImage
               src={org.coverUrl}
@@ -172,13 +172,13 @@ export default function ClubProfile() {
             </div>
             <div className="min-w-0 pb-1 sm:pt-14">
               <div className="flex flex-wrap items-center gap-2">
-                <h1 className="break-words text-2xl font-black uppercase tracking-tight sm:text-4xl">
+                <h1 className="break-words text-2xl font-black capitalize tracking-tight sm:text-4xl">
                   {org.name}
                 </h1>
                 {org.verificationStatus === "verified" ? (
                   <Badge
                     variant="outline"
-                    className={cn("uppercase tracking-wider", verificationBadge("verified").className)}
+                    className={cn("capitalize", verificationBadge("verified").className)}
                   >
                     ✓ Verified
                   </Badge>

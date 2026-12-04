@@ -129,7 +129,7 @@ export default function OrgTournamentDetail({ orgId, tournamentId, access, ownTe
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">
             <p className={eyebrow}>Tournament management</p>
-            <h2 className="mt-1 text-xl font-black uppercase tracking-tight">{detail.name}</h2>
+            <h2 className="mt-1 text-xl font-black capitalize tracking-tight">{detail.name}</h2>
             <p className="mt-1 text-sm font-semibold text-cric-muted">
               {detail.type} · {detail.format}
               {detail.venue ? ` · ${detail.venue}` : ""} · {detail.status}
@@ -472,7 +472,7 @@ function OverviewTab({ orgId, detail, canManage, availableTeams, onSaved, onErro
           </div>
           <div className="mt-4 flex flex-wrap gap-3">
             {Object.keys(content.visibility).map((key) => (
-              <label key={key} className="flex items-center gap-2 text-sm font-black uppercase tracking-widest text-cric-muted">
+              <label key={key} className="flex items-center gap-2 text-sm font-black capitalize text-cric-muted">
                 <input
                   type="checkbox"
                   checked={content.visibility[key]}
@@ -554,7 +554,7 @@ function TeamsTab({ orgId, tournamentId, detail, ownTeams, canManage, onSaved, o
           <div className="mt-3 space-y-2">
             {detail.teams.map((team) => (
               <div key={idOf(team)} className={`${cardSubtle} flex flex-wrap items-center justify-between gap-2`}>
-                <span className="text-sm font-black uppercase tracking-wide">{teamName(team)}</span>
+                <span className="text-sm font-black capitalize">{teamName(team)}</span>
                 {canManage ? (
                   <Button variant="outline" type="button" onClick={() => removeTeam(team)} disabled={busy}>
                     Remove
@@ -605,7 +605,7 @@ function TeamsTab({ orgId, tournamentId, detail, ownTeams, canManage, onSaved, o
               />
             </div>
           ) : null}
-          <p className="mt-3 text-sm font-bold uppercase tracking-widest text-cric-muted">
+          <p className="mt-3 text-sm font-bold capitalize text-cric-muted">
             Guest teams keep their own roster; the host organization runs the competition.
           </p>
         </Card>
@@ -661,7 +661,7 @@ function GroupsTab({ orgId, tournamentId, detail, canManage, onSaved, onError })
       <div className="mt-4 space-y-2">
         {(detail.teams || []).map((team) => (
           <div key={idOf(team)} className="flex items-center gap-3">
-            <span className="min-w-0 flex-1 truncate text-sm font-black uppercase tracking-wide">
+            <span className="min-w-0 flex-1 truncate text-sm font-black capitalize">
               {teamName(team)}
             </span>
             <Input
@@ -921,7 +921,7 @@ export function FixturesTab({ orgId, tournamentId, detail, fixtures, canManage, 
           <div className="mt-3 space-y-4">
             {grouped.map((group) => (
               <div key={`${group.group}-${group.round}`}>
-                <p className="text-sm font-black uppercase tracking-widest text-cric-muted">
+                <p className="text-sm font-black capitalize text-cric-muted">
                   {group.group ? `Group ${group.group} · ` : ""}Round {group.round}
                 </p>
                 <div className="mt-2 space-y-2">
@@ -929,7 +929,7 @@ export function FixturesTab({ orgId, tournamentId, detail, fixtures, canManage, 
                     <div key={fixture._id} className={cardSubtle}>
                       <div className="flex flex-wrap items-start justify-between gap-2">
                         <div className="min-w-0">
-                          <p className="truncate text-sm font-black uppercase tracking-wide">
+                          <p className="truncate text-sm font-black capitalize">
                             {teamName(fixture.teams?.[0])} v {teamName(fixture.teams?.[1])}
                           </p>
                           <p className="mt-1 text-sm font-semibold text-cric-muted">
@@ -1101,10 +1101,10 @@ function SquadsTab({ orgId, tournamentId, detail, squads, canFixture, onSaved, o
       ) : (
         <Card className="gap-0 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="text-sm font-black uppercase tracking-widest text-cric-muted">
+            <p className="text-sm font-black capitalize text-cric-muted">
               {draft.players.length}/20 selected · minimum 11
             </p>
-            <span className="rounded-full bg-cric-bg px-3 py-1 text-sm font-black uppercase tracking-widest text-cric-muted">
+            <span className="rounded-full bg-cric-bg px-3 py-1 text-sm font-black capitalize text-cric-muted">
               {busy ? "Loading…" : `${roster.length} in roster`}
             </span>
           </div>
@@ -1125,10 +1125,10 @@ function SquadsTab({ orgId, tournamentId, detail, squads, canFixture, onSaved, o
                       : "border-cric-border bg-cric-bg text-cric-text hover:border-cric-accent/60"
                   }`}
                 >
-                  <span className="truncate text-sm font-black uppercase tracking-wide">
+                  <span className="truncate text-sm font-black capitalize">
                     {playerName(player)}
                   </span>
-                  <span className={`text-sm font-bold uppercase tracking-widest ${active ? "text-white/80" : "text-cric-muted"}`}>
+                  <span className={`text-sm font-bold capitalize ${active ? "text-white/80" : "text-cric-muted"}`}>
                     {player.playingRole || player.role || ""}
                   </span>
                 </button>
@@ -1276,7 +1276,7 @@ function PointsSettings({ orgId, tournamentId, detail, canManage, onSaved, onErr
         ))}
       </div>
       {invalid ? (
-        <p role="alert" className="mt-2 text-sm font-semibold text-red-600">
+        <p role="alert" className="mt-2 text-sm font-semibold text-destructive">
           Use whole numbers, 0 or more.
         </p>
       ) : null}
@@ -1334,7 +1334,7 @@ export function PointsTab({ orgId, tournamentId, detail, canManage, onSaved, onE
       <div className="mt-4 overflow-x-auto">
         <table className="w-full min-w-[520px] text-left text-sm">
           <thead>
-            <tr className="border-b border-cric-border text-sm font-black uppercase tracking-widest text-cric-muted">
+            <tr className="border-b border-cric-border text-sm font-black capitalize text-cric-muted">
               <th className="px-2 py-2">Pos</th>
               <th className="px-2 py-2">Team</th>
               <th className="px-2 py-2 text-center">M</th>
@@ -1546,7 +1546,7 @@ export function AwardsTab({ orgId, tournamentId, detail, squads, canManage, onSa
           ))}
         </div>
         {playerOptions.length === 0 ? (
-          <p className="mt-3 text-sm font-bold uppercase tracking-widest text-cric-muted">
+          <p className="mt-3 text-sm font-bold capitalize text-cric-muted">
             Import tournament squads to fill the player awards.
           </p>
         ) : null}
@@ -1641,7 +1641,7 @@ export function AwardsTab({ orgId, tournamentId, detail, squads, canManage, onSa
         </div>
 
         <div className="mt-4 space-y-2">
-          <p className="text-sm font-black uppercase tracking-widest text-cric-muted">Custom awards</p>
+          <p className="text-sm font-black text-cric-muted">Custom awards</p>
           {official.customAwards.map((award, index) => (
             <div key={index} className="grid gap-2 sm:grid-cols-4">
               <Field label={`Custom award ${index + 1} title`}>
@@ -1923,8 +1923,8 @@ export function SponsorsTab({ orgId, tournamentId, canManage, onSaved, onError }
               {sponsors.map((sponsor, index) => (
               <div key={idOf(sponsor)} className={`${cardSubtle} flex flex-wrap items-center justify-between gap-3`}>
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-black uppercase tracking-wide">{sponsor.name}</p>
-                  <p className="mt-1 text-sm font-bold uppercase tracking-widest text-cric-muted">
+                  <p className="truncate text-sm font-black capitalize">{sponsor.name}</p>
+                  <p className="mt-1 text-sm font-bold capitalize text-cric-muted">
                     {sponsor.tier} · order {sponsor.order || 0} · {sponsor.active ? "active" : "inactive"}
                   </p>
                 </div>
@@ -2057,7 +2057,7 @@ export function SponsorsTab({ orgId, tournamentId, canManage, onSaved, onError }
               Upload logo
             </Button>
           </div>
-          <label className="mt-4 flex items-center gap-2 text-sm font-black uppercase tracking-widest text-cric-muted">
+          <label className="mt-4 flex items-center gap-2 text-sm font-black capitalize text-cric-muted">
             <input
               type="checkbox"
               checked={draft.active}

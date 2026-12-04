@@ -108,10 +108,10 @@ export default function Teams() {
     <div className="min-h-screen bg-cric-bg text-cric-text font-sans">
 
       <div className="bg-cric-accent text-cric-on-accent py-16 relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-blue-600/10 rounded-full -mr-48 -mt-48 blur-3xl" />
+        <div className="absolute top-0 right-0 w-96 h-96 bg-link/10 rounded-full -mr-48 -mt-48 blur-3xl" />
         <div className="max-w-7xl mx-auto px-4 relative">
-          <h1 className="text-5xl font-black uppercase tracking-tighter italic mb-4"><Icon name="bat" /> Teams Directory</h1>
-          <p className="text-blue-200/60 font-black uppercase tracking-widest text-sm">Explore teams by category</p>
+          <h1 className="text-5xl font-black capitalize tracking-tighter italic mb-4"><Icon name="bat" /> Teams Directory</h1>
+          <p className="text-blue-200/60 font-black text-sm">Explore teams by category</p>
         </div>
       </div>
 
@@ -162,7 +162,7 @@ export default function Teams() {
             <div key={category} className="mb-10">
               <div className="flex items-center gap-3 mb-6">
                 <span className="text-3xl"><Icon name={ICONS[category] || "list"} /></span>
-                <h2 className="text-3xl font-black text-cric-accent uppercase tracking-tighter italic">
+                <h2 className="text-3xl font-black text-cric-accent capitalize tracking-tighter italic">
                   {category}s
                 </h2>
                 <Badge variant="secondary">
@@ -196,17 +196,17 @@ export default function Teams() {
                       </div>
                       <div className="flex flex-wrap items-center gap-2 text-sm text-cric-muted">
                         {team.organization && <span><Icon name="building" /> {team.organization}</span>}
-                        <span className="rounded-full border border-cric-border bg-cric-bg px-2 py-0.5 text-sm font-black uppercase tracking-wider">
+                        <span className="rounded-full border border-cric-border bg-cric-bg px-2 py-0.5 text-sm font-black capitalize">
                           {teamRoleLabel(team.teamRole)}
                         </span>
                         {team.branchName && <span><Icon name="pin" /> {team.branchName}</span>}
                         {team.organizationRef ? (
-                          <span className="rounded-full border border-cric-border bg-cric-bg px-2 py-0.5 text-sm font-black uppercase tracking-wider">
+                          <span className="rounded-full border border-cric-border bg-cric-bg px-2 py-0.5 text-sm font-black capitalize">
                             <Icon name={orgTypeIcon(team.organizationRef)} /> {orgTypeLabel(team.organizationRef)}
                           </span>
                         ) : null}
                         {team.organizationRef?.verificationStatus === "verified" ? (
-                          <span className={`rounded-full border px-2 py-0.5 text-sm font-black uppercase tracking-wider ${verificationBadge("verified").className}`}>
+                          <span className={`rounded-full border px-2 py-0.5 text-sm font-black capitalize ${verificationBadge("verified").className}`}>
                             ✓ Verified
                           </span>
                         ) : null}
@@ -223,7 +223,7 @@ export default function Teams() {
                       <div className="border-t border-ui-divider px-4 py-2">
                         <Link
                           to={`/club/${team.organizationRef.slug}`}
-                          className="text-sm font-black uppercase tracking-wider text-cric-accent hover:underline"
+                          className="text-sm font-black capitalize text-cric-accent hover:underline"
                         >
                           <Icon name="ground" /> {team.organizationRef.name || "Club"} page
                         </Link>

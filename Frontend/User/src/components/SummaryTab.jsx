@@ -48,10 +48,10 @@ export default function SummaryTab({ match, allPlayers }) {
   return (
     <div className="space-y-5">
       {(match.status === "completed" || match.result?.winner) && (
-        <div className="bg-gradient-to-r from-emerald-600 to-emerald-700 rounded-xl p-5 text-white">
+        <div className="bg-success rounded-xl p-5 text-success-foreground">
           <div className="flex items-center justify-between flex-wrap gap-4">
             <div>
-              <p className="text-sm font-bold uppercase tracking-wider opacity-80">Result</p>
+              <p className="text-sm font-bold opacity-80">Result</p>
               <p className="text-lg font-black mt-0.5">{match.result?.description || match.result?.winnerName || "Match Complete"}</p>
               {momName && (
                 <div className="flex items-center gap-2 mt-2 bg-white/15 rounded-lg px-3 py-1.5 inline-flex">
@@ -66,7 +66,7 @@ export default function SummaryTab({ match, allPlayers }) {
                   <div className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center mx-auto mb-1 overflow-hidden">
                     {t.logo ? <img src={t.logo} alt="" className="w-full h-full object-cover" /> : <span className="text-lg font-black">{t.shortName?.charAt(0)}</span>}
                   </div>
-                  <p className="text-sm font-bold uppercase opacity-80">{t.shortName}</p>
+                  <p className="text-sm font-bold capitalize opacity-80">{t.shortName}</p>
                 </div>
               ))}
             </div>
@@ -76,14 +76,14 @@ export default function SummaryTab({ match, allPlayers }) {
 
       {mvpList.length > 0 && (
         <div className="bg-cric-card rounded-xl border border-cric-border overflow-hidden">
-          <div className="px-3 sm:px-4 py-2 sm:py-2.5 bg-amber-50 dark:bg-amber-900/20 border-b border-amber-200 dark:border-amber-800">
-            <h3 className="text-sm sm:text-sm font-black text-amber-800 dark:text-amber-300 uppercase tracking-wider">MVP Impact List</h3>
+          <div className="px-3 sm:px-4 py-2 sm:py-2.5 bg-warning-soft border-b border-warning/40">
+            <h3 className="text-sm sm:text-sm font-black text-warning">MVP Impact List</h3>
           </div>
           <div className="divide-y divide-cric-border">
             {mvpList.map((p, idx) => (
               <div key={idOf(p.player)} className="flex items-center justify-between px-3 sm:px-4 py-2 sm:py-2.5 hover:bg-cric-accent/5">
                 <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-                  <span className={`w-5 h-5 sm:w-6 sm:h-6 rounded-full flex items-center justify-center text-sm sm:text-sm font-black shrink-0 ${idx === 0 ? "bg-amber-400 text-amber-900" : "bg-cric-bg text-cric-muted"}`}>
+                  <span className={`w-5 h-5 sm:w-6 sm:h-6 rounded-full flex items-center justify-center text-sm sm:text-sm font-black shrink-0 ${idx === 0 ? "bg-primary text-warning" : "bg-cric-bg text-cric-muted"}`}>
                     {idx === 0 ? "1" : idx + 1}
                   </span>
                   <div className="min-w-0">
@@ -97,7 +97,7 @@ export default function SummaryTab({ match, allPlayers }) {
                 </div>
                 <div className="text-right shrink-0">
                   <p className="text-sm sm:text-sm font-black text-cric-text">{p.impactScore}</p>
-                  <p className="text-sm sm:text-sm text-cric-muted uppercase">MVP Score</p>
+                  <p className="text-sm sm:text-sm text-cric-muted">MVP Score</p>
                 </div>
               </div>
             ))}
@@ -107,7 +107,7 @@ export default function SummaryTab({ match, allPlayers }) {
 
       {match.tossWinner && (
         <div className="bg-cric-card rounded-xl border border-cric-border p-3 sm:p-4">
-          <h3 className="text-sm sm:text-sm font-black text-cric-muted uppercase tracking-widest mb-1.5 sm:mb-2">Toss Update</h3>
+          <h3 className="text-sm sm:text-sm font-black text-cric-muted mb-1.5 sm:mb-2">Toss Update</h3>
           <div className="flex items-center gap-2 sm:gap-3">
             <span className="text-xl sm:text-2xl shrink-0">Toss</span>
             <div>
@@ -134,13 +134,13 @@ export default function SummaryTab({ match, allPlayers }) {
             const topBowler = [...(inn.bowling || [])].sort((a, b) => number(b.wickets) - number(a.wickets))[0];
             return (
               <div key={idx} className="bg-cric-card rounded-xl border border-cric-border overflow-hidden">
-                <div className={`px-3 sm:px-4 py-2 sm:py-2.5 ${idx === 0 ? "bg-blue-50 dark:bg-blue-900/20 border-b border-blue-200 dark:border-blue-800" : "bg-red-50 dark:bg-red-900/20 border-b border-red-200 dark:border-red-800"}`}>
+                <div className={`px-3 sm:px-4 py-2 sm:py-2.5 ${idx === 0 ? "bg-link/10 border-b border-link/30" : "bg-destructive/10 border-b border-destructive/40"}`}>
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
                       <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-cric-card flex items-center justify-center overflow-hidden border border-cric-border shrink-0">
                         {t?.logo ? <img src={t.logo} alt="" className="w-full h-full object-cover" /> : <span className="text-sm sm:text-sm font-black text-cric-muted">{t?.shortName?.charAt(0)}</span>}
                       </div>
-                      <span className="text-sm sm:text-sm font-black text-cric-text uppercase truncate">{t?.shortName || t?.name || `Team ${idx + 1}`}</span>
+                      <span className="text-sm sm:text-sm font-black text-cric-text capitalize truncate">{t?.shortName || t?.name || `Team ${idx + 1}`}</span>
                     </div>
                     <div className="text-right shrink-0">
                       <p className="text-base sm:text-lg font-black tabular-nums text-cric-text">{inn.runs}/{inn.wickets ?? "-"}</p>
@@ -181,13 +181,13 @@ export default function SummaryTab({ match, allPlayers }) {
         return (
           <div className="bg-cric-card rounded-xl border border-cric-border overflow-hidden">
             <div className="px-3 sm:px-4 py-2 sm:py-2.5 bg-cric-bg border-b border-cric-border">
-              <h3 className="text-sm sm:text-sm font-black text-cric-muted uppercase tracking-widest">Best Performances - Bowlers</h3>
+              <h3 className="text-sm sm:text-sm font-black text-cric-muted">Best Performances - Bowlers</h3>
             </div>
             <div className="divide-y divide-cric-border">
               {topBowlers.map((b, idx) => (
                 <div key={idx} className="flex items-center justify-between px-3 sm:px-4 py-2 sm:py-2.5 hover:bg-cric-accent/5">
                   <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-                    <span className={`w-5 h-5 sm:w-6 sm:h-6 rounded-full flex items-center justify-center text-sm sm:text-sm font-black shrink-0 ${idx === 0 ? 'bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300' : 'bg-cric-bg text-cric-muted'}`}>
+                    <span className={`w-5 h-5 sm:w-6 sm:h-6 rounded-full flex items-center justify-center text-sm sm:text-sm font-black shrink-0 ${idx === 0 ? 'bg-warning-soft text-warning' : 'bg-cric-bg text-cric-muted'}`}>
                       {idx + 1}
                     </span>
                     <div className="min-w-0">
@@ -213,7 +213,7 @@ export default function SummaryTab({ match, allPlayers }) {
 
       {(match.result?.postMatchComments || match.result?.captainComments) && (
         <div className="bg-cric-card rounded-xl border border-cric-border p-3 sm:p-4">
-          <h3 className="text-sm sm:text-sm font-black text-cric-muted uppercase tracking-widest mb-2 sm:mb-3">Post-Match Reactions</h3>
+          <h3 className="text-sm sm:text-sm font-black text-cric-muted mb-2 sm:mb-3">Post-Match Reactions</h3>
           <div className="space-y-2 sm:space-y-3">
             {match.result?.captainComments && (
               <div className="bg-cric-bg rounded-lg p-2 sm:p-3 border border-cric-border">
@@ -253,8 +253,8 @@ export default function SummaryTab({ match, allPlayers }) {
         if (topMoments.length === 0) return null;
         return (
           <div className="bg-cric-card rounded-xl border border-cric-border overflow-hidden">
-            <div className="px-3 sm:px-4 py-2 sm:py-2.5 bg-amber-50 dark:bg-amber-900/20 border-b border-amber-200 dark:border-amber-800">
-              <h3 className="text-sm sm:text-sm font-black text-amber-800 dark:text-amber-300 uppercase tracking-wider">Key Moments</h3>
+            <div className="px-3 sm:px-4 py-2 sm:py-2.5 bg-warning-soft border-b border-warning/40">
+              <h3 className="text-sm sm:text-sm font-black text-warning">Key Moments</h3>
             </div>
             <div className="divide-y divide-cric-border">
               {topMoments.map((ball, i) => {
@@ -262,24 +262,24 @@ export default function SummaryTab({ match, allPlayers }) {
                 const bowlerName = typeof ball.bowler === "object" ? ball.bowler.name || ball.bowler.fullName : (ball.bowler ? playerName(ball.bowler, allPlayers) : null);
                 return (
                   <div key={i} className="flex items-center gap-2 sm:gap-3 px-3 sm:px-4 py-2 sm:py-2.5 hover:bg-cric-accent/5">
-                    <span className={`text-base sm:text-lg shrink-0 ${ball.runs === 6 ? 'text-purple-600' : ball.runs === 4 ? 'text-blue-600' : 'text-red-600'}`}>
+                    <span className={`text-base sm:text-lg shrink-0 ${ball.runs === 6 ? 'text-purple-600' : ball.runs === 4 ? 'text-link' : 'text-destructive'}`}>
                       {ball.runs === 6 ? '6' : ball.runs === 4 ? '4' : 'W'}
                     </span>
                     <div className="flex-1 min-w-0">
                       <p className="text-sm sm:text-sm font-bold text-cric-text truncate">
                         {ball.runs === 6 && <span className="text-purple-600">SIX! </span>}
-                        {ball.runs === 4 && <span className="text-blue-600">FOUR! </span>}
+                        {ball.runs === 4 && <span className="text-link">FOUR! </span>}
                         {batterName}
                       </p>
                       <p className="text-sm sm:text-sm text-cric-muted">
                         {bowlerName && <span>Bowled by {bowlerName} - </span>}
                         <span>Over {ball.overStr} - {ball.team}</span>
-                        {ball.isWicket && <span className="text-red-500 font-bold"> - WICKET</span>}
+                        {ball.isWicket && <span className="text-destructive font-bold"> - WICKET</span>}
                       </p>
                     </div>
                     {ball.runs > 0 && (
                       <div className={`shrink-0 w-6 h-6 sm:w-8 sm:h-8 rounded-full flex items-center justify-center font-black text-sm sm:text-sm ${
-                        ball.runs === 6 ? 'bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300' : ball.runs === 4 ? 'bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300' : 'bg-cric-bg text-cric-muted'
+                        ball.runs === 6 ? 'bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300' : ball.runs === 4 ? 'bg-link/10 text-link' : 'bg-cric-bg text-cric-muted'
                       }`}>
                         {ball.runs}
                       </div>
@@ -294,60 +294,60 @@ export default function SummaryTab({ match, allPlayers }) {
 
       <div className="bg-cric-card rounded-xl border border-cric-border overflow-hidden">
         <div className="px-3 sm:px-4 py-2 sm:py-2.5 bg-cric-bg border-b border-cric-border">
-          <h3 className="text-sm sm:text-sm font-black text-cric-muted uppercase tracking-widest">Match Details</h3>
+          <h3 className="text-sm sm:text-sm font-black text-cric-muted">Match Details</h3>
         </div>
         <div className="p-3 sm:p-4 grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3 text-sm sm:text-sm">
           {match.venue && (
             <div>
-              <span className="font-bold text-cric-muted block text-sm sm:text-sm uppercase">Venue</span>
+              <span className="font-bold text-cric-muted block text-sm sm:text-sm">Venue</span>
               <span className="font-semibold text-cric-text">{match.venue}{match.address ? `, ${match.address}` : ""}</span>
             </div>
           )}
           {match.startAt && (
             <div>
-              <span className="font-bold text-cric-muted block text-sm sm:text-sm uppercase">Date</span>
+              <span className="font-bold text-cric-muted block text-sm sm:text-sm">Date</span>
               <span className="font-semibold text-cric-text">{new Date(match.startAt).toLocaleDateString(undefined, { weekday: "long", year: "numeric", month: "long", day: "numeric" })}</span>
             </div>
           )}
           {match.tossWinner && (
             <div>
-              <span className="font-bold text-cric-muted block text-sm sm:text-sm uppercase">Toss</span>
+              <span className="font-bold text-cric-muted block text-sm sm:text-sm">Toss</span>
               <span className="font-semibold text-cric-text">{typeof match.tossWinner === "object" ? match.tossWinner.name : playerName(match.tossWinner, allPlayers)} won, elected to {match.tossDecision || "bat"}</span>
             </div>
           )}
           {match.matchType && (
             <div>
-              <span className="font-bold text-cric-muted block text-sm sm:text-sm uppercase">Format</span>
+              <span className="font-bold text-cric-muted block text-sm sm:text-sm">Format</span>
               <span className="font-semibold text-cric-text capitalize">{match.matchType.replace(/_/g, " ")}</span>
             </div>
           )}
           {match.tournament?.name && (
             <div>
-              <span className="font-bold text-cric-muted block text-sm sm:text-sm uppercase">Series</span>
+              <span className="font-bold text-cric-muted block text-sm sm:text-sm">Series</span>
               <span className="font-semibold text-cric-text">{match.tournament.name}</span>
             </div>
           )}
           {match.season && (
             <div>
-              <span className="font-bold text-cric-muted block text-sm sm:text-sm uppercase">Season</span>
+              <span className="font-bold text-cric-muted block text-sm sm:text-sm">Season</span>
               <span className="font-semibold text-cric-text">{match.season}</span>
             </div>
           )}
           {(match.umpires?.length > 0) && (
             <div>
-              <span className="font-bold text-cric-muted block text-sm sm:text-sm uppercase">Umpires</span>
+              <span className="font-bold text-cric-muted block text-sm sm:text-sm">Umpires</span>
               <span className="font-semibold text-cric-text">{match.umpires.map(u => typeof u === "object" ? u.name : u).join(", ")}</span>
             </div>
           )}
           {match.matchReferee && (
             <div>
-              <span className="font-bold text-cric-muted block text-sm sm:text-sm uppercase">Match Referee</span>
+              <span className="font-bold text-cric-muted block text-sm sm:text-sm">Match Referee</span>
               <span className="font-semibold text-cric-text">{typeof match.matchReferee === "object" ? match.matchReferee.name : match.matchReferee}</span>
             </div>
           )}
           {match.weather && (
             <div>
-              <span className="font-bold text-cric-muted block text-sm sm:text-sm uppercase">Weather</span>
+              <span className="font-bold text-cric-muted block text-sm sm:text-sm">Weather</span>
               <span className="font-semibold text-cric-text">{typeof match.weather === "object" ? `${match.weather.condition || match.weather.description || ""} ${match.weather.temp ? `- ${match.weather.temp}C` : ""}`.trim() : match.weather}</span>
             </div>
           )}

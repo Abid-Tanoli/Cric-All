@@ -4,10 +4,10 @@ import { useScoringAdapters } from "../../ScoringAdapters";
 const RUN_BADGE = {
   dot: { label: "DOT", color: "bg-slate-600" },
   run: { label: "RUN", color: "bg-slate-500" },
-  four: { label: "FOUR", color: "bg-blue-600" },
+  four: { label: "FOUR", color: "bg-link" },
   six: { label: "SIX", color: "bg-purple-600" },
-  wicket: { label: "OUT", color: "bg-red-600" },
-  extra: { label: "EXTRA", color: "bg-amber-500" },
+  wicket: { label: "OUT", color: "bg-destructive" },
+  extra: { label: "EXTRA", color: "bg-primary" },
 };
 
 const number = (value, fallback = 0) => {
@@ -159,14 +159,14 @@ const CommentaryBox = React.memo(function CommentaryBox({ matchId, formattedHist
   return (
     <div className="rounded-3xl border border-cric-border bg-black/5 dark:bg-white/5 p-5 space-y-4">
       <div className="flex items-center justify-between">
-        <h4 className="text-sm font-black uppercase text-slate-500 tracking-[0.3em]">
+        <h4 className="text-sm font-black capitalize text-muted-foreground">
           {"\uD83C\uDF99\uFE0F COMMENTARY"}
         </h4>
       </div>
 
       <div ref={scrollRef} className="space-y-3 max-h-[400px] overflow-y-auto no-scrollbar">
         {commentaryFeed.length === 0 ? (
-          <div className="text-center py-8 text-cric-muted text-sm font-black uppercase tracking-widest">
+          <div className="text-center py-8 text-cric-muted text-sm font-black capitalize">
             Waiting for first ball...
           </div>
         ) : (
@@ -177,7 +177,7 @@ const CommentaryBox = React.memo(function CommentaryBox({ matchId, formattedHist
             return (
               <div key={item.id || idx} className="p-4 rounded-2xl bg-black/10 dark:bg-white/5 border border-cric-border/30 space-y-2">
                 <div className="flex items-center justify-between gap-3">
-                  <div className="text-sm font-black text-cric-text uppercase tracking-tight">
+                  <div className="text-sm font-black text-cric-text capitalize tracking-tight">
                     {item.bowlerName} to {item.batsmanName}
                   </div>
                   {item.overNumber != null && (
@@ -189,7 +189,7 @@ const CommentaryBox = React.memo(function CommentaryBox({ matchId, formattedHist
                   <p className="text-sm text-cric-text/80 leading-relaxed">
                     {commentaryText}
                     {item.isAi && (
-                      <span className="ml-2 inline-flex items-center px-1.5 py-0.5 rounded text-sm font-black bg-gradient-to-r from-purple-500/20 to-blue-500/20 text-purple-400 uppercase tracking-wider border border-purple-500/30">
+                      <span className="ml-2 inline-flex items-center px-1.5 py-0.5 rounded text-sm font-black bg-muted text-purple-400 capitalize border border-purple-500/30">
                         AI
                       </span>
                     )}
@@ -206,22 +206,22 @@ const CommentaryBox = React.memo(function CommentaryBox({ matchId, formattedHist
                 {(item.pitchLine || item.pitchLength || item.ballMovement || item.shotTypeName) && (
                   <div className="flex flex-wrap items-center gap-1.5">
                     {(item.pitchLine || item.pitchLength) && (
-                      <span className="px-2 py-0.5 rounded text-sm font-bold bg-blue-900/40 text-blue-300 border border-blue-500/30 uppercase tracking-wide">
+                      <span className="px-2 py-0.5 rounded text-sm font-bold bg-link/40 text-blue-300 border border-link/30 capitalize">
                         {item.pitchLength ? item.pitchLength.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase()) : ""}{item.pitchLength && item.pitchLine ? " • " : ""}{item.pitchLine ? item.pitchLine.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase()) : ""}
                       </span>
                     )}
                     {item.ballMovement && item.ballMovement !== "none" && (
-                      <span className="px-2 py-0.5 rounded text-sm font-bold bg-emerald-900/40 text-emerald-300 border border-emerald-500/30 uppercase tracking-wide">
+                      <span className="px-2 py-0.5 rounded text-sm font-bold bg-success/40 text-emerald-300 border border-success/30 capitalize">
                         {item.ballMovement.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase())}
                       </span>
                     )}
                     {item.shotTypeName && (
-                      <span className="px-2 py-0.5 rounded text-sm font-bold bg-amber-900/40 text-amber-300 border border-amber-500/30 uppercase tracking-wide">
+                      <span className="px-2 py-0.5 rounded text-sm font-bold bg-warning/40 text-amber-300 border border-warning/30 capitalize">
                         {item.shotTypeName}
                       </span>
                     )}
                     {(item.shotDirection || item.fieldingZone) && (
-                      <span className="px-2 py-0.5 rounded text-sm font-bold bg-violet-900/40 text-violet-300 border border-violet-500/30 uppercase tracking-wide">
+                      <span className="px-2 py-0.5 rounded text-sm font-bold bg-violet-900/40 text-violet-300 border border-violet-500/30 capitalize">
                         {(item.shotDirection || item.fieldingZone).replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase())}
                       </span>
                     )}

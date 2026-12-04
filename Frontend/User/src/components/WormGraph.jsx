@@ -38,7 +38,7 @@ export default function WormGraph({ match, compact = false }) {
   }, [inn1, inn2]);
 
   if (!data.pts1.length && !data.pts2.length) {
-    return <div className="text-gray-500 text-sm text-center py-8">No innings data</div>;
+    return <div className="text-muted-foreground text-sm text-center py-8">No innings data</div>;
   }
 
   const W = compact ? 400 : 600;
@@ -100,7 +100,7 @@ export default function WormGraph({ match, compact = false }) {
         )}
       </svg>
       {!compact && (
-        <div className="flex justify-between mt-2 text-sm text-gray-400">
+        <div className="flex justify-between mt-2 text-sm text-muted-foreground">
           <span>{team1Name}: {data.pts1.length > 0 ? `${data.pts1[data.pts1.length - 1].cum}/${match?.innings?.[0]?.wickets || 0}` : '0/0'}</span>
           {data.pts2.length > 0 && (
             <span>{team2Name}: {data.pts2[data.pts2.length - 1].cum}/{match?.innings?.[1]?.wickets || 0}</span>

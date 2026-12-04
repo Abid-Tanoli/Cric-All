@@ -11,7 +11,7 @@ export default function OverSummaryCard({ entry }) {
     <section className="my-2 rounded-xl border border-cric-border bg-cric-bg p-3 shadow-sm sm:my-3 sm:p-4">
       <header className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
         <div className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-0.5">
-          <h4 className="text-sm font-black uppercase tracking-widest text-cric-accent sm:text-sm">
+          <h4 className="text-sm font-black capitalize text-cric-accent sm:text-sm">
             {entry.title}
           </h4>
           <span className="text-sm font-black text-cric-text sm:text-sm">{entry.runsText}</span>
@@ -22,7 +22,7 @@ export default function OverSummaryCard({ entry }) {
       </header>
 
       {entry.chaseText && (
-        <p className="mt-1 text-sm font-bold text-orange-600 dark:text-orange-400 sm:text-sm">
+        <p className="mt-1 text-sm font-bold text-link sm:text-sm">
           {entry.chaseText}
         </p>
       )}
@@ -41,7 +41,7 @@ export default function OverSummaryCard({ entry }) {
         <div className="mt-3 grid gap-3 border-t border-cric-border pt-2.5 sm:grid-cols-2">
           {entry.batters.length > 0 && (
             <div>
-              <p className="text-sm font-black uppercase tracking-widest text-cric-muted">
+              <p className="text-sm font-black capitalize text-cric-muted">
                 At the crease
               </p>
               <ul className="mt-1 space-y-1">
@@ -65,7 +65,7 @@ export default function OverSummaryCard({ entry }) {
 
           {entry.bowlers.length > 0 && (
             <div>
-              <p className="text-sm font-black uppercase tracking-widest text-cric-muted">
+              <p className="text-sm font-black capitalize text-cric-muted">
                 Bowling
               </p>
               <ul className="mt-1 space-y-1">

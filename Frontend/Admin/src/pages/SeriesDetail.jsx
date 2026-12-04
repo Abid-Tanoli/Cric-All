@@ -30,9 +30,9 @@ export default function SeriesDetail() {
   }, [id, token]);
 
   if (loading && !seriesData) {
-    return <div className="min-h-screen bg-[#0f172a] flex items-center justify-center text-white"><div className="animate-spin rounded-full h-16 w-16 border-t-4 border-[#22c55e]"></div></div>;
+    return <div className="min-h-screen bg-background flex items-center justify-center text-foreground"><div className="animate-spin rounded-full h-16 w-16 border-t-4 border-success"></div></div>;
   }
-  if (error || !seriesData) return <div className="min-h-screen bg-[#0f172a] flex items-center justify-center text-red-500">{error || 'Series not found'}</div>;
+  if (error || !seriesData) return <div className="min-h-screen bg-background flex items-center justify-center text-destructive">{error || 'Series not found'}</div>;
 
   const matches = seriesData.matches || [];
   const teams = seriesData.teams || [];
@@ -106,14 +106,14 @@ export default function SeriesDetail() {
         .custom-scrollbar::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
       `}</style>
 
-      <div className="min-h-screen bg-[#0f172a] text-[#f1f5f9] font-inter">
-        <div className="sticky top-0 z-50 bg-[#0f172a] border-b border-[#334155] shadow-md">
+      <div className="min-h-screen bg-background text-foreground font-inter">
+        <div className="sticky top-0 z-50 bg-background border-b border-border shadow-md">
           <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
             <div className="flex items-center gap-6">
-              <Link to="/admin/events" className="text-2xl font-bold font-rajdhani text-white flex items-center gap-2 hover:opacity-80">
-                <span className="text-[#22c55e]"><Icon name="bat" /></span> AdminLive
+              <Link to="/admin/events" className="text-2xl font-bold font-rajdhani text-foreground flex items-center gap-2 hover:opacity-80">
+                <span className="text-success"><Icon name="bat" /></span> AdminLive
               </Link>
-              <div className="hidden md:block text-sm text-[#94a3b8] font-medium border-l border-[#334155] pl-6">
+              <div className="hidden md:block text-sm text-muted-foreground font-medium border-l border-border pl-6">
                 {seriesData.name} • {seriesData.matchType}
               </div>
             </div>
@@ -125,10 +125,10 @@ export default function SeriesDetail() {
                 <button 
                   key={tab}
                   onClick={() => setActiveTab(tab)}
-                  className={`px-4 py-3 whitespace-nowrap text-sm font-bold transition flex flex-col relative ${activeTab === tab ? 'text-[#22c55e]' : 'text-[#94a3b8] hover:text-white'}`}
+                  className={`px-4 py-3 whitespace-nowrap text-sm font-bold transition flex flex-col relative ${activeTab === tab ? 'text-success' : 'text-muted-foreground hover:text-foreground'}`}
                 >
                   {tab}
-                  {activeTab === tab && <div className="absolute bottom-0 left-0 w-full h-[3px] bg-[#22c55e] rounded-t-md"></div>}
+                  {activeTab === tab && <div className="absolute bottom-0 left-0 w-full h-[3px] bg-success rounded-t-md"></div>}
                 </button>
               ))}
             </div>
@@ -136,9 +136,9 @@ export default function SeriesDetail() {
         </div>
 
         <div className="max-w-7xl mx-auto px-4 py-8">
-          <div className="bg-[#1e293b] rounded-xl border border-[#334155] p-6 mb-8">
-            <h1 className="text-2xl font-bold font-rajdhani text-white mb-2">{seriesData.name}</h1>
-            <div className="flex gap-4 text-sm text-[#94a3b8]">
+          <div className="bg-card rounded-xl border border-border p-6 mb-8">
+            <h1 className="text-2xl font-bold font-rajdhani text-foreground mb-2">{seriesData.name}</h1>
+            <div className="flex gap-4 text-sm text-muted-foreground">
               <span>{seriesData.matchType}</span>
               <span>•</span>
               <span>{matches.length} Matches</span>
@@ -148,13 +148,13 @@ export default function SeriesDetail() {
           </div>
 
           {activeTab === 'points' && (
-            <div className="bg-[#1e293b] rounded-xl border border-[#334155] shadow-lg overflow-hidden">
-              <div className="bg-[#0f172a] px-6 py-4 border-b border-[#334155]">
-                <h3 className="font-bold text-lg text-white">Points Table</h3>
+            <div className="bg-card rounded-xl border border-border shadow-lg overflow-hidden">
+              <div className="bg-background px-6 py-4 border-b border-border">
+                <h3 className="font-bold text-lg text-foreground">Points Table</h3>
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full text-left">
-                  <thead className="bg-[#1e293b] text-[#94a3b8] text-sm uppercase border-b border-[#334155]">
+                  <thead className="bg-card text-muted-foreground text-sm capitalize border-b border-border">
                     <tr>
                       <th className="px-4 py-3 font-semibold text-center w-12">#</th>
                       <th className="px-4 py-3 font-semibold">Team</th>
@@ -167,10 +167,10 @@ export default function SeriesDetail() {
                       <th className="px-4 py-3 font-semibold text-center">NRR</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#334155]">
+                  <tbody className="divide-y divide-border">
                     {standings.map((s, idx) => (
-                      <tr key={s.team?._id || idx} className="hover:bg-[#0f172a]/50 transition">
-                        <td className="px-4 py-4 text-center font-bold text-[#94a3b8]">{idx + 1}</td>
+                      <tr key={s.team?._id || idx} className="hover:bg-background/50 transition">
+                        <td className="px-4 py-4 text-center font-bold text-muted-foreground">{idx + 1}</td>
                         <td className="px-4 py-4">
                           <div className="flex items-center gap-3">
                             {s.team?.logo ? (
@@ -180,22 +180,22 @@ export default function SeriesDetail() {
                                 {s.team?.name?.charAt(0) || 'T'}
                               </div>
                             )}
-                            <span className="font-bold text-white">{s.team?.name || 'Team'}</span>
+                            <span className="font-bold text-foreground">{s.team?.name || 'Team'}</span>
                           </div>
                         </td>
-                        <td className="px-4 py-4 text-center text-[#94a3b8]">{s.played}</td>
-                        <td className="px-4 py-4 text-center text-[#22c55e] font-bold">{s.won}</td>
-                        <td className="px-4 py-4 text-center text-[#ef4444]">{s.lost}</td>
-                        <td className="px-4 py-4 text-center text-[#f59e0b]">{s.tied}</td>
-                        <td className="px-4 py-4 text-center text-[#94a3b8]">{s.noResult}</td>
-                        <td className="px-4 py-4 text-center font-bold text-white">{s.points}</td>
-                        <td className="px-4 py-4 text-center text-[#94a3b8]">{s.netRR.toFixed(3)}</td>
+                        <td className="px-4 py-4 text-center text-muted-foreground">{s.played}</td>
+                        <td className="px-4 py-4 text-center text-success font-bold">{s.won}</td>
+                        <td className="px-4 py-4 text-center text-destructive">{s.lost}</td>
+                        <td className="px-4 py-4 text-center text-warning">{s.tied}</td>
+                        <td className="px-4 py-4 text-center text-muted-foreground">{s.noResult}</td>
+                        <td className="px-4 py-4 text-center font-bold text-foreground">{s.points}</td>
+                        <td className="px-4 py-4 text-center text-muted-foreground">{s.netRR.toFixed(3)}</td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
               </div>
-              <div className="p-4 bg-[#0f172a] border-t border-[#334155] text-sm text-[#94a3b8]">
+              <div className="p-4 bg-background border-t border-border text-sm text-muted-foreground">
                 P: Played, W: Won, L: Lost, T: Tied, NR: No Result, Pts: Points, NRR: Net Run Rate
               </div>
             </div>
@@ -204,12 +204,12 @@ export default function SeriesDetail() {
           {activeTab === 'schedule' && (
             <div className="space-y-4">
               {matches.length === 0 ? (
-                <div className="bg-[#1e293b] p-10 text-center rounded-xl border border-[#334155]">
-                  <p className="text-[#94a3b8]">No matches scheduled yet</p>
+                <div className="bg-card p-10 text-center rounded-xl border border-border">
+                  <p className="text-muted-foreground">No matches scheduled yet</p>
                 </div>
               ) : (
                 matches.map((match, idx) => (
-                  <div key={match._id || idx} className="bg-[#1e293b] rounded-xl border border-[#334155] p-4 hover:border-[#22c55e]/50 transition">
+                  <div key={match._id || idx} className="bg-card rounded-xl border border-border p-4 hover:border-success/50 transition">
                     <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
                       <div className="flex-1">
                         <div className="flex items-center justify-between md:justify-start gap-4 mb-2">
@@ -221,9 +221,9 @@ export default function SeriesDetail() {
                                 {match.teams?.[0]?.name?.charAt(0) || 'T'}
                               </div>
                             )}
-                            <span className="font-bold text-white">{match.teams?.[0]?.name || 'Team A'}</span>
+                            <span className="font-bold text-foreground">{match.teams?.[0]?.name || 'Team A'}</span>
                           </div>
-                          <span className="text-[#94a3b8] text-sm">vs</span>
+                          <span className="text-muted-foreground text-sm">vs</span>
                           <div className="flex items-center gap-2">
                             {match.teams?.[1]?.logo ? (
                               <img src={match.teams[1].logo} alt="" className="w-6 h-6 rounded-full" />
@@ -232,28 +232,28 @@ export default function SeriesDetail() {
                                 {match.teams?.[1]?.name?.charAt(0) || 'T'}
                               </div>
                             )}
-                            <span className="font-bold text-white">{match.teams?.[1]?.name || 'Team B'}</span>
+                            <span className="font-bold text-foreground">{match.teams?.[1]?.name || 'Team B'}</span>
                           </div>
                         </div>
-                        <div className="text-sm text-[#94a3b8]">
+                        <div className="text-sm text-muted-foreground">
                           {match.venue} • {formatDate(match.startAt)}
                         </div>
                       </div>
                       <div className="flex items-center gap-4">
                         <div className="text-right">
                           <span className={`px-2 py-1 rounded text-sm font-bold ${
-                            match.status === 'completed' ? 'bg-[#22c55e]/10 text-[#22c55e]' :
-                            match.status === 'live' ? 'bg-[#ef4444]/10 text-[#ef4444]' :
-                            'bg-[#94a3b8]/10 text-[#94a3b8]'
+                            match.status === 'completed' ? 'bg-success/5 text-success' :
+                            match.status === 'live' ? 'bg-destructive/10 text-destructive' :
+                            'bg-slate-400/10 text-muted-foreground'
                           }`}>
                             {getMatchStatus(match)}
                           </span>
                           {match.result && (
-                            <div className="text-sm text-[#94a3b8] mt-1">{getMatchResult(match)}</div>
+                            <div className="text-sm text-muted-foreground mt-1">{getMatchResult(match)}</div>
                           )}
                         </div>
                         {match.status !== 'completed' && (
-                          <Link to={`/admin/live/${match._id}`} className="text-sm font-bold bg-[#3b82f6] text-white px-3 py-1.5 rounded hover:bg-[#2563eb] transition">
+                          <Link to={`/admin/live/${match._id}`} className="text-sm font-bold bg-link text-link-foreground px-3 py-1.5 rounded hover:bg-link/90 transition">
                             {match.status === 'live' ? 'Watch Live' : 'Manage'}
                           </Link>
                         )}
@@ -266,16 +266,16 @@ export default function SeriesDetail() {
           )}
 
           {activeTab === 'stats' && (
-            <div className="bg-[#1e293b] p-10 text-center rounded-xl border border-[#334155]">
-              <h2 className="text-xl font-bold font-rajdhani text-white mb-2">Series Statistics</h2>
-              <p className="text-[#94a3b8]">Detailed series statistics will appear here.</p>
+            <div className="bg-card p-10 text-center rounded-xl border border-border">
+              <h2 className="text-xl font-bold font-rajdhani text-foreground mb-2">Series Statistics</h2>
+              <p className="text-muted-foreground">Detailed series statistics will appear here.</p>
             </div>
           )}
 
           {activeTab === 'teams' && (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {teams.map((team, idx) => (
-                <Link key={team._id || idx} to={`/admin/teams/${team._id}`} className="bg-[#1e293b] rounded-xl border border-[#334155] p-6 hover:border-[#22c55e]/50 transition">
+                <Link key={team._id || idx} to={`/admin/teams/${team._id}`} className="bg-card rounded-xl border border-border p-6 hover:border-success/50 transition">
                   <div className="flex items-center gap-4">
                     {team.logo ? (
                       <img src={team.logo} alt="" className="w-12 h-12 rounded-full" />
@@ -285,8 +285,8 @@ export default function SeriesDetail() {
                       </div>
                     )}
                     <div>
-                      <h3 className="font-bold text-white text-lg">{team.name}</h3>
-                      <p className="text-sm text-[#94a3b8]">{team.shortName || 'T20'}</p>
+                      <h3 className="font-bold text-foreground text-lg">{team.name}</h3>
+                      <p className="text-sm text-muted-foreground">{team.shortName || 'T20'}</p>
                     </div>
                   </div>
                 </Link>

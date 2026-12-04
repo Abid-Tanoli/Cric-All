@@ -25,6 +25,8 @@ Use the utilities from `tokens.css`. A raw hex or a stock Tailwind colour (`bg-o
 | Field edge / focus | `border-input`, `ring-ring` |
 | Ball outcomes | `bg-ball-four/-six/-wicket/-extra/-dot/-run` with the matching `-foreground`; the chip shows 4, 6, W, Wd too |
 | Charts | `var(--chart-1)` ... `var(--chart-5)` in this order; 1 = batting first, 2 = chasing |
+| Dark band (hero, score band, modal header) that stays dark in both themes | `bg-night` with `text-night-foreground` (white) and `text-night-muted` for secondary text; on it, Tape Yellow may be text (`text-primary`, 9.9:1) and Boundary Blue may not |
+| Soft tint behind coloured text | `bg-destructive/10`, `bg-link/10`, `bg-warning-soft`; for green text use `bg-success/5` (at /10 the green text drops under 4.5:1) |
 
 **The one hard rule: Tape Yellow (`primary`) is a fill, never text or a thin line on a light surface.** It is 1.62:1 on white. Selected tabs, active nav, accent words and focus rings use `link`. On a yellow fill the text is always `text-primary-foreground` (Night Ink).
 
@@ -32,7 +34,7 @@ Colour never carries meaning alone: Live has the word, ball chips show their lab
 
 **Older names still work** and point at these tokens: `--cric-*` (`bg-cric-card`, `text-cric-muted` ...) and `--ui-*` (`bg-ui-surface`, `text-ui-accent` ...). `cric-accent` is now Boundary Blue; a fill of it carries `text-cric-on-accent`, never `text-white` (white fails in dark mode). New code uses the tokens.css names. Never use `text-ui-primary`: use `text-ui-accent` or `text-link`.
 
-Some pages still have hard-coded orange (`orange-*` classes, `#ff6b35` in charts and the scoring ground). Replace them with tokens when you touch that code.
+No raw Tailwind palette colours (`slate-*`, `gray-*`, `red-*`, `blue-*` ...), no `orange`, no gradients and no `#hex` classes in pages: Marhala 6 (4 Dec 2026) moved about 3,000 of them to these tokens. What is left is light text on old dark bands, category hues (purple, teal ...) and drawings (the ground, pitch, wagon wheel). An exported image (the match share card) keeps fixed route B hex values on purpose, because CSS variables do not survive the export. White text never sits on `bg-success`, `bg-link`, `bg-destructive` or `bg-primary`: those turn light in dark mode (or are yellow), so use their `-foreground`. A team colour behind white text goes through `heroColour()` (User utils), which darkens light colours toward Night Ink until white reads at 4.5:1.
 
 ## Type
 - `font-sans` = Atkinson Hyperlegible Next (body default). `font-display` = Barlow Semi Condensed, for scores and headings of 20px and up (`h1`-`h3` and the old `.font-raj` already use it).

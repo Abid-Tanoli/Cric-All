@@ -277,7 +277,7 @@ export default function LocationSelect({
           return (
             <div key={level} className="min-w-0">
               {showLabels && (
-                <label htmlFor={inputId} className="mb-1 block text-sm font-black uppercase tracking-widest text-cric-muted">
+                <label htmlFor={inputId} className="mb-1 block text-sm font-black capitalize text-cric-muted">
                   {LEVEL_LABELS[level]}
                 </label>
               )}
@@ -306,7 +306,7 @@ export default function LocationSelect({
                 )}
               </datalist>
               {!isDisabled && loading[level] && (
-                <p className="mt-1 text-sm font-bold uppercase tracking-widest text-cric-muted">Loading…</p>
+                <p className="mt-1 text-sm font-bold text-cric-muted">Loading…</p>
               )}
               {!isDisabled && !loading[level] && levelOptions.length === 0 && (
                 <p className="mt-1 text-sm font-bold text-cric-muted">
@@ -317,14 +317,14 @@ export default function LocationSelect({
                 <button
                   type="button"
                   onClick={() => startAdd(level)}
-                  className="mt-1 text-sm font-black uppercase tracking-widest text-cric-accent hover:underline"
+                  className="mt-1 text-sm font-black capitalize text-cric-accent hover:underline"
                 >
                   + Other (add new)
                 </button>
               )}
               {adding === level && (
                 <div className="mt-2 space-y-2 rounded-xl border border-cric-border bg-cric-card p-3">
-                  <p className="text-sm font-black uppercase tracking-widest text-cric-muted">
+                  <p className="text-sm font-black capitalize text-cric-muted">
                     Add a new {LEVEL_LABELS[level].toLowerCase()}
                   </p>
                   <input
@@ -334,20 +334,20 @@ export default function LocationSelect({
                     aria-label={`New ${LEVEL_LABELS[level]} name`}
                     className="w-full rounded-lg border border-cric-border bg-cric-bg px-3 py-2 text-sm font-semibold text-cric-text"
                   />
-                  {addError && <p className="text-sm font-bold text-red-500">{addError}</p>}
+                  {addError && <p className="text-sm font-bold text-destructive">{addError}</p>}
                   <div className="flex gap-2">
                     <button
                       type="button"
                       onClick={submitAdd}
                       disabled={addBusy}
-                      className="rounded-lg bg-cric-accent px-3 py-2 text-sm font-black uppercase tracking-widest text-cric-on-accent disabled:opacity-50"
+                      className="rounded-lg bg-cric-accent px-3 py-2 text-sm font-black capitalize text-cric-on-accent disabled:opacity-50"
                     >
                       {addBusy ? "Saving…" : "Add"}
                     </button>
                     <button
                       type="button"
                       onClick={() => setAdding(null)}
-                      className="rounded-lg border border-cric-border px-3 py-2 text-sm font-black uppercase tracking-widest text-cric-muted"
+                      className="rounded-lg border border-cric-border px-3 py-2 text-sm font-black capitalize text-cric-muted"
                     >
                       Cancel
                     </button>
@@ -364,7 +364,7 @@ export default function LocationSelect({
           Saved address (legacy): <span className="text-cric-text">{legacyHint}</span>
         </p>
       )}
-      {error && <p className="text-sm font-bold text-red-500">{error}</p>}
+      {error && <p className="text-sm font-bold text-destructive">{error}</p>}
     </div>
   );
 }

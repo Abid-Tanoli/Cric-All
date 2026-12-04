@@ -29,7 +29,7 @@ export default function GraphsTab({ match, matchId, innings }) {
     <div className="space-y-4 sm:space-y-6">
       <section className="match-card">
         <h3 className="text-sm sm:text-sm font-black text-cric-text mb-2 sm:mb-3 flex items-center gap-1.5 sm:gap-2">
-          <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-indigo-500"></span>
+          <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-link"></span>
           Runs Per Over (Manhattan)
         </h3>
         <ResponsiveGraphWrap><ManhattanGraph match={match} innings={0} /></ResponsiveGraphWrap>
@@ -37,7 +37,7 @@ export default function GraphsTab({ match, matchId, innings }) {
 
       <section className="match-card">
         <h3 className="text-sm sm:text-sm font-black text-cric-text mb-2 sm:mb-3 flex items-center gap-1.5 sm:gap-2">
-          <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-amber-500"></span>
+          <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-primary"></span>
           Innings Progression (Worm)
         </h3>
         <ResponsiveGraphWrap><WormGraph match={match} /></ResponsiveGraphWrap>
@@ -46,7 +46,7 @@ export default function GraphsTab({ match, matchId, innings }) {
       {inn2 && (
         <section className="match-card">
           <h3 className="text-sm sm:text-sm font-black text-cric-text mb-2 sm:mb-3 flex items-center gap-1.5 sm:gap-2">
-            <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-green-500"></span>
+            <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-success"></span>
             Run Rate Comparison
           </h3>
           <ResponsiveGraphWrap><RunRateGraph match={match} /></ResponsiveGraphWrap>

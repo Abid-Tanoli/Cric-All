@@ -74,7 +74,7 @@ export default function ImageUploadField({
 
   return (
     <div>
-      <span className="mb-1 block text-sm font-black uppercase tracking-widest text-cric-muted">{label}</span>
+      <span className="mb-1 block text-sm font-black capitalize text-cric-muted">{label}</span>
       <div className="flex flex-wrap items-center gap-3">
         {value ? (
           <div className="relative">
@@ -88,14 +88,14 @@ export default function ImageUploadField({
               onClick={remove}
               disabled={disabled || uploading}
               aria-label={`Remove ${label.toLowerCase()}`}
-              className="absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full bg-red-600 text-sm font-black text-white shadow disabled:opacity-60"
+              className="absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full bg-destructive text-sm font-black text-destructive-foreground shadow disabled:opacity-60"
             >
               ×
             </button>
           </div>
         ) : null}
         <label
-          className={`flex min-h-16 cursor-pointer items-center rounded-xl border border-dashed border-cric-border bg-cric-bg px-3 text-sm font-black uppercase tracking-widest text-cric-muted ${
+          className={`flex min-h-16 cursor-pointer items-center rounded-xl border border-dashed border-cric-border bg-cric-bg px-3 text-sm font-black capitalize text-cric-muted ${
             disabled || uploading ? "opacity-60" : "hover:border-cric-accent"
           }`}
         >
@@ -115,7 +115,7 @@ export default function ImageUploadField({
         JPG, PNG or WebP · resized and stored as WebP with a thumbnail
       </p>
       {error ? (
-        <p role="alert" className="mt-1 text-sm font-bold text-red-600">
+        <p role="alert" className="mt-1 text-sm font-bold text-destructive">
           {error}
         </p>
       ) : null}

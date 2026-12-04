@@ -100,14 +100,14 @@ export default function OrgOverview({ org, access, onGoToTab }) {
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <span
-              className={`rounded-full border px-3 py-1 text-sm font-black uppercase tracking-widest ${
+              className={`rounded-full border px-3 py-1 text-sm font-black capitalize ${
                 verificationBadge(org.verificationStatus).className
               }`}
             >
               {verificationBadge(org.verificationStatus).label}
             </span>
             {org.isActive === false && (
-              <span className="rounded-full border border-red-300 bg-red-50 px-3 py-1 text-sm font-black uppercase tracking-widest text-red-700">
+              <span className="rounded-full border border-destructive/40 bg-destructive/10 px-3 py-1 text-sm font-black capitalize text-destructive">
                 Deactivated by platform
               </span>
             )}
@@ -125,7 +125,7 @@ export default function OrgOverview({ org, access, onGoToTab }) {
       <Card className="gap-0 sm:p-6">
         <h2 className={sectionTitle}>Your access</h2>
         {access?.isPlatformAdmin && (
-          <p className="mt-2 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm font-bold text-amber-900">
+          <p className="mt-2 rounded-xl border border-warning/40 bg-warning-soft px-4 py-3 text-sm font-bold text-warning">
             You are viewing this organization as a CricAll platform admin. Your access is supervisory and
             is recorded in the organization audit log.
           </p>
@@ -138,7 +138,7 @@ export default function OrgOverview({ org, access, onGoToTab }) {
               <span
                 key={role}
                 title={ORG_ROLE_DESCRIPTIONS[role]}
-                className="rounded-full border border-cric-accent bg-cric-accent/10 px-3 py-1 text-sm font-black uppercase tracking-widest text-cric-accent"
+                className="rounded-full border border-cric-accent bg-cric-accent/10 px-3 py-1 text-sm font-black capitalize text-cric-accent"
               >
                 {roleLabel(role)}
               </span>
@@ -152,9 +152,9 @@ export default function OrgOverview({ org, access, onGoToTab }) {
             return (
               <div
                 key={permission}
-                className={`flex items-center gap-2 rounded-lg border px-3 py-2 text-sm font-black uppercase tracking-widest ${
+                className={`flex items-center gap-2 rounded-lg border px-3 py-2 text-sm font-black capitalize ${
                   granted
-                    ? "border-green-300 bg-green-50 text-green-800"
+                    ? "border-success/40 bg-success/5 text-success"
                     : "border-cric-border bg-cric-bg text-cric-muted opacity-60"
                 }`}
               >
@@ -203,7 +203,7 @@ export default function OrgOverview({ org, access, onGoToTab }) {
                     </p>
                     <p className={eyebrow}>{formatDateTime(entry.createdAt)}</p>
                   </div>
-                  <p className="mt-1 text-sm font-bold uppercase tracking-wider text-cric-muted">
+                  <p className="mt-1 text-sm font-bold capitalize text-cric-muted">
                     by {entry.actorLabel || entry.actorType || "system"}
                     {entry.targetLabel ? ` · ${entry.targetLabel}` : ""}
                   </p>

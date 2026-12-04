@@ -44,7 +44,7 @@ function statusOf(match) {
 }
 
 const badgeClass = (match, status) => {
-  if (status.live) return "bg-red-700 text-white";
+  if (status.live) return "bg-destructive text-destructive-foreground";
   if (match.status === "completed") return "bg-[var(--ui-text)] text-[var(--ui-surface)]";
   return "border border-[var(--ui-border)] text-[var(--ui-text)]";
 };

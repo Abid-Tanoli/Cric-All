@@ -16,7 +16,7 @@ export default function CommentaryBall({ delivery, useAiCommentary = false, comp
     <div
       className={`grid grid-cols-[2.5rem_1.75rem_minmax(0,1fr)] items-start gap-2 border-b border-cric-border/60 px-1 sm:grid-cols-[3rem_2rem_minmax(0,1fr)] sm:gap-3 sm:px-2 ${
         compact ? "py-2" : "min-h-[44px] py-2.5 sm:py-3"
-      } last:border-b-0 ${wicket ? "bg-red-50/70 dark:bg-red-900/15" : ""}`}
+      } last:border-b-0 ${wicket ? "bg-destructive/70" : ""}`}
     >
       <span className="pt-1 text-sm font-bold tabular-nums text-cric-muted sm:text-sm">
         {label}
@@ -32,7 +32,7 @@ export default function CommentaryBall({ delivery, useAiCommentary = false, comp
         </p>
 
         {dismissal && (
-          <p className="mt-1 text-sm font-black leading-snug text-red-700 dark:text-red-300 sm:text-sm">
+          <p className="mt-1 text-sm font-black leading-snug text-destructive sm:text-sm">
             {dismissal}
           </p>
         )}
@@ -41,7 +41,7 @@ export default function CommentaryBall({ delivery, useAiCommentary = false, comp
           <div className="mt-1 flex items-start gap-1.5">
             <p className="text-sm italic leading-snug text-cric-muted sm:text-sm">{note}</p>
             {ball?.isAi && (
-              <span className="shrink-0 rounded border border-violet-300 px-1 py-0.5 text-sm font-bold uppercase text-violet-600 dark:border-violet-700 dark:text-violet-300">
+              <span className="shrink-0 rounded border border-violet-300 px-1 py-0.5 text-sm font-bold capitalize text-violet-600 dark:border-violet-700 dark:text-violet-300">
                 AI
               </span>
             )}

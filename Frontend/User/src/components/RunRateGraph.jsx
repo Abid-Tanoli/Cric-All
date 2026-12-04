@@ -30,7 +30,7 @@ export default function RunRateGraph({ match, compact = false }) {
   }, [inn1, inn2, match]);
 
   if (!data.points.length || data.points.length <= 1) {
-    return <div className="text-gray-500 text-sm text-center py-8">No second innings data yet</div>;
+    return <div className="text-muted-foreground text-sm text-center py-8">No second innings data yet</div>;
   }
 
   const W = compact ? 400 : 600;
@@ -75,13 +75,13 @@ export default function RunRateGraph({ match, compact = false }) {
       {!compact && (
         <div className="grid grid-cols-2 gap-3 mt-2 text-sm">
           <div className="bg-gray-800 rounded p-2">
-            <div className="text-gray-400">Current RR</div>
+            <div className="text-muted-foreground">Current RR</div>
             <div className="text-green-400 font-semibold text-sm">
               {data.points.length > 0 ? data.points[data.points.length - 1].crr.toFixed(2) : '0.00'}
             </div>
           </div>
           <div className="bg-gray-800 rounded p-2">
-            <div className="text-gray-400">Required RR</div>
+            <div className="text-muted-foreground">Required RR</div>
             <div className="text-red-400 font-semibold text-sm">
               {data.points.length > 0 ? data.points[data.points.length - 1].rrr.toFixed(2) : '0.00'}
             </div>

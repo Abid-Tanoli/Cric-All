@@ -57,7 +57,7 @@ const FormTracker = ({ recentMatches, playerId }) => {
   return (
     <div className="bg-cric-card rounded-xl shadow-sm border border-cric-border overflow-hidden">
       <div className="bg-cric-accent px-6 py-4">
-        <h3 className="text-lg font-black text-cric-on-accent uppercase tracking-tight">
+        <h3 className="text-lg font-black text-cric-on-accent capitalize tracking-tight">
           Form Tracker
         </h3>
         <p className="text-sm text-cric-on-accent/60 font-bold">
@@ -110,7 +110,7 @@ const FormTracker = ({ recentMatches, playerId }) => {
                   : inn.runs >= 30
                   ? "#eab308"
                   : inn.runs >= 15
-                  ? "#f97316"
+                  ? "#eb6834"
                   : "#ef4444";
 
               return (
@@ -155,7 +155,7 @@ const FormTracker = ({ recentMatches, playerId }) => {
                     fontSize="14"
                     fill="#94a3b8"
                     fontWeight="bold"
-                    style={{ textTransform: "uppercase" }}
+                    style={{ textTransform: "capitalize" }}
                   >
                     {inn.opposition?.slice(0, 4) || "?"}
                   </text>
@@ -168,19 +168,19 @@ const FormTracker = ({ recentMatches, playerId }) => {
         {/* Legend */}
         <div className="flex items-center justify-center gap-6 mt-4 text-sm font-bold text-cric-muted">
           <div className="flex items-center gap-2">
-            <span className="w-3 h-3 rounded-sm bg-green-500" />
+            <span className="w-3 h-3 rounded-sm bg-success" />
             50+
           </div>
           <div className="flex items-center gap-2">
-            <span className="w-3 h-3 rounded-sm bg-yellow-500" />
+            <span className="w-3 h-3 rounded-sm bg-primary" />
             30-49
           </div>
           <div className="flex items-center gap-2">
-            <span className="w-3 h-3 rounded-sm bg-orange-500" />
+            <span className="w-3 h-3 rounded-sm bg-primary" />
             15-29
           </div>
           <div className="flex items-center gap-2">
-            <span className="w-3 h-3 rounded-sm bg-red-500" />
+            <span className="w-3 h-3 rounded-sm bg-destructive" />
             0-14
           </div>
         </div>

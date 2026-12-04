@@ -4,9 +4,9 @@ import { initSocket } from "../services/socket";
 
 const BADGE = {
   6: { marker: "6", label: "SIX!", class: "bg-purple-600" },
-  4: { marker: "4", label: "FOUR!", class: "bg-blue-600" },
+  4: { marker: "4", label: "FOUR!", class: "bg-link" },
   0: { marker: "0", label: "DOT", class: "bg-slate-600" },
-  W: { marker: "W", label: "OUT!", class: "bg-red-600" },
+  W: { marker: "W", label: "OUT!", class: "bg-destructive" },
 };
 
 function getBadge(runs, isWicket) {
@@ -89,7 +89,7 @@ export default function SeriesLiveCommentary({ seriesId }) {
   if (!isLive) {
     return (
       <div className="bg-cric-card rounded-xl shadow-sm border border-cric-border p-6 text-center">
-        <p className="text-cric-muted font-bold uppercase tracking-wider text-sm">Match not live</p>
+        <p className="text-cric-muted font-bold text-sm">Match not live</p>
       </div>
     );
   }
@@ -98,15 +98,15 @@ export default function SeriesLiveCommentary({ seriesId }) {
     <div className="bg-cric-card rounded-xl shadow-sm border border-cric-border overflow-hidden">
       <div className="bg-cric-accent px-6 py-4 flex items-center gap-3">
         <span className="relative flex h-3 w-3">
-          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75" />
-          <span className="relative inline-flex rounded-full h-3 w-3 bg-green-500" />
+          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-success opacity-75" />
+          <span className="relative inline-flex rounded-full h-3 w-3 bg-success" />
         </span>
-        <h3 className="text-cric-on-accent font-black uppercase tracking-wider text-sm">LIVE COMMENTARY</h3>
+        <h3 className="text-cric-on-accent font-black text-sm">LIVE COMMENTARY</h3>
       </div>
 
       <div className="p-4 space-y-3">
         {feed.length === 0 ? (
-          <p className="text-cric-muted text-sm font-bold uppercase tracking-wider text-center py-4">
+          <p className="text-cric-muted text-sm font-bold capitalize text-center py-4">
             Waiting for first ball...
           </p>
         ) : (
@@ -116,11 +116,11 @@ export default function SeriesLiveCommentary({ seriesId }) {
               <div
                 key={item.id || idx}
                 className={`p-3 rounded-lg border text-sm ${
-                  item.isWicket ? "bg-red-50 border-red-200" : "bg-cric-bg border-cric-border"
+                  item.isWicket ? "bg-destructive/10 border-destructive/40" : "bg-cric-bg border-cric-border"
                 }`}
               >
                 <div className="flex items-center justify-between mb-1">
-                  <span className="text-sm font-bold text-cric-muted uppercase tracking-wider">
+                  <span className="text-sm font-bold text-cric-muted capitalize">
                     {item.over}
                   </span>
                   <span className={`inline-block px-2 py-0.5 rounded-full text-sm font-black text-white ${badge.class}`}>

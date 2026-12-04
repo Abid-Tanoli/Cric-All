@@ -27,13 +27,13 @@ function CompetitionCard({ orgId, competition, kind, canManage, onOpen, onEdit }
     <div className={cardSubtle}>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="truncate text-sm font-black uppercase tracking-wide">{competition.name}</p>
+          <p className="truncate text-sm font-black capitalize">{competition.name}</p>
           <p className="mt-1 text-sm font-semibold text-cric-muted">
             {label} · {competition.format || competition.matchType || "—"} ·{" "}
             {teamCount(competition)} team{teamCount(competition) === 1 ? "" : "s"}
             {competition.venue ? ` · ${competition.venue}` : ""}
           </p>
-          <p className="mt-1 text-sm font-black uppercase tracking-widest text-cric-muted">
+          <p className="mt-1 text-sm font-black capitalize text-cric-muted">
             {formatDate(competition.startDate)} – {formatDate(competition.endDate)} ·{" "}
             {competition.status || "upcoming"}
           </p>

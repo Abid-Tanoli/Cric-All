@@ -244,13 +244,13 @@ export const ballLabel = (ball) => {
 };
 
 export const ballClass = (ball) => {
-  if (ball?.wicketCancelled) return "bg-orange-600 text-white ring-2 ring-red-400";
-  if (ball?.isWicket) return "bg-red-600 text-white";
-  if (ball?.isWide || ball?.isNoBall) return "bg-orange-500 text-white";
+  if (ball?.wicketCancelled) return "bg-primary text-primary-foreground ring-2 ring-destructive";
+  if (ball?.isWicket) return "bg-destructive text-destructive-foreground";
+  if (ball?.isWide || ball?.isNoBall) return "bg-primary text-primary-foreground";
   if (ball?.runs === 6) return "bg-purple-600 text-white";
-  if (ball?.runs === 4) return "bg-blue-600 text-white";
-  if ((ball?.runs || 0) > 0) return "bg-slate-700 text-white";
-  return "bg-slate-300 text-slate-700";
+  if (ball?.runs === 4) return "bg-link text-link-foreground";
+  if ((ball?.runs || 0) > 0) return "bg-night text-night-foreground";
+  return "bg-border text-muted-foreground";
 };
 
 export const ballResultText = (ball) => {
@@ -272,11 +272,11 @@ export const labelize = (value) =>
     .replace(/\b\w/g, (letter) => letter.toUpperCase());
 
 export const TAG_COLORS = {
-  "line-length": "bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 border-blue-200 dark:border-blue-700",
+  "line-length": "bg-link/10 text-link border-link/30",
   movement: "bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300 border-purple-200 dark:border-purple-700",
-  shot: "bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300 border-green-200 dark:border-green-700",
-  direction: "bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-700",
-  default: "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-600",
+  shot: "bg-success/5 text-success border-success/40",
+  direction: "bg-warning-soft text-warning border-warning/40",
+  default: "bg-muted text-muted-foreground border-border",
 };
 
 export const ballDataPoints = (ball) => {

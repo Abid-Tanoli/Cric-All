@@ -57,22 +57,22 @@ function AwardCard({ title, kind, player, rows }) {
   const content = (
     <>
       <div className="flex items-center justify-between gap-2">
-        <span className="text-sm font-black uppercase tracking-widest text-amber-700 dark:text-amber-300">
+        <span className="text-sm font-black capitalize text-warning">
           {official ? "Official award" : "Top by stats"}
         </span>
-        <span aria-hidden="true" className="text-xl text-amber-500"><Icon name="trophy" /></span>
+        <span aria-hidden="true" className="text-xl text-warning"><Icon name="trophy" /></span>
       </div>
       <div className="mt-4 flex min-w-0 items-center gap-4">
         {photo ? (
           <img
             src={photo}
             alt={player.name || "Player"}
-            className="h-24 w-24 shrink-0 rounded-full border-4 border-amber-400 object-cover"
+            className="h-24 w-24 shrink-0 rounded-full border-4 border-warning object-cover"
           />
         ) : (
           <div
             aria-label={`${player.name || "Player"} avatar`}
-            className="flex h-24 w-24 shrink-0 items-center justify-center rounded-full border-4 border-amber-400 bg-amber-500/15 text-2xl font-black text-amber-700 dark:text-amber-300"
+            className="flex h-24 w-24 shrink-0 items-center justify-center rounded-full border-4 border-warning bg-warning/15 text-2xl font-black text-warning"
           >
             {initials(player.name)}
           </div>
@@ -84,7 +84,7 @@ function AwardCard({ title, kind, player, rows }) {
         </div>
       </div>
       {player.citation && (
-        <p className="mt-3 rounded-lg bg-amber-500/10 px-2 py-1 text-sm font-semibold italic text-amber-800 dark:text-amber-200">
+        <p className="mt-3 rounded-lg bg-warning/10 px-2 py-1 text-sm font-semibold italic text-warning">
           &ldquo;{player.citation}&rdquo;
         </p>
       )}
@@ -92,7 +92,7 @@ function AwardCard({ title, kind, player, rows }) {
     </>
   );
 
-  const className = "block min-w-0 rounded-xl border border-amber-300/70 bg-cric-card p-4 shadow-sm transition-colors hover:border-amber-500 dark:border-amber-700/70 dark:hover:border-amber-400";
+  const className = "block min-w-0 rounded-xl border border-warning/70 bg-cric-card p-4 shadow-sm transition-colors hover:border-warning";
   return player.playerId ? (
     <Link to={`/players/${player.playerId}`} className={className} data-testid={`award-card-${kind}`}>
       {content}
@@ -192,7 +192,7 @@ export default function TournamentAwardsShowcase({ stats = {}, showDerived = fal
 
   return (
     <section className="min-w-0" aria-label="Tournament awards" data-testid="tournament-awards-showcase">
-      <h2 className="mb-4 text-lg font-black uppercase tracking-tight text-cric-text">Tournament Awards</h2>
+      <h2 className="mb-4 text-lg font-black tracking-tight text-cric-text">Tournament Awards</h2>
       <div className="grid min-w-0 grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
         {awards.map((award) => (
           <AwardCard

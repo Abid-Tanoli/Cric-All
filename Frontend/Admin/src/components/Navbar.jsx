@@ -61,7 +61,7 @@ export default function Navbar({ onMenuClick, compact = false }) {
         </div>
         <button
           onClick={handleLogout}
-          className="px-4 py-2 bg-cric-accent hover:bg-orange-600 text-cric-on-accent text-sm font-bold uppercase rounded-lg transition-colors"
+          className="px-4 py-2 bg-cric-accent hover:bg-primary/90 text-cric-on-accent text-sm font-bold capitalize rounded-lg transition-colors"
         >
           Logout
         </button>

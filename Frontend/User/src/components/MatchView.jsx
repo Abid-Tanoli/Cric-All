@@ -26,17 +26,17 @@ export default function MatchView({ matchId }) {
     fetchMatch();
   }, [matchId]);
 
-  if (loading) return <p className="text-gray-500">Loading match details...</p>;
-  if (error) return <p className="text-red-500">{error}</p>;
-  if (!match) return <p className="text-gray-400">Match not found</p>;
+  if (loading) return <p className="text-muted-foreground">Loading match details...</p>;
+  if (error) return <p className="text-destructive">{error}</p>;
+  if (!match) return <p className="text-muted-foreground">Match not found</p>;
 
   return (
     <div className="space-y-6">
-      <div className="bg-white p-4 rounded-xl shadow border border-gray-200">
+      <div className="bg-white p-4 rounded-xl shadow border border-border">
         <h2 className="text-2xl font-bold mb-2">{match.name}</h2>
-        <p className="text-gray-600">Date: {match.date || "TBA"}</p>
-        <p className="text-gray-600">Venue: {match.venue || "TBA"}</p>
-        <p className="text-gray-600">Status: {match.status || "TBA"}</p>
+        <p className="text-muted-foreground">Date: {match.date || "TBA"}</p>
+        <p className="text-muted-foreground">Venue: {match.venue || "TBA"}</p>
+        <p className="text-muted-foreground">Status: {match.status || "TBA"}</p>
       </div>
 
       <Scoreboard matchId={matchId} />

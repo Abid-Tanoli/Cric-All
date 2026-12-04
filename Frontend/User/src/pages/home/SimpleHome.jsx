@@ -235,7 +235,7 @@ export default function SimpleHome({ matches = [], loading = false, tournaments 
       {/* Phone: one column in the original order. Desktop (lg+): matches on the
           left, team finder / search / tournaments / community on the right. */}
       <div className="page-container space-y-6 py-4 lg:py-6">
-        <section aria-labelledby="home-hero" className="rounded-2xl bg-[#0a0e14] p-5 text-white">
+        <section aria-labelledby="home-hero" className="rounded-2xl bg-night p-5 text-night-foreground">
           <h1 id="home-hero" className="text-2xl font-bold">
             Local cricket, live
           </h1>

@@ -17,16 +17,16 @@ export function FixtureCard({ match }) {
     <Link
       to={`/match/${match._id}`}
       className={`block bg-cric-card rounded-xl shadow-sm overflow-hidden border hover:shadow-md transition-all ${
-        isLive ? "border-red-200" : "border-cric-border"
+        isLive ? "border-destructive/40" : "border-cric-border"
       }`}
     >
       <div className="p-4">
         <div className="flex items-center justify-between mb-3 gap-2">
-          <span className="text-sm font-bold text-cric-muted uppercase tracking-wider truncate">
+          <span className="text-sm font-bold text-cric-muted capitalize truncate">
             {match.matchNumber ? `Match ${match.matchNumber}` : match.title || match.round || ""}
           </span>
           {isLive ? (
-            <span className="px-2 py-0.5 bg-red-600 text-white rounded-full text-sm font-bold uppercase shrink-0">
+            <span className="px-2 py-0.5 bg-destructive text-destructive-foreground rounded-full text-sm font-bold capitalize shrink-0">
               {status.replace("_", " ")}
             </span>
           ) : (
@@ -45,7 +45,7 @@ export function FixtureCard({ match }) {
                 <div key={idx} className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
                     {team?.logo && <img src={team.logo} alt="" className="w-6 h-6 rounded-full object-cover" />}
-                    <span className="font-bold text-sm text-cric-text uppercase">{team?.shortName || team?.name || "TBD"}</span>
+                    <span className="font-bold text-sm text-cric-text capitalize">{team?.shortName || team?.name || "TBD"}</span>
                   </div>
                   <span className="font-black text-sm text-cric-text">
                     {inn.runs || 0}/{inn.wickets || 0}
@@ -65,7 +65,7 @@ export function FixtureCard({ match }) {
                 {idx > 0 && <span className="text-sm font-black text-cric-muted">VS</span>}
                 <div className="flex flex-col items-center flex-1">
                   {team?.logo && <img src={team.logo} alt="" className="w-8 h-8 rounded-full object-cover mb-1" />}
-                  <span className="font-bold text-sm text-cric-text uppercase text-center">{team?.shortName || team?.name}</span>
+                  <span className="font-bold text-sm text-cric-text capitalize text-center">{team?.shortName || team?.name}</span>
                 </div>
               </React.Fragment>
             ))}
@@ -74,7 +74,7 @@ export function FixtureCard({ match }) {
 
         {isCompleted && match.result?.description && (
           <div className="mt-3 pt-3 border-t border-cric-border">
-            <p className="text-sm font-bold text-green-700">{match.result.description}</p>
+            <p className="text-sm font-bold text-success">{match.result.description}</p>
           </div>
         )}
         {!isCompleted && !isLive && match.startAt && (
@@ -93,7 +93,7 @@ export function MatchGroup({ title, color = "bg-cric-muted", matches = [] }) {
   if (!matches.length) return null;
   return (
     <div data-testid={`match-group-${title}`}>
-      <h2 className="text-xl font-black text-cric-text uppercase tracking-tight mb-4 flex items-center gap-2">
+      <h2 className="text-xl font-black text-cric-text capitalize tracking-tight mb-4 flex items-center gap-2">
         <span className={`w-2 h-6 ${color} rounded-full`} />
         {title} ({matches.length})
       </h2>

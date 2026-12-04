@@ -118,16 +118,17 @@ describe("SeriesList local events and tournaments", () => {
 
     await screen.findByText(ongoingTournament.name);
 
-    fireEvent.click(screen.getByRole("button", { name: "Status: Completed" }));
+    const status = screen.getByRole("combobox", { name: "Status" });
+    fireEvent.change(status, { target: { value: "completed" } });
     expect(screen.getByText(completedTournament.name)).toBeInTheDocument();
     expect(screen.queryByText(ongoingTournament.name)).not.toBeInTheDocument();
     expect(screen.queryByText(localEvent.name)).not.toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole("button", { name: "Status: In Progress" }));
+    fireEvent.change(status, { target: { value: "ongoing" } });
     expect(screen.getByText(ongoingTournament.name)).toBeInTheDocument();
     expect(screen.queryByText(completedTournament.name)).not.toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole("button", { name: "Status: All" }));
+    fireEvent.change(status, { target: { value: "" } });
     expect(screen.getByText(ongoingTournament.name)).toBeInTheDocument();
     expect(screen.getByText(completedTournament.name)).toBeInTheDocument();
     expect(screen.getByText(localEvent.name)).toBeInTheDocument();
@@ -138,7 +139,8 @@ describe("SeriesList local events and tournaments", () => {
 
     await screen.findByText(ongoingTournament.name);
 
-    fireEvent.click(screen.getByRole("button", { name: /^tournament \(\d+\)$/i }));
+    expect(screen.getByRole("option", { name: /^Tournament \(2\)$/ })).toBeInTheDocument();
+    fireEvent.change(screen.getByRole("combobox", { name: "Event type" }), { target: { value: "tournament" } });
     expect(screen.getByText(ongoingTournament.name)).toBeInTheDocument();
     expect(screen.getByText(completedTournament.name)).toBeInTheDocument();
     expect(screen.queryByText(localEvent.name)).not.toBeInTheDocument();

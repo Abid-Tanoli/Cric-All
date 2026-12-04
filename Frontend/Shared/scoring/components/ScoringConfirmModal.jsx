@@ -2,8 +2,8 @@ export default function ScoringConfirmModal({ open, title, message, confirmLabel
   if (!open) return null;
 
   const buttonClass = variant === "danger"
-    ? "bg-red-600 hover:bg-red-700 text-white"
-    : "bg-cric-accent hover:bg-orange-600 text-cric-on-accent";
+    ? "bg-destructive hover:bg-destructive/90 text-destructive-foreground"
+    : "bg-cric-accent hover:bg-primary/90 text-cric-on-accent";
 
   return (
     <div className="fixed inset-0 z-[9998] flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
@@ -13,10 +13,10 @@ export default function ScoringConfirmModal({ open, title, message, confirmLabel
           <p className="text-sm leading-relaxed text-cric-muted">{message}</p>
         </div>
         <div className="flex gap-3 px-6 pb-6">
-          <button type="button" onClick={onCancel} className="min-h-11 flex-1 rounded-xl bg-black/5 py-3 text-sm font-black uppercase tracking-widest text-cric-muted">
+          <button type="button" onClick={onCancel} className="min-h-11 flex-1 rounded-xl bg-black/5 py-3 text-sm font-black capitalize text-cric-muted">
             {cancelLabel || "Cancel"}
           </button>
-          <button type="button" onClick={onConfirm} className={`min-h-11 flex-1 rounded-xl py-3 text-sm font-black uppercase tracking-widest ${buttonClass}`}>
+          <button type="button" onClick={onConfirm} className={`min-h-11 flex-1 rounded-xl py-3 text-sm font-black capitalize ${buttonClass}`}>
             {confirmLabel || "Confirm"}
           </button>
         </div>

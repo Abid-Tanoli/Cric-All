@@ -186,7 +186,7 @@ export default function Live() {
             <button
               key={tab.key}
               onClick={() => setActiveTab(tab.key)}
-              className={`px-6 py-4 text-sm font-black uppercase tracking-widest transition-all relative whitespace-nowrap ${activeTab === tab.key ? 'text-cric-text' : 'text-cric-muted hover:text-cric-text'}`}
+              className={`px-6 py-4 text-sm font-black capitalize transition-all relative whitespace-nowrap ${activeTab === tab.key ? 'text-cric-text' : 'text-cric-muted hover:text-cric-text'}`}
             >
               {tab.label}
               {activeTab === tab.key && <div className="absolute bottom-0 left-0 right-0 h-1 bg-cric-accent rounded-t" />}
@@ -214,8 +214,8 @@ export default function Live() {
         {/* YESTERDAY - RESULTS */}
         {showResults && (
           <div className="mb-10">
-            <h2 className="text-xl font-black text-cric-text uppercase tracking-tight mb-4 flex items-center gap-2">
-              <span className="w-2 h-6 bg-green-600 rounded-full"></span>
+            <h2 className="text-xl font-black text-cric-text capitalize tracking-tight mb-4 flex items-center gap-2">
+              <span className="w-2 h-6 bg-success rounded-full"></span>
               Results
             </h2>
             <div className="space-y-4">
@@ -227,10 +227,10 @@ export default function Live() {
                 >
                   <div className="p-5">
                     <div className="flex items-center justify-between mb-4">
-                      <span className="text-sm font-bold text-cric-muted uppercase tracking-wider">
+                      <span className="text-sm font-bold text-cric-muted capitalize">
                         {match.matchSubcategory || match.series} • {formatDate(match.startAt)}
                       </span>
-                      <span className="px-2 py-0.5 bg-green-100 text-green-700 rounded-full text-sm font-bold uppercase">
+                      <span className="px-2 py-0.5 bg-success/5 text-success rounded-full text-sm font-bold capitalize">
                         Complete
                       </span>
                     </div>
@@ -252,7 +252,7 @@ export default function Live() {
                     </div>
                     {match.result?.description && (
                       <div className="mt-4 pt-4 border-t border-cric-border">
-                        <p className="text-sm font-bold text-green-700">{match.result.description}</p>
+                        <p className="text-sm font-bold text-success">{match.result.description}</p>
                       </div>
                     )}
                     <div className="mt-3 flex gap-2 text-sm text-cric-muted">
@@ -272,8 +272,8 @@ export default function Live() {
         {/* LIVE MATCHES */}
         {showLive && (
           <div className="mb-10">
-            <h2 className="text-xl font-black text-cric-text uppercase tracking-tight mb-4 flex items-center gap-2">
-              <span className="w-2 h-6 bg-red-600 rounded-full animate-pulse"></span>
+            <h2 className="text-xl font-black text-cric-text capitalize tracking-tight mb-4 flex items-center gap-2">
+              <span className="w-2 h-6 bg-destructive rounded-full animate-pulse"></span>
               Live Now
             </h2>
             <div className="space-y-4">
@@ -281,17 +281,17 @@ export default function Live() {
                 <Link
                   key={match._id}
                   to={`/match/${match._id}`}
-                  className="block bg-cric-card rounded-xl shadow-lg overflow-hidden border-2 border-red-500 hover:shadow-xl transition-all"
+                  className="block bg-cric-card rounded-xl shadow-lg overflow-hidden border-2 border-destructive hover:shadow-xl transition-all"
                 >
                   <div className="p-5">
                     <div className="flex items-center justify-between mb-4">
-                      <span className="text-sm font-bold text-cric-muted uppercase tracking-wider">
+                      <span className="text-sm font-bold text-cric-muted capitalize">
                         {[
                           match.matchSubcategory || match.series || match.tournament?.name || match.matchType,
                           match.startAt && formatDate(match.startAt),
                         ].filter(Boolean).join(' • ')}
                       </span>
-                      <span className="px-3 py-1 bg-red-600 text-white rounded-full text-sm font-bold uppercase animate-pulse">
+                      <span className="px-3 py-1 bg-destructive text-destructive-foreground rounded-full text-sm font-bold capitalize animate-pulse">
                         {isInningsBreak(match) ? 'Innings Break' : 'LIVE'}
                       </span>
                     </div>
@@ -305,7 +305,7 @@ export default function Live() {
                             <div className="flex items-center gap-3">
                               {team.logo && <img src={team.logo} alt={team.name} className="w-8 h-8 rounded-full object-cover" />}
                               <span className="font-bold text-base text-cric-text">{team.shortName || team.name}</span>
-                              {isBatting && <span className="text-green-600 text-sm">*</span>}
+                              {isBatting && <span className="text-success text-sm">*</span>}
                             </div>
                             <span className="font-black text-base text-cric-text">
                               {inn.runs || 0}/{inn.wickets || 0} <span className="text-sm text-cric-muted font-bold">({inn.overs || 0}.{(inn.balls || 0) % 6} ov)</span>
@@ -336,8 +336,8 @@ export default function Live() {
         {/* TODAY - UPCOMING */}
         {showTodayUpcoming && (
           <div className="mb-10">
-            <h2 className="text-xl font-black text-cric-text uppercase tracking-tight mb-4 flex items-center gap-2">
-              <span className="w-2 h-6 bg-blue-600 rounded-full"></span>
+            <h2 className="text-xl font-black text-cric-text capitalize tracking-tight mb-4 flex items-center gap-2">
+              <span className="w-2 h-6 bg-link rounded-full"></span>
               Today's Upcoming
             </h2>
             <div className="space-y-3">
@@ -349,10 +349,10 @@ export default function Live() {
                 >
                   <div className="p-5">
                     <div className="flex items-center justify-between mb-3">
-                      <span className="text-sm font-bold text-cric-muted uppercase tracking-wider">
+                      <span className="text-sm font-bold text-cric-muted capitalize">
                         {match.matchSubcategory || match.series}
                       </span>
-                      <span className="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm font-bold uppercase">
+                      <span className="px-3 py-1 bg-link/10 text-link rounded-full text-sm font-bold capitalize">
                         {formatTime(match.startAt)}
                       </span>
                     </div>
@@ -378,7 +378,7 @@ export default function Live() {
         {/* TOMORROW */}
         {showTomorrow && (
           <div className="mb-10">
-            <h2 className="text-xl font-black text-cric-text uppercase tracking-tight mb-4 flex items-center gap-2">
+            <h2 className="text-xl font-black text-cric-text capitalize tracking-tight mb-4 flex items-center gap-2">
               <span className="w-2 h-6 bg-cric-muted rounded-full"></span>
               Tomorrow
             </h2>
@@ -411,7 +411,7 @@ export default function Live() {
         {/* NO MATCHES (or none for this tab): never leave the page blank */}
         {nothingToShow && (
           <div className="text-center py-20 bg-cric-card rounded-2xl border border-cric-border">
-            <p className="text-sm font-black text-cric-muted uppercase tracking-widest">
+            <p className="text-sm font-black text-cric-muted capitalize">
               {matches.length === 0 ? "No matches available" : EMPTY_TEXT[activeTab]}
             </p>
             {matches.length === 0 ? (

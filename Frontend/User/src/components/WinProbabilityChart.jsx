@@ -11,9 +11,9 @@ const WinProbabilityChart = ({ winProbHistory = [], currentBattingProb = 50, cur
   const currentOver = latestEntry?.over || 0;
 
   return (
-    <div className="bg-[#0d1b2a] dark:bg-[#020617] rounded-3xl p-6 border border-slate-800/50">
+    <div className="bg-slate-900 dark:bg-slate-950 rounded-3xl p-6 border border-slate-800/50">
       <div className="flex justify-between items-center mb-4">
-        <h3 className="text-cric-accent text-sm font-black uppercase tracking-widest">Win Probability</h3>
+        <h3 className="text-cric-accent text-sm font-black">Win Probability</h3>
         <span className="text-sm text-cric-muted">Over {currentOver}</span>
       </div>
 
@@ -22,7 +22,7 @@ const WinProbabilityChart = ({ winProbHistory = [], currentBattingProb = 50, cur
           <div className="w-16 text-sm text-cric-muted font-medium">{battingTeamName}</div>
           <div className="flex-1 h-6 bg-slate-800 rounded-full overflow-hidden">
             <div 
-              className="h-full bg-gradient-to-r from-green-500 to-green-400 transition-all duration-500"
+              className="h-full bg-night transition-all duration-500"
               style={{ width: `${currentBattingProb}%` }}
             />
           </div>
@@ -33,7 +33,7 @@ const WinProbabilityChart = ({ winProbHistory = [], currentBattingProb = 50, cur
           <div className="w-16 text-sm text-cric-muted font-medium">{bowlingTeamName}</div>
           <div className="flex-1 h-6 bg-slate-800 rounded-full overflow-hidden">
             <div 
-              className="h-full bg-gradient-to-r from-red-500 to-red-400 transition-all duration-500"
+              className="h-full bg-night transition-all duration-500"
               style={{ width: `${currentBowlingProb}%` }}
             />
           </div>

@@ -87,10 +87,10 @@ export default function Players() {
 
       {/* Hero */}
       <div className="bg-cric-accent text-cric-on-accent py-10 sm:py-14 relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-blue-600/10 rounded-full -mr-48 -mt-48 blur-3xl" />
+        <div className="absolute top-0 right-0 w-96 h-96 bg-link/10 rounded-full -mr-48 -mt-48 blur-3xl" />
         <div className="page-container relative">
-          <h1 className="text-4xl sm:text-5xl font-black uppercase tracking-tighter italic mb-3">Players</h1>
-          <p className="text-white/80 font-bold uppercase tracking-wider text-sm">Browse players from teams across CricAll</p>
+          <h1 className="text-4xl sm:text-5xl font-black tracking-tighter italic mb-3">Players</h1>
+          <p className="text-white/80 font-bold text-sm">Browse players from teams across CricAll</p>
         </div>
       </div>
 
@@ -137,8 +137,8 @@ export default function Players() {
       <div className="page-container py-8">
         {loading ? (
           <div className="flex flex-col items-center justify-center py-24">
-            <div className="w-12 h-12 border-4 border-blue-600 border-t-transparent rounded-full animate-spin mb-4" />
-            <p className="text-cric-muted font-black uppercase tracking-widest text-sm">Loading players...</p>
+            <div className="w-12 h-12 border-4 border-link border-t-transparent rounded-full animate-spin mb-4" />
+            <p className="text-cric-muted font-black text-sm">Loading players...</p>
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6">
@@ -151,8 +151,8 @@ export default function Players() {
                 <div className="w-16 h-16 bg-cric-bg rounded-full flex items-center justify-center mb-6">
                   <svg className="w-8 h-8 text-slate-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
                 </div>
-                <h4 className="text-xl font-black text-cric-accent uppercase tracking-tighter italic">No Players Found</h4>
-                <p className="text-cric-muted text-sm mt-2 text-center max-w-xs uppercase tracking-widest text-sm font-black">Try a different name, team or role.</p>
+                <h4 className="text-xl font-black text-cric-accent tracking-tighter italic">No Players Found</h4>
+                <p className="text-cric-muted text-sm mt-2 text-center max-w-xs text-sm font-black">Try a different name, team or role.</p>
               </div>
             )}
           </div>

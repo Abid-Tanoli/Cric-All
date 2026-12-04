@@ -35,20 +35,20 @@ const TeamProfile = () => {
 
     const getPlayerRoleColor = (role) => {
         const colors = {
-            Batsman: 'bg-orange-100 text-orange-800',
-            Bowler: 'bg-green-100 text-green-800',
+            Batsman: 'bg-primary/15 text-link',
+            Bowler: 'bg-success/5 text-success',
             'All-rounder': 'bg-purple-100 text-purple-800',
-            'Wicket-keeper': 'bg-blue-100 text-blue-800',
+            'Wicket-keeper': 'bg-link/10 text-link',
         };
-        return colors[role] || 'bg-slate-100 text-slate-800';
+        return colors[role] || 'bg-muted text-foreground';
     };
 
     if (loading) {
         return (
-            <div className="min-h-screen bg-gradient-to-b from-slate-100 to-slate-50 p-6 lg:p-10 flex items-center justify-center">
+            <div className="min-h-screen bg-muted p-6 lg:p-10 flex items-center justify-center">
                 <div className="text-center">
-                    <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#031d44] mx-auto mb-4"></div>
-                    <p className="text-slate-500 font-bold">Loading team profile...</p>
+                    <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-foreground mx-auto mb-4"></div>
+                    <p className="text-muted-foreground font-bold">Loading team profile...</p>
                 </div>
             </div>
         );
@@ -56,12 +56,12 @@ const TeamProfile = () => {
 
     if (error || !team) {
         return (
-            <div className="min-h-screen bg-gradient-to-b from-slate-100 to-slate-50 p-6 lg:p-10 flex items-center justify-center">
+            <div className="min-h-screen bg-muted p-6 lg:p-10 flex items-center justify-center">
                 <div className="text-center">
-                    <p className="text-red-600 font-bold text-xl mb-4">{error || 'Team not found'}</p>
+                    <p className="text-destructive font-bold text-xl mb-4">{error || 'Team not found'}</p>
                     <button
                         onClick={() => navigate(-1)}
-                        className="bg-[#031d44] hover:bg-slate-800 text-white font-black text-sm uppercase tracking-widest rounded-xl px-6 py-3"
+                        className="bg-night hover:bg-night/90 text-night-foreground font-black text-sm capitalize rounded-xl px-6 py-3"
                     >
                         Go Back
                     </button>
@@ -79,17 +79,17 @@ const TeamProfile = () => {
     };
 
     return (
-        <div className="min-h-screen bg-gradient-to-b from-slate-100 to-slate-50 p-6 lg:p-10">
+        <div className="min-h-screen bg-muted p-6 lg:p-10">
             {/* Header */}
             <div className="mb-8">
                 <button
                     onClick={() => navigate(-1)}
-                    className="text-slate-600 hover:text-[#031d44] font-bold text-sm mb-4 inline-block"
+                    className="text-muted-foreground hover:text-foreground font-bold text-sm mb-4 inline-block"
                 >
                     &larr; Back
                 </button>
-                <div className="bg-white rounded-2xl shadow-xl border border-slate-100 overflow-hidden">
-                    <div className="h-32 bg-gradient-to-r from-[#031d44] to-blue-900" />
+                <div className="bg-white rounded-2xl shadow-xl border border-border overflow-hidden">
+                    <div className="h-32 bg-night" />
                     <div className="px-6 pb-6 -mt-16">
                         <div className="flex flex-col md:flex-row md:items-end gap-6">
                             {team.logo ? (
@@ -99,25 +99,25 @@ const TeamProfile = () => {
                                     className="w-32 h-32 rounded-2xl border-4 border-white shadow-lg object-cover bg-white"
                                 />
                             ) : (
-                                <div className="w-32 h-32 rounded-2xl border-4 border-white shadow-lg bg-[#031d44] flex items-center justify-center text-white text-4xl font-black">
+                                <div className="w-32 h-32 rounded-2xl border-4 border-white shadow-lg bg-night flex items-center justify-center text-night-foreground text-4xl font-black">
                                     {team.shortName?.toUpperCase() || team.name?.charAt(0)}
                                 </div>
                             )}
                             <div className="flex-1">
-                                <h1 className="text-4xl lg:text-5xl font-black text-[#031d44]">{team.name}</h1>
-                                <p className="text-slate-500 text-lg">{team.shortName}</p>
-                                {team.owner && <p className="text-slate-500">Owner: {team.owner}</p>}
+                                <h1 className="text-4xl lg:text-5xl font-black text-foreground">{team.name}</h1>
+                                <p className="text-muted-foreground text-lg">{team.shortName}</p>
+                                {team.owner && <p className="text-muted-foreground">Owner: {team.owner}</p>}
                             </div>
                             <div className="flex gap-2">
                                 <Link
                                     to={`/teams/${id}/edit`}
-                                    className="bg-[#031d44] hover:bg-slate-800 text-white font-black text-sm uppercase tracking-widest rounded-xl px-6 py-3"
+                                    className="bg-night hover:bg-night/90 text-night-foreground font-black text-sm capitalize rounded-xl px-6 py-3"
                                 >
                                     Edit
                                 </Link>
                                 <button
                                     onClick={() => setShowDeleteConfirm(true)}
-                                    className="bg-red-600 hover:bg-red-700 text-white font-black text-sm uppercase tracking-widest rounded-xl px-6 py-3"
+                                    className="bg-destructive hover:bg-destructive/90 text-destructive-foreground font-black text-sm capitalize rounded-xl px-6 py-3"
                                 >
                                     Delete
                                 </button>
@@ -129,38 +129,38 @@ const TeamProfile = () => {
 
             {/* Stats Summary */}
             <div className="grid grid-cols-2 lg:grid-cols-5 gap-4 mb-8">
-                <div className="bg-white rounded-2xl shadow-xl border border-slate-100 p-6 text-center">
-                    <p className="text-4xl font-black text-[#031d44]">{players.length}</p>
-                    <p className="text-slate-500 font-bold text-sm uppercase tracking-wider mt-1">Total Players</p>
+                <div className="bg-white rounded-2xl shadow-xl border border-border p-6 text-center">
+                    <p className="text-4xl font-black text-foreground">{players.length}</p>
+                    <p className="text-muted-foreground font-bold text-sm mt-1">Total Players</p>
                 </div>
-                <div className="bg-white rounded-2xl shadow-xl border border-slate-100 p-6 text-center">
-                    <p className="text-4xl font-black text-orange-600">{playerStats.batsmen}</p>
-                    <p className="text-slate-500 font-bold text-sm uppercase tracking-wider mt-1">Batsmen</p>
+                <div className="bg-white rounded-2xl shadow-xl border border-border p-6 text-center">
+                    <p className="text-4xl font-black text-link">{playerStats.batsmen}</p>
+                    <p className="text-muted-foreground font-bold text-sm mt-1">Batsmen</p>
                 </div>
-                <div className="bg-white rounded-2xl shadow-xl border border-slate-100 p-6 text-center">
-                    <p className="text-4xl font-black text-green-600">{playerStats.bowlers}</p>
-                    <p className="text-slate-500 font-bold text-sm uppercase tracking-wider mt-1">Bowlers</p>
+                <div className="bg-white rounded-2xl shadow-xl border border-border p-6 text-center">
+                    <p className="text-4xl font-black text-success">{playerStats.bowlers}</p>
+                    <p className="text-muted-foreground font-bold text-sm mt-1">Bowlers</p>
                 </div>
-                <div className="bg-white rounded-2xl shadow-xl border border-slate-100 p-6 text-center">
+                <div className="bg-white rounded-2xl shadow-xl border border-border p-6 text-center">
                     <p className="text-4xl font-black text-purple-600">{playerStats.allRounders}</p>
-                    <p className="text-slate-500 font-bold text-sm uppercase tracking-wider mt-1">All-Rounders</p>
+                    <p className="text-muted-foreground font-bold text-sm mt-1">All-Rounders</p>
                 </div>
-                <div className="bg-white rounded-2xl shadow-xl border border-slate-100 p-6 text-center">
-                    <p className="text-4xl font-black text-blue-600">{playerStats.wicketKeepers}</p>
-                    <p className="text-slate-500 font-bold text-sm uppercase tracking-wider mt-1">Wicket-Keepers</p>
+                <div className="bg-white rounded-2xl shadow-xl border border-border p-6 text-center">
+                    <p className="text-4xl font-black text-link">{playerStats.wicketKeepers}</p>
+                    <p className="text-muted-foreground font-bold text-sm mt-1">Wicket-Keepers</p>
                 </div>
             </div>
 
             {/* Players List */}
-            <div className="bg-white rounded-2xl shadow-xl border border-slate-100 p-6">
-                <h2 className="text-2xl font-bold text-[#031d44] mb-4">Squad</h2>
+            <div className="bg-white rounded-2xl shadow-xl border border-border p-6">
+                <h2 className="text-2xl font-bold text-foreground mb-4">Squad</h2>
                 {players.length === 0 ? (
-                    <p className="text-slate-500 text-center py-8">No players in this team yet.</p>
+                    <p className="text-muted-foreground text-center py-8">No players in this team yet.</p>
                 ) : (
                     <div className="overflow-x-auto">
                         <table className="w-full text-sm">
                             <thead>
-                                <tr className="bg-[#031d44] text-white">
+                                <tr className="bg-night text-night-foreground">
                                     <th className="px-4 py-3 text-left">#</th>
                                     <th className="px-4 py-3 text-left">Player</th>
                                     <th className="px-4 py-3 text-left">Role</th>
@@ -171,12 +171,12 @@ const TeamProfile = () => {
                             </thead>
                             <tbody>
                                 {players.map((player, idx) => (
-                                    <tr key={player._id} className="border-b border-slate-200 hover:bg-slate-50">
-                                        <td className="px-4 py-4 font-bold text-slate-500">{idx + 1}</td>
+                                    <tr key={player._id} className="border-b border-border hover:bg-accent">
+                                        <td className="px-4 py-4 font-bold text-muted-foreground">{idx + 1}</td>
                                         <td className="px-4 py-4">
                                             <Link
                                                 to={`/players/${player._id}`}
-                                                className="font-bold text-[#031d44] hover:underline"
+                                                className="font-bold text-foreground hover:underline"
                                             >
                                                 {player.name}
                                             </Link>
@@ -190,12 +190,12 @@ const TeamProfile = () => {
                                                 {player.role}
                                             </span>
                                         </td>
-                                        <td className="px-4 py-4 text-slate-600">{player.battingStyle || '-'}</td>
-                                        <td className="px-4 py-4 text-slate-600">{player.bowlingStyle || '-'}</td>
+                                        <td className="px-4 py-4 text-muted-foreground">{player.battingStyle || '-'}</td>
+                                        <td className="px-4 py-4 text-muted-foreground">{player.bowlingStyle || '-'}</td>
                                         <td className="px-4 py-4 text-center">
                                             <Link
                                                 to={`/players/${player._id}`}
-                                                className="bg-[#031d44] hover:bg-slate-800 text-white font-black text-sm uppercase tracking-widest rounded-lg px-3 py-2"
+                                                className="bg-night hover:bg-night/90 text-night-foreground font-black text-sm capitalize rounded-lg px-3 py-2"
                                             >
                                                 View
                                             </Link>
@@ -212,20 +212,20 @@ const TeamProfile = () => {
             {showDeleteConfirm && (
                 <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4">
                     <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md p-6 text-center">
-                        <h2 className="text-2xl font-black text-[#031d44] mb-4">Delete Team?</h2>
-                        <p className="text-slate-500 mb-6">
+                        <h2 className="text-2xl font-black text-foreground mb-4">Delete Team?</h2>
+                        <p className="text-muted-foreground mb-6">
                             Are you sure you want to delete <strong>{team.name}</strong>? This action cannot be undone.
                         </p>
                         <div className="flex gap-3">
                             <button
                                 onClick={handleDelete}
-                                className="bg-red-600 hover:bg-red-700 text-white font-black text-sm uppercase tracking-widest rounded-xl px-6 py-3 flex-1"
+                                className="bg-destructive hover:bg-destructive/90 text-destructive-foreground font-black text-sm capitalize rounded-xl px-6 py-3 flex-1"
                             >
                                 Delete
                             </button>
                             <button
                                 onClick={() => setShowDeleteConfirm(false)}
-                                className="bg-slate-200 hover:bg-slate-300 text-[#031d44] font-black text-sm uppercase tracking-widest rounded-xl px-6 py-3 flex-1"
+                                className="bg-border hover:bg-slate-300 text-foreground font-black text-sm capitalize rounded-xl px-6 py-3 flex-1"
                             >
                                 Cancel
                             </button>

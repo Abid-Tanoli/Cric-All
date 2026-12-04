@@ -17,11 +17,11 @@ export default function ScorecardTab({ match, innings, selectedInnings, setSelec
       {momName && (
         <div
           data-testid="player-of-the-match"
-          className="flex items-center gap-3 rounded-xl bg-amber-50 px-3 sm:px-4 py-2.5 sm:py-3 ring-1 ring-amber-200"
+          className="flex items-center gap-3 rounded-xl bg-warning-soft px-3 sm:px-4 py-2.5 sm:py-3 ring-1 ring-warning/40"
         >
           <span aria-hidden="true" className="text-lg sm:text-xl"><Icon name="medal" /></span>
           <div className="min-w-0">
-            <p className="text-sm sm:text-sm font-black uppercase tracking-[0.18em] text-amber-700">Player of the Match</p>
+            <p className="text-sm sm:text-sm font-black text-warning">Player of the Match</p>
             <p className="text-sm sm:text-base font-black text-cric-text truncate">{momName}</p>
           </div>
         </div>
@@ -51,7 +51,7 @@ export default function ScorecardTab({ match, innings, selectedInnings, setSelec
         </div>
         <div className="overflow-x-auto no-scrollbar">
           <table className="w-full min-w-[400px] sm:min-w-[600px] text-left text-sm sm:text-sm">
-            <thead className="bg-cric-bg text-sm sm:text-sm uppercase tracking-widest text-cric-muted">
+            <thead className="bg-cric-bg text-sm sm:text-sm capitalize text-cric-muted">
               <tr>
                 <th className="px-2 sm:px-4 py-2 sm:py-3">Batter</th>
                 <th className="px-2 sm:px-4 py-2 sm:py-3">How Out</th>
@@ -99,7 +99,7 @@ export default function ScorecardTab({ match, innings, selectedInnings, setSelec
       </div>
 
       <div className="rounded-xl bg-cric-card p-3 sm:p-4 shadow-sm ring-1 ring-cric-border">
-        <h3 className="text-sm sm:text-sm font-black uppercase tracking-[0.18em] text-cric-muted mb-2 sm:mb-3">Fall of Wickets</h3>
+        <h3 className="text-sm sm:text-sm font-black text-cric-muted mb-2 sm:mb-3">Fall of Wickets</h3>
         {(innings?.fallOfWickets || []).length ? (
           <div className="grid gap-1.5 sm:gap-2 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
             {innings.fallOfWickets.map((w, i) => (
@@ -128,7 +128,7 @@ export default function ScorecardTab({ match, innings, selectedInnings, setSelec
         <div className="border-b border-cric-border bg-cric-bg px-3 sm:px-4 py-2 sm:py-3 font-black text-sm sm:text-base text-cric-text">Bowling</div>
         <div className="overflow-x-auto no-scrollbar">
           <table className="w-full min-w-[400px] sm:min-w-[580px] text-left text-sm sm:text-sm">
-            <thead className="bg-cric-bg text-sm sm:text-sm uppercase tracking-widest text-cric-muted">
+            <thead className="bg-cric-bg text-sm sm:text-sm capitalize text-cric-muted">
               <tr>
                 <th className="px-2 sm:px-4 py-2 sm:py-3">Bowler</th>
                 <th className="px-1 sm:px-3 py-2 sm:py-3 text-right">O</th>

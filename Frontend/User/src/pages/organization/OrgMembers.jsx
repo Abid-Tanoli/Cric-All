@@ -35,7 +35,7 @@ function RoleEditor({ member, grantable, canManage, isSelf, onSave, busy }) {
     return (
       <div className="flex flex-wrap items-center gap-2">
         {(member.roles || []).map((role) => (
-          <span key={role} className="rounded-full border border-cric-border bg-cric-bg px-2 py-1 text-sm font-black uppercase tracking-widest text-cric-text">
+          <span key={role} className="rounded-full border border-cric-border bg-cric-bg px-2 py-1 text-sm font-black capitalize text-cric-text">
             {roleLabel(role)}
           </span>
         ))}
@@ -227,7 +227,7 @@ export default function OrgMembers({ orgId, access, currentUserId, onChanged }) 
                 setRoleFilter(e.target.value);
                 setPage(1);
               }}
-              className="rounded-lg border border-cric-border bg-cric-bg px-3 py-2 text-sm font-black uppercase tracking-widest text-cric-text"
+              className="rounded-lg border border-cric-border bg-cric-bg px-3 py-2 text-sm font-black capitalize text-cric-text"
             >
               <option value="">All roles</option>
               {Object.keys(ORG_ROLE_LABELS).map((role) => (
@@ -264,7 +264,7 @@ export default function OrgMembers({ orgId, access, currentUserId, onChanged }) 
                         {member.user?.name || "Unknown user"}
                         {isSelf ? " (you)" : ""}
                       </p>
-                      <p className="truncate text-sm font-bold uppercase tracking-wider text-cric-muted">
+                      <p className="truncate text-sm font-bold capitalize text-cric-muted">
                         {member.user?.email ||
                           (member.user?.phone ? `+${member.user.phone}` : "no contact on file")}{" "}
                         · joined {formatDate(member.joinedAt || member.createdAt)}
@@ -305,8 +305,8 @@ export default function OrgMembers({ orgId, access, currentUserId, onChanged }) 
                   </div>
 
                   {confirmRemove?._id === member._id && (
-                    <div className="mt-3 rounded-xl border border-red-300 bg-red-50 p-4">
-                      <p className="text-sm font-bold text-red-700">
+                    <div className="mt-3 rounded-xl border border-destructive/40 bg-destructive/10 p-4">
+                      <p className="text-sm font-bold text-destructive">
                         Remove {member.user?.name}? Their roles on this organization end immediately.
                       </p>
                       <div className="mt-3 flex flex-wrap gap-3">
@@ -328,13 +328,13 @@ export default function OrgMembers({ orgId, access, currentUserId, onChanged }) 
                   )}
 
                   {confirmTransfer?._id === member._id && (
-                    <div className="mt-3 rounded-xl border border-amber-300 bg-amber-50 p-4">
-                      <p className="text-sm font-bold text-amber-900">
+                    <div className="mt-3 rounded-xl border border-warning/40 bg-warning-soft p-4">
+                      <p className="text-sm font-bold text-warning">
                         Transfer ownership to {member.user?.name}? You keep your account access and stay on
                         the member list as an admin.
                       </p>
                       <div className="mt-3 flex flex-wrap gap-3">
-                        <Button size="sm" className="bg-amber-700 text-white hover:bg-amber-700/90"
+                        <Button size="sm" className="bg-amber-700 text-white hover:bg-warning/90"
                           type="button"
                           onClick={() => doTransfer(member)}
                           disabled={busy}

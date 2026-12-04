@@ -226,9 +226,9 @@ export function serializeTypeDetails(value, details = {}) {
 
 /** Badge copy shared by org settings, team cards and the Admin queue. */
 export const VERIFICATION_BADGES = Object.freeze({
-  verified: { label: "Verified", className: "border-emerald-300 bg-emerald-50 text-emerald-700" },
-  pending: { label: "Pending review", className: "border-amber-300 bg-amber-50 text-amber-700" },
-  rejected: { label: "Not verified", className: "border-red-300 bg-red-50 text-red-700" },
+  verified: { label: "Verified", className: "border-success/40 bg-success/5 text-success" },
+  pending: { label: "Pending review", className: "border-warning/40 bg-warning-soft text-warning" },
+  rejected: { label: "Not verified", className: "border-destructive/40 bg-destructive/10 text-destructive" },
   unverified: { label: "Unverified", className: "border-cric-border bg-cric-bg text-cric-muted" },
 });
 

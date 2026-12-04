@@ -10,8 +10,8 @@ export default function SquadList({ squads = [] }) {
       {squads.map((squad) => (
         <div key={squad.teamName} className="overflow-hidden rounded-2xl bg-cric-card shadow-sm ring-1 ring-cric-border">
           <div className="bg-cric-accent px-4 py-3 text-cric-on-accent">
-            <h3 className="text-sm font-black uppercase tracking-wide">{squad.teamName}</h3>
-            <p className="text-sm font-bold uppercase tracking-widest text-cric-accent">{squad.players.length} players</p>
+            <h3 className="text-sm font-black capitalize">{squad.teamName}</h3>
+            <p className="text-sm font-bold capitalize text-cric-accent">{squad.players.length} players</p>
           </div>
           <div className="divide-y divide-cric-border">
             {squad.players.map((player, index) => (
@@ -20,7 +20,7 @@ export default function SquadList({ squads = [] }) {
                   <span className="flex h-7 w-7 items-center justify-center rounded-full bg-cric-bg text-sm font-black text-cric-muted">{index + 1}</span>
                   <span className="text-sm font-black text-cric-text">{player.name}</span>
                 </div>
-                {player.role && <span className="text-sm font-bold uppercase text-cric-muted">{player.role}</span>}
+                {player.role && <span className="text-sm font-bold capitalize text-cric-muted">{player.role}</span>}
               </div>
             ))}
           </div>

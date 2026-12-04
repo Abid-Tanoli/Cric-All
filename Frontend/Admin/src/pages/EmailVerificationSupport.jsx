@@ -66,7 +66,7 @@ export default function EmailVerificationSupport() {
   return (
     <div className="min-h-screen bg-cric-bg p-6 lg:p-10">
       <div className="mb-8">
-        <h1 className="text-3xl font-black uppercase tracking-widest text-cric-text">
+        <h1 className="text-3xl font-black capitalize text-cric-text">
           Email verification support
         </h1>
         <p className="mt-2 text-sm text-cric-muted">
@@ -76,12 +76,12 @@ export default function EmailVerificationSupport() {
       </div>
 
       {error && (
-        <div role="alert" className="mb-4 rounded-xl border border-red-300 bg-red-50 p-4 text-sm text-red-700">
+        <div role="alert" className="mb-4 rounded-xl border border-destructive/40 bg-destructive/10 p-4 text-sm text-destructive">
           {error}
         </div>
       )}
       {notice && (
-        <div role="status" className="mb-4 rounded-xl border border-green-300 bg-green-50 p-4 text-sm text-green-700">
+        <div role="status" className="mb-4 rounded-xl border border-success/40 bg-success/5 p-4 text-sm text-success">
           {notice}
         </div>
       )}
@@ -106,7 +106,7 @@ export default function EmailVerificationSupport() {
             setPage(1);
             setTerm(search);
           }}
-          className="rounded-xl bg-cric-accent px-4 py-3 text-sm font-black uppercase tracking-widest text-cric-on-accent"
+          className="rounded-xl bg-cric-accent px-4 py-3 text-sm font-black capitalize text-cric-on-accent"
         >
           Search
         </button>
@@ -128,7 +128,7 @@ export default function EmailVerificationSupport() {
       <div className="overflow-x-auto rounded-2xl border border-cric-border bg-cric-card">
         <table className="min-w-full text-sm">
           <thead>
-            <tr className="text-sm font-black uppercase tracking-widest text-cric-muted">
+            <tr className="text-sm font-black capitalize text-cric-muted">
               <th className="p-3 text-left">User</th>
               <th className="p-3 text-left">Email</th>
               <th className="p-3 text-left">Email verified</th>
@@ -144,9 +144,9 @@ export default function EmailVerificationSupport() {
                 <td className="p-3">
                   <span
                     data-testid={`email-verified-${user._id}`}
-                    className={`rounded-full px-3 py-1 text-sm font-black uppercase tracking-widest ${
+                    className={`rounded-full px-3 py-1 text-sm font-black capitalize ${
                       user.emailVerified
-                        ? "bg-green-500/15 text-green-600"
+                        ? "bg-success/15 text-success"
                         : "bg-cric-accent/15 text-cric-accent"
                     }`}
                   >
@@ -165,7 +165,7 @@ export default function EmailVerificationSupport() {
                         setNoteFor(user._id);
                         setNote("");
                       }}
-                      className="rounded-lg bg-cric-accent px-3 py-2 text-sm font-black uppercase tracking-widest text-cric-on-accent disabled:opacity-50"
+                      className="rounded-lg bg-cric-accent px-3 py-2 text-sm font-black capitalize text-cric-on-accent disabled:opacity-50"
                     >
                       Mark verified
                     </button>
@@ -184,14 +184,14 @@ export default function EmailVerificationSupport() {
                         type="button"
                         disabled={busy}
                         onClick={() => markVerified(user)}
-                        className="rounded-lg bg-cric-text px-3 py-2 text-sm font-black uppercase tracking-widest text-cric-bg disabled:opacity-50"
+                        className="rounded-lg bg-cric-text px-3 py-2 text-sm font-black capitalize text-cric-bg disabled:opacity-50"
                       >
                         Confirm
                       </button>
                       <button
                         type="button"
                         onClick={() => setNoteFor(null)}
-                        className="text-sm font-black uppercase tracking-widest text-cric-muted underline"
+                        className="text-sm font-black capitalize text-cric-muted underline"
                       >
                         Cancel
                       </button>

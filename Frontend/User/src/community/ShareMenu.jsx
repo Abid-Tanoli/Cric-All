@@ -38,7 +38,8 @@ async function enrichWithOpenGraph(previewHref) {
   }
 }
 
-export default function ShareMenu({ kind = "post", id, title = "", onShare, disabled }) {
+// tone="onNight" is for a dark band (Night Ink or a team hero): white text, as the default muted text is too faint there.
+export default function ShareMenu({ kind = "post", id, title = "", onShare, disabled, tone = "default" }) {
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
 
@@ -93,7 +94,7 @@ export default function ShareMenu({ kind = "post", id, title = "", onShare, disa
         disabled={disabled}
         aria-haspopup="menu"
         aria-expanded={open}
-        className="min-h-[40px] rounded-lg px-3 text-sm font-black uppercase tracking-widest text-cric-muted transition hover:text-cric-accent disabled:opacity-60"
+        className={`min-h-[40px] rounded-lg px-3 text-sm font-black capitalize transition disabled:opacity-60 ${tone === "onNight" ? "text-night-foreground hover:underline underline-offset-2" : "text-cric-muted hover:text-cric-accent"}`}
       >
         Share
       </button>

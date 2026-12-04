@@ -19,7 +19,7 @@ function SlotCard({ match }) {
   if (!match) {
     return (
       <div className="rounded-xl border border-dashed border-cric-border bg-cric-card/60 p-4 text-center">
-        <p className="text-sm font-black uppercase tracking-widest text-cric-muted">To be decided</p>
+        <p className="text-sm font-black text-cric-muted">To be decided</p>
       </div>
     );
   }
@@ -33,7 +33,7 @@ function SlotCard({ match }) {
       className="block rounded-xl border border-cric-border bg-cric-card shadow-sm p-3 hover:border-cric-text/40 transition"
     >
       <div className="flex items-center justify-between mb-2">
-        <span className="text-sm font-black uppercase tracking-widest text-cric-muted">
+        <span className="text-sm font-black capitalize text-cric-muted">
           {match.stageLabel || "\u00A0"}
         </span>
         <span className="text-sm font-bold text-cric-muted">{whenLabel(match.startAt)}</span>
@@ -44,11 +44,11 @@ function SlotCard({ match }) {
           <div
             key={team.id || `${match._id}-${index}`}
             className={`flex items-center justify-between gap-2 py-1 text-sm ${
-              isWinner ? "font-black text-green-700" : "font-semibold text-cric-text"
+              isWinner ? "font-black text-success" : "font-semibold text-cric-text"
             }`}
           >
             <span className="truncate">{team.name}</span>
-            {isWinner && <span className="text-sm font-black text-green-600">WON</span>}
+            {isWinner && <span className="text-sm font-black text-success">WON</span>}
           </div>
         );
       })}
@@ -73,7 +73,7 @@ export default function KnockoutRounds({ matches = [] }) {
     <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
       {columns.map((column) => (
         <div key={column.stage}>
-          <h3 className="text-sm font-black uppercase tracking-widest text-cric-muted mb-3 text-center">
+          <h3 className="text-sm font-black capitalize text-cric-muted mb-3 text-center">
             {column.heading}
           </h3>
           <div className="flex flex-col justify-around gap-3">

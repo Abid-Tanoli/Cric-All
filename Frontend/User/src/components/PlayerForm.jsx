@@ -83,7 +83,7 @@ const ageGroups = ["U-10", "U-13", "U-15", "U-17", "U-19", "Open"];
 function FormField({ label, children }) {
   return (
     <div>
-      <label className="block text-sm font-black uppercase tracking-widest text-cric-muted mb-2">
+      <label className="block text-sm font-black capitalize text-cric-muted mb-2">
         {label}
       </label>
       {children}
@@ -101,7 +101,7 @@ function Select({ register, name, children, error, ...props }) {
       >
         {children}
       </select>
-      {error && <p className="mt-1 text-sm font-bold text-red-500">{error}</p>}
+      {error && <p className="mt-1 text-sm font-bold text-destructive">{error}</p>}
     </>
   );
 }
@@ -116,7 +116,7 @@ function Input({ register, name, type = "text", placeholder, error, ...props }) 
         placeholder={placeholder}
         {...props}
       />
-      {error && <p className="mt-1 text-sm font-bold text-red-500">{error}</p>}
+      {error && <p className="mt-1 text-sm font-bold text-destructive">{error}</p>}
     </>
   );
 }
@@ -231,7 +231,7 @@ export default function PlayerForm({
       )}
 
       <div className="bg-cric-bg p-4 rounded-xl border border-cric-border space-y-3">
-        <label className="block text-sm font-black uppercase tracking-widest text-cric-text mb-1">
+        <label className="block text-sm font-black capitalize text-cric-text mb-1">
           Categorization
         </label>
         <select {...register("category")} className="w-full p-2 bg-cric-card border border-cric-border rounded-lg text-sm font-bold text-cric-text">
@@ -245,7 +245,7 @@ export default function PlayerForm({
       </div>
 
       <div className="bg-cric-bg p-4 rounded-xl border border-cric-border space-y-2">
-        <label className="block text-sm font-black uppercase tracking-widest text-cric-muted mb-1">
+        <label className="block text-sm font-black capitalize text-cric-muted mb-1">
           Location
         </label>
         <LocationSelect
@@ -268,7 +268,7 @@ export default function PlayerForm({
       <button
         type="submit"
         disabled={loading}
-        className="w-full py-4 bg-cric-accent hover:bg-cric-accent/90 text-cric-on-accent font-black text-sm uppercase tracking-widest rounded-xl transition-all shadow-xl active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed"
+        className="w-full py-4 bg-cric-accent hover:bg-cric-accent/90 text-cric-on-accent font-black text-sm capitalize rounded-xl transition-all shadow-xl active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed"
       >
         {loading ? "Submitting..." : buttonText}
       </button>
@@ -277,7 +277,7 @@ export default function PlayerForm({
         <button
           type="button"
           onClick={onCancel}
-          className="w-full py-4 bg-cric-bg hover:bg-cric-border text-cric-text font-black text-sm uppercase tracking-widest rounded-xl transition-all"
+          className="w-full py-4 bg-cric-bg hover:bg-cric-border text-cric-text font-black text-sm capitalize rounded-xl transition-all"
         >
           Cancel
         </button>

@@ -172,8 +172,8 @@ const MatchSetupWizard = ({
 
                 <div className="flex flex-col gap-4 sm:flex-row sm:justify-between sm:items-center mb-8 lg:mb-16">
                     <div className="space-y-2">
-                        <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black font-raj italic uppercase tracking-tighter leading-none">Match Setup Wizard</h2>
-                        <p className="text-cric-muted font-medium tracking-wide uppercase text-sm">
+                        <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black font-raj italic tracking-tighter leading-none">Match Setup Wizard</h2>
+                        <p className="text-cric-muted font-medium capitalize text-sm">
                             Step {wizardStep} of 4: {
                                 wizardStep === 1 ? 'Match Format' :
                                 wizardStep === 2 ? 'Playing XI' :
@@ -181,13 +181,13 @@ const MatchSetupWizard = ({
                             }
                         </p>
                     </div>
-                    <button onClick={() => setSelectedMatch(null)} className="score-touch-btn text-sm font-black text-cric-muted hover:text-cric-text uppercase tracking-widest border border-cric-border px-4 sm:px-6 py-3 rounded-full self-start sm:self-auto">Exit Setup</button>
+                    <button onClick={() => setSelectedMatch(null)} className="score-touch-btn text-sm font-black text-cric-muted hover:text-cric-text border border-cric-border px-4 sm:px-6 py-3 rounded-full self-start sm:self-auto">Exit Setup</button>
                 </div>
 
                 {wizardStep === 1 && allowFormatEdit && (
                     <div className="space-y-12">
                         <div className="space-y-6">
-                            <h4 className="text-sm font-black uppercase text-cric-accent tracking-widest pl-2">Match Format</h4>
+                            <h4 className="text-sm font-black text-cric-accent pl-2">Match Format</h4>
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 {FORMATS.map(f => (
                                     <button
@@ -208,7 +208,7 @@ const MatchSetupWizard = ({
                                         }`}
                                     >
                                         <div className="font-black text-lg">{f.label}</div>
-                                        <div className="text-sm font-bold text-cric-muted mt-1 uppercase tracking-wider">
+                                        <div className="text-sm font-bold text-cric-muted mt-1 capitalize">
                                             {f.overs} overs/innings
                                             {f.maxBowlerOvers ? ` - Max ${f.maxBowlerOvers} overs/bowler` : ' - No bowler limit'}
                                         </div>
@@ -221,7 +221,7 @@ const MatchSetupWizard = ({
                             <div className="space-y-6 p-4 sm:p-8 rounded-2xl sm:rounded-3xl bg-black/5 dark:bg-white/5">
                                 <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                                     <div>
-                                        <h4 className="text-sm font-black uppercase tracking-widest">Powerplay Overs</h4>
+                                        <h4 className="text-sm font-black">Powerplay Overs</h4>
                                         <p className="text-sm font-bold text-cric-muted mt-1">
                                             Fielding restrictions during first block of overs
                                         </p>
@@ -238,7 +238,7 @@ const MatchSetupWizard = ({
                                 </div>
                                 {ppEnabled && (
                                     <div className="flex flex-wrap items-center gap-3 sm:gap-4">
-                                        <span className="text-sm font-bold uppercase tracking-wider text-cric-muted">Powerplay overs:</span>
+                                        <span className="text-sm font-bold text-cric-muted">Powerplay overs:</span>
                                         <input
                                             type="number"
                                             min={1}
@@ -258,7 +258,7 @@ const MatchSetupWizard = ({
                         {allowRuleEdit && (
                         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between p-4 sm:p-8 rounded-2xl sm:rounded-3xl bg-black/5 dark:bg-white/5">
                             <div>
-                                <h4 className="text-sm font-black uppercase tracking-widest">AI commentary (this match)</h4>
+                                <h4 className="text-sm font-black">AI commentary (this match)</h4>
                                 <p className="text-sm font-bold text-cric-muted mt-1">
                                     AI commentary: {aiCommentaryOn ? 'ON' : 'OFF'} (applies to everyone scoring this match)
                                 </p>
@@ -277,7 +277,7 @@ const MatchSetupWizard = ({
                         {allowRuleEdit && (
                         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between p-4 sm:p-8 rounded-2xl sm:rounded-3xl bg-black/5 dark:bg-white/5">
                             <div>
-                                <h4 className="text-sm font-black uppercase tracking-widest">12th Man (this match)</h4>
+                                <h4 className="text-sm font-black">12th Man (this match)</h4>
                                 <p className="text-sm font-bold text-cric-muted mt-1">
                                     Allow a team to swap its nominated 12th man in once. Also requires the platform master switch.
                                 </p>
@@ -295,7 +295,7 @@ const MatchSetupWizard = ({
                         </div>
                         )}
                         {ruleError && (
-                            <p role="alert" className="text-sm font-semibold text-red-600">
+                            <p role="alert" className="text-sm font-semibold text-destructive">
                                 {ruleError}
                             </p>
                         )}
@@ -308,9 +308,9 @@ const MatchSetupWizard = ({
                                 powerplayOvers: ppEnabled ? ppOvers : 0,
                             })}
                             disabled={!setupState.matchFormat}
-                            className={`score-touch-btn w-full py-4 sm:py-6 lg:py-8 rounded-2xl sm:rounded-[2rem] lg:rounded-[2.5rem] font-black font-raj text-lg sm:text-2xl italic tracking-tighter uppercase shadow-lg transition-all ${
+                            className={`score-touch-btn w-full py-4 sm:py-6 lg:py-8 rounded-2xl sm:rounded-[2rem] lg:rounded-[2.5rem] font-black font-raj text-lg sm:text-2xl italic tracking-tighter capitalize shadow-lg transition-all ${
                                 setupState.matchFormat
-                                    ? 'bg-cric-accent text-cric-on-accent shadow-[0_20px_50px_rgba(255,107,53,0.3)] hover:scale-[1.02]'
+                                    ? 'bg-cric-accent text-cric-on-accent hover:scale-[1.02]'
                                     : 'bg-black/10 text-cric-muted cursor-not-allowed'
                             }`}
                         >
@@ -322,7 +322,7 @@ const MatchSetupWizard = ({
                 {wizardStep === 2 && allowSquadSetup && (
                     <div className="space-y-8 sm:space-y-12">
                         <div className="rounded-2xl border border-cric-border bg-cric-bg p-4 sm:p-5">
-                            <p className="text-sm font-black uppercase tracking-[0.25em] text-cric-accent">Full squad selection</p>
+                            <p className="text-sm font-black text-cric-accent">Full squad selection</p>
                             <p className="mt-2 text-sm sm:text-sm text-cric-muted font-semibold">
                                 Pick exactly 11 players per team, then nominate a 12th Man and a Super Sub
                                 from the remaining squad. The list below is the complete competition squad for this match.
@@ -332,7 +332,7 @@ const MatchSetupWizard = ({
                         {!squadsReady && (
                             <div
                                 role={matchSquadsError ? 'alert' : 'status'}
-                                className="rounded-2xl border border-amber-300 bg-amber-50 p-4 text-sm font-semibold text-amber-800"
+                                className="rounded-2xl border border-warning/40 bg-warning-soft p-4 text-sm font-semibold text-warning"
                             >
                                 {matchSquadsError
                                     ? `Could not load the complete squads: ${matchSquadsError}`
@@ -379,15 +379,15 @@ const MatchSetupWizard = ({
                                     <div key={idx} className="space-y-4 min-w-0">
                                         <div className="flex items-start justify-between gap-3">
                                             <div className="min-w-0">
-                                                <h4 className="text-sm font-black uppercase text-cric-accent tracking-widest truncate">{team?.name} Squad</h4>
-                                                <p className="mt-1 text-sm font-bold uppercase tracking-wider text-cric-muted">
+                                                <h4 className="text-sm font-black capitalize text-cric-accent truncate">{team?.name} Squad</h4>
+                                                <p className="mt-1 text-sm font-bold capitalize text-cric-muted">
                                                     {squad.length} players available ({sourceLabel} squad)
                                                 </p>
                                             </div>
-                                            <span className={`shrink-0 rounded-full px-3 py-1 text-sm font-black uppercase tracking-widest ${
+                                            <span className={`shrink-0 rounded-full px-3 py-1 text-sm font-black capitalize ${
                                                 selected.length === 11
-                                                    ? 'bg-green-100 text-green-700'
-                                                    : 'bg-amber-100 text-amber-700'
+                                                    ? 'bg-success/5 text-success'
+                                                    : 'bg-warning-soft text-warning'
                                             }`}>
                                                 {selected.length} / 11
                                             </span>
@@ -437,12 +437,12 @@ const MatchSetupWizard = ({
                                                             <div className="min-w-0">
                                                                 <div className="font-bold truncate">{player?.name || `Player ${playerId}`}</div>
                                                                 {(player?.playingRole || player?.role) && (
-                                                                    <div className="text-sm font-bold uppercase tracking-wider text-cric-muted mt-0.5">
+                                                                    <div className="text-sm font-bold capitalize text-cric-muted mt-0.5">
                                                                         {player.playingRole || player.role}
                                                                     </div>
                                                                 )}
                                                             </div>
-                                                            <span className={`shrink-0 text-sm font-black uppercase tracking-widest ${isSelected ? 'text-cric-accent' : 'text-cric-muted'}`}>
+                                                            <span className={`shrink-0 text-sm font-black capitalize ${isSelected ? 'text-cric-accent' : 'text-cric-muted'}`}>
                                                                 {isSelected ? 'In XI' : isDisabled ? 'XI full' : 'Select'}
                                                             </span>
                                                         </div>
@@ -453,18 +453,18 @@ const MatchSetupWizard = ({
 
                                         <div className="rounded-2xl border border-cric-border bg-cric-bg p-4 space-y-2">
                                             <div className="flex flex-wrap items-center justify-between gap-2">
-                                                <p className="text-sm font-black uppercase tracking-widest text-cric-text">Reserve roles</p>
+                                                <p className="text-sm font-black text-cric-text">Reserve roles</p>
                                                 {superSubEnabled ? (
-                                                    <span className="rounded-full bg-green-100 px-2 py-0.5 text-sm font-black uppercase tracking-widest text-green-700">
+                                                    <span className="rounded-full bg-success/5 px-2 py-0.5 text-sm font-black capitalize text-success">
                                                         Super Sub enabled
                                                     </span>
                                                 ) : (
-                                                    <span className="rounded-full bg-cric-muted/10 px-2 py-0.5 text-sm font-black uppercase tracking-widest text-cric-muted">
+                                                    <span className="rounded-full bg-cric-muted/10 px-2 py-0.5 text-sm font-black capitalize text-cric-muted">
                                                         Reserve only
                                                     </span>
                                                 )}
                                             </div>
-                                            <label htmlFor={`twelfth-man-${idx}`} className="block text-sm font-black uppercase tracking-widest text-cric-muted">
+                                            <label htmlFor={`twelfth-man-${idx}`} className="block text-sm font-black capitalize text-cric-muted">
                                                 12th Man
                                                 <select
                                                     id={`twelfth-man-${idx}`}
@@ -482,7 +482,7 @@ const MatchSetupWizard = ({
                                                     ))}
                                                 </select>
                                             </label>
-                                            <label htmlFor={`super-sub-${idx}`} className="block text-sm font-black uppercase tracking-widest text-cric-muted">
+                                            <label htmlFor={`super-sub-${idx}`} className="block text-sm font-black capitalize text-cric-muted">
                                                 Super Sub
                                                 <select
                                                     id={`super-sub-${idx}`}
@@ -512,7 +512,7 @@ const MatchSetupWizard = ({
                         </div>}
 
                         {roleNotice && (
-                            <p role="status" aria-live="polite" className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm font-bold text-amber-800">
+                            <p role="status" aria-live="polite" className="rounded-xl border border-warning/40 bg-warning-soft p-3 text-sm font-bold text-warning">
                                 {roleNotice}
                             </p>
                         )}
@@ -521,16 +521,16 @@ const MatchSetupWizard = ({
                             <button
                                 onClick={handleSavePlayingXI}
                                 disabled={!canSavePlayingXIs}
-                                className={`score-touch-btn w-full py-4 sm:py-6 lg:py-8 rounded-2xl sm:rounded-[2rem] lg:rounded-[2.5rem] font-black font-raj text-lg sm:text-2xl italic tracking-tighter uppercase transition-all ${
+                                className={`score-touch-btn w-full py-4 sm:py-6 lg:py-8 rounded-2xl sm:rounded-[2rem] lg:rounded-[2.5rem] font-black font-raj text-lg sm:text-2xl italic tracking-tighter capitalize transition-all ${
                                     canSavePlayingXIs
-                                        ? 'bg-cric-accent text-cric-on-accent shadow-[0_20px_50px_rgba(255,107,53,0.3)] hover:scale-[1.02]'
+                                        ? 'bg-cric-accent text-cric-on-accent hover:scale-[1.02]'
                                         : 'bg-black/10 text-cric-muted cursor-not-allowed'
                                 }`}
                             >
                                 Save Playing XIs & reserve roles
                             </button>
                             {!canSavePlayingXIs && (
-                                <p className="text-center text-sm font-black uppercase tracking-widest text-amber-600">
+                                <p className="text-center text-sm font-black capitalize text-warning">
                                     {!squadsReady
                                         ? 'Load both complete squads before saving.'
                                         : 'Select exactly 11 players for both teams to continue.'}
@@ -539,7 +539,7 @@ const MatchSetupWizard = ({
                             {savedXIComplete && squadsReady && (
                                 <button
                                     onClick={handleContinueToToss}
-                                    className="score-touch-btn w-full py-3 rounded-2xl border border-cric-border text-sm font-black uppercase tracking-widest text-cric-muted hover:text-cric-text"
+                                    className="score-touch-btn w-full py-3 rounded-2xl border border-cric-border text-sm font-black capitalize text-cric-muted hover:text-cric-text"
                                 >
                                     Continue with saved XI to Toss
                                 </button>
@@ -552,20 +552,20 @@ const MatchSetupWizard = ({
                     <div className="space-y-8 sm:space-y-12">
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
                             <div className="space-y-4">
-                                <label className="text-sm font-black text-cric-muted uppercase tracking-[0.3em] pl-4">Toss Winner</label>
+                                <label className="text-sm font-black text-cric-muted pl-4">Toss Winner</label>
                                 <div className="grid grid-cols-1 gap-4">
                                     {selectedMatch.teams.map(t => (
-                                        <button key={t._id} onClick={() => setSetupState(s => ({ ...s, tossWinner: t._id }))} className={`score-touch-btn p-4 sm:p-6 lg:p-8 rounded-2xl sm:rounded-3xl border-2 font-black text-base sm:text-xl italic font-raj transition-all ${setupState.tossWinner === t._id ? 'bg-blue-600/10 border-blue-500 text-blue-500' : 'bg-cric-bg border-cric-border text-cric-muted'}`}>
+                                        <button key={t._id} onClick={() => setSetupState(s => ({ ...s, tossWinner: t._id }))} className={`score-touch-btn p-4 sm:p-6 lg:p-8 rounded-2xl sm:rounded-3xl border-2 font-black text-base sm:text-xl italic font-raj transition-all ${setupState.tossWinner === t._id ? 'bg-link/10 border-link text-link' : 'bg-cric-bg border-cric-border text-cric-muted'}`}>
                                             {t.name}
                                         </button>
                                     ))}
                                 </div>
                             </div>
                             <div className="space-y-4">
-                                <label className="text-sm font-black text-cric-muted uppercase tracking-[0.3em] pl-4">Decision</label>
+                                <label className="text-sm font-black text-cric-muted pl-4">Decision</label>
                                 <div className="grid grid-cols-1 gap-4">
                                     {['bat', 'bowl'].map(d => (
-                                        <button key={d} onClick={() => setSetupState(s => ({ ...s, tossDecision: d }))} className={`score-touch-btn p-4 sm:p-6 lg:p-8 rounded-2xl sm:rounded-3xl border-2 font-black text-base sm:text-xl italic font-raj uppercase transition-all ${setupState.tossDecision === d ? 'bg-cric-accent/10 border-cric-accent text-cric-accent' : 'bg-cric-bg border-cric-border text-cric-muted'}`}>
+                                        <button key={d} onClick={() => setSetupState(s => ({ ...s, tossDecision: d }))} className={`score-touch-btn p-4 sm:p-6 lg:p-8 rounded-2xl sm:rounded-3xl border-2 font-black text-base sm:text-xl italic font-raj capitalize transition-all ${setupState.tossDecision === d ? 'bg-cric-accent/10 border-cric-accent text-cric-accent' : 'bg-cric-bg border-cric-border text-cric-muted'}`}>
                                             {d}
                                         </button>
                                     ))}
@@ -573,10 +573,10 @@ const MatchSetupWizard = ({
                             </div>
                         </div>
                         <div className="space-y-3">
-                            <button onClick={handleSaveToss} className="score-touch-btn w-full py-4 sm:py-6 lg:py-8 rounded-2xl sm:rounded-[2rem] lg:rounded-[2.5rem] bg-cric-accent text-cric-on-accent font-black font-raj text-lg sm:text-2xl italic tracking-tighter uppercase shadow-xl hover:scale-105 transition-all">Confirm Toss</button>
+                            <button onClick={handleSaveToss} className="score-touch-btn w-full py-4 sm:py-6 lg:py-8 rounded-2xl sm:rounded-[2rem] lg:rounded-[2.5rem] bg-cric-accent text-cric-on-accent font-black font-raj text-lg sm:text-2xl italic tracking-tighter shadow-xl hover:scale-105 transition-all">Confirm Toss</button>
                             <button
                                 onClick={() => setWizardStep?.(2)}
-                                className="score-touch-btn w-full py-3 rounded-2xl border border-cric-border text-sm font-black uppercase tracking-widest text-cric-muted hover:text-cric-text"
+                                className="score-touch-btn w-full py-3 rounded-2xl border border-cric-border text-sm font-black capitalize text-cric-muted hover:text-cric-text"
                             >
                                 Back to Playing XI (edit before toss)
                             </button>
@@ -591,7 +591,7 @@ const MatchSetupWizard = ({
                     <div className="space-y-12">
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-12">
                             <div className="space-y-6">
-                                <h4 className="text-sm font-black uppercase text-cric-accent tracking-widest pl-2">Select Batters</h4>
+                                <h4 className="text-sm font-black text-cric-accent pl-2">Select Batters</h4>
                                 <select value={setupState.strikerId} onChange={(e) => setSetupState(s => ({ ...s, strikerId: e.target.value }))} className="w-full p-4 sm:p-6 bg-cric-bg border border-cric-border rounded-2xl sm:rounded-3xl text-cric-text font-bold outline-none focus:border-cric-accent">
                                     <option value="">Select Striker...</option>
                                     {battingXI.map(p => <option key={p._id} value={p._id}>{p.name}</option>)}
@@ -602,19 +602,19 @@ const MatchSetupWizard = ({
                                 </select>
                             </div>
                             <div className="space-y-6">
-                                <h4 className="text-sm font-black uppercase text-blue-500 tracking-widest pl-2">Select Bowler</h4>
-                                <select value={setupState.bowlerId} onChange={(e) => setSetupState(s => ({ ...s, bowlerId: e.target.value }))} className="w-full p-4 sm:p-6 bg-cric-bg border border-cric-border rounded-2xl sm:rounded-3xl text-cric-text font-bold outline-none focus:border-blue-500">
+                                <h4 className="text-sm font-black text-link pl-2">Select Bowler</h4>
+                                <select value={setupState.bowlerId} onChange={(e) => setSetupState(s => ({ ...s, bowlerId: e.target.value }))} className="w-full p-4 sm:p-6 bg-cric-bg border border-cric-border rounded-2xl sm:rounded-3xl text-cric-text font-bold outline-none focus:border-ring">
                                     <option value="">Select Opening Bowler...</option>
                                     {bowlingXI.map(p => <option key={p._id} value={p._id}>{p.name}</option>)}
                                 </select>
                             </div>
                         </div>
-                        <button onClick={handleSaveOpeners} className="score-touch-btn w-full py-4 sm:py-6 lg:py-8 rounded-2xl sm:rounded-[2rem] lg:rounded-[2.5rem] bg-cric-accent text-cric-on-accent font-black font-raj text-lg sm:text-2xl italic tracking-tighter uppercase shadow-xl hover:scale-105 transition-all">Start Live Scoring</button>
+                        <button onClick={handleSaveOpeners} className="score-touch-btn w-full py-4 sm:py-6 lg:py-8 rounded-2xl sm:rounded-[2rem] lg:rounded-[2.5rem] bg-cric-accent text-cric-on-accent font-black font-raj text-lg sm:text-2xl italic tracking-tighter shadow-xl hover:scale-105 transition-all">Start Live Scoring</button>
                         {onBackToBreak && (
                             <button
                                 type="button"
                                 onClick={onBackToBreak}
-                                className="score-touch-btn w-full py-3 rounded-2xl border border-cric-border text-sm font-black uppercase tracking-widest text-cric-muted hover:text-cric-text"
+                                className="score-touch-btn w-full py-3 rounded-2xl border border-cric-border text-sm font-black capitalize text-cric-muted hover:text-cric-text"
                             >
                                 Back to innings break
                             </button>

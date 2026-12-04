@@ -1,9 +1,9 @@
 import { useState, useEffect } from "react";
 
 const SOCKET_STATUS = {
-  connected: { bg: "bg-emerald-500", text: "Connected", show: false },
-  connecting: { bg: "bg-amber-500", text: "Reconnecting...", show: true },
-  disconnected: { bg: "bg-red-500", text: "Disconnected", show: true },
+  connected: { bg: "bg-success", text: "Connected", show: false },
+  connecting: { bg: "bg-primary", text: "Reconnecting...", show: true },
+  disconnected: { bg: "bg-destructive", text: "Disconnected", show: true },
 };
 
 export default function SocketStatusIndicator({ getSocket }) {

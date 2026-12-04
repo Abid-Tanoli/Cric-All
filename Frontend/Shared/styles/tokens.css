@@ -87,6 +87,11 @@
      in both themes, so the yellow emblem always sits on the colour it was
      recoloured for. */
   --brand-tile: #14213d;
+  /* Night Ink band: a dark hero or score band that stays dark in both themes
+     (white text on it, 15.9:1). Use it instead of gradients and slate-900. */
+  --night: #14213d;
+  --night-foreground: #ffffff;
+  --night-muted: #c3cbe0;           /* secondary text on the band: 9.8:1 */
 
   --sidebar: #ffffff;
   --sidebar-foreground: #14213d;
@@ -200,6 +205,9 @@
   --color-ring: var(--ring);
 
   --color-brand-tile: var(--brand-tile);
+  --color-night: var(--night);
+  --color-night-foreground: var(--night-foreground);
+  --color-night-muted: var(--night-muted);
   --color-link: var(--link);
   --color-link-foreground: var(--link-foreground);
   --color-success: var(--success);

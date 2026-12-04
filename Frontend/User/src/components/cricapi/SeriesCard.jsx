@@ -9,11 +9,11 @@ export default function SeriesCard({ series }) {
       to={`/international/series/${series.id}`}
       className="group block overflow-hidden rounded-2xl bg-cric-card shadow-sm ring-1 ring-cric-border transition hover:-translate-y-0.5 hover:shadow-xl"
     >
-      <div className="bg-gradient-to-br from-cric-accent to-blue-700 p-5 text-white">
-        <p className="text-sm font-black uppercase tracking-[0.25em] text-cric-accent">
+      <div className="bg-night p-5 text-white">
+        <p className="text-sm font-bold text-primary">
           {series.category ? `${series.category} series` : "Live Series"}
         </p>
-        <h3 className="mt-3 line-clamp-2 min-h-[3.5rem] text-xl font-black uppercase leading-tight group-hover:text-orange-300">
+        <h3 className="mt-3 line-clamp-2 min-h-[3.5rem] text-xl font-black capitalize leading-tight group-hover:text-primary">
           {series.name}
         </h3>
         <p className="mt-3 text-sm font-bold text-blue-100">
@@ -34,7 +34,7 @@ function Metric({ label, value }) {
   return (
     <div className="p-3">
       <p className="text-lg font-black text-cric-accent">{value}</p>
-      <p className="text-sm font-black uppercase tracking-widest text-cric-muted">{label}</p>
+      <p className="text-sm font-black capitalize text-cric-muted">{label}</p>
     </div>
   );
 }

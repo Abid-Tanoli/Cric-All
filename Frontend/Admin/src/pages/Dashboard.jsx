@@ -62,20 +62,20 @@ export default function Dashboard() {
             {/* Stats Grid */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
                 <div className="bg-cric-card rounded-2xl shadow-lg p-6 border border-cric-border">
-                    <p className="text-sm font-black uppercase tracking-widest text-cric-muted">Total Matches</p>
+                    <p className="text-sm font-black text-cric-muted">Total Matches</p>
                     <p className="text-4xl font-black text-cric-text mt-2">{stats.totalMatches}</p>
                 </div>
                 <div className="bg-cric-card rounded-2xl shadow-lg p-6 border border-cric-border">
-                    <p className="text-sm font-black uppercase tracking-widest text-cric-muted">Live Matches</p>
-                    <p className="text-4xl font-black text-green-600 mt-2">{stats.liveMatches}</p>
+                    <p className="text-sm font-black text-cric-muted">Live Matches</p>
+                    <p className="text-4xl font-black text-success mt-2">{stats.liveMatches}</p>
                 </div>
                 <div className="bg-cric-card rounded-2xl shadow-lg p-6 border border-cric-border">
-                    <p className="text-sm font-black uppercase tracking-widest text-cric-muted">Total Teams</p>
-                    <p className="text-4xl font-black text-blue-600 mt-2">{teams.length}</p>
+                    <p className="text-sm font-black text-cric-muted">Total Teams</p>
+                    <p className="text-4xl font-black text-link mt-2">{teams.length}</p>
                 </div>
                 <div className="bg-cric-card rounded-2xl shadow-lg p-6 border border-cric-border">
-                    <p className="text-sm font-black uppercase tracking-widest text-cric-muted">Total Players</p>
-                    <p className="text-4xl font-black text-purple-600 mt-2">{players.length}</p>
+                    <p className="text-sm font-black text-cric-muted">Total Players</p>
+                    <p className="text-4xl font-black text-cric-text mt-2">{players.length}</p>
                 </div>
             </div>
 
@@ -83,31 +83,31 @@ export default function Dashboard() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
                 <Link
                     to="/admin/events"
-                    className="p-6 bg-gradient-to-br from-[#031d44] to-slate-800 text-white rounded-2xl shadow-xl hover:shadow-2xl transition-all active:scale-95"
+                    className="p-6 bg-night text-white rounded-2xl shadow-xl hover:shadow-2xl transition-all active:scale-95"
                 >
-                    <h3 className="text-sm font-black uppercase tracking-widest">Create Match / Tournament</h3>
-                    <p className="text-sm text-slate-300 mt-2">Schedule events across all categories</p>
+                    <h3 className="text-sm font-black">Create Match / Tournament</h3>
+                    <p className="text-sm text-night-muted mt-2">Schedule events across all categories</p>
                 </Link>
                 <Link
                     to="/admin/live"
-                    className="p-6 bg-gradient-to-br from-green-600 to-green-800 text-white rounded-2xl shadow-xl hover:shadow-2xl transition-all active:scale-95"
+                    className="p-6 bg-success text-success-foreground rounded-2xl shadow-xl hover:shadow-2xl transition-all active:scale-95"
                 >
-                    <h3 className="text-sm font-black uppercase tracking-widest">Live Scores</h3>
-                    <p className="text-sm text-green-100 mt-2">View ongoing matches</p>
+                    <h3 className="text-sm font-black">Live Scores</h3>
+                    <p className="text-sm text-success-foreground mt-2">View ongoing matches</p>
                 </Link>
                 <Link
                     to="/admin/players"
-                    className="p-6 bg-gradient-to-br from-blue-600 to-blue-800 text-white rounded-2xl shadow-xl hover:shadow-2xl transition-all active:scale-95"
+                    className="p-6 bg-link text-link-foreground rounded-2xl shadow-xl hover:shadow-2xl transition-all active:scale-95"
                 >
-                    <h3 className="text-sm font-black uppercase tracking-widest">Manage Players</h3>
-                    <p className="text-sm text-blue-100 mt-2">Add or edit players</p>
+                    <h3 className="text-sm font-black">Manage Players</h3>
+                    <p className="text-sm text-link-foreground mt-2">Add or edit players</p>
                 </Link>
             </div>
 
             {/* Recent Matches */}
             <div className="bg-cric-card rounded-2xl shadow-xl border border-cric-border p-6">
                 <div className="flex justify-between items-center mb-6">
-                    <h2 className="text-lg font-black text-cric-text uppercase tracking-widest">
+                    <h2 className="text-lg font-black text-cric-text capitalize">
                         Recent Matches
                     </h2>
                     <Link to="/admin/events" className="text-sm font-bold text-cric-accent hover:underline">
@@ -137,11 +137,11 @@ export default function Dashboard() {
                                     {match.innings?.[1]?.runs || 0}/{match.innings?.[1]?.wickets || 0}
                                 </p>
                                 <span
-                                    className={`px-3 py-1 rounded-lg text-sm font-black uppercase tracking-widest ${match.status === "live"
-                                        ? "bg-green-100 text-green-700"
+                                    className={`px-3 py-1 rounded-lg text-sm font-black capitalize ${match.status === "live"
+                                        ? "bg-success/5 text-success"
                                         : match.status === "completed"
-                                            ? "bg-slate-200 text-slate-600"
-                                            : "bg-blue-100 text-blue-700"
+                                            ? "bg-border text-muted-foreground"
+                                            : "bg-link/10 text-link"
                                         }`}
                                 >
                                     {match.status?.replace(/_/g, " ")}
@@ -153,7 +153,7 @@ export default function Dashboard() {
 
                 {matches.length === 0 && (
                     <div className="text-center py-10">
-                        <p className="text-sm font-black text-cric-muted uppercase tracking-widest">
+                        <p className="text-sm font-black text-cric-muted capitalize">
                             No matches found
                         </p>
                     </div>

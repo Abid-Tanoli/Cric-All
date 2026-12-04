@@ -120,12 +120,12 @@ const Blogs = () => {
     };
 
     return (
-        <div className="min-h-screen bg-gradient-to-b from-slate-100 to-slate-50 p-6 lg:p-10">
+        <div className="min-h-screen bg-muted p-6 lg:p-10">
             <div className="flex justify-between items-center mb-8">
-                <h1 className="text-4xl lg:text-5xl font-black text-[#031d44]">Blog Management</h1>
+                <h1 className="text-4xl lg:text-5xl font-black text-foreground">Blog Management</h1>
                 <button
                     onClick={openCreateModal}
-                    className="bg-[#031d44] hover:bg-slate-800 text-white font-black text-sm uppercase tracking-widest rounded-xl px-6 py-3"
+                    className="bg-night hover:bg-night/90 text-night-foreground font-black text-sm capitalize rounded-xl px-6 py-3"
                 >
                     Create Blog
                 </button>
@@ -133,36 +133,36 @@ const Blogs = () => {
 
             {/* Blog List */}
             {loading ? (
-                <div className="text-center py-10 text-slate-500">Loading blogs...</div>
+                <div className="text-center py-10 text-muted-foreground">Loading blogs...</div>
             ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     {blogs.map((blog) => (
                         <div
                             key={blog._id}
-                            className="bg-white rounded-2xl shadow-xl border border-slate-100 overflow-hidden hover:shadow-2xl transition-shadow"
+                            className="bg-white rounded-2xl shadow-xl border border-border overflow-hidden hover:shadow-2xl transition-shadow"
                         >
                             {blog.imageUrl && (
-                                <div className="h-40 bg-slate-200 overflow-hidden">
+                                <div className="h-40 bg-border overflow-hidden">
                                     <img src={blog.imageUrl} alt={blog.title} className="w-full h-full object-cover" />
                                 </div>
                             )}
                             <div className="p-4">
                                 <div className="flex items-center gap-2 mb-2">
-                                    <span className="bg-[#031d44] text-white text-sm font-black uppercase tracking-widest px-2 py-1 rounded-lg">
+                                    <span className="bg-night text-night-foreground text-sm font-black capitalize px-2 py-1 rounded-lg">
                                         {blog.category}
                                     </span>
                                     {blog.isLive && (
-                                        <span className="bg-red-600 text-white text-sm font-bold px-2 py-1 rounded-lg animate-pulse">
+                                        <span className="bg-destructive text-destructive-foreground text-sm font-bold px-2 py-1 rounded-lg animate-pulse">
                                             LIVE
                                         </span>
                                     )}
                                 </div>
-                                <h3 className="text-lg font-bold text-[#031d44] mb-2 line-clamp-2">{blog.title}</h3>
-                                <p className="text-slate-500 text-sm line-clamp-3 mb-3">{blog.content}</p>
+                                <h3 className="text-lg font-bold text-foreground mb-2 line-clamp-2">{blog.title}</h3>
+                                <p className="text-muted-foreground text-sm line-clamp-3 mb-3">{blog.content}</p>
                                 {blog.tags?.length > 0 && (
                                     <div className="flex flex-wrap gap-1 mb-3">
                                         {blog.tags.map((tag, idx) => (
-                                            <span key={idx} className="bg-slate-100 text-slate-600 text-sm px-2 py-1 rounded-full">
+                                            <span key={idx} className="bg-muted text-muted-foreground text-sm px-2 py-1 rounded-full">
                                                 #{tag}
                                             </span>
                                         ))}
@@ -171,13 +171,13 @@ const Blogs = () => {
                                 <div className="flex gap-2">
                                     <button
                                         onClick={() => openEditModal(blog)}
-                                        className="bg-[#031d44] hover:bg-slate-800 text-white font-black text-sm uppercase tracking-widest rounded-xl px-4 py-2 flex-1"
+                                        className="bg-night hover:bg-night/90 text-night-foreground font-black text-sm capitalize rounded-xl px-4 py-2 flex-1"
                                     >
                                         Edit
                                     </button>
                                     <button
                                         onClick={() => setShowDeleteConfirm(blog._id)}
-                                        className="bg-red-600 hover:bg-red-700 text-white font-black text-sm uppercase tracking-widest rounded-xl px-4 py-2"
+                                        className="bg-destructive hover:bg-destructive/90 text-destructive-foreground font-black text-sm capitalize rounded-xl px-4 py-2"
                                     >
                                         Delete
                                     </button>
@@ -192,7 +192,7 @@ const Blogs = () => {
             {showModal && (
                 <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4">
                     <div className="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-hidden">
-                        <div className="bg-[#031d44] text-white p-4 flex justify-between items-center">
+                        <div className="bg-night text-night-foreground p-4 flex justify-between items-center">
                             <h2 className="text-xl font-bold">{editMode ? 'Edit Blog' : 'Create Blog'}</h2>
                             <button
                                 onClick={() => setShowModal(false)}
@@ -208,7 +208,7 @@ const Blogs = () => {
                                 onChange={handleChange}
                                 placeholder="Blog Title"
                                 required
-                                className="w-full border border-slate-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#031d44]"
+                                className="w-full border border-border rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-ring"
                             />
                             <textarea
                                 name="content"
@@ -217,13 +217,13 @@ const Blogs = () => {
                                 placeholder="Blog Content"
                                 rows={6}
                                 required
-                                className="w-full border border-slate-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#031d44]"
+                                className="w-full border border-border rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-ring"
                             />
                             <select
                                 name="category"
                                 value={formData.category}
                                 onChange={handleChange}
-                                className="w-full border border-slate-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#031d44]"
+                                className="w-full border border-border rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-ring"
                             >
                                 {categories.map((cat) => (
                                     <option key={cat} value={cat}>{cat}</option>
@@ -234,28 +234,28 @@ const Blogs = () => {
                                 value={formData.tags}
                                 onChange={handleChange}
                                 placeholder="Tags (comma separated)"
-                                className="w-full border border-slate-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#031d44]"
+                                className="w-full border border-border rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-ring"
                             />
                             <input
                                 name="imageUrl"
                                 value={formData.imageUrl}
                                 onChange={handleChange}
                                 placeholder="Image URL"
-                                className="w-full border border-slate-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#031d44]"
+                                className="w-full border border-border rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-ring"
                             />
                             <input
                                 name="videoUrl"
                                 value={formData.videoUrl}
                                 onChange={handleChange}
                                 placeholder="Video URL (optional)"
-                                className="w-full border border-slate-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#031d44]"
+                                className="w-full border border-border rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-ring"
                             />
                             {tournaments.length > 0 && (
                                 <select
                                     name="matchId"
                                     value={formData.matchId}
                                     onChange={handleChange}
-                                    className="w-full border border-slate-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#031d44]"
+                                    className="w-full border border-border rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-ring"
                                 >
                                     <option value="">Associate with Tournament/Match (optional)</option>
                                     {tournaments.map((t) => (
@@ -269,21 +269,21 @@ const Blogs = () => {
                                     name="isLive"
                                     checked={formData.isLive}
                                     onChange={handleChange}
-                                    className="w-5 h-5 text-[#031d44]"
+                                    className="w-5 h-5 text-foreground"
                                 />
-                                <span className="font-bold text-[#031d44]">Mark as Live Blog</span>
+                                <span className="font-bold text-foreground">Mark as Live Blog</span>
                             </label>
                             <div className="flex gap-2">
                                 <button
                                     type="submit"
-                                    className="bg-[#031d44] hover:bg-slate-800 text-white font-black text-sm uppercase tracking-widest rounded-xl px-6 py-3 flex-1"
+                                    className="bg-night hover:bg-night/90 text-night-foreground font-black text-sm capitalize rounded-xl px-6 py-3 flex-1"
                                 >
                                     {editMode ? 'Update Blog' : 'Create Blog'}
                                 </button>
                                 <button
                                     type="button"
                                     onClick={() => setShowModal(false)}
-                                    className="bg-slate-200 hover:bg-slate-300 text-[#031d44] font-black text-sm uppercase tracking-widest rounded-xl px-6 py-3"
+                                    className="bg-border hover:bg-slate-300 text-foreground font-black text-sm capitalize rounded-xl px-6 py-3"
                                 >
                                     Cancel
                                 </button>
@@ -297,20 +297,20 @@ const Blogs = () => {
             {showDeleteConfirm && (
                 <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4">
                     <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md p-6 text-center">
-                        <h2 className="text-2xl font-black text-[#031d44] mb-4">Delete Blog?</h2>
-                        <p className="text-slate-500 mb-6">
+                        <h2 className="text-2xl font-black text-foreground mb-4">Delete Blog?</h2>
+                        <p className="text-muted-foreground mb-6">
                             Are you sure you want to delete this blog? This action cannot be undone.
                         </p>
                         <div className="flex gap-3">
                             <button
                                 onClick={() => handleDelete(showDeleteConfirm)}
-                                className="bg-red-600 hover:bg-red-700 text-white font-black text-sm uppercase tracking-widest rounded-xl px-6 py-3 flex-1"
+                                className="bg-destructive hover:bg-destructive/90 text-destructive-foreground font-black text-sm capitalize rounded-xl px-6 py-3 flex-1"
                             >
                                 Delete
                             </button>
                             <button
                                 onClick={() => setShowDeleteConfirm(null)}
-                                className="bg-slate-200 hover:bg-slate-300 text-[#031d44] font-black text-sm uppercase tracking-widest rounded-xl px-6 py-3 flex-1"
+                                className="bg-border hover:bg-slate-300 text-foreground font-black text-sm capitalize rounded-xl px-6 py-3 flex-1"
                             >
                                 Cancel
                             </button>

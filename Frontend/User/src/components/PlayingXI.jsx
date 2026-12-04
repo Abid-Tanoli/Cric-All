@@ -157,7 +157,7 @@ export default function PlayingXI({ matchId, compact = false, className = "" }) 
           <div key={idx} className="rounded-xl bg-white/5 p-3 border border-slate-700/50">
             <div className="flex items-center gap-2 mb-2">
               {team.logo && <img src={team.logo} alt="" className="w-5 h-5 rounded-full" />}
-              <h4 className="font-black uppercase tracking-wide text-white text-sm">{team.name}</h4>
+              <h4 className="font-black capitalize text-white text-sm">{team.name}</h4>
               {sameId(team.teamId, battingTeamId) && (
                 <span className="ml-auto text-sm text-emerald-400 font-bold">BATTING</span>
               )}
@@ -181,7 +181,7 @@ export default function PlayingXI({ matchId, compact = false, className = "" }) 
                 })}
               </ol>
             ) : (
-              <p className="text-gray-400 text-sm">No players listed</p>
+              <p className="text-muted-foreground text-sm">No players listed</p>
             )}
           </div>
         ))}
@@ -206,9 +206,9 @@ export default function PlayingXI({ matchId, compact = false, className = "" }) 
   return (
     <div className={`space-y-4 ${className}`}>
       {match?.tossWinner && (
-        <div className="bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-200 rounded-xl px-4 py-3 flex items-center gap-3">
+        <div className="bg-muted border border-warning/40 rounded-xl px-4 py-3 flex items-center gap-3">
           <span className="text-lg"><Icon name="toss" /></span>
-          <p className="text-sm font-semibold text-amber-800">
+          <p className="text-sm font-semibold text-warning">
             {typeof match.tossWinner === "object" ? match.tossWinner.name : match.tossWinner} won the toss and elected to {match.tossDecision || "bat"}
           </p>
         </div>
@@ -228,7 +228,7 @@ export default function PlayingXI({ matchId, compact = false, className = "" }) 
             {team.logo && <img src={team.logo} alt="" className="w-5 h-5 rounded-full" />}
             <span>{team.name}</span>
             {sameId(team.teamId, battingTeamId) && activeTeam === idx && (
-              <span className="text-sm bg-emerald-400/20 text-emerald-300 px-1.5 py-0.5 rounded font-bold">BAT</span>
+              <span className="text-sm bg-success/20 text-emerald-300 px-1.5 py-0.5 rounded font-bold">BAT</span>
             )}
           </button>
         ))}
@@ -240,7 +240,7 @@ export default function PlayingXI({ matchId, compact = false, className = "" }) 
             {team.logo && <img src={team.logo} alt="" className="w-10 h-10 rounded-full ring-2 ring-white/20" />}
             <div>
               <h3 className="text-lg font-black text-cric-on-accent">{team.name}</h3>
-              <p className="text-sm font-bold uppercase tracking-widest text-cric-muted">
+              <p className="text-sm font-bold capitalize text-cric-muted">
                 {team.players?.length || 0} players • {sameId(team.teamId, battingTeamId) ? "Currently batting" : match?.status === "completed" ? "Match complete" : "Yet to bat"}
               </p>
             </div>
@@ -248,7 +248,7 @@ export default function PlayingXI({ matchId, compact = false, className = "" }) 
           <div className="mt-3 flex gap-2">
             <button
               onClick={() => setShowStats(false)}
-              className={`px-3 py-1 text-sm font-black uppercase tracking-wider rounded-lg transition-all ${
+              className={`px-3 py-1 text-sm font-black capitalize rounded-lg transition-all ${
                 !showStats ? "bg-white/20 text-cric-on-accent" : "text-cric-muted hover:text-white"
               }`}
             >
@@ -256,7 +256,7 @@ export default function PlayingXI({ matchId, compact = false, className = "" }) 
             </button>
             <button
               onClick={() => setShowStats(true)}
-              className={`px-3 py-1 text-sm font-black uppercase tracking-wider rounded-lg transition-all ${
+              className={`px-3 py-1 text-sm font-black capitalize rounded-lg transition-all ${
                 showStats ? "bg-white/20 text-cric-on-accent" : "text-cric-muted hover:text-white"
               }`}
             >
@@ -297,7 +297,7 @@ export default function PlayingXI({ matchId, compact = false, className = "" }) 
                         )}
                         {stats.bowl && stats.bowl.wickets > 0 && (
                           <span className="text-sm font-bold text-cric-muted">
-                            <span className="text-red-600">{stats.bowl.wickets}/{stats.bowl.runs}</span>
+                            <span className="text-destructive">{stats.bowl.wickets}/{stats.bowl.runs}</span>
                             <span className="text-cric-muted">({stats.bowl.balls ? `${Math.floor(stats.bowl.balls / 6)}.${stats.bowl.balls % 6}` : "0.0"} ov)</span>
                           </span>
                         )}
@@ -310,9 +310,9 @@ export default function PlayingXI({ matchId, compact = false, className = "" }) 
                     )}
                     <div className="flex items-center gap-1 mt-0.5">
                       <BattingPositionBadge value={p.battingPosition} />
-                      {isCaptain && <span className="rounded-full bg-blue-50 px-1.5 py-0.5 text-sm font-black text-blue-700 leading-none">C</span>}
-                      {isViceCaptain && <span className="rounded-full bg-emerald-50 px-1.5 py-0.5 text-sm font-black text-emerald-700 leading-none">VC</span>}
-                      {isKeeper && <span className="rounded-full bg-amber-50 px-1.5 py-0.5 text-sm font-black text-amber-700 leading-none">WK</span>}
+                      {isCaptain && <span className="rounded-full bg-link/10 px-1.5 py-0.5 text-sm font-black text-link leading-none">C</span>}
+                      {isViceCaptain && <span className="rounded-full bg-success/5 px-1.5 py-0.5 text-sm font-black text-success leading-none">VC</span>}
+                      {isKeeper && <span className="rounded-full bg-warning-soft px-1.5 py-0.5 text-sm font-black text-warning leading-none">WK</span>}
                       {hasBatted && <span className="rounded-full bg-cric-bg px-1.5 py-0.5 text-sm font-black text-cric-muted leading-none">BAT</span>}
                     </div>
                   </div>

@@ -8,8 +8,8 @@ export default function ScoreSummary({ innings, battingTeam, bowlingTeam, crr, r
     <div className="@container pb-1 sm:pb-2">
       <div className="flex flex-wrap items-end justify-between gap-2 sm:gap-4">
         <div className="min-w-0 flex-1">
-          <div className="flex items-center gap-1.5 text-sm sm:text-sm font-black uppercase tracking-widest text-red-600">
-            <span className="h-1.5 w-1.5 rounded-full bg-red-500" />
+          <div className="flex items-center gap-1.5 text-sm sm:text-sm font-black capitalize text-destructive">
+            <span className="h-1.5 w-1.5 rounded-full bg-destructive" />
             Live
           </div>
           <h2 className="mt-2 text-lg sm:text-2xl font-black break-words">{longTeamName(battingTeam)}</h2>

@@ -169,10 +169,10 @@ export default function SyncPanel() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-100 to-slate-50 p-6 lg:p-10">
+    <div className="min-h-screen bg-muted p-6 lg:p-10">
       <div className="mb-10">
-        <h1 className="text-4xl font-black text-[#031d44] tracking-tight">SYNC PANEL</h1>
-        <p className="text-slate-500 mt-2 font-medium">
+        <h1 className="text-4xl font-black text-foreground tracking-tight">SYNC PANEL</h1>
+        <p className="text-muted-foreground mt-2 font-medium">
           Sync real cricket data from an approved source.
         </p>
       </div>
@@ -182,21 +182,21 @@ export default function SyncPanel() {
         <div className="space-y-6">
 
           {/* External Cricket API toggle */}
-          <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+          <div className="bg-white rounded-2xl shadow-sm border border-border p-6">
             <div className="flex items-center justify-between gap-4">
               <div>
-                <h2 className="text-lg font-bold text-slate-800">External Cricket API</h2>
-                <p className="text-sm text-slate-400 mt-1">
+                <h2 className="text-lg font-bold text-foreground">External Cricket API</h2>
+                <p className="text-sm text-muted-foreground mt-1">
                   Toggle live score polling and external sync on/off without restarting the server.
                 </p>
                 {!isSuperAdmin && (
-                  <p className="text-sm font-bold text-amber-600 mt-1" title="Only super admin can change this.">
+                  <p className="text-sm font-bold text-warning mt-1" title="Only super admin can change this.">
                     Only super admin can change this.
                   </p>
                 )}
               </div>
               {settingsLoading ? (
-                <div className="w-12 h-7 bg-slate-200 rounded-full animate-pulse" />
+                <div className="w-12 h-7 bg-border rounded-full animate-pulse" />
               ) : (
                 <button
                   type="button"
@@ -205,8 +205,8 @@ export default function SyncPanel() {
                   disabled={!isSuperAdmin || settingsSaving}
                   title={isSuperAdmin ? "Toggle external cricket API sync" : "Only super admin can change this."}
                   onClick={() => handleToggleExternalApi(!externalApi?.syncEnabled)}
-                  className={`relative w-12 h-7 rounded-full transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed ${
-                    externalApi?.syncEnabled ? "bg-emerald-600" : "bg-slate-300"
+                  className={`relative w-12 h-7 rounded-full transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-ring disabled:opacity-50 disabled:cursor-not-allowed ${
+                    externalApi?.syncEnabled ? "bg-success" : "bg-border"
                   }`}
                 >
                   <span
@@ -218,17 +218,17 @@ export default function SyncPanel() {
               )}
             </div>
             {settingsSaving && (
-              <p className="text-sm text-slate-400 mt-3">Applying change…</p>
+              <p className="text-sm text-muted-foreground mt-3">Applying change…</p>
             )}
             {externalApi && (
-              <div className="mt-4 pt-4 border-t border-slate-100 flex flex-wrap gap-2">
-                <span className={`text-sm font-black uppercase rounded-full px-2.5 py-1 ${
-                  externalApi.syncEnabled ? "bg-emerald-100 text-emerald-700" : "bg-slate-100 text-slate-500"
+              <div className="mt-4 pt-4 border-t border-border flex flex-wrap gap-2">
+                <span className={`text-sm font-black capitalize rounded-full px-2.5 py-1 ${
+                  externalApi.syncEnabled ? "bg-success/5 text-success" : "bg-muted text-muted-foreground"
                 }`}>
                   Sync: {externalApi.syncEnabled ? "Enabled" : "Disabled"}
                 </span>
-                <span className={`text-sm font-black uppercase rounded-full px-2.5 py-1 ${
-                  externalApi.freeCricbuzzEnabled ? "bg-blue-100 text-blue-700" : "bg-slate-100 text-slate-500"
+                <span className={`text-sm font-black capitalize rounded-full px-2.5 py-1 ${
+                  externalApi.freeCricbuzzEnabled ? "bg-link/10 text-link" : "bg-muted text-muted-foreground"
                 }`}>
                   Free Cricbuzz: {externalApi.freeCricbuzzEnabled ? "Enabled" : "Disabled"}
                 </span>
@@ -237,22 +237,22 @@ export default function SyncPanel() {
           </div>
 
           {/* Organization approval */}
-          <div className="bg-white rounded-xl border border-slate-200 p-5">
+          <div className="bg-white rounded-xl border border-border p-5">
             <div className="flex items-start justify-between gap-4">
               <div>
-                <h3 className="text-sm font-black text-slate-800">Organization approval</h3>
-                <p className="text-sm text-slate-500 mt-1">
+                <h3 className="text-sm font-black text-foreground">Organization approval</h3>
+                <p className="text-sm text-muted-foreground mt-1">
                   Organizations self-serve by default. Turning approval on makes new organizations start as
                   pending, so they have to be verified here before they show as active.
                 </p>
                 {!isSuperAdmin && (
-                  <p className="text-sm font-bold text-amber-600 mt-1" title="Only super admin can change this.">
+                  <p className="text-sm font-bold text-warning mt-1" title="Only super admin can change this.">
                     Only super admin can change this.
                   </p>
                 )}
               </div>
               {settingsLoading ? (
-                <div className="w-12 h-7 bg-slate-200 rounded-full animate-pulse shrink-0" />
+                <div className="w-12 h-7 bg-border rounded-full animate-pulse shrink-0" />
               ) : (
                 <button
                   type="button"
@@ -261,8 +261,8 @@ export default function SyncPanel() {
                   disabled={!isSuperAdmin || settingsSaving}
                   title={isSuperAdmin ? "Toggle organization approval" : "Only super admin can change this."}
                   onClick={() => savePlatformSetting("requireOrgApproval", !platform?.requireOrgApproval)}
-                  className={`relative w-12 h-7 rounded-full shrink-0 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed ${
-                    platform?.requireOrgApproval ? "bg-emerald-600" : "bg-slate-300"
+                  className={`relative w-12 h-7 rounded-full shrink-0 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-ring disabled:opacity-50 disabled:cursor-not-allowed ${
+                    platform?.requireOrgApproval ? "bg-success" : "bg-border"
                   }`}
                 >
                   <span
@@ -274,9 +274,9 @@ export default function SyncPanel() {
               )}
             </div>
             {platform && (
-              <div className="mt-4 pt-4 border-t border-slate-100">
-                <span className={`text-sm font-black uppercase rounded-full px-2.5 py-1 ${
-                  platform.requireOrgApproval ? "bg-amber-100 text-amber-700" : "bg-emerald-100 text-emerald-700"
+              <div className="mt-4 pt-4 border-t border-border">
+                <span className={`text-sm font-black capitalize rounded-full px-2.5 py-1 ${
+                  platform.requireOrgApproval ? "bg-warning-soft text-warning" : "bg-success/5 text-success"
                 }`}>
                   New organizations: {platform.requireOrgApproval ? "Pending approval" : "Active immediately"}
                 </span>
@@ -285,22 +285,22 @@ export default function SyncPanel() {
           </div>
 
           {/* AI commentary kill switch (Terminal A) */}
-          <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+          <div className="bg-white rounded-2xl shadow-sm border border-border p-6">
             <div className="flex items-start justify-between gap-4">
               <div>
-                <h3 className="text-sm font-black text-slate-800">AI commentary</h3>
-                <p className="text-sm text-slate-500 mt-1">
+                <h3 className="text-sm font-black text-foreground">AI commentary</h3>
+                <p className="text-sm text-muted-foreground mt-1">
                   When off, no paid model calls are made — scoring falls back to the built-in
                   template commentary. Use this to cap spend during a live tournament.
                 </p>
                 {!isSuperAdmin && (
-                  <p className="text-sm font-bold text-amber-600 mt-1" title="Only super admin can change this.">
+                  <p className="text-sm font-bold text-warning mt-1" title="Only super admin can change this.">
                     Only super admin can change this.
                   </p>
                 )}
               </div>
               {settingsLoading ? (
-                <div className="w-12 h-7 bg-slate-200 rounded-full animate-pulse shrink-0" />
+                <div className="w-12 h-7 bg-border rounded-full animate-pulse shrink-0" />
               ) : (
                 <button
                   type="button"
@@ -309,8 +309,8 @@ export default function SyncPanel() {
                   disabled={!isSuperAdmin || settingsSaving}
                   title={isSuperAdmin ? "Toggle AI commentary" : "Only super admin can change this."}
                   onClick={() => savePlatformSetting("aiCommentaryEnabled", !platform?.aiCommentaryEnabled)}
-                  className={`relative w-12 h-7 rounded-full shrink-0 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed ${
-                    platform?.aiCommentaryEnabled ? "bg-emerald-600" : "bg-slate-300"
+                  className={`relative w-12 h-7 rounded-full shrink-0 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-ring disabled:opacity-50 disabled:cursor-not-allowed ${
+                    platform?.aiCommentaryEnabled ? "bg-success" : "bg-border"
                   }`}
                 >
                   <span
@@ -322,9 +322,9 @@ export default function SyncPanel() {
               )}
             </div>
             {platform && (
-              <div className="mt-4 pt-4 border-t border-slate-100">
-                <span className={`text-sm font-black uppercase rounded-full px-2.5 py-1 ${
-                  platform.aiCommentaryEnabled ? "bg-emerald-100 text-emerald-700" : "bg-slate-100 text-slate-600"
+              <div className="mt-4 pt-4 border-t border-border">
+                <span className={`text-sm font-black capitalize rounded-full px-2.5 py-1 ${
+                  platform.aiCommentaryEnabled ? "bg-success/5 text-success" : "bg-muted text-muted-foreground"
                 }`}>
                   AI commentary: {platform.aiCommentaryEnabled ? "Enabled" : "Disabled"}
                 </span>
@@ -333,22 +333,22 @@ export default function SyncPanel() {
           </div>
 
           {/* 12th Man master switch (platform-wide) */}
-          <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+          <div className="bg-white rounded-2xl shadow-sm border border-border p-6">
             <div className="flex items-start justify-between gap-4">
               <div>
-                <h3 className="text-sm font-black text-slate-800">12th Man</h3>
-                <p className="text-sm text-slate-500 mt-1">
+                <h3 className="text-sm font-black text-foreground">12th Man</h3>
+                <p className="text-sm text-muted-foreground mt-1">
                   Platform master switch. Even when on, a match or tournament must also enable it
                   in its own rules before a team can swap its nominated 12th man in.
                 </p>
                 {!isSuperAdmin && (
-                  <p className="text-sm font-bold text-amber-600 mt-1" title="Only super admin can change this.">
+                  <p className="text-sm font-bold text-warning mt-1" title="Only super admin can change this.">
                     Only super admin can change this.
                   </p>
                 )}
               </div>
               {settingsLoading ? (
-                <div className="w-12 h-7 bg-slate-200 rounded-full animate-pulse shrink-0" />
+                <div className="w-12 h-7 bg-border rounded-full animate-pulse shrink-0" />
               ) : (
                 <button
                   type="button"
@@ -357,8 +357,8 @@ export default function SyncPanel() {
                   disabled={!isSuperAdmin || settingsSaving}
                   title={isSuperAdmin ? "Toggle the 12th Man rule" : "Only super admin can change this."}
                   onClick={() => savePlatformSetting("enableSuperSub", !platform?.enableSuperSub)}
-                  className={`relative w-12 h-7 rounded-full shrink-0 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed ${
-                    platform?.enableSuperSub ? "bg-emerald-600" : "bg-slate-300"
+                  className={`relative w-12 h-7 rounded-full shrink-0 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-ring disabled:opacity-50 disabled:cursor-not-allowed ${
+                    platform?.enableSuperSub ? "bg-success" : "bg-border"
                   }`}
                 >
                   <span
@@ -370,9 +370,9 @@ export default function SyncPanel() {
               )}
             </div>
             {platform && (
-              <div className="mt-4 pt-4 border-t border-slate-100">
-                <span className={`text-sm font-black uppercase rounded-full px-2.5 py-1 ${
-                  platform.enableSuperSub ? "bg-emerald-100 text-emerald-700" : "bg-slate-100 text-slate-600"
+              <div className="mt-4 pt-4 border-t border-border">
+                <span className={`text-sm font-black capitalize rounded-full px-2.5 py-1 ${
+                  platform.enableSuperSub ? "bg-success/5 text-success" : "bg-muted text-muted-foreground"
                 }`}>
                   12th Man: {platform.enableSuperSub ? "Enabled" : "Disabled"}
                 </span>
@@ -381,9 +381,9 @@ export default function SyncPanel() {
           </div>
 
           {/* Add Series */}
-          <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
-            <h2 className="text-lg font-bold text-slate-800 mb-1">Add Series</h2>
-            <p className="text-sm text-slate-400 mb-4">Paste a source series URL to fetch its fixtures</p>
+          <div className="bg-white rounded-2xl shadow-sm border border-border p-6">
+            <h2 className="text-lg font-bold text-foreground mb-1">Add Series</h2>
+            <p className="text-sm text-muted-foreground mb-4">Paste a source series URL to fetch its fixtures</p>
             <div className="flex gap-3">
               <input
                 type="text"
@@ -391,12 +391,12 @@ export default function SyncPanel() {
                 onChange={e => setUrlInput(e.target.value)}
                 onKeyDown={e => e.key === "Enter" && handleUrlSubmit()}
                 placeholder="https://source.example/series/australia-in-pakistan-2026-1535643"
-                className="flex-1 px-4 py-2.5 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="flex-1 px-4 py-2.5 border border-border rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent"
               />
               <button
                 onClick={handleUrlSubmit}
                 disabled={!urlInput.trim()}
-                className="px-6 py-2.5 bg-blue-600 text-white font-bold rounded-xl hover:bg-blue-700 disabled:opacity-40 disabled:cursor-not-allowed transition-all"
+                className="px-6 py-2.5 bg-link text-link-foreground font-bold rounded-xl hover:bg-link/90 disabled:opacity-40 disabled:cursor-not-allowed transition-all"
               >
                 Add
               </button>
@@ -404,20 +404,20 @@ export default function SyncPanel() {
           </div>
 
           {/* Quick Actions */}
-          <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
-            <h2 className="text-lg font-bold text-slate-800 mb-4">Quick Actions</h2>
+          <div className="bg-white rounded-2xl shadow-sm border border-border p-6">
+            <h2 className="text-lg font-bold text-foreground mb-4">Quick Actions</h2>
             <div className="flex gap-3">
               <button
                 onClick={handleSyncLive}
                 disabled={syncing["__live__"]}
-                className="flex items-center gap-2 px-5 py-2.5 bg-red-600 text-white font-bold rounded-xl hover:bg-red-700 disabled:opacity-40 transition-all"
+                className="flex items-center gap-2 px-5 py-2.5 bg-destructive text-destructive-foreground font-bold rounded-xl hover:bg-destructive/90 disabled:opacity-40 transition-all"
               >
                 {syncing["__live__"] ? <Spinner /> : <Icon name="zap" />} Sync Live Scores
               </button>
               <button
                 onClick={handleSyncAll}
                 disabled={syncing["__all__"]}
-                className="flex items-center gap-2 px-5 py-2.5 bg-slate-700 text-white font-bold rounded-xl hover:bg-slate-800 disabled:opacity-40 transition-all"
+                className="flex items-center gap-2 px-5 py-2.5 bg-night text-night-foreground font-bold rounded-xl hover:bg-night/90 disabled:opacity-40 transition-all"
               >
                 {syncing["__all__"] ? <Spinner /> : <Icon name="download" />} Sync All Series
               </button>
@@ -425,40 +425,40 @@ export default function SyncPanel() {
           </div>
 
           {/* Series List */}
-          <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+          <div className="bg-white rounded-2xl shadow-sm border border-border p-6">
             <div className="flex items-center justify-between mb-4">
-              <h2 className="text-lg font-bold text-slate-800">Available Series</h2>
+              <h2 className="text-lg font-bold text-foreground">Available Series</h2>
               <button
                 onClick={fetchSeries}
-                className="text-sm font-bold text-blue-600 hover:text-blue-800"
+                className="text-sm font-bold text-link hover:text-link"
               >
                 Refresh
               </button>
             </div>
             {loading ? (
               <div className="space-y-3">
-                {[1,2,3].map(i => <div key={i} className="h-16 bg-slate-100 rounded-xl animate-pulse" />)}
+                {[1,2,3].map(i => <div key={i} className="h-16 bg-muted rounded-xl animate-pulse" />)}
               </div>
             ) : seriesList.length === 0 ? (
               <div className="text-center py-12">
                 <p className="text-3xl mb-2"><Icon name="bat" /></p>
-                <p className="text-sm text-slate-400 font-medium">No series found</p>
-                <p className="text-sm text-slate-400 mt-1">Paste a series URL above to get started</p>
+                <p className="text-sm text-muted-foreground font-medium">No series found</p>
+                <p className="text-sm text-muted-foreground mt-1">Paste a series URL above to get started</p>
               </div>
             ) : (
               <div className="space-y-2">
                 {seriesList.map(s => (
-                  <div key={s.espnId} className="flex items-center justify-between p-3 rounded-xl hover:bg-slate-50 transition-all border border-transparent hover:border-slate-200">
+                  <div key={s.espnId} className="flex items-center justify-between p-3 rounded-xl hover:bg-accent transition-all border border-transparent hover:border-border">
                     <div className="min-w-0 flex-1">
-                      <p className="text-sm font-bold text-slate-800 truncate">{s.name}</p>
-                      <p className="text-sm font-semibold text-slate-400 uppercase">
+                      <p className="text-sm font-bold text-foreground truncate">{s.name}</p>
+                      <p className="text-sm font-semibold text-muted-foreground capitalize">
                         {s.season || ""} • {s.startDate ? new Date(s.startDate).toLocaleDateString() : "TBD"}
                       </p>
                     </div>
                     <button
                       onClick={() => handleSyncSeries(s.slug, s.espnId)}
                       disabled={syncing[`${s.slug}:${s.espnId}`]}
-                      className="ml-3 px-4 py-1.5 bg-emerald-600 text-white text-sm font-bold rounded-lg hover:bg-emerald-700 disabled:opacity-40 transition-all flex-shrink-0"
+                      className="ml-3 px-4 py-1.5 bg-success text-success-foreground text-sm font-bold rounded-lg hover:bg-success/90 disabled:opacity-40 transition-all flex-shrink-0"
                     >
                       {syncing[`${s.slug}:${s.espnId}`] ? "..." : "Sync Now"}
                     </button>
@@ -471,38 +471,38 @@ export default function SyncPanel() {
         </div>
 
         {/* Right: Sync Log */}
-        <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 h-fit lg:sticky lg:top-6">
+        <div className="bg-white rounded-2xl shadow-sm border border-border p-6 h-fit lg:sticky lg:top-6">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-lg font-bold text-slate-800">Sync Log</h2>
-            <label className="flex items-center gap-2 text-sm font-medium text-slate-500 cursor-pointer">
+            <h2 className="text-lg font-bold text-foreground">Sync Log</h2>
+            <label className="flex items-center gap-2 text-sm font-medium text-muted-foreground cursor-pointer">
               <input
                 type="checkbox"
                 checked={autoRefresh}
                 onChange={e => setAutoRefresh(e.target.checked)}
-                className="rounded border-slate-300"
+                className="rounded border-border"
               />
               Auto-refresh
             </label>
           </div>
           {syncLog.length === 0 ? (
-            <p className="text-sm text-slate-400 text-center py-8">No sync activity yet</p>
+            <p className="text-sm text-muted-foreground text-center py-8">No sync activity yet</p>
           ) : (
             <div className="space-y-2 max-h-[600px] overflow-y-auto">
               {syncLog.map((entry, i) => (
                 <div key={i} className={`p-3 rounded-xl text-sm ${
-                  entry.level === "error" ? "bg-red-50 border border-red-100" :
-                  entry.level === "success" ? "bg-emerald-50 border border-emerald-100" :
-                  "bg-slate-50 border border-slate-100"
+                  entry.level === "error" ? "bg-destructive/10 border border-destructive/40" :
+                  entry.level === "success" ? "bg-success/10 border border-success/40" :
+                  "bg-muted border border-border"
                 }`}>
                   <div className="flex items-center gap-2">
                     <span className={`w-1.5 h-1.5 rounded-full ${
-                      entry.level === "error" ? "bg-red-500" :
-                      entry.level === "success" ? "bg-emerald-500" :
-                      "bg-blue-500"
+                      entry.level === "error" ? "bg-destructive" :
+                      entry.level === "success" ? "bg-success" :
+                      "bg-link"
                     }`} />
-                    <span className="font-bold text-slate-700">{entry.message}</span>
+                    <span className="font-bold text-muted-foreground">{entry.message}</span>
                   </div>
-                  <p className="text-sm text-slate-400 mt-1 ml-3.5">
+                  <p className="text-sm text-muted-foreground mt-1 ml-3.5">
                     {new Date(entry.ts).toLocaleTimeString()}
                   </p>
                 </div>

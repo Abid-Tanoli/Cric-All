@@ -37,22 +37,22 @@ export default function Rankings() {
   const getRankBadge = (rank) => {
     // Gold, silver and bronze medals; the number is in the label for screen readers.
     if (rank <= 3) {
-      const tone = rank === 1 ? 'text-amber-500' : rank === 2 ? 'text-slate-400' : 'text-amber-700';
+      const tone = rank === 1 ? 'text-warning' : rank === 2 ? 'text-muted-foreground' : 'text-warning';
       return <Icon name="medal" label={`Rank ${rank}`} className={tone} />;
     }
     return `#${rank}`;
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-100 to-slate-50 p-6 lg:p-10">
+    <div className="min-h-screen bg-muted p-6 lg:p-10">
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-8">
         <div>
-          <h1 className="text-4xl lg:text-5xl font-black text-[#031d44]">Rankings</h1>
-          <p className="text-slate-500 font-bold text-sm mt-1">Team & Player Leaderboards</p>
+          <h1 className="text-4xl lg:text-5xl font-black text-foreground">Rankings</h1>
+          <p className="text-muted-foreground font-bold text-sm mt-1">Team & Player Leaderboards</p>
         </div>
         <button
           onClick={fetchRankings}
-          className="bg-[#031d44] hover:bg-slate-800 text-white font-black text-sm uppercase tracking-widest rounded-xl px-6 py-3"
+          className="bg-night hover:bg-night/90 text-night-foreground font-black text-sm capitalize rounded-xl px-6 py-3"
         >
           ↻ Refresh
         </button>
@@ -64,10 +64,10 @@ export default function Rankings() {
           <button
             key={tab.key}
             onClick={() => setActiveTab(tab.key)}
-            className={`px-6 py-3 rounded-xl font-black text-sm uppercase tracking-wider transition-all ${
+            className={`px-6 py-3 rounded-xl font-black text-sm capitalize transition-all ${
               activeTab === tab.key
-                ? 'bg-[#031d44] text-white shadow-lg'
-                : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200'
+                ? 'bg-night text-night-foreground shadow-lg'
+                : 'bg-white text-muted-foreground hover:bg-accent border border-border'
             }`}
           >
             {tab.label}
@@ -78,22 +78,22 @@ export default function Rankings() {
       {/* Content */}
       {loading ? (
         <div className="flex justify-center py-20">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#031d44]" />
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-foreground" />
         </div>
       ) : error ? (
         <div className="text-center py-20">
-          <p className="text-red-600 font-bold">{error}</p>
+          <p className="text-destructive font-bold">{error}</p>
         </div>
       ) : rankings.length === 0 ? (
         <div className="text-center py-20">
-          <p className="text-slate-400 font-bold text-lg">No rankings data available</p>
-          <p className="text-slate-400 text-sm mt-2">Complete matches to generate rankings.</p>
+          <p className="text-muted-foreground font-bold text-lg">No rankings data available</p>
+          <p className="text-muted-foreground text-sm mt-2">Complete matches to generate rankings.</p>
         </div>
       ) : (
-            <div className="bg-white rounded-2xl shadow-xl border border-slate-100 overflow-hidden overflow-x-auto no-scrollbar">
+            <div className="bg-white rounded-2xl shadow-xl border border-border overflow-hidden overflow-x-auto no-scrollbar">
                   {/* Header Row */}
-                  <div className="bg-[#031d44] px-3 sm:px-6 py-3 sm:py-4 min-w-[500px] sm:min-w-0">
-                    <div className="grid grid-cols-12 gap-1 sm:gap-4 text-white text-sm sm:text-sm font-black uppercase tracking-wider sm:tracking-widest">
+                  <div className="bg-slate-900 px-3 sm:px-6 py-3 sm:py-4 min-w-[500px] sm:min-w-0">
+                    <div className="grid grid-cols-12 gap-1 sm:gap-4 text-white text-sm sm:text-sm font-black capitalize">
                       <span className="col-span-2 sm:col-span-1">Rank</span>
                       <span className="col-span-5 sm:col-span-4">Name</span>
                       {activeTab === 'overall' && (
@@ -118,14 +118,14 @@ export default function Rankings() {
                   </div>
 
                   {/* Data Rows */}
-                  <div className="min-w-[500px] sm:min-w-0 divide-y divide-slate-100">
+                  <div className="min-w-[500px] sm:min-w-0 divide-y divide-border">
                     {rankings.map((item, idx) => {
                       const rank = item.overallRank || item.rank || item.categoryRank || idx + 1;
                       const isTeam = activeTab === 'overall';
                       return (
                         <div
                           key={item._id || idx}
-                          className="grid grid-cols-12 gap-1 sm:gap-4 px-3 sm:px-6 py-3 sm:py-4 hover:bg-slate-50 transition-all items-center"
+                          className="grid grid-cols-12 gap-1 sm:gap-4 px-3 sm:px-6 py-3 sm:py-4 hover:bg-accent transition-all items-center"
                         >
                         <div className="col-span-2 sm:col-span-1">
                           <span className="text-base sm:text-xl font-black text-slate-300">{getRankBadge(rank)}</span>
@@ -137,12 +137,12 @@ export default function Rankings() {
                           <div className="min-w-0">
                             <Link
                               to={isTeam ? `/admin/teams/${item.team?._id}` : `/admin/players/${item._id}`}
-                              className="font-bold text-sm sm:text-sm text-[#031d44] hover:underline truncate block"
+                              className="font-bold text-sm sm:text-sm text-foreground hover:underline truncate block"
                             >
                               {isTeam ? item.team?.name : item.name}
                             </Link>
                             {isTeam && item.team?.branchName && (
-                              <p className="text-sm sm:text-sm text-slate-400 truncate">{item.team.branchName}</p>
+                              <p className="text-sm sm:text-sm text-muted-foreground truncate">{item.team.branchName}</p>
                             )}
                           </div>
                         </div>
@@ -150,19 +150,19 @@ export default function Rankings() {
                         {isTeam && (
                           <>
                             <span className="col-span-1 text-center font-bold text-sm sm:text-sm hidden sm:block">{item.matchesPlayed || 0}</span>
-                            <span className="col-span-1 text-center font-bold text-green-600 text-sm sm:text-sm hidden sm:block">{item.matchesWon || 0}</span>
-                            <span className="col-span-1 text-center font-bold text-red-600 text-sm sm:text-sm hidden sm:block">{item.matchesLost || 0}</span>
-                            <span className="col-span-2 sm:col-span-1 text-center font-bold text-amber-600 text-sm sm:text-sm">{item.points || 0}</span>
+                            <span className="col-span-1 text-center font-bold text-success text-sm sm:text-sm hidden sm:block">{item.matchesWon || 0}</span>
+                            <span className="col-span-1 text-center font-bold text-destructive text-sm sm:text-sm hidden sm:block">{item.matchesLost || 0}</span>
+                            <span className="col-span-2 sm:col-span-1 text-center font-bold text-warning text-sm sm:text-sm">{item.points || 0}</span>
                             <span className="col-span-1 text-center font-bold text-purple-600 text-sm sm:text-sm hidden sm:block">{item.netRunRate?.toFixed(2) || '0.00'}</span>
                             <div className="col-span-2 text-center flex gap-1 justify-center hidden sm:flex">
                               {(item.form || '').split('').map((ch, i) => (
                                 <span
                                   key={i}
                                   className={`w-5 h-5 rounded-full text-sm font-bold flex items-center justify-center ${
-                                    ch === 'W' ? 'bg-green-100 text-green-800' :
-                                    ch === 'L' ? 'bg-red-100 text-red-800' :
-                                    ch === 'D' ? 'bg-blue-100 text-blue-800' :
-                                    'bg-slate-100 text-slate-500'
+                                    ch === 'W' ? 'bg-success/5 text-success' :
+                                    ch === 'L' ? 'bg-destructive/10 text-destructive' :
+                                    ch === 'D' ? 'bg-link/10 text-link' :
+                                    'bg-muted text-muted-foreground'
                                   }`}
                                 >
                                   {ch}
@@ -175,14 +175,14 @@ export default function Rankings() {
                         {(activeTab === 'batting' || activeTab === 'bowling' || activeTab === 'allrounder') && (
                           <>
                             <div className="col-span-2 text-center hidden sm:block">
-                              <span className="text-sm sm:text-sm font-bold text-slate-500">{item.team?.name || '-'}</span>
+                              <span className="text-sm sm:text-sm font-bold text-muted-foreground">{item.team?.name || '-'}</span>
                             </div>
-                            <span className="col-span-3 sm:col-span-1 text-center font-bold text-slate-800 text-sm sm:text-sm">
+                            <span className="col-span-3 sm:col-span-1 text-center font-bold text-foreground text-sm sm:text-sm">
                               {activeTab === 'batting' ? item.runs || 0 :
                                activeTab === 'bowling' ? item.wickets || 0 :
                                item.rankingPoints?.toFixed(0) || 0}
                             </span>
-                            <span className="col-span-1 text-center text-slate-500 text-sm sm:text-sm hidden sm:block">{item.matches || item.stats?.matches || 0}</span>
+                            <span className="col-span-1 text-center text-muted-foreground text-sm sm:text-sm hidden sm:block">{item.matches || item.stats?.matches || 0}</span>
                             <span className="col-span-2 text-center font-bold text-purple-600 text-sm sm:text-sm hidden sm:block">
                               {item.rating?.toFixed(2) || item.rankingPoints?.toFixed(1) || '-'}
                             </span>

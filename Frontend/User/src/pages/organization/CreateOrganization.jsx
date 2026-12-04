@@ -215,17 +215,17 @@ export default function CreateOrganization() {
         <div className="mx-auto max-w-2xl space-y-4">
           <Card className="gap-0 sm:p-6">
             <p className={eyebrow}>Done</p>
-            <h1 className="mt-1 text-2xl font-black uppercase tracking-tight">Organization created</h1>
+            <h1 className="mt-1 text-2xl font-black tracking-tight">Organization created</h1>
             <p className="mt-2 text-sm font-semibold text-cric-muted">
               <span className="font-black text-cric-text">{created.organization.name}</span> is ready. You are its owner.
             </p>
             {created.team ? (
-              <p className="mt-3 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm font-bold text-emerald-700">
+              <p className="mt-3 rounded-xl border border-success/40 bg-success/5 p-3 text-sm font-bold text-success">
                 First team “{created.team.name}” ({teamRoleLabel(created.team.teamRole)}) is ready.
               </p>
             ) : (
-              <div className="mt-3 rounded-xl border border-amber-200 bg-amber-50 p-3">
-                <p className="text-sm font-black text-amber-800">
+              <div className="mt-3 rounded-xl border border-warning/40 bg-warning-soft p-3">
+                <p className="text-sm font-black text-warning">
                   {created.failure || "Default team was not created"}
                 </p>
                 <Button size="sm" className="mt-3"
@@ -235,7 +235,7 @@ export default function CreateOrganization() {
                 >
                   {retryBusy ? "Creating…" : "Create team now"}
                 </Button>
-                {retryError ? <p className="mt-2 text-sm font-bold text-red-600">{retryError}</p> : null}
+                {retryError ? <p className="mt-2 text-sm font-bold text-destructive">{retryError}</p> : null}
               </div>
             )}
           </Card>
@@ -273,7 +273,7 @@ export default function CreateOrganization() {
       <form onSubmit={submit} className="mx-auto max-w-3xl space-y-4">
         <Card className="gap-0 sm:p-6">
           <p className={eyebrow}>Self-service</p>
-          <h1 className="mt-1 text-2xl font-black uppercase tracking-tight">Create an organization</h1>
+          <h1 className="mt-1 text-2xl font-black tracking-tight">Create an organization</h1>
           <p className="mt-2 text-sm font-semibold text-cric-muted">
             No admin approval needed — you become its owner and can invite members and create teams
             straight away.
@@ -298,7 +298,7 @@ export default function CreateOrganization() {
           </div>
 
           <div className="mt-4 rounded-xl border border-cric-border bg-cric-bg p-4">
-            <p className="text-sm font-black uppercase tracking-widest text-cric-text">
+            <p className="text-sm font-black capitalize text-cric-text">
               A first team will be created automatically
             </p>
             <p className="mt-1 text-sm font-semibold text-cric-muted">
@@ -322,7 +322,7 @@ export default function CreateOrganization() {
           <div className="mt-4">
             <OrgTypeDetails orgType={form.orgType} value={form.typeDetails} onChange={setDetail} />
             {typeDetailsError ? (
-              <p role="alert" className="mt-1 text-sm font-bold text-red-600">
+              <p role="alert" className="mt-1 text-sm font-bold text-destructive">
                 {typeDetailsError}
               </p>
             ) : null}
@@ -375,7 +375,7 @@ export default function CreateOrganization() {
         </Card>
 
         <Card className="gap-0 sm:p-6">
-          <h2 className="text-sm font-black uppercase tracking-widest text-cric-text">Location &amp; contact</h2>
+          <h2 className="text-sm font-black text-cric-text">Location &amp; contact</h2>
           <div className="mt-4">
             <LocationSelect
               compact
@@ -408,7 +408,7 @@ export default function CreateOrganization() {
         </Card>
 
         <Card className="gap-0 sm:p-6">
-          <h2 className="text-sm font-black uppercase tracking-widest text-cric-text">Social links</h2>
+          <h2 className="text-sm font-black text-cric-text">Social links</h2>
           <p className="mt-1 text-sm font-semibold text-cric-muted">Optional. You can add more later.</p>
           <div className="mt-4 space-y-3">
             {form.socialLinks.map(([key, value], index) => (
@@ -434,7 +434,7 @@ export default function CreateOrganization() {
             ))}
           </div>
           {socialLinksError ? (
-            <p role="alert" className="mt-1 text-sm font-bold text-red-600">
+            <p role="alert" className="mt-1 text-sm font-bold text-destructive">
               {socialLinksError}
             </p>
           ) : null}

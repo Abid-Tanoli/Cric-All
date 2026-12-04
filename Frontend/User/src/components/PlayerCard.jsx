@@ -22,17 +22,17 @@ const PlayerCard = ({ player }) => {
                  {player.name?.substring(0, 2).toUpperCase()}
                </div>
              )}
-             <div className="absolute -bottom-1 -right-1 w-5 h-5 bg-green-500 rounded-lg flex items-center justify-center border-2 border-white shadow-lg">
+             <div className="absolute -bottom-1 -right-1 w-5 h-5 bg-success rounded-lg flex items-center justify-center border-2 border-white shadow-lg">
                 <div className="w-1.5 h-1.5 bg-white rounded-full animate-pulse" />
              </div>
           </div>
           <div className="flex-1 min-w-0">
-              <h4 className="font-black text-cric-text uppercase tracking-tighter truncate leading-tight group-hover:text-cric-accent transition-colors">{player.name}</h4>
+              <h4 className="font-black text-cric-text capitalize tracking-tighter truncate leading-tight group-hover:text-cric-accent transition-colors">{player.name}</h4>
               <div className="mb-1 flex flex-wrap items-center gap-1.5">
-                <p className="text-sm font-black text-cric-muted uppercase tracking-widest">{playerRoleOf(player) || "Prospect"}</p>
+                <p className="text-sm font-black text-cric-muted capitalize">{playerRoleOf(player) || "Prospect"}</p>
                 <BattingPositionBadge value={player.battingPosition} />
               </div>
-              <p className="text-sm font-bold text-cric-accent bg-cric-bg px-2 py-0.5 rounded-full inline-block uppercase tracking-wider">
+              <p className="text-sm font-bold text-cric-accent bg-cric-bg px-2 py-0.5 rounded-full inline-block capitalize">
                {player.team?.name || player.team || "Free Agent"}
              </p>
           </div>
@@ -41,18 +41,18 @@ const PlayerCard = ({ player }) => {
         {/* Stats Grid */}
         <div className="grid grid-cols-2 gap-3 mb-6">
             <div className="bg-cric-bg rounded-2xl p-3 border border-cric-border group-hover:bg-cric-card transition-colors">
-               <p className="text-sm font-black text-cric-muted uppercase tracking-widest mb-1">Career Runs</p>
+               <p className="text-sm font-black text-cric-muted mb-1">Career Runs</p>
                <p className="text-lg font-black text-cric-accent">{player.stats?.runs || 0}</p>
             </div>
             <div className="bg-cric-bg rounded-2xl p-3 border border-cric-border group-hover:bg-cric-card transition-colors">
-               <p className="text-sm font-black text-cric-muted uppercase tracking-widest mb-1">Wickets</p>
-              <p className="text-lg font-black text-red-600">{player.stats?.wickets || 0}</p>
+               <p className="text-sm font-black text-cric-muted mb-1">Wickets</p>
+              <p className="text-lg font-black text-destructive">{player.stats?.wickets || 0}</p>
            </div>
         </div>
 
         <Link
           to={`/players/${player._id}`}
-          className="block w-full py-3 bg-cric-bg hover:bg-cric-accent hover:text-cric-on-accent text-cric-accent font-black text-sm uppercase tracking-widest rounded-xl transition-all text-center border border-cric-border group-hover:border-transparent"
+          className="block w-full py-3 bg-cric-bg hover:bg-cric-accent hover:text-cric-on-accent text-cric-accent font-black text-sm capitalize rounded-xl transition-all text-center border border-cric-border group-hover:border-transparent"
         >
           Full Bio & Stats
         </Link>

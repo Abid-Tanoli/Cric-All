@@ -475,12 +475,12 @@ export function MatchSetup({ orgId, match, onClose, onSaved }) {
               <div className="flex items-start justify-between gap-2">
                 <div>
                   <p className={eyebrow}>Playing XI</p>
-                  <p className="mt-1 text-sm font-black uppercase tracking-wide">{teamName(team)}</p>
+                  <p className="mt-1 text-sm font-black capitalize">{teamName(team)}</p>
                 </div>
                 <span
-                  className={`rounded-full px-3 py-1 text-sm font-black uppercase tracking-widest ${
+                  className={`rounded-full px-3 py-1 text-sm font-black capitalize ${
                     current.xi.length === 11
-                      ? "bg-green-100 text-green-700"
+                      ? "bg-success/5 text-success"
                       : "bg-cric-bg text-cric-muted"
                   }`}
                 >
@@ -488,7 +488,7 @@ export function MatchSetup({ orgId, match, onClose, onSaved }) {
                 </span>
               </div>
 
-              <p className="mt-2 text-sm font-bold uppercase tracking-widest text-cric-muted">
+              <p className="mt-2 text-sm font-bold capitalize text-cric-muted">
                 {sourceFor(teamId) === "tournament"
                   ? "From the tournament squad"
                   : sourceFor(teamId) === "event"
@@ -531,11 +531,11 @@ export function MatchSetup({ orgId, match, onClose, onSaved }) {
                             : "border-cric-border bg-cric-bg text-cric-text hover:border-cric-accent/60"
                         }`}
                       >
-                        <span className="truncate text-sm font-black uppercase tracking-wide">
+                        <span className="truncate text-sm font-black capitalize">
                           {playerName(player)}
                         </span>
                         <span
-                          className={`shrink-0 text-sm font-bold uppercase tracking-widest ${
+                          className={`shrink-0 text-sm font-bold capitalize ${
                             on ? "text-white/80" : "text-cric-muted"
                           }`}
                         >
@@ -786,7 +786,7 @@ export function ScorerAssignmentPanel({ orgId, match, onClose, onSaved }) {
       >
         <div className="flex items-start justify-between gap-3 border-b border-ui-divider px-4 py-3">
           <div>
-            <DialogTitle className="text-base uppercase tracking-wide">Scorer</DialogTitle>
+            <DialogTitle className="text-base">Scorer</DialogTitle>
             <p className="mt-1 text-sm text-ui-muted">
               Who may score this fixture?
             </p>
@@ -834,7 +834,7 @@ export function ScorerAssignmentPanel({ orgId, match, onClose, onSaved }) {
                           />
                           <span className="min-w-0">
                             <span className="block truncate font-bold">{row.user.name}</span>
-                            <span className="block text-sm font-semibold uppercase tracking-wide text-ui-muted">
+                            <span className="block text-sm font-semibold capitalize text-ui-muted">
                               {roleLabels(row.roles || [])}
                             </span>
                           </span>
@@ -1032,7 +1032,7 @@ export function MatchForm({ orgId, teams, events = [], initial, seriesId, defaul
           </Field>
         </div>
       )}
-      <label className="flex items-center gap-2 text-sm font-semibold text-slate-700">
+      <label className="flex items-center gap-2 text-sm font-semibold text-muted-foreground">
         <input
           type="checkbox"
           checked={form.useAiCommentary === true}
@@ -1229,7 +1229,7 @@ export default function OrgMatches({ orgId, events = [], canManage = true, canSc
               <div key={match._id} className={cardSubtle}>
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-black uppercase tracking-wide">
+                    <p className="truncate text-sm font-black capitalize">
                       {teamName(first)} v {teamName(second)}
                     </p>
                     <p className="mt-1 text-sm font-semibold text-cric-muted">
@@ -1238,7 +1238,7 @@ export default function OrgMatches({ orgId, events = [], canManage = true, canSc
                       {match.startAt ? ` · ${formatDate(match.startAt)}` : " · Date not set"}
                       {match.event ? ` · ${match.event.name}` : ""}
                     </p>
-                    <p className="mt-1 text-sm font-black uppercase tracking-widest text-cric-muted">
+                    <p className="mt-1 text-sm font-black capitalize text-cric-muted">
                       {match.status.replace(/_/g, " ")}
                       {match.hasScore ? " · has a recorded score" : ""}
                     </p>

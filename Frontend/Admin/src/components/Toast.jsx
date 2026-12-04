@@ -22,10 +22,10 @@ export function ToastProvider({ children }) {
   }, []);
 
   const styleMap = {
-    success: 'bg-green-600 border-green-400 text-white',
-    error: 'bg-red-600 border-red-400 text-white',
-    warning: 'bg-amber-500 border-amber-400 text-white',
-    info: 'bg-slate-700 border-slate-500 text-white',
+    success: 'bg-success border-success text-success-foreground',
+    error: 'bg-destructive border-destructive text-destructive-foreground',
+    warning: 'bg-primary border-warning text-primary-foreground',
+    info: 'bg-night border-input text-night-foreground',
   };
 
   return (

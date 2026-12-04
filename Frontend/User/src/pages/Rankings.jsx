@@ -40,7 +40,7 @@ const PLAYER_SCOPES = [
 ];
 
 const rankBadgeClasses = (rank) =>
-  rank <= 3 ? "bg-amber-100 text-amber-700" : "bg-cric-bg text-cric-muted";
+  rank <= 3 ? "bg-warning-soft text-warning" : "bg-cric-bg text-cric-muted";
 
 function cleanParams(params) {
   return Object.fromEntries(
@@ -150,8 +150,8 @@ export default function Rankings() {
     <div className="min-h-screen bg-cric-bg text-cric-text font-sans">
       <div className="bg-cric-accent text-cric-on-accent">
         <div className="mx-auto max-w-7xl px-4 py-10">
-          <p className="text-sm font-black uppercase tracking-[0.3em] text-blue-200">CricAll Leaderboards</p>
-          <h1 className="mt-3 text-4xl font-black uppercase tracking-tight sm:text-5xl">Rankings</h1>
+          <p className="text-sm font-black text-blue-200">CricAll Leaderboards</p>
+          <h1 className="mt-3 text-4xl font-black tracking-tight sm:text-5xl">Rankings</h1>
           <p className="mt-3 max-w-3xl text-sm font-semibold text-blue-100/80">
             Team and player leaderboards, filterable by organization type, team type and location.
           </p>
@@ -162,7 +162,7 @@ export default function Rankings() {
                 key={item.key}
                 onClick={() => setSection(item.key)}
                 aria-pressed={section === item.key}
-                className={`shrink-0 rounded-xl px-5 py-3 text-sm font-black uppercase tracking-widest transition-all ${
+                className={`shrink-0 rounded-xl px-5 py-3 text-sm font-black capitalize transition-all ${
                   section === item.key ? "bg-cric-card text-cric-accent" : "bg-white/10 text-blue-100 hover:bg-white/20"
                 }`}
               >
@@ -182,14 +182,14 @@ export default function Rankings() {
             <div className="mb-6 rounded-2xl border border-cric-border bg-cric-card p-4 shadow-sm">
               <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-4">
                 <LevelFilter ariaLabel="Organization type" />
-                <label className="flex flex-col gap-1 text-sm font-black uppercase tracking-widest text-cric-muted">
+                <label className="flex flex-col gap-1 text-sm font-black capitalize text-cric-muted">
                   Team type
                   <select
                     id="team-type-filter"
                     aria-label="Team type"
                     value={teamType}
                     onChange={(event) => setTeamType(event.target.value)}
-                    className="rounded-xl border border-cric-border bg-cric-bg px-4 py-3 text-sm font-bold text-cric-text outline-none focus:border-blue-500"
+                    className="rounded-xl border border-cric-border bg-cric-bg px-4 py-3 text-sm font-bold text-cric-text outline-none focus:border-ring"
                   >
                     {TEAM_TYPES.map((type) => (
                       <option key={type.value || "all"} value={type.value}>
@@ -198,7 +198,7 @@ export default function Rankings() {
                     ))}
                   </select>
                 </label>
-                <label className="flex flex-col gap-1 text-sm font-black uppercase tracking-widest text-cric-muted">
+                <label className="flex flex-col gap-1 text-sm font-black capitalize text-cric-muted">
                   City
                   <input
                     id="team-city-filter"
@@ -206,10 +206,10 @@ export default function Rankings() {
                     value={teamCity}
                     onChange={(event) => setTeamCity(event.target.value)}
                     placeholder="City name"
-                    className="rounded-xl border border-cric-border bg-cric-bg px-4 py-3 text-sm font-bold text-cric-text outline-none focus:border-blue-500"
+                    className="rounded-xl border border-cric-border bg-cric-bg px-4 py-3 text-sm font-bold text-cric-text outline-none focus:border-ring"
                   />
                 </label>
-                <label className="flex flex-col gap-1 text-sm font-black uppercase tracking-widest text-cric-muted">
+                <label className="flex flex-col gap-1 text-sm font-black capitalize text-cric-muted">
                   Country
                   <input
                     id="team-country-filter"
@@ -217,13 +217,13 @@ export default function Rankings() {
                     value={teamCountry}
                     onChange={(event) => setTeamCountry(event.target.value)}
                     placeholder="Country name"
-                    className="rounded-xl border border-cric-border bg-cric-bg px-4 py-3 text-sm font-bold text-cric-text outline-none focus:border-blue-500"
+                    className="rounded-xl border border-cric-border bg-cric-bg px-4 py-3 text-sm font-bold text-cric-text outline-none focus:border-ring"
                   />
                 </label>
               </div>
               <button
                 onClick={resetTeamFilters}
-                className="mt-4 rounded-xl border border-cric-border px-4 py-2 text-sm font-black uppercase tracking-widest text-cric-muted hover:bg-cric-bg"
+                className="mt-4 rounded-xl border border-cric-border px-4 py-2 text-sm font-black capitalize text-cric-muted hover:bg-cric-bg"
               >
                 Clear Filters
               </button>
@@ -235,7 +235,7 @@ export default function Rankings() {
               <EmptyState message="No team rankings match these filters." />
             ) : (
               <div className="overflow-hidden rounded-2xl border border-cric-border bg-cric-card shadow-xl">
-                <div className="grid grid-cols-[64px_1fr_90px_90px] gap-3 bg-cric-accent px-4 py-4 text-sm font-black uppercase tracking-widest text-cric-on-accent sm:grid-cols-[80px_1fr_120px_120px]">
+                <div className="grid grid-cols-[64px_1fr_90px_90px] gap-3 bg-cric-accent px-4 py-4 text-sm font-black capitalize text-cric-on-accent sm:grid-cols-[80px_1fr_120px_120px]">
                   <span>Rank</span>
                   <span>Team</span>
                   <span className="text-center">Rating</span>
@@ -260,7 +260,7 @@ export default function Rankings() {
                           {team.logo && <img src={team.logo} alt="" className="h-9 w-9 rounded-lg object-cover" />}
                           <div className="min-w-0">
                             <p className="truncate font-black text-cric-text">{team.name || "-"}</p>
-                            <p className="truncate text-sm font-bold uppercase tracking-wide text-cric-muted">
+                            <p className="truncate text-sm font-bold capitalize text-cric-muted">
                               {team.branchName || team.shortName || "Team"}
                             </p>
                           </div>
@@ -286,7 +286,7 @@ export default function Rankings() {
                   key={board.key}
                   onClick={() => setPlayerBoard(board.key)}
                   aria-pressed={playerBoard === board.key}
-                  className={`shrink-0 rounded-full px-4 py-2 text-sm font-black uppercase tracking-widest transition-all ${
+                  className={`shrink-0 rounded-full px-4 py-2 text-sm font-black capitalize transition-all ${
                     playerBoard === board.key ? "bg-cric-accent text-cric-on-accent" : "bg-cric-card text-cric-muted hover:bg-cric-bg"
                   }`}
                 >
@@ -297,14 +297,14 @@ export default function Rankings() {
 
             <div className="mb-6 rounded-2xl border border-cric-border bg-cric-card p-4 shadow-sm">
               <div className="grid gap-3 md:grid-cols-[220px_1fr_auto] md:items-end">
-                <label className="flex flex-col gap-1 text-sm font-black uppercase tracking-widest text-cric-muted">
+                <label className="flex flex-col gap-1 text-sm font-black capitalize text-cric-muted">
                   Scope
                   <select
                     id="player-scope"
                     aria-label="Player scope"
                     value={playerScope}
                     onChange={(event) => setPlayerScope(event.target.value)}
-                    className="rounded-xl border border-cric-border bg-cric-bg px-4 py-3 text-sm font-bold text-cric-text outline-none focus:border-blue-500"
+                    className="rounded-xl border border-cric-border bg-cric-bg px-4 py-3 text-sm font-bold text-cric-text outline-none focus:border-ring"
                   >
                     {PLAYER_SCOPES.map((scope) => (
                       <option key={scope.key} value={scope.key}>
@@ -313,7 +313,7 @@ export default function Rankings() {
                     ))}
                   </select>
                 </label>
-                <label className="flex flex-col gap-1 text-sm font-black uppercase tracking-widest text-cric-muted">
+                <label className="flex flex-col gap-1 text-sm font-black capitalize text-cric-muted">
                   Filter value
                   <input
                     id="player-scope-value"
@@ -321,12 +321,12 @@ export default function Rankings() {
                     value={playerScopeValue}
                     onChange={(event) => setPlayerScopeValue(event.target.value)}
                     placeholder={activeScope.placeholder}
-                    className="rounded-xl border border-cric-border bg-cric-bg px-4 py-3 text-sm font-bold text-cric-text outline-none focus:border-blue-500"
+                    className="rounded-xl border border-cric-border bg-cric-bg px-4 py-3 text-sm font-bold text-cric-text outline-none focus:border-ring"
                   />
                 </label>
                 <button
                   onClick={() => setPlayerScopeValue("")}
-                  className="rounded-xl border border-cric-border px-4 py-3 text-sm font-black uppercase tracking-widest text-cric-muted hover:bg-cric-bg"
+                  className="rounded-xl border border-cric-border px-4 py-3 text-sm font-black capitalize text-cric-muted hover:bg-cric-bg"
                 >
                   Clear Filter
                 </button>
@@ -339,7 +339,7 @@ export default function Rankings() {
               <EmptyState message="No player rankings match these filters." />
             ) : (
               <div className="overflow-hidden rounded-2xl border border-cric-border bg-cric-card shadow-xl">
-                <div className="grid grid-cols-[64px_1fr_100px_80px] gap-3 bg-cric-accent px-4 py-4 text-sm font-black uppercase tracking-widest text-cric-on-accent sm:grid-cols-[80px_1fr_140px_100px]">
+                <div className="grid grid-cols-[64px_1fr_100px_80px] gap-3 bg-cric-accent px-4 py-4 text-sm font-black capitalize text-cric-on-accent sm:grid-cols-[80px_1fr_140px_100px]">
                   <span>Rank</span>
                   <span>Player</span>
                   <span className="text-center">{activeBoard.metric}</span>
@@ -362,7 +362,7 @@ export default function Rankings() {
                         </div>
                         <div className="min-w-0">
                           <p className="truncate font-black text-cric-text">{item.name || "-"}</p>
-                          <p className="truncate text-sm font-bold uppercase tracking-wide text-cric-muted">
+                          <p className="truncate text-sm font-bold capitalize text-cric-muted">
                             {team.name || item.playingRole || "Player"}
                           </p>
                         </div>

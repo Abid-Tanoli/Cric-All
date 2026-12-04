@@ -26,7 +26,7 @@ export default function ManhattanGraph({ match, innings = 0, compact = false }) 
   }, [inn1, inn2]);
 
   if (data.rows.length === 0) {
-    return <div className="text-gray-500 text-sm text-center py-8">No over data available</div>;
+    return <div className="text-muted-foreground text-sm text-center py-8">No over data available</div>;
   }
 
   const BARS_PER_GROUP = 2;
@@ -86,13 +86,13 @@ export default function ManhattanGraph({ match, innings = 0, compact = false }) 
       {!compact && inn1 && inn2 && (
         <div className="grid grid-cols-2 gap-3 mt-2 text-sm">
           <div className="bg-gray-800 rounded p-2">
-            <div className="text-gray-400">{team1Name} Highest Over</div>
+            <div className="text-muted-foreground">{team1Name} Highest Over</div>
             <div className="text-white font-semibold">
               {Math.max(...data.rows.map(r => r.runs1))} runs (Over {data.rows.findIndex(r => r.runs1 === Math.max(...data.rows.map(x => x.runs1))) + 1})
             </div>
           </div>
           <div className="bg-gray-800 rounded p-2">
-            <div className="text-gray-400">{team2Name} Highest Over</div>
+            <div className="text-muted-foreground">{team2Name} Highest Over</div>
             <div className="text-white font-semibold">
               {Math.max(...data.rows.map(r => r.runs2))} runs (Over {data.rows.findIndex(r => r.runs2 === Math.max(...data.rows.map(x => x.runs2))) + 1})
             </div>

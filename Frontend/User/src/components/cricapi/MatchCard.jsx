@@ -2,9 +2,9 @@ import React from "react";
 import { Link } from "react-router-dom";
 
 const statusStyles = {
-  live: "bg-red-600 text-white",
-  completed: "bg-green-100 text-green-700",
-  upcoming: "bg-blue-100 text-blue-700",
+  live: "bg-destructive text-destructive-foreground",
+  completed: "bg-success/5 text-success",
+  upcoming: "bg-link/10 text-link",
 };
 
 const formatDate = (value) => value ? new Date(value).toLocaleString(undefined, {
@@ -21,11 +21,11 @@ export default function MatchCard({ match }) {
     <div className="rounded-2xl bg-cric-card p-5 shadow-sm ring-1 ring-cric-border">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <p className="text-sm font-black uppercase tracking-widest text-cric-muted">{match.matchType || "Match"}</p>
+          <p className="text-sm font-black capitalize text-cric-muted">{match.matchType || "Match"}</p>
           <h3 className="mt-1 text-base font-black text-cric-accent">{match.name}</h3>
           <p className="mt-1 text-sm font-semibold text-cric-muted">{formatDate(match.dateTimeGMT || match.date)}</p>
         </div>
-        <span className={`rounded-full px-3 py-1 text-sm font-black uppercase tracking-widest ${statusStyles[status] || statusStyles.upcoming}`}>
+        <span className={`rounded-full px-3 py-1 text-sm font-black capitalize ${statusStyles[status] || statusStyles.upcoming}`}>
           {status}
         </span>
       </div>
@@ -44,11 +44,11 @@ export default function MatchCard({ match }) {
       )}
 
       <div className="mt-4 flex flex-wrap gap-2">
-        <Link to={`/cricket/match/${match.id}`} className="rounded-lg bg-cric-accent px-4 py-2 text-sm font-black uppercase tracking-widest text-cric-on-accent hover:bg-blue-900">
+        <Link to={`/cricket/match/${match.id}`} className="rounded-lg bg-cric-accent px-4 py-2 text-sm font-black capitalize text-cric-on-accent hover:bg-link/90">
           Details
         </Link>
         {status === "completed" && (
-          <Link to={`/cricket/match/${match.id}#scorecard`} className="rounded-lg bg-cric-bg px-4 py-2 text-sm font-black uppercase tracking-widest text-cric-text hover:bg-cric-bg">
+          <Link to={`/cricket/match/${match.id}#scorecard`} className="rounded-lg bg-cric-bg px-4 py-2 text-sm font-black capitalize text-cric-text hover:bg-cric-bg">
             Scorecard
           </Link>
         )}

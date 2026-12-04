@@ -95,7 +95,7 @@ const ageGroups = ["U-10", "U-13", "U-15", "U-17", "U-19", "Open"];
 function FormField({ label, children }) {
   return (
     <div>
-      <label className="block text-sm font-black uppercase tracking-widest text-cric-muted mb-2">
+      <label className="block text-sm font-black capitalize text-cric-muted mb-2">
         {label}
       </label>
       {children}
@@ -113,7 +113,7 @@ function Select({ register, name, children, error, ...props }) {
       >
         {children}
       </select>
-      {error && <p className="mt-1 text-sm font-bold text-red-500">{error}</p>}
+      {error && <p className="mt-1 text-sm font-bold text-destructive">{error}</p>}
     </>
   );
 }
@@ -128,7 +128,7 @@ function Input({ register, name, type = "text", placeholder, error, ...props }) 
         placeholder={placeholder}
         {...props}
       />
-      {error && <p className="mt-1 text-sm font-bold text-red-500">{error}</p>}
+      {error && <p className="mt-1 text-sm font-bold text-destructive">{error}</p>}
     </>
   );
 }
@@ -300,7 +300,7 @@ export default function PlayerForm({
       {mode === "admin" && (
         <>
           <div className="bg-cric-bg p-4 rounded-xl border border-cric-border space-y-3">
-            <label className="block text-sm font-black uppercase tracking-widest text-cric-text mb-1">
+            <label className="block text-sm font-black capitalize text-cric-text mb-1">
               Photo Gallery
             </label>
             <div className="space-y-3">
@@ -329,7 +329,7 @@ export default function PlayerForm({
                   <button
                     type="button"
                     onClick={() => setGallery(gallery.filter((_, i) => i !== idx))}
-                    className="self-end text-red-600 hover:text-red-800 font-black text-sm uppercase tracking-widest"
+                    className="self-end text-destructive hover:text-destructive font-black text-sm capitalize"
                   >
                     Remove
                   </button>
@@ -339,14 +339,14 @@ export default function PlayerForm({
             <button
               type="button"
               onClick={() => setGallery([...gallery, { url: "", caption: "" }])}
-              className="w-full py-2 bg-cric-card border border-dashed border-cric-border rounded-xl text-sm font-black uppercase tracking-widest text-cric-muted hover:text-cric-accent"
+              className="w-full py-2 bg-cric-card border border-dashed border-cric-border rounded-xl text-sm font-black capitalize text-cric-muted hover:text-cric-accent"
             >
               + Add Photo
             </button>
           </div>
 
           <div className="bg-cric-bg p-4 rounded-xl border border-cric-border space-y-3">
-            <label className="block text-sm font-black uppercase tracking-widest text-cric-text mb-1">
+            <label className="block text-sm font-black capitalize text-cric-text mb-1">
               Videos
             </label>
             {videos.map((item, idx) => (
@@ -375,7 +375,7 @@ export default function PlayerForm({
                   <button
                     type="button"
                     onClick={() => setVideos(videos.filter((_, i) => i !== idx))}
-                    className="text-red-600 hover:text-red-800 font-black text-sm uppercase tracking-widest"
+                    className="text-destructive hover:text-destructive font-black text-sm capitalize"
                   >
                     Remove
                   </button>
@@ -385,14 +385,14 @@ export default function PlayerForm({
             <button
               type="button"
               onClick={() => setVideos([...videos, { url: "", title: "" }])}
-              className="w-full py-2 bg-cric-card border border-dashed border-cric-border rounded-xl text-sm font-black uppercase tracking-widest text-cric-muted hover:text-cric-accent"
+              className="w-full py-2 bg-cric-card border border-dashed border-cric-border rounded-xl text-sm font-black capitalize text-cric-muted hover:text-cric-accent"
             >
               + Add Video
             </button>
           </div>
 
           <div className="bg-cric-bg p-4 rounded-xl border border-cric-border space-y-3">
-            <label className="block text-sm font-black uppercase tracking-widest text-cric-text mb-1">
+            <label className="block text-sm font-black capitalize text-cric-text mb-1">
               Social Links
             </label>
             <div className="grid grid-cols-1 gap-2">
@@ -409,7 +409,7 @@ export default function PlayerForm({
           </div>
 
           <div className="bg-cric-bg p-4 rounded-xl border border-cric-border space-y-3">
-            <label className="block text-sm font-black uppercase tracking-widest text-cric-text mb-1">
+            <label className="block text-sm font-black capitalize text-cric-text mb-1">
               Profile Privacy
             </label>
             {PRIVACY_KEYS.map(([key, label]) => (
@@ -430,7 +430,7 @@ export default function PlayerForm({
       )}
 
       <div className="bg-cric-bg p-4 rounded-xl border border-cric-border space-y-3">
-        <label className="block text-sm font-black uppercase tracking-widest text-cric-text mb-1">
+        <label className="block text-sm font-black capitalize text-cric-text mb-1">
           Categorization
         </label>
         <select {...register("category")} className="w-full p-2 bg-cric-card border border-cric-border rounded-lg text-sm font-bold text-cric-text">
@@ -444,7 +444,7 @@ export default function PlayerForm({
       </div>
 
       <div className="bg-cric-bg p-4 rounded-xl border border-cric-border space-y-2">
-        <label className="block text-sm font-black uppercase tracking-widest text-cric-muted mb-1">
+        <label className="block text-sm font-black capitalize text-cric-muted mb-1">
           Location
         </label>
         <LocationSelect
@@ -467,7 +467,7 @@ export default function PlayerForm({
       <button
         type="submit"
         disabled={loading}
-        className="w-full py-4 bg-cric-accent hover:bg-[#e55a2b] text-cric-on-accent font-black text-sm uppercase tracking-widest rounded-xl transition-all shadow-xl active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed"
+        className="w-full py-4 bg-cric-accent hover:bg-primary/90 text-cric-on-accent font-black text-sm capitalize rounded-xl transition-all shadow-xl active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed"
       >
         {loading ? "Submitting..." : buttonText}
       </button>
@@ -476,7 +476,7 @@ export default function PlayerForm({
         <button
           type="button"
           onClick={onCancel}
-          className="w-full py-4 bg-cric-bg hover:bg-cric-border text-cric-text font-black text-sm uppercase tracking-widest rounded-xl transition-all"
+          className="w-full py-4 bg-cric-bg hover:bg-cric-border text-cric-text font-black text-sm capitalize rounded-xl transition-all"
         >
           Cancel
         </button>

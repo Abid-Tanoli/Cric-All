@@ -4,10 +4,10 @@ import { Icon } from "@shared/ui/icons";
 
 const BADGE = {
   6: { icon: "six", label: "SIX!", class: "bg-purple-600" },
-  4: { icon: "bat", label: "FOUR!", class: "bg-blue-600" },
+  4: { icon: "bat", label: "FOUR!", class: "bg-link" },
   0: { icon: "square", label: "DOT", class: "bg-slate-600" },
-  W: { icon: "out", label: "OUT!", class: "bg-red-600" },
-  F: { icon: "glove", label: "FIELDED!", class: "bg-green-600" },
+  W: { icon: "out", label: "OUT!", class: "bg-destructive" },
+  F: { icon: "glove", label: "FIELDED!", class: "bg-success" },
 };
 
 function getBadge(runs, isWicket) {
@@ -89,8 +89,8 @@ export default function LiveCommentary({ matchId, match }) {
       <div className="bg-cric-accent px-6 py-4 flex items-center gap-3">
         <span className="text-2xl"><Icon name="mic" /></span>
         <div>
-          <h3 className="text-cric-on-accent font-black uppercase tracking-wider text-sm">LIVE COMMENTARY</h3>
-          <p className="text-sm text-blue-200 uppercase tracking-widest font-bold">
+          <h3 className="text-cric-on-accent font-black text-sm">LIVE COMMENTARY</h3>
+          <p className="text-sm text-blue-200 capitalize font-bold">
             {feed.length} balls recorded
           </p>
         </div>
@@ -100,7 +100,7 @@ export default function LiveCommentary({ matchId, match }) {
         {feed.length === 0 ? (
           <div className="text-center py-12">
             <div className="text-4xl mb-3"><Icon name="mic" /></div>
-            <p className="text-cric-muted font-bold uppercase tracking-wider text-sm">Waiting for first ball...</p>
+            <p className="text-cric-muted font-bold text-sm">Waiting for first ball...</p>
           </div>
         ) : (
           feed.slice(0, 30).map((item, idx) => {
@@ -110,16 +110,16 @@ export default function LiveCommentary({ matchId, match }) {
                 key={item.id || idx}
                 className={`p-4 rounded-xl border transition-all ${
                   item.isWicket
-                    ? "bg-red-50 border-red-200"
+                    ? "bg-destructive/10 border-destructive/40"
                     : item.runs === 6
                       ? "bg-purple-50 border-purple-200"
                       : item.runs === 4
-                        ? "bg-blue-50 border-blue-200"
+                        ? "bg-link/10 border-link/30"
                         : "bg-cric-bg border-cric-border"
                 }`}
               >
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-sm font-black text-cric-muted uppercase tracking-widest">
+                  <span className="text-sm font-black text-cric-muted capitalize">
                     {item.over}
                   </span>
                   <span className={`inline-block px-3 py-1 rounded-full text-sm font-black text-white ${badge.class}`}>

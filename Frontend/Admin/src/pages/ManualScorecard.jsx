@@ -526,7 +526,7 @@ export default function ManualScorecard() {
         )}
 
         {errors.length > 0 && (
-          <div role="alert" className="rounded-lg border border-red-500/40 bg-red-500/10 p-3 text-sm">
+          <div role="alert" className="rounded-lg border border-destructive/40 bg-destructive/10 p-3 text-sm">
             <p className="font-black mb-1">Fix these before publishing:</p>
             <ul className="list-disc pl-5 space-y-0.5">
               {errors.map((line, i) => <li key={i}>{line}</li>)}
@@ -538,7 +538,7 @@ export default function ManualScorecard() {
           <section className="rounded-xl border border-cric-border bg-cric-card p-4" data-testid="manual-scorecard-library">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h2 className="text-sm font-black uppercase tracking-wider text-cric-muted">Manual scorecards</h2>
+                <h2 className="text-sm font-black text-cric-muted">Manual scorecards</h2>
                 <p className="mt-1 text-sm text-cric-muted">Drafts stay out of the public site until you publish them.</p>
               </div>
               <button type="button" onClick={loadManualMatches} disabled={matchesLoading} className="rounded-lg border border-cric-border px-3 py-1.5 text-sm font-bold disabled:opacity-50">
@@ -547,14 +547,14 @@ export default function ManualScorecard() {
             </div>
 
             {matchesError && (
-              <p role="alert" className="mb-3 rounded-lg border border-red-500/40 bg-red-500/10 p-2 text-sm">
+              <p role="alert" className="mb-3 rounded-lg border border-destructive/40 bg-destructive/10 p-2 text-sm">
                 {matchesError}
               </p>
             )}
 
             <div className="space-y-3">
               <div>
-                <h3 className="mb-2 text-sm font-black uppercase tracking-wider text-cric-muted">
+                <h3 className="mb-2 text-sm font-black capitalize text-cric-muted">
                   Drafts ({drafts.length})
                 </h3>
                 {drafts.length === 0 ? (
@@ -574,7 +574,7 @@ export default function ManualScorecard() {
               </div>
 
               <div>
-                <h3 className="mb-2 text-sm font-black uppercase tracking-wider text-cric-muted">
+                <h3 className="mb-2 text-sm font-black capitalize text-cric-muted">
                   Published ({published.length})
                 </h3>
                 {published.length === 0 ? (
@@ -597,7 +597,7 @@ export default function ManualScorecard() {
         )}
 
         <section className="rounded-xl border border-cric-border bg-cric-card p-4">
-          <h2 className="text-sm font-black uppercase tracking-wider text-cric-muted mb-3">Match</h2>
+          <h2 className="text-sm font-black text-cric-muted mb-3">Match</h2>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             <label className="text-sm font-bold">
               Tournament
@@ -668,7 +668,7 @@ export default function ManualScorecard() {
           return (
             <section key={index} className="rounded-xl border border-cric-border bg-cric-card p-4 space-y-3" data-testid={`innings-${index}`}>
               <div className="flex items-center justify-between">
-                <h2 className="text-sm font-black uppercase tracking-wider text-cric-muted">
+                <h2 className="text-sm font-black capitalize text-cric-muted">
                   Innings {index + 1} — {battingTeam?.label || "batting team TBD"}
                 </h2>
                 <span className="text-sm font-bold text-cric-muted">
@@ -677,7 +677,7 @@ export default function ManualScorecard() {
               </div>
 
               <div className="flex items-center justify-between">
-                <h3 className="text-sm font-black uppercase text-cric-muted">Batting</h3>
+                <h3 className="text-sm font-black text-cric-muted">Batting</h3>
                 <button type="button" onClick={() => addBatsman(index)} className="text-sm font-bold text-cric-accent">+ Add batsman</button>
               </div>
               <div className="overflow-x-auto">
@@ -716,7 +716,7 @@ export default function ManualScorecard() {
               </div>
 
               <div className="flex items-center justify-between">
-                <h3 className="text-sm font-black uppercase text-cric-muted">Bowling — {bowlingTeam?.label || "bowling team TBD"}</h3>
+                <h3 className="text-sm font-black capitalize text-cric-muted">Bowling — {bowlingTeam?.label || "bowling team TBD"}</h3>
                 <button type="button" onClick={() => addBowler(index)} className="text-sm font-bold text-cric-accent">+ Add bowler</button>
               </div>
               <div className="overflow-x-auto">
@@ -758,7 +758,7 @@ export default function ManualScorecard() {
         })}
 
         <section className="rounded-xl border border-cric-border bg-cric-card p-4 space-y-3">
-          <h2 className="text-sm font-black uppercase tracking-wider text-cric-muted">Result</h2>
+          <h2 className="text-sm font-black text-cric-muted">Result</h2>
           <div className="grid gap-3 sm:grid-cols-3">
             <label className="text-sm font-bold">
               Outcome
@@ -802,7 +802,7 @@ export default function ManualScorecard() {
 
         {showPreview && (
           <section className="rounded-xl border border-cric-border bg-cric-card p-4" data-testid="manual-preview">
-            <h2 className="text-sm font-black uppercase tracking-wider text-cric-muted mb-2">Scorecard preview</h2>
+            <h2 className="text-sm font-black text-cric-muted mb-2">Scorecard preview</h2>
             {innings.map((inn, index) => {
               const battingTeam = teamOptions.find((t) => t.value === inn.team);
               return (

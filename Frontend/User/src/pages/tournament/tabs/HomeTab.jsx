@@ -9,7 +9,7 @@ function StatBox({ value, label, tone = "text-cric-text" }) {
   return (
     <div className="bg-cric-card rounded-xl p-4 border border-cric-border text-center">
       <div className={`text-2xl font-black ${tone}`}>{value}</div>
-      <div className="text-sm font-bold text-cric-muted uppercase tracking-widest mt-1">{label}</div>
+      <div className="text-sm font-bold text-cric-muted capitalize mt-1">{label}</div>
     </div>
   );
 }
@@ -43,25 +43,25 @@ export default function HomeTab({ tournament, content, matches = [], stats = {},
         <div className="bg-cric-card rounded-2xl shadow-sm p-6 border border-cric-border">
           {overview.shortDescription && <p className="text-sm text-cric-text">{overview.shortDescription}</p>}
           {overview.city && (
-            <p className="text-sm font-bold text-cric-muted uppercase tracking-widest mt-2">{overview.city}</p>
+            <p className="text-sm font-bold text-cric-muted capitalize mt-2">{overview.city}</p>
           )}
         </div>
       )}
 
       <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
         <StatBox value={matches.length} label="Total Matches" />
-        <StatBox value={live.length} label="Live" tone="text-red-600" />
-        <StatBox value={completed.length} label="Completed" tone="text-green-600" />
-        <StatBox value={upcoming.length} label="Upcoming" tone="text-blue-600" />
+        <StatBox value={live.length} label="Live" tone="text-destructive" />
+        <StatBox value={completed.length} label="Completed" tone="text-success" />
+        <StatBox value={upcoming.length} label="Upcoming" tone="text-link" />
         <StatBox value={sixes} label="Sixes" tone="text-purple-600" />
         <StatBox value={fours} label="Fours" tone="text-purple-600" />
         <StatBox value={totalRuns} label="Total Runs" tone="text-cric-accent" />
-        <StatBox value={totalWickets} label="Wickets" tone="text-amber-600" />
+        <StatBox value={totalWickets} label="Wickets" tone="text-warning" />
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div className="bg-cric-card rounded-2xl shadow-sm p-6 border border-cric-border">
-          <h3 className="text-lg font-black text-cric-text uppercase tracking-tight mb-4">Recent Results</h3>
+          <h3 className="text-lg font-black text-cric-text tracking-tight mb-4">Recent Results</h3>
           {completed.length === 0 ? (
             <p className="text-cric-muted text-sm">No completed matches yet.</p>
           ) : (
@@ -73,7 +73,7 @@ export default function HomeTab({ tournament, content, matches = [], stats = {},
           )}
         </div>
         <div className="bg-cric-card rounded-2xl shadow-sm p-6 border border-cric-border">
-          <h3 className="text-lg font-black text-cric-text uppercase tracking-tight mb-4">Upcoming Fixtures</h3>
+          <h3 className="text-lg font-black text-cric-text tracking-tight mb-4">Upcoming Fixtures</h3>
           {upcoming.length === 0 ? (
             <p className="text-cric-muted text-sm">No upcoming fixtures.</p>
           ) : (
@@ -88,8 +88,8 @@ export default function HomeTab({ tournament, content, matches = [], stats = {},
 
       {live.length > 0 && (
         <div>
-          <h3 className="text-lg font-black text-cric-text uppercase tracking-tight mb-4 flex items-center gap-2">
-            <span className="w-2 h-6 bg-red-600 rounded-full" /> Live Now
+          <h3 className="text-lg font-black text-cric-text capitalize tracking-tight mb-4 flex items-center gap-2">
+            <span className="w-2 h-6 bg-destructive rounded-full" /> Live Now
           </h3>
           <div className="space-y-2">
             {live.map((match) => (

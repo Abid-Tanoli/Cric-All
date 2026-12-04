@@ -56,7 +56,7 @@ function LeaderRow({ player, index, metric, value }) {
         <span className="block truncate text-sm text-cric-muted">{player?.team || ""}</span>
       </span>
       <span className="text-sm font-black text-cric-text">
-        {value} <span className="text-sm font-bold text-cric-muted uppercase">{metric}</span>
+        {value} <span className="text-sm font-bold text-cric-muted capitalize">{metric}</span>
       </span>
     </Link>
   );
@@ -98,7 +98,7 @@ function BracketPreview({ bracket }) {
     <div className="p-2 space-y-2">
       {stages.map((stage) => (
         <div key={stage.stage}>
-          <p className="px-2 pb-1 text-sm font-black uppercase tracking-widest text-cric-muted">{stage.label}</p>
+          <p className="px-2 pb-1 text-sm font-black capitalize text-cric-muted">{stage.label}</p>
           <div className="space-y-0.5">
             {(stage.matches || []).map((match, index) => (
               <BracketMatchRow key={match.matchId || `${stage.stage}-${index}`} match={match} />
@@ -109,9 +109,9 @@ function BracketPreview({ bracket }) {
       {bracket?.champion?._id && (
         <Link
           to={`/teams/${bracket.champion._id}`}
-          className="flex items-center gap-2 px-2 py-1.5 rounded-lg bg-green-50 hover:bg-green-100 transition-colors"
+          className="flex items-center gap-2 px-2 py-1.5 rounded-lg bg-success/10 hover:bg-success/10 transition-colors"
         >
-          <span className="text-sm font-black uppercase tracking-widest text-green-800">Champion</span>
+          <span className="text-sm font-black text-success">Champion</span>
           <span className="flex-1 truncate text-sm font-bold text-cric-text">
             {bracket.champion.name || bracket.champion.shortName}
           </span>
@@ -131,7 +131,7 @@ export default function TournamentSidebar({ standings = [], bracket = null, stat
   return (
     <aside className="space-y-4" data-testid="tournament-sidebar">
       <section className="bg-cric-card rounded-2xl shadow-sm border border-cric-border overflow-hidden" data-testid="sidebar-table">
-        <h3 className="px-4 py-3 border-b border-cric-border text-sm font-black uppercase tracking-widest text-cric-muted">
+        <h3 className="px-4 py-3 border-b border-cric-border text-sm font-black capitalize text-cric-muted">
           {showBracket ? "Knockout" : "Points Table"}
         </h3>
         {showBracket ? (
@@ -148,7 +148,7 @@ export default function TournamentSidebar({ standings = [], bracket = null, stat
       </section>
 
       <section className="bg-cric-card rounded-2xl shadow-sm border border-cric-border overflow-hidden" data-testid="sidebar-wickets">
-        <h3 className="px-4 py-3 border-b border-cric-border text-sm font-black uppercase tracking-widest text-cric-muted">
+        <h3 className="px-4 py-3 border-b border-cric-border text-sm font-black capitalize text-cric-muted">
           Top Wicket Takers
         </h3>
         {wicketTakers.length === 0 ? (
@@ -163,7 +163,7 @@ export default function TournamentSidebar({ standings = [], bracket = null, stat
       </section>
 
       <section className="bg-cric-card rounded-2xl shadow-sm border border-cric-border overflow-hidden" data-testid="sidebar-runs">
-        <h3 className="px-4 py-3 border-b border-cric-border text-sm font-black uppercase tracking-widest text-cric-muted">
+        <h3 className="px-4 py-3 border-b border-cric-border text-sm font-black capitalize text-cric-muted">
           Top Run Scorers
         </h3>
         {runScorers.length === 0 ? (

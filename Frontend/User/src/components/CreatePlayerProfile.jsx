@@ -74,24 +74,24 @@ export default function CreatePlayerProfile({ onSuccess, onCancel }) {
     <div className="fixed inset-0 z-[80] flex items-center justify-center bg-cric-text/70 px-4 py-8 backdrop-blur-sm">
       <div className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-xl border border-cric-border bg-cric-card shadow-sm">
         <div className="bg-cric-accent px-6 py-5 text-cric-on-accent flex items-center justify-between">
-          <h2 className="text-sm font-black uppercase tracking-widest">Create Player Profile</h2>
-          <button type="button" onClick={onCancel} className="rounded-lg bg-white/10 px-3 py-2 text-sm font-black uppercase tracking-widest text-white hover:bg-white/20">Close</button>
+          <h2 className="text-sm font-black">Create Player Profile</h2>
+          <button type="button" onClick={onCancel} className="rounded-lg bg-white/10 px-3 py-2 text-sm font-black text-white hover:bg-white/20">Close</button>
         </div>
 
         <form onSubmit={submit} className="p-6 space-y-5">
           {success && (
-            <div className="bg-green-50 border border-green-200 rounded-xl p-4 text-center">
-              <p className="text-sm font-black text-green-700 uppercase tracking-wider">Player profile created successfully!</p>
+            <div className="bg-success/10 border border-success/40 rounded-xl p-4 text-center">
+              <p className="text-sm font-black text-success">Player profile created successfully!</p>
             </div>
           )}
 
           <div>
-            <label className="block text-sm font-black uppercase tracking-widest text-cric-muted mb-2">Full Name</label>
+            <label className="block text-sm font-black text-cric-muted mb-2">Full Name</label>
             <input value={form.name} onChange={set("name")} required placeholder="Enter full name" className="w-full p-3 bg-cric-bg border border-cric-border rounded-xl focus:ring-2 focus:ring-cric-accent outline-none font-bold text-cric-text transition-all" />
           </div>
 
           <div>
-            <label className="block text-sm font-black uppercase tracking-widest text-cric-muted mb-2">Playing Role</label>
+            <label className="block text-sm font-black text-cric-muted mb-2">Playing Role</label>
             <select value={form.playingRole} onChange={set("playingRole")} className="w-full p-3 bg-cric-bg border border-cric-border rounded-xl focus:ring-2 focus:ring-cric-accent outline-none font-bold text-cric-text">
               <option value="">Select Role</option>
               {PLAYING_ROLES.map(r => <option key={r} value={r}>{r}</option>)}
@@ -99,7 +99,7 @@ export default function CreatePlayerProfile({ onSuccess, onCancel }) {
           </div>
 
           <div>
-            <label className="block text-sm font-black uppercase tracking-widest text-cric-muted mb-2">Batting Position</label>
+            <label className="block text-sm font-black text-cric-muted mb-2">Batting Position</label>
             <select value={form.battingPosition} onChange={set("battingPosition")} className="w-full p-3 bg-cric-bg border border-cric-border rounded-xl focus:ring-2 focus:ring-cric-accent outline-none font-bold text-cric-text">
               <option value="">Not set</option>
               {BATTING_POSITION_OPTIONS.map(({ value, label }) => <option key={value} value={value}>{label}</option>)}
@@ -107,7 +107,7 @@ export default function CreatePlayerProfile({ onSuccess, onCancel }) {
           </div>
 
           <div>
-            <label className="block text-sm font-black uppercase tracking-widest text-cric-muted mb-2">Batting Style</label>
+            <label className="block text-sm font-black text-cric-muted mb-2">Batting Style</label>
             <select value={form.battingStyle} onChange={set("battingStyle")} className="w-full p-3 bg-cric-bg border border-cric-border rounded-xl focus:ring-2 focus:ring-cric-accent outline-none font-bold text-cric-text">
               <option value="">Select Style</option>
               {BATTING_STYLES.map(s => <option key={s} value={s}>{s}</option>)}
@@ -115,7 +115,7 @@ export default function CreatePlayerProfile({ onSuccess, onCancel }) {
           </div>
 
           <div>
-            <label className="block text-sm font-black uppercase tracking-widest text-cric-muted mb-2">Bowling Style</label>
+            <label className="block text-sm font-black text-cric-muted mb-2">Bowling Style</label>
             <select value={form.bowlingStyle} onChange={set("bowlingStyle")} className="w-full p-3 bg-cric-bg border border-cric-border rounded-xl focus:ring-2 focus:ring-cric-accent outline-none font-bold text-cric-text">
               <option value="">Select Style</option>
               {BOWLING_STYLES.map(s => <option key={s} value={s}>{s}</option>)}
@@ -123,7 +123,7 @@ export default function CreatePlayerProfile({ onSuccess, onCancel }) {
           </div>
 
           <div className="rounded-xl border border-cric-border bg-cric-bg px-4 py-3">
-            <p className="text-sm font-black uppercase tracking-widest text-cric-muted">Team assignment comes later</p>
+            <p className="text-sm font-black text-cric-muted">Team assignment comes later</p>
             <p className="mt-1 text-sm font-semibold text-cric-muted">
               A new profile starts as a free agent. A manager of the team you want to play for adds
               you to the squad, so rosters stay with the people who actually run them.{" "}
@@ -134,12 +134,12 @@ export default function CreatePlayerProfile({ onSuccess, onCancel }) {
           </div>
 
           <div>
-            <label className="block text-sm font-black uppercase tracking-widest text-cric-muted mb-2">Photo URL</label>
+            <label className="block text-sm font-black text-cric-muted mb-2">Photo URL</label>
             <input value={form.imageUrl} onChange={set("imageUrl")} placeholder="https://..." className="w-full p-3 bg-cric-bg border border-cric-border rounded-xl focus:ring-2 focus:ring-cric-accent outline-none font-bold text-cric-text transition-all" />
           </div>
 
           <div className="bg-cric-bg p-4 rounded-xl border border-cric-border space-y-3">
-            <label className="block text-sm font-black uppercase tracking-widest text-cric-muted mb-1">Categorization</label>
+            <label className="block text-sm font-black text-cric-muted mb-1">Categorization</label>
             <select value={form.category} onChange={set("category")} className="w-full p-2 bg-cric-card border border-cric-border rounded-lg text-sm font-bold text-cric-text">
               {PLAYER_CATEGORIES.map(c => <option key={c} value={c}>{c}</option>)}
             </select>
@@ -151,7 +151,7 @@ export default function CreatePlayerProfile({ onSuccess, onCancel }) {
           </div>
 
           <div className="bg-cric-bg p-4 rounded-xl border border-cric-border">
-            <label className="block text-sm font-black uppercase tracking-widest text-cric-muted mb-2">Location</label>
+            <label className="block text-sm font-black text-cric-muted mb-2">Location</label>
             <LocationSelect
               compact
               value={form.locationRefs}
@@ -163,9 +163,9 @@ export default function CreatePlayerProfile({ onSuccess, onCancel }) {
             />
           </div>
 
-          {err && <p className="text-red-500 text-sm font-bold">{err}</p>}
+          {err && <p className="text-destructive text-sm font-bold">{err}</p>}
 
-          <button type="submit" disabled={loading} className="w-full py-4 bg-cric-accent hover:bg-cric-accent/90 text-cric-on-accent font-black text-sm uppercase tracking-widest rounded-xl transition-all shadow-xl active:scale-95 disabled:opacity-60">
+          <button type="submit" disabled={loading} className="w-full py-4 bg-cric-accent hover:bg-cric-accent/90 text-cric-on-accent font-black text-sm capitalize rounded-xl transition-all shadow-xl active:scale-95 disabled:opacity-60">
             {loading ? "Creating..." : success ? "Done!" : "Enlist Player"}
           </button>
         </form>

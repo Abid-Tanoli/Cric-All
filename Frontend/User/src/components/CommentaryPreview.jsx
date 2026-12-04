@@ -46,7 +46,7 @@ export default function CommentaryPreview({
           <button
             type="button"
             onClick={() => onSwitchTab("commentary")}
-            className="text-sm font-black uppercase tracking-widest text-cric-accent hover:underline"
+            className="text-sm font-black capitalize text-cric-accent hover:underline"
           >
             View All
           </button>
@@ -59,7 +59,7 @@ export default function CommentaryPreview({
             key={over.overNumber}
             className="min-w-[9.5rem] shrink-0 rounded-xl bg-cric-bg p-2.5 ring-1 ring-cric-border"
           >
-            <div className="text-sm font-black uppercase tracking-widest text-cric-muted">
+            <div className="text-sm font-black capitalize text-cric-muted">
               Over {over.overNumber}
             </div>
             <div className="mt-0.5 text-sm font-black text-cric-text">

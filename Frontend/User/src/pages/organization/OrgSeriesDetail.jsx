@@ -75,14 +75,14 @@ function SeriesScore({ score }) {
               <p className="min-w-0 truncate text-sm font-black text-cric-text">{teamName(row.team)}</p>
               <p className="text-2xl font-black leading-none text-cric-text">{row.wins}</p>
             </div>
-            <p className="mt-1 text-sm font-bold uppercase tracking-widest text-cric-muted">
+            <p className="mt-1 text-sm font-bold capitalize text-cric-muted">
               {row.wins === 1 ? "win" : "wins"} · {row.played} played · {row.ties} tie
               {row.ties === 1 ? "" : "s"} · {row.noResult} no result
             </p>
           </div>
         ))}
       </div>
-      <p className="text-sm font-bold uppercase tracking-widest text-cric-muted">
+      <p className="text-sm font-bold capitalize text-cric-muted">
         {score.completed} completed · {score.ties} tie{score.ties === 1 ? "" : "s"} · {score.noResult} no
         result
       </p>
@@ -104,7 +104,7 @@ function SeriesMatchCard({ orgId, match, index, canFixture, canScore, completed,
           <p className="mt-1 text-sm font-black text-cric-text">
             {teamName(match.teams?.[0])} v {teamName(match.teams?.[1])}
           </p>
-          <p className="mt-1 text-sm font-bold uppercase tracking-widest text-cric-muted">
+          <p className="mt-1 text-sm font-bold capitalize text-cric-muted">
             {match.startAt ? formatDateTime(match.startAt) : "Date TBD"}
             {match.venue ? ` · ${match.venue}` : ""}
           </p>
@@ -298,7 +298,7 @@ export default function OrgSeriesDetail() {
           <div className="min-w-0">
             <Link
               to={`/organization?org=${orgId}`}
-              className="text-sm font-black uppercase tracking-widest text-cric-muted hover:text-cric-text"
+              className="text-sm font-black capitalize text-cric-muted hover:text-cric-text"
             >
               ← Organization
             </Link>
@@ -312,7 +312,7 @@ export default function OrgSeriesDetail() {
               {(detail.matches?.length || 0) === 1 ? "" : "es"}
               {detail.venue ? ` · ${detail.venue}` : ""}
             </p>
-            <p className="mt-1 text-sm font-black uppercase tracking-widest text-cric-muted">
+            <p className="mt-1 text-sm font-black capitalize text-cric-muted">
               {formatDate(detail.startDate)} – {formatDate(detail.endDate)}
             </p>
             <p className="mt-2 text-sm font-black text-cric-text">{outcomeLine(detail)}</p>
