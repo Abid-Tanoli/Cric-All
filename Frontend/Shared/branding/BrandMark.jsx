@@ -16,8 +16,9 @@ export function brandSrcSet(base, size) {
  *
  * - emblem (default): fits a `size` x `size` square.
  * - `full`: the wide logo, `size` px tall, width follows its own aspect ratio.
- * - `chip`: on a white rounded tile, for dark backgrounds (the emblem is a
- *   transparent PNG drawn for a light background).
+ * - `chip`: on a rounded Night Ink tile (`bg-brand-tile`), like the app
+ *   icon. The emblem is yellow with a red ball (route B "Tape Ball"), so it
+ *   reads on the tile in both themes.
  */
 export default function BrandMark({ full = false, size = 28, chip = false, alt = 'CricAll logo' }) {
   const base = full ? 'logo-full' : 'emblem'
@@ -56,7 +57,7 @@ export default function BrandMark({ full = false, size = 28, chip = false, alt =
   }
   return (
     <span
-      className="inline-flex shrink-0 items-center justify-center rounded-lg bg-white p-1 shadow-sm"
+      className="inline-flex shrink-0 items-center justify-center rounded-lg bg-brand-tile p-1 shadow-sm ring-1 ring-white/10"
       style={full ? { height: size + 8 } : { width: size + 8, height: size + 8 }}
     >
       {image}

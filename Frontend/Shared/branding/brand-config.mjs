@@ -6,10 +6,10 @@ import { fileURLToPath } from 'node:url'
 export const DEFAULT_BRAND = Object.freeze({
   appName: 'CricAll',
   adminName: 'CricAll Admin',
-  iconBackground: '#ffffff',
-  userThemeColor: '#0a0e14',
-  adminThemeColor: '#101c30',
-  adminAccent: '#ff6b35',
+  iconBackground: '#14213d',
+  userThemeColor: '#14213d',
+  adminThemeColor: '#14213d',
+  adminAccent: '#1f4fd1',
 })
 
 /** Tests point this at a temp copy of the folder; builds use the real folder. */

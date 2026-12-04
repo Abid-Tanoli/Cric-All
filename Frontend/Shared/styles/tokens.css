@@ -83,6 +83,11 @@
   --chart-4: #eda100;
   --chart-5: #e87ba4;
 
+  /* The logo's own tile (BrandMark `chip`, app icons, offline page): Night Ink
+     in both themes, so the yellow emblem always sits on the colour it was
+     recoloured for. */
+  --brand-tile: #14213d;
+
   --sidebar: #ffffff;
   --sidebar-foreground: #14213d;
   --sidebar-primary: #ffc20e;
@@ -194,6 +199,7 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
+  --color-brand-tile: var(--brand-tile);
   --color-link: var(--link);
   --color-link-foreground: var(--link-foreground);
   --color-success: var(--success);
