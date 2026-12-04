@@ -13,6 +13,10 @@ Research: [01-RESEARCH.md](01-RESEARCH.md) · Brief: [02-BRAND-BRIEF.md](02-BRAN
 
 **Marhala 6 ke liye notes (Marhala 4 mein dekhe):** scoring ground (CricketGround) ke labels chhote, 6.4 mein naya design; Tournaments aur Community page par abhi bhi pill chips (FilterBar par lana); uppercase/tracking wale labels 14px par bhaari lagte hain; team page hero safed text maan kar chalta hai, halka team rang ho to text ka rang rang se nikalna; Install app button purane style (uppercase) mein; Club page 768 par data na hone ki wajah se nahi dekha.
 
+**Marhala 5 mukammal (4 Dec 2026, aap ka faisla: "logo mera wala he rakho bas color change krdo"; branch `feat/brand-logo`, commit `a0594a5`):** designer ki jagah aap ka apna logo hi rakha, sirf rang naye: Tape Yellow bat aur globe, laal gaind, Night Ink lakeeren, Night Ink tile par (header, rail, footer, login, Admin sidebar). Home screen icons, tab icon, link preview image aur browser bar Night Ink; Admin icon badge Boundary Blue; offline page par peela Retry button. Is liye F2 ab "(d) apna logo, naye rang" hai aur 1.3 (designer logo) ki zaroorat nahi rahi.
+
+**Marhala 6 ka pehla bara hissa (4 Dec 2026, branch `feat/brand-pages`, `feat/brand-logo` ke upar, commit `68a6e7d`):** dono apps mein takreeban 3,000 purani rang classes (grey, red, green, blue, orange, `#hex`) shared tokens par; purane gradient banner flat Night Ink (`bg-night`, naya token) ya saada surface; faaslay wale capital labels khatam. Tournaments aur Community par chips ki jagah ek patli FilterBar. Scoring ground (6.4 wala note) ball ke rangon aur 16-18px labels par; Install app button header buttons jaisa; team page ka halka team rang ab `heroColour()` se gehra hota hai taake safed naam parha jaye; match share image naye rangon par. Jaanch: 29 pages (21 User, 8 Admin), light/dark, 412/1280: kam contrast wala text 195 se 49; 14px se chhota text 0, sideways scroll 0; User 771 aur Admin 181 tests, dono build hare. **Baqi (Marhala 6 ka agla hissa):** takreeban 350 raw palette classes (zyada tar purane dark bands par halka text, category rang jaise purple/teal, aur ground/pitch/wagon wheel ki drawings), har page ka aakhri polish (Matches, match page, scoring, club dashboard, login/register, Admin), aur jo contrast masle bache hain.
+
 **Aap ka faisla (3 Dec 2026): jab tak poora design mukammal na ho, koi branch merge nahi hogi.** Har marhala apni branch par banta rahega; aakhir mein sab ek saath review aur merge.
 
 ## Qaide jo har marhale par lagu
@@ -27,7 +31,7 @@ Research: [01-RESEARCH.md](01-RESEARCH.md) · Brief: [02-BRAND-BRIEF.md](02-BRAN
 | # | Faisla | Mera mashwara |
 |---|---|---|
 | F1 | Rasta: A Scorebook, B Tape Ball, C Outfield | ✅ **B Tape Ball** (aap ka faisla, 2 Dec 2026) |
-| F2 | Logo kaun banaye: (a) designer brief se, (b) AI tool ke khaake + designer/Claude SVG mein, (c) Claude seedha SVG concept code mein banaye | ✅ **(a) Designer, brief se** (aap ka faisla, 2 Dec 2026). Designer ko dene ke liye: `logo-brief.html` / PDF; hire karne ka tareeqa: [05-DESIGNER-HANDOFF.md](05-DESIGNER-HANDOFF.md) |
+| F2 | Logo kaun banaye: (a) designer brief se, (b) AI tool ke khaake + designer/Claude SVG mein, (c) Claude seedha SVG concept code mein banaye | ✅ **(d) Apna maujooda logo, sirf naye rang** (aap ka faisla, 4 Dec 2026; is se pehle 2 Dec ko "(a) designer" chuna tha). Designer brief (`logo-brief.html`, [05-DESIGNER-HANDOFF.md](05-DESIGNER-HANDOFF.md)) baad ke liye rakha hai |
 | F3 | Line (tagline): "Every match counts" / "Your match, live" / "Cricket for all" | "Cricket for all" (naam se jurti hai) |
 | F4 | UI font: Atkinson Hyperlegible Next ya Inter | Spike (1.1) ho gaya: **Atkinson** (tabular hindse hain, 33KB, I/l/1 alag). Score: **Barlow Semi Condensed 700**, Big Shoulders nahi ([04-FONT-SPIKE.md](04-FONT-SPIKE.md)). Aap ki haan baqi |
 | F5 | Urdu font: Noto Nastaliq Urdu, Gulzar, ya Noto Naskh rakhein | 3-5 users ke saath dikha kar (1.2) |
@@ -81,7 +85,9 @@ Research: [01-RESEARCH.md](01-RESEARCH.md) · Brief: [02-BRAND-BRIEF.md](02-BRAN
 
 **Mukammal jab:** chhota DOM script 14px se chhota text aur sideways scroll dhoondta hai: dono zero, har jaanch wale size par.
 
-## Marhala 5: Logo aur brand assets ka rollout (1 PR, logo milne ke baad)
+## Marhala 5: Logo aur brand assets ka rollout (1 PR, logo milne ke baad) ✅
+
+(4 Dec 2026: aap ke faislay se naya logo nahi bana; aap ka apna PNG logo naye rangon mein, is liye SVG wale qadam 1-2 abhi nahi. Qadam 3-5 ho gaye.)
 
 1. `Frontend/Shared/branding` pipeline ko **SVG** samajhna sikhana (aaj sirf PNG): `logo-symbol.svg`, `logo-horizontal.svg`, maskable icon (80% safe circle), SVG favicon + 32/16 PNG, Apple touch icon.
 2. `BrandMark.jsx` SVG inline; header mein symbol + wordmark; dark par ulta version.
