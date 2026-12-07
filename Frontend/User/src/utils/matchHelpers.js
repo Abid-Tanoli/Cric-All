@@ -105,6 +105,12 @@ export const inningsOfTeam = (match, team, index) => {
   return innings.find((inn) => sameId(inn?.team, team)) || null;
 };
 
+// The innings only once it has begun: a ball bowled, a run or a wicket. Matches
+// carry empty innings for a side still to bat (and for both sides before the
+// first ball); score lists show those as "Yet to bat", never 0/0.
+export const startedInnings = (innings) =>
+  innings && (Number(innings.balls) > 0 || Number(innings.runs) > 0 || Number(innings.wickets) > 0) ? innings : null;
+
 // The team that batted an innings: the one the innings names, else the team at
 // the same position for innings that do not say.
 export const teamOfInnings = (match, innings, index) =>

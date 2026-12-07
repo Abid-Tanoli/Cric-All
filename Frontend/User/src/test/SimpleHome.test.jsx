@@ -93,6 +93,28 @@ describe("Simple Home", () => {
     expect(live).toHaveTextContent("Follow live");
   });
 
+  it("a side whose innings has not begun is yet to bat, not 0/0", () => {
+    // The scorer app adds an empty innings for the chasing side; Matches already
+    // shows "Yet to bat" for it, and Home must say the same.
+    const chasing = {
+      _id: "live-chase",
+      status: "live",
+      startAt: hours(-1),
+      teams: [team("e", "Baldia Zalmi", "BAL"), team("f", "Khan Associates", "KHA")],
+      innings: [
+        { team: { _id: "f" }, runs: 30, wickets: 0, balls: 12 },
+        { team: { _id: "e" }, runs: 0, wickets: 0, balls: 0 },
+      ],
+    };
+    renderHome({ matches: [chasing] });
+    const rows = [...section("home-live").querySelectorAll("li li")];
+    const batting = rows.find((li) => li.textContent.includes("Khan Associates"));
+    const waiting = rows.find((li) => li.textContent.includes("Baldia Zalmi"));
+    expect(batting).toHaveTextContent("30/0");
+    expect(waiting).toHaveTextContent("Yet to bat");
+    expect(waiting.textContent).not.toMatch(/\d+\/\d+/);
+  });
+
   it("coming up lists the next matches with a date block, soonest first", () => {
     renderHome();
     const rows = [...section("home-next").querySelectorAll("li")].map((li) => li.textContent);

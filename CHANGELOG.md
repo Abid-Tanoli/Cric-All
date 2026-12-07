@@ -9,6 +9,9 @@ Groups: **Added** (new), **Changed** (behaviour changed), **Fixed** (bug), **Sec
 
 ## [Unreleased]
 
+### Fixed
+- Home: on a live match card, the side still to bat says "Yet to bat" instead of 0/0, as the Matches page already did; both now use one shared check for an innings that has begun ([#140](https://github.com/Abid-Tanoli/Cric-All/pull/140))
+
 ### Documentation
 - The 7 Dec deploy (VPS `0781567` → `47dbbbe`, both frontends rebuilt, live build `20261207.1353`) is recorded in the changelog, the plan, the handoff and the brand plan, with what was checked from outside and what is left for a phone check ([#139](https://github.com/Abid-Tanoli/Cric-All/pull/139))
 
