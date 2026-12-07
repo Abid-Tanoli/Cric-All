@@ -493,7 +493,7 @@ export default function TournamentManagement() {
                         value={fixtureOpts.startAt}
                         onChange={(e) => setFixtureOpts({ ...fixtureOpts, startAt: e.target.value })}
                     />
-                    <input
+                    <input aria-label="Gap hours"
                         type="number"
                         min="1"
                         className={inputCls}

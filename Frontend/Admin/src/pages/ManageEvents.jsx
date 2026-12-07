@@ -265,17 +265,17 @@ export default function ManageEvents() {
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                             <div>
                                 <label className="text-sm font-black text-muted-foreground block mb-1">Format</label>
-                                <select {...register("format")} className="w-full p-3 bg-muted border border-border rounded-xl font-bold text-foreground">
+                                <select aria-label="Format" {...register("format")} className="w-full p-3 bg-muted border border-border rounded-xl font-bold text-foreground">
                                     {["T20", "ODI", "T10", "Test", "6 Overs", "8 Overs", "Tape Ball"].map(f => <option key={f} value={f}>{f}</option>)}
                                 </select>
                             </div>
                             <div>
                                 <label className="text-sm font-black text-muted-foreground block mb-1">Start Date</label>
-                                <input type="date" {...register("startDate", { required: true })} className="w-full p-3 bg-muted border border-border rounded-xl font-bold text-foreground" />
+                                <input aria-label="Start Date" type="date" {...register("startDate", { required: true })} className="w-full p-3 bg-muted border border-border rounded-xl font-bold text-foreground" />
                             </div>
                             <div>
                                 <label className="text-sm font-black text-muted-foreground block mb-1">End Date</label>
-                                <input type="date" {...register("endDate", { required: true })} className="w-full p-3 bg-muted border border-border rounded-xl font-bold text-foreground" />
+                                <input aria-label="End Date" type="date" {...register("endDate", { required: true })} className="w-full p-3 bg-muted border border-border rounded-xl font-bold text-foreground" />
                             </div>
                         </div>
 
@@ -283,7 +283,7 @@ export default function ManageEvents() {
                         {selectedFormat === "Tape Ball" && (
                             <div>
                                 <label className="text-sm font-black text-muted-foreground block mb-1">Overs Per Innings *</label>
-                                <input type="number" {...register("overs", { min: 1, max: 20 })} min="1" max="20" placeholder="e.g., 6, 8, 10" className="w-full md:w-1/3 p-3 bg-muted border border-border rounded-xl font-bold text-foreground" />
+                                <input aria-label="Overs Per Innings" type="number" {...register("overs", { min: 1, max: 20 })} min="1" max="20" placeholder="e.g., 6, 8, 10" className="w-full md:w-1/3 p-3 bg-muted border border-border rounded-xl font-bold text-foreground" />
                                 <p className="text-sm text-muted-foreground mt-1">How many overs per innings for Tape Ball matches? (1-20)</p>
                             </div>
                         )}
@@ -292,7 +292,7 @@ export default function ManageEvents() {
                         {selectedType && selectedType !== "single-match" && (
                             <div>
                                 <label className="text-sm font-black text-muted-foreground block mb-1">Total Matches in Series *</label>
-                                <input type="number" {...register("totalMatches", { min: 1 })} min="1" placeholder="e.g., 5" className="w-full md:w-1/3 p-3 bg-muted border border-border rounded-xl font-bold text-foreground" />
+                                <input aria-label="Total Matches in Series" type="number" {...register("totalMatches", { min: 1 })} min="1" placeholder="e.g., 5" className="w-full md:w-1/3 p-3 bg-muted border border-border rounded-xl font-bold text-foreground" />
                                 <p className="text-sm text-muted-foreground mt-1">How many matches will be played in this series/tournament?</p>
                             </div>
                         )}
@@ -301,7 +301,7 @@ export default function ManageEvents() {
                         {selectedType && selectedType !== "single-match" && (
                             <div>
                                 <label className="text-sm font-black text-muted-foreground block mb-1">Total Teams *</label>
-                                <input type="number" {...register("totalTeams", { min: 2, valueAsNumber: true })} min="2" placeholder="e.g., 8" className="w-full md:w-1/3 p-3 bg-muted border border-border rounded-xl font-bold text-foreground" />
+                                <input aria-label="Total Teams" type="number" {...register("totalTeams", { min: 2, valueAsNumber: true })} min="2" placeholder="e.g., 8" className="w-full md:w-1/3 p-3 bg-muted border border-border rounded-xl font-bold text-foreground" />
                                 <p className="text-sm text-muted-foreground mt-1">Declared target team count. You must select exactly this many teams below.</p>
                             </div>
                         )}
@@ -314,7 +314,7 @@ export default function ManageEvents() {
                             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                                 <div>
                                     <label className="text-sm font-black text-muted-foreground block mb-1">Category</label>
-                                    <select {...register("category")} className="w-full p-3 bg-white border border-border rounded-xl font-bold text-foreground focus:ring-2 ring-link/20">
+                                    <select aria-label="Category" {...register("category")} className="w-full p-3 bg-white border border-border rounded-xl font-bold text-foreground focus:ring-2 ring-link/20">
                                         {["School", "College", "University", "Organization", "Business", "Industry", "Club", "International", "Other"].map(c => <option key={c} value={c}>{c}</option>)}
                                     </select>
                                 </div>
@@ -324,7 +324,7 @@ export default function ManageEvents() {
                                 </div>
                                 <div>
                                     <label className="text-sm font-black text-muted-foreground block mb-1">Age Group</label>
-                                    <select {...register("ageGroup")} className="w-full p-3 bg-white border border-border rounded-xl font-bold text-foreground">
+                                    <select aria-label="Age Group" {...register("ageGroup")} className="w-full p-3 bg-white border border-border rounded-xl font-bold text-foreground">
                                         {["U-10", "U-13", "U-15", "U-17", "U-19", "Open"].map(a => <option key={a} value={a}>{a}</option>)}
                                     </select>
                                 </div>
@@ -395,11 +395,11 @@ export default function ManageEvents() {
                                     <div key={i} className="grid grid-cols-1 md:grid-cols-3 gap-3 p-3 bg-white border border-border rounded-lg shadow-sm focus-within:ring-2 ring-link/20">
                                         <div>
                                             <label className="text-sm font-bold capitalize text-muted-foreground block mb-1">Match {i + 1} Date</label>
-                                            <input type="date" {...register(`seriesMatches.${i}.date`)} className="w-full p-2 bg-muted border border-border rounded text-sm font-bold text-foreground focus:outline-none" />
+                                            <input aria-label={`Match ${i + 1} Date`} type="date" {...register(`seriesMatches.${i}.date`)} className="w-full p-2 bg-muted border border-border rounded text-sm font-bold text-foreground focus:outline-none" />
                                         </div>
                                         <div>
                                             <label className="text-sm font-bold text-muted-foreground block mb-1">Time (Local)</label>
-                                            <input type="time" {...register(`seriesMatches.${i}.time`)} className="w-full p-2 bg-muted border border-border rounded text-sm font-bold text-foreground focus:outline-none" />
+                                            <input aria-label="Time (Local)" type="time" {...register(`seriesMatches.${i}.time`)} className="w-full p-2 bg-muted border border-border rounded text-sm font-bold text-foreground focus:outline-none" />
                                         </div>
                                         <div>
                                             <label className="text-sm font-bold text-muted-foreground block mb-1">Venue</label>

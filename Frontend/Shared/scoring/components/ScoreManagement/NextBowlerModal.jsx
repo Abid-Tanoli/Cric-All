@@ -160,7 +160,7 @@ export default function NextBowlerModal({
                   placeholder="Player name"
                   className="w-full rounded-xl border border-cric-border bg-cric-card px-3 py-3 text-sm font-bold text-cric-text outline-none focus:border-cric-accent"
                 />
-                <select
+                <select aria-label="Player role"
                   value={role}
                   onChange={(event) => setRole(event.target.value)}
                   className="w-full rounded-xl border border-cric-border bg-cric-card px-3 py-3 text-sm font-bold text-cric-text outline-none focus:border-cric-accent"

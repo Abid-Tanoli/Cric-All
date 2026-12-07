@@ -157,7 +157,7 @@ const MatchSettings = ({ match, onClose, onUpdate }) => {
                                 </div>
                                 <div className="mb-4">
                                     <label className="text-sm font-bold text-muted-foreground mb-2 block">New Overs</label>
-                                    <input
+                                    <input aria-label="New Overs"
                                         type="number"
                                         value={newOvers}
                                         onChange={(e) => setNewOvers(Number(e.target.value))}

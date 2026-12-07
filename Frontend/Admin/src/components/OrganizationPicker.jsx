@@ -176,7 +176,7 @@ export default function OrganizationPicker({
                 {i === 0 ? "Organization" : `Sub Level ${i}`}
               </label>
               <div className="flex flex-wrap items-center gap-2">
-                <select
+                <select aria-label={i === 0 ? "Organization" : `Sub Level ${i}`}
                   value={level.selected?._id || ""}
                   onChange={(e) => handleSelect(i, e.target.value)}
                   className="flex-1 min-w-[180px] p-3 bg-white border border-border rounded-xl font-bold text-foreground"

@@ -134,7 +134,7 @@ const ChangePlayerModal = ({ event, team, currentSquad, onClose, onSuccess }) =>
                                 <label className="text-sm font-bold text-muted-foreground capitalize mb-3 block">
                                     Player Leaving Squad
                                 </label>
-                                <select
+                                <select aria-label="Player Leaving Squad"
                                     value={playerOut}
                                     onChange={(e) => setPlayerOut(e.target.value)}
                                     className="w-full border border-border rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-ring"
@@ -162,7 +162,7 @@ const ChangePlayerModal = ({ event, team, currentSquad, onClose, onSuccess }) =>
                                     <label className="text-sm font-bold text-muted-foreground capitalize mb-3 block">
                                         Replacement Player
                                     </label>
-                                    <select
+                                    <select aria-label="Replacement Player"
                                         value={playerIn}
                                         onChange={(e) => setPlayerIn(e.target.value)}
                                         className="w-full border border-border rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-ring"

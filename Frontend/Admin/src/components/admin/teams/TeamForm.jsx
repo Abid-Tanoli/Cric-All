@@ -283,13 +283,13 @@ export default function TeamForm({ editMode, currentTeam, onSave, onCancel }) {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               <div>
                 <label className="text-sm font-black text-cric-muted block mb-1">Category *</label>
-                <select {...register('category', { required: true })} className="w-full bg-cric-card border border-cric-border rounded-xl px-4 py-3 text-cric-text">
+                <select aria-label="Category" {...register('category', { required: true })} className="w-full bg-cric-card border border-cric-border rounded-xl px-4 py-3 text-cric-text">
                   {CATEGORIES.map(c => <option key={c} value={c}>{c}</option>)}
                 </select>
               </div>
               <div>
                 <label className="text-sm font-black text-cric-muted block mb-1">Team role</label>
-                <select
+                <select aria-label="Team role"
                   {...register('teamRole')}
                   defaultValue={editMode && currentTeam?.teamRole ? currentTeam.teamRole : '1st XI'}
                   className="w-full bg-cric-card border border-cric-border rounded-xl px-4 py-3 text-cric-text"
@@ -314,7 +314,7 @@ export default function TeamForm({ editMode, currentTeam, onSave, onCancel }) {
                     <label className="text-sm font-black capitalize text-cric-muted block mb-1">
                       {i === 0 ? 'Main Organization' : `Sub Level ${i}`}
                     </label>
-                    <select
+                    <select aria-label={i === 0 ? 'Main Organization' : `Sub Level ${i}`}
                       value={level.selected?._id || ''}
                       onChange={(e) => handleOrgSelect(i, e.target.value)}
                       className="w-full bg-cric-card border border-cric-border rounded-xl px-4 py-3 text-cric-text"
@@ -361,7 +361,7 @@ export default function TeamForm({ editMode, currentTeam, onSave, onCancel }) {
             </div>
             <div>
               <label className="text-sm font-black text-cric-muted block mb-1">Established Year</label>
-              <input {...register('establishedYear')} type="number" placeholder="2024" className="w-full bg-cric-card border border-cric-border rounded-xl px-4 py-3 text-cric-text" />
+              <input aria-label="Established Year" {...register('establishedYear')} type="number" placeholder="2024" className="w-full bg-cric-card border border-cric-border rounded-xl px-4 py-3 text-cric-text" />
             </div>
           </div>
 
@@ -372,11 +372,11 @@ export default function TeamForm({ editMode, currentTeam, onSave, onCancel }) {
             </div>
             <div>
               <label className="text-sm font-black text-cric-muted block mb-1">Primary Color</label>
-              <input {...register('teamColorPrimary')} type="color" className="w-full bg-cric-card border border-cric-border rounded-xl px-4 py-2 h-12" />
+              <input aria-label="Primary Color" {...register('teamColorPrimary')} type="color" className="w-full bg-cric-card border border-cric-border rounded-xl px-4 py-2 h-12" />
             </div>
             <div>
               <label className="text-sm font-black text-cric-muted block mb-1">Secondary Color</label>
-              <input {...register('teamColorSecondary')} type="color" className="w-full bg-cric-card border border-cric-border rounded-xl px-4 py-2 h-12" />
+              <input aria-label="Secondary Color" {...register('teamColorSecondary')} type="color" className="w-full bg-cric-card border border-cric-border rounded-xl px-4 py-2 h-12" />
             </div>
           </div>
 
@@ -398,7 +398,7 @@ export default function TeamForm({ editMode, currentTeam, onSave, onCancel }) {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
               <label className="text-sm font-black text-cric-muted block mb-1">Age Group</label>
-              <select {...register('ageGroup')} className="w-full bg-cric-card border border-cric-border rounded-xl px-4 py-3 text-cric-text">
+              <select aria-label="Age Group" {...register('ageGroup')} className="w-full bg-cric-card border border-cric-border rounded-xl px-4 py-3 text-cric-text">
                 {AGE_GROUPS.map(a => <option key={a} value={a}>{a}</option>)}
               </select>
             </div>
@@ -634,7 +634,7 @@ export default function TeamForm({ editMode, currentTeam, onSave, onCancel }) {
               ].map(([key, label]) => (
                 <div key={key}>
                   <label className="text-sm font-black capitalize text-cric-muted block mb-1">{label}</label>
-                  <select
+                  <select aria-label={label}
                     value={privacy[key]}
                     onChange={(e) => setPrivacy({ ...privacy, [key]: e.target.value })}
                     className="w-full bg-cric-card border border-cric-border rounded-xl px-4 py-3 text-cric-text"
@@ -660,7 +660,7 @@ export default function TeamForm({ editMode, currentTeam, onSave, onCancel }) {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
               <div>
                 <label className="text-sm font-black text-cric-muted block mb-1">Captain</label>
-                <select {...register('captain')} className="w-full bg-cric-card border border-cric-border rounded-xl px-4 py-3 text-cric-text">
+                <select aria-label="Captain" {...register('captain')} className="w-full bg-cric-card border border-cric-border rounded-xl px-4 py-3 text-cric-text">
                   <option value="">-- None --</option>
                   {playerOptions.map(p => (
                     <option key={p._id} value={p._id}>{p.name}</option>
@@ -669,7 +669,7 @@ export default function TeamForm({ editMode, currentTeam, onSave, onCancel }) {
               </div>
               <div>
                 <label className="text-sm font-black text-cric-muted block mb-1">Vice-Captain</label>
-                <select {...register('viceCaptain')} className="w-full bg-cric-card border border-cric-border rounded-xl px-4 py-3 text-cric-text">
+                <select aria-label="Vice-Captain" {...register('viceCaptain')} className="w-full bg-cric-card border border-cric-border rounded-xl px-4 py-3 text-cric-text">
                   <option value="">-- None --</option>
                   {playerOptions.map(p => (
                     <option key={p._id} value={p._id}>{p.name}</option>

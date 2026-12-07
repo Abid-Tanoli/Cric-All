@@ -639,16 +639,16 @@ export default function Organizations() {
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
                 <label className={labelCls}>Name</label>
-                <input value={form.name} onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))} className={inputCls} required minLength={2} />
+                <input aria-label="Name" value={form.name} onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))} className={inputCls} required minLength={2} />
               </div>
               <div>
                 <label className={labelCls}>Short Name</label>
-                <input value={form.shortName} onChange={(e) => setForm((f) => ({ ...f, shortName: e.target.value }))} className={inputCls} />
+                <input aria-label="Short Name" value={form.shortName} onChange={(e) => setForm((f) => ({ ...f, shortName: e.target.value }))} className={inputCls} />
               </div>
             </div>
             <div>
               <label className={labelCls}>Category</label>
-              <select value={form.category} onChange={(e) => setForm((f) => ({ ...f, category: e.target.value }))} className={inputCls}>
+              <select aria-label="Category" value={form.category} onChange={(e) => setForm((f) => ({ ...f, category: e.target.value }))} className={inputCls}>
                 <option value="">— None —</option>
                 {categories.map((c) => (
                   <option key={c._id} value={c._id}>{c.name}</option>
@@ -657,7 +657,7 @@ export default function Organizations() {
             </div>
             <div>
               <label className={labelCls}>Organization type</label>
-              <select
+              <select aria-label="Organization type"
                 value={form.orgType}
                 onChange={(e) =>
                   setForm((f) => ({
@@ -681,7 +681,7 @@ export default function Organizations() {
                     <div key={field.key}>
                       <label className={labelCls}>{field.label}</label>
                       {field.type === "select" ? (
-                        <select
+                        <select aria-label={field.label}
                           value={form.typeDetails[field.key] || ""}
                           onChange={(e) =>
                             setForm((f) => ({ ...f, typeDetails: { ...f.typeDetails, [field.key]: e.target.value } }))
@@ -692,7 +692,7 @@ export default function Organizations() {
                           {field.options.map((option) => <option key={option} value={option}>{option}</option>)}
                         </select>
                       ) : (
-                        <input
+                        <input aria-label={field.label}
                           type={field.type === "number" ? "number" : "text"}
                           value={form.typeDetails[field.key] || ""}
                           onChange={(e) =>
@@ -708,7 +708,7 @@ export default function Organizations() {
             ) : null}
             <div>
               <label className={labelCls}>Description</label>
-              <textarea value={form.description} onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))} rows={3} className={inputCls} />
+              <textarea aria-label="Description" value={form.description} onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))} rows={3} className={inputCls} />
             </div>
             <div>
               <label className={labelCls}>Website</label>
@@ -747,7 +747,7 @@ export default function Organizations() {
             </h3>
             <p className="mt-1 text-sm font-semibold text-cric-muted">{reviewing.org.name}</p>
             <label className={`mt-4 ${labelCls}`}>Note (optional, stored in the audit log)</label>
-            <textarea
+            <textarea aria-label="Note (optional, stored in the audit log)"
               value={reviewNote}
               onChange={(event) => setReviewNote(event.target.value)}
               rows={3}

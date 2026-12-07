@@ -36,7 +36,7 @@ export default React.memo(function FielderSelector({ players, selectedPlayer, on
         <label className="text-sm font-black capitalize text-muted-foreground pl-2">
           Fielder
         </label>
-        <select
+        <select aria-label="Fielder"
           value={selectedPlayer || ""}
           onChange={e => onPlayerChange(e.target.value)}
           className="w-full bg-black/5 dark:bg-white/5 border border-cric-border rounded-2xl p-4 text-cric-text font-bold outline-none appearance-none cursor-pointer hover:bg-black/10 transition-all"
@@ -59,7 +59,7 @@ export default React.memo(function FielderSelector({ players, selectedPlayer, on
         ) : error ? (
           <p role="alert" className="text-sm font-bold text-destructive">{error}</p>
         ) : (
-          <select
+          <select aria-label="Fielding position"
             value={selectedPosition || ""}
             onChange={e => onPositionChange(e.target.value)}
             className="w-full bg-black/5 dark:bg-white/5 border border-cric-border rounded-2xl p-4 text-cric-text font-bold outline-none appearance-none cursor-pointer hover:bg-black/10 transition-all"

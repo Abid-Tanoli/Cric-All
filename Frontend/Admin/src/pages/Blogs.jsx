@@ -219,7 +219,7 @@ const Blogs = () => {
                                 required
                                 className="w-full border border-border rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-ring"
                             />
-                            <select
+                            <select aria-label="Category"
                                 name="category"
                                 value={formData.category}
                                 onChange={handleChange}
@@ -251,7 +251,7 @@ const Blogs = () => {
                                 className="w-full border border-border rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-ring"
                             />
                             {tournaments.length > 0 && (
-                                <select
+                                <select aria-label="Tournament or match"
                                     name="matchId"
                                     value={formData.matchId}
                                     onChange={handleChange}

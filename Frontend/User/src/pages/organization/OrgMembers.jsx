@@ -221,7 +221,7 @@ export default function OrgMembers({ orgId, access, currentUserId, onChanged }) 
               placeholder="Search name, email or phone"
               className="w-56 rounded-lg border border-cric-border bg-cric-bg px-3 py-2 text-sm font-semibold text-cric-text focus:outline-none focus:border-cric-accent"
             />
-            <select
+            <select aria-label="Filter by role"
               value={roleFilter}
               onChange={(e) => {
                 setRoleFilter(e.target.value);

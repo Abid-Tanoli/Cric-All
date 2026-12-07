@@ -596,18 +596,18 @@ const MatchSetupWizard = ({
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-12">
                             <div className="space-y-6">
                                 <h4 className="text-sm font-black text-cric-accent pl-2">Select Batters</h4>
-                                <select value={setupState.strikerId} onChange={(e) => setSetupState(s => ({ ...s, strikerId: e.target.value }))} className="w-full p-4 sm:p-6 bg-cric-bg border border-cric-border rounded-2xl sm:rounded-3xl text-cric-text font-bold outline-none focus:border-cric-accent">
+                                <select aria-label="Striker" value={setupState.strikerId} onChange={(e) => setSetupState(s => ({ ...s, strikerId: e.target.value }))} className="w-full p-4 sm:p-6 bg-cric-bg border border-cric-border rounded-2xl sm:rounded-3xl text-cric-text font-bold outline-none focus:border-cric-accent">
                                     <option value="">Select Striker...</option>
                                     {battingXI.map(p => <option key={p._id} value={p._id}>{p.name}</option>)}
                                 </select>
-                                <select value={setupState.nonStrikerId} onChange={(e) => setSetupState(s => ({ ...s, nonStrikerId: e.target.value }))} className="w-full p-4 sm:p-6 bg-cric-bg border border-cric-border rounded-2xl sm:rounded-3xl text-cric-text font-bold outline-none focus:border-cric-accent">
+                                <select aria-label="Non-striker" value={setupState.nonStrikerId} onChange={(e) => setSetupState(s => ({ ...s, nonStrikerId: e.target.value }))} className="w-full p-4 sm:p-6 bg-cric-bg border border-cric-border rounded-2xl sm:rounded-3xl text-cric-text font-bold outline-none focus:border-cric-accent">
                                     <option value="">Select Non-Striker...</option>
                                     {battingXI.map(p => <option key={p._id} value={p._id}>{p.name}</option>)}
                                 </select>
                             </div>
                             <div className="space-y-6">
                                 <h4 className="text-sm font-black text-link pl-2">Select Bowler</h4>
-                                <select value={setupState.bowlerId} onChange={(e) => setSetupState(s => ({ ...s, bowlerId: e.target.value }))} className="w-full p-4 sm:p-6 bg-cric-bg border border-cric-border rounded-2xl sm:rounded-3xl text-cric-text font-bold outline-none focus:border-ring">
+                                <select aria-label="Opening bowler" value={setupState.bowlerId} onChange={(e) => setSetupState(s => ({ ...s, bowlerId: e.target.value }))} className="w-full p-4 sm:p-6 bg-cric-bg border border-cric-border rounded-2xl sm:rounded-3xl text-cric-text font-bold outline-none focus:border-ring">
                                     <option value="">Select Opening Bowler...</option>
                                     {bowlingXI.map(p => <option key={p._id} value={p._id}>{p.name}</option>)}
                                 </select>

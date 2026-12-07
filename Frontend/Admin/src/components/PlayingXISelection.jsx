@@ -274,7 +274,7 @@ const PlayingXISelection = ({ match, team, eventSquad, onClose, onSuccess }) => 
                                     >
                                         <div className="flex items-center justify-between">
                                             <div className="flex items-center gap-4 flex-1">
-                                                <input
+                                                <input aria-label={`Select ${player.name}`}
                                                     type="checkbox"
                                                     checked={isSelected}
                                                     onChange={() => togglePlayer(player._id)}

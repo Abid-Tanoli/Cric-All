@@ -92,7 +92,7 @@ export default function CreatePlayerProfile({ onSuccess, onCancel }) {
 
           <div>
             <label className="block text-sm font-black text-cric-muted mb-2">Playing Role</label>
-            <select value={form.playingRole} onChange={set("playingRole")} className="w-full p-3 bg-cric-bg border border-cric-border rounded-xl focus:ring-2 focus:ring-cric-accent outline-none font-bold text-cric-text">
+            <select aria-label="Playing Role" value={form.playingRole} onChange={set("playingRole")} className="w-full p-3 bg-cric-bg border border-cric-border rounded-xl focus:ring-2 focus:ring-cric-accent outline-none font-bold text-cric-text">
               <option value="">Select Role</option>
               {PLAYING_ROLES.map(r => <option key={r} value={r}>{r}</option>)}
             </select>
@@ -100,7 +100,7 @@ export default function CreatePlayerProfile({ onSuccess, onCancel }) {
 
           <div>
             <label className="block text-sm font-black text-cric-muted mb-2">Batting Position</label>
-            <select value={form.battingPosition} onChange={set("battingPosition")} className="w-full p-3 bg-cric-bg border border-cric-border rounded-xl focus:ring-2 focus:ring-cric-accent outline-none font-bold text-cric-text">
+            <select aria-label="Batting Position" value={form.battingPosition} onChange={set("battingPosition")} className="w-full p-3 bg-cric-bg border border-cric-border rounded-xl focus:ring-2 focus:ring-cric-accent outline-none font-bold text-cric-text">
               <option value="">Not set</option>
               {BATTING_POSITION_OPTIONS.map(({ value, label }) => <option key={value} value={value}>{label}</option>)}
             </select>
@@ -108,7 +108,7 @@ export default function CreatePlayerProfile({ onSuccess, onCancel }) {
 
           <div>
             <label className="block text-sm font-black text-cric-muted mb-2">Batting Style</label>
-            <select value={form.battingStyle} onChange={set("battingStyle")} className="w-full p-3 bg-cric-bg border border-cric-border rounded-xl focus:ring-2 focus:ring-cric-accent outline-none font-bold text-cric-text">
+            <select aria-label="Batting Style" value={form.battingStyle} onChange={set("battingStyle")} className="w-full p-3 bg-cric-bg border border-cric-border rounded-xl focus:ring-2 focus:ring-cric-accent outline-none font-bold text-cric-text">
               <option value="">Select Style</option>
               {BATTING_STYLES.map(s => <option key={s} value={s}>{s}</option>)}
             </select>
@@ -116,7 +116,7 @@ export default function CreatePlayerProfile({ onSuccess, onCancel }) {
 
           <div>
             <label className="block text-sm font-black text-cric-muted mb-2">Bowling Style</label>
-            <select value={form.bowlingStyle} onChange={set("bowlingStyle")} className="w-full p-3 bg-cric-bg border border-cric-border rounded-xl focus:ring-2 focus:ring-cric-accent outline-none font-bold text-cric-text">
+            <select aria-label="Bowling Style" value={form.bowlingStyle} onChange={set("bowlingStyle")} className="w-full p-3 bg-cric-bg border border-cric-border rounded-xl focus:ring-2 focus:ring-cric-accent outline-none font-bold text-cric-text">
               <option value="">Select Style</option>
               {BOWLING_STYLES.map(s => <option key={s} value={s}>{s}</option>)}
             </select>
@@ -140,11 +140,11 @@ export default function CreatePlayerProfile({ onSuccess, onCancel }) {
 
           <div className="bg-cric-bg p-4 rounded-xl border border-cric-border space-y-3">
             <label className="block text-sm font-black text-cric-muted mb-1">Categorization</label>
-            <select value={form.category} onChange={set("category")} className="w-full p-2 bg-cric-card border border-cric-border rounded-lg text-sm font-bold text-cric-text">
+            <select aria-label="Categorization" value={form.category} onChange={set("category")} className="w-full p-2 bg-cric-card border border-cric-border rounded-lg text-sm font-bold text-cric-text">
               {PLAYER_CATEGORIES.map(c => <option key={c} value={c}>{c}</option>)}
             </select>
             <input value={form.subCategory} onChange={set("subCategory")} placeholder="Sub-Category (e.g. CS, Eng)" className="w-full p-2 bg-cric-card border border-cric-border rounded-lg text-sm font-bold text-cric-text" />
-            <select value={form.ageGroup} onChange={set("ageGroup")} className="w-full p-2 bg-cric-card border border-cric-border rounded-lg text-sm font-bold text-cric-text">
+            <select aria-label="Age group" value={form.ageGroup} onChange={set("ageGroup")} className="w-full p-2 bg-cric-card border border-cric-border rounded-lg text-sm font-bold text-cric-text">
               {AGE_GROUPS.map(a => <option key={a} value={a}>{a}</option>)}
             </select>
             <input value={form.organization} onChange={set("organization")} placeholder="Institution Name" className="w-full p-2 bg-cric-card border border-cric-border rounded-lg text-sm font-bold text-cric-text" />

@@ -141,7 +141,7 @@ export default function HandlerDashboard() {
               </div>
               <div>
                 <label className="block text-sm font-black text-cric-muted mb-2">Category</label>
-                <select
+                <select aria-label="Category"
                   value={category}
                   onChange={e => setCategory(e.target.value)}
                   className="w-full rounded-lg border border-cric-border bg-cric-bg px-3 py-3 text-sm font-bold text-cric-text focus:outline-none focus:ring-2 focus:ring-cric-accent/30 focus:border-cric-accent"
@@ -186,7 +186,7 @@ export default function HandlerDashboard() {
                 <div className="grid grid-cols-2 gap-2">
                   <div>
                     <label className="block text-sm font-black text-cric-muted mb-2">Event Type</label>
-                    <select
+                    <select aria-label="Event Type"
                       value={eventType}
                       onChange={e => setEventType(e.target.value)}
                       className="w-full rounded-lg border border-cric-border bg-cric-bg px-3 py-3 text-sm font-bold text-cric-text focus:outline-none focus:ring-2 focus:ring-cric-accent/30 focus:border-cric-accent"
@@ -196,7 +196,7 @@ export default function HandlerDashboard() {
                   </div>
                   <div>
                     <label className="block text-sm font-black text-cric-muted mb-2">Format</label>
-                    <select
+                    <select aria-label="Format"
                       value={format}
                       onChange={e => setFormat(e.target.value)}
                       className="w-full rounded-lg border border-cric-border bg-cric-bg px-3 py-3 text-sm font-bold text-cric-text focus:outline-none focus:ring-2 focus:ring-cric-accent/30 focus:border-cric-accent"

@@ -234,11 +234,11 @@ export default function PlayerForm({
         <label className="block text-sm font-black capitalize text-cric-text mb-1">
           Categorization
         </label>
-        <select {...register("category")} className="w-full p-2 bg-cric-card border border-cric-border rounded-lg text-sm font-bold text-cric-text">
+        <select aria-label="Category" {...register("category")} className="w-full p-2 bg-cric-card border border-cric-border rounded-lg text-sm font-bold text-cric-text">
           {categories.map(c => <option key={c} value={c}>{c}</option>)}
         </select>
         <Input register={register} name="subCategory" placeholder="Sub-Category (e.g. CS, Eng)" />
-        <select {...register("ageGroup")} className="w-full p-2 bg-cric-card border border-cric-border rounded-lg text-sm font-bold text-cric-text">
+        <select aria-label="Age group" {...register("ageGroup")} className="w-full p-2 bg-cric-card border border-cric-border rounded-lg text-sm font-bold text-cric-text">
           {ageGroups.map(a => <option key={a} value={a}>{a}</option>)}
         </select>
         <Input register={register} name="organization" placeholder="Institution Name" />

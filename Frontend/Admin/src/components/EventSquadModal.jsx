@@ -312,7 +312,7 @@ export default function EventSquadModal({ event, team, onClose, onSuccess }) {
                         >
                           <div className="flex items-center justify-between">
                             <div className="flex items-center gap-3 flex-1 min-w-0">
-                              <input
+                              <input aria-label={`Select ${player.name}`}
                                 type="checkbox"
                                 checked={isSelected}
                                 onChange={() => togglePlayer(player._id)}
@@ -404,7 +404,7 @@ export default function EventSquadModal({ event, team, onClose, onSuccess }) {
                     <label className="block text-sm font-black text-muted-foreground capitalize mb-2">
                       Player Going OUT (from squad)
                     </label>
-                    <select
+                    <select aria-label="Player Going OUT (from squad)"
                       value={outPlayer}
                       onChange={e => setOutPlayer(e.target.value)}
                       className="w-full px-4 py-3 rounded-xl border border-border focus:outline-none focus:ring-2 focus:ring-ring text-sm font-bold bg-destructive/10"
@@ -430,7 +430,7 @@ export default function EventSquadModal({ event, team, onClose, onSuccess }) {
                       onChange={e => setInPlayerSearch(e.target.value)}
                       className="w-full px-4 py-2.5 rounded-xl border border-border focus:outline-none focus:ring-2 focus:ring-ring text-sm mb-2"
                     />
-                    <select
+                    <select aria-label="Replacement player"
                       value={inPlayer}
                       onChange={e => setInPlayer(e.target.value)}
                       className="w-full px-4 py-3 rounded-xl border border-border focus:outline-none focus:ring-2 focus:ring-ring text-sm font-bold bg-success/10"

@@ -322,7 +322,7 @@ export default function Register({ onSuccess, onCancel, embedded = false }) {
               <div className="rounded-xl border border-cric-border bg-cric-bg p-4">
                 <p className="mb-3 text-sm font-black text-cric-muted">Handler details</p>
                 <div className="grid gap-4 md:grid-cols-2">
-                  <select
+                  <select aria-label="Organization category"
                     value={organizationCategory}
                     onChange={e => setOrganizationCategory(e.target.value)}
                     className="w-full rounded-lg border border-cric-border bg-cric-card px-3 py-3 text-sm font-bold text-cric-text focus:outline-none focus:ring-2 focus:ring-cric-accent/30 focus:border-cric-accent"

@@ -198,13 +198,13 @@ function EditBallModal({ ball, overNum, ballNum, displayBallNum, onSave, onClose
                     <div className="grid grid-cols-2 gap-4">
                         <div>
                             <label className="text-sm font-black text-muted-foreground mb-2 block">Runs</label>
-                            <select value={runs} onChange={e => setRuns(Number(e.target.value))} className="w-full bg-background border border-input rounded-xl p-3 text-foreground font-bold outline-none">
+                            <select aria-label="Runs" value={runs} onChange={e => setRuns(Number(e.target.value))} className="w-full bg-background border border-input rounded-xl p-3 text-foreground font-bold outline-none">
                                 {[0, 1, 2, 3, 4, 5, 6].map(r => <option key={r} value={r} className="bg-card">{r}</option>)}
                             </select>
                         </div>
                         <div>
                             <label className="text-sm font-black text-muted-foreground mb-2 block">Extra</label>
-                            <select value={extra} onChange={e => setExtra(e.target.value)} className="w-full bg-background border border-input rounded-xl p-3 text-foreground font-bold outline-none capitalize">
+                            <select aria-label="Extra" value={extra} onChange={e => setExtra(e.target.value)} className="w-full bg-background border border-input rounded-xl p-3 text-foreground font-bold outline-none capitalize">
                                 {["", "WIDE", "NO BALL", "BYE", "LEG BYE"].map(e => <option key={e} value={e} className="bg-card">{{ WIDE: "Wide", "NO BALL": "No ball", BYE: "Bye", "LEG BYE": "Leg bye" }[e] || "None"}</option>)}
                             </select>
                         </div>
@@ -213,7 +213,7 @@ function EditBallModal({ ball, overNum, ballNum, displayBallNum, onSave, onClose
                     {/* Wicket */}
                     <div>
                         <label className="text-sm font-black text-muted-foreground mb-2 block">Wicket</label>
-                        <select value={wicket} onChange={e => setWicket(e.target.value)} className="w-full bg-background border border-input rounded-xl p-3 text-foreground font-bold outline-none capitalize">
+                        <select aria-label="Wicket" value={wicket} onChange={e => setWicket(e.target.value)} className="w-full bg-background border border-input rounded-xl p-3 text-foreground font-bold outline-none capitalize">
                             {["", "bowled", "caught", "lbw", "run out", "stumped", "hit wicket"].map(w => <option key={w} value={w} className="bg-card">{w || "No Wicket"}</option>)}
                         </select>
                     </div>

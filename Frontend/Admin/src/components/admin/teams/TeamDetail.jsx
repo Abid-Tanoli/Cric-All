@@ -216,7 +216,7 @@ export default function TeamDetail() {
             <div className="flex justify-between items-center mb-4">
               <h2 className="text-xl font-bold text-foreground">Squad ({players.length})</h2>
               <div className="flex gap-2">
-                <select
+                <select aria-label="Player to add"
                   value={assignPlayerId}
                   onChange={(e) => setAssignPlayerId(e.target.value)}
                   className="border border-border rounded-xl px-4 py-2 text-sm"

@@ -151,7 +151,7 @@ const ManageMatches = () => {
                     {editMode ? 'Edit Match' : 'Create New Match'}
                 </h2>
                 <form onSubmit={handleSubmit(onSubmit)} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                    <select
+                    <select aria-label="Team 1"
                         {...register('team1', { required: true })}
                         className="border border-border rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-ring"
                     >
@@ -160,7 +160,7 @@ const ManageMatches = () => {
                             <option key={t._id} value={t._id}>{t.name}</option>
                         ))}
                     </select>
-                    <select
+                    <select aria-label="Team 2"
                         {...register('team2', { required: true })}
                         className="border border-border rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-ring"
                     >
@@ -169,7 +169,7 @@ const ManageMatches = () => {
                             <option key={t._id} value={t._id}>{t.name}</option>
                         ))}
                     </select>
-                    <select
+                    <select aria-label="Match type"
                         {...register('matchType', { required: true })}
                         className="border border-border rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-ring"
                     >
@@ -183,18 +183,18 @@ const ManageMatches = () => {
                         placeholder="Venue"
                         className="border border-border rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-ring"
                     />
-                    <input
+                    <input aria-label="Start time"
                         {...register('startTime', { required: true })}
                         type="datetime-local"
                         className="border border-border rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-ring"
                     />
-                    <input
+                    <input aria-label="Overs"
                         {...register('overs')}
                         type="number"
                         placeholder="Overs (optional)"
                         className="border border-border rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-ring"
                     />
-                    <input
+                    <input aria-label="Powerplay overs"
                         {...register('powerplayOvers')}
                         type="number"
                         placeholder="Powerplay Overs"
