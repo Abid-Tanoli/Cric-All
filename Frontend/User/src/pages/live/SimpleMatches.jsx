@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { formatOvers, inningsOfTeam, longTeamName } from "../../utils/matchHelpers";
+import { formatOvers, inningsOfTeam, longTeamName, startedInnings } from "../../utils/matchHelpers";
 import LevelFilter from "../../components/LevelFilter";
 import AgeFilter from "../../components/AgeFilter";
 import LocationFilters from "../../components/LocationFilters";
@@ -56,9 +56,8 @@ function matchLabel(match) {
 }
 
 function TeamLine({ match, team, index, live }) {
-  const found = inningsOfTeam(match, team, index);
   // A match that has not started carries empty innings; show no 0/0 for it.
-  const innings = found && (Number(found.balls) > 0 || Number(found.runs) > 0 || Number(found.wickets) > 0) ? found : null;
+  const innings = startedInnings(inningsOfTeam(match, team, index));
   const overs = innings?.balls ? formatOvers(innings.balls) : innings?.overs ? String(innings.overs) : "";
   return (
     <li className="flex items-baseline justify-between gap-3">

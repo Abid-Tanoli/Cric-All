@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { teamShortName } from "../../utils/teamDisplay";
-import { formatOvers, inningsOfTeam } from "../../utils/matchHelpers";
+import { formatOvers, inningsOfTeam, startedInnings } from "../../utils/matchHelpers";
 import { ORG_TYPES } from "@shared/orgTypes.js";
 import { useCommunityConfig } from "../../community/CommunityConfigContext";
 import { getFeed } from "../../services/communityApi";
@@ -79,7 +79,7 @@ function LiveCard({ match }) {
       </p>
       <ul className="mt-3 space-y-3">
         {(match.teams || []).slice(0, 2).map((team, index) => {
-          const innings = inningsOfTeam(match, team, index);
+          const innings = startedInnings(inningsOfTeam(match, team, index));
           const overs = innings?.balls ? formatOvers(innings.balls) : innings?.overs ? String(innings.overs) : "";
           return (
             <li key={team?._id || index} className="flex items-center gap-3">
