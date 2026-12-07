@@ -62,6 +62,7 @@ export default function WagonZone({ matchId, match, innings = 0 }) {
       <div className="flex items-center justify-between mb-4">
         <h3 className="text-sm font-semibold text-foreground">Shot Zones</h3>
         <select
+          aria-label="Shot zones filter"
           value={filter}
           onChange={e => setFilter(e.target.value)}
           className="bg-muted text-muted-foreground text-sm rounded px-2 py-1 border border-border"

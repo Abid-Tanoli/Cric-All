@@ -25,7 +25,6 @@ export default function RegistrationBranch({ onSelect, selectedKey = "", compact
               type="button"
               onClick={() => onSelect(branch)}
               aria-pressed={selected}
-              aria-label={`${branch.label} / ${branch.labelUr}`}
               className={`flex min-h-[112px] flex-col items-start justify-between gap-2 rounded-2xl border p-4 text-left transition-all sm:min-h-[132px] ${
                 selected
                   ? "border-cric-accent bg-cric-accent/10 text-cric-text shadow-sm"

@@ -90,8 +90,8 @@ describe("CreateOrganization organization types", () => {
 
     // The six large branch cards are the first choice; choosing one opens the
     // organization form with that type preselected.
-    expect(screen.getAllByRole("button", { name: / \/ / })).toHaveLength(6);
-    fireEvent.click(screen.getByRole("button", { name: "Registered club / رجسٹرڈ کلب" }));
+    expect(screen.getAllByRole("button", { pressed: false })).toHaveLength(6);
+    fireEvent.click(screen.getByRole("button", { name: /^Registered club/ }));
 
     // The form keeps all eight switchable type cards.
     expect(screen.getAllByRole("radio")).toHaveLength(8);

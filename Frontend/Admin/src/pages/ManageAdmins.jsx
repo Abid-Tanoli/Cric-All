@@ -160,7 +160,7 @@ export default function ManageAdmins() {
                             onClick={() => handleRemoveAdmin(admin._id, admin.name)}
                             disabled={isSelf || removingId === admin._id}
                             title={isSelf ? "You cannot remove yourself" : "Remove admin"}
-                            className="px-3 py-1.5 bg-destructive/10 text-destructive text-sm font-bold rounded-lg hover:bg-destructive/90 hover:text-white disabled:opacity-40 disabled:cursor-not-allowed transition-all"
+                            className="px-3 py-1.5 bg-destructive/10 text-destructive text-sm font-bold rounded-lg hover:bg-destructive/90 hover:text-destructive-foreground disabled:opacity-40 disabled:cursor-not-allowed transition-all"
                           >
                             {removingId === admin._id ? "..." : "Remove"}
                           </button>

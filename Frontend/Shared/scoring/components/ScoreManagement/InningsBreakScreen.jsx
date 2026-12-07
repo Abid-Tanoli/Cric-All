@@ -114,7 +114,7 @@ export default function InningsBreakScreen({
                             type="button"
                             onClick={onUndo}
                             disabled={reverting}
-                            className="score-touch-btn mt-2 w-full rounded-xl border-2 border-destructive/40 bg-destructive/10 px-4 py-4 text-sm font-black capitalize text-destructive transition-all hover:bg-destructive/90 hover:text-white disabled:cursor-wait disabled:opacity-60"
+                            className="score-touch-btn mt-2 w-full rounded-xl border-2 border-destructive/40 bg-destructive/10 px-4 py-4 text-sm font-black capitalize text-destructive transition-all hover:bg-destructive/90 hover:text-destructive-foreground disabled:cursor-wait disabled:opacity-60"
                         >
                             {reverting ? 'Undoing…' : 'Undo last ball'}
                         </button>

@@ -224,7 +224,7 @@ const RightSidebarControls = React.memo(({
                             {num === 0 ? 'Dot' : num}
                         </button>
                     ))}
-                    <button onClick={() => handleRevert()} disabled={reverting} className={`score-run-btn min-h-[52px] phone-landscape:min-h-12 rounded-xl border transition-all ${reverting ? 'cursor-not-allowed border-input bg-muted text-muted-foreground' : 'border-link/20 bg-primary/10 text-link hover:bg-primary/90 hover:text-white'}`} title="Undo last ball">
+                    <button onClick={() => handleRevert()} disabled={reverting} className={`score-run-btn min-h-[52px] phone-landscape:min-h-12 rounded-xl border transition-all ${reverting ? 'cursor-not-allowed border-input bg-muted text-muted-foreground' : 'border-link/20 bg-primary/10 text-link hover:bg-primary/90 hover:text-primary-foreground'}`} title="Undo last ball">
                         {reverting ? (
                             <svg className="mx-auto animate-spin" width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="3" strokeDasharray="50" strokeLinecap="round" /></svg>
                         ) : (

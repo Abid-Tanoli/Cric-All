@@ -32,7 +32,7 @@ export default function MatchInfoTab({ match }) {
         const playingXI = getPlayingXI(match, team);
         const hasCompleteXI = playingXI.length === 11;
         return (
-          <InfoCard key={idOf(team)} title={`${longTeamName(team)} ${hasCompleteXI ? "Playing XI" : "Squad"}`}>
+          <InfoCard key={idOf(team)} list={false} title={`${longTeamName(team)} ${hasCompleteXI ? "Playing XI" : "Squad"}`}>
             {hasCompleteXI ? (
               <div className="flex flex-wrap gap-x-2 gap-y-1 text-sm sm:text-sm leading-6 sm:leading-7 text-cric-text">
                 {playingXI.map((player, index) => (

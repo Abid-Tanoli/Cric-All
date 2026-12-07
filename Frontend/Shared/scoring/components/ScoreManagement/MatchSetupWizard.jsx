@@ -229,6 +229,7 @@ const MatchSetupWizard = ({
                                     <label className="relative inline-flex items-center cursor-pointer">
                                         <input
                                             type="checkbox"
+                                            aria-label="Powerplay"
                                             checked={ppEnabled}
                                             onChange={(e) => setSetupState(s => ({ ...s, powerplayEnabled: e.target.checked }))}
                                             className="sr-only peer"
@@ -241,6 +242,7 @@ const MatchSetupWizard = ({
                                         <span className="text-sm font-bold text-cric-muted">Powerplay overs:</span>
                                         <input
                                             type="number"
+                                            aria-label="Powerplay overs"
                                             min={1}
                                             max={Math.min(selectedFormat.overs, 10)}
                                             value={ppOvers}
@@ -266,6 +268,7 @@ const MatchSetupWizard = ({
                             <label className="relative inline-flex items-center cursor-pointer">
                                 <input
                                     type="checkbox"
+                                    aria-label="AI commentary for this match"
                                     checked={aiCommentaryOn}
                                     onChange={toggleAiCommentary}
                                     className="sr-only peer"
@@ -285,6 +288,7 @@ const MatchSetupWizard = ({
                             <label className="relative inline-flex items-center cursor-pointer">
                                 <input
                                     type="checkbox"
+                                    aria-label="12th man for this match"
                                     checked={twelfthManOn}
                                     disabled={ruleSaving}
                                     onChange={toggleTwelfthMan}

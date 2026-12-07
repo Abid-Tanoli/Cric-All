@@ -157,7 +157,7 @@ export default function PlayingXI({ matchId, compact = false, className = "" }) 
           <div key={idx} className="rounded-xl bg-muted p-3 border border-border">
             <div className="flex items-center gap-2 mb-2">
               {team.logo && <img src={team.logo} alt="" className="w-5 h-5 rounded-full" />}
-              <h4 className="font-black capitalize text-white text-sm">{team.name}</h4>
+              <h4 className="font-black capitalize text-foreground text-sm">{team.name}</h4>
               {sameId(team.teamId, battingTeamId) && (
                 <span className="ml-auto text-sm text-success font-bold">Batting</span>
               )}
@@ -171,7 +171,7 @@ export default function PlayingXI({ matchId, compact = false, className = "" }) 
                     <li key={i} className="flex items-center justify-between text-muted-foreground text-sm">
                       <span className="truncate">{playerName(p)}</span>
                       <span className="flex gap-1 shrink-0 items-center">
-                        <BattingPositionBadge value={p.battingPosition} className="!bg-white/10 !text-white/70 !ring-white/20" />
+                        <BattingPositionBadge value={p.battingPosition} />
                         {sameId(roles.captain, pid) && <span className="text-sm text-link font-black">C</span>}
                         {sameId(roles.viceCaptain, pid) && <span className="text-sm text-success font-black">VC</span>}
                         {(roles.wicketKeepers || []).some(wk => sameId(wk, pid)) && <span className="text-sm text-warning font-black">WK</span>}
@@ -235,12 +235,12 @@ export default function PlayingXI({ matchId, compact = false, className = "" }) 
       </div>
 
       <div className="overflow-hidden rounded-2xl bg-cric-card shadow-sm ring-1 ring-cric-border">
-        <div className="bg-cric-accent px-5 py-4">
+        <div className="bg-night px-5 py-4">
           <div className="flex items-center gap-3">
             {team.logo && <img src={team.logo} alt="" className="w-10 h-10 rounded-full ring-2 ring-white/20" />}
             <div>
-              <h3 className="text-lg font-black text-cric-on-accent">{team.name}</h3>
-              <p className="text-sm font-bold capitalize text-cric-muted">
+              <h3 className="text-lg font-black text-night-foreground">{team.name}</h3>
+              <p className="text-sm font-bold capitalize text-night-muted">
                 {team.players?.length || 0} players • {sameId(team.teamId, battingTeamId) ? "Currently batting" : match?.status === "completed" ? "Match complete" : "Yet to bat"}
               </p>
             </div>
@@ -249,7 +249,7 @@ export default function PlayingXI({ matchId, compact = false, className = "" }) 
             <button
               onClick={() => setShowStats(false)}
               className={`px-3 py-1 text-sm font-black capitalize rounded-lg transition-all ${
-                !showStats ? "bg-white/20 text-cric-on-accent" : "text-cric-muted hover:text-white"
+                !showStats ? "bg-white/20 text-night-foreground" : "text-night-muted hover:text-night-foreground"
               }`}
             >
               Players
@@ -257,7 +257,7 @@ export default function PlayingXI({ matchId, compact = false, className = "" }) 
             <button
               onClick={() => setShowStats(true)}
               className={`px-3 py-1 text-sm font-black capitalize rounded-lg transition-all ${
-                showStats ? "bg-white/20 text-cric-on-accent" : "text-cric-muted hover:text-white"
+                showStats ? "bg-white/20 text-night-foreground" : "text-night-muted hover:text-night-foreground"
               }`}
             >
               Stats

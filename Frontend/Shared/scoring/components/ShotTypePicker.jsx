@@ -35,7 +35,7 @@ export default React.memo(function ShotTypePicker({ isOpen, onClose, onSelect, c
               Select the shot played
             </p>
           </div>
-          <button onClick={onClose} className="w-10 h-10 rounded-full bg-cric-bg hover:bg-destructive/90 transition-all flex items-center justify-center text-cric-muted hover:text-white">
+          <button onClick={onClose} className="w-10 h-10 rounded-full bg-cric-bg hover:bg-destructive/90 transition-all flex items-center justify-center text-cric-muted hover:text-destructive-foreground">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
               <path d="M18 6L6 18M6 6l12 12" />
             </svg>

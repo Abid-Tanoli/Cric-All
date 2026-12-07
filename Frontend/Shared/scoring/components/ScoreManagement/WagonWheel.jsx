@@ -80,19 +80,19 @@ export default function WagonWheel({ battingData, innings }) {
           <div className="grid grid-cols-2 gap-4">
             <div className="bg-background p-3 rounded">
               <div className="text-sm text-muted-foreground">Total Balls</div>
-              <div className="text-xl font-rajdhani font-bold text-foreground">{totalBalls}</div>
+              <div className="text-xl font-display font-bold text-foreground">{totalBalls}</div>
             </div>
             <div className="bg-background p-3 rounded">
               <div className="text-sm text-muted-foreground">Boundaries</div>
-              <div className="text-xl font-rajdhani font-bold text-link">{boundaries}</div>
+              <div className="text-xl font-display font-bold text-link">{boundaries}</div>
             </div>
             <div className="bg-background p-3 rounded">
               <div className="text-sm text-muted-foreground">Dot Balls</div>
-              <div className="text-xl font-rajdhani font-bold text-foreground">{dotBalls}</div>
+              <div className="text-xl font-display font-bold text-foreground">{dotBalls}</div>
             </div>
             <div className="bg-background p-3 rounded">
               <div className="text-sm text-muted-foreground">Boundary %</div>
-              <div className="text-xl font-rajdhani font-bold text-success">
+              <div className="text-xl font-display font-bold text-success">
                 {((boundaries / totalBalls) * 100).toFixed(1)}%
               </div>
             </div>

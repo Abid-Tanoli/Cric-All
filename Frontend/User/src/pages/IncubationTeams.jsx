@@ -118,7 +118,7 @@ export default function IncubationTeams() {
                             ))}
                           </div>
 
-                          <Link to={`/players?team=${team._id}`} className="block py-2 bg-link/10 group-hover:bg-link group-hover:text-white text-link text-center rounded-lg font-black text-sm capitalize transition-all">
+                          <Link to={`/players?team=${team._id}`} className="block py-2 bg-link/10 group-hover:bg-link group-hover:text-link-foreground text-link text-center rounded-lg font-black text-sm capitalize transition-all">
                             View Squad →
                           </Link>
                         </div>

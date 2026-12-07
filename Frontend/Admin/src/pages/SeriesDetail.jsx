@@ -99,18 +99,16 @@ export default function SeriesDetail() {
   return (
     <>
       <style>{`
-        .font-rajdhani { font-family: var(--font-score); }
-        .font-inter { font-family: 'Inter', sans-serif; }
         .custom-scrollbar::-webkit-scrollbar { height: 4px; }
-        .custom-scrollbar::-webkit-scrollbar-track { background: #0f172a; }
-        .custom-scrollbar::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: var(--muted); }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
       `}</style>
 
-      <div className="min-h-screen bg-background text-foreground font-inter">
+      <div className="min-h-screen bg-background text-foreground font-sans">
         <div className="sticky top-0 z-50 bg-background border-b border-border shadow-md">
           <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
             <div className="flex items-center gap-6">
-              <Link to="/admin/events" className="text-2xl font-bold font-rajdhani text-foreground flex items-center gap-2 hover:opacity-80">
+              <Link to="/admin/events" className="text-2xl font-bold font-display text-foreground flex items-center gap-2 hover:opacity-80">
                 <span className="text-success"><Icon name="bat" /></span> AdminLive
               </Link>
               <div className="hidden md:block text-sm text-muted-foreground font-medium border-l border-border pl-6">
@@ -137,7 +135,7 @@ export default function SeriesDetail() {
 
         <div className="max-w-7xl mx-auto px-4 py-8">
           <div className="bg-card rounded-xl border border-border p-6 mb-8">
-            <h1 className="text-2xl font-bold font-rajdhani text-foreground mb-2">{seriesData.name}</h1>
+            <h1 className="text-2xl font-bold font-display text-foreground mb-2">{seriesData.name}</h1>
             <div className="flex gap-4 text-sm text-muted-foreground">
               <span>{seriesData.matchType}</span>
               <span>•</span>
@@ -267,7 +265,7 @@ export default function SeriesDetail() {
 
           {activeTab === 'stats' && (
             <div className="bg-card p-10 text-center rounded-xl border border-border">
-              <h2 className="text-xl font-bold font-rajdhani text-foreground mb-2">Series Statistics</h2>
+              <h2 className="text-xl font-bold font-display text-foreground mb-2">Series Statistics</h2>
               <p className="text-muted-foreground">Detailed series statistics will appear here.</p>
             </div>
           )}

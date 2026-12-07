@@ -205,10 +205,11 @@ export default function ManagePlayers() {
             </h2>
             <div className="space-y-4">
               <div>
-                <label className="block text-sm font-black capitalize text-cric-muted mb-2">
+                <label htmlFor="players-filter-team" className="block text-sm font-black capitalize text-cric-muted mb-2">
                   Filter by Franchise
                 </label>
                 <select
+                  id="players-filter-team"
                   value={filterTeam}
                   onChange={(e) => {
                     setFilterTeam(e.target.value);
@@ -225,10 +226,11 @@ export default function ManagePlayers() {
                 </select>
               </div>
               <div>
-                <label className="block text-sm font-black capitalize text-cric-muted mb-2">
+                <label htmlFor="players-filter-campus" className="block text-sm font-black capitalize text-cric-muted mb-2">
                   Campus Location
                 </label>
                 <input
+                  id="players-filter-campus"
                   value={filterCampus}
                   onChange={(e) => {
                     setFilterCampus(e.target.value);
@@ -253,6 +255,7 @@ export default function ManagePlayers() {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
               </svg>
               <input
+                aria-label="Search players"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 className="w-full pl-12 pr-6 py-4 bg-cric-card border border-cric-border rounded-2xl outline-none focus:ring-4 focus:ring-cric-accent/10 focus:border-cric-accent font-bold text-cric-text transition-all"
@@ -334,10 +337,11 @@ export default function ManagePlayers() {
 
                   <div className="grid grid-cols-2 gap-3 mb-4">
                     <div className="bg-cric-bg rounded-xl p-3 border border-cric-border">
-                      <p className="text-sm font-black capitalize text-cric-muted">
+                      <label htmlFor={`runs-${p._id}`} className="block text-sm font-black capitalize text-cric-muted">
                         Total Runs
-                      </p>
+                      </label>
                       <input
+                        id={`runs-${p._id}`}
                         type="number"
                         defaultValue={p.stats?.runs || 0}
                         onBlur={(e) =>
@@ -352,10 +356,11 @@ export default function ManagePlayers() {
                       />
                     </div>
                     <div className="bg-cric-bg rounded-xl p-3 border border-cric-border">
-                      <p className="text-sm font-black capitalize text-cric-muted">
+                      <label htmlFor={`wickets-${p._id}`} className="block text-sm font-black capitalize text-cric-muted">
                         Wickets
-                      </p>
+                      </label>
                       <input
+                        id={`wickets-${p._id}`}
                         type="number"
                         defaultValue={p.stats?.wickets || 0}
                         onBlur={(e) =>
@@ -387,7 +392,7 @@ export default function ManagePlayers() {
                     <button
                       onClick={() => handleDelete(p._id)}
                       aria-label="Delete player"
-                      className="px-3 py-2.5 bg-cric-bg hover:bg-destructive/90 hover:text-white text-cric-muted font-bold rounded-xl transition-all border border-cric-border"
+                      className="px-3 py-2.5 bg-cric-bg hover:bg-destructive/90 hover:text-destructive-foreground text-cric-muted font-bold rounded-xl transition-all border border-cric-border"
                     >
                       <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />

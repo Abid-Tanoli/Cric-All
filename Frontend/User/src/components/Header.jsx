@@ -118,9 +118,11 @@ function AccountMenu({ user, onLogout }) {
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" className="gap-2 px-2" aria-label={`Account menu for ${user.name}`}>
-          <span aria-hidden="true" className="flex size-8 items-center justify-center rounded-full bg-secondary font-bold text-secondary-foreground">
-            {initialOf(user.name)}
-          </span>
+          <span
+            aria-hidden="true"
+            data-initial={initialOf(user.name)}
+            className="flex size-8 items-center justify-center rounded-full bg-secondary font-bold text-secondary-foreground before:content-[attr(data-initial)]"
+          />
           {/* The name from 1280px; at 1024 the links leave room for the initial only. */}
           <span className="hidden max-w-[9rem] truncate font-semibold text-foreground xl:block">{user.name}</span>
           <Icon name="chevronDown" className="text-muted-foreground" />

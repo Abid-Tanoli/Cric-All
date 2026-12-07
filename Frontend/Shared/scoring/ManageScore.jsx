@@ -233,7 +233,7 @@ export default function ManageScore({ matchId, tabId }) {
                             <div className="absolute top-0 left-0 w-2 h-full bg-link"></div>
                             {adapters.allowDeleteMatch && <button
                                 onClick={(e) => handleDeleteMatch(m._id, e)}
-                                className="absolute top-4 right-4 w-10 h-10 rounded-full bg-destructive/10 text-destructive hover:bg-destructive/90 hover:text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all"
+                                className="absolute top-4 right-4 w-10 h-10 rounded-full bg-destructive/10 text-destructive hover:bg-destructive/90 hover:text-destructive-foreground flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all"
                                 title="Delete match"
                             >
                                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3"><path d="M18 6L6 18M6 6l12 12" /></svg>
@@ -650,11 +650,11 @@ export default function ManageScore({ matchId, tabId }) {
                                         Match list
                                     </button>
                                     {curInn?.target > 0 && (
-                                        <button type="button" onClick={handleStartNext} className="score-touch-btn rounded-xl border border-success/30 bg-success/5 px-3 py-3 text-sm font-black capitalize text-success hover:bg-success/90 hover:text-white">
+                                        <button type="button" onClick={handleStartNext} className="score-touch-btn rounded-xl border border-success/30 bg-success/5 px-3 py-3 text-sm font-black capitalize text-success hover:bg-success/90 hover:text-success-foreground">
                                             Start next innings
                                         </button>
                                     )}
-                                    <button type="button" onClick={handleEndInnings} className="score-touch-btn rounded-xl border border-destructive/30 bg-destructive/10 px-3 py-3 text-sm font-black capitalize text-destructive hover:bg-destructive/90 hover:text-white">
+                                    <button type="button" onClick={handleEndInnings} className="score-touch-btn rounded-xl border border-destructive/30 bg-destructive/10 px-3 py-3 text-sm font-black capitalize text-destructive hover:bg-destructive/90 hover:text-destructive-foreground">
                                         End innings
                                     </button>
                                     {/* B19: reset wipes the match, so it is not a scorer's button.
@@ -949,7 +949,7 @@ export default function ManageScore({ matchId, tabId }) {
                                             showSelectionModal === 'nonStriker' ? 'SELECT NEW NON-STRIKER' :
                                                 showSelectionModal === 'bowler' ? 'CHANGE BOWLER' : 'SELECTION'}
                                 </h3>
-                                <button onClick={() => setShowSelectionModal('')} className="score-touch-btn w-11 h-11 sm:w-12 sm:h-12 shrink-0 rounded-full bg-black/5 dark:bg-white/5 flex items-center justify-center hover:bg-destructive/90 transition-all text-cric-text hover:text-white">
+                                <button onClick={() => setShowSelectionModal('')} className="score-touch-btn w-11 h-11 sm:w-12 sm:h-12 shrink-0 rounded-full bg-black/5 dark:bg-white/5 flex items-center justify-center hover:bg-destructive/90 transition-all text-cric-text hover:text-destructive-foreground">
                                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3"><path d="M18 6L6 18M6 6l12 12" /></svg>
                                 </button>
                             </div>

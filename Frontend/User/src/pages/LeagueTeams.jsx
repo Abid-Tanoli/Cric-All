@@ -94,7 +94,7 @@ export default function LeagueTeams() {
                     </div>
                   </div>
 
-                  <div className="mt-4 py-3 bg-cric-bg group-hover:bg-success/90 group-hover:text-white text-cric-text text-center rounded-xl font-black text-sm capitalize transition-all">
+                  <div className="mt-4 py-3 bg-cric-bg group-hover:bg-success/90 group-hover:text-success-foreground text-cric-text text-center rounded-xl font-black text-sm capitalize transition-all">
                     View League Details →
                   </div>
                 </div>

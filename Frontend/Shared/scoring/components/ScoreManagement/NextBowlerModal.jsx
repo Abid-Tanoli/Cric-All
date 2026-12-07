@@ -130,7 +130,7 @@ export default function NextBowlerModal({
           <button
             type="button"
             onClick={onClose}
-            className="score-touch-btn flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-black/5 text-cric-text hover:bg-destructive/90 hover:text-white dark:bg-white/5"
+            className="score-touch-btn flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-black/5 text-cric-text hover:bg-destructive/90 hover:text-destructive-foreground dark:bg-white/5"
             aria-label="Close bowler selection"
           >
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3"><path d="M18 6L6 18M6 6l12 12" /></svg>

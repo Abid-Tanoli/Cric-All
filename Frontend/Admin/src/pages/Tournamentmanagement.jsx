@@ -477,6 +477,7 @@ export default function TournamentManagement() {
                 <h4 className="font-bold text-foreground mb-3">Auto-generate fixtures</h4>
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-3 mb-3">
                     <select
+                        aria-label="Fixture format"
                         className={inputCls}
                         value={fixtureOpts.format}
                         onChange={(e) => setFixtureOpts({ ...fixtureOpts, format: e.target.value })}
@@ -487,6 +488,7 @@ export default function TournamentManagement() {
                     </select>
                     <input
                         type="datetime-local"
+                        aria-label="First fixture starts"
                         className={inputCls}
                         value={fixtureOpts.startAt}
                         onChange={(e) => setFixtureOpts({ ...fixtureOpts, startAt: e.target.value })}
@@ -558,11 +560,11 @@ export default function TournamentManagement() {
             ) : (
                 <div className="space-y-4">
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                        <select className={inputCls} value={filters.status} onChange={(e) => setFilters({ ...filters, status: e.target.value })}>
+                        <select aria-label="Filter fixtures by status" className={inputCls} value={filters.status} onChange={(e) => setFilters({ ...filters, status: e.target.value })}>
                             <option value="">All statuses</option>
                             {statusOptions.map((s) => <option key={s} value={s}>{s}</option>)}
                         </select>
-                        <select className={inputCls} value={filters.team} onChange={(e) => setFilters({ ...filters, team: e.target.value })}>
+                        <select aria-label="Filter fixtures by team" className={inputCls} value={filters.team} onChange={(e) => setFilters({ ...filters, team: e.target.value })}>
                             <option value="">All teams</option>
                             {tournamentTeams.map((t) => <option key={t._id} value={t._id}>{teamName(t)}</option>)}
                         </select>
@@ -928,14 +930,14 @@ export default function TournamentManagement() {
                 <form onSubmit={submitForm} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
                     <input className={inputCls} placeholder="Tournament Name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required />
                     <input className={inputCls} placeholder="Short Name" value={form.shortName} onChange={(e) => setForm({ ...form, shortName: e.target.value })} />
-                    <select className={inputCls} value={form.type} onChange={(e) => setForm({ ...form, type: e.target.value })}>
+                    <select aria-label="Tournament type" className={inputCls} value={form.type} onChange={(e) => setForm({ ...form, type: e.target.value })}>
                         {TYPES.map((t) => <option key={t} value={t}>{t}</option>)}
                     </select>
-                    <select className={inputCls} value={form.format} onChange={(e) => setForm({ ...form, format: e.target.value })}>
+                    <select aria-label="Tournament format" className={inputCls} value={form.format} onChange={(e) => setForm({ ...form, format: e.target.value })}>
                         {FORMATS.map((f) => <option key={f} value={f}>{f}</option>)}
                     </select>
-                    <input type="date" className={inputCls} value={form.startDate} onChange={(e) => setForm({ ...form, startDate: e.target.value })} required />
-                    <input type="date" className={inputCls} value={form.endDate} onChange={(e) => setForm({ ...form, endDate: e.target.value })} required />
+                    <input type="date" aria-label="Start date" title="Start date" className={inputCls} value={form.startDate} onChange={(e) => setForm({ ...form, startDate: e.target.value })} required />
+                    <input type="date" aria-label="End date" title="End date" className={inputCls} value={form.endDate} onChange={(e) => setForm({ ...form, endDate: e.target.value })} required />
                     <input className={inputCls} placeholder="Venue" value={form.venue} onChange={(e) => setForm({ ...form, venue: e.target.value })} />
                     <label className="flex items-center gap-2 text-sm font-bold text-muted-foreground">
                         <input

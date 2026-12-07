@@ -46,7 +46,7 @@ export default function PartnershipBuilder({ batting, ballByBall }) {
         <div>
           <div className="flex justify-between items-center mb-4">
             <span className="text-sm text-muted-foreground">Total Partnerships</span>
-            <span className="font-rajdhani font-bold text-foreground text-lg">{partnerships.length}</span>
+            <span className="font-display font-bold text-foreground text-lg">{partnerships.length}</span>
           </div>
 
           <div className="space-y-2 max-h-64 overflow-y-auto custom-scrollbar">
@@ -67,7 +67,7 @@ export default function PartnershipBuilder({ batting, ballByBall }) {
                     <span className="text-sm font-bold text-foreground">
                       {p.batsmen.map(b => b?.name || 'Player').slice(0, 2).join(' & ')}
                     </span>
-                    <span className="font-rajdhani font-bold text-lg text-foreground">{p.runs} runs</span>
+                    <span className="font-display font-bold text-lg text-foreground">{p.runs} runs</span>
                   </div>
                   <div className="flex justify-between items-center mt-1 text-sm text-muted-foreground">
                     <span>{p.balls} balls</span>
@@ -101,13 +101,13 @@ export default function PartnershipBuilder({ batting, ballByBall }) {
           <div className="grid grid-cols-2 gap-3">
             <div className="bg-background p-3 rounded">
               <div className="text-sm text-muted-foreground">Biggest</div>
-              <div className="font-rajdhani font-bold text-success text-lg">
+              <div className="font-display font-bold text-success text-lg">
                 {partnerships[0]?.runs || 0} runs
               </div>
             </div>
             <div className="bg-background p-3 rounded">
               <div className="text-sm text-muted-foreground">Total Runs</div>
-              <div className="font-rajdhani font-bold text-foreground text-lg">{totalRuns}</div>
+              <div className="font-display font-bold text-foreground text-lg">{totalRuns}</div>
             </div>
           </div>
         </div>

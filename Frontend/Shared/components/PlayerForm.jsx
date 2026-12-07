@@ -92,21 +92,27 @@ const bowlingStyles = [
 const categories = ["School", "College", "University", "Organization", "Business", "Industry", "Club", "International", "Other"];
 const ageGroups = ["U-10", "U-13", "U-15", "U-17", "U-19", "Open"];
 
+// FormField gives its control an id so the label is linked (screen readers read it, a tap focuses it).
+const FieldIdContext = React.createContext(undefined);
+
 function FormField({ label, children }) {
+  const id = React.useId();
   return (
     <div>
-      <label className="block text-sm font-black capitalize text-cric-muted mb-2">
+      <label htmlFor={id} className="block text-sm font-black capitalize text-cric-muted mb-2">
         {label}
       </label>
-      {children}
+      <FieldIdContext.Provider value={id}>{children}</FieldIdContext.Provider>
     </div>
   );
 }
 
 function Select({ register, name, children, error, ...props }) {
+  const id = React.useContext(FieldIdContext);
   return (
     <>
       <select
+        id={id}
         {...register(name)}
         className="w-full p-3 bg-cric-bg border border-cric-border rounded-xl focus:ring-2 focus:ring-cric-accent outline-none font-bold text-cric-text transition-all"
         {...props}
@@ -119,9 +125,11 @@ function Select({ register, name, children, error, ...props }) {
 }
 
 function Input({ register, name, type = "text", placeholder, error, ...props }) {
+  const id = React.useContext(FieldIdContext);
   return (
     <>
       <input
+        id={id}
         {...register(name)}
         type={type}
         className="w-full p-3 bg-cric-bg border border-cric-border rounded-xl focus:ring-2 focus:ring-cric-accent outline-none font-bold text-cric-text transition-all"
@@ -416,6 +424,7 @@ export default function PlayerForm({
               <div key={key} className="flex items-center justify-between gap-2">
                 <span className="text-sm font-bold text-cric-muted">{label}</span>
                 <select
+                  aria-label={`${label} visibility`}
                   value={privacy[key]}
                   onChange={(e) => setPrivacy({ ...privacy, [key]: e.target.value })}
                   className="p-2 bg-cric-card border border-cric-border rounded-lg text-sm font-bold text-cric-text"
@@ -433,11 +442,11 @@ export default function PlayerForm({
         <label className="block text-sm font-black capitalize text-cric-text mb-1">
           Categorization
         </label>
-        <select {...register("category")} className="w-full p-2 bg-cric-card border border-cric-border rounded-lg text-sm font-bold text-cric-text">
+        <select aria-label="Category" {...register("category")} className="w-full p-2 bg-cric-card border border-cric-border rounded-lg text-sm font-bold text-cric-text">
           {categories.map(c => <option key={c} value={c}>{c}</option>)}
         </select>
         <Input register={register} name="subCategory" placeholder="Sub-Category (e.g. CS, Eng)" />
-        <select {...register("ageGroup")} className="w-full p-2 bg-cric-card border border-cric-border rounded-lg text-sm font-bold text-cric-text">
+        <select aria-label="Age group" {...register("ageGroup")} className="w-full p-2 bg-cric-card border border-cric-border rounded-lg text-sm font-bold text-cric-text">
           {ageGroups.map(a => <option key={a} value={a}>{a}</option>)}
         </select>
         <Input register={register} name="organization" placeholder="Institution Name" />

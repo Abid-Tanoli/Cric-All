@@ -25,16 +25,16 @@ export default function PlayingXITab({ match, players, squads }) {
 
   return (
     <section className="space-y-3 sm:space-y-4">
-      <div className="rounded-xl bg-cric-accent p-4 sm:p-5 text-cric-on-accent shadow-sm">
+      <div className="rounded-xl bg-night p-4 sm:p-5 text-night-foreground shadow-sm">
         <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3">
           <div>
-            <p className="text-sm sm:text-sm font-black capitalize text-white/70">
+            <p className="text-sm sm:text-sm font-black capitalize text-night-muted">
               {hasAnnouncedXI ? "Playing XI" : "Squad"}
             </p>
             <h2 className="mt-1 text-xl sm:text-2xl font-black">
               {hasAnnouncedXI ? "Playing XI" : "Squad"}
             </h2>
-            <p className="mt-1 text-sm sm:text-sm text-white/70">
+            <p className="mt-1 text-sm sm:text-sm text-night-muted">
               {hasAnnouncedXI ? getTossLine(match) : "Playing XI not announced"}
             </p>
           </div>

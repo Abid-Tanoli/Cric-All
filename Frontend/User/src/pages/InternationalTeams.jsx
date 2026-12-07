@@ -84,7 +84,7 @@ export default function InternationalTeams() {
                     <span className="font-bold">{team.players?.length || 0}</span>
                   </div>
 
-                  <Link to={`/players?team=${team._id}`} className="block mt-4 py-3 bg-cric-bg group-hover:bg-link/90 group-hover:text-white text-cric-text text-center rounded-xl font-black text-sm capitalize transition-all">
+                  <Link to={`/players?team=${team._id}`} className="block mt-4 py-3 bg-cric-bg group-hover:bg-link/90 group-hover:text-link-foreground text-cric-text text-center rounded-xl font-black text-sm capitalize transition-all">
                     View Squad →
                   </Link>
                 </div>

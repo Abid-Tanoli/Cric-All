@@ -19,7 +19,7 @@ import {
   TeamMatchRow,
   formatDecimal,
 } from '../components/TeamOverviewCards';
-import { Badge, Button, Card, Tabs, TabsList, TabsTrigger, cn } from '@shared/ui/shadcn';
+import { Badge, Button, Card, Tabs, TabsContent, TabsList, TabsTrigger, cn } from '@shared/ui/shadcn';
 import { Icon, hasIcon } from "@shared/ui/icons";
 
 // Small capitalize heading at the top of each card.
@@ -318,9 +318,9 @@ export default function TeamProfile() {
         </div>
       )}
 
-      {/* Tabs */}
+      {/* Tabs: one root holds the tab row and the panel, so each trigger points at a real panel */}
+      <Tabs value={activeTab} onValueChange={setActiveTab} className="gap-0">
       <div className="page-container mt-6">
-        <Tabs value={activeTab} onValueChange={setActiveTab}>
           <TabsList aria-label="Team sections" className="gap-1 rounded-none border-b border-ui-divider bg-transparent p-0">
             {tabs.map(tab => (
               <TabsTrigger
@@ -333,10 +333,9 @@ export default function TeamProfile() {
               </TabsTrigger>
             ))}
           </TabsList>
-        </Tabs>
       </div>
 
-      <div className="page-container py-6 space-y-6">
+      <TabsContent value={activeTab} className="page-container py-6 space-y-6">
 
         {/* ──── About Tab ──── */}
         {activeTab === 'about' && (
@@ -818,7 +817,8 @@ export default function TeamProfile() {
             <PostsTab kind="team" subjectId={id} subjectName={team.name} />
           </Card>
         )}
-      </div>
+      </TabsContent>
+      </Tabs>
     </div>
   );
 }
