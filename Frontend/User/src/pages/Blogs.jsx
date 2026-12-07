@@ -6,11 +6,11 @@ import { featureFlags } from "../config/features";
 export default function Blogs() {
   return (
     <div className="min-h-screen bg-cric-bg text-cric-text">
-      <div className="bg-cric-accent px-4 pb-16 pt-32 text-center">
-        <h1 className="text-5xl font-black capitalize italic tracking-tighter text-cric-on-accent sm:text-6xl">
+      <div className="bg-night px-4 pb-16 pt-32 text-center">
+        <h1 className="text-5xl font-black capitalize italic tracking-tighter text-night-foreground sm:text-6xl">
           CricAll Blogs
         </h1>
-        <p className="mx-auto mt-4 max-w-2xl text-sm font-bold text-blue-100 sm:text-base">
+        <p className="mx-auto mt-4 max-w-2xl text-sm font-bold text-night-muted sm:text-base">
           Stories, match reports and updates from local cricket.
         </p>
       </div>

@@ -230,7 +230,7 @@ export default function ManageScore({ matchId, tabId }) {
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                     {matches.map(m => (
                         <div key={m._id} onClick={() => navigate(buildScorePath(m._id))} className="bg-cric-card p-8 rounded-3xl shadow-sm border border-cric-border hover:border-cric-accent cursor-pointer transition-all relative group overflow-hidden">
-                            <div className="absolute top-0 left-0 w-2 h-full bg-cric-blue"></div>
+                            <div className="absolute top-0 left-0 w-2 h-full bg-link"></div>
                             {adapters.allowDeleteMatch && <button
                                 onClick={(e) => handleDeleteMatch(m._id, e)}
                                 className="absolute top-4 right-4 w-10 h-10 rounded-full bg-destructive/10 text-destructive hover:bg-destructive/90 hover:text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all"
@@ -239,10 +239,10 @@ export default function ManageScore({ matchId, tabId }) {
                                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3"><path d="M18 6L6 18M6 6l12 12" /></svg>
                             </button>}
                             <div className="text-sm font-black text-cric-muted capitalize mb-2">{m.format} • {m.venue}</div>
-                            <h2 className="text-xl font-black text-cric-text leading-tight mb-4 capitalize">{m.teams[0]?.name} <br /><span className="text-cric-blue">VS</span><br /> {m.teams[1]?.name}</h2>
+                            <h2 className="text-xl font-black text-cric-text leading-tight mb-4 capitalize">{m.teams[0]?.name} <br /><span className="text-link">VS</span><br /> {m.teams[1]?.name}</h2>
                             <div className="flex items-center justify-between mt-4">
                                 <span className={`text-sm font-black px-3 py-1 rounded-full capitalize ${m.status === 'live' ? 'bg-destructive/20 text-destructive' : 'bg-cric-muted/20 text-cric-muted'}`}>{m.status}</span>
-                                <div className="text-cric-blue group-hover:translate-x-1 transition-transform">
+                                <div className="text-link group-hover:translate-x-1 transition-transform">
                                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3"><path d="M5 12h14M12 5l7 7-7 7" /></svg>
                                 </div>
                             </div>
@@ -779,7 +779,7 @@ export default function ManageScore({ matchId, tabId }) {
                                                 return (
                                                     <div key={b._id || `${overKey}-${bi}`} className={`w-9 h-9 rounded-lg flex items-center justify-center text-sm font-black shrink-0 shadow-sm ${
                                                         isW ? 'bg-destructive text-destructive-foreground' :
-                                                        is6 ? 'bg-purple-600 text-white' :
+                                                        is6 ? 'bg-ball-six text-ball-six-foreground' :
                                                         is4 ? 'bg-link text-link-foreground' :
                                                         (b.isWide || b.isNoBall) ? 'bg-primary text-primary-foreground' :
                                                         'bg-black/10 dark:bg-white/10 text-cric-text'
@@ -831,7 +831,7 @@ export default function ManageScore({ matchId, tabId }) {
                                                         <span className={`text-sm font-black px-2 py-0.5 rounded-full capitalize ${
                                                             inn.status === 'live' ? 'bg-destructive/20 text-destructive' :
                                                             inn.status === 'completed' ? 'bg-success/20 text-success' :
-                                                            'bg-slate-500/20 text-muted-foreground'
+                                                            'bg-muted text-muted-foreground'
                                                         }`}>{inn.status || 'upcoming'}</span>
                                                     </td>
                                                 </tr>

@@ -56,7 +56,7 @@ export default function SummaryTab({ match, allPlayers }) {
               {momName && (
                 <div className="flex items-center gap-2 mt-2 bg-white/15 rounded-lg px-3 py-1.5 inline-flex">
                   <span className="text-lg">Trophy</span>
-                  <span className="text-sm font-bold">Player of the Match: <span className="underline decoration-yellow-300 decoration-2">{momName}</span></span>
+                  <span className="text-sm font-bold">Player of the Match: <span className="underline decoration-primary decoration-2">{momName}</span></span>
                 </div>
               )}
             </div>
@@ -262,13 +262,13 @@ export default function SummaryTab({ match, allPlayers }) {
                 const bowlerName = typeof ball.bowler === "object" ? ball.bowler.name || ball.bowler.fullName : (ball.bowler ? playerName(ball.bowler, allPlayers) : null);
                 return (
                   <div key={i} className="flex items-center gap-2 sm:gap-3 px-3 sm:px-4 py-2 sm:py-2.5 hover:bg-cric-accent/5">
-                    <span className={`text-base sm:text-lg shrink-0 ${ball.runs === 6 ? 'text-purple-600' : ball.runs === 4 ? 'text-link' : 'text-destructive'}`}>
+                    <span className={`text-base sm:text-lg shrink-0 ${ball.runs === 6 ? 'text-ball-six-text' : ball.runs === 4 ? 'text-link' : 'text-destructive'}`}>
                       {ball.runs === 6 ? '6' : ball.runs === 4 ? '4' : 'W'}
                     </span>
                     <div className="flex-1 min-w-0">
                       <p className="text-sm sm:text-sm font-bold text-cric-text truncate">
-                        {ball.runs === 6 && <span className="text-purple-600">SIX! </span>}
-                        {ball.runs === 4 && <span className="text-link">FOUR! </span>}
+                        {ball.runs === 6 && <span className="text-ball-six-text">Six! </span>}
+                        {ball.runs === 4 && <span className="text-link">Four! </span>}
                         {batterName}
                       </p>
                       <p className="text-sm sm:text-sm text-cric-muted">
@@ -279,7 +279,7 @@ export default function SummaryTab({ match, allPlayers }) {
                     </div>
                     {ball.runs > 0 && (
                       <div className={`shrink-0 w-6 h-6 sm:w-8 sm:h-8 rounded-full flex items-center justify-center font-black text-sm sm:text-sm ${
-                        ball.runs === 6 ? 'bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300' : ball.runs === 4 ? 'bg-link/10 text-link' : 'bg-cric-bg text-cric-muted'
+                        ball.runs === 6 ? 'bg-ball-six/20 text-foreground' : ball.runs === 4 ? 'bg-link/10 text-link' : 'bg-cric-bg text-cric-muted'
                       }`}>
                         {ball.runs}
                       </div>

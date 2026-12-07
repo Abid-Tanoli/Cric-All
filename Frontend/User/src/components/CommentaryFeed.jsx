@@ -63,7 +63,7 @@ const CommentaryFeed = ({ match, live = true }) => {
   const getBallIndicatorColor = (ball) => {
     if (ball.wicketCancelled) return 'bg-primary text-primary-foreground ring-2 ring-destructive';
     if (ball.isWicket) return 'bg-destructive text-destructive-foreground';
-    if (ball.runs === 6) return 'bg-purple-600 text-white';
+    if (ball.runs === 6) return 'bg-ball-six text-ball-six-foreground';
     if (ball.runs === 4) return 'bg-success text-success-foreground';
     if (ball.isWide || ball.isNoBall) return 'bg-primary text-primary-foreground';
     if (ball.runs === 0) return 'bg-border text-muted-foreground';
@@ -159,7 +159,7 @@ const CommentaryFeed = ({ match, live = true }) => {
       {/* Commentary List */}
       <div ref={scrollRef} className="max-h-[600px] overflow-y-auto">
         {reversedOvers.map((over, overIdx) => (
-          <div key={over.overNumber} className="border-b dark:border-slate-700 last:border-b-0">
+          <div key={over.overNumber} className="border-b last:border-b-0">
             {/* Over Header */}
             <div className="bg-cric-bg px-4 py-3 sticky top-0 z-10">
               <div className="flex items-center justify-between">
@@ -180,22 +180,22 @@ const CommentaryFeed = ({ match, live = true }) => {
             </div>
 
             {/* Balls in Over */}
-            <div className="divide-y dark:divide-slate-700">
+            <div className="divide-y">
               {[...over.balls].reverse().map((ball, ballIdx) => {
                 const bowlerName = ball.bowlerName || ball.bowler?.name || over.balls[0]?.bowler?.name || 'Bowler';
                 const batsmanName = ball.batsmanName || ball.batsmanOnStrike?.name || 'Batsman';
                 const summaryLine = `${over.overNumber}.${ball.displayBall || ball.ballNumber || ball.ballIndex + 1} ${bowlerName} to ${batsmanName}, ${getRunText(ball)}`;
                 const dataPoints = getBallDataPoints(ball);
                 const tagColors = {
-                  "line-length": "bg-link/40 text-blue-300 border-link/30",
-                  movement: "bg-success/40 text-emerald-300 border-success/30",
-                  shot: "bg-warning/40 text-amber-300 border-warning/30",
-                  direction: "bg-violet-900/40 text-violet-300 border-violet-500/30",
+                  "line-length": "bg-link/10 text-link border-link/30",
+                  movement: "bg-success/5 text-success border-success/30",
+                  shot: "bg-warning-soft text-warning-soft-foreground border-warning/30",
+                  direction: "bg-link/10 text-link border-link/30",
                 };
                 return (
                   <div
                     key={ballIdx}
-                    className="px-4 py-3 hover:bg-cric-bg dark:hover:bg-slate-750 transition-colors"
+                    className="px-4 py-3 hover:bg-cric-bg transition-colors"
                   >
                     <div className="flex items-start gap-3">
                       {/* Ball Indicator */}
@@ -217,14 +217,14 @@ const CommentaryFeed = ({ match, live = true }) => {
                             <span className="inline-flex items-center px-2 py-0.5 rounded text-sm font-black bg-destructive/20 text-destructive">Wicket cancelled</span>
                           )}
                           {ball.freeHitNext && (
-                            <span className="inline-flex items-center px-2 py-0.5 rounded text-sm font-black bg-purple-500/20 text-purple-600 dark:text-purple-400">Free Hit next</span>
+                            <span className="inline-flex items-center px-2 py-0.5 rounded text-sm font-black bg-link/10 text-link">Free Hit next</span>
                           )}
                         </div>
                         {(ball.vividCommentary || ball.commentary) && (
                           <p className="text-sm text-cric-muted mt-1 leading-relaxed">
                             {ball.vividCommentary || ball.commentary}
                             {ball.isAi && (
-                              <span className="ml-2 inline-flex items-center px-1.5 py-0.5 rounded text-sm font-black bg-muted text-purple-600 dark:text-purple-400 capitalize border border-purple-500/30">
+                              <span className="ml-2 inline-flex items-center px-1.5 py-0.5 rounded text-sm font-black bg-muted text-link capitalize border border-link/30">
                                 AI
                               </span>
                             )}

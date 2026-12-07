@@ -29,13 +29,13 @@ export default function TournamentChampionHero({ tournament, overview = {} }) {
       ) : (
         <div
           aria-label={`${winner.name} logo`}
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 border-warning/60 bg-warning/20 text-sm font-black text-amber-200"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 border-warning/60 bg-warning/20 text-sm font-black text-night-foreground"
         >
           {teamInitials(winner.name)}
         </div>
       )}
       <div className="min-w-0 flex-1">
-        <p className="text-sm font-black text-amber-300">Champions</p>
+        <p className="text-sm font-black text-night-muted">Champions</p>
         {winnerId ? (
           <Link
             to={`/teams/${winnerId}`}

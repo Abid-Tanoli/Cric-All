@@ -69,6 +69,7 @@
   --ball-four-foreground: #ffffff;
   --ball-six: #ffc20e;
   --ball-six-foreground: #14213d;
+  --ball-six-text: #9a5b00;          /* a six written as text (counts, labels): Tape Yellow is a fill only */
   --ball-wicket: #c8102e;
   --ball-wicket-foreground: #ffffff;
   --ball-extra: #fff4cc;
@@ -150,6 +151,7 @@
   --ball-four-foreground: #14213d;
   --ball-six: #ffc20e;
   --ball-six-foreground: #14213d;
+  --ball-six-text: #ffc94d;
   --ball-wicket: #ff8193;
   --ball-wicket-foreground: #14213d;
   --ball-extra: #3a2e05;
@@ -231,6 +233,7 @@
   --color-ball-four-foreground: var(--ball-four-foreground);
   --color-ball-six: var(--ball-six);
   --color-ball-six-foreground: var(--ball-six-foreground);
+  --color-ball-six-text: var(--ball-six-text);
   --color-ball-wicket: var(--ball-wicket);
   --color-ball-wicket-foreground: var(--ball-wicket-foreground);
   --color-ball-extra: var(--ball-extra);

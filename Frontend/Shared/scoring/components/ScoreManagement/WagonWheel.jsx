@@ -42,9 +42,9 @@ export default function WagonWheel({ battingData, innings }) {
       <div className="flex flex-col lg:flex-row items-center gap-8">
         <div className="relative w-64 h-64">
           <svg viewBox="0 0 200 200" className="w-full h-full">
-            <circle cx="100" cy="100" r="95" fill="none" stroke="#334155" strokeWidth="1" />
-            <circle cx="100" cy="100" r="60" fill="none" stroke="#334155" strokeWidth="1" />
-            <circle cx="100" cy="100" r="30" fill="#1e293b" stroke="#334155" strokeWidth="1" />
+            <circle cx="100" cy="100" r="95" fill="none" stroke="var(--border)" strokeWidth="1" />
+            <circle cx="100" cy="100" r="60" fill="none" stroke="var(--border)" strokeWidth="1" />
+            <circle cx="100" cy="100" r="30" fill="var(--muted)" stroke="var(--border)" strokeWidth="1" />
 
             {[0, 45, 90, 135, 180, 225, 270, 315].map((angle, i) => {
               const rad = (angle - 90) * (Math.PI / 180);
@@ -52,7 +52,7 @@ export default function WagonWheel({ battingData, innings }) {
               const y1 = 100 + 30 * Math.sin(rad);
               const x2 = 100 + 95 * Math.cos(rad);
               const y2 = 100 + 95 * Math.sin(rad);
-              return <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke="#334155" strokeWidth="1" />;
+              return <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke="var(--border)" strokeWidth="1" />;
             })}
 
             {balls.map((ball, i) => {
@@ -66,13 +66,13 @@ export default function WagonWheel({ battingData, innings }) {
                   cx={x}
                   cy={y}
                   r={ball.isBoundary ? 4 : 2}
-                  fill={ball.runs === 6 ? '#f59e0b' : ball.runs === 4 ? '#3b82f6' : '#94a3b8'}
+                  fill={ball.runs === 6 ? 'var(--ball-six)' : ball.runs === 4 ? 'var(--ball-four)' : 'var(--muted-foreground)'}
                   opacity={0.8}
                 />
               );
             })}
 
-            <text x="100" y="105" textAnchor="middle" fill="#fff" fontSize="11" fontWeight="bold">Batsman</text>
+            <text x="100" y="105" textAnchor="middle" fill="var(--foreground)" fontSize="14" fontWeight="bold">Batter</text>
           </svg>
         </div>
 
@@ -101,7 +101,7 @@ export default function WagonWheel({ battingData, innings }) {
           <div className="flex gap-2 text-sm">
             <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-primary"></span> 6s</span>
             <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-link"></span> 4s</span>
-            <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-slate-400"></span> Other</span>
+            <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-muted-foreground"></span> Other</span>
           </div>
         </div>
       </div>

@@ -49,10 +49,10 @@ export default React.memo(function ShotTypePicker({ isOpen, onClose, onSelect, c
               onClick={() => setActiveTab(catId)}
               className={`px-4 py-3 text-sm font-black capitalize rounded-t-xl transition-all whitespace-nowrap ${
                 activeTab === catId
-                  ? "text-white shadow-lg"
+                  ? "bg-night text-night-foreground shadow-sm"
                   : "text-cric-muted hover:text-cric-text bg-black/5 dark:bg-white/5"
               }`}
-              style={activeTab === catId ? { background: category.color } : undefined}
+              
             >
               {category.label} ({SHOTS.filter(shot => shot.category === catId).length})
             </button>

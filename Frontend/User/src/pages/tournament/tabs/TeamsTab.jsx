@@ -16,7 +16,7 @@ function SquadCard({ squad }) {
           {team.logo && <img src={team.logo} alt="" className="w-10 h-10 rounded-lg object-cover" />}
           <div>
             <h3 className="text-lg font-black capitalize">{team.name || squad.name || "Team"}</h3>
-            <p className="text-sm text-blue-200 font-bold">{players.length} Players</p>
+            <p className="text-sm text-night-muted font-bold">{players.length} Players</p>
           </div>
         </div>
       </div>
@@ -134,7 +134,7 @@ export default function TeamsTab({ teams = [], squads = [], stats = {} }) {
 
       <div>
         <h2 className="text-xl font-black text-cric-text capitalize tracking-tight flex items-center gap-2 mb-4">
-          <span className="w-2 h-6 bg-purple-600 rounded-full" />
+          <span className="w-2 h-6 bg-link rounded-full" />
           Team Squads
         </h2>
         {squads.length === 0 ? (

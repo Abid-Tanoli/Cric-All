@@ -117,8 +117,8 @@ export default function International() {
     const topMatch = groupedMatches.live[0] || groupedMatches.upcoming[0] || groupedMatches.results[0];
     return (
       <section className="mb-8 overflow-hidden rounded-2xl border border-cric-border bg-cric-card shadow-sm">
-        <div className="bg-cric-accent px-5 py-4 text-cric-on-accent">
-          <p className="text-sm font-black capitalize text-blue-200">{providerLabel}</p>
+        <div className="bg-night px-5 py-4 text-night-foreground">
+          <p className="text-sm font-black capitalize text-night-muted">{providerLabel}</p>
           <h2 className="mt-1 text-2xl font-black tracking-tight">Real cricket data</h2>
         </div>
         <div className="grid gap-0 lg:grid-cols-[1fr_1.2fr]">
@@ -139,7 +139,7 @@ export default function International() {
           </div>
           <div className="p-5">
             {topMatch ? (
-              <Link to={`/international/match/${getMatchId(topMatch)}`} className="block rounded-xl border border-cric-border p-4 transition hover:border-link/30 hover:bg-cric-bg dark:hover:bg-slate-700">
+              <Link to={`/international/match/${getMatchId(topMatch)}`} className="block rounded-xl border border-cric-border p-4 transition hover:border-link/30 hover:bg-cric-bg">
                 <p className="text-sm font-black capitalize text-cric-accent">{getMatchState(topMatch)} match</p>
                 <h3 className="mt-2 text-xl font-black text-cric-accent dark:text-white">{topMatch.name}</h3>
                 <p className="mt-2 text-sm font-bold text-cric-muted">{topMatch.series?.name || topMatch.description || providerLabel}</p>
@@ -325,7 +325,7 @@ export default function International() {
           </div>
           <button
             onClick={fetchData}
-            className="rounded-xl bg-cric-accent px-5 py-2.5 text-sm font-black capitalize text-cric-on-accent transition-all hover:bg-slate-800"
+            className="rounded-xl bg-cric-accent px-5 py-2.5 text-sm font-black capitalize text-cric-on-accent transition-all hover:bg-cric-accent/90"
           >
             Refresh
           </button>

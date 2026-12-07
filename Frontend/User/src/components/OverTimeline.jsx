@@ -58,7 +58,7 @@ export default function OverTimeline({ innings }) {
           </div>
         ))}
 
-        <button className="h-12 px-6 bg-cric-accent text-cric-on-accent rounded-2xl font-black text-sm capitalize shadow-xl shadow-blue-900/20 flex items-center gap-2 group whitespace-nowrap ml-4">
+        <button className="h-12 px-6 bg-cric-accent text-cric-on-accent rounded-2xl font-black text-sm capitalize shadow-sm flex items-center gap-2 group whitespace-nowrap ml-4">
            See all
            <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M13 5l7 7-7 7M5 12h14"/></svg>
         </button>

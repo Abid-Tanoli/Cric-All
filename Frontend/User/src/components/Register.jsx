@@ -149,14 +149,14 @@ export default function Register({ onSuccess, onCancel, embedded = false }) {
   return (
     <div className={embedded ? "w-full" : "fixed inset-0 z-[80] flex items-center justify-center bg-cric-text/70 px-4 py-8 backdrop-blur-sm"}>
       <div className="max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-xl border border-cric-border bg-cric-card shadow-sm">
-        <div className="bg-cric-accent px-6 py-5 text-cric-on-accent">
+        <div className="bg-night px-6 py-5 text-night-foreground">
           <div className="flex items-start justify-between gap-4">
             <div className="flex items-start gap-3">
               <BrandMark full size={32} chip />
               <div>
-                <p className="text-sm font-black text-white/70">Join CricAll</p>
+                <p className="text-sm font-bold text-night-muted">Join CricAll</p>
                 <h3 className="mt-1 text-2xl font-black tracking-tight">Choose how you want to join</h3>
-                <p className="mt-2 max-w-2xl text-sm font-semibold text-white/80">
+                <p className="mt-2 max-w-2xl text-sm font-semibold text-night-muted">
                   CricAll provides the platform. Create your account with an email address or phone number, verify your email, and manage your cricket from one place.
                 </p>
               </div>

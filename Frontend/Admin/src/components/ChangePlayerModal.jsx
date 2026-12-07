@@ -188,7 +188,7 @@ const ChangePlayerModal = ({ event, team, currentSquad, onClose, onSuccess }) =>
                             {/* Preview */}
                             {playerOutData && playerOutData.name && (
                                 <div className="bg-destructive/10 border border-destructive/40 rounded-xl p-4">
-                                    <p className="text-sm font-bold text-destructive mb-2">PLAYER LEAVING</p>
+                                    <p className="text-sm font-bold text-destructive mb-2">Player leaving</p>
                                     <div className="flex items-center gap-3">
                                         <div className="w-12 h-12 rounded-full bg-destructive/20 flex items-center justify-center text-xl font-black text-destructive">
                                             {playerOutData.name.charAt(0)}
@@ -203,7 +203,7 @@ const ChangePlayerModal = ({ event, team, currentSquad, onClose, onSuccess }) =>
 
                             {playerInData && playerInData.name && (
                                 <div className="bg-success/10 border border-success/40 rounded-xl p-4">
-                                    <p className="text-sm font-bold text-success mb-2">PLAYER JOINING</p>
+                                    <p className="text-sm font-bold text-success mb-2">Player joining</p>
                                     <div className="flex items-center gap-3">
                                         <div className="w-12 h-12 rounded-full bg-success/20 flex items-center justify-center text-xl font-black text-success">
                                             {playerInData.name.charAt(0)}
@@ -259,7 +259,7 @@ const ChangePlayerModal = ({ event, team, currentSquad, onClose, onSuccess }) =>
                     </button>
                     <button
                         onClick={onClose}
-                        className="px-6 bg-border hover:bg-slate-300 text-muted-foreground font-black text-sm capitalize rounded-xl py-3 transition-all"
+                        className="px-6 bg-muted hover:bg-accent text-muted-foreground font-black text-sm capitalize rounded-xl py-3 transition-all"
                     >
                         Cancel
                     </button>

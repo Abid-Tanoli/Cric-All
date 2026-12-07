@@ -366,7 +366,7 @@ export default function Scorecard({
                                 <th className="py-3 text-right text-sm font-black text-muted-foreground">M</th>
                                 <th className="py-3 text-right text-sm font-black text-muted-foreground">R</th>
                                 <th className="py-3 text-right text-sm font-black text-muted-foreground">W</th>
-                                <th className="py-3 text-right text-sm font-black text-muted-foreground">ECON</th>
+                                <th className="py-3 text-right text-sm font-black text-muted-foreground">Econ</th>
                                 <th className="py-3 text-right text-sm font-black text-muted-foreground">0S</th>
                                 <th className="py-3 text-right text-sm font-black text-muted-foreground">WD</th>
                                 <th className="py-3 text-right text-sm font-black text-muted-foreground">NB</th>

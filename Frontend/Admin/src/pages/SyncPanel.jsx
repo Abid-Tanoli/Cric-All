@@ -171,7 +171,7 @@ export default function SyncPanel() {
   return (
     <div className="min-h-screen bg-muted p-6 lg:p-10">
       <div className="mb-10">
-        <h1 className="text-4xl font-black text-foreground tracking-tight">SYNC PANEL</h1>
+        <h1 className="text-4xl font-black text-foreground tracking-tight">Sync panel</h1>
         <p className="text-muted-foreground mt-2 font-medium">
           Sync real cricket data from an approved source.
         </p>

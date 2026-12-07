@@ -159,7 +159,7 @@ export default function TeamProfile() {
     const colors = {
       Batsman: 'bg-primary/15 text-link border-warning/40',
       Bowler: 'bg-success/5 text-success border-success/40',
-      'All-Rounder': 'bg-purple-100 text-purple-800 border-purple-200',
+      'All-Rounder': 'bg-link/10 text-link border-link/30',
       'Wicket-Keeper': 'bg-link/10 text-link border-link/30',
     };
     return colors[role] || 'bg-muted text-foreground border-border';
@@ -265,7 +265,7 @@ export default function TeamProfile() {
                   <Badge variant="outline" className={HERO_CHIP}>{team.branchName}</Badge>
                 )}
                 {team.incubationGroup && (
-                  <Badge variant="outline" className="border-warning/40 bg-warning/20 text-amber-200">Incubation</Badge>
+                  <Badge variant="outline" className={HERO_CHIP}>Incubation</Badge>
                 )}
               </div>
               <p className="text-white/75 text-sm mt-2">
@@ -476,7 +476,7 @@ export default function TeamProfile() {
                         )}
                         {org.level && <span className="text-cric-muted ml-1">({org.level})</span>}
                       </div>
-                      {idx < orgChain.length - 1 && <span className="text-slate-300 text-lg">→</span>}
+                      {idx < orgChain.length - 1 && <span className="text-muted-foreground text-lg">→</span>}
                     </React.Fragment>
                   ))}
                 </div>
@@ -550,8 +550,8 @@ export default function TeamProfile() {
                 <h3 className={cn(SECTION_TITLE, "mb-3")}>Team Personnel</h3>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   {team.adminRef && (
-                    <div className="bg-purple-50 rounded-xl p-4 border border-purple-200">
-                      <p className="text-sm font-black text-purple-500 capitalize mb-1"><Icon name="shield" /> Admin</p>
+                    <div className="bg-link/10 rounded-xl p-4 border border-link/30">
+                      <p className="text-sm font-black text-link capitalize mb-1"><Icon name="shield" /> Admin</p>
                       <p className="font-bold text-cric-text">{typeof team.adminRef === 'object' ? team.adminRef.name || team.adminRef.email : team.adminRef}</p>
                     </div>
                   )}
@@ -749,8 +749,8 @@ export default function TeamProfile() {
                     <div className="text-3xl font-black text-warning tabular-nums leading-tight">{ranking.points || 0}</div>
                     <div className="text-sm font-bold text-ui-muted">Points</div>
                   </div>
-                  <div className="bg-purple-50 rounded-xl p-4 text-center">
-                    <div className="text-3xl font-black text-purple-600 tabular-nums leading-tight">{ranking.overallRank ? `#${ranking.overallRank}` : '-'}</div>
+                  <div className="bg-link/10 rounded-xl p-4 text-center">
+                    <div className="text-3xl font-black text-link tabular-nums leading-tight">{ranking.overallRank ? `#${ranking.overallRank}` : '-'}</div>
                     <div className="text-sm font-bold text-ui-muted">Overall Rank</div>
                   </div>
                   <div className="bg-link/10 rounded-xl p-4 text-center">

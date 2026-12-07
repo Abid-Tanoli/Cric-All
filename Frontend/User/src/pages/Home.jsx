@@ -24,10 +24,10 @@ const statusBadge = (match) => {
   if (s === "innings-break")
     return <span className="px-2 py-0.5 rounded bg-warning text-warning-foreground font-bold text-sm">Innings Break</span>;
   if (s === "completed")
-    return <span className="px-2 py-0.5 rounded bg-success text-success-foreground font-bold text-sm">RESULT</span>;
+    return <span className="px-2 py-0.5 rounded bg-success text-success-foreground font-bold text-sm">Result</span>;
   if (s === "abandoned")
-    return <span className="px-2 py-0.5 rounded bg-slate-500 text-white font-bold text-sm">ABANDONED</span>;
-  return <span className="px-2 py-0.5 rounded bg-cric-blue text-white font-bold text-sm capitalize">{s === "upcoming" ? "Today" : s.replace(/_/g, " ")}</span>;
+    return <span className="px-2 py-0.5 rounded bg-muted text-muted-foreground font-bold text-sm">Abandoned</span>;
+  return <span className="px-2 py-0.5 rounded bg-link text-link-foreground font-bold text-sm capitalize">{s === "upcoming" ? "Today" : s.replace(/_/g, " ")}</span>;
 };
 
 const formatOvers = (balls = 0) => `${Math.floor(balls / 6)}.${balls % 6}`;
@@ -364,7 +364,7 @@ export function Home() {
                   ...(showInternational ? [{ label: "International", accent: "bg-link", path: "/international" }] : []),
                   { label: "Teams", accent: "bg-success", path: "/teams" },
                   { label: "Players", accent: "bg-primary", path: "/players" },
-                  { label: "Series", accent: "bg-purple-500", path: "/series" },
+                  { label: "Series", accent: "bg-link", path: "/series" },
                 ].map(link => (
                   <Link key={link.path} to={link.path} className="flex items-center gap-2 p-2 rounded-lg hover:bg-cric-bg transition-all">
                     <span className={`h-7 w-7 rounded-lg ${link.accent} shadow-sm`} />

@@ -196,7 +196,7 @@ const BqScoreboard = ({ match }) => {
                     <div className="text-sm font-bold dark:text-white flex items-center gap-3">
                       <span>{batStats?.runs || 0} <span className="text-cric-muted font-normal">({batStats?.balls || 0})</span></span>
                       {batStats?.fours > 0 && <span className="text-cric-accent text-sm">4s:{batStats.fours}</span>}
-                      {batStats?.sixes > 0 && <span className="text-purple-600 text-sm">6s:{batStats.sixes}</span>}
+                      {batStats?.sixes > 0 && <span className="text-ball-six-text text-sm">6s:{batStats.sixes}</span>}
                       <span className="text-cric-muted text-sm">SR:{sr}</span>
                     </div>
                   </div>
@@ -297,7 +297,7 @@ const BqScoreboard = ({ match }) => {
                   <p className="text-2xl font-black text-cric-text dark:text-white">{inn.score}</p>
                   <p className="text-sm text-cric-muted">({(typeof inn.balls === 'number') ? `${Math.floor(inn.balls/6)}.${inn.balls%6}` : inn.overs} ov)</p>
                   {inn.powerplay && (
-                    <p className="text-sm text-purple-600 dark:text-purple-400 mt-0.5 font-semibold">PP: {inn.powerplay}</p>
+                    <p className="text-sm text-link mt-0.5 font-semibold">PP: {inn.powerplay}</p>
                   )}
                 </div>
               ))}

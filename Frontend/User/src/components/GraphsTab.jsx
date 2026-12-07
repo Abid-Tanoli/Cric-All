@@ -56,7 +56,7 @@ export default function GraphsTab({ match, matchId, innings }) {
       {graphData.winProbability?.length > 0 && (
         <section className="match-card">
           <h3 className="text-sm sm:text-sm font-black text-cric-text mb-2 sm:mb-3 flex items-center gap-1.5 sm:gap-2">
-            <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-rose-500"></span>
+            <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-chart-5"></span>
             Win Probability
           </h3>
           <ResponsiveGraphWrap>
@@ -73,7 +73,7 @@ export default function GraphsTab({ match, matchId, innings }) {
 
       <section className="match-card">
         <h3 className="text-sm sm:text-sm font-black text-cric-text mb-2 sm:mb-3 flex items-center gap-1.5 sm:gap-2">
-          <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-purple-500"></span>
+          <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-link"></span>
           Shot Zone Analysis
         </h3>
         <ResponsiveGraphWrap><WagonZone matchId={matchId || match._id} match={match} innings={match.currentInnings || 0} /></ResponsiveGraphWrap>

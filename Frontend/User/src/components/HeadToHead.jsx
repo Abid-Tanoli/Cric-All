@@ -68,7 +68,7 @@ const HeadToHead = ({ batsmanId, bowlerId }) => {
             <p className="text-sm font-bold text-cric-muted">Batter</p>
           </div>
           <div className="px-4">
-            <span className="text-sm font-black text-purple-500">VS</span>
+            <span className="text-sm font-black text-link">VS</span>
           </div>
           <div className="text-center flex-1">
             <p className="text-sm font-black text-cric-text capitalize truncate">{bowler.name}</p>
@@ -115,7 +115,7 @@ const HeadToHead = ({ batsmanId, bowlerId }) => {
             </div>
             <div className="flex justify-between items-center border-b border-cric-border pb-1">
               <span className="text-sm font-bold text-cric-muted">6s</span>
-              <span className="text-sm font-black text-purple-600">{sixes}</span>
+              <span className="text-sm font-black text-ball-six-text">{sixes}</span>
             </div>
             <div className="flex justify-between items-center border-b border-cric-border pb-1">
               <span className="text-sm font-bold text-cric-muted">Dot Ball %</span>
@@ -130,7 +130,7 @@ const HeadToHead = ({ batsmanId, bowlerId }) => {
             <p className="text-sm font-bold text-cric-muted mb-2">Dismissal Types</p>
             <div className="flex flex-wrap gap-1.5">
               {dismissalTypes.map((type, idx) => (
-                <span key={idx} className="text-sm font-bold bg-purple-100 text-purple-700 px-2 py-0.5 rounded-full">
+                <span key={idx} className="text-sm font-bold bg-link/10 text-link px-2 py-0.5 rounded-full">
                   {type}
                 </span>
               ))}

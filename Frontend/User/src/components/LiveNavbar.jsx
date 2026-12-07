@@ -9,8 +9,8 @@ const navItems = [
   { key: 'series', label: 'Series', path: '/series', accent: 'bg-primary' },
   { key: 'teams', label: 'Teams', path: '/teams', accent: 'bg-success' },
   { key: 'news', label: 'News', path: '/news', accent: 'bg-link' },
-  { key: 'videos', label: 'Videos', path: '/videos', accent: 'bg-purple-500' },
-  { key: 'stats', label: 'Stats', path: '/rankings', accent: 'bg-slate-500' },
+  { key: 'videos', label: 'Videos', path: '/videos', accent: 'bg-link' },
+  { key: 'stats', label: 'Stats', path: '/rankings', accent: 'bg-muted-foreground' },
 ];
 
 const LiveNavbar = () => {

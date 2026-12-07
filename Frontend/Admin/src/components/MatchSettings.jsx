@@ -114,7 +114,7 @@ const MatchSettings = ({ match, onClose, onUpdate }) => {
                     <div className="flex justify-between items-center">
                         <div>
                             <h2 className="text-2xl font-black tracking-tight">Match Settings</h2>
-                            <p className="text-blue-200 text-sm mt-1">
+                            <p className="text-night-muted text-sm mt-1">
                                 {match.teams?.[0]?.name || 'Team A'} vs {match.teams?.[1]?.name || 'Team B'}
                             </p>
                         </div>
@@ -300,7 +300,7 @@ const MatchSettings = ({ match, onClose, onUpdate }) => {
                 <div className="border-t border-border p-4 bg-muted">
                     <button
                         onClick={onClose}
-                        className="w-full bg-border hover:bg-slate-300 text-foreground font-black text-sm capitalize rounded-xl py-3"
+                        className="w-full bg-muted hover:bg-accent text-foreground font-black text-sm capitalize rounded-xl py-3"
                     >
                         Close
                     </button>

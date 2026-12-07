@@ -53,8 +53,8 @@ export default function HomeTab({ tournament, content, matches = [], stats = {},
         <StatBox value={live.length} label="Live" tone="text-destructive" />
         <StatBox value={completed.length} label="Completed" tone="text-success" />
         <StatBox value={upcoming.length} label="Upcoming" tone="text-link" />
-        <StatBox value={sixes} label="Sixes" tone="text-purple-600" />
-        <StatBox value={fours} label="Fours" tone="text-purple-600" />
+        <StatBox value={sixes} label="Sixes" tone="text-ball-six-text" />
+        <StatBox value={fours} label="Fours" tone="text-link" />
         <StatBox value={totalRuns} label="Total Runs" tone="text-cric-accent" />
         <StatBox value={totalWickets} label="Wickets" tone="text-warning" />
       </div>

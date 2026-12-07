@@ -19,7 +19,7 @@ const reasonBadge = (reason) => {
     red:    'bg-destructive/10 text-destructive',
     yellow: 'bg-warning-soft text-warning',
     orange: 'bg-primary/15 text-link',
-    purple: 'bg-purple-100 text-purple-700',
+    purple: 'bg-link/10 text-link',
     slate:  'bg-muted text-muted-foreground',
   };
   return (
@@ -184,13 +184,13 @@ export default function EventSquadModal({ event, team, onClose, onSuccess }) {
           <div className="flex justify-between items-start">
             <div>
               <h2 className="text-2xl font-black tracking-tight">Event Squad</h2>
-              <p className="text-blue-200 text-sm mt-0.5">
+              <p className="text-night-muted text-sm mt-0.5">
                 {team.name} · {event.name}
               </p>
             </div>
             <div className="flex items-center gap-3">
               {squadExists && (
-                <span className="flex items-center gap-1.5 bg-success/20 border border-success/40 text-green-300 text-sm font-black px-3 py-1.5 rounded-lg capitalize">
+                <span className="flex items-center gap-1.5 bg-white/10 border border-white/20 text-night-foreground text-sm font-black px-3 py-1.5 rounded-lg capitalize">
                   ✓ Squad Set
                 </span>
               )}
@@ -215,7 +215,7 @@ export default function EventSquadModal({ event, team, onClose, onSuccess }) {
                 className={`px-4 py-2 rounded-lg text-sm font-black capitalize transition-all ${
                   activeTab === tab.key
                     ? 'bg-white text-foreground'
-                    : 'text-blue-200 hover:bg-white/10'
+                    : 'text-night-muted hover:bg-white/10'
                 }`}
               >
                 {tab.label}
@@ -289,7 +289,7 @@ export default function EventSquadModal({ event, team, onClose, onSuccess }) {
               ) : teamPlayers.length === 0 ? (
                 <div className="text-center py-16">
                   <p className="text-muted-foreground font-bold">No players found in this team</p>
-                  <p className="text-sm text-slate-300 mt-1">Add players to the team first</p>
+                  <p className="text-sm text-muted-foreground mt-1">Add players to the team first</p>
                 </div>
               ) : (
                 <div className="space-y-2">
@@ -322,7 +322,7 @@ export default function EventSquadModal({ event, team, onClose, onSuccess }) {
                                 <div className="flex items-center gap-1.5 flex-wrap">
                                   <h3 className="font-bold text-foreground text-sm">{player.name}</h3>
                                   {isCap && <span className="bg-link text-link-foreground text-sm font-black px-1.5 py-0.5 rounded">C</span>}
-                                  {isVC && <span className="bg-purple-600 text-white text-sm font-black px-1.5 py-0.5 rounded">VC</span>}
+                                  {isVC && <span className="bg-link text-link-foreground text-sm font-black px-1.5 py-0.5 rounded">VC</span>}
                                   {isWK && <span className="bg-primary text-primary-foreground text-sm font-black px-1.5 py-0.5 rounded">WK</span>}
                                 </div>
                                 <p className="mt-0.5 flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
@@ -345,7 +345,7 @@ export default function EventSquadModal({ event, team, onClose, onSuccess }) {
                                 <button
                                   onClick={() => setViceCaptain(isVC ? '' : player._id)}
                                   className={`px-2.5 py-1 rounded text-sm font-black capitalize transition-all ${
-                                    isVC ? 'bg-purple-600 text-white' : 'bg-muted text-muted-foreground hover:bg-purple-100'
+                                    isVC ? 'bg-link text-link-foreground' : 'bg-muted text-muted-foreground hover:bg-link/10'
                                   }`}
                                 >
                                   VC
@@ -379,7 +379,7 @@ export default function EventSquadModal({ event, team, onClose, onSuccess }) {
               </button>
               <button
                 onClick={onClose}
-                className="px-6 bg-border hover:bg-slate-300 text-foreground font-black text-sm capitalize rounded-xl py-3 transition-all"
+                className="px-6 bg-muted hover:bg-accent text-foreground font-black text-sm capitalize rounded-xl py-3 transition-all"
               >
                 Close
               </button>
@@ -463,7 +463,7 @@ export default function EventSquadModal({ event, team, onClose, onSuccess }) {
                         onClick={() => setChangeReason(r.value)}
                         className={`px-4 py-2 rounded-xl text-sm font-black capitalize border-2 transition-all ${
                           changeReason === r.value
-                            ? 'border-slate-900 bg-night text-night-foreground'
+                            ? 'border-night bg-night text-night-foreground'
                             : 'border-border bg-white text-muted-foreground hover:border-input'
                         }`}
                       >
@@ -551,7 +551,7 @@ export default function EventSquadModal({ event, team, onClose, onSuccess }) {
                 <div className="text-center py-10">
                   <p className="text-4xl mb-2"><Icon name="bat" /></p>
                   <p className="text-muted-foreground font-bold text-sm">No player changes yet</p>
-                  <p className="text-sm text-slate-300 mt-1">Changes made during the event will appear here</p>
+                  <p className="text-sm text-muted-foreground mt-1">Changes made during the event will appear here</p>
                 </div>
               )}
             </div>
@@ -560,7 +560,7 @@ export default function EventSquadModal({ event, team, onClose, onSuccess }) {
             <div className="border-t border-border p-4 bg-muted flex-shrink-0">
               <button
                 onClick={onClose}
-                className="w-full bg-border hover:bg-slate-300 text-foreground font-black text-sm capitalize rounded-xl py-3 transition-all"
+                className="w-full bg-muted hover:bg-accent text-foreground font-black text-sm capitalize rounded-xl py-3 transition-all"
               >
                 Close
               </button>

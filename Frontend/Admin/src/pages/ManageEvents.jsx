@@ -196,12 +196,12 @@ export default function ManageEvents() {
     const filtered = filterType ? events.filter(e => e.eventType === filterType) : events;
 
     return (
-        <div className="space-y-6 bg-[#f8fafc] min-h-screen p-6">
+        <div className="space-y-6 bg-background min-h-screen p-6">
             {/* Header */}
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-night p-6 rounded-2xl shadow-xl text-night-foreground">
                 <div>
                     <h2 className="text-2xl font-black tracking-tight">Manage Events</h2>
-                    <p className="text-blue-200/60 text-sm mt-1 font-medium">Single matches, series, tournaments & championships</p>
+                    <p className="text-night-muted text-sm mt-1 font-medium">Single matches, series, tournaments & championships</p>
                 </div>
                 <button
                     onClick={() => { setShowForm(!showForm); setEditingId(null); setOrgSelection({ id: null, name: "" }); reset(); }}
@@ -211,21 +211,28 @@ export default function ManageEvents() {
                 </button>
             </div>
 
-            {/* Event Type Filter */}
-            <div className="flex gap-2 overflow-x-auto pb-2">
-                <button onClick={() => setFilterType("")} className={`px-3 py-1.5 rounded-full text-sm font-bold whitespace-nowrap ${!filterType ? "bg-night text-night-foreground" : "bg-white border border-border text-muted-foreground hover:bg-accent"}`}>All ({events.length})</button>
-                {EVENT_TYPES.map(et => (
-                    <button key={et.value} onClick={() => setFilterType(et.value)} className={`px-3 py-1.5 rounded-full text-sm font-bold whitespace-nowrap ${filterType === et.value ? "bg-night text-night-foreground" : "bg-white border border-border text-muted-foreground hover:bg-accent"}`}>
-                        <Icon name={et.icon} /> {et.label} ({events.filter(e => e.eventType === et.value).length})
-                    </button>
-                ))}
+            {/* Event type filter: one slim select (like the User app's FilterBar), not a row of pills. */}
+            <div className="flex items-center gap-2">
+                <select
+                    aria-label="Event type"
+                    value={filterType}
+                    onChange={(e) => setFilterType(e.target.value)}
+                    className={`min-h-11 cursor-pointer rounded-full border py-2 pl-4 pr-4 text-base font-semibold outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring ${filterType ? "border-link bg-link/10 text-link" : "border-input bg-card text-foreground hover:bg-accent"}`}
+                >
+                    <option value="">All events ({events.length})</option>
+                    {EVENT_TYPES.map(et => (
+                        <option key={et.value} value={et.value}>
+                            {et.label} ({events.filter(e => e.eventType === et.value).length})
+                        </option>
+                    ))}
+                </select>
             </div>
 
             {/* Create/Edit Form */}
             {showForm && (
                 <div className="bg-white rounded-2xl shadow-xl overflow-hidden border border-border">
-                    <div className="bg-slate-900 px-6 py-4">
-                        <h3 className="text-white font-black capitalize text-sm">{editingId ? "Edit Event" : "Create New Event"}</h3>
+                    <div className="bg-night px-6 py-4">
+                        <h3 className="text-night-foreground font-black capitalize text-sm">{editingId ? "Edit Event" : "Create New Event"}</h3>
                     </div>
                     <form onSubmit={handleSubmit(onSubmit)} className="p-6 space-y-4">
                         {/* Event Type Selector */}
@@ -490,7 +497,7 @@ export default function ManageEvents() {
                                                 <h4 className="font-black text-lg text-foreground capitalize tracking-tight">{ev.name}</h4>
                                                 <div className="flex items-center gap-3 mt-1">
                                                     <span className="px-2 py-0.5 bg-link/10 text-link rounded-full text-sm font-bold capitalize">{et?.label}</span>
-                                                    <span className="px-2 py-0.5 bg-purple-100 text-purple-700 rounded-full text-sm font-bold capitalize">{ev.format}</span>
+                                                    <span className="px-2 py-0.5 bg-link/10 text-link rounded-full text-sm font-bold capitalize">{ev.format}</span>
                                                     <span className={`px-2 py-0.5 rounded-full text-sm font-bold capitalize ${ev.status === "live" ? "bg-destructive/10 text-destructive" : ev.status === "completed" ? "bg-success/5 text-success" : "bg-link/10 text-link"}`}>{ev.status}</span>
                                                 </div>
                                             </div>
@@ -537,7 +544,7 @@ export default function ManageEvents() {
                                             );
                                         })}
                                         <button onClick={() => handleFeature(ev)}
-                                                    className={`px-3 py-1.5 rounded-lg text-sm font-bold transition-colors ${ev.isFeatured ? "bg-warning-soft border border-warning/40 text-warning hover:bg-amber-200" : "bg-muted border border-border text-muted-foreground hover:bg-accent"}`}>
+                                                    className={`px-3 py-1.5 rounded-lg text-sm font-bold transition-colors ${ev.isFeatured ? "bg-warning-soft border border-warning/40 text-warning hover:bg-warning/20" : "bg-muted border border-border text-muted-foreground hover:bg-accent"}`}>
                                                     {ev.isFeatured ? "★ Featured" : "☆ Feature"}
                                                 </button>
                                         <button onClick={() => onEdit(ev)} className="px-3 py-1.5 bg-link/10 border border-link/30 text-link hover:bg-link/10 rounded-lg text-sm font-bold transition-colors">✎ Edit</button>

@@ -154,10 +154,10 @@ export default function Summary() {
               <h3 className="text-sm font-black text-link mb-12">Performance Impact Rankings</h3>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
                 {mvpList.map((p, idx) => (
-                    <div key={idx} className="bg-white/2 p-8 rounded-[2rem] border border-border text-center space-y-4 hover:border-purple-500/50 transition-all group">
+                    <div key={idx} className="bg-white/2 p-8 rounded-[2rem] border border-border text-center space-y-4 hover:border-link/50 transition-all group">
                         <div className="w-12 h-12 bg-link/10 rounded-2xl flex items-center justify-center mx-auto text-link font-black group-hover:bg-link group-hover:text-link-foreground transition-all">#{idx+1}</div>
                         <div className="font-black font-raj text-xl text-foreground capitalize italic truncate">{p.playerName}</div>
-                        <div className="text-2xl font-black font-raj text-purple-400">{p.points.toFixed(0)}</div>
+                        <div className="text-2xl font-black font-raj text-link">{p.points.toFixed(0)}</div>
                         <div className="text-sm font-bold text-cric-muted">Impact Pts</div>
                     </div>
                 ))}

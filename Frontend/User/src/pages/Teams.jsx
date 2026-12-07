@@ -107,11 +107,10 @@ export default function Teams() {
   return (
     <div className="min-h-screen bg-cric-bg text-cric-text font-sans">
 
-      <div className="bg-cric-accent text-cric-on-accent py-16 relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-link/10 rounded-full -mr-48 -mt-48 blur-3xl" />
+      <div className="bg-night text-night-foreground py-16 relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 relative">
           <h1 className="text-5xl font-black capitalize tracking-tighter italic mb-4"><Icon name="bat" /> Teams Directory</h1>
-          <p className="text-blue-200/60 font-black text-sm">Explore teams by category</p>
+          <p className="text-night-muted font-bold text-sm">Explore teams by category</p>
         </div>
       </div>
 

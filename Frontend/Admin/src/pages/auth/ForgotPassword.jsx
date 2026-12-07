@@ -28,7 +28,7 @@ export default function ForgotPassword() {
       <div className="w-full max-w-md">
         <div className="bg-cric-card rounded-2xl shadow-xl p-6 sm:p-8 border border-cric-border">
           <div className="text-center mb-8">
-            <h1 className="text-3xl font-black text-cric-text">FORGOT PASSWORD</h1>
+            <h1 className="text-3xl font-black text-cric-text">Forgot password</h1>
             <p className="text-cric-muted mt-2">Enter your admin email to receive a reset link</p>
           </div>
 

@@ -83,7 +83,7 @@ export default function ManageAdmins() {
   return (
     <div className="min-h-screen bg-muted p-6 lg:p-10">
       <div className="mb-10">
-        <h1 className="text-4xl font-black text-foreground tracking-tight">MANAGE ADMINS</h1>
+        <h1 className="text-4xl font-black text-foreground tracking-tight">Manage admins</h1>
         <p className="text-muted-foreground mt-2 font-medium">
           Super admin only. Create and remove admin accounts.
         </p>
@@ -143,7 +143,7 @@ export default function ManageAdmins() {
                           <span
                             className={`text-sm font-black capitalize rounded px-2 py-0.5 ${
                               admin.role === "superadmin"
-                                ? "bg-purple-100 text-purple-700"
+                                ? "bg-link/10 text-link"
                                 : "bg-muted text-muted-foreground"
                             }`}
                           >

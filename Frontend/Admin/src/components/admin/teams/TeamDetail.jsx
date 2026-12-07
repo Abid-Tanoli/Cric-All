@@ -86,7 +86,7 @@ export default function TeamDetail() {
     const colors = {
       Batsman: 'bg-primary/15 text-link',
       Bowler: 'bg-success/5 text-success',
-      'All-Rounder': 'bg-purple-100 text-purple-800',
+      'All-Rounder': 'bg-link/10 text-link',
       'Wicket-Keeper': 'bg-link/10 text-link',
     };
     return colors[role] || 'bg-muted text-foreground';
@@ -128,7 +128,7 @@ export default function TeamDetail() {
                   {team.category || 'Uncategorized'}
                 </span>
                 {team.organization && (
-                  <span className="px-3 py-1 bg-purple-100 text-purple-800 rounded-full text-sm font-bold">
+                  <span className="px-3 py-1 bg-link/10 text-link rounded-full text-sm font-bold">
                     {team.organization}
                   </span>
                 )}
@@ -181,7 +181,7 @@ export default function TeamDetail() {
               <p className="text-sm font-bold text-muted-foreground">Points</p>
             </div>
             <div className="bg-white rounded-2xl shadow-sm border border-border p-4 text-center">
-              <p className="text-2xl font-black text-purple-600">{ranking.overallRank ? `#${ranking.overallRank}` : '-'}</p>
+              <p className="text-2xl font-black text-link">{ranking.overallRank ? `#${ranking.overallRank}` : '-'}</p>
               <p className="text-sm font-bold text-muted-foreground">Overall Rank</p>
             </div>
             <div className="bg-white rounded-2xl shadow-sm border border-border p-4 text-center">
@@ -262,7 +262,7 @@ export default function TeamDetail() {
                               {player.name}
                             </Link>
                             {pr?.teamBattingRank && (
-                              <span className="ml-2 text-sm font-bold text-purple-600">Rank #{pr.teamBattingRank}</span>
+                              <span className="ml-2 text-sm font-bold text-link">Rank #{pr.teamBattingRank}</span>
                             )}
                           </td>
                           <td className="px-4 py-4">
@@ -367,8 +367,8 @@ export default function TeamDetail() {
                 <p className="text-3xl font-black text-warning">{ranking.points || 0}</p>
                 <p className="text-sm font-bold text-muted-foreground">Points</p>
               </div>
-              <div className="bg-purple-50 rounded-xl p-4 text-center">
-                <p className="text-3xl font-black text-purple-600">{ranking.rating ? ranking.rating.toFixed(2) : '0'}</p>
+              <div className="bg-link/10 rounded-xl p-4 text-center">
+                <p className="text-3xl font-black text-link">{ranking.rating ? ranking.rating.toFixed(2) : '0'}</p>
                 <p className="text-sm font-bold text-muted-foreground">Rating</p>
               </div>
             </div>
@@ -466,7 +466,7 @@ export default function TeamDetail() {
               <button onClick={handleDelete} className="bg-destructive hover:bg-destructive/90 text-destructive-foreground font-black text-sm capitalize rounded-xl px-6 py-3 flex-1">
                 Delete
               </button>
-              <button onClick={() => setShowDeleteConfirm(false)} className="bg-border hover:bg-slate-300 text-foreground font-black text-sm capitalize rounded-xl px-6 py-3 flex-1">
+              <button onClick={() => setShowDeleteConfirm(false)} className="bg-muted hover:bg-accent text-foreground font-black text-sm capitalize rounded-xl px-6 py-3 flex-1">
                 Cancel
               </button>
             </div>

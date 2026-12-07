@@ -13,7 +13,7 @@ const FIXTURE_FORMATS = [
 
 const inputCls = 'border border-border rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-ring w-full';
 const btnPrimary = 'bg-night hover:bg-night/90 text-night-foreground font-black text-sm capitalize rounded-xl px-4 py-2 disabled:opacity-50';
-const btnGhost = 'bg-border hover:bg-slate-300 text-foreground font-black text-sm capitalize rounded-xl px-4 py-2';
+const btnGhost = 'bg-muted hover:bg-accent text-foreground font-black text-sm capitalize rounded-xl px-4 py-2';
 
 const emptyForm = {
     name: '',
@@ -961,7 +961,7 @@ export default function TournamentManagement() {
                                         type="button"
                                         key={t._id}
                                         onClick={() => toggleTeam(t._id)}
-                                        className={`px-3 py-1 rounded-lg text-sm font-bold border ${active ? 'bg-night text-night-foreground border-slate-900' : 'bg-white text-muted-foreground border-border'}`}
+                                        className={`px-3 py-1 rounded-lg text-sm font-bold border ${active ? 'bg-night text-night-foreground border-night' : 'bg-card text-muted-foreground border-border'}`}
                                     >
                                         {teamName(t)}
                                     </button>

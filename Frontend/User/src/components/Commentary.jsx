@@ -14,7 +14,7 @@ const ballClass = (ball) => {
   if (ball?.wicketCancelled) return "bg-primary text-primary-foreground ring-2 ring-destructive";
   if (ball?.isWicket) return "bg-destructive text-destructive-foreground";
   if (ball?.isWide || ball?.isNoBall) return "bg-primary text-primary-foreground";
-  if (ball?.runs === 6) return "bg-purple-600 text-white";
+  if (ball?.runs === 6) return "bg-ball-six text-ball-six-foreground";
   if (ball?.runs === 4) return "bg-link text-link-foreground";
   if ((ball?.runs || 0) > 0) return "bg-night text-night-foreground";
   return "bg-border text-muted-foreground";
@@ -270,18 +270,18 @@ export default function Commentary({ matchId, className = "" }) {
 
   return (
     <div className={`bg-cric-card rounded-xl shadow-sm border border-cric-border overflow-hidden ${className}`}>
-      <div className="bg-cric-accent px-6 py-4 border-b border-cric-border">
+      <div className="bg-night px-6 py-4 border-b border-cric-border">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <svg className="w-5 h-5 text-red-400" fill="currentColor" viewBox="0 0 24 24">
+            <svg className="w-5 h-5 text-primary" fill="currentColor" viewBox="0 0 24 24">
               <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z" />
             </svg>
             <div>
-              <h2 className="text-lg font-black text-cric-on-accent capitalize tracking-tight">
+              <h2 className="text-lg font-black text-night-foreground capitalize tracking-tight">
                 Commentary
               </h2>
               {match && (
-                <p className="text-sm text-blue-200 mt-0.5">
+                <p className="text-sm text-night-muted mt-0.5">
                   {match.teams?.[0]?.name} vs {match.teams?.[1]?.name}
                 </p>
               )}
@@ -290,10 +290,10 @@ export default function Commentary({ matchId, className = "" }) {
           <div className="text-right">
             {match?.innings?.[match.currentInnings] && (
               <>
-                <p className="text-cric-on-accent font-bold text-sm">
+                <p className="text-night-foreground font-bold text-sm">
                   {match.innings[match.currentInnings].runs}/{match.innings[match.currentInnings].wickets}
                 </p>
-                <p className="text-blue-200 text-sm">
+                <p className="text-night-muted text-sm">
                   {match.innings[match.currentInnings].overs}.{match.innings[match.currentInnings].balls % 6} ov
                 </p>
               </>
@@ -358,10 +358,10 @@ export default function Commentary({ matchId, className = "" }) {
                     const lines = c.text.split('\n').filter(Boolean);
                     const dataPoints = ballDataPoints(c);
                     const tagColors = {
-                      "line-length": "bg-link/40 text-blue-300 border-link/30",
-                      movement: "bg-success/40 text-emerald-300 border-success/30",
-                      shot: "bg-warning/40 text-amber-300 border-warning/30",
-                      direction: "bg-violet-900/40 text-violet-300 border-violet-500/30",
+                      "line-length": "bg-link/10 text-link border-link/30",
+                      movement: "bg-success/5 text-success border-success/30",
+                      shot: "bg-warning-soft text-warning-soft-foreground border-warning/30",
+                      direction: "bg-link/10 text-link border-link/30",
                     };
                     return (
                       <div key={`${c.over}-${i}`} className="flex items-start gap-3 p-2.5 rounded-lg hover:bg-cric-bg transition-colors group">
@@ -386,7 +386,7 @@ export default function Commentary({ matchId, className = "" }) {
                             </p>
                           ))}
                           {c.freeHitNext && (
-                            <span className="inline-flex items-center gap-1 mt-1 px-2 py-0.5 rounded text-sm font-black bg-purple-100 text-purple-700 capitalize">
+                            <span className="inline-flex items-center gap-1 mt-1 px-2 py-0.5 rounded text-sm font-black bg-link/10 text-link capitalize">
                               Free Hit next
                             </span>
                           )}

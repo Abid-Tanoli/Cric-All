@@ -292,7 +292,7 @@ export default function Live() {
                         ].filter(Boolean).join(' • ')}
                       </span>
                       <span className="px-3 py-1 bg-destructive text-destructive-foreground rounded-full text-sm font-bold capitalize animate-pulse">
-                        {isInningsBreak(match) ? 'Innings Break' : 'LIVE'}
+                        {isInningsBreak(match) ? 'Innings Break' : 'Live'}
                       </span>
                     </div>
                     <div className="space-y-3">

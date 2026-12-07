@@ -48,7 +48,7 @@ export const ballClass = (ball) => {
     return "bg-primary/15 text-link ring-1 ring-warning/40";
   }
   if (ballRuns(ball) === 4) return "bg-cric-accent text-cric-on-accent";
-  if (ballRuns(ball) === 6) return "bg-purple-600 text-white";
+  if (ballRuns(ball) === 6) return "bg-ball-six text-ball-six-foreground";
   if (ballRuns(ball) === 0) return "bg-cric-border text-cric-text";
   return "bg-cric-text text-cric-card";
 };

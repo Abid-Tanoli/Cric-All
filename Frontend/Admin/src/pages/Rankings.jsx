@@ -92,8 +92,8 @@ export default function Rankings() {
       ) : (
             <div className="bg-white rounded-2xl shadow-xl border border-border overflow-hidden overflow-x-auto no-scrollbar">
                   {/* Header Row */}
-                  <div className="bg-slate-900 px-3 sm:px-6 py-3 sm:py-4 min-w-[500px] sm:min-w-0">
-                    <div className="grid grid-cols-12 gap-1 sm:gap-4 text-white text-sm sm:text-sm font-black capitalize">
+                  <div className="bg-night px-3 sm:px-6 py-3 sm:py-4 min-w-[500px] sm:min-w-0">
+                    <div className="grid grid-cols-12 gap-1 sm:gap-4 text-night-foreground text-sm sm:text-sm font-black capitalize">
                       <span className="col-span-2 sm:col-span-1">Rank</span>
                       <span className="col-span-5 sm:col-span-4">Name</span>
                       {activeTab === 'overall' && (
@@ -128,7 +128,7 @@ export default function Rankings() {
                           className="grid grid-cols-12 gap-1 sm:gap-4 px-3 sm:px-6 py-3 sm:py-4 hover:bg-accent transition-all items-center"
                         >
                         <div className="col-span-2 sm:col-span-1">
-                          <span className="text-base sm:text-xl font-black text-slate-300">{getRankBadge(rank)}</span>
+                          <span className="text-base sm:text-xl font-black text-muted-foreground">{getRankBadge(rank)}</span>
                         </div>
                         <div className="col-span-5 sm:col-span-4 flex items-center gap-2 sm:gap-3 min-w-0">
                           {isTeam && item.team?.logo && (
@@ -153,7 +153,7 @@ export default function Rankings() {
                             <span className="col-span-1 text-center font-bold text-success text-sm sm:text-sm hidden sm:block">{item.matchesWon || 0}</span>
                             <span className="col-span-1 text-center font-bold text-destructive text-sm sm:text-sm hidden sm:block">{item.matchesLost || 0}</span>
                             <span className="col-span-2 sm:col-span-1 text-center font-bold text-warning text-sm sm:text-sm">{item.points || 0}</span>
-                            <span className="col-span-1 text-center font-bold text-purple-600 text-sm sm:text-sm hidden sm:block">{item.netRunRate?.toFixed(2) || '0.00'}</span>
+                            <span className="col-span-1 text-center font-bold text-link text-sm sm:text-sm hidden sm:block">{item.netRunRate?.toFixed(2) || '0.00'}</span>
                             <div className="col-span-2 text-center flex gap-1 justify-center hidden sm:flex">
                               {(item.form || '').split('').map((ch, i) => (
                                 <span
@@ -183,7 +183,7 @@ export default function Rankings() {
                                item.rankingPoints?.toFixed(0) || 0}
                             </span>
                             <span className="col-span-1 text-center text-muted-foreground text-sm sm:text-sm hidden sm:block">{item.matches || item.stats?.matches || 0}</span>
-                            <span className="col-span-2 text-center font-bold text-purple-600 text-sm sm:text-sm hidden sm:block">
+                            <span className="col-span-2 text-center font-bold text-link text-sm sm:text-sm hidden sm:block">
                               {item.rating?.toFixed(2) || item.rankingPoints?.toFixed(1) || '-'}
                             </span>
                           </>

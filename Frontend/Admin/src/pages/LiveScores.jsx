@@ -143,7 +143,7 @@ export default function LiveScores() {
                             <span className="font-bold text-sm text-foreground capitalize text-center">{teamShortName(team)}</span>
                         </div>
                     ))}
-                    <span className="text-2xl font-black text-slate-300">VS</span>
+                    <span className="text-2xl font-black text-muted-foreground">VS</span>
                 </div>
                 <p className="text-center text-sm text-muted-foreground font-bold mt-1">
                     {match.venue || 'Venue TBA'} &bull; {match.matchType}
@@ -171,8 +171,8 @@ export default function LiveScores() {
         <div className="min-h-screen bg-muted">
             {/* Header */}
             <div className="bg-night text-white p-6 lg:p-10">
-                <h1 className="text-4xl lg:text-5xl font-black tracking-tight">LIVE CRICKET SCORES</h1>
-                <p className="text-blue-200 mt-2 font-medium">Real-time match updates and scoring</p>
+                <h1 className="text-4xl lg:text-5xl font-black tracking-tight">Live cricket scores</h1>
+                <p className="text-night-muted mt-2 font-medium">Real-time match updates and scoring</p>
             </div>
 
             {/* Tabs */}
@@ -190,7 +190,7 @@ export default function LiveScores() {
                             className={`px-6 py-4 text-sm font-black capitalize transition-all relative whitespace-nowrap ${view === tab.key ? 'text-foreground' : 'text-muted-foreground hover:text-muted-foreground'}`}
                         >
                             {tab.label}
-                            {view === tab.key && <div className="absolute bottom-0 left-0 right-0 h-1 bg-slate-900 rounded-t" />}
+                            {view === tab.key && <div className="absolute bottom-0 left-0 right-0 h-1 bg-link rounded-t" />}
                         </button>
                     ))}
                 </div>
@@ -222,7 +222,7 @@ export default function LiveScores() {
                         {(view === 'all' || view === 'result') && earlierCompletedMatches.length > 0 && (
                             <div className="mb-10">
                                 <h2 className="text-xl font-black text-foreground capitalize tracking-tight mb-4 flex items-center gap-2">
-                                    <span className="w-2 h-6 bg-slate-400 rounded-full"></span>
+                                    <span className="w-2 h-6 bg-muted-foreground rounded-full"></span>
                                     Earlier results
                                 </h2>
                                 <div className="space-y-3">
@@ -250,8 +250,9 @@ export default function LiveScores() {
                                                     <span className="text-sm font-bold text-muted-foreground capitalize">
                                                         {match.matchSubcategory || match.series}
                                                     </span>
-                                                    <span className="px-2 py-0.5 bg-destructive text-destructive-foreground rounded-full text-sm font-bold capitalize animate-pulse">
-                                                        LIVE
+                                                    <span className="inline-flex items-center gap-1.5 px-2 py-0.5 bg-destructive text-destructive-foreground rounded-full text-sm font-bold">
+                                                        <span className="w-1.5 h-1.5 rounded-full bg-current motion-safe:animate-pulse" aria-hidden="true" />
+                                                        Live
                                                     </span>
                                                 </div>
                                                 <div className="space-y-2">
@@ -322,7 +323,7 @@ export default function LiveScores() {
                         {view === 'all' && tomorrowMatches.length > 0 && (
                             <div className="mb-10">
                                 <h2 className="text-xl font-black text-foreground capitalize tracking-tight mb-4 flex items-center gap-2">
-                                    <span className="w-2 h-6 bg-slate-400 rounded-full"></span>
+                                    <span className="w-2 h-6 bg-muted-foreground rounded-full"></span>
                                     Tomorrow
                                 </h2>
                                 <div className="space-y-3">
@@ -420,7 +421,7 @@ export default function LiveScores() {
                         {/* NO MATCHES */}
                         {matches.length === 0 && (
                             <div className="text-center py-20 bg-white rounded-2xl border border-border">
-                                <p className="text-sm font-black text-slate-300">No matches available</p>
+                                <p className="text-sm font-black text-muted-foreground">No matches available</p>
                                 <Link to="/admin/events" className="mt-4 inline-block px-6 py-3 bg-night hover:bg-night/90 text-night-foreground rounded-xl font-black text-sm capitalize">
                                     Create Match
                                 </Link>

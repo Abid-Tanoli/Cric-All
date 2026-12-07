@@ -16,7 +16,7 @@ export default function SeriesCard({ series }) {
         <h3 className="mt-3 line-clamp-2 min-h-[3.5rem] text-xl font-black capitalize leading-tight group-hover:text-primary">
           {series.name}
         </h3>
-        <p className="mt-3 text-sm font-bold text-blue-100">
+        <p className="mt-3 text-sm font-bold text-night-muted">
           {formatDate(series.startDate)} - {formatDate(series.endDate)}
         </p>
       </div>

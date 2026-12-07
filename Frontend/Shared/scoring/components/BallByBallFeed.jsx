@@ -18,11 +18,11 @@ function BallBadge({ ball, small = false }) {
     const color = ball.wicketCancelled
         ? "bg-primary text-primary-foreground ring-2 ring-destructive"
         : isWicket
-            ? "bg-destructive text-destructive-foreground shadow-red-500/40"
-            : isSix ? "bg-purple-600 text-white shadow-purple-500/40"
+            ? "bg-destructive text-destructive-foreground"
+            : isSix ? "bg-ball-six text-ball-six-foreground"
                 : isFour ? "bg-cric-accent text-cric-on-accent shadow-cric-accent/40"
-                    : (isWide || isNoBall || isLegBye || isBye) ? "bg-primary text-primary-foreground shadow-amber-500/40"
-                        : "bg-white/10 text-slate-300 shadow-white/5";
+                    : (isWide || isNoBall || isLegBye || isBye) ? "bg-primary text-primary-foreground"
+                        : "bg-white/10 text-muted-foreground shadow-white/5";
 
     return (
         <div className={`${base} ${color} rounded-lg flex items-center justify-center font-black shrink-0 shadow`}>
@@ -81,7 +81,7 @@ function OverBlock({ over, balls, onEdit, showReadMore, onReadMore, allPlayers, 
                         <span className="text-link font-black text-base">Over {over.overNumber + 1}</span>
                         <span className="text-muted-foreground text-sm ml-3">
                             {overRuns} run{overRuns !== 1 ? "s" : ""}
-                            {overWickets > 0 && <span className="text-red-400"> | {overWickets} wkt{overWickets !== 1 ? "s" : ""}</span>}
+                            {overWickets > 0 && <span className="text-destructive"> | {overWickets} wkt{overWickets !== 1 ? "s" : ""}</span>}
                         </span>
                     </div>
                     <div className="text-right text-sm text-muted-foreground font-bold capitalize">
@@ -113,12 +113,12 @@ function OverBlock({ over, balls, onEdit, showReadMore, onReadMore, allPlayers, 
                         />
                         {ball.wicketCancelled && (
                             <div className="ml-12 mt-2 flex gap-2">
-                                <span className="inline-flex items-center px-2 py-0.5 rounded text-sm font-black bg-destructive/20 text-red-400">Wicket cancelled</span>
+                                <span className="inline-flex items-center px-2 py-0.5 rounded text-sm font-black bg-destructive/10 text-destructive">Wicket cancelled</span>
                             </div>
                         )}
                         {ball.freeHitNext && (
                             <div className="ml-12 mt-1 flex gap-2">
-                                <span className="inline-flex items-center px-2 py-0.5 rounded text-sm font-black bg-purple-500/20 text-purple-400">Free Hit next</span>
+                                <span className="inline-flex items-center px-2 py-0.5 rounded text-sm font-black bg-link/10 text-link">Free Hit next</span>
                             </div>
                         )}
                         {/* AI off: the plain line above is the whole commentary,
@@ -183,12 +183,12 @@ function EditBallModal({ ball, overNum, ballNum, displayBallNum, onSave, onClose
 
     return (
         <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 overflow-y-auto">
-            <div className="bg-slate-900 rounded-[2.5rem] border border-white/10 p-8 w-full max-w-lg shadow-2xl my-auto">
+            <div className="bg-card text-card-foreground rounded-[2.5rem] border border-border p-8 w-full max-w-lg shadow-2xl my-auto">
                 <div className="flex justify-between items-center mb-6">
-                    <h3 className="text-2xl font-black font-raj italic capitalize text-white">
+                    <h3 className="text-2xl font-black font-raj italic capitalize text-foreground">
                         Edit Ball {overNum}.{displayBallNum || ballNum}
                     </h3>
-                    <button onClick={onClose} className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-destructive/90 transition-all">
+                    <button onClick={onClose} className="w-10 h-10 rounded-full bg-muted flex items-center justify-center hover:bg-destructive hover:text-destructive-foreground transition-all">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3"><path d="M18 6L6 18M6 6l12 12" /></svg>
                     </button>
                 </div>
@@ -198,14 +198,14 @@ function EditBallModal({ ball, overNum, ballNum, displayBallNum, onSave, onClose
                     <div className="grid grid-cols-2 gap-4">
                         <div>
                             <label className="text-sm font-black text-muted-foreground mb-2 block">Runs</label>
-                            <select value={runs} onChange={e => setRuns(Number(e.target.value))} className="w-full bg-white/5 border border-white/10 rounded-xl p-3 text-white font-bold outline-none">
-                                {[0, 1, 2, 3, 4, 5, 6].map(r => <option key={r} value={r} className="bg-slate-900">{r}</option>)}
+                            <select value={runs} onChange={e => setRuns(Number(e.target.value))} className="w-full bg-background border border-input rounded-xl p-3 text-foreground font-bold outline-none">
+                                {[0, 1, 2, 3, 4, 5, 6].map(r => <option key={r} value={r} className="bg-card">{r}</option>)}
                             </select>
                         </div>
                         <div>
                             <label className="text-sm font-black text-muted-foreground mb-2 block">Extra</label>
-                            <select value={extra} onChange={e => setExtra(e.target.value)} className="w-full bg-white/5 border border-white/10 rounded-xl p-3 text-white font-bold outline-none capitalize">
-                                {["", "WIDE", "NO BALL", "BYE", "LEG BYE"].map(e => <option key={e} value={e} className="bg-slate-900">{e || "None"}</option>)}
+                            <select value={extra} onChange={e => setExtra(e.target.value)} className="w-full bg-background border border-input rounded-xl p-3 text-foreground font-bold outline-none capitalize">
+                                {["", "WIDE", "NO BALL", "BYE", "LEG BYE"].map(e => <option key={e} value={e} className="bg-card">{{ WIDE: "Wide", "NO BALL": "No ball", BYE: "Bye", "LEG BYE": "Leg bye" }[e] || "None"}</option>)}
                             </select>
                         </div>
                     </div>
@@ -213,8 +213,8 @@ function EditBallModal({ ball, overNum, ballNum, displayBallNum, onSave, onClose
                     {/* Wicket */}
                     <div>
                         <label className="text-sm font-black text-muted-foreground mb-2 block">Wicket</label>
-                        <select value={wicket} onChange={e => setWicket(e.target.value)} className="w-full bg-white/5 border border-white/10 rounded-xl p-3 text-white font-bold outline-none capitalize">
-                            {["", "bowled", "caught", "lbw", "run out", "stumped", "hit wicket"].map(w => <option key={w} value={w} className="bg-slate-900">{w || "No Wicket"}</option>)}
+                        <select value={wicket} onChange={e => setWicket(e.target.value)} className="w-full bg-background border border-input rounded-xl p-3 text-foreground font-bold outline-none capitalize">
+                            {["", "bowled", "caught", "lbw", "run out", "stumped", "hit wicket"].map(w => <option key={w} value={w} className="bg-card">{w || "No Wicket"}</option>)}
                         </select>
                     </div>
 
@@ -226,7 +226,7 @@ function EditBallModal({ ball, overNum, ballNum, displayBallNum, onSave, onClose
                             onChange={e => setCommentary(e.target.value)}
                             rows={2}
                             placeholder="Bowler to Batsman, Result..."
-                            className="w-full bg-white/5 border border-white/10 rounded-xl p-4 text-white text-sm outline-none focus:border-ring transition-all resize-none"
+                            className="w-full bg-background border border-input rounded-xl p-4 text-foreground text-sm outline-none focus:border-ring transition-all resize-none"
                         />
                     </div>
 
@@ -237,7 +237,7 @@ function EditBallModal({ ball, overNum, ballNum, displayBallNum, onSave, onClose
                             onChange={e => setVividCommentary(e.target.value)}
                             rows={3}
                             placeholder="Detailed technical description here..."
-                            className="w-full bg-white/5 border border-white/10 rounded-xl p-4 text-white text-sm outline-none focus:border-ring transition-all resize-none"
+                            className="w-full bg-background border border-input rounded-xl p-4 text-foreground text-sm outline-none focus:border-ring transition-all resize-none"
                         />
                     </div>
 

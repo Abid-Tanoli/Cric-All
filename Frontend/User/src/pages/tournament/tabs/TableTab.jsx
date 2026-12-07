@@ -272,7 +272,7 @@ export default function TableTab({ standings = [], bracket = null, tournament })
                         {(entry.form || []).map((f, i) => (
                           <FormPill key={i} value={f} />
                         ))}
-                        {(!entry.form || entry.form.length === 0) && <span className="text-sm text-slate-300">-</span>}
+                        {(!entry.form || entry.form.length === 0) && <span className="text-sm text-muted-foreground">-</span>}
                       </div>
                     </td>
                     <td className="px-4 py-4 text-sm text-cric-muted">
@@ -284,7 +284,7 @@ export default function TableTab({ standings = [], bracket = null, tournament })
                           </span>
                         </Link>
                       ) : (
-                        <span className="text-slate-300">-</span>
+                        <span className="text-muted-foreground">-</span>
                       )}
                     </td>
                   </tr>

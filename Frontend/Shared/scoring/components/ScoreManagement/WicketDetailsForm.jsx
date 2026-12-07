@@ -105,7 +105,7 @@ export default function WicketDetailsForm({
                                 type="checkbox"
                                 checked={!!setupState.wicketDidCross}
                                 onChange={(e) => setSetupState(s => ({ ...s, wicketDidCross: e.target.checked }))}
-                                className="h-5 w-5 accent-red-600"
+                                className="h-5 w-5 accent-[var(--destructive)]"
                             />
                             <span className="text-sm font-black text-muted-foreground">Batters Crossed</span>
                         </label>

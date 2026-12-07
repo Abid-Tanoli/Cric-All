@@ -133,7 +133,7 @@ const Teams = () => {
       {/* Header */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-8">
         <div>
-          <h1 className="text-4xl lg:text-5xl font-black text-cric-text">MANAGE TEAMS</h1>
+          <h1 className="text-4xl lg:text-5xl font-black text-cric-text">Manage teams</h1>
           <p className="text-cric-muted font-bold text-sm mt-1">{teams.length} total teams</p>
         </div>
         <div className="flex gap-3">

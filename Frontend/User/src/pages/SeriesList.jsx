@@ -274,7 +274,7 @@ export default function SeriesList() {
                     {event.logo ? <img src={event.logo} alt={event.name} className="h-full w-full object-contain" /> : <span className="text-6xl font-black text-white/80">{event.name?.charAt(0)}</span>}
                     <span
                       data-testid={`local-status-${event._id}`}
-                      className={`absolute right-3 top-3 rounded-full px-2 py-0.5 text-sm font-bold capitalize ${event.status === "live" ? "bg-destructive text-destructive-foreground animate-pulse" : event.status === "ongoing" ? "bg-destructive text-destructive-foreground" : event.status === "completed" ? "bg-success text-success-foreground" : "bg-link/30 text-blue-200"}`}
+                      className={`absolute right-3 top-3 rounded-full px-2 py-0.5 text-sm font-bold capitalize ${event.status === "live" ? "bg-destructive text-destructive-foreground" : event.status === "ongoing" ? "bg-destructive text-destructive-foreground" : event.status === "completed" ? "bg-success text-success-foreground" : "bg-white/15 text-night-foreground"}`}
                     >
                       {event.status === "ongoing" ? "in progress" : (event.status || "upcoming")}
                     </span>

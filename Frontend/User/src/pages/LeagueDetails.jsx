@@ -77,9 +77,9 @@ export default function LeagueDetails() {
     <div className="min-h-screen bg-cric-bg text-cric-text font-sans">
 
       {/* Hero */}
-      <div className="bg-success text-success-foreground py-12">
+      <div className="bg-night text-night-foreground py-12">
         <div className="max-w-7xl mx-auto px-4">
-          <Link to="/teams/leagues" className="text-green-200 hover:text-white text-sm font-bold mb-4 inline-block">← Back to Leagues</Link>
+          <Link to="/teams/leagues" className="text-night-muted hover:text-night-foreground text-sm font-bold mb-4 inline-block">← Back to leagues</Link>
           <div className="flex items-center gap-6">
             <div className="w-24 h-24 bg-white/20 rounded-2xl flex items-center justify-center p-3">
               {league.logo ? (
@@ -92,7 +92,7 @@ export default function LeagueDetails() {
             </div>
             <div>
               <h1 className="text-4xl font-black capitalize tracking-tighter italic">{league.name}</h1>
-              <p className="text-green-200/60 text-sm mt-1">{league.description || "Professional cricket league"}</p>
+              <p className="text-night-muted text-sm mt-1">{league.description || "Professional cricket league"}</p>
               <div className="flex gap-4 mt-3">
                 <span className="text-sm font-bold bg-white/20 px-3 py-1 rounded-full">{league.format}</span>
                 <span className="text-sm font-bold bg-white/20 px-3 py-1 rounded-full">{league.status}</span>
@@ -146,7 +146,7 @@ export default function LeagueDetails() {
                 </div>
                 <div className="flex -space-x-2 overflow-hidden">
                   {team.players?.slice(0, 6).map((p, i) => (
-                    <div key={i} className="w-8 h-8 rounded-full border-2 border-white dark:border-slate-800 bg-cric-bg flex items-center justify-center text-sm font-black text-cric-muted">
+                    <div key={i} className="w-8 h-8 rounded-full border-2 border-card bg-cric-bg flex items-center justify-center text-sm font-black text-cric-muted">
                       {p.name?.charAt(0)}
                     </div>
                   ))}

@@ -7,10 +7,10 @@ import { Icon } from "@shared/ui/icons";
 const ROLE_COLORS = {
     Batsman: "bg-link/10 text-link border-link/30",
     Bowler: "bg-success/5 text-success border-success/40",
-    "All-Rounder": "bg-purple-100 text-purple-700 border-purple-300",
-    "Batting-All-Rounder": "bg-cyan-100 text-cyan-700 border-cyan-300",
-    "Bowling-All-Rounder": "bg-lime-100 text-lime-700 border-lime-300",
-    "Wicket-Keeper": "bg-primary/15 text-link border-warning/40",
+    "All-Rounder": "bg-link/10 text-link border-link/30",
+    "Batting-All-Rounder": "bg-link/10 text-link border-link/30",
+    "Bowling-All-Rounder": "bg-success/5 text-success border-success/40",
+    "Wicket-Keeper": "bg-warning-soft text-warning-soft-foreground border-warning/40",
 };
 
 const ROLE_ICON = {
@@ -132,7 +132,7 @@ export default function PlayerProfile() {
 
             {/* Batting Stats */}
             <div className="bg-white rounded-2xl shadow-xl border border-border p-6 mb-8">
-                <h2 className="text-xl font-black text-foreground mb-4"><Icon name="bat" /> BATTING STATISTICS</h2>
+                <h2 className="text-xl font-black text-foreground mb-4"><Icon name="bat" /> Batting statistics</h2>
                 <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-4">
                     {[
                         { label: "Runs", value: battingStats.runs || 0 },
@@ -153,7 +153,7 @@ export default function PlayerProfile() {
 
             {/* Bowling Stats */}
             <div className="bg-white rounded-2xl shadow-xl border border-border p-6 mb-8">
-                <h2 className="text-xl font-black text-foreground mb-4"><Icon name="ball" /> BOWLING STATISTICS</h2>
+                <h2 className="text-xl font-black text-foreground mb-4"><Icon name="ball" /> Bowling statistics</h2>
                 <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-4">
                     {[
                         { label: "Wickets", value: bowlingStats.wickets || 0 },
@@ -174,7 +174,7 @@ export default function PlayerProfile() {
 
             {/* Playing Profile */}
             <div className="bg-white rounded-2xl shadow-xl border border-border p-6">
-                <h2 className="text-xl font-black text-foreground mb-4"><Icon name="list" /> PLAYING PROFILE</h2>
+                <h2 className="text-xl font-black text-foreground mb-4"><Icon name="list" /> Playing profile</h2>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                     <div className="flex items-center gap-4 p-4 bg-muted rounded-xl">
                         <span className="text-3xl"><Icon name="bat" /></span>

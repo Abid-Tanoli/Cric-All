@@ -418,11 +418,11 @@ export default function Series() {
             <div className="text-2xl font-black text-link">{upcomingMatches.length}</div>
             <div className="text-sm font-bold text-link mt-1">Upcoming</div>
           </div>
-          <div className="bg-cric-card rounded-xl p-4 border border-purple-200 text-center col-span-2 sm:col-span-2 lg:col-span-1">
-            <div className="text-2xl font-black text-purple-600">
+          <div className="bg-cric-card rounded-xl p-4 border border-link/30 text-center col-span-2 sm:col-span-2 lg:col-span-1">
+            <div className="text-2xl font-black text-link">
               {stats.boundaryMeter?.sixes || 0}/{stats.boundaryMeter?.fours || 0}
             </div>
-            <div className="text-sm font-bold text-purple-600 mt-1">6s / 4s</div>
+            <div className="text-sm font-bold text-ball-six-text mt-1">6s / 4s</div>
           </div>
         </div>
         {/* Home Tab */}
@@ -669,7 +669,7 @@ export default function Series() {
                                   {f}
                                 </span>
                               ))}
-                              {!entry.seriesForm?.length && <span className="text-sm text-slate-300">-</span>}
+                              {!entry.seriesForm?.length && <span className="text-sm text-muted-foreground">-</span>}
                             </div>
                           </td>
                         </tr>
@@ -857,7 +857,7 @@ export default function Series() {
         {activeTab === "teams" && (
           <div className="space-y-6">
           <h2 className="text-xl font-black text-cric-text capitalize tracking-tight flex items-center gap-2">
-              <span className="w-2 h-6 bg-purple-600 rounded-full"></span>
+              <span className="w-2 h-6 bg-link rounded-full"></span>
               Team Squads
             </h2>
             {squads.length === 0 ? (
@@ -873,7 +873,7 @@ export default function Series() {
                         {squad.team?.logo && <img src={squad.team.logo} alt={squad.team.name} className="w-10 h-10 rounded-lg object-cover" />}
                         <div>
                           <h3 className="text-lg font-black capitalize">{squad.team?.name || squad.name}</h3>
-                          <p className="text-sm text-blue-200 font-bold">{squad.players?.length || 0} Players</p>
+                          <p className="text-sm text-night-muted font-bold">{squad.players?.length || 0} Players</p>
                         </div>
                       </div>
                     </div>

@@ -95,26 +95,26 @@ export default function InningsDashboard({ innings, match }) {
   };
 
   return (
-    <div className="bg-cric-card rounded-[2rem] shadow-2xl shadow-slate-200 border border-cric-border overflow-hidden mb-6">
+    <div className="bg-cric-card rounded-[2rem] shadow-sm border border-cric-border overflow-hidden mb-6">
       {/* Powerplay Status Indicator */}
       {match?.powerplayConfig?.enabled && innings?.powerplayStatus && (
         <div className={`px-6 py-3 border-b ${innings.powerplayStatus.isActive
-            ? "bg-muted border-purple-200"
+            ? "bg-muted border-link/30"
             : "bg-cric-bg border-cric-border"
           }`}>
           <div className="flex items-center gap-3">
             <div className={`w-2.5 h-2.5 rounded-full ${innings.powerplayStatus.isActive
-                ? "bg-purple-500 animate-pulse"
+                ? "bg-link animate-pulse"
                 : "bg-cric-muted"
               }`}></div>
             <span className={`text-sm font-black capitalize ${innings.powerplayStatus.isActive
-                ? "text-purple-700"
+                ? "text-link"
                 : "text-cric-muted"
               }`}>
               {innings.powerplayStatus.isActive ? "Powerplay Active" : "Powerplay Completed"}
             </span>
             {innings.powerplayStatus.isActive && (
-              <span className="text-sm font-bold text-purple-600 ml-2">
+              <span className="text-sm font-bold text-link ml-2">
                 {innings.powerplayStatus.currentOver + 1}/{match.powerplayConfig.overs}
               </span>
             )}

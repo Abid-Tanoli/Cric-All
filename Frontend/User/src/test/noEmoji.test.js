@@ -9,6 +9,10 @@ import { fileURLToPath } from "node:url";
 const FRONTEND = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
 const ROOTS = ["User/src", "Admin/src", "Shared", "User/index.html", "Admin/index.html"];
 const EMOJI = /[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}]/u;
+// An emoji typed as an escape ("🎙" or "\u{1F399}") renders the same, so decode
+// escapes before testing the line (a microphone escape hid in the scoring commentary heading).
+const decodeEscapes = (line) =>
+  line.replace(/\\u\{([0-9a-fA-F]{1,6})\}|\\u([0-9a-fA-F]{4})/g, (m, long, short) => String.fromCodePoint(parseInt(long || short, 16)));
 
 function sourceFiles(dir, out = []) {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
@@ -32,7 +36,7 @@ describe("no emojis in the UI", () => {
         readFileSync(file, "utf8")
           .split(/\r?\n/)
           .forEach((line, i) => {
-            if (EMOJI.test(line) && !/console\.(log|warn|error|info|debug)/.test(line)) {
+            if (EMOJI.test(decodeEscapes(line)) && !/console\.(log|warn|error|info|debug)/.test(line)) {
               hits.push(`${path.relative(FRONTEND, file).replace(/\\/g, "/")}:${i + 1}: ${line.trim().slice(0, 80)}`);
             }
           });

@@ -73,16 +73,16 @@ const FormTracker = ({ recentMatches, playerId }) => {
             className="mx-auto"
           >
             {/* Y-axis labels */}
-            <text x="-8" y={chartHeight + 4} textAnchor="end" fontSize="14" fill="#94a3b8" fontWeight="bold">
+            <text x="-8" y={chartHeight + 4} textAnchor="end" fontSize="14" fill="var(--muted-foreground)" fontWeight="bold">
               0
             </text>
-            <text x="-8" y={chartHeight * 0.25 + 4} textAnchor="end" fontSize="14" fill="#94a3b8" fontWeight="bold">
+            <text x="-8" y={chartHeight * 0.25 + 4} textAnchor="end" fontSize="14" fill="var(--muted-foreground)" fontWeight="bold">
               {Math.round(maxRuns * 0.75)}
             </text>
-            <text x="-8" y={chartHeight * 0.5 + 4} textAnchor="end" fontSize="14" fill="#94a3b8" fontWeight="bold">
+            <text x="-8" y={chartHeight * 0.5 + 4} textAnchor="end" fontSize="14" fill="var(--muted-foreground)" fontWeight="bold">
               {Math.round(maxRuns * 0.5)}
             </text>
-            <text x="-8" y={chartHeight * 0.75 + 4} textAnchor="end" fontSize="14" fill="#94a3b8" fontWeight="bold">
+            <text x="-8" y={chartHeight * 0.75 + 4} textAnchor="end" fontSize="14" fill="var(--muted-foreground)" fontWeight="bold">
               {Math.round(maxRuns * 0.25)}
             </text>
 
@@ -94,7 +94,7 @@ const FormTracker = ({ recentMatches, playerId }) => {
                 y1={chartHeight * ratio}
                 x2={chartWidth}
                 y2={chartHeight * ratio}
-                stroke="#e2e8f0"
+                stroke="var(--border)"
                 strokeDasharray="4 4"
               />
             ))}
@@ -106,12 +106,12 @@ const FormTracker = ({ recentMatches, playerId }) => {
               const y = chartHeight - barH;
               const color =
                 inn.runs >= 50
-                  ? "#22c55e"
+                  ? "var(--success)"
                   : inn.runs >= 30
-                  ? "#eab308"
+                  ? "var(--chart-4)"
                   : inn.runs >= 15
-                  ? "#eb6834"
-                  : "#ef4444";
+                  ? "var(--chart-2)"
+                  : "var(--destructive)";
 
               return (
                 <g key={idx}>
@@ -132,7 +132,7 @@ const FormTracker = ({ recentMatches, playerId }) => {
                     textAnchor="middle"
                     fontSize="14"
                     fontWeight="bold"
-                    fill="#1e293b"
+                    fill="var(--foreground)"
                   >
                     {inn.runs}
                   </text>
@@ -142,7 +142,7 @@ const FormTracker = ({ recentMatches, playerId }) => {
                       y={chartHeight + 14}
                       textAnchor="middle"
                       fontSize="14"
-                      fill="#8b5cf6"
+                      fill="var(--link)"
                       fontWeight="bold"
                     >
                       {inn.wickets}w
@@ -153,7 +153,7 @@ const FormTracker = ({ recentMatches, playerId }) => {
                     y={chartHeight + 30}
                     textAnchor="middle"
                     fontSize="14"
-                    fill="#94a3b8"
+                    fill="var(--muted-foreground)"
                     fontWeight="bold"
                     style={{ textTransform: "capitalize" }}
                   >

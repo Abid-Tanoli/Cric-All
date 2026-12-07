@@ -270,7 +270,7 @@ export default function ManagePlayers() {
               <button
                 onClick={handleBulkDelete}
                 disabled={bulkDeleting}
-                className="px-6 py-3 bg-destructive hover:bg-destructive/90 disabled:opacity-50 disabled:cursor-not-allowed text-destructive-foreground rounded-xl font-black text-sm capitalize shadow-lg shadow-red-900/20 transition-all active:scale-95"
+                className="px-6 py-3 bg-destructive hover:bg-destructive/90 disabled:opacity-50 disabled:cursor-not-allowed text-destructive-foreground rounded-xl font-black text-sm capitalize shadow-sm transition-all active:scale-95"
               >
                 {bulkDeleting ? "Deleting..." : `Delete Selected (${selectedPlayers.length})`}
               </button>

@@ -39,7 +39,7 @@ const inputCls =
 const btnPrimary =
   'bg-night hover:bg-night/90 text-night-foreground font-black text-sm capitalize rounded-xl px-4 py-2 disabled:opacity-50';
 const btnGhost =
-  'bg-border hover:bg-slate-300 text-foreground font-black text-sm capitalize rounded-xl px-4 py-2';
+  'bg-muted hover:bg-accent text-foreground font-black text-sm capitalize rounded-xl px-4 py-2';
 const btnDanger =
   'bg-destructive hover:bg-destructive/90 text-destructive-foreground font-black text-sm capitalize rounded-xl px-4 py-2';
 

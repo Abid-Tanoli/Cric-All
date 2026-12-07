@@ -239,7 +239,7 @@ export default function SimpleHome({ matches = [], loading = false, tournaments 
           <h1 id="home-hero" className="text-2xl font-bold">
             Local cricket, live
           </h1>
-          <p className="mt-1 text-base text-slate-300">
+          <p className="mt-1 text-base text-night-muted">
             {loading && matches.length === 0
               ? "Loading matches…"
               : summary.length

@@ -53,9 +53,9 @@ const formatDate = (value) => {
 
 const stateLabel = (match = {}) => {
   const state = String(match.ms || match.state || '').toLowerCase();
-  if (state === 'live') return 'LIVE';
-  if (state === 'result') return 'RESULT';
-  return 'UPCOMING';
+  if (state === 'live') return 'Live';
+  if (state === 'result') return 'Result';
+  return 'Upcoming';
 };
 
 const stateClass = (match = {}) => {

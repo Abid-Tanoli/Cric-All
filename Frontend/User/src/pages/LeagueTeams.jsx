@@ -29,14 +29,13 @@ export default function LeagueTeams() {
   return (
     <div className="min-h-screen bg-cric-bg text-cric-text font-sans">
       {/* Hero */}
-      <div className="bg-success text-success-foreground py-12 relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-white/10 rounded-full -mr-48 -mt-48 blur-3xl" />
+      <div className="bg-night text-night-foreground py-12 relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 relative">
           <div className="flex items-center gap-4 mb-2">
-            <Link to="/teams" className="text-green-200 hover:text-white text-sm font-bold">← Back to Categories</Link>
+            <Link to="/teams" className="text-night-muted hover:text-night-foreground text-sm font-bold">← Back to categories</Link>
           </div>
           <h1 className="text-4xl font-black capitalize tracking-tighter italic"><Icon name="trophy" /> International Leagues</h1>
-          <p className="text-green-200/60 font-black text-sm mt-2">Professional franchise leagues worldwide</p>
+          <p className="text-night-muted font-bold text-sm mt-2">Professional franchise leagues worldwide</p>
         </div>
       </div>
 

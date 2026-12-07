@@ -20,10 +20,10 @@ const zoneAngle = (angle) => {
 };
 
 const getBarColor = (runs) => {
-  if (runs >= 6) return '#a855f7';
-  if (runs >= 4) return '#3b82f6';
-  if (runs >= 2) return '#f59e0b';
-  return '#94a3b8';
+  if (runs >= 6) return 'var(--ball-six-text)';
+  if (runs >= 4) return 'var(--ball-four)';
+  if (runs >= 2) return 'var(--chart-3)';
+  return 'var(--muted-foreground)';
 };
 
 const SpikeGraph = ({ shots = [], playerName = "Batsman" }) => {
@@ -70,14 +70,14 @@ const SpikeGraph = ({ shots = [], playerName = "Batsman" }) => {
           {/* Grid lines */}
           {[0.25, 0.5, 0.75].map(pct => (
             <div key={pct} className="absolute w-full border-t border-border" style={{ bottom: `${pct * 100}%` }}>
-              <span className="absolute -left-6 -top-2 text-sm font-bold text-slate-300">{Math.round(pct * maxCount)}</span>
+              <span className="absolute -left-6 -top-2 text-sm font-bold text-muted-foreground">{Math.round(pct * maxCount)}</span>
             </div>
           ))}
 
           {ZONES.map(zone => {
             const st = zoneStats[zone.label];
             const height = st.count > 0 ? (st.count / maxCount) * 100 : 2;
-            const color = st.boundaries > 0 || st.sixes > 0 ? '#3b82f6' : '#94a3b8';
+            const color = st.boundaries > 0 || st.sixes > 0 ? 'var(--ball-four)' : 'var(--muted-foreground)';
 
             return (
               <div key={zone.label} className="flex-1 flex flex-col items-center group relative">
@@ -118,7 +118,7 @@ const SpikeGraph = ({ shots = [], playerName = "Batsman" }) => {
             <span className="text-muted-foreground">Boundaries</span>
           </div>
           <div className="flex items-center gap-1.5">
-            <div className="w-3 h-3 rounded bg-purple-500" />
+            <div className="w-3 h-3 rounded bg-link" />
             <span className="text-muted-foreground">Sixes</span>
           </div>
         </div>

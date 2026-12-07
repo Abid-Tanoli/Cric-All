@@ -323,8 +323,8 @@ export default React.memo(function PitchMap({
             {(selectedLine || selectedLength || selectedShot) && (
                 <div className="bg-black/15 border border-white/5 rounded-2xl px-3 py-2">
                     <div className="flex flex-wrap gap-1.5 items-center">
-                        {selectedLine && <span className="text-sm font-black capitalize px-2.5 py-[3px] rounded-full bg-link/15 text-blue-400 border border-link/20">{LINE_ZONES.find(z => z.id === selectedLine)?.label}</span>}
-                        {selectedLength && <span className="text-sm font-black capitalize px-2.5 py-[3px] rounded-full bg-success/15 text-green-400 border border-success/20">{LENGTH_ZONES.find(z => z.id === selectedLength)?.label}</span>}
+                        {selectedLine && <span className="text-sm font-black capitalize px-2.5 py-[3px] rounded-full bg-link/10 text-link border border-link/30">{LINE_ZONES.find(z => z.id === selectedLine)?.label}</span>}
+                        {selectedLength && <span className="text-sm font-black capitalize px-2.5 py-[3px] rounded-full bg-success/5 text-success border border-success/30">{LENGTH_ZONES.find(z => z.id === selectedLength)?.label}</span>}
                         {selectedShot && <span className="text-sm font-black capitalize px-2.5 py-[3px] rounded-full bg-primary/15 text-link border border-link/20">{shotLabel(selectedShot)}</span>}
                     </div>
                 </div>

@@ -50,7 +50,7 @@ export default function CommentaryTab({
           {[
             { key: 'all', label: 'All' },
             { key: 'fours', label: 'Fours', color: 'bg-cric-accent' },
-            { key: 'sixes', label: 'Sixes', color: 'bg-purple-600' },
+            { key: 'sixes', label: 'Sixes', color: 'bg-ball-six' },
             { key: 'wickets', label: 'Wickets', color: 'bg-destructive' },
           ].map(f => (
             <button

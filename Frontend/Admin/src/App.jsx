@@ -44,7 +44,7 @@ const Issues = lazy(() => import("./pages/Issues"));
 const EmailVerificationSupport = lazy(() => import("./pages/EmailVerificationSupport"));
 
 const PageLoader = () => (
-  <div className="min-h-screen bg-slate-900 flex items-center justify-center">
+  <div className="min-h-screen bg-night flex items-center justify-center">
     <div className="w-10 h-10 border-4 border-cric-accent border-t-transparent rounded-full animate-spin" />
   </div>
 );

@@ -142,6 +142,12 @@ const TEXT_PAIRS = [
   ["--ball-six-foreground", "--ball-six"],
   ["--ball-wicket-foreground", "--ball-wicket"],
   ["--ball-extra-foreground", "--ball-extra"],
+  // A six written as text (counts, labels): Tape Yellow itself is a fill only.
+  ["--ball-six-text", "--card"],
+  ["--ball-six-text", "--background"],
+  // Night Ink bands (page heroes, the wagon wheel ground) look the same in both themes.
+  ["--night-foreground", "--night"],
+  ["--night-muted", "--night"],
   ["--sidebar-foreground", "--sidebar"],
   ["--sidebar-primary-foreground", "--sidebar-primary"],
   ["--sidebar-accent-foreground", "--sidebar-accent"],

@@ -20,22 +20,22 @@ const ToastNotifications = ({ events = [] }) => {
   const getToastStyle = (type) => {
     switch (type) {
       case 'wicket':
-        return 'bg-destructive border-destructive text-destructive-foreground';
+        return 'bg-ball-wicket border-ball-wicket text-ball-wicket-foreground';
       case 'four':
-        return 'bg-link border-link text-link-foreground';
+        return 'bg-ball-four border-ball-four text-ball-four-foreground';
       case 'six':
-        return 'bg-purple-600 border-purple-400 text-white';
+        return 'bg-ball-six border-ball-six text-ball-six-foreground';
       case '50':
       case '100':
         return 'bg-primary border-warning text-primary-foreground';
       case 'over':
-        return 'bg-slate-600 border-input text-white';
+        return 'bg-night border-night text-night-foreground';
       case 'innings':
-        return 'bg-purple-600 border-purple-400 text-white';
+        return 'bg-link border-link text-link-foreground';
       case 'result':
         return 'bg-success border-success text-success-foreground';
       case 'drs':
-        return 'bg-teal-600 border-teal-400 text-white';
+        return 'bg-night border-night text-night-foreground';
       default:
         return 'bg-night border-input text-night-foreground';
     }

@@ -34,7 +34,7 @@ export default function ResetPassword() {
       <div className="w-full max-w-md">
         <div className="bg-cric-card rounded-2xl shadow-xl p-6 sm:p-8 border border-cric-border">
           <div className="text-center mb-8">
-            <h1 className="text-3xl font-black text-cric-text">RESET PASSWORD</h1>
+            <h1 className="text-3xl font-black text-cric-text">Reset password</h1>
             <p className="text-cric-muted mt-2">Choose a new password for your account</p>
           </div>
 

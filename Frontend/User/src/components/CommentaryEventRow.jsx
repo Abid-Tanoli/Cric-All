@@ -4,7 +4,7 @@ const TINT = {
   bowler:
     "border-link/30 bg-link/10 text-link",
   batter:
-    "border-violet-200 bg-violet-50 text-violet-900 dark:border-violet-800 dark:bg-violet-900/25 dark:text-violet-200",
+    "border-link/30 bg-link/10 text-link",
 };
 
 export default function CommentaryEventRow({ event }) {

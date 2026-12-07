@@ -1,10 +1,10 @@
 export const SHOT_CATEGORIES = {
-  front_foot: { label: 'Front-Foot Shots', color: '#3b82f6', desc: 'Vertical-bat front foot shots' },
-  back_foot: { label: 'Back-Foot Shots', color: '#8b5cf6', desc: 'Horizontal-bat back foot shots' },
-  leg_side: { label: 'Leg-Side Shots', color: '#22c55e', desc: 'Leg-side attacking shots' },
-  unorthodox: { label: 'Unorthodox / Modern', color: '#f59e0b', desc: 'Modern T20 innovation strokes' },
-  power: { label: 'Power / Lofted Shots', color: '#ef4444', desc: 'Powerful lofted shots' },
-  defensive: { label: 'Defensive / Others', color: '#6b7280', desc: 'Block, leave, miss, edge' },
+  front_foot: { label: 'Front-Foot Shots', color: '#2a78d6', desc: 'Vertical-bat front foot shots' },
+  back_foot: { label: 'Back-Foot Shots', color: '#1f4fd1', desc: 'Horizontal-bat back foot shots' },
+  leg_side: { label: 'Leg-Side Shots', color: '#1baf7a', desc: 'Leg-side attacking shots' },
+  unorthodox: { label: 'Unorthodox / Modern', color: '#eda100', desc: 'Modern T20 innovation strokes' },
+  power: { label: 'Power / Lofted Shots', color: '#c8102e', desc: 'Powerful lofted shots' },
+  defensive: { label: 'Defensive / Others', color: '#64708a', desc: 'Block, leave, miss, edge' },
 };
 
 const angleRad = (deg) => (deg - 90) * (Math.PI / 180);

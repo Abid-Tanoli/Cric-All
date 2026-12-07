@@ -148,11 +148,11 @@ export default function Rankings() {
 
   return (
     <div className="min-h-screen bg-cric-bg text-cric-text font-sans">
-      <div className="bg-cric-accent text-cric-on-accent">
+      <div className="bg-night text-night-foreground">
         <div className="mx-auto max-w-7xl px-4 py-10">
-          <p className="text-sm font-black text-blue-200">CricAll Leaderboards</p>
+          <p className="text-sm font-bold text-night-muted">CricAll Leaderboards</p>
           <h1 className="mt-3 text-4xl font-black tracking-tight sm:text-5xl">Rankings</h1>
-          <p className="mt-3 max-w-3xl text-sm font-semibold text-blue-100/80">
+          <p className="mt-3 max-w-3xl text-sm font-semibold text-night-muted">
             Team and player leaderboards, filterable by organization type, team type and location.
           </p>
 
@@ -163,7 +163,7 @@ export default function Rankings() {
                 onClick={() => setSection(item.key)}
                 aria-pressed={section === item.key}
                 className={`shrink-0 rounded-xl px-5 py-3 text-sm font-black capitalize transition-all ${
-                  section === item.key ? "bg-cric-card text-cric-accent" : "bg-white/10 text-blue-100 hover:bg-white/20"
+                  section === item.key ? "bg-primary text-primary-foreground" : "bg-white/10 text-night-foreground hover:bg-white/20"
                 }`}
               >
                 {item.label}

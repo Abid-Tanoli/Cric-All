@@ -9,7 +9,7 @@ export default function BallBadge({ ball, small = false }) {
     : tone === "wicket"
       ? "bg-destructive text-destructive-foreground"
       : tone === "boundary"
-        ? (ball.runs === 6 && !ball.isWide && !ball.isNoBall ? "bg-purple-600 text-cric-on-accent" : "bg-cric-accent text-cric-on-accent")
+        ? (ball.runs === 6 && !ball.isWide && !ball.isNoBall ? "bg-ball-six text-ball-six-foreground" : "bg-cric-accent text-cric-on-accent")
         : tone === "extra" ? "bg-primary text-primary-foreground" : "bg-cric-border text-cric-muted";
   return (
     <div className={`${base} ${color} flex items-center justify-center font-black shrink-0 shadow-sm`}>

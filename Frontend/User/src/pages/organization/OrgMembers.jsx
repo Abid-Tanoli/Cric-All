@@ -334,7 +334,7 @@ export default function OrgMembers({ orgId, access, currentUserId, onChanged }) 
                         the member list as an admin.
                       </p>
                       <div className="mt-3 flex flex-wrap gap-3">
-                        <Button size="sm" className="bg-amber-700 text-white hover:bg-warning/90"
+                        <Button size="sm" className="bg-warning text-warning-foreground hover:bg-warning/90"
                           type="button"
                           onClick={() => doTransfer(member)}
                           disabled={busy}

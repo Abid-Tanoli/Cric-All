@@ -3,15 +3,15 @@ import { api } from "../services/api";
 import { initSocket } from "../services/socket";
 
 const BADGE = {
-  6: { marker: "6", label: "SIX!", class: "bg-purple-600" },
-  4: { marker: "4", label: "FOUR!", class: "bg-link" },
-  0: { marker: "0", label: "DOT", class: "bg-slate-600" },
-  W: { marker: "W", label: "OUT!", class: "bg-destructive" },
+  6: { marker: "6", label: "Six!", class: "bg-ball-six text-ball-six-foreground" },
+  4: { marker: "4", label: "Four!", class: "bg-ball-four text-ball-four-foreground" },
+  0: { marker: "0", label: "Dot", class: "bg-ball-dot text-ball-dot-foreground" },
+  W: { marker: "W", label: "Out!", class: "bg-ball-wicket text-ball-wicket-foreground" },
 };
 
 function getBadge(runs, isWicket) {
   if (isWicket) return BADGE.W;
-  return BADGE[runs] || { marker: String(runs), label: `${runs}`, class: "bg-slate-500" };
+  return BADGE[runs] || { marker: String(runs), label: `${runs}`, class: "bg-muted text-foreground" };
 }
 
 export default function SeriesLiveCommentary({ seriesId }) {
@@ -101,7 +101,7 @@ export default function SeriesLiveCommentary({ seriesId }) {
           <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-success opacity-75" />
           <span className="relative inline-flex rounded-full h-3 w-3 bg-success" />
         </span>
-        <h3 className="text-cric-on-accent font-black text-sm">LIVE COMMENTARY</h3>
+        <h3 className="text-cric-on-accent font-black text-sm">Live commentary</h3>
       </div>
 
       <div className="p-4 space-y-3">
@@ -123,7 +123,7 @@ export default function SeriesLiveCommentary({ seriesId }) {
                   <span className="text-sm font-bold text-cric-muted capitalize">
                     {item.over}
                   </span>
-                  <span className={`inline-block px-2 py-0.5 rounded-full text-sm font-black text-white ${badge.class}`}>
+                  <span className={`inline-block px-2 py-0.5 rounded-full text-sm font-black ${badge.class}`}>
                     {badge.marker} {badge.label}
                   </span>
                 </div>

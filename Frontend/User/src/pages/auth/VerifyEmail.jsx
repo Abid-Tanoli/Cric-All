@@ -17,7 +17,7 @@ export default function VerifyEmail() {
     <div className="min-h-screen flex items-center justify-center bg-cric-bg p-6">
       <div className="w-full max-w-md">
         <div className="bg-cric-card rounded-2xl shadow-xl p-6 sm:p-8 border border-cric-border">
-          <h1 className="text-3xl font-black text-cric-text">VERIFY EMAIL</h1>
+          <h1 className="text-3xl font-black text-cric-text">Verify email</h1>
           {token && (
             <p role="status" className="mt-3 rounded-lg bg-cric-accent/10 px-4 py-3 text-sm font-semibold text-cric-text">
               Verification links have been replaced by a 6-digit code. Enter the code from your email below.

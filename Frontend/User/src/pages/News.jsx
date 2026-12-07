@@ -5,17 +5,13 @@ import { featureFlags } from "../config/features";
 export default function News() {
   return (
     <div className="bg-cric-bg min-h-screen">
-      <div className="bg-cric-accent pt-32 pb-20 px-4 text-center relative overflow-hidden">
-        <div className="absolute top-0 left-0 w-full h-full opacity-10">
-          <div className="absolute top-0 left-0 w-64 h-64 bg-link rounded-full -ml-32 -mt-32 blur-3xl" />
-          <div className="absolute bottom-0 right-0 w-96 h-96 bg-destructive rounded-full -mr-48 -mb-48 blur-3xl" />
-        </div>
+      <div className="bg-night pt-32 pb-20 px-4 text-center relative overflow-hidden">
         
         <div className="max-w-4xl mx-auto relative z-10">
-          <h1 className="text-5xl md:text-7xl font-black text-cric-on-accent italic capitalize tracking-tighter leading-none mb-6">
-            Latest <span className="text-link">Stories</span>
+          <h1 className="text-5xl md:text-7xl font-black text-night-foreground italic capitalize tracking-tighter leading-none mb-6">
+            Latest <span className="text-primary">Stories</span>
           </h1>
-          <p className="text-blue-200/60 text-lg md:text-xl font-bold capitalize max-w-2xl mx-auto italic">
+          <p className="text-night-muted text-lg md:text-xl font-bold max-w-2xl mx-auto">
             Official reports, press releases, and behind-the-scenes insights from the league.
           </p>
         </div>

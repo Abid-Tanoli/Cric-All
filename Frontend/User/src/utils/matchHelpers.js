@@ -247,7 +247,7 @@ export const ballClass = (ball) => {
   if (ball?.wicketCancelled) return "bg-primary text-primary-foreground ring-2 ring-destructive";
   if (ball?.isWicket) return "bg-destructive text-destructive-foreground";
   if (ball?.isWide || ball?.isNoBall) return "bg-primary text-primary-foreground";
-  if (ball?.runs === 6) return "bg-purple-600 text-white";
+  if (ball?.runs === 6) return "bg-ball-six text-ball-six-foreground";
   if (ball?.runs === 4) return "bg-link text-link-foreground";
   if ((ball?.runs || 0) > 0) return "bg-night text-night-foreground";
   return "bg-border text-muted-foreground";
@@ -273,7 +273,7 @@ export const labelize = (value) =>
 
 export const TAG_COLORS = {
   "line-length": "bg-link/10 text-link border-link/30",
-  movement: "bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300 border-purple-200 dark:border-purple-700",
+  movement: "bg-link/10 text-link border-link/30 ",
   shot: "bg-success/5 text-success border-success/40",
   direction: "bg-warning-soft text-warning border-warning/40",
   default: "bg-muted text-muted-foreground border-border",

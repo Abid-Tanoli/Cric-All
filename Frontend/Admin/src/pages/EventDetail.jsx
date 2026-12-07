@@ -185,7 +185,7 @@ export default function EventDetail() {
                 </div>
 
                 <div className="relative max-w-7xl mx-auto px-4 py-12">
-                    <div className="flex items-center gap-2 text-sm text-blue-300 mb-6">
+                    <div className="flex items-center gap-2 text-sm text-night-muted mb-6">
                         <Link to="/admin/events" className="hover:text-white transition-colors">Events</Link>
                         <span>•</span>
                         <span>{event.name}</span>
@@ -208,12 +208,12 @@ export default function EventDetail() {
                                     {event.status}
                                 </span>
                             </div>
-                            <p className="text-sm text-blue-200 mt-3">
+                            <p className="text-sm text-night-muted mt-3">
                                 {event.startDate ? formatDate(event.startDate) : 'TBD'} - {event.endDate ? formatDate(event.endDate) : 'TBD'}
                                 {event.venue && ` • ${event.venue}`}
                             </p>
                             {event.description && (
-                                <p className="text-sm text-blue-300 mt-2 max-w-2xl">{event.description}</p>
+                                <p className="text-sm text-night-muted mt-2 max-w-2xl">{event.description}</p>
                             )}
                         </div>
                     </div>
@@ -231,7 +231,7 @@ export default function EventDetail() {
                             <button
                                 key={tab.key}
                                 onClick={() => setActiveTab(tab.key)}
-                                className={`px-6 py-4 text-sm font-black capitalize transition-all relative whitespace-nowrap flex items-center gap-2 ${activeTab === tab.key ? 'text-white' : 'text-blue-200/60 hover:text-white'}`}
+                                className={`px-6 py-4 text-sm font-black capitalize transition-all relative whitespace-nowrap flex items-center gap-2 ${activeTab === tab.key ? 'text-white' : 'text-night-muted hover:text-white'}`}
                             >
                                 <Icon name={tab.icon} />
                                 <span>{tab.label}</span>
@@ -344,7 +344,7 @@ export default function EventDetail() {
                                                                 <span className="font-bold text-sm text-foreground text-center">{team.shortName || team.name || 'Team'}</span>
                                                             </div>
                                                         ))}
-                                                        <span className="text-3xl font-black text-slate-300">VS</span>
+                                                        <span className="text-3xl font-black text-muted-foreground">VS</span>
                                                     </div>
                                                     <p className="text-center text-sm text-muted-foreground font-bold mt-2">{match.venue || 'Venue TBA'}</p>
                                                 </div>
@@ -360,7 +360,7 @@ export default function EventDetail() {
                             <div className="bg-white rounded-2xl shadow-xl overflow-hidden border border-border">
                                 <div className="bg-night text-white px-6 py-4 flex items-center justify-between">
                                     <h3 className="text-lg font-black capitalize tracking-tight"><Icon name="chart" /> Points Table</h3>
-                                    <Link to="/admin/points-table" className="text-sm font-bold text-blue-200 hover:text-white">Full Table →</Link>
+                                    <Link to="/admin/points-table" className="text-sm font-bold text-night-muted hover:text-white">Full Table →</Link>
                                 </div>
                                 <div className="overflow-x-auto">
                                     <table className="w-full text-sm">
@@ -414,12 +414,12 @@ export default function EventDetail() {
                                                 <span className="text-2xl"><Icon name="six" /></span>
                                                 <span className="text-sm font-bold text-muted-foreground">6s</span>
                                             </div>
-                                            <p className="text-5xl font-black text-purple-600">{boundaryStats.sixes}</p>
+                                            <p className="text-5xl font-black text-ball-six-text">{boundaryStats.sixes}</p>
                                             {boundaryStats.mostSixes.length > 0 && (
                                                 <div className="mt-3 text-left">
                                                     {boundaryStats.mostSixes.slice(0, 3).map((p, idx) => (
                                                         <p key={idx} className="text-sm font-bold text-muted-foreground">
-                                                            {p.name} - <span className="text-purple-600">{p.count}</span>
+                                                            {p.name} - <span className="text-ball-six-text">{p.count}</span>
                                                         </p>
                                                     ))}
                                                 </div>
@@ -430,12 +430,12 @@ export default function EventDetail() {
                                                 <span className="text-2xl"><Icon name="bat" /></span>
                                                 <span className="text-sm font-bold text-muted-foreground">4s</span>
                                             </div>
-                                            <p className="text-5xl font-black text-pink-600">{boundaryStats.fours}</p>
+                                            <p className="text-5xl font-black text-link">{boundaryStats.fours}</p>
                                             {boundaryStats.mostFours.length > 0 && (
                                                 <div className="mt-3 text-left">
                                                     {boundaryStats.mostFours.slice(0, 3).map((p, idx) => (
                                                         <p key={idx} className="text-sm font-bold text-muted-foreground">
-                                                            {p.name} - <span className="text-pink-600">{p.count}</span>
+                                                            {p.name} - <span className="text-ball-six-text">{p.count}</span>
                                                         </p>
                                                     ))}
                                                 </div>
@@ -447,15 +447,15 @@ export default function EventDetail() {
                                 {/* Top Run Scorers */}
                                 {topRunScorers.length > 0 && (
                                     <div className="bg-white rounded-2xl shadow-xl overflow-hidden border border-border">
-                                        <div className="bg-link text-link-foreground px-6 py-4 flex items-center justify-between">
+                                        <div className="bg-night text-night-foreground px-6 py-4 flex items-center justify-between">
                                             <h3 className="text-lg font-black capitalize tracking-tight"><Icon name="bat" /> Top Run Scorers</h3>
-                                            <span className="text-sm font-bold text-blue-200">View full list →</span>
+                                            <span className="text-sm font-bold text-night-muted">View full list →</span>
                                         </div>
                                         <div className="divide-y divide-border">
                                             {topRunScorers.slice(0, 5).map((player, idx) => (
                                                 <div key={idx} className="p-4 flex items-center justify-between">
                                                     <div className="flex items-center gap-4">
-                                                        <span className="text-lg font-black text-slate-300 w-8">{idx + 1}</span>
+                                                        <span className="text-lg font-black text-muted-foreground w-8">{idx + 1}</span>
                                                         <div>
                                                             <p className="font-bold text-sm text-foreground">{player.name}</p>
                                                             <p className="text-sm text-muted-foreground">{player.team}</p>
@@ -474,15 +474,15 @@ export default function EventDetail() {
                                 {/* Top Wicket Takers */}
                                 {topWicketTakers.length > 0 && (
                                     <div className="bg-white rounded-2xl shadow-xl overflow-hidden border border-border">
-                                        <div className="bg-success text-success-foreground px-6 py-4 flex items-center justify-between">
+                                        <div className="bg-night text-night-foreground px-6 py-4 flex items-center justify-between">
                                             <h3 className="text-lg font-black capitalize tracking-tight"><Icon name="ball" /> Top Wicket Takers</h3>
-                                            <span className="text-sm font-bold text-green-200">View full list →</span>
+                                            <span className="text-sm font-bold text-night-muted">View full list →</span>
                                         </div>
                                         <div className="divide-y divide-border">
                                             {topWicketTakers.slice(0, 5).map((player, idx) => (
                                                 <div key={idx} className="p-4 flex items-center justify-between">
                                                     <div className="flex items-center gap-4">
-                                                        <span className="text-lg font-black text-slate-300 w-8">{idx + 1}</span>
+                                                        <span className="text-lg font-black text-muted-foreground w-8">{idx + 1}</span>
                                                         <div>
                                                             <p className="font-bold text-sm text-foreground">{player.name}</p>
                                                             <p className="text-sm text-muted-foreground">{player.team}</p>
@@ -512,14 +512,14 @@ export default function EventDetail() {
                                                     {team.logo && <img src={team.logo} alt={team.name} className="w-10 h-10 rounded-lg object-cover" />}
                                                     <div>
                                                         <h3 className="text-lg font-black capitalize">{team.name || 'Team'}</h3>
-                                                        <p className="text-sm text-blue-200">{squad.players?.length || 0} Players</p>
+                                                        <p className="text-sm text-night-muted">{squad.players?.length || 0} Players</p>
                                                     </div>
                                                 </div>
                                             </div>
                                             <div className="p-6">
                                                 <div className="flex items-center gap-4 mb-4 text-sm font-bold">
                                                     <span className="text-link">C: {squad.players?.find(p => p._id === squad.captain)?.name || 'TBD'}</span>
-                                                    <span className="text-purple-600">VC: {squad.players?.find(p => p._id === squad.viceCaptain)?.name || 'TBD'}</span>
+                                                    <span className="text-link">VC: {squad.players?.find(p => p._id === squad.viceCaptain)?.name || 'TBD'}</span>
                                                     <span className="text-link">WK: {squad.wicketKeepers?.length || 0}</span>
                                                 </div>
                                                 <div className="flex flex-wrap gap-2">
@@ -531,7 +531,7 @@ export default function EventDetail() {
                                                             <span key={player._id} className="px-3 py-1.5 bg-muted hover:bg-link/10 hover:text-link rounded-lg text-sm font-bold transition-colors">
                                                                 {player.name}
                                                                 {isC && <span className="text-link ml-1">(C)</span>}
-                                                                {isVC && <span className="text-purple-600 ml-1">(VC)</span>}
+                                                                {isVC && <span className="text-link ml-1">(VC)</span>}
                                                                 {isWK && <span className="text-link ml-1">(WK)</span>}
                                                             </span>
                                                         );
@@ -553,15 +553,15 @@ export default function EventDetail() {
                                 <h3 className="text-sm font-black capitalize tracking-tight"><Icon name="chart" /> Quick Stats</h3>
                             </div>
                             <div className="p-4 space-y-4">
-                                <div className="text-center p-3 bg-purple-50 rounded-xl">
+                                <div className="text-center p-3 bg-link/10 rounded-xl">
                                     <p className="text-sm font-bold text-muted-foreground mb-1">6s</p>
-                                    <p className="text-3xl font-black text-purple-600">{boundaryStats.sixes}</p>
-                                    <Link to="#stats" onClick={() => setActiveTab('stats')} className="text-sm font-bold text-purple-600 hover:underline block mt-1">Most 6s →</Link>
+                                    <p className="text-3xl font-black text-ball-six-text">{boundaryStats.sixes}</p>
+                                    <Link to="#stats" onClick={() => setActiveTab('stats')} className="text-sm font-bold text-ball-six-text hover:underline block mt-1">Most 6s →</Link>
                                 </div>
-                                <div className="text-center p-3 bg-pink-50 rounded-xl">
+                                <div className="text-center p-3 bg-link/10 rounded-xl">
                                     <p className="text-sm font-bold text-muted-foreground mb-1">4s</p>
-                                    <p className="text-3xl font-black text-pink-600">{boundaryStats.fours}</p>
-                                    <Link to="#stats" onClick={() => setActiveTab('stats')} className="text-sm font-bold text-pink-600 hover:underline block mt-1">Most 4s →</Link>
+                                    <p className="text-3xl font-black text-link">{boundaryStats.fours}</p>
+                                    <Link to="#stats" onClick={() => setActiveTab('stats')} className="text-sm font-bold text-link hover:underline block mt-1">Most 4s →</Link>
                                 </div>
                             </div>
                         </div>

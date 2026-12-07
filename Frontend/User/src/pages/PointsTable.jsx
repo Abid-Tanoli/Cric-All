@@ -14,10 +14,10 @@ const formLetter = (value) => {
 };
 
 const formClass = (letter) => {
-  if (letter === "W") return "bg-success";
-  if (letter === "L") return "bg-destructive";
-  if (letter === "T") return "bg-slate-400";
-  return "bg-primary";
+  if (letter === "W") return "bg-success text-success-foreground";
+  if (letter === "L") return "bg-destructive text-destructive-foreground";
+  if (letter === "T") return "bg-muted text-foreground";
+  return "bg-primary text-primary-foreground";
 };
 
 const normalizeForm = (seriesForm) => {
@@ -111,8 +111,8 @@ export default function PointsTable({ tournamentId, eventId, title = "Standings"
               <th className="px-6 py-5 text-sm font-black">Pos</th>
               <th className="px-6 py-5 text-sm font-black">Team</th>
               <th className="px-4 py-5 text-center text-sm font-black">M</th>
-              <th className="px-4 py-5 text-center text-sm font-black text-green-300">W</th>
-              <th className="px-4 py-5 text-center text-sm font-black text-red-300">L</th>
+              <th className="px-4 py-5 text-center text-sm font-black">W</th>
+              <th className="px-4 py-5 text-center text-sm font-black">L</th>
               <th className="px-4 py-5 text-center text-sm font-black">T/NR</th>
               <th className="px-4 py-5 text-center text-sm font-black">NRR</th>
               <th className="px-6 py-5 text-center text-sm font-black">PTS</th>

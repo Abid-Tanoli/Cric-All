@@ -89,7 +89,7 @@ export default React.memo(function StatsTab({ innings, strikerStats, nonStrikerS
                             <span className="text-lg font-black text-cric-text">{dots} ({dotBallPct}%)</span>
                         </div>
                         <div className="w-full h-2 bg-black/10 dark:bg-white/5 rounded-full overflow-hidden">
-                            <div className="h-full bg-slate-500 rounded-full" style={{ width: `${dotBallPct}%` }} />
+                            <div className="h-full bg-muted-foreground rounded-full" style={{ width: `${dotBallPct}%` }} />
                         </div>
                         <div className="flex justify-between items-center">
                             <span className="text-sm font-semibold text-cric-muted">Boundaries</span>

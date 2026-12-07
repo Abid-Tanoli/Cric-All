@@ -2,15 +2,15 @@ import { useEffect, useMemo, useState } from 'react';
 import { api } from '../services/api';
 
 const ZONES = [
-  { id: 'third-man', label: 'Third Man', angle: 60, color: '#6366f1' },
-  { id: 'point', label: 'Point', angle: 45, color: '#8b5cf6' },
-  { id: 'cover', label: 'Cover', angle: 30, color: '#a855f7' },
-  { id: 'long-off', label: 'Long Off', angle: 15, color: '#d946ef' },
-  { id: 'straight', label: 'Straight', angle: 0, color: '#ec4899' },
-  { id: 'long-on', label: 'Long On', angle: -15, color: '#f43f5e' },
-  { id: 'mid-wicket', label: 'Mid Wkt', angle: -25, color: '#ef4444' },
+  { id: 'third-man', label: 'Third Man', angle: 60, color: '#2a78d6' },
+  { id: 'point', label: 'Point', angle: 45, color: '#2a78d6' },
+  { id: 'cover', label: 'Cover', angle: 30, color: '#2a78d6' },
+  { id: 'long-off', label: 'Long Off', angle: 15, color: '#2a78d6' },
+  { id: 'straight', label: 'Straight', angle: 0, color: '#eda100' },
+  { id: 'long-on', label: 'Long On', angle: -15, color: '#eb6834' },
+  { id: 'mid-wicket', label: 'Mid Wkt', angle: -25, color: '#eb6834' },
   { id: 'square-leg', label: 'Sq Leg', angle: -35, color: '#eb6834' },
-  { id: 'fine-leg', label: 'Fine Leg', angle: -50, color: '#eab308' },
+  { id: 'fine-leg', label: 'Fine Leg', angle: -50, color: '#eb6834' },
 ];
 
 export default function WagonZone({ matchId, match, innings = 0 }) {
@@ -58,13 +58,13 @@ export default function WagonZone({ matchId, match, innings = 0 }) {
   const maxRuns = Math.max(...zoneStats.map(z => z.runs), 1);
 
   return (
-    <div className="bg-gray-900 rounded-lg p-4">
+    <div className="bg-card rounded-lg p-4">
       <div className="flex items-center justify-between mb-4">
-        <h3 className="text-sm font-semibold text-white">Shot Zones</h3>
+        <h3 className="text-sm font-semibold text-foreground">Shot Zones</h3>
         <select
           value={filter}
           onChange={e => setFilter(e.target.value)}
-          className="bg-gray-800 text-gray-300 text-sm rounded px-2 py-1 border border-gray-700"
+          className="bg-muted text-muted-foreground text-sm rounded px-2 py-1 border border-border"
         >
           <option value="all">All Runs</option>
           <option value="boundaries">Boundaries Only</option>
@@ -85,13 +85,13 @@ export default function WagonZone({ matchId, match, innings = 0 }) {
               }}
             >
               <div className="text-sm text-muted-foreground capitalize">{zone.label}</div>
-              <div className="text-lg font-bold text-white">{zone.runs}</div>
+              <div className="text-lg font-bold text-foreground">{zone.runs}</div>
               <div className="flex justify-center gap-2 text-sm text-muted-foreground">
                 <span>{zone.balls} balls</span>
                 <span>{zone.boundaries} 4s</span>
               </div>
               {zone.balls > 0 && (
-                <div className="text-sm text-gray-300 mt-0.5">
+                <div className="text-sm text-muted-foreground mt-0.5">
                   SR: {((zone.runs / zone.balls) * 100).toFixed(1)}
                 </div>
               )}

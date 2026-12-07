@@ -176,7 +176,7 @@ export default function SeriesDetail() {
                             {s.team?.logo ? (
                               <img src={s.team.logo} alt="" className="w-8 h-8 rounded-full" />
                             ) : (
-                              <div className="w-8 h-8 bg-gray-700 rounded-full flex items-center justify-center font-bold text-sm">
+                              <div className="w-8 h-8 bg-muted rounded-full flex items-center justify-center font-bold text-sm">
                                 {s.team?.name?.charAt(0) || 'T'}
                               </div>
                             )}
@@ -217,7 +217,7 @@ export default function SeriesDetail() {
                             {match.teams?.[0]?.logo ? (
                               <img src={match.teams[0].logo} alt="" className="w-6 h-6 rounded-full" />
                             ) : (
-                              <div className="w-6 h-6 bg-gray-700 rounded-full flex items-center justify-center text-sm font-bold">
+                              <div className="w-6 h-6 bg-muted rounded-full flex items-center justify-center text-sm font-bold">
                                 {match.teams?.[0]?.name?.charAt(0) || 'T'}
                               </div>
                             )}
@@ -228,7 +228,7 @@ export default function SeriesDetail() {
                             {match.teams?.[1]?.logo ? (
                               <img src={match.teams[1].logo} alt="" className="w-6 h-6 rounded-full" />
                             ) : (
-                              <div className="w-6 h-6 bg-gray-700 rounded-full flex items-center justify-center text-sm font-bold">
+                              <div className="w-6 h-6 bg-muted rounded-full flex items-center justify-center text-sm font-bold">
                                 {match.teams?.[1]?.name?.charAt(0) || 'T'}
                               </div>
                             )}
@@ -244,7 +244,7 @@ export default function SeriesDetail() {
                           <span className={`px-2 py-1 rounded text-sm font-bold ${
                             match.status === 'completed' ? 'bg-success/5 text-success' :
                             match.status === 'live' ? 'bg-destructive/10 text-destructive' :
-                            'bg-slate-400/10 text-muted-foreground'
+                            'bg-muted text-muted-foreground'
                           }`}>
                             {getMatchStatus(match)}
                           </span>
@@ -280,7 +280,7 @@ export default function SeriesDetail() {
                     {team.logo ? (
                       <img src={team.logo} alt="" className="w-12 h-12 rounded-full" />
                     ) : (
-                      <div className="w-12 h-12 bg-gray-700 rounded-full flex items-center justify-center font-bold text-xl">
+                      <div className="w-12 h-12 bg-muted rounded-full flex items-center justify-center font-bold text-xl">
                         {team.name?.charAt(0) || 'T'}
                       </div>
                     )}

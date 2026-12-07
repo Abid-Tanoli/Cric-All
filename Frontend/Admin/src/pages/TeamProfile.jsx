@@ -37,7 +37,7 @@ const TeamProfile = () => {
         const colors = {
             Batsman: 'bg-primary/15 text-link',
             Bowler: 'bg-success/5 text-success',
-            'All-rounder': 'bg-purple-100 text-purple-800',
+            'All-rounder': 'bg-link/10 text-link',
             'Wicket-keeper': 'bg-link/10 text-link',
         };
         return colors[role] || 'bg-muted text-foreground';
@@ -142,7 +142,7 @@ const TeamProfile = () => {
                     <p className="text-muted-foreground font-bold text-sm mt-1">Bowlers</p>
                 </div>
                 <div className="bg-white rounded-2xl shadow-xl border border-border p-6 text-center">
-                    <p className="text-4xl font-black text-purple-600">{playerStats.allRounders}</p>
+                    <p className="text-4xl font-black text-link">{playerStats.allRounders}</p>
                     <p className="text-muted-foreground font-bold text-sm mt-1">All-Rounders</p>
                 </div>
                 <div className="bg-white rounded-2xl shadow-xl border border-border p-6 text-center">
@@ -225,7 +225,7 @@ const TeamProfile = () => {
                             </button>
                             <button
                                 onClick={() => setShowDeleteConfirm(false)}
-                                className="bg-border hover:bg-slate-300 text-foreground font-black text-sm capitalize rounded-xl px-6 py-3 flex-1"
+                                className="bg-muted hover:bg-accent text-foreground font-black text-sm capitalize rounded-xl px-6 py-3 flex-1"
                             >
                                 Cancel
                             </button>

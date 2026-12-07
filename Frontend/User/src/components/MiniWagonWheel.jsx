@@ -15,7 +15,7 @@ export default function MiniWagonWheel({ shots = [] }) {
         const rad = angle * (Math.PI / 180);
         const x = origin.x + radius * Math.sin(rad);
         const y = origin.y - radius * Math.cos(rad);
-        const color = number(shot.runs) >= 6 ? "#c084fc" : number(shot.runs) >= 4 ? "#60a5fa" : "#cbd5e1";
+        const color = number(shot.runs) >= 6 ? "#ffc20e" : number(shot.runs) >= 4 ? "#8fb0ff" : "#cbd5e1";
         return <line key={index} x1={origin.x} y1={origin.y} x2={x} y2={y} stroke={color} strokeWidth={number(shot.runs) >= 4 ? 2.4 : 1.2} strokeLinecap="round" />;
       })}
       <circle cx={origin.x} cy={origin.y} r="3.5" fill="#ffc20e" stroke="#14213d" strokeWidth="1" />

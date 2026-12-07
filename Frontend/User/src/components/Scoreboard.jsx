@@ -113,8 +113,8 @@ export default function Scoreboard({ matchId }) {
   return (
     <div className="space-y-6">
       {/* Match Summary Header */}
-      <div className="bg-cric-accent text-cric-on-accent p-6 rounded-2xl">
-        <h2 className="text-sm font-black text-blue-300 mb-4">Match Summary</h2>
+      <div className="bg-night text-night-foreground p-6 rounded-2xl">
+        <h2 className="text-sm font-black text-night-muted mb-4">Match Summary</h2>
 
         {/* Innings Summary */}
         <div className="space-y-3">
@@ -127,12 +127,12 @@ export default function Scoreboard({ matchId }) {
             >
               <div className="flex justify-between items-center">
                 <div>
-                  <p className="text-sm font-bold text-blue-200">{match.teams[idx]?.name || `Innings ${idx + 1}`}</p>
+                  <p className="text-sm font-bold text-night-muted">{match.teams[idx]?.name || `Innings ${idx + 1}`}</p>
                   <p className="text-3xl font-black mt-1">{inn.runs}/{inn.wickets}</p>
                 </div>
                 <div className="text-right">
-                  <p className="text-sm text-blue-200">{inn.overs}.{inn.balls % 6} ov</p>
-                  {inn.runRate > 0 && <p className="text-sm text-blue-300 mt-1">RR: {inn.runRate}</p>}
+                  <p className="text-sm text-night-muted">{inn.overs}.{inn.balls % 6} ov</p>
+                  {inn.runRate > 0 && <p className="text-sm text-night-muted mt-1">RR: {inn.runRate}</p>}
                 </div>
               </div>
             </button>
@@ -142,7 +142,7 @@ export default function Scoreboard({ matchId }) {
         {/* Toss Info */}
         {match.tossWinner && (
           <div className="mt-4 pt-4 border-t border-white/10">
-            <p className="text-sm font-bold text-blue-200">
+            <p className="text-sm font-bold text-night-muted">
               Toss: {match.tossWinner.name} elected to {match.tossDecision === 'bat' ? 'bat' : 'bowl'} first
             </p>
           </div>
@@ -233,7 +233,7 @@ export default function Scoreboard({ matchId }) {
         {/* Fall of Wickets */}
         {currentInnings.fallOfWickets?.length > 0 && (
           <div className="px-6 py-4 border-t border-cric-border bg-destructive/10">
-            <p className="text-sm font-black text-red-400 mb-2">Fall of Wickets</p>
+            <p className="text-sm font-black text-destructive mb-2">Fall of Wickets</p>
             <div className="flex flex-wrap gap-2">
               {currentInnings.fallOfWickets.map((fow, idx) => (
                 <span key={idx} className="px-3 py-1.5 bg-white rounded-full text-sm font-bold text-destructive border border-destructive/40">
@@ -264,7 +264,7 @@ export default function Scoreboard({ matchId }) {
                 <th className="py-3 px-2 text-center">0s</th>
                 <th className="py-3 px-2 text-center">WD</th>
                 <th className="py-3 px-2 text-center">NB</th>
-                <th className="py-3 px-4 text-right">ECON</th>
+                <th className="py-3 px-4 text-right">Econ</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-cric-border">
@@ -319,7 +319,7 @@ export default function Scoreboard({ matchId }) {
           <p className="text-success font-bold">{match.result.description}</p>
           {match.manOfMatch && (
             <div className="mt-4 pt-4 border-t border-success/40">
-              <p className="text-sm font-black text-green-400 mb-2">Player of the Match</p>
+              <p className="text-sm font-black text-success mb-2">Player of the Match</p>
               <Link to={`/players/${match.manOfMatch._id}`} className="inline-block px-4 py-2 bg-white rounded-full text-success font-bold hover:bg-success/5 transition-colors">
                 {match.manOfMatch.name}
               </Link>

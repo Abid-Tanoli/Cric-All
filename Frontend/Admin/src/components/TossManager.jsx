@@ -233,7 +233,7 @@ const TossManager = ({ match, onClose, onSuccess }) => {
                     )}
                     <button
                         onClick={onClose}
-                        className="px-6 bg-border hover:bg-slate-300 text-foreground font-black text-sm capitalize rounded-xl py-3"
+                        className="px-6 bg-muted hover:bg-accent text-foreground font-black text-sm capitalize rounded-xl py-3"
                     >
                         {tossCompleted ? 'Close' : 'Cancel'}
                     </button>

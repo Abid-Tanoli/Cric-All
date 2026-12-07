@@ -73,10 +73,10 @@ export default function CricMatchDetails() {
 
       <section className="bg-night py-8 text-white">
         <div className="mx-auto max-w-7xl px-4">
-          <Link to="/series" className="text-sm font-black text-blue-200 hover:text-white">Back to series</Link>
+          <Link to="/series" className="text-sm font-black text-night-muted hover:text-white">Back to series</Link>
           <h1 className="mt-4 text-3xl font-black capitalize tracking-tight">{match?.name || "Match Details"}</h1>
           {match && (
-            <p className="mt-2 text-sm font-semibold text-blue-200">
+            <p className="mt-2 text-sm font-semibold text-night-muted">
               {match.matchType || "Match"} {match.venue ? `- ${match.venue}` : ""}
             </p>
           )}

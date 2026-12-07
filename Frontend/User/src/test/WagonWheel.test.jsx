@@ -8,7 +8,7 @@ describe('WagonWheel', () => {
     render(<WagonWheel shots={[]} playerName="Player A" />)
     expect(screen.getByText(/Wagon Wheel/i)).toBeInTheDocument()
     expect(screen.getByText(/Player A/i)).toBeInTheDocument()
-    expect(screen.getByText('RUNS').parentElement.textContent).toContain('0')
+    expect(screen.getByText('Runs').parentElement.textContent).toContain('0')
   })
 
   it('correctly compiles stats for boundary and non-boundary runs', () => {

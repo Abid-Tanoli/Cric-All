@@ -16,14 +16,14 @@ const BoundaryMeter = ({ stats }) => {
                         <span className="text-2xl"><Icon name="six" /></span>
                         <span className="text-sm font-bold text-cric-muted">6s</span>
                     </div>
-                    <p className="text-4xl font-black text-purple-600">{sixes}</p>
+                    <p className="text-4xl font-black text-ball-six-text">{sixes}</p>
                 </div>
                 <div className="p-4 text-center">
                     <div className="flex items-center justify-center gap-2 mb-2">
                         <span className="text-2xl"><Icon name="bat" /></span>
                         <span className="text-sm font-bold text-cric-muted">4s</span>
                     </div>
-                    <p className="text-4xl font-black text-pink-600">{fours}</p>
+                    <p className="text-4xl font-black text-link">{fours}</p>
                 </div>
             </div>
 
@@ -46,7 +46,7 @@ const BoundaryMeter = ({ stats }) => {
                                         <p className="text-sm text-cric-muted">{player.team}</p>
                                     </div>
                                 </div>
-                                <span className="text-lg font-black text-purple-600">{player.count}</span>
+                                <span className="text-lg font-black text-link">{player.count}</span>
                             </div>
                         ))}
                     </div>
@@ -66,7 +66,7 @@ const BoundaryMeter = ({ stats }) => {
                                         <p className="text-sm text-cric-muted">{player.team}</p>
                                     </div>
                                 </div>
-                                <span className="text-lg font-black text-pink-600">{player.count}</span>
+                                <span className="text-lg font-black text-link">{player.count}</span>
                             </div>
                         ))}
                     </div>

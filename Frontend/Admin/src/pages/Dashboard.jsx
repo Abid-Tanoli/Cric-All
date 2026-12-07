@@ -47,7 +47,7 @@ export default function Dashboard() {
             {/* Header */}
             <div className="mb-10">
                 <h1 className="text-4xl lg:text-5xl font-black text-cric-text tracking-tight">
-                    WELCOME BACK, {user?.name?.toUpperCase() || "ADMIN"}!
+                    Welcome back, {user?.name || "Admin"}!
                 </h1>
                 <p className="text-cric-muted mt-2 font-medium">
                     Here's what's happening with your cricket management system today.

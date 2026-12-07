@@ -204,14 +204,14 @@ function HeroVideo({ highlights }) {
   }
   const href = first.watchUrl || first.embedUrl || '#';
   return (
-    <a href={href} target="_blank" rel="noreferrer" className="group block overflow-hidden rounded-lg bg-slate-950 text-foreground shadow-sm">
+    <a href={href} target="_blank" rel="noreferrer" className="group block overflow-hidden rounded-lg bg-night text-night-foreground shadow-sm">
       <div className="relative min-h-[260px] bg-night p-6">
         {first.thumbnail ? <img src={first.thumbnail} alt={first.title} className="absolute inset-0 h-full w-full object-cover opacity-70" /> : null}
         <div className="absolute bottom-5 left-5 flex h-16 w-16 items-center justify-center rounded-full bg-link text-sm font-black transition group-hover:scale-105">Play</div>
       </div>
       <div className="p-5">
         <h2 className="text-2xl font-black leading-tight">{first.title || 'Series video'}</h2>
-        <p className="mt-2 text-sm font-semibold text-slate-200">{first.description || first.channelName || 'CricAll video'}</p>
+        <p className="mt-2 text-sm font-semibold text-muted-foreground">{first.description || first.channelName || 'CricAll video'}</p>
       </div>
     </a>
   );

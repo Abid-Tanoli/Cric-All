@@ -104,8 +104,8 @@ const EventSquadSelection = ({ event, team, onClose, onSuccess }) => {
                     <div className="flex justify-between items-center">
                         <div>
                             <h2 className="text-2xl font-black tracking-tight">Series Squad Selection</h2>
-                            <p className="text-blue-200 text-sm mt-1">{team.name} - {event.name}</p>
-                            <p className="text-blue-300 text-sm mt-1">This squad will be used for ALL matches in this series</p>
+                            <p className="text-night-muted text-sm mt-1">{team.name} - {event.name}</p>
+                            <p className="text-night-muted text-sm mt-1">This squad will be used for ALL matches in this series</p>
                         </div>
                         <button
                             onClick={onClose}
@@ -199,7 +199,7 @@ const EventSquadSelection = ({ event, team, onClose, onSuccess }) => {
                                                             <span className="bg-link/10 text-link text-sm font-black px-2 py-0.5 rounded">C</span>
                                                         )}
                                                         {isViceCaptain && (
-                                                            <span className="bg-purple-100 text-purple-700 text-sm font-black px-2 py-0.5 rounded">VC</span>
+                                                            <span className="bg-link/10 text-link text-sm font-black px-2 py-0.5 rounded">VC</span>
                                                         )}
                                                         {isKeeper && (
                                                             <span className="bg-primary/15 text-link text-sm font-black px-2 py-0.5 rounded">WK</span>
@@ -228,7 +228,7 @@ const EventSquadSelection = ({ event, team, onClose, onSuccess }) => {
                                                         e.stopPropagation();
                                                         setViceCaptain(player._id);
                                                     }}
-                                                    className={`px-3 py-1 rounded text-sm font-black capitalize transition-all ${isViceCaptain ? 'bg-purple-600 text-white' : 'bg-muted text-muted-foreground hover:bg-purple-100'
+                                                    className={`px-3 py-1 rounded text-sm font-black capitalize transition-all ${isViceCaptain ? 'bg-link text-link-foreground' : 'bg-muted text-muted-foreground hover:bg-link/10'
                                                         }`}
                                                 >
                                                     V.Captain
@@ -267,7 +267,7 @@ const EventSquadSelection = ({ event, team, onClose, onSuccess }) => {
                     </button>
                     <button
                         onClick={onClose}
-                        className="px-6 bg-border hover:bg-slate-300 text-foreground font-black text-sm capitalize rounded-xl py-3 transition-all"
+                        className="px-6 bg-muted hover:bg-accent text-foreground font-black text-sm capitalize rounded-xl py-3 transition-all"
                     >
                         Cancel
                     </button>

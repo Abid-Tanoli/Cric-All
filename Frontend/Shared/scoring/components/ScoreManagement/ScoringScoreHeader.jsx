@@ -13,7 +13,7 @@ const ballLabel = (ball) => {
 
 const ballTone = (ball) => {
   if (ball?.isWicket) return 'bg-destructive text-destructive-foreground';
-  if (ball?.runs === 6 && !ball?.isWide && !ball?.isNoBall) return 'bg-purple-600 text-white';
+  if (ball?.runs === 6 && !ball?.isWide && !ball?.isNoBall) return 'bg-ball-six text-ball-six-foreground';
   if (ball?.runs === 4 && !ball?.isWide && !ball?.isNoBall) return 'bg-link text-link-foreground';
   if (ball?.isWide || ball?.isNoBall || ball?.isBye || ball?.isLegBye) return 'bg-primary text-primary-foreground';
   return 'bg-black/10 text-cric-text dark:bg-white/10';

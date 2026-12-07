@@ -708,7 +708,7 @@ export default function ManualScorecard() {
                         </td>
                         <td><input aria-label={`dismissal text ${index}-${r}`} value={row.dismissalText} onChange={(e) => updateBatting(index, r, { dismissalText: e.target.value })} placeholder="c Khan b Ali" className="w-40 rounded border border-cric-border bg-cric-bg px-1 py-1" /></td>
                         <td className="text-center"><input aria-label={`out ${index}-${r}`} type="checkbox" checked={!!row.isOut} onChange={(e) => updateBatting(index, r, { isOut: e.target.checked })} /></td>
-                        <td className="text-right"><button type="button" onClick={() => removeBatsman(index, r)} className="text-red-400 font-bold px-1">×</button></td>
+                        <td className="text-right"><button type="button" onClick={() => removeBatsman(index, r)} className="text-destructive font-bold px-1">×</button></td>
                       </tr>
                     ))}
                   </tbody>
@@ -739,7 +739,7 @@ export default function ManualScorecard() {
                         <td><input aria-label={`maidens ${index}-${r}`} type="number" min="0" value={row.maidens} onChange={(e) => updateBowling(index, r, { maidens: e.target.value })} className="w-12 rounded border border-cric-border bg-cric-bg px-1 py-1" /></td>
                         <td><input aria-label={`bowler runs ${index}-${r}`} type="number" min="0" value={row.runs} onChange={(e) => updateBowling(index, r, { runs: e.target.value })} className="w-14 rounded border border-cric-border bg-cric-bg px-1 py-1" /></td>
                         <td><input aria-label={`wickets ${index}-${r}`} type="number" min="0" value={row.wickets} onChange={(e) => updateBowling(index, r, { wickets: e.target.value })} className="w-12 rounded border border-cric-border bg-cric-bg px-1 py-1" /></td>
-                        <td className="text-right"><button type="button" onClick={() => removeBowler(index, r)} className="text-red-400 font-bold px-1">×</button></td>
+                        <td className="text-right"><button type="button" onClick={() => removeBowler(index, r)} className="text-destructive font-bold px-1">×</button></td>
                       </tr>
                     ))}
                   </tbody>

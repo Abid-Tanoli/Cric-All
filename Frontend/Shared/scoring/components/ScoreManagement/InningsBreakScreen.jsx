@@ -282,7 +282,7 @@ export default function InningsBreakScreen({
                                                 key={ball._id || ballIndex}
                                                 className={`flex h-8 w-8 items-center justify-center rounded-lg text-sm font-black ${
                                                     ball.isWicket ? 'bg-destructive text-destructive-foreground'
-                                                        : Number(ball.runs) === 6 && !ball.isWide && !ball.isNoBall ? 'bg-purple-600 text-white'
+                                                        : Number(ball.runs) === 6 && !ball.isWide && !ball.isNoBall ? 'bg-ball-six text-ball-six-foreground'
                                                             : Number(ball.runs) === 4 && !ball.isWide && !ball.isNoBall ? 'bg-link text-link-foreground'
                                                                 : ball.isWide || ball.isNoBall ? 'bg-primary text-primary-foreground'
                                                                     : 'bg-cric-bg text-cric-text'

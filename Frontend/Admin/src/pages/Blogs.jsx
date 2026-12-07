@@ -196,7 +196,7 @@ const Blogs = () => {
                             <h2 className="text-xl font-bold">{editMode ? 'Edit Blog' : 'Create Blog'}</h2>
                             <button
                                 onClick={() => setShowModal(false)}
-                                className="text-2xl hover:text-slate-300"
+                                className="text-2xl hover:text-muted-foreground"
                             >
                                 &times;
                             </button>
@@ -283,7 +283,7 @@ const Blogs = () => {
                                 <button
                                     type="button"
                                     onClick={() => setShowModal(false)}
-                                    className="bg-border hover:bg-slate-300 text-foreground font-black text-sm capitalize rounded-xl px-6 py-3"
+                                    className="bg-muted hover:bg-accent text-foreground font-black text-sm capitalize rounded-xl px-6 py-3"
                                 >
                                     Cancel
                                 </button>
@@ -310,7 +310,7 @@ const Blogs = () => {
                             </button>
                             <button
                                 onClick={() => setShowDeleteConfirm(null)}
-                                className="bg-border hover:bg-slate-300 text-foreground font-black text-sm capitalize rounded-xl px-6 py-3 flex-1"
+                                className="bg-muted hover:bg-accent text-foreground font-black text-sm capitalize rounded-xl px-6 py-3 flex-1"
                             >
                                 Cancel
                             </button>

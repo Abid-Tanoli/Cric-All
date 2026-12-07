@@ -111,7 +111,7 @@ export default function GlobalSearch() {
                                     {team.logo ? (
                                         <img src={team.logo} className="w-8 h-8 rounded object-cover" />
                                     ) : (
-                                        <div className="w-8 h-8 rounded bg-purple-100 flex items-center justify-center text-purple-600 text-sm font-black">{team.shortName}</div>
+                                        <div className="w-8 h-8 rounded bg-link/10 flex items-center justify-center text-link text-sm font-black">{team.shortName}</div>
                                     )}
                                     <div>
                                         <p className="text-sm font-black text-foreground capitalize tracking-tight">{team.name}</p>

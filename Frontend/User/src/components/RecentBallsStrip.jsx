@@ -41,7 +41,7 @@ export const ballClass = (ball) => {
     return "bg-primary/15 text-link ring-1 ring-warning/40";
   }
   if (tone === "boundary") {
-    return ballRuns(ball) === 6 ? "bg-purple-600 text-cric-on-accent" : "bg-cric-accent text-cric-on-accent";
+    return ballRuns(ball) === 6 ? "bg-ball-six text-ball-six-foreground" : "bg-cric-accent text-cric-on-accent";
   }
   if (ballRuns(ball) === 0) return "bg-cric-border text-cric-text";
   return "bg-cric-text text-cric-card";

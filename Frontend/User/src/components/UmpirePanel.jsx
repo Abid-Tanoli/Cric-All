@@ -3,13 +3,13 @@ import { Icon } from "@shared/ui/icons";
 
 const UmpireSignalPanel = ({ onSignal, disabled }) => {
   const signals = [
-    { id: 'four', label: 'FOUR', icon: 'bat', color: 'bg-ball-four text-ball-four-foreground' },
-    { id: 'six', label: 'SIX', icon: 'six', color: 'bg-ball-six text-ball-six-foreground' },
-    { id: 'wide', label: 'WIDE', icon: 'wide', color: 'bg-ball-extra text-ball-extra-foreground' },
-    { id: 'noball', label: 'NO BALL', icon: 'ban', color: 'bg-warning text-warning-foreground' },
-    { id: 'out', label: 'OUT', icon: 'close', color: 'bg-ball-wicket text-ball-wicket-foreground' },
-    { id: 'notout', label: 'NOT OUT', icon: 'check', color: 'bg-success text-success-foreground' },
-    { id: 'dead', label: 'DEAD', icon: 'square', color: 'bg-muted text-foreground' },
+    { id: 'four', label: 'Four', icon: 'bat', color: 'bg-ball-four text-ball-four-foreground' },
+    { id: 'six', label: 'Six', icon: 'six', color: 'bg-ball-six text-ball-six-foreground' },
+    { id: 'wide', label: 'Wide', icon: 'wide', color: 'bg-ball-extra text-ball-extra-foreground' },
+    { id: 'noball', label: 'No ball', icon: 'ban', color: 'bg-warning text-warning-foreground' },
+    { id: 'out', label: 'Out', icon: 'close', color: 'bg-ball-wicket text-ball-wicket-foreground' },
+    { id: 'notout', label: 'Not out', icon: 'check', color: 'bg-success text-success-foreground' },
+    { id: 'dead', label: 'Dead ball', icon: 'square', color: 'bg-muted text-foreground' },
     { id: 'drs', label: 'DRS', icon: 'tv', color: 'bg-night text-night-foreground' },
   ];
 

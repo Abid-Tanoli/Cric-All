@@ -1,13 +1,14 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useScoringAdapters } from "../../ScoringAdapters";
+import { Icon } from "../../../ui/icons";
 
 const RUN_BADGE = {
-  dot: { label: "DOT", color: "bg-slate-600" },
-  run: { label: "RUN", color: "bg-slate-500" },
-  four: { label: "FOUR", color: "bg-link" },
-  six: { label: "SIX", color: "bg-purple-600" },
-  wicket: { label: "OUT", color: "bg-destructive" },
-  extra: { label: "EXTRA", color: "bg-primary" },
+  dot: { label: "Dot", color: "bg-ball-dot text-ball-dot-foreground" },
+  run: { label: "Run", color: "bg-muted text-foreground" },
+  four: { label: "Four", color: "bg-ball-four text-ball-four-foreground" },
+  six: { label: "Six", color: "bg-ball-six text-ball-six-foreground" },
+  wicket: { label: "Out", color: "bg-ball-wicket text-ball-wicket-foreground" },
+  extra: { label: "Extra", color: "bg-ball-extra text-ball-extra-foreground" },
 };
 
 const number = (value, fallback = 0) => {
@@ -159,8 +160,8 @@ const CommentaryBox = React.memo(function CommentaryBox({ matchId, formattedHist
   return (
     <div className="rounded-3xl border border-cric-border bg-black/5 dark:bg-white/5 p-5 space-y-4">
       <div className="flex items-center justify-between">
-        <h4 className="text-sm font-black capitalize text-muted-foreground">
-          {"\uD83C\uDF99\uFE0F COMMENTARY"}
+        <h4 className="flex items-center gap-1.5 text-sm font-black text-muted-foreground">
+          <Icon name="mic" aria-hidden="true" /> Commentary
         </h4>
       </div>
 
@@ -189,7 +190,7 @@ const CommentaryBox = React.memo(function CommentaryBox({ matchId, formattedHist
                   <p className="text-sm text-cric-text/80 leading-relaxed">
                     {commentaryText}
                     {item.isAi && (
-                      <span className="ml-2 inline-flex items-center px-1.5 py-0.5 rounded text-sm font-black bg-muted text-purple-400 capitalize border border-purple-500/30">
+                      <span className="ml-2 inline-flex items-center px-1.5 py-0.5 rounded text-sm font-black bg-muted text-link capitalize border border-link/30">
                         AI
                       </span>
                     )}
@@ -206,22 +207,22 @@ const CommentaryBox = React.memo(function CommentaryBox({ matchId, formattedHist
                 {(item.pitchLine || item.pitchLength || item.ballMovement || item.shotTypeName) && (
                   <div className="flex flex-wrap items-center gap-1.5">
                     {(item.pitchLine || item.pitchLength) && (
-                      <span className="px-2 py-0.5 rounded text-sm font-bold bg-link/40 text-blue-300 border border-link/30 capitalize">
+                      <span className="px-2 py-0.5 rounded text-sm font-bold bg-link/10 text-link border border-link/30 capitalize">
                         {item.pitchLength ? item.pitchLength.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase()) : ""}{item.pitchLength && item.pitchLine ? " • " : ""}{item.pitchLine ? item.pitchLine.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase()) : ""}
                       </span>
                     )}
                     {item.ballMovement && item.ballMovement !== "none" && (
-                      <span className="px-2 py-0.5 rounded text-sm font-bold bg-success/40 text-emerald-300 border border-success/30 capitalize">
+                      <span className="px-2 py-0.5 rounded text-sm font-bold bg-success/5 text-success border border-success/30 capitalize">
                         {item.ballMovement.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase())}
                       </span>
                     )}
                     {item.shotTypeName && (
-                      <span className="px-2 py-0.5 rounded text-sm font-bold bg-warning/40 text-amber-300 border border-warning/30 capitalize">
+                      <span className="px-2 py-0.5 rounded text-sm font-bold bg-warning-soft text-warning-soft-foreground border border-warning/30 capitalize">
                         {item.shotTypeName}
                       </span>
                     )}
                     {(item.shotDirection || item.fieldingZone) && (
-                      <span className="px-2 py-0.5 rounded text-sm font-bold bg-violet-900/40 text-violet-300 border border-violet-500/30 capitalize">
+                      <span className="px-2 py-0.5 rounded text-sm font-bold bg-link/10 text-link border border-link/30 capitalize">
                         {(item.shotDirection || item.fieldingZone).replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase())}
                       </span>
                     )}
@@ -229,7 +230,7 @@ const CommentaryBox = React.memo(function CommentaryBox({ matchId, formattedHist
                 )}
 
                 <div className="flex items-center gap-2">
-                  <span className={`inline-block px-3 py-1 rounded-full text-sm font-black text-white ${badge.color}`}>
+                  <span className={`inline-block px-3 py-1 rounded-full text-sm font-black ${badge.color}`}>
                     {badge.label}
                   </span>
                   {item.fielderName && (

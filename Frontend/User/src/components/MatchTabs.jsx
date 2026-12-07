@@ -72,8 +72,8 @@ export default function MatchTabs({ matchId, match }) {
   return (
     <div className="bg-cric-bg min-h-screen">
       {/* Match Header - Premium Style */}
-      <div className="bg-cric-accent text-cric-on-accent overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between text-sm font-bold capitalize text-blue-300/80">
+      <div className="bg-night text-night-foreground overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between text-sm font-bold capitalize text-night-muted">
           <div className="flex items-center gap-4">
             {match?.tournament ? (
               <Link to={`/series/${match.tournament._id || match.tournament}`} className="hover:text-white transition-colors underline">{match.tournament.name}</Link>
@@ -108,7 +108,7 @@ export default function MatchTabs({ matchId, match }) {
                   <h2 className="text-2xl font-black capitalize tracking-tight mb-1">{team1?.shortName || team1?.name}</h2>
                   <div className="flex items-baseline gap-2">
                     <span className="text-4xl font-black">{innings1?.runs || 0}/{innings1?.wickets || 0}</span>
-                    <span className="text-sm text-blue-300/80 font-bold capitalize">({innings1?.overs || 0}.{(innings1?.balls || 0) % 6})</span>
+                    <span className="text-sm text-night-muted font-bold capitalize">({innings1?.overs || 0}.{(innings1?.balls || 0) % 6})</span>
                   </div>
                 </div>
               </div>
@@ -130,7 +130,7 @@ export default function MatchTabs({ matchId, match }) {
                   <h2 className="text-2xl font-black capitalize tracking-tight mb-1">{team2?.shortName || team2?.name}</h2>
                   <div className="flex items-baseline gap-2">
                     <span className="text-4xl font-black">{innings2?.runs || 0}/{innings2?.wickets || 0}</span>
-                    <span className="text-sm text-blue-300/80 font-bold capitalize">({innings2?.overs || 0}.{(innings2?.balls || 0) % 6})</span>
+                    <span className="text-sm text-night-muted font-bold capitalize">({innings2?.overs || 0}.{(innings2?.balls || 0) % 6})</span>
                   </div>
                 </div>
               </div>
@@ -140,17 +140,17 @@ export default function MatchTabs({ matchId, match }) {
               {/* Toss Display */}
               {match?.tossWinner && (
                 <div className="bg-white/10 backdrop-blur-sm px-4 py-2 rounded-lg border border-white/20 mb-2">
-                  <p className="text-sm font-bold text-blue-200 capitalize">
+                  <p className="text-sm font-bold text-night-muted capitalize">
                     Toss: {match.tossWinner.name} elected to {match.tossDecision === 'bat' ? 'bat' : 'bowl'} first
                   </p>
                 </div>
               )}
-              <span className={`px-4 py-1.5 rounded-full text-sm font-black tracking-widest ${match?.status === "live" ? "bg-destructive text-destructive-foreground animate-pulse" : "bg-white/20 text-white"
+              <span className={`px-4 py-1.5 rounded-full text-sm font-black ${match?.status === "live" ? "bg-destructive text-destructive-foreground animate-pulse" : "bg-white/20 text-white"
                 }`}>
                 {match?.status?.replace(/_/g, " ").toUpperCase()}
               </span>
               {match?.result?.description && (
-                <p className="text-lg font-black text-blue-300 italic max-w-xs md:text-right">
+                <p className="text-lg font-black text-night-muted italic max-w-xs md:text-right">
                   {match.result.description}
                 </p>
               )}
@@ -167,12 +167,12 @@ export default function MatchTabs({ matchId, match }) {
                 <button
                   key={t.key}
                   onClick={() => onSelect(t.key)}
-                  className={`px-6 py-4 text-sm font-black capitalize transition-all relative shrink-0 ${isActive ? "text-white" : "text-blue-200/50 hover:text-white"
+                  className={`px-6 py-4 text-sm font-black capitalize transition-all relative shrink-0 ${isActive ? "text-white" : "text-night-muted hover:text-white"
                     }`}
                 >
                   {t.label}
                   {isActive && (
-                    <div className="absolute bottom-0 left-0 right-0 h-1.5 bg-destructive rounded-t" />
+                    <div className="absolute bottom-0 left-0 right-0 h-1.5 bg-primary rounded-t" />
                   )}
                 </button>
               );

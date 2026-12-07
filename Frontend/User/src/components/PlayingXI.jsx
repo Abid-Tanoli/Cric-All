@@ -139,7 +139,7 @@ export default function PlayingXI({ matchId, compact = false, className = "" }) 
   if (!playing || playing.length === 0) {
     return (
       <div className={`p-6 text-center bg-cric-card rounded-xl border border-cric-border ${className}`}>
-        <svg className="w-12 h-12 mx-auto mb-3 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <svg className="w-12 h-12 mx-auto mb-3 text-muted-foreground" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
         </svg>
         <p className="text-sm font-bold text-cric-muted">Playing XI not available</p>
@@ -154,12 +154,12 @@ export default function PlayingXI({ matchId, compact = false, className = "" }) 
     return (
       <div className={`space-y-3 text-sm ${className}`}>
         {playing.map((team, idx) => (
-          <div key={idx} className="rounded-xl bg-white/5 p-3 border border-slate-700/50">
+          <div key={idx} className="rounded-xl bg-muted p-3 border border-border">
             <div className="flex items-center gap-2 mb-2">
               {team.logo && <img src={team.logo} alt="" className="w-5 h-5 rounded-full" />}
               <h4 className="font-black capitalize text-white text-sm">{team.name}</h4>
               {sameId(team.teamId, battingTeamId) && (
-                <span className="ml-auto text-sm text-emerald-400 font-bold">BATTING</span>
+                <span className="ml-auto text-sm text-success font-bold">Batting</span>
               )}
             </div>
             {Array.isArray(team.players) && team.players.length > 0 ? (
@@ -168,13 +168,13 @@ export default function PlayingXI({ matchId, compact = false, className = "" }) 
                   const pid = idOf(p);
                   const roles = teamRoles.get(team.teamId) || {};
                   return (
-                    <li key={i} className="flex items-center justify-between text-gray-200 text-sm">
+                    <li key={i} className="flex items-center justify-between text-muted-foreground text-sm">
                       <span className="truncate">{playerName(p)}</span>
                       <span className="flex gap-1 shrink-0 items-center">
                         <BattingPositionBadge value={p.battingPosition} className="!bg-white/10 !text-white/70 !ring-white/20" />
-                        {sameId(roles.captain, pid) && <span className="text-sm text-blue-400 font-black">C</span>}
-                        {sameId(roles.viceCaptain, pid) && <span className="text-sm text-emerald-400 font-black">VC</span>}
-                        {(roles.wicketKeepers || []).some(wk => sameId(wk, pid)) && <span className="text-sm text-amber-400 font-black">WK</span>}
+                        {sameId(roles.captain, pid) && <span className="text-sm text-link font-black">C</span>}
+                        {sameId(roles.viceCaptain, pid) && <span className="text-sm text-success font-black">VC</span>}
+                        {(roles.wicketKeepers || []).some(wk => sameId(wk, pid)) && <span className="text-sm text-warning font-black">WK</span>}
                       </span>
                     </li>
                   );
@@ -228,7 +228,7 @@ export default function PlayingXI({ matchId, compact = false, className = "" }) 
             {team.logo && <img src={team.logo} alt="" className="w-5 h-5 rounded-full" />}
             <span>{team.name}</span>
             {sameId(team.teamId, battingTeamId) && activeTeam === idx && (
-              <span className="text-sm bg-success/20 text-emerald-300 px-1.5 py-0.5 rounded font-bold">BAT</span>
+              <span className="text-sm bg-success/5 text-success px-1.5 py-0.5 rounded font-bold">Bat</span>
             )}
           </button>
         ))}

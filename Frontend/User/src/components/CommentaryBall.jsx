@@ -41,7 +41,7 @@ export default function CommentaryBall({ delivery, useAiCommentary = false, comp
           <div className="mt-1 flex items-start gap-1.5">
             <p className="text-sm italic leading-snug text-cric-muted sm:text-sm">{note}</p>
             {ball?.isAi && (
-              <span className="shrink-0 rounded border border-violet-300 px-1 py-0.5 text-sm font-bold capitalize text-violet-600 dark:border-violet-700 dark:text-violet-300">
+              <span className="shrink-0 rounded border border-link/30 px-1 py-0.5 text-sm font-bold capitalize text-link">
                 AI
               </span>
             )}

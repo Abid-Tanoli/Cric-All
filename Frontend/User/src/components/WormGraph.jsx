@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 
-const COLORS = { line1: '#4f46e5', line2: '#f59e0b', fill1: '#4f46e533', fill2: '#f59e0b33' };
+const COLORS = { line1: 'var(--chart-1)', line2: 'var(--chart-2)', fill1: 'color-mix(in srgb, var(--chart-1) 20%, transparent)', fill2: 'color-mix(in srgb, var(--chart-2) 20%, transparent)' };
 
 export default function WormGraph({ match, compact = false }) {
   const inn1 = match?.innings?.[0];
@@ -64,7 +64,7 @@ export default function WormGraph({ match, compact = false }) {
   const yTicks = [0, 0.25, 0.5, 0.75, 1].map(f => Math.round(data.maxRuns * f));
 
   return (
-    <div className="bg-gray-900 dark:bg-cric-card rounded-lg p-3 w-full max-w-full">
+    <div className="bg-card rounded-lg p-3 w-full max-w-full">
       <div className="flex flex-wrap items-center gap-3 sm:gap-4 mb-3 text-sm">
         <span className="flex items-center gap-1.5">
           <span className="w-5 h-0.5 rounded" style={{backgroundColor: COLORS.line1}}></span>{team1Name}
@@ -78,12 +78,12 @@ export default function WormGraph({ match, compact = false }) {
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" height={compact ? 160 : 220} preserveAspectRatio="xMidYMid meet" className="min-w-[280px] max-w-full overflow-visible">
         {yTicks.map((t, i) => (
           <g key={i}>
-            <line x1={PAD.left} y1={yScale(t)} x2={W - PAD.right} y2={yScale(t)} stroke="#374151" strokeWidth="0.5" />
-            <text x={PAD.left - 6} y={yScale(t) + 3} textAnchor="end" className="text-sm" fill="#6b7280">{t}</text>
+            <line x1={PAD.left} y1={yScale(t)} x2={W - PAD.right} y2={yScale(t)} stroke="var(--border)" strokeWidth="0.5" />
+            <text x={PAD.left - 6} y={yScale(t) + 3} textAnchor="end" className="text-sm" fill="var(--muted-foreground)">{t}</text>
           </g>
         ))}
         {Array.from({ length: data.maxOver + 1 }).map((_, i) => i % 2 === 0 && (
-          <text key={i} x={xScale(i)} y={H - 6} textAnchor="middle" className="text-sm" fill="#6b7280">{i}</text>
+          <text key={i} x={xScale(i)} y={H - 6} textAnchor="middle" className="text-sm" fill="var(--muted-foreground)">{i}</text>
         ))}
         {fillPath1 && <path d={fillPath1} fill={COLORS.fill1} />}
         <path d={linePath1} fill="none" stroke={COLORS.line1} strokeWidth="2" strokeLinejoin="round" />
@@ -96,7 +96,7 @@ export default function WormGraph({ match, compact = false }) {
           <circle key={i} cx={xScale(p.over)} cy={yScale(p.cum)} r="2.5" fill={COLORS.line2} />
         ))}
         {inn2?.target && (
-          <line x1={PAD.left} y1={yScale(inn2.target)} x2={W - PAD.right} y2={yScale(inn2.target)} stroke="#ef4444" strokeWidth="1" strokeDasharray="4,3" />
+          <line x1={PAD.left} y1={yScale(inn2.target)} x2={W - PAD.right} y2={yScale(inn2.target)} stroke="var(--destructive)" strokeWidth="1" strokeDasharray="4,3" />
         )}
       </svg>
       {!compact && (
@@ -105,7 +105,7 @@ export default function WormGraph({ match, compact = false }) {
           {data.pts2.length > 0 && (
             <span>{team2Name}: {data.pts2[data.pts2.length - 1].cum}/{match?.innings?.[1]?.wickets || 0}</span>
           )}
-          {inn2?.target && <span className="text-red-400">Target: {inn2.target}</span>}
+          {inn2?.target && <span className="text-destructive">Target: {inn2.target}</span>}
         </div>
       )}
     </div>

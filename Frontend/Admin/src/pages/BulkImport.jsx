@@ -238,7 +238,7 @@ const BulkImport = () => {
                     <div className="mt-6">
                         <div className="w-full bg-border rounded-full h-4 overflow-hidden">
                             <div
-                                className="bg-slate-900 h-4 transition-all duration-300 rounded-full"
+                                className="bg-link h-4 transition-all duration-300 rounded-full"
                                 style={{ width: `${uploadProgress}%` }}
                             />
                         </div>

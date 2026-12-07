@@ -147,13 +147,13 @@ export default function LiveMatchView() {
                   </div>
                 ) : (
                   <div className="inline-flex items-center gap-2 bg-background rounded-full px-3 py-1 mb-4 border border-input">
-                    <span className="text-muted-foreground text-sm font-bold">COMPLETED</span>
+                    <span className="text-muted-foreground text-sm font-bold">Completed</span>
                   </div>
                 )}
                 
                 <div className="flex items-center justify-between md:justify-start md:gap-10 mb-2">
                   <div className="flex items-center gap-3">
-                    {team1?.logo ? <img src={team1.logo} alt="" className="w-8 h-8 rounded-full" /> : <div className="w-8 h-8 bg-gray-700 rounded-full flex items-center justify-center font-bold">{team1?.name?.charAt(0)}</div>}
+                    {team1?.logo ? <img src={team1.logo} alt="" className="w-8 h-8 rounded-full" /> : <div className="w-8 h-8 bg-muted rounded-full flex items-center justify-center font-bold">{team1?.name?.charAt(0)}</div>}
                     <div>
                       <h2 className="text-xl font-bold font-rajdhani text-foreground">{team1?.name}</h2>
                       <div className="text-muted-foreground text-sm text-left">{inn1?.overs || 0}.{inn1?.balls%6||0} Ov</div>
@@ -168,7 +168,7 @@ export default function LiveMatchView() {
 
                 <div className="flex items-center justify-between md:justify-start md:gap-10">
                   <div className="flex items-center gap-3">
-                    {team2?.logo ? <img src={team2.logo} alt="" className="w-8 h-8 rounded-full" /> : <div className="w-8 h-8 bg-gray-700 rounded-full flex items-center justify-center font-bold">{team2?.name?.charAt(0)}</div>}
+                    {team2?.logo ? <img src={team2.logo} alt="" className="w-8 h-8 rounded-full" /> : <div className="w-8 h-8 bg-muted rounded-full flex items-center justify-center font-bold">{team2?.name?.charAt(0)}</div>}
                     <div>
                       <h2 className="text-xl font-bold font-rajdhani text-foreground">{team2?.name}</h2>
                       <div className="text-muted-foreground text-sm text-left">{inn2 ? `${inn2.overs}.${inn2.balls%6} Ov` : 'Yet to bat'}</div>
@@ -246,7 +246,7 @@ export default function LiveMatchView() {
                           <th className="pb-2 font-normal text-right">M</th>
                           <th className="pb-2 font-normal text-right">R</th>
                           <th className="pb-2 font-normal text-right pr-2">W</th>
-                          <th className="pb-2 font-normal text-right">ECON</th>
+                          <th className="pb-2 font-normal text-right">Econ</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -270,7 +270,7 @@ export default function LiveMatchView() {
                       <div className="flex gap-2 font-rajdhani font-bold flex-wrap">
                         {(!currentOverData || currentOverData.balls.length === 0) && <span className="text-sm text-muted-foreground font-inter font-normal">No balls bowled in this over</span>}
                         {(currentOverData?.balls || []).map((ball, idx) => (
-                           <span key={ball._id || `${currentOverData.overNumber}-${idx}`} className={`w-7 h-7 flex items-center justify-center rounded-full text-foreground text-sm shadow-sm ${ball.isWicket ? 'bg-destructive shadow-[0_0_8px_rgba(239,68,68,0.4)]' : ball.runs === 6 ? 'bg-primary' : ball.runs === 4 ? 'bg-link' : ball.isWide||ball.isNoBall ? 'bg-[#8b5cf6]' : 'bg-card border border-border'}`}>
+                           <span key={ball._id || `${currentOverData.overNumber}-${idx}`} className={`w-7 h-7 flex items-center justify-center rounded-full text-sm shadow-sm ${ball.isWicket ? 'bg-ball-wicket text-ball-wicket-foreground' : ball.runs === 6 ? 'bg-ball-six text-ball-six-foreground' : ball.runs === 4 ? 'bg-ball-four text-ball-four-foreground' : ball.isWide||ball.isNoBall ? 'bg-ball-extra text-ball-extra-foreground' : 'bg-card text-foreground border border-border'}`}>
                              {ball.isWicket ? 'W' : ball.isWide ? `${ball.runs}wd` : ball.isNoBall ? `${ball.runs}nb` : ball.runs}
                            </span>
                         ))}
@@ -356,7 +356,7 @@ export default function LiveMatchView() {
                             <td colSpan="4"></td>
                           </tr>
                           <tr className="bg-card border-t-2 border-border">
-                            <td className="px-6 py-4 font-bold text-foreground text-lg">TOTAL</td>
+                            <td className="px-6 py-4 font-bold text-foreground text-lg">Total</td>
                             <td className="px-6 py-4 text-muted-foreground">{inn.overs}.{inn.balls%6} Ov (RR: {calculateCRR(inn)})</td>
                             <td className={`px-4 py-4 text-right font-bold ${isCurrent && !isMatchOver ? 'text-success' : 'text-foreground'} text-lg`}>{inn.runs}/{inn.wickets}</td>
                             <td colSpan="4"></td>
@@ -379,7 +379,7 @@ export default function LiveMatchView() {
                             <th className="px-4 py-3 font-semibold text-right">M</th>
                             <th className="px-4 py-3 font-semibold text-right">R</th>
                             <th className="px-4 py-3 font-semibold text-right text-destructive">W</th>
-                            <th className="px-4 py-3 font-semibold text-right">ECON</th>
+                            <th className="px-4 py-3 font-semibold text-right">Econ</th>
                             <th className="px-4 py-3 font-semibold text-right">WD</th>
                             <th className="px-4 py-3 font-semibold text-right">NB</th>
                           </tr>
@@ -431,7 +431,7 @@ export default function LiveMatchView() {
                                  <td className="px-6 py-5">
                                     <div className="flex gap-2">
                                         {(o.balls || []).map((ball, bIdx) => (
-                                          <span key={ball._id || `${overKey}-${bIdx}`} className={`w-8 h-8 flex items-center justify-center rounded-full text-foreground text-sm font-bold font-inter shadow-sm ${ball.isWicket ? 'bg-destructive shadow-[0_0_8px_rgba(239,68,68,0.4)]' : ball.runs === 6 ? 'bg-primary' : ball.runs === 4 ? 'bg-link' : ball.isWide||ball.isNoBall ? 'bg-[#8b5cf6]' : 'bg-card border border-border'}`}>
+                                          <span key={ball._id || `${overKey}-${bIdx}`} className={`w-8 h-8 flex items-center justify-center rounded-full text-sm font-bold font-inter shadow-sm ${ball.isWicket ? 'bg-ball-wicket text-ball-wicket-foreground' : ball.runs === 6 ? 'bg-ball-six text-ball-six-foreground' : ball.runs === 4 ? 'bg-ball-four text-ball-four-foreground' : ball.isWide||ball.isNoBall ? 'bg-ball-extra text-ball-extra-foreground' : 'bg-card text-foreground border border-border'}`}>
                                             {ball.isWicket ? 'W' : ball.isWide ? `${ball.runs}wd` : ball.isNoBall ? `${ball.runs}nb` : ball.runs}
                                           </span>
                                         ))}
@@ -489,7 +489,7 @@ export default function LiveMatchView() {
                                 </div>
                                 <div className="flex items-center gap-2">
                                   {isCap && <span className="px-2 py-0.5 bg-warning/10 text-warning rounded text-sm font-bold border border-warning/20">C</span>}
-                                  {isVC && <span className="px-2 py-0.5 bg-purple-500/10 text-purple-400 rounded text-sm font-bold border border-purple-500/20">VC</span>}
+                                  {isVC && <span className="px-2 py-0.5 bg-link/10 text-link rounded text-sm font-bold border border-link/20">VC</span>}
                                   {isWK && <span className="px-2 py-0.5 bg-link/10 text-link rounded text-sm font-bold border border-link/20">WK</span>}
                                 </div>
                               </div>

@@ -114,12 +114,12 @@ export default function GlobalSearch() {
                                     {team.logo ? (
                                         <img src={team.logo} className="w-10 h-10 rounded-xl object-cover shadow-sm" />
                                     ) : (
-                                        <div className="w-10 h-10 rounded-xl bg-purple-100 flex items-center justify-center text-purple-600 text-sm font-black shadow-inner">{team.shortName}</div>
+                                        <div className="w-10 h-10 rounded-xl bg-link/10 flex items-center justify-center text-link text-sm font-black shadow-inner">{team.shortName}</div>
                                     )}
                                     <div className="flex-1">
                                         <p className="text-sm font-black text-foreground capitalize tracking-tight">{team.name}</p>
                                         <div className="flex items-center gap-2 mt-0.5">
-                                            <span className="text-sm font-bold bg-purple-100 text-purple-600 px-1.5 py-0.5 rounded capitalize">{team.category}</span>
+                                            <span className="text-sm font-bold bg-link/10 text-link px-1.5 py-0.5 rounded capitalize">{team.category}</span>
                                             <span className="text-sm font-medium text-muted-foreground capitalize tracking-tighter truncate">{team.organization || team.address?.city || 'Team'}</span>
                                         </div>
                                     </div>

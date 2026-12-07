@@ -219,7 +219,7 @@ const ManageMatches = () => {
                                     setEditMode(false);
                                     setCurrentMatch(null);
                                 }}
-                                className="bg-border hover:bg-slate-300 text-foreground font-black text-sm capitalize rounded-xl px-6 py-3"
+                                className="bg-muted hover:bg-accent text-foreground font-black text-sm capitalize rounded-xl px-6 py-3"
                             >
                                 Cancel
                             </button>
@@ -270,7 +270,7 @@ const ManageMatches = () => {
                                 <button
                                     onClick={() => handleFeature(match)}
                                     title={match.isFeatured ? 'Unfeature match' : 'Feature match'}
-                                    className={`font-black text-sm capitalize rounded-xl px-4 py-2 ${match.isFeatured ? 'bg-primary hover:bg-primary/90 text-primary-foreground' : 'bg-border hover:bg-slate-300 text-muted-foreground'}`}
+                                    className={`font-black text-sm capitalize rounded-xl px-4 py-2 ${match.isFeatured ? 'bg-primary hover:bg-primary/90 text-primary-foreground' : 'bg-muted hover:bg-accent text-muted-foreground'}`}
                                 >
                                     {match.isFeatured ? '★ Featured' : '☆ Feature'}
                                 </button>
@@ -300,7 +300,7 @@ const ManageMatches = () => {
                             <h2 className="text-xl font-bold">Select Playing XI - {xiTeam.name}</h2>
                             <button
                                 onClick={() => setShowXIModal(false)}
-                                className="text-2xl hover:text-slate-300"
+                                className="text-2xl hover:text-muted-foreground"
                             >
                                 &times;
                             </button>
@@ -338,7 +338,7 @@ const ManageMatches = () => {
                                         </div>
                                         <div
                                             className={`w-6 h-6 rounded-full border-2 flex items-center justify-center ${selectedXI.includes(player._id || player)
-                                                    ? 'bg-slate-900 border-slate-900'
+                                                    ? 'bg-night border-night text-night-foreground'
                                                     : 'border-border'
                                                 }`}
                                         >

@@ -86,11 +86,10 @@ export default function Players() {
     <div className="min-h-screen bg-cric-bg text-cric-text font-sans">
 
       {/* Hero */}
-      <div className="bg-cric-accent text-cric-on-accent py-10 sm:py-14 relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-link/10 rounded-full -mr-48 -mt-48 blur-3xl" />
+      <div className="bg-night text-night-foreground py-10 sm:py-14 relative overflow-hidden">
         <div className="page-container relative">
           <h1 className="text-4xl sm:text-5xl font-black tracking-tighter italic mb-3">Players</h1>
-          <p className="text-white/80 font-bold text-sm">Browse players from teams across CricAll</p>
+          <p className="text-night-muted font-bold text-sm">Browse players from teams across CricAll</p>
         </div>
       </div>
 
@@ -149,7 +148,7 @@ export default function Players() {
             {filteredPlayers.length === 0 && (
               <div className="col-span-full py-32 flex flex-col items-center justify-center bg-cric-card rounded-[2rem] border border-cric-border shadow-sm">
                 <div className="w-16 h-16 bg-cric-bg rounded-full flex items-center justify-center mb-6">
-                  <svg className="w-8 h-8 text-slate-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
+                  <svg className="w-8 h-8 text-muted-foreground" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
                 </div>
                 <h4 className="text-xl font-black text-cric-accent tracking-tighter italic">No Players Found</h4>
                 <p className="text-cric-muted text-sm mt-2 text-center max-w-xs text-sm font-black">Try a different name, team or role.</p>

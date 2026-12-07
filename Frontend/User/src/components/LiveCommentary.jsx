@@ -3,16 +3,16 @@ import { initSocket } from "../services/socket";
 import { Icon } from "@shared/ui/icons";
 
 const BADGE = {
-  6: { icon: "six", label: "SIX!", class: "bg-purple-600" },
-  4: { icon: "bat", label: "FOUR!", class: "bg-link" },
-  0: { icon: "square", label: "DOT", class: "bg-slate-600" },
-  W: { icon: "out", label: "OUT!", class: "bg-destructive" },
-  F: { icon: "glove", label: "FIELDED!", class: "bg-success" },
+  6: { icon: "six", label: "Six!", class: "bg-ball-six text-ball-six-foreground" },
+  4: { icon: "bat", label: "Four!", class: "bg-ball-four text-ball-four-foreground" },
+  0: { icon: "square", label: "Dot", class: "bg-ball-dot text-ball-dot-foreground" },
+  W: { icon: "out", label: "Out!", class: "bg-ball-wicket text-ball-wicket-foreground" },
+  F: { icon: "glove", label: "Fielded!", class: "bg-success text-success-foreground" },
 };
 
 function getBadge(runs, isWicket) {
   if (isWicket) return BADGE.W;
-  return BADGE[runs] || { icon: "", label: `${runs}`, class: "bg-slate-500" };
+  return BADGE[runs] || { icon: "", label: `${runs}`, class: "bg-muted text-foreground" };
 }
 
 export default function LiveCommentary({ matchId, match }) {
@@ -86,11 +86,11 @@ export default function LiveCommentary({ matchId, match }) {
 
   return (
     <div className="bg-cric-card rounded-xl shadow-sm border border-cric-border overflow-hidden">
-      <div className="bg-cric-accent px-6 py-4 flex items-center gap-3">
+      <div className="bg-night px-6 py-4 flex items-center gap-3">
         <span className="text-2xl"><Icon name="mic" /></span>
         <div>
-          <h3 className="text-cric-on-accent font-black text-sm">LIVE COMMENTARY</h3>
-          <p className="text-sm text-blue-200 capitalize font-bold">
+          <h3 className="text-night-foreground font-black text-sm">Live commentary</h3>
+          <p className="text-sm text-night-muted capitalize font-bold">
             {feed.length} balls recorded
           </p>
         </div>
@@ -112,7 +112,7 @@ export default function LiveCommentary({ matchId, match }) {
                   item.isWicket
                     ? "bg-destructive/10 border-destructive/40"
                     : item.runs === 6
-                      ? "bg-purple-50 border-purple-200"
+                      ? "bg-ball-six/15 border-ball-six"
                       : item.runs === 4
                         ? "bg-link/10 border-link/30"
                         : "bg-cric-bg border-cric-border"
@@ -122,7 +122,7 @@ export default function LiveCommentary({ matchId, match }) {
                   <span className="text-sm font-black text-cric-muted capitalize">
                     {item.over}
                   </span>
-                  <span className={`inline-block px-3 py-1 rounded-full text-sm font-black text-white ${badge.class}`}>
+                  <span className={`inline-block px-3 py-1 rounded-full text-sm font-black ${badge.class}`}>
                     <Icon name={badge.icon} /> {badge.label}
                   </span>
                 </div>

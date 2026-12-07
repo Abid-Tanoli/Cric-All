@@ -73,7 +73,7 @@ export default function LiveStats({ matchId }) {
       <StatsTable
         title="Top Bowlers"
         empty="No bowling stats"
-        columns={["Bowler", "O", "M", "DOT", "R", "W", "Econ"]}
+        columns={["Bowler", "O", "M", "Dots", "R", "W", "Econ"]}
         rows={(stats.topBowlers || []).map((row) => [row.name, row.overs, row.maidens, row.dotBalls, row.runs, row.wickets, row.econ])}
       />
     </div>

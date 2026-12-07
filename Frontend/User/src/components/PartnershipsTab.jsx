@@ -97,7 +97,7 @@ export default function PartnershipsTab({ match, innings, players }) {
                   {p.fours > 0 || p.sixes > 0 ? (
                     <div className="text-sm sm:text-sm text-cric-muted mt-0.5 sm:mt-1">
                       {p.fours > 0 && <span className="text-link">{p.fours} 4s </span>}
-                      {p.sixes > 0 && <span className="text-purple-500">{p.sixes} 6s</span>}
+                      {p.sixes > 0 && <span className="text-ball-six-text">{p.sixes} 6s</span>}
                     </div>
                   ) : null}
                 </div>
