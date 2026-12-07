@@ -9,7 +9,7 @@ import { postNames, timeAgo } from "../../community/communityConfig";
 import GlobalSearch from "../../components/GlobalSearch";
 import BlogGallery from "../../components/BlogGallery";
 import AdSlot from "../../components/ads/AdSlot";
-import { Badge, Button, Card, CardTitle } from "@shared/ui/shadcn";
+import { Badge, Button, Card, CardTitle, Skeleton } from "@shared/ui/shadcn";
 import { Icon } from "@shared/ui/icons";
 
 // T8.4: CricAll's own phone Home (docs/product/10-LOCAL-BROWSE.md §3.1).
@@ -253,6 +253,21 @@ export default function SimpleHome({ matches = [], loading = false, tournaments 
 
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start wide:grid-cols-[minmax(0,1fr)_400px]">
         <div className="min-w-0 space-y-6">
+        {/* While the first load runs, hold roughly the space a live card and the coming-up list
+            take, so the sections below do not jump down when matches arrive. */}
+        {loading && matches.length === 0 ? (
+          <div aria-hidden="true" data-testid="home-matches-skeleton" className="space-y-6">
+            <div className="space-y-3">
+              <Skeleton className="h-7 w-28" />
+              <Skeleton className="h-56 w-full" />
+            </div>
+            <div className="space-y-3">
+              <Skeleton className="h-7 w-32" />
+              <Skeleton className="h-44 w-full" />
+            </div>
+          </div>
+        ) : null}
+
         {live.length > 0 ? (
           <Section id="home-live" title="Live now">
             {/* One live match takes the full width; two or more share columns. */}

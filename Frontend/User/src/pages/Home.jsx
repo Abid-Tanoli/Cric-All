@@ -49,7 +49,9 @@ export function Home() {
   // exists on the server; otherwise they lead to an empty page.
   const showInternational = isProviderConfigured(useCricketProviderStatus());
 
-  const matchesLoading = matchesStatus === "loading";
+  // "idle" is the first render, before the fetch below starts: count it as loading so the
+  // page does not flash "No matches yet" and then jump (layout shift, Marhala 7 Lighthouse).
+  const matchesLoading = matchesStatus === "loading" || matchesStatus === "idle";
 
   const loadSeries = useCallback(async () => {
     try {

@@ -97,7 +97,7 @@ const RightSidebarControls = React.memo(({
             <div className="rounded-2xl border border-cric-border bg-cric-card p-3 shadow-sm phone-landscape:order-3">
                 <div className="flex items-center justify-between gap-3">
                     <div>
-                        <h4 className="text-sm font-black text-cric-muted">AI commentary</h4>
+                        <h2 className="text-sm font-black text-cric-muted">AI commentary</h2>
                         <p className="mt-0.5 text-sm font-semibold text-cric-muted">
                             AI commentary: {useAICommentary ? 'ON' : 'OFF'} (applies to everyone scoring this match)
                         </p>
@@ -168,7 +168,7 @@ const RightSidebarControls = React.memo(({
                             />
                             <div className="w-full min-w-0 flex-1">
                                 <div className="mb-1 flex items-center justify-between gap-2">
-                                    <h4 className="truncate text-sm font-black text-cric-muted">Shot direction</h4>
+                                    <h2 className="truncate text-sm font-black text-cric-muted">Shot direction</h2>
                                     <span className="shrink-0 text-sm font-black capitalize text-cric-muted">
                                         {activeGroundZone ? 'Selected' : 'Tap ground'}
                                     </span>
@@ -213,7 +213,7 @@ const RightSidebarControls = React.memo(({
             )}
 
             <div>
-                <h4 className="mb-1.5 text-sm font-black text-cric-muted">Runs &amp; extras</h4>
+                <h2 className="mb-1.5 text-sm font-black text-cric-muted">Runs &amp; extras</h2>
                 <div className="grid grid-cols-3 gap-2 phone-landscape:grid-cols-4">
                     {[0, 1, 2, 3, 4, 6].map(num => (
                         <button
@@ -259,7 +259,7 @@ const RightSidebarControls = React.memo(({
 
             {visibility.showBallMovement && (
                 <div>
-                    <h4 className="mb-1.5 text-sm font-black text-cric-muted">Ball movement</h4>
+                    <h2 className="mb-1.5 text-sm font-black text-cric-muted">Ball movement</h2>
                     <div className="flex flex-wrap gap-2">
                         {movementOptions.map(([value, label]) => (
                             <button
