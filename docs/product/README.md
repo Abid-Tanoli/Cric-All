@@ -16,6 +16,7 @@ Yeh folder CricAll ka **kya banana hai, kyun, kaise aur kis tarteeb se** batata 
 | 8 | [08-TEST-PLAN.md](08-TEST-PLAN.md) | Tester | Code tests aur asli logon ke saath test |
 | 9 | [09-URDU-COPY.md](09-URDU-COPY.md) | Developer / translator | English lafz, aur forms ke liye Urdu madad |
 | 10 | [10-LOCAL-BROWSE.md](10-LOCAL-BROWSE.md) | Sab | Cricinfo kaise baant'ta hai, aur hum local level (club, school, college, university, umar) par kaise baantein |
+| — | [../brand/](../brand/01-RESEARCH.md) | Aap / designer / developer | Brand refresh: research (navbar, fonts, responsiveness, logo), logo aur brand ka brief, kaam ka plan |
 | — | [launch/CLUB-HANDOVER.md](../launch/CLUB-HANDOVER.md) | Aap | 8 clubs ka handover aur nayi teams ko bulana, WhatsApp messages ke saath |
 | — | [launch/SOCIAL-LAUNCH-KIT.md](../launch/SOCIAL-LAUNCH-KIT.md) | Aap | Facebook, Instagram, X, LinkedIn: bio, tasveer ka naap, pehle posts, Community |
 | — | [HANDOFF.md](HANDOFF.md) | Aap / agla Claude session | Doosre PC par kahan se shuru karein: halat, deploy ke qadam, baqi kaam |

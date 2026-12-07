@@ -26,7 +26,8 @@ Groups: **Added** (new), **Changed** (behaviour changed), **Fixed** (bug), **Sec
 - Screen readers and keyboards (brand refresh step 7, checked with axe on every page and every match, team, player and scoring tab): form fields on the Admin players and tournaments pages and in the shared player form are linked to their labels, the Graphs tab's shot-zone filter has a name, the team page tabs point at a real panel, the match Info tab's squad cards are no longer marked up as a label and value list, and the Register cards and the account menu are read out with the text they show. The Playing XI band is Night Ink instead of grey text on blue, and buttons that fill yellow, blue, green or red on hover keep their dark or matching text instead of turning white. Home no longer jumps when matches arrive: it holds their place while loading, so on a slow phone the page moves 0.002 instead of 0.37 (Lighthouse layout shift), and the footer and scoring section headings follow the page heading order; every form field now has a name a screen reader can read, including the team, event, blog and organization forms, squad pickers and the scoring setup (feat/brand-launch)
 
 ### Documentation
-- The 2 Dec deploy (VPS `b3249e7` → `0781567`, all three containers) is recorded in the changelog, the plan and the handoff, with what was checked live and what is left for a phone check (docs/deploy-2-dec)
+- Brand refresh groundwork in docs/brand: research on navigation, fonts, responsiveness and logos, a brand and logo brief for a designer (with three routes and AI-tool prompts), the step-by-step plan, and a visual board of the three routes (feat/brand-refresh)
+- The 2 Dec deploy (VPS `b3249e7` → `0781567`, all three containers) is recorded in the changelog, the plan and the handoff, with what was checked live and what is left for a phone check ([#136](https://github.com/Abid-Tanoli/Cric-All/pull/136))
 
 ## 2026-12-02
 
