@@ -1,20 +1,15 @@
 # Handoff: agli baar kisi bhi PC se kya karna hai
 
-Tareekh: 2 Dec 2026 (sham). Office PC se likha, deploy ke baad. Doosre PC par Claude ke paas is PC ki memory nahi hogi, is liye sab yahan hai. Har naye handoff par yeh file badal di jaye.
+Tareekh: 7 Dec 2026. Office PC se likha, deploy ke baad. Doosre PC par Claude ke paas is PC ki memory nahi hogi, is liye sab yahan hai. Har naye handoff par yeh file badal di jaye.
 
 ## 1. Halat
-- **Master: `0781567`.** CI hara (Backend, Frontend User, Frontend Admin). Is docs PR ke ilawa koi PR khula nahi.
-- **VPS par bhi `0781567`** (2 Dec ka deploy, `b3249e7` se). Is deploy mein #126 se #135 live hue:
-  - #127: naye version ka banner ("A new version is ready", Update / Later). Khule tab ab khud reload nahi hote; build version User ke footer aur Admin ke sidebar mein.
-  - #129: shared UI kit (`Frontend/Shared/ui/shadcn`), har andar ke page par Back, saaf logo.
-  - #130: phone, tablet (640), desktop (1024) aur wide (1440) ke layouts; `.page-container`.
-  - #131: tournament format wizard (single match, best-of series, league / tri-series, knockout, groups + knockout); knockout mein 6 teams wala fix.
-  - #135: header aur More sheet, Home, match ka score header aur tabs, team, club, Players aur club dashboard ke forms aur dialogs kit par. Kit mein naya `NativeSelect`.
-  - #133: Backend tests kabhi `Backend/.env` nahi parhte (`npm test`, `npm run test:one`, `npm run start:test`).
-  - Docs: #126, #128, #132, #134.
-- Deploy mein teeno containers naye bane: `backend` (#131 ka fixture code), `user-frontend` aur `admin-frontend`. Koi `.env` ya migration nahi: Tournament ke do naye fields (`seriesBestOf`, `reserveDay`) ke default hain.
-- VPS checkout par koi local edit nahi: `git stash` ne "No local changes to save" kaha.
-- **Rollback point ab `b3249e7`** hai (`git checkout b3249e7`, phir wohi `docker compose --profile local-mongo up -d --build backend user-frontend admin-frontend`; agle deploy se pehle `git checkout master`).
+- **Master: `47dbbbe`.** CI hara (Backend, Frontend User, Frontend Admin). Is docs PR ke ilawa koi PR khula nahi.
+- **VPS par bhi `47dbbbe`** (7 Dec ka deploy, `0781567` se). Is deploy mein #136 se #138 live hue:
+  - #137: brand refresh (route B, "Tape Ball"). Naye rang: Tape Yellow sirf fill, hamesha Night Ink text ke saath; Boundary Blue links; Chalk aur Night Ink ki sathein. Apne fonts: Atkinson Hyperlegible Next aur Barlow Semi Condensed. Emojis ki jagah Lucide icons (`<Icon name>`). Har screen par ek navigation: phone par 5 tabs + More, tablet par baayen rail, desktop par header. 14px se chhota text kahin nahi. CricAll logo naye rangon mein. Har page shared rangon par. axe aur Lighthouse ki jaanch ke fixes, aur har form field ka naam.
+  - #138: `docs/brand`: research, brand brief, plan, font spike, designer handoff, user test kit.
+  - Docs: #136.
+- Deploy mein `user-frontend` aur `admin-frontend` naye bane (dono par build `20261207.1353`). Brand ka kaam sirf frontend mein tha: backend, `.env` ya migration nahi.
+- **Rollback point ab `0781567`** hai (`git checkout 0781567`, phir wohi `docker compose --profile local-mongo up -d --build user-frontend admin-frontend`; agle deploy se pehle `git checkout master`).
 
 ## 2. Kisi bhi PC par pehle
 ```bash
@@ -23,7 +18,7 @@ git checkout master
 ```bash
 git pull origin master
 ```
-`git log --oneline -1` mein `0781567` (ya is se naya) aana chahiye. Local test chalane hon to `Backend`, `Frontend/User` aur `Frontend/Admin` mein `npm ci` karein: #129 ke baad User aur Admin mein kit ke packages hain (Radix, `class-variance-authority`, `tailwind-merge`, `sonner`).
+`git log --oneline -1` mein `47dbbbe` (ya is se naya) aana chahiye. Local test chalane hon to `Backend`, `Frontend/User` aur `Frontend/Admin` mein `npm ci` karein: #129 ke baad User aur Admin mein kit ke packages hain (Radix, `class-variance-authority`, `tailwind-merge`, `sonner`), aur #137 ke baad fonts (`@fontsource-variable/atkinson-hyperlegible-next`, `@fontsource/barlow-semi-condensed`), `lucide-react` aur `tw-animate-css`.
 
 Office PC par `gh` install nahi, aur Docker Desktop band rehta hai. PR GitHub ki website se khulte hain: Claude compare link, title aur body deta hai, PR Abid khud kholte hain. Backend tests ko chalta API aur MongoDB chahiye (CI jaisa, `.github/workflows/ci.yml`); `npm test` / `npm run start:test` chalayein, `.env` ka asli database kabhi na lein.
 
@@ -38,16 +33,17 @@ Tareeqa [docs/vps-deploy-runbook.md](../vps-deploy-runbook.md) ke shuru mein "Ro
 
 Repo root ki do untracked files, `player-name-cleanup*.csv`, ko na commit karein na delete. Un mein khilariyon ke naam hain.
 
-## 4. 2 Dec ke deploy ki jaanch
-- **Ho gayi:** "Backup written" line aayi; teeno containers Up; backend logs mein "CricAll API running on port 5000" aur "MongoDB connected"; `https://api.cricall.online/api/health` mein `dbConnected: true`; live bundle `20261202.1206` mein naya kit; phone (375px) par Home naye kit mein ("Live now" badge, "Follow live"), sideways scroll nahi.
-- **Backup ka size:** 0.08 MB. Chhote database ke liye mumkin hai; ek baar pichle backups se milayein: `ls -lh ~/cric-all/Backend/backups | tail -5`.
-- **Baqi, phone par cache saaf kar ke, sign in kar ke:**
-  - **My club:** "Start a match" ka form (dropdowns naye kit mein); Tournaments → Manage: section buttons aur status buttons.
-  - **"Request deletion"** ka form khul kar band ho (sirf **Cancel**, bhejein nahi).
-  - **Team page** (About / Squad) aur **club page** (`/club/...`): club ka naam cover ke neeche, upar nahi.
-  - **Admin:** Back button.
-  - **Naya version banner** agle deploy se dikhega. Is deploy se pehle khule tab ek baar purane tareeqe se reload ho sakte hain.
-  - **Format wizard** (#131) test club par: naya tournament → format chunein → fixtures ka preview. 8 purane clubs par nahi.
+## 4. 7 Dec ke deploy ki jaanch
+- **Ho gayi (Claude ne bahar se dekha, 7 Dec 13:59 UTC):** `cricall.online` aur `admin.cricall.online` dono par build `20261207.1353`; CSS mein Tape Yellow `#ffc20e`, Atkinson Hyperlegible Next aur Barlow Semi Condensed; `theme-color` `#14213d` (Night Ink); `https://api.cricall.online/api/health` mein `dbConnected: true`. Merge ke baad `master` par CI hara.
+- **Baqi, phone par cache saaf kar ke:**
+  - Home, Matches, ek match ka page aur team page naye rangon mein; neeche 5 tabs (Home, Matches, Tournaments, My club ya Join, More); koi match live ho to Matches par laal dot.
+  - Header, footer aur login pages par naya logo.
+  - Pehle se khule tab mein "A new version is ready" banner (#127 ke baad pehla deploy jis mein yeh dikhna chahiye).
+  - Tablet par baayen rail; desktop par header ke links aur More menu.
+  - **Admin:** naya sidebar; scoring mein Wicket/Submit wali patti neeche chipki rahe.
+  - Dhoop mein sasta Android: peele button par Night Ink text aasani se parha jaye.
+- **5 users ke saath test:** [brand/06-USER-TEST-KIT.md](../brand/06-USER-TEST-KIT.md).
+- 2 Dec ki baqi phone jaanch ab naye design par ek saath ho sakti hai: My club ka "Start a match" form, Tournaments → Manage ke buttons, "Request deletion" (sirf **Cancel**), team aur club page, Admin ka Back button, format wizard (#131) test club par.
 - Ahrefs mein naya Site Audit crawl. Search Console jorna baqi hai.
 
 ## 5. Phir yeh kaam (sirf aap kar sakte hain)
@@ -59,18 +55,20 @@ Repo root ki do untracked files, `player-name-cleanup*.csv`, ko na commit karein
 6. **T0.9:** off-site backup aur restore ka test, SMTP, credentials.
 
 ## 6. Baqi code ka kaam (plan 05)
-- 28 Nov, 30 Nov aur 2 Dec ke deploy wale tasks ki live jaanch (plan mein "Live jaanch baqi"); jaanch ke baad row [COMPLETED.md](COMPLETED.md) mein.
+- 28 Nov, 30 Nov, 2 Dec aur 7 Dec ke deploy wale tasks ki live jaanch (plan mein "Live jaanch baqi"); jaanch ke baad row [COMPLETED.md](COMPLETED.md) mein.
 - T6.3 ka Event/Incubation hissa (handler hissa ho gaya).
 - T8.5: rankings level ke hisaab se.
 - T1.8: socket scoring rooms ka faisla baqi.
 - Footer mein social links (URLs milne par).
 - e2e check jo master par PR #45 se fail hai: alag kaam.
+- Admin ka ESLint koi `.jsx` file check nahi karta (flat config mein `files` nahi, is liye sirf `.js` lint hoti hai); #137 mein Admin files User wali config se jaanchi gayin. Alag kaam.
 - #135 se mile chhote kaam:
   - Match page ka status pill kabhi nahi dikhta: `getMatchBanner()` sirf text deta hai, header `.text`, `.tone`, `.live` parhta hai.
   - `OrgMembers.jsx` mein member jorte waqt "Adding…" ki jagah ulti likhai (mojibake) dikhti hai; master par pehle se.
   - `SimpleOrgDashboard` aur `OrgHome` abhi purani `ui-button` / `ui-card` classes par hain (ek test `ui-button` dekhta hai); Account, My players aur Community kit ki shakal mein hain magar kit ke components nahi.
 
 ## 7. Purani branches
+- Brand ki branches (`feat/brand-tokens` se `feat/brand-launch` tak, aur `feat/brand-refresh`) #137 aur #138 mein merge ho chuki. Office PC par un ke worktrees `.worktrees/brand-tokens` aur `.worktrees/brand-refresh` hataye ja sakte hain (pehle poochein). `feat/design-system` chhor di gayi thi; us ka worktree bhi poochh kar hi hatana hai.
 - `fix/match-setup-squad` (`8a3fa36`): Oct ki adhoori tabdeeliyan (match setup, impact player, toss, squad), 30 Nov ko laptop se backup ke liye GitHub par push hui. Base PR #27 ka hai, is liye sirf reference; seedha merge nahi.
 - `docs/fix-vps-runbook-paths`: #124 ne is ki jagah le li; branch band ki ja sakti hai.
 - `fix/scoring-runout-freehit` ka ek purana commit: yahi kaam PR #44 se master mein aa chuka hai, kuch nahi karna.
