@@ -19,46 +19,46 @@ export default function Footer() {
               <BrandMark size={24} chip />
               <span>CricAll<span className="text-cric-accent">.</span></span>
             </Link>
-            <p className="mt-2 text-xs sm:text-sm text-cric-muted leading-relaxed">
+            <p className="mt-2 text-sm sm:text-sm text-cric-muted leading-relaxed">
               Live cricket scores, match coverage, player stats, and more.
             </p>
           </div>
           <div>
-            <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-cric-muted mb-3">Matches</h4>
+            <h2 className="text-sm font-black text-cric-muted mb-3">Matches</h2>
             <ul className="space-y-2">
-              <li><Link to="/live" className="text-xs sm:text-sm text-cric-text hover:text-cric-accent transition-colors">Live Scores</Link></li>
-              <li><Link to="/series" className="text-xs sm:text-sm text-cric-text hover:text-cric-accent transition-colors">Series</Link></li>
+              <li><Link to="/live" className="text-sm sm:text-sm text-cric-text hover:text-cric-accent transition-colors">Live Scores</Link></li>
+              <li><Link to="/series" className="text-sm sm:text-sm text-cric-text hover:text-cric-accent transition-colors">Series</Link></li>
               {showInternational && (
-                <li><Link to="/international" className="text-xs sm:text-sm text-cric-text hover:text-cric-accent transition-colors">International</Link></li>
+                <li><Link to="/international" className="text-sm sm:text-sm text-cric-text hover:text-cric-accent transition-colors">International</Link></li>
               )}
             </ul>
           </div>
           <div>
-            <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-cric-muted mb-3">Teams</h4>
+            <h2 className="text-sm font-black text-cric-muted mb-3">Teams</h2>
             <ul className="space-y-2">
-              <li><Link to="/teams" className="text-xs sm:text-sm text-cric-text hover:text-cric-accent transition-colors">All Teams</Link></li>
+              <li><Link to="/teams" className="text-sm sm:text-sm text-cric-text hover:text-cric-accent transition-colors">All Teams</Link></li>
               {showInternational && (
-                <li><Link to="/teams/international" className="text-xs sm:text-sm text-cric-text hover:text-cric-accent transition-colors">International</Link></li>
+                <li><Link to="/teams/international" className="text-sm sm:text-sm text-cric-text hover:text-cric-accent transition-colors">International</Link></li>
               )}
-              <li><Link to="/teams/leagues" className="text-xs sm:text-sm text-cric-text hover:text-cric-accent transition-colors">Leagues</Link></li>
+              <li><Link to="/teams/leagues" className="text-sm sm:text-sm text-cric-text hover:text-cric-accent transition-colors">Leagues</Link></li>
             </ul>
           </div>
           <div>
-            <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-cric-muted mb-3">More</h4>
+            <h2 className="text-sm font-black text-cric-muted mb-3">More</h2>
             <ul className="space-y-2">
-              <li><Link to="/players" className="text-xs sm:text-sm text-cric-text hover:text-cric-accent transition-colors">Players</Link></li>
-              <li><Link to="/rankings" className="text-xs sm:text-sm text-cric-text hover:text-cric-accent transition-colors">Rankings</Link></li>
-              <li><Link to="/highlights" className="text-xs sm:text-sm text-cric-text hover:text-cric-accent transition-colors">Highlights</Link></li>
+              <li><Link to="/players" className="text-sm sm:text-sm text-cric-text hover:text-cric-accent transition-colors">Players</Link></li>
+              <li><Link to="/rankings" className="text-sm sm:text-sm text-cric-text hover:text-cric-accent transition-colors">Rankings</Link></li>
+              <li><Link to="/highlights" className="text-sm sm:text-sm text-cric-text hover:text-cric-accent transition-colors">Highlights</Link></li>
               <li><InstallAppButton variant="footer" /></li>
             </ul>
           </div>
         </div>
         <div className="mt-8 sm:mt-10 pt-6 sm:pt-8 border-t border-cric-border flex flex-col sm:flex-row justify-between items-center gap-3">
-          <p className="text-[10px] sm:text-xs font-bold text-cric-muted">
+          <p className="text-sm sm:text-sm font-bold text-cric-muted">
             &copy; {year} CricAll. All rights reserved.
             <span className="ml-2 font-normal">v{getAppVersion()}</span>
           </p>
-          <nav className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[9px] sm:text-[10px] font-bold text-cric-muted" aria-label="Legal">
+          <nav className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-sm sm:text-sm font-bold text-cric-muted" aria-label="Legal">
             <Link to="/about" className="hover:text-cric-accent transition-colors">About</Link>
             <Link to="/contact" className="hover:text-cric-accent transition-colors">Contact</Link>
             <Link to="/privacy" className="hover:text-cric-accent transition-colors">Privacy</Link>

@@ -176,8 +176,8 @@ export default function ManageScore({ matchId, tabId }) {
             return (
                 <div className="p-4 sm:p-8 max-w-[1200px] mx-auto min-h-screen bg-cric-bg transition-colors duration-300 text-center">
                     <div className="bg-cric-card rounded-[2rem] sm:rounded-[2.5rem] p-6 sm:p-12 border border-cric-border shadow-xl max-w-md mx-auto">
-                        <div className="w-16 h-16 mx-auto mb-6 bg-red-500/10 rounded-full flex items-center justify-center">
-                            <svg className="w-8 h-8 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <div className="w-16 h-16 mx-auto mb-6 bg-destructive/10 rounded-full flex items-center justify-center">
+                            <svg className="w-8 h-8 text-destructive" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5.636 5.636a9 9 0 1012.728 0M12 9v4m0 4h.01" />
                             </svg>
                         </div>
@@ -191,7 +191,7 @@ export default function ManageScore({ matchId, tabId }) {
                         <div className="flex flex-col sm:flex-row gap-3 justify-center">
                             <button
                                 onClick={() => navigate(adapters.buildScoreListPath())}
-                                className="px-6 py-3 bg-cric-accent text-white font-black rounded-xl hover:scale-105 transition-all"
+                                className="px-6 py-3 bg-cric-accent text-cric-on-accent font-black rounded-xl hover:scale-105 transition-all"
                             >
                                 Back to Match List
                             </button>
@@ -209,7 +209,7 @@ export default function ManageScore({ matchId, tabId }) {
 
         return (
             <div className="p-4 sm:p-8 max-w-[1200px] mx-auto min-h-screen bg-cric-bg transition-colors duration-300">
-                <h1 className="text-2xl sm:text-3xl font-black text-cric-text mb-6 sm:mb-8 uppercase tracking-tight">Select Match to Score</h1>
+                <h1 className="text-2xl sm:text-3xl font-black text-cric-text mb-6 sm:mb-8 tracking-tight">Select Match to Score</h1>
                 {matches.length === 0 && !loading && (
                     <div className="bg-cric-card rounded-[2rem] sm:rounded-[2.5rem] p-6 sm:p-12 border border-cric-border shadow-xl text-center">
                         <div className="w-16 h-16 mx-auto mb-6 bg-cric-accent/10 rounded-full flex items-center justify-center">
@@ -221,7 +221,7 @@ export default function ManageScore({ matchId, tabId }) {
                         <p className="text-cric-muted mb-6">Create a match from the Events panel to start scoring.</p>
                         <button
                             onClick={() => navigate(adapters.buildEventsPath())}
-                            className="px-6 py-3 bg-cric-accent text-white font-black rounded-xl hover:scale-105 transition-all"
+                            className="px-6 py-3 bg-cric-accent text-cric-on-accent font-black rounded-xl hover:scale-105 transition-all"
                         >
                             Go to Events
                         </button>
@@ -230,19 +230,19 @@ export default function ManageScore({ matchId, tabId }) {
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                     {matches.map(m => (
                         <div key={m._id} onClick={() => navigate(buildScorePath(m._id))} className="bg-cric-card p-8 rounded-3xl shadow-sm border border-cric-border hover:border-cric-accent cursor-pointer transition-all relative group overflow-hidden">
-                            <div className="absolute top-0 left-0 w-2 h-full bg-cric-blue"></div>
+                            <div className="absolute top-0 left-0 w-2 h-full bg-link"></div>
                             {adapters.allowDeleteMatch && <button
                                 onClick={(e) => handleDeleteMatch(m._id, e)}
-                                className="absolute top-4 right-4 w-10 h-10 rounded-full bg-red-500/10 text-red-500 hover:bg-red-500 hover:text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all"
+                                className="absolute top-4 right-4 w-10 h-10 rounded-full bg-destructive/10 text-destructive hover:bg-destructive/90 hover:text-destructive-foreground flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all"
                                 title="Delete match"
                             >
                                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3"><path d="M18 6L6 18M6 6l12 12" /></svg>
                             </button>}
-                            <div className="text-[10px] font-black text-cric-muted uppercase tracking-widest mb-2">{m.format} • {m.venue}</div>
-                            <h2 className="text-xl font-black text-cric-text leading-tight mb-4 uppercase">{m.teams[0]?.name} <br /><span className="text-cric-blue">VS</span><br /> {m.teams[1]?.name}</h2>
+                            <div className="text-sm font-black text-cric-muted capitalize mb-2">{m.format} • {m.venue}</div>
+                            <h2 className="text-xl font-black text-cric-text leading-tight mb-4 capitalize">{m.teams[0]?.name} <br /><span className="text-link">VS</span><br /> {m.teams[1]?.name}</h2>
                             <div className="flex items-center justify-between mt-4">
-                                <span className={`text-[9px] font-black px-3 py-1 rounded-full uppercase tracking-widest ${m.status === 'live' ? 'bg-red-500/20 text-red-500' : 'bg-cric-muted/20 text-cric-muted'}`}>{m.status}</span>
-                                <div className="text-cric-blue group-hover:translate-x-1 transition-transform">
+                                <span className={`text-sm font-black px-3 py-1 rounded-full capitalize ${m.status === 'live' ? 'bg-destructive/20 text-destructive' : 'bg-cric-muted/20 text-cric-muted'}`}>{m.status}</span>
+                                <div className="text-link group-hover:translate-x-1 transition-transform">
                                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3"><path d="M5 12h14M12 5l7 7-7 7" /></svg>
                                 </div>
                             </div>
@@ -289,43 +289,43 @@ export default function ManageScore({ matchId, tabId }) {
         return (
             <div className="p-4 sm:p-8 max-w-[1200px] mx-auto min-h-screen bg-cric-bg transition-colors duration-300">
                 <div className="bg-cric-card rounded-[2rem] sm:rounded-[2.5rem] p-6 sm:p-12 border border-cric-border shadow-xl max-w-2xl mx-auto text-center">
-                    <div className="w-16 h-16 sm:w-20 sm:h-20 mx-auto mb-4 sm:mb-6 bg-amber-500/10 rounded-full flex items-center justify-center">
-                        <svg className="w-8 h-8 sm:w-10 sm:h-10 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <div className="w-16 h-16 sm:w-20 sm:h-20 mx-auto mb-4 sm:mb-6 bg-warning/10 rounded-full flex items-center justify-center">
+                        <svg className="w-8 h-8 sm:w-10 sm:h-10 text-warning" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                         </svg>
                     </div>
-                    <h2 className="text-2xl sm:text-3xl font-black font-raj text-cric-text mb-3 sm:mb-4 uppercase tracking-tight">Match Has Not Started Yet</h2>
+                    <h2 className="text-2xl sm:text-3xl font-black font-raj text-cric-text mb-3 sm:mb-4 tracking-tight">Match Has Not Started Yet</h2>
                     <div className="text-lg sm:text-xl font-black text-cric-text mb-4 sm:mb-6">
                         {selectedMatch.teams?.[0]?.name} <span className="text-cric-accent">VS</span> {selectedMatch.teams?.[1]?.name}
                     </div>
                     <div className="grid grid-cols-2 gap-3 sm:gap-4 mb-6 sm:mb-8 text-left bg-cric-bg rounded-2xl p-4 sm:p-6 border border-cric-border">
                         <div>
-                            <p className="text-[9px] font-black text-cric-muted uppercase tracking-widest">Format</p>
+                            <p className="text-sm font-black text-cric-muted">Format</p>
                             <p className="text-sm font-bold text-cric-text">{selectedMatch.matchType || selectedMatch.format || 'N/A'}</p>
                         </div>
                         <div>
-                            <p className="text-[9px] font-black text-cric-muted uppercase tracking-widest">Venue</p>
+                            <p className="text-sm font-black text-cric-muted">Venue</p>
                             <p className="text-sm font-bold text-cric-text">{selectedMatch.venue || 'N/A'}</p>
                         </div>
                         <div>
-                            <p className="text-[9px] font-black text-cric-muted uppercase tracking-widest">Date</p>
+                            <p className="text-sm font-black text-cric-muted">Date</p>
                             <p className="text-sm font-bold text-cric-text">{formatMatchDate(selectedMatch.startAt, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</p>
                         </div>
                         <div>
-                            <p className="text-[9px] font-black text-cric-muted uppercase tracking-widest">Time</p>
+                            <p className="text-sm font-black text-cric-muted">Time</p>
                             <p className="text-sm font-bold text-cric-text">{formatMatchTime(selectedMatch.startAt)}</p>
                         </div>
                     </div>
                     <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center">
                         <button
                             onClick={() => navigate(adapters.buildScoreListPath())}
-                            className="px-6 py-3 bg-cric-accent text-white font-black rounded-xl hover:bg-[#e55a2b] transition-all uppercase tracking-widest text-xs"
+                            className="px-6 py-3 bg-cric-accent text-cric-on-accent font-black rounded-xl hover:bg-primary/90 transition-all capitalize text-sm"
                         >
                             Back to Match List
                         </button>
                         {adapters.allowSettings && <button
                             onClick={() => { setShowSettings(true); }}
-                            className="px-6 py-3 bg-cric-bg text-cric-text border border-cric-border font-black rounded-xl hover:bg-cric-border transition-all uppercase tracking-widest text-xs"
+                            className="px-6 py-3 bg-cric-bg text-cric-text border border-cric-border font-black rounded-xl hover:bg-cric-border transition-all capitalize text-sm"
                         >
                             Match Settings
                         </button>}
@@ -346,12 +346,12 @@ export default function ManageScore({ matchId, tabId }) {
         return (
             <div className="p-4 sm:p-8 max-w-[1200px] mx-auto min-h-screen bg-cric-bg transition-colors duration-300">
                 <div className="bg-cric-card rounded-[2rem] sm:rounded-[2.5rem] p-6 sm:p-12 border border-cric-border shadow-xl max-w-2xl mx-auto text-center">
-                    <div className="w-16 h-16 sm:w-20 sm:h-20 mx-auto mb-4 sm:mb-6 bg-green-500/10 rounded-full flex items-center justify-center">
-                        <svg className="w-8 h-8 sm:w-10 sm:h-10 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <div className="w-16 h-16 sm:w-20 sm:h-20 mx-auto mb-4 sm:mb-6 bg-success/10 rounded-full flex items-center justify-center">
+                        <svg className="w-8 h-8 sm:w-10 sm:h-10 text-success" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                         </svg>
                     </div>
-                    <h2 className="text-2xl sm:text-3xl font-black font-raj text-cric-text mb-3 sm:mb-4 uppercase tracking-tight">Match Completed</h2>
+                    <h2 className="text-2xl sm:text-3xl font-black font-raj text-cric-text mb-3 sm:mb-4 tracking-tight">Match Completed</h2>
                     <div className="text-lg sm:text-xl font-black text-cric-text mb-2">
                         {selectedMatch.teams?.[0]?.name} <span className="text-cric-accent">VS</span> {selectedMatch.teams?.[1]?.name}
                     </div>
@@ -366,32 +366,32 @@ export default function ManageScore({ matchId, tabId }) {
                     <div className="flex flex-col sm:flex-row justify-center gap-4 sm:gap-8 mb-6 sm:mb-8 mt-6 sm:mt-8">
                         {(selectedMatch.innings || []).map((inn, idx) => (
                             <div key={inn._id || idx} className="bg-cric-bg rounded-2xl p-4 sm:p-6 border border-cric-border text-center min-w-0 sm:min-w-[180px]">
-                                <p className="text-[9px] font-black text-cric-muted uppercase tracking-widest mb-2">
+                                <p className="text-sm font-black text-cric-muted capitalize mb-2">
                                     {selectedMatch.teams?.find(t => String(t._id) === String(inn.team?._id || inn.team))?.name || `Team ${idx + 1}`}
                                 </p>
                                 <p className="text-3xl sm:text-4xl font-black text-cric-text">{inn.runs}/{inn.wickets}</p>
                                 <p className="text-sm font-bold text-cric-muted">Overs {formatOvers(inn.balls)}</p>
-                                {inn.runRate && <p className="text-xs font-bold text-cric-muted">RR: {inn.runRate.toFixed(2)}</p>}
+                                {inn.runRate && <p className="text-sm font-bold text-cric-muted">RR: {inn.runRate.toFixed(2)}</p>}
                             </div>
                         ))}
                     </div>
                     <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center">
                         <button
                             onClick={() => navigate(adapters.buildScoreListPath())}
-                            className="px-6 py-3 bg-cric-accent text-white font-black rounded-xl hover:bg-[#e55a2b] transition-all uppercase tracking-widest text-xs"
+                            className="px-6 py-3 bg-cric-accent text-cric-on-accent font-black rounded-xl hover:bg-primary/90 transition-all capitalize text-sm"
                         >
                             Back to Match List
                         </button>
                         <button
                             onClick={() => navigate(buildScorePath(selectedMatch._id, 'scorecard'))}
-                            className="px-6 py-3 bg-cric-bg text-cric-text border border-cric-border font-black rounded-xl hover:bg-cric-border transition-all uppercase tracking-widest text-xs"
+                            className="px-6 py-3 bg-cric-bg text-cric-text border border-cric-border font-black rounded-xl hover:bg-cric-border transition-all capitalize text-sm"
                         >
                             View Scorecard
                         </button>
                         {adapters.buildPublicMatchPath && (
                             <a
                                 href={adapters.buildPublicMatchPath(selectedMatch._id)}
-                                className="px-6 py-3 bg-cric-bg text-cric-text border border-cric-border font-black rounded-xl hover:bg-cric-border transition-all uppercase tracking-widest text-xs"
+                                className="px-6 py-3 bg-cric-bg text-cric-text border border-cric-border font-black rounded-xl hover:bg-cric-border transition-all capitalize text-sm"
                             >
                                 Public Match Page
                             </a>
@@ -524,9 +524,11 @@ export default function ManageScore({ matchId, tabId }) {
     };
 
     return (
-        <div className="min-h-[60vh] bg-cric-bg text-cric-text transition-colors duration-300 max-w-full overflow-x-hidden">
+        // overflow-x-clip, not hidden: hidden makes this a scroll box and the
+        // sticky Wicket / Submit bar would stop sticking to the screen bottom.
+        <div className="min-h-[60vh] bg-cric-bg text-cric-text transition-colors duration-300 max-w-full overflow-x-clip">
             {!socketConnected && (
-                <div role="status" className="mx-auto mb-3 max-w-screen-xl rounded-xl border border-amber-500 bg-amber-50 px-4 py-3 text-sm font-bold text-amber-900">
+                <div role="status" className="mx-auto mb-3 max-w-screen-xl rounded-xl border border-warning bg-warning-soft px-4 py-3 text-sm font-bold text-warning">
                     Live connection lost. Scores are saved only after confirmation; reconnecting automatically.
                 </div>
             )}
@@ -536,7 +538,8 @@ export default function ManageScore({ matchId, tabId }) {
             />
 
             <div className="grid grid-cols-1 gap-3 xl:grid-cols-[minmax(0,430px)_minmax(0,1fr)] xl:gap-6">
-                <div className={`${view === 'score' ? 'block' : 'hidden'} min-w-0 space-y-3 xl:block`}>
+                {/* Step 4.6: a phone turned sideways shows the score and the pad side by side. */}
+                <div className={`${view === 'score' ? 'block phone-landscape:grid phone-landscape:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] phone-landscape:items-start phone-landscape:gap-3 phone-landscape:space-y-0' : 'hidden'} min-w-0 space-y-3 xl:block`}>
                     <ScoringScoreHeader
                         curInn={curInn}
                         battingXI={battingXI}
@@ -601,24 +604,24 @@ export default function ManageScore({ matchId, tabId }) {
                     {view === 'menu' ? (
                         <div className="space-y-3">
                             <div className="rounded-2xl border border-cric-border bg-cric-card p-4 shadow-sm">
-                                <p className="text-[10px] font-black uppercase tracking-[0.3em] text-cric-accent">Match menu</p>
-                                <h2 className="mt-1 text-xl font-black uppercase leading-tight text-cric-text">
+                                <p className="text-sm font-black text-cric-accent">Match menu</p>
+                                <h2 className="mt-1 text-xl font-black capitalize leading-tight text-cric-text">
                                     {teamShortName(battingTeamTeam) || 'Batting'} vs {teamShortName(bowlingTeamTeam) || 'Bowling'}
                                 </h2>
-                                <p className="mt-1 text-xs font-semibold text-cric-muted break-words">
+                                <p className="mt-1 text-sm font-semibold text-cric-muted break-words">
                                     {selectedMatch.venue || 'Venue TBC'} · {formatOvers(curInn?.balls)} overs · {curInn?.runs || 0}/{curInn?.wickets || 0}
                                 </p>
                                 <button
                                     type="button"
                                     onClick={() => setView('score')}
-                                    className="score-touch-btn mt-3 w-full rounded-xl bg-cric-accent px-3 py-3 text-xs font-black uppercase tracking-widest text-white"
+                                    className="score-touch-btn mt-3 w-full rounded-xl bg-cric-accent px-3 py-3 text-sm font-black capitalize text-cric-on-accent"
                                 >
                                     Back to scoring controls
                                 </button>
                             </div>
 
                             <div className="rounded-2xl border border-cric-border bg-cric-card p-3 shadow-sm">
-                                <h3 className="mb-2 px-1 text-[10px] font-black uppercase tracking-[0.3em] text-cric-muted">Sections</h3>
+                                <h3 className="mb-2 px-1 text-sm font-black text-cric-muted">Sections</h3>
                                 <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                                     {TABS.map(tab => (
                                         <RouteLink
@@ -626,7 +629,7 @@ export default function ManageScore({ matchId, tabId }) {
                                             to={buildScorePath(selectedMatch._id, tab.id)}
                                             end={tab.id === 'live'}
                                             onClick={() => setView('live')}
-                                            className={() => `score-touch-btn flex items-center justify-between rounded-xl border px-3 py-3 text-xs font-black uppercase tracking-widest transition-all ${activeTab === tab.id ? 'border-cric-accent bg-cric-accent text-white' : 'border-cric-border bg-cric-bg text-cric-muted hover:text-cric-text'}`}
+                                            className={() => `score-touch-btn flex items-center justify-between rounded-xl border px-3 py-3 text-sm font-black capitalize transition-all ${activeTab === tab.id ? 'border-cric-accent bg-cric-accent text-cric-on-accent' : 'border-cric-border bg-cric-bg text-cric-muted hover:text-cric-text'}`}
                                         >
                                             <span>{tab.label}</span>
                                             <span aria-hidden="true">&gt;</span>
@@ -636,32 +639,32 @@ export default function ManageScore({ matchId, tabId }) {
                             </div>
 
                             <div className="rounded-2xl border border-cric-border bg-cric-card p-3 shadow-sm">
-                                <h3 className="mb-2 px-1 text-[10px] font-black uppercase tracking-[0.3em] text-cric-muted">Match actions</h3>
+                                <h3 className="mb-2 px-1 text-sm font-black text-cric-muted">Match actions</h3>
                                 <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                                     {adapters.allowSettings && (
-                                        <button type="button" onClick={() => setShowSettings(true)} className="score-touch-btn rounded-xl border border-cric-border bg-cric-bg px-3 py-3 text-xs font-black uppercase tracking-widest text-cric-text hover:border-cric-accent">
+                                        <button type="button" onClick={() => setShowSettings(true)} className="score-touch-btn rounded-xl border border-cric-border bg-cric-bg px-3 py-3 text-sm font-black capitalize text-cric-text hover:border-cric-accent">
                                             Match settings
                                         </button>
                                     )}
-                                    <button type="button" onClick={() => navigate(adapters.buildScoreListPath())} className="score-touch-btn rounded-xl border border-cric-border bg-cric-bg px-3 py-3 text-xs font-black uppercase tracking-widest text-cric-text hover:border-cric-accent">
+                                    <button type="button" onClick={() => navigate(adapters.buildScoreListPath())} className="score-touch-btn rounded-xl border border-cric-border bg-cric-bg px-3 py-3 text-sm font-black capitalize text-cric-text hover:border-cric-accent">
                                         Match list
                                     </button>
                                     {curInn?.target > 0 && (
-                                        <button type="button" onClick={handleStartNext} className="score-touch-btn rounded-xl border border-green-500/30 bg-green-500/10 px-3 py-3 text-xs font-black uppercase tracking-widest text-green-600 hover:bg-green-500 hover:text-white">
+                                        <button type="button" onClick={handleStartNext} className="score-touch-btn rounded-xl border border-success/30 bg-success/5 px-3 py-3 text-sm font-black capitalize text-success hover:bg-success/90 hover:text-success-foreground">
                                             Start next innings
                                         </button>
                                     )}
-                                    <button type="button" onClick={handleEndInnings} className="score-touch-btn rounded-xl border border-red-500/30 bg-red-500/10 px-3 py-3 text-xs font-black uppercase tracking-widest text-red-500 hover:bg-red-500 hover:text-white">
+                                    <button type="button" onClick={handleEndInnings} className="score-touch-btn rounded-xl border border-destructive/30 bg-destructive/10 px-3 py-3 text-sm font-black capitalize text-destructive hover:bg-destructive/90 hover:text-destructive-foreground">
                                         End innings
                                     </button>
                                     {/* B19: reset wipes the match, so it is not a scorer's button.
                                         The host page sets allowReset only for create_match roles. */}
                                     {adapters.allowReset && (
                                         <>
-                                            <button type="button" onClick={handleResetInnings} className="score-touch-btn rounded-xl border border-cric-border bg-cric-bg px-3 py-3 text-xs font-black uppercase tracking-widest text-cric-muted hover:border-cric-accent">
+                                            <button type="button" onClick={handleResetInnings} className="score-touch-btn rounded-xl border border-cric-border bg-cric-bg px-3 py-3 text-sm font-black capitalize text-cric-muted hover:border-cric-accent">
                                                 Reset innings
                                             </button>
-                                            <button type="button" onClick={handleResetMatch} className="score-touch-btn rounded-xl border border-red-500/30 bg-red-600 px-3 py-3 text-xs font-black uppercase tracking-widest text-white hover:bg-red-700">
+                                            <button type="button" onClick={handleResetMatch} className="score-touch-btn rounded-xl border border-destructive/30 bg-destructive px-3 py-3 text-sm font-black capitalize text-destructive-foreground hover:bg-destructive/90">
                                                 Reset match
                                             </button>
                                         </>
@@ -679,12 +682,12 @@ export default function ManageScore({ matchId, tabId }) {
                             to={buildScorePath(selectedMatch._id, tab.id)}
                             end={tab.id === 'live'}
                             onClick={() => setView('live')}
-                            className={() => `flex-1 flex items-center justify-center gap-1 sm:gap-2 py-2.5 sm:py-4 px-2 sm:px-6 rounded-full transition-all whitespace-nowrap ${activeTab === tab.id ? 'bg-cric-accent text-white shadow-lg shadow-cric-accent/20' : 'text-cric-muted hover:text-cric-text hover:bg-black/5 dark:hover:bg-white/5'}`}
+                            className={() => `flex-1 flex items-center justify-center gap-1 sm:gap-2 py-2.5 sm:py-4 px-2 sm:px-6 rounded-full transition-all whitespace-nowrap ${activeTab === tab.id ? 'bg-cric-accent text-cric-on-accent shadow-lg shadow-cric-accent/20' : 'text-cric-muted hover:text-cric-text hover:bg-black/5 dark:hover:bg-white/5'}`}
                         >
                             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d={tab.icon} />
                             </svg>
-                            <span className="text-[10px] font-black tracking-widest uppercase">{tab.label}</span>
+                            <span className="text-sm font-black capitalize">{tab.label}</span>
                         </RouteLink>
                     ))}
                 </div>
@@ -747,7 +750,7 @@ export default function ManageScore({ matchId, tabId }) {
 
                     {activeTab === 'overs' && (
                         <div className="space-y-6 animate-fadeIn">
-                            <h3 className="text-xl font-black font-raj italic uppercase text-cric-accent tracking-tight">Over-by-Over Summary</h3>
+                            <h3 className="text-xl font-black font-raj italic text-cric-accent tracking-tight">Over-by-Over Summary</h3>
                             {(curInn?.oversHistory || []).slice().reverse().map((over, idx) => {
                                 const overRuns = over.balls.reduce((s, b) => s + (b.runs || 0) + (b.isWide ? 1 : 0) + (b.isNoBall ? 1 : 0), 0);
                                 const overWkts = over.balls.filter(b => b.isWicket).length;
@@ -757,14 +760,14 @@ export default function ManageScore({ matchId, tabId }) {
                                         <div className="flex justify-between items-center mb-3">
                                             <div className="flex items-center gap-3">
                                                 <span className="text-cric-accent font-black text-base">Over {over.overNumber + 1}</span>
-                                                <span className="text-[10px] font-bold text-slate-500">
+                                                <span className="text-sm font-bold text-muted-foreground">
                                                     {over.bowler?.name || bowlingXI.find(p => String(p._id) === String(over.bowler?._id || over.bowler))?.name || 'Bowler'}
                                                 </span>
                                             </div>
                                             <div className="text-sm font-black text-cric-text">
                                                 {overRuns} run{overRuns !== 1 ? 's' : ''}
-                                                {overWkts > 0 && <span className="text-red-500 ml-2">{overWkts} wkt{overWkts !== 1 ? 's' : ''}</span>}
-                                                {over.maidenOver && <span className="text-green-500 ml-2">M</span>}
+                                                {overWkts > 0 && <span className="text-destructive ml-2">{overWkts} wkt{overWkts !== 1 ? 's' : ''}</span>}
+                                                {over.maidenOver && <span className="text-success ml-2">M</span>}
                                             </div>
                                         </div>
                                         <div className="flex gap-2 flex-wrap">
@@ -774,40 +777,40 @@ export default function ManageScore({ matchId, tabId }) {
                                                 const is6 = b.runs === 6 && !b.isWide && !b.isNoBall && !b.isWicket;
                                                 const notation = isW ? 'W' : b.isWide ? `${b.runs}wd` : b.isNoBall ? `${b.runs}nb` : b.isBye ? `${b.runs}b` : b.isLegBye ? `${b.runs}lb` : b.runs === 0 ? '\u2022' : String(b.runs);
                                                 return (
-                                                    <div key={b._id || `${overKey}-${bi}`} className={`w-9 h-9 rounded-lg flex items-center justify-center text-xs font-black shrink-0 shadow-sm ${
-                                                        isW ? 'bg-red-600 text-white' :
-                                                        is6 ? 'bg-purple-600 text-white' :
-                                                        is4 ? 'bg-blue-600 text-white' :
-                                                        (b.isWide || b.isNoBall) ? 'bg-amber-500 text-white' :
+                                                    <div key={b._id || `${overKey}-${bi}`} className={`w-9 h-9 rounded-lg flex items-center justify-center text-sm font-black shrink-0 shadow-sm ${
+                                                        isW ? 'bg-destructive text-destructive-foreground' :
+                                                        is6 ? 'bg-ball-six text-ball-six-foreground' :
+                                                        is4 ? 'bg-link text-link-foreground' :
+                                                        (b.isWide || b.isNoBall) ? 'bg-primary text-primary-foreground' :
                                                         'bg-black/10 dark:bg-white/10 text-cric-text'
                                                     }`}>{notation}</div>
                                                 );
                                             })}
                                         </div>
                                         {over.summary && (
-                                            <p className="text-[11px] text-slate-400 italic mt-3 border-t border-cric-border/30 pt-2">{over.summary}</p>
+                                            <p className="text-sm text-muted-foreground italic mt-3 border-t border-cric-border/30 pt-2">{over.summary}</p>
                                         )}
                                     </div>
                                 );
                             })}
                             {(!curInn?.oversHistory || curInn.oversHistory.length === 0) && (
-                                <div className="text-center py-12 text-slate-500 italic text-sm">No overs bowled yet.</div>
+                                <div className="text-center py-12 text-muted-foreground italic text-sm">No overs bowled yet.</div>
                             )}
                         </div>
                     )}
 
                     {activeTab === 'table' && (
                         <div className="space-y-8 animate-fadeIn">
-                            <h3 className="text-xl font-black font-raj italic uppercase text-cric-accent tracking-tight">Match Summary Table</h3>
+                            <h3 className="text-xl font-black font-raj italic text-cric-accent tracking-tight">Match Summary Table</h3>
                             <div className="overflow-x-auto">
                                 <table className="w-full text-left border-collapse">
                                     <thead>
                                         <tr className="border-b-2 border-cric-border">
-                                            <th className="py-3 pl-4 text-[10px] font-black text-slate-500 uppercase tracking-widest">Team</th>
-                                            <th className="py-3 text-right text-[10px] font-black text-slate-500 uppercase tracking-widest">Score</th>
-                                            <th className="py-3 text-right text-[10px] font-black text-slate-500 uppercase tracking-widest">Overs</th>
-                                            <th className="py-3 text-right text-[10px] font-black text-slate-500 uppercase tracking-widest">RR</th>
-                                            <th className="py-3 text-right text-[10px] font-black text-slate-500 uppercase tracking-widest pr-4">Status</th>
+                                            <th className="py-3 pl-4 text-sm font-black text-muted-foreground">Team</th>
+                                            <th className="py-3 text-right text-sm font-black text-muted-foreground">Score</th>
+                                            <th className="py-3 text-right text-sm font-black text-muted-foreground">Overs</th>
+                                            <th className="py-3 text-right text-sm font-black text-muted-foreground">RR</th>
+                                            <th className="py-3 text-right text-sm font-black text-muted-foreground pr-4">Status</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -819,16 +822,16 @@ export default function ManageScore({ matchId, tabId }) {
                                                 <tr key={inn._id || idx} className={`border-b border-cric-border/50 ${idx === selectedMatch.currentInnings ? 'bg-cric-accent/5' : ''}`}>
                                                     <td className="py-4 pl-4 font-bold text-sm text-cric-text">
                                                         {teamName}
-                                                        {idx === selectedMatch.currentInnings && <span className="ml-2 text-[9px] bg-cric-accent/20 text-cric-accent px-2 py-0.5 rounded-full font-black uppercase">Batting</span>}
+                                                        {idx === selectedMatch.currentInnings && <span className="ml-2 text-sm bg-cric-accent/20 text-cric-accent px-2 py-0.5 rounded-full font-black">Batting</span>}
                                                     </td>
                                                     <td className="py-4 text-right font-black text-sm text-cric-text">{inn.runs}/{inn.wickets}</td>
-                                                    <td className="py-4 text-right text-sm text-slate-500">{ov}</td>
-                                                    <td className="py-4 text-right text-sm text-slate-500">{rr}</td>
+                                                    <td className="py-4 text-right text-sm text-muted-foreground">{ov}</td>
+                                                    <td className="py-4 text-right text-sm text-muted-foreground">{rr}</td>
                                                     <td className="py-4 text-right text-sm pr-4">
-                                                        <span className={`text-[9px] font-black px-2 py-0.5 rounded-full uppercase ${
-                                                            inn.status === 'live' ? 'bg-red-500/20 text-red-500' :
-                                                            inn.status === 'completed' ? 'bg-green-500/20 text-green-500' :
-                                                            'bg-slate-500/20 text-slate-500'
+                                                        <span className={`text-sm font-black px-2 py-0.5 rounded-full capitalize ${
+                                                            inn.status === 'live' ? 'bg-destructive/20 text-destructive' :
+                                                            inn.status === 'completed' ? 'bg-success/20 text-success' :
+                                                            'bg-muted text-muted-foreground'
                                                         }`}>{inn.status || 'upcoming'}</span>
                                                     </td>
                                                 </tr>
@@ -850,14 +853,14 @@ export default function ManageScore({ matchId, tabId }) {
                             {[battingTeamTeam, bowlingTeamTeam].map((team, idx) => (
                                 <div key={idx} className="space-y-6">
                                     <div className="flex items-center gap-4 mb-4">
-                                        <div className={`w-2 h-8 ${idx === 0 ? 'bg-[#ff6b35]' : 'bg-blue-500'} rounded-full`}></div>
-                                        <h3 className="text-2xl font-black font-raj italic uppercase tracking-tighter">{team?.name} XI</h3>
+                                        <div className={`w-2 h-8 ${idx === 0 ? 'bg-primary' : 'bg-link'} rounded-full`}></div>
+                                        <h3 className="text-2xl font-black font-raj italic capitalize tracking-tighter">{team?.name} XI</h3>
                                     </div>
                                     <div className="space-y-3">
                                         {getPlayingXI(team?._id).map((p, pIdx) => (
                                             <div key={pIdx} className="bg-black/[0.03] dark:bg-white/[0.03] p-4 rounded-2xl border border-cric-border/50 flex justify-between items-center group hover:border-cric-accent/30 transition-all">
                                                 <span className="font-bold text-cric-text group-hover:text-cric-accent transition-all">{p.name}</span>
-                                                <span className="flex items-center gap-1.5 text-[10px] font-black text-cric-accent uppercase tracking-widest">
+                                                <span className="flex items-center gap-1.5 text-sm font-black text-cric-accent capitalize">
                                                     {p.playingRole || 'Player'}
                                                     <BattingPositionBadge value={p.battingPosition} />
                                                 </span>
@@ -876,7 +879,7 @@ export default function ManageScore({ matchId, tabId }) {
                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
                                 </svg>
                             </div>
-                            <h3 className="text-lg font-black text-cric-muted uppercase tracking-wider mb-2 capitalize">{activeTab}</h3>
+                            <h3 className="text-lg font-black text-cric-muted capitalize mb-2 capitalize">{activeTab}</h3>
                             <p className="text-sm text-cric-muted/70">Media upload feature coming soon</p>
                         </div>
                     )}
@@ -940,13 +943,13 @@ export default function ManageScore({ matchId, tabId }) {
                     <div className="bg-cric-card w-full max-w-4xl max-h-[92vh] rounded-t-2xl sm:rounded-[2rem] lg:rounded-[3.5rem] border border-cric-border shadow-2xl overflow-y-auto animate-zoomIn">
                         <div className="p-4 sm:p-8 md:p-12">
                             <div className="flex justify-between items-start gap-3 mb-4 sm:mb-8 md:mb-12">
-                                <h3 className="text-2xl sm:text-3xl md:text-4xl font-black font-raj italic uppercase tracking-tighter text-cric-text leading-none break-words">
+                                <h3 className="text-2xl sm:text-3xl md:text-4xl font-black font-raj italic capitalize tracking-tighter text-cric-text leading-none break-words">
                                     {showSelectionModal === 'wicket' ? 'DISMISSAL DETAILS' :
                                         showSelectionModal === 'striker' ? 'SELECT NEW STRIKER' :
                                             showSelectionModal === 'nonStriker' ? 'SELECT NEW NON-STRIKER' :
                                                 showSelectionModal === 'bowler' ? 'CHANGE BOWLER' : 'SELECTION'}
                                 </h3>
-                                <button onClick={() => setShowSelectionModal('')} className="score-touch-btn w-11 h-11 sm:w-12 sm:h-12 shrink-0 rounded-full bg-black/5 dark:bg-white/5 flex items-center justify-center hover:bg-red-500 transition-all text-cric-text hover:text-white">
+                                <button onClick={() => setShowSelectionModal('')} className="score-touch-btn w-11 h-11 sm:w-12 sm:h-12 shrink-0 rounded-full bg-black/5 dark:bg-white/5 flex items-center justify-center hover:bg-destructive/90 transition-all text-cric-text hover:text-destructive-foreground">
                                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3"><path d="M18 6L6 18M6 6l12 12" /></svg>
                                 </button>
                             </div>
@@ -977,7 +980,7 @@ export default function ManageScore({ matchId, tabId }) {
                                     }).map(p => (
                                         <button key={p._id} onClick={() => setRole(p._id, showSelectionModal)} className="score-touch-btn p-4 sm:p-8 rounded-2xl sm:rounded-[2rem] bg-black/5 dark:bg-white/5 border border-cric-border hover:border-cric-accent hover:bg-cric-accent/5 transition-all text-left min-w-0">
                                             <div className="text-base sm:text-xl font-black text-cric-text">{p.name}</div>
-                                            <div className="text-[9px] font-black text-slate-500 uppercase tracking-widest mt-2 select-none">
+                                            <div className="text-sm font-black text-muted-foreground capitalize mt-2 select-none">
                                                 {curInn?.batting?.find(b => String(b.player?._id || b.player) === String(p._id))?.isRetiredHurt ? 'Return Retired Hurt' : 'Select Batter'}
                                             </div>
                                         </button>

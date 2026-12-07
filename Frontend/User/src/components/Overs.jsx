@@ -37,28 +37,28 @@ export default function Overs({ matchId }) {
     return () => (mounted = false);
   }, [matchId]);
 
-  if (loading) return <div className="p-4 text-gray-300">Loading overs...</div>;
+  if (loading) return <div className="p-4 text-muted-foreground">Loading overs...</div>;
 
   if (!oversData || oversData.length === 0) {
-    return <div className="p-4 text-gray-300">Overs/over-by-over data not available.</div>;
+    return <div className="p-4 text-muted-foreground">Overs/over-by-over data not available.</div>;
   }
 
   return (
     <div className="space-y-4">
       {oversData.map((inn, i) => (
-        <div key={i} className="bg-white/5 p-4 rounded-md border border-gray-700">
+        <div key={i} className="bg-muted p-4 rounded-md border border-border">
           <h4 className="font-semibold mb-2">{inn.team}</h4>
           {Array.isArray(inn.overs) && inn.overs.length > 0 ? (
             <div className="grid grid-cols-2 gap-2 text-sm">
               {inn.overs.map((o, idx) => (
-                <div key={idx} className="p-2 bg-gray-800 rounded">
+                <div key={idx} className="p-2 bg-muted rounded">
                   <div className="font-medium">Over {o.overNumber ?? idx + 1}</div>
-                  <div className="text-gray-300">{o.summary ?? `${o.runsScored ?? 0} / ${o.wickets ?? 0}`}</div>
+                  <div className="text-muted-foreground">{o.summary ?? `${o.runsScored ?? 0} / ${o.wickets ?? 0}`}</div>
                 </div>
               ))}
             </div>
           ) : (
-            <p className="text-gray-300">No over summaries available.</p>
+            <p className="text-muted-foreground">No over summaries available.</p>
           )}
         </div>
       ))}

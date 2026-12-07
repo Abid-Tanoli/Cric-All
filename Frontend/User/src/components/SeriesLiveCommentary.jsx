@@ -3,15 +3,15 @@ import { api } from "../services/api";
 import { initSocket } from "../services/socket";
 
 const BADGE = {
-  6: { marker: "6", label: "SIX!", class: "bg-purple-600" },
-  4: { marker: "4", label: "FOUR!", class: "bg-blue-600" },
-  0: { marker: "0", label: "DOT", class: "bg-slate-600" },
-  W: { marker: "W", label: "OUT!", class: "bg-red-600" },
+  6: { marker: "6", label: "Six!", class: "bg-ball-six text-ball-six-foreground" },
+  4: { marker: "4", label: "Four!", class: "bg-ball-four text-ball-four-foreground" },
+  0: { marker: "0", label: "Dot", class: "bg-ball-dot text-ball-dot-foreground" },
+  W: { marker: "W", label: "Out!", class: "bg-ball-wicket text-ball-wicket-foreground" },
 };
 
 function getBadge(runs, isWicket) {
   if (isWicket) return BADGE.W;
-  return BADGE[runs] || { marker: String(runs), label: `${runs}`, class: "bg-slate-500" };
+  return BADGE[runs] || { marker: String(runs), label: `${runs}`, class: "bg-muted text-foreground" };
 }
 
 export default function SeriesLiveCommentary({ seriesId }) {
@@ -89,7 +89,7 @@ export default function SeriesLiveCommentary({ seriesId }) {
   if (!isLive) {
     return (
       <div className="bg-cric-card rounded-xl shadow-sm border border-cric-border p-6 text-center">
-        <p className="text-cric-muted font-bold uppercase tracking-wider text-xs">Match not live</p>
+        <p className="text-cric-muted font-bold text-sm">Match not live</p>
       </div>
     );
   }
@@ -98,15 +98,15 @@ export default function SeriesLiveCommentary({ seriesId }) {
     <div className="bg-cric-card rounded-xl shadow-sm border border-cric-border overflow-hidden">
       <div className="bg-cric-accent px-6 py-4 flex items-center gap-3">
         <span className="relative flex h-3 w-3">
-          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75" />
-          <span className="relative inline-flex rounded-full h-3 w-3 bg-green-500" />
+          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-success opacity-75" />
+          <span className="relative inline-flex rounded-full h-3 w-3 bg-success" />
         </span>
-        <h3 className="text-white font-black uppercase tracking-wider text-sm">LIVE COMMENTARY</h3>
+        <h3 className="text-cric-on-accent font-black text-sm">Live commentary</h3>
       </div>
 
       <div className="p-4 space-y-3">
         {feed.length === 0 ? (
-          <p className="text-cric-muted text-xs font-bold uppercase tracking-wider text-center py-4">
+          <p className="text-cric-muted text-sm font-bold capitalize text-center py-4">
             Waiting for first ball...
           </p>
         ) : (
@@ -116,22 +116,22 @@ export default function SeriesLiveCommentary({ seriesId }) {
               <div
                 key={item.id || idx}
                 className={`p-3 rounded-lg border text-sm ${
-                  item.isWicket ? "bg-red-50 border-red-200" : "bg-cric-bg border-cric-border"
+                  item.isWicket ? "bg-destructive/10 border-destructive/40" : "bg-cric-bg border-cric-border"
                 }`}
               >
                 <div className="flex items-center justify-between mb-1">
-                  <span className="text-[10px] font-bold text-cric-muted uppercase tracking-wider">
+                  <span className="text-sm font-bold text-cric-muted capitalize">
                     {item.over}
                   </span>
-                  <span className={`inline-block px-2 py-0.5 rounded-full text-[9px] font-black text-white ${badge.class}`}>
+                  <span className={`inline-block px-2 py-0.5 rounded-full text-sm font-black ${badge.class}`}>
                     {badge.marker} {badge.label}
                   </span>
                 </div>
-                <p className="text-xs font-bold text-cric-text">
+                <p className="text-sm font-bold text-cric-text">
                   {item.bowlerName} to {item.batsmanName}
                 </p>
                 {item.commentary && (
-                  <p className="text-xs text-cric-muted mt-0.5">{item.commentary}</p>
+                  <p className="text-sm text-cric-muted mt-0.5">{item.commentary}</p>
                 )}
               </div>
             );

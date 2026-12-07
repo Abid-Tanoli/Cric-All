@@ -10,7 +10,7 @@ export default function ArticlesTab({ tournamentId, basePath }) {
   const { loading, error, items } = useMediaList(`/tournaments/${tournamentId}/articles`, "items");
 
   if (loading) return <Panel><p className="text-cric-muted font-bold">Loading articles…</p></Panel>;
-  if (error) return <Panel><p className="text-red-600 font-bold">Could not load articles</p><p className="text-xs text-cric-muted mt-1">{error}</p></Panel>;
+  if (error) return <Panel><p className="text-destructive font-bold">Could not load articles</p><p className="text-sm text-cric-muted mt-1">{error}</p></Panel>;
   if (!items.length) return <Panel><p className="text-cric-muted font-bold">No articles yet.</p></Panel>;
 
   return (
@@ -27,7 +27,7 @@ export default function ArticlesTab({ tournamentId, basePath }) {
           <div className="p-4 flex-1">
             <h3 className="font-black text-cric-text leading-tight">{article.title}</h3>
             {article.excerpt && <p className="mt-2 text-sm text-cric-muted line-clamp-3">{article.excerpt}</p>}
-            <p className="mt-3 text-[10px] font-bold text-cric-muted uppercase tracking-widest">
+            <p className="mt-3 text-sm font-bold text-cric-muted capitalize">
               {article.publishedAt ? new Date(article.publishedAt).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }) : ""}
             </p>
           </div>

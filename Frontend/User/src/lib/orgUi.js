@@ -108,18 +108,18 @@ export const rolePickerLabel = (role) =>
   role === "score_handler" ? "Scorer (Score Handler)" : roleLabel(role);
 
 export const invitationStatusStyles = Object.freeze({
-  pending: "bg-amber-100 text-amber-800 border-amber-300",
-  accepted: "bg-green-100 text-green-800 border-green-300",
-  rejected: "bg-red-100 text-red-800 border-red-300",
-  expired: "bg-slate-100 text-slate-600 border-slate-300",
-  revoked: "bg-slate-100 text-slate-600 border-slate-300",
+  pending: "bg-warning-soft text-warning border-warning/40",
+  accepted: "bg-success/5 text-success border-success/40",
+  rejected: "bg-destructive/10 text-destructive border-destructive/40",
+  expired: "bg-muted text-muted-foreground border-border",
+  revoked: "bg-muted text-muted-foreground border-border",
 });
 
 export const verificationStyles = Object.freeze({
-  verified: "bg-green-100 text-green-800 border-green-300",
-  pending: "bg-amber-100 text-amber-800 border-amber-300",
-  unverified: "bg-slate-100 text-slate-600 border-slate-300",
-  rejected: "bg-red-100 text-red-800 border-red-300",
+  verified: "bg-success/5 text-success border-success/40",
+  pending: "bg-warning-soft text-warning border-warning/40",
+  unverified: "bg-muted text-muted-foreground border-border",
+  rejected: "bg-destructive/10 text-destructive border-destructive/40",
 });
 
 export function formatDate(value) {

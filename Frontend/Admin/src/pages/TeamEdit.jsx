@@ -50,18 +50,18 @@ export default function TeamEdit() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gradient-to-b from-slate-100 to-slate-50 p-6 lg:p-10 flex items-center justify-center">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#031d44]" />
+      <div className="min-h-screen bg-muted p-6 lg:p-10 flex items-center justify-center">
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-foreground" />
       </div>
     );
   }
 
   if (error || !team) {
     return (
-      <div className="min-h-screen bg-gradient-to-b from-slate-100 to-slate-50 p-6 lg:p-10 flex items-center justify-center">
+      <div className="min-h-screen bg-muted p-6 lg:p-10 flex items-center justify-center">
         <div className="text-center">
-          <p className="text-red-600 font-bold text-xl mb-4">{error || 'Team not found'}</p>
-          <button onClick={() => navigate('/admin/teams')} className="bg-[#031d44] text-white font-black text-xs uppercase tracking-widest rounded-xl px-6 py-3">
+          <p className="text-destructive font-bold text-xl mb-4">{error || 'Team not found'}</p>
+          <button onClick={() => navigate('/admin/teams')} className="bg-night text-night-foreground font-black text-sm capitalize rounded-xl px-6 py-3">
             Back to Teams
           </button>
         </div>
@@ -70,19 +70,19 @@ export default function TeamEdit() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-100 to-slate-50 p-6 lg:p-10">
+    <div className="min-h-screen bg-muted p-6 lg:p-10">
       <button
         onClick={() => navigate(`/admin/teams/${id}`)}
-        className="text-slate-600 hover:text-[#031d44] font-bold text-sm mb-6 inline-block"
+        className="text-muted-foreground hover:text-foreground font-bold text-sm mb-6 inline-block"
       >
         ← Back to Team
       </button>
 
-      <h1 className="text-3xl lg:text-4xl font-black text-[#031d44] mb-8">
+      <h1 className="text-3xl lg:text-4xl font-black text-foreground mb-8">
         Edit: {team.name}
       </h1>
 
-      <div className="bg-white rounded-2xl shadow-xl border border-slate-100 p-6 lg:p-8">
+      <div className="bg-white rounded-2xl shadow-xl border border-border p-6 lg:p-8">
         <TeamForm
           editMode={true}
           currentTeam={team}
@@ -94,8 +94,8 @@ export default function TeamEdit() {
       {saving && (
         <div className="fixed inset-0 bg-black/20 flex items-center justify-center z-50">
           <div className="bg-white rounded-2xl p-8 shadow-2xl flex items-center gap-4">
-            <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-[#031d44]" />
-            <span className="font-bold text-[#031d44]">Saving...</span>
+            <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-foreground" />
+            <span className="font-bold text-foreground">Saving...</span>
           </div>
         </div>
       )}

@@ -11,9 +11,9 @@ const FILTERS = [
 ];
 
 const statusStyles = {
-  pending: "bg-amber-100 text-amber-800 border-amber-300",
-  approved: "bg-green-100 text-green-800 border-green-300",
-  rejected: "bg-red-100 text-red-800 border-red-300",
+  pending: "bg-warning-soft text-warning border-warning/40",
+  approved: "bg-success/5 text-success border-success/40",
+  rejected: "bg-destructive/10 text-destructive border-destructive/40",
 };
 
 const typeLabel = (type) => (type === "tournament" ? "Tournament" : "Team");
@@ -85,8 +85,8 @@ export default function HandlerRequests() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-black uppercase tracking-tight text-cric-text">Handler Requests</h1>
-          <p className="mt-1 text-xs font-semibold text-cric-muted">
+          <h1 className="text-xl font-black tracking-tight text-cric-text">Handler Requests</h1>
+          <p className="mt-1 text-sm font-semibold text-cric-muted">
             Cricket Handler / Organization Admin requests to create teams and tournaments.
           </p>
         </div>
@@ -95,9 +95,9 @@ export default function HandlerRequests() {
             <button
               key={f.value}
               onClick={() => setFilter(f.value)}
-              className={`rounded-lg border px-4 py-2 text-xs font-black uppercase tracking-widest transition-all ${
+              className={`rounded-lg border px-4 py-2 text-sm font-black capitalize transition-all ${
                 filter === f.value
-                  ? "border-cric-accent bg-cric-accent text-white"
+                  ? "border-cric-accent bg-cric-accent text-cric-on-accent"
                   : "border-cric-border bg-cric-card text-cric-muted hover:text-cric-text"
               }`}
             >
@@ -108,14 +108,14 @@ export default function HandlerRequests() {
         </div>
       </div>
 
-      {error && <div className="rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-sm font-bold text-red-700">{error}</div>}
+      {error && <div className="rounded-xl border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm font-bold text-destructive">{error}</div>}
 
       {loading ? (
         <p className="text-sm font-semibold text-cric-muted">Loading...</p>
       ) : requests.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-cric-border bg-cric-card p-10 text-center">
           <p className="text-sm font-black text-cric-text">No requests found</p>
-          <p className="mt-1 text-xs font-semibold text-cric-muted">Requests from handlers and org admins will appear here.</p>
+          <p className="mt-1 text-sm font-semibold text-cric-muted">Requests from handlers and org admins will appear here.</p>
         </div>
       ) : (
         <div className="grid gap-4">
@@ -125,17 +125,17 @@ export default function HandlerRequests() {
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
                     <h3 className="text-sm font-black text-cric-text">{r.details?.name || "Unnamed"}</h3>
-                    <span className={`rounded-full border px-2.5 py-0.5 text-[9px] font-black uppercase tracking-widest ${statusStyles[r.status] || statusStyles.pending}`}>
+                    <span className={`rounded-full border px-2.5 py-0.5 text-sm font-black capitalize ${statusStyles[r.status] || statusStyles.pending}`}>
                       {r.status}
                     </span>
                   </div>
-                  <p className="mt-1 text-[10px] font-bold uppercase tracking-wider text-cric-muted">
+                  <p className="mt-1 text-sm font-bold capitalize text-cric-muted">
                     {typeLabel(r.type)} · {r.details?.category || "Other"}
                     {r.details?.eventType ? ` · ${r.details.eventType.replace(/-/g, " ")}` : ""}
                     {r.details?.format ? ` · ${r.details.format}` : ""}
                   </p>
                 </div>
-                <div className="text-right text-[10px] font-bold text-cric-muted">
+                <div className="text-right text-sm font-bold text-cric-muted">
                   <p>{new Date(r.createdAt).toLocaleString()}</p>
                   {r.decidedAt && <p>Decided {new Date(r.decidedAt).toLocaleString()}</p>}
                 </div>
@@ -143,15 +143,15 @@ export default function HandlerRequests() {
 
               <div className="mt-3 grid gap-3 md:grid-cols-2">
                 <div className="rounded-xl border border-cric-border bg-cric-bg p-3">
-                  <p className="text-[9px] font-black uppercase tracking-widest text-cric-muted">Requester</p>
+                  <p className="text-sm font-black text-cric-muted">Requester</p>
                   <p className="mt-1 text-sm font-black text-cric-text">{r.user?.name || "Unknown"}</p>
-                  <p className="text-xs font-semibold text-cric-muted">
+                  <p className="text-sm font-semibold text-cric-muted">
                     {r.user?.email}
                     {r.user?.organizationName ? ` · ${r.user.organizationName}` : ""}
                   </p>
                 </div>
                 <div className="rounded-xl border border-cric-border bg-cric-bg p-3">
-                  <p className="text-[9px] font-black uppercase tracking-widest text-cric-muted">Details</p>
+                  <p className="text-sm font-black text-cric-muted">Details</p>
                   <p className="mt-1 text-sm font-semibold text-cric-muted">
                     {r.details?.description || "No notes provided."}
                     {r.details?.organization ? ` Organization: ${r.details.organization}` : ""}
@@ -160,13 +160,13 @@ export default function HandlerRequests() {
               </div>
 
               {r.adminNote && (
-                <p className="mt-3 text-xs font-semibold text-cric-muted">
-                  <span className="font-black uppercase tracking-widest">Admin note:</span> {r.adminNote}
+                <p className="mt-3 text-sm font-semibold text-cric-muted">
+                  <span className="font-black">Admin note:</span> {r.adminNote}
                 </p>
               )}
 
               {r.status === "approved" && r.resourceId && (
-                <p className="mt-2 text-xs font-bold text-cric-text">
+                <p className="mt-2 text-sm font-bold text-cric-text">
                   Created {r.resourceType}: <span className="text-cric-accent">{String(r.resourceId)}</span>
                 </p>
               )}
@@ -175,13 +175,13 @@ export default function HandlerRequests() {
                 <div className="mt-4 flex flex-wrap gap-2">
                   <button
                     onClick={() => openApprove(r)}
-                    className="px-4 py-2 rounded-lg bg-green-600 hover:bg-green-700 text-white text-[10px] font-black uppercase tracking-widest transition-all"
+                    className="px-4 py-2 rounded-lg bg-success hover:bg-success/90 text-success-foreground text-sm font-black capitalize transition-all"
                   >
                     Approve &amp; Create
                   </button>
                   <button
                     onClick={() => openReject(r)}
-                    className="px-4 py-2 rounded-lg bg-red-50 border border-red-200 text-red-700 hover:bg-red-100 text-[10px] font-black uppercase tracking-widest transition-all"
+                    className="px-4 py-2 rounded-lg bg-destructive/10 border border-destructive/40 text-destructive hover:bg-destructive/10 text-sm font-black capitalize transition-all"
                   >
                     Reject
                   </button>

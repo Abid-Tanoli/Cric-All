@@ -1,0 +1,287 @@
+/* ─── CricAll design tokens: route B, "Tape Ball" ─────────────────────────────
+   The one source of colour, type and theme for both apps. Brand decisions:
+   docs/brand (research, brief, plan). Agents: .claude/skills/cricall-design-system.
+
+   - Names follow shadcn/ui (background, primary, muted-foreground ...), so a
+     component added with `npx shadcn@latest add <name>` in Frontend/User picks
+     up CricAll colours with no edits. CricAll roles (link, success, warning,
+     live) and cricket roles (ball-*) sit beside them.
+   - Tape Yellow (`primary`) is a fill only, always with Night Ink text on it.
+     It is never text or a thin line on a light surface (1.62:1 on white).
+     Accent text, links, focus rings and selected-tab lines use `link`.
+   - Light is the default (sunlight on a ground). `.dark` on <html> switches.
+   - Every text pair here is at least 4.5:1, field edges and focus rings 3:1
+     (designTokens.test.js and readableUiTheme.test.js check them).
+   - The older `--ui-*` and `--cric-*` names in theme.css point at these, so
+     pages that still use them take the new colours. */
+
+:root {
+  /* Type (self-hosted through Fontsource, imported in each app's main.jsx):
+     Atkinson Hyperlegible Next for everything people read; Barlow Semi
+     Condensed for scores and big headings (both have tabular figures, see
+     docs/brand/04-FONT-SPIKE.md). Use tabular-nums on every changing number. */
+  --font-text: "Atkinson Hyperlegible Next Variable", "Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-score: "Barlow Semi Condensed", "Atkinson Hyperlegible Next Variable", "Arial Narrow", sans-serif;
+  --font-urdu: "Noto Naskh Arabic", "Noto Nastaliq Urdu", serif;
+
+  --background: #f7f9fc;            /* Chalk */
+  --foreground: #14213d;            /* Night Ink */
+  --card: #ffffff;
+  --card-foreground: #14213d;
+  --popover: #ffffff;
+  --popover-foreground: #14213d;
+  --primary: #ffc20e;               /* Tape Yellow: main action fill */
+  --primary-foreground: #14213d;
+  --secondary: #eef1f6;
+  --secondary-foreground: #14213d;
+  --muted: #eef1f6;
+  --muted-foreground: #4f5b72;
+  --accent: #eef1f6;                /* shadcn hover surface, not a brand colour */
+  --accent-foreground: #14213d;
+  --destructive: #c8102e;           /* Wicket Red */
+  --destructive-foreground: #ffffff;
+  --border: #dfe4ee;                /* dividers, card edges */
+  --input: #64708a;                 /* field edges: 4.5:1 on Chalk (stricter than WCAG's 3:1) */
+  --ring: #1f4fd1;
+
+  --link: #1f4fd1;                  /* Boundary Blue: links, accent text, selected state */
+  --link-foreground: #ffffff;
+  --success: #1e7d4f;               /* Turf Green */
+  --success-foreground: #ffffff;
+  --warning: #9a5b00;
+  --warning-foreground: #ffffff;
+  --warning-soft: #fff4cc;
+  --warning-soft-foreground: #5c4300;
+  --info: #1f4fd1;
+  --info-foreground: #ffffff;
+  --live: #c8102e;
+  --live-foreground: #ffffff;
+  --disabled: #e3e7ee;
+  --disabled-foreground: #4f5b72;
+  --overlay: rgba(20, 33, 61, 0.6);
+
+  /* Ball by ball: the chip always shows its label (4, 6, W, Wd) too. */
+  --ball-dot: #eef1f6;
+  --ball-dot-foreground: #4f5b72;
+  --ball-run: #ffffff;
+  --ball-run-foreground: #14213d;
+  --ball-four: #1f4fd1;
+  --ball-four-foreground: #ffffff;
+  --ball-six: #ffc20e;
+  --ball-six-foreground: #14213d;
+  --ball-six-text: #9a5b00;          /* a six written as text (counts, labels): Tape Yellow is a fill only */
+  --ball-wicket: #c8102e;
+  --ball-wicket-foreground: #ffffff;
+  --ball-extra: #fff4cc;
+  --ball-extra-foreground: #5c4300;
+
+  /* Charts: fixed order, never cycled; 1 = team batting first, 2 = chasing.
+     Validated for colour-blind separation; slots 3-5 sit under 3:1 on white,
+     so charts using them show labels or a table. */
+  --chart-1: #2a78d6;
+  --chart-2: #eb6834;
+  --chart-3: #1baf7a;
+  --chart-4: #eda100;
+  --chart-5: #e87ba4;
+
+  /* The logo's own tile (BrandMark `chip`, app icons, offline page): Night Ink
+     in both themes, so the yellow emblem always sits on the colour it was
+     recoloured for. */
+  --brand-tile: #14213d;
+  /* Night Ink band: a dark hero or score band that stays dark in both themes
+     (white text on it, 15.9:1). Use it instead of gradients and slate-900. */
+  --night: #14213d;
+  --night-foreground: #ffffff;
+  --night-muted: #c3cbe0;           /* secondary text on the band: 9.8:1 */
+
+  --sidebar: #ffffff;
+  --sidebar-foreground: #14213d;
+  --sidebar-primary: #ffc20e;
+  --sidebar-primary-foreground: #14213d;
+  --sidebar-accent: #eef1f6;
+  --sidebar-accent-foreground: #14213d;
+  --sidebar-border: #dfe4ee;
+  --sidebar-ring: #1f4fd1;
+
+  --radius: 0.75rem;
+}
+
+.dark {
+  --background: #0e1729;
+  --foreground: #eef2f8;
+  --card: #16213a;
+  --card-foreground: #eef2f8;
+  --popover: #16213a;
+  --popover-foreground: #eef2f8;
+  --primary: #ffc20e;
+  --primary-foreground: #14213d;
+  --secondary: #22304f;
+  --secondary-foreground: #eef2f8;
+  --muted: #22304f;
+  --muted-foreground: #b3bdd0;
+  --accent: #22304f;
+  --accent-foreground: #eef2f8;
+  --destructive: #ff8193;
+  --destructive-foreground: #14213d;
+  --border: #2a3758;
+  --input: #8b97ad;
+  --ring: #8fb0ff;
+
+  --link: #8fb0ff;
+  --link-foreground: #14213d;
+  --success: #5fd39a;
+  --success-foreground: #14213d;
+  --warning: #ffc94d;
+  --warning-foreground: #14213d;
+  --warning-soft: #3a2e05;
+  --warning-soft-foreground: #ffe08a;
+  --info: #8fb0ff;
+  --info-foreground: #14213d;
+  --live: #ff8193;
+  --live-foreground: #14213d;
+  --disabled: #22304f;
+  --disabled-foreground: #b3bdd0;
+  --overlay: rgba(0, 0, 0, 0.7);
+
+  --ball-dot: #22304f;
+  --ball-dot-foreground: #b3bdd0;
+  --ball-run: #16213a;
+  --ball-run-foreground: #eef2f8;
+  --ball-four: #8fb0ff;
+  --ball-four-foreground: #14213d;
+  --ball-six: #ffc20e;
+  --ball-six-foreground: #14213d;
+  --ball-six-text: #ffc94d;
+  --ball-wicket: #ff8193;
+  --ball-wicket-foreground: #14213d;
+  --ball-extra: #3a2e05;
+  --ball-extra-foreground: #ffe08a;
+
+  --chart-1: #3987e5;
+  --chart-2: #d95926;
+  --chart-3: #199e70;
+  --chart-4: #c98500;
+  --chart-5: #d55181;
+
+  --sidebar: #16213a;
+  --sidebar-foreground: #eef2f8;
+  --sidebar-primary: #ffc20e;
+  --sidebar-primary-foreground: #14213d;
+  --sidebar-accent: #22304f;
+  --sidebar-accent-foreground: #eef2f8;
+  --sidebar-border: #2a3758;
+  --sidebar-ring: #8fb0ff;
+}
+
+/* People who turn animation off get none (WCAG 2.3.3). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-brand-tile: var(--brand-tile);
+  --color-night: var(--night);
+  --color-night-foreground: var(--night-foreground);
+  --color-night-muted: var(--night-muted);
+  --color-link: var(--link);
+  --color-link-foreground: var(--link-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-warning-soft: var(--warning-soft);
+  --color-warning-soft-foreground: var(--warning-soft-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-live: var(--live);
+  --color-live-foreground: var(--live-foreground);
+  --color-disabled: var(--disabled);
+  --color-disabled-foreground: var(--disabled-foreground);
+
+  --color-ball-dot: var(--ball-dot);
+  --color-ball-dot-foreground: var(--ball-dot-foreground);
+  --color-ball-run: var(--ball-run);
+  --color-ball-run-foreground: var(--ball-run-foreground);
+  --color-ball-four: var(--ball-four);
+  --color-ball-four-foreground: var(--ball-four-foreground);
+  --color-ball-six: var(--ball-six);
+  --color-ball-six-foreground: var(--ball-six-foreground);
+  --color-ball-six-text: var(--ball-six-text);
+  --color-ball-wicket: var(--ball-wicket);
+  --color-ball-wicket-foreground: var(--ball-wicket-foreground);
+  --color-ball-extra: var(--ball-extra);
+  --color-ball-extra-foreground: var(--ball-extra-foreground);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --font-sans: var(--font-text);
+  --font-display: var(--font-score);
+}
+
+/* Brand refresh step 4.4: scores grow with their card, not with the screen.
+   `cqi` is 1% of the nearest `@container` parent's width (the viewport when
+   there is none). The largest size is at most 2.5x the smallest. Use with
+   `font-display font-bold tabular-nums`.
+   text-score-row: scores in a list row (20-28px)
+   text-score: a score card, e.g. the Home live card (24-32px)
+   text-score-hero: the match page header (32-56px) */
+@utility text-score-row {
+  font-size: clamp(1.25rem, 1rem + 1.5cqi, 1.75rem);
+  line-height: 1.1;
+}
+@utility text-score {
+  font-size: clamp(1.5rem, 1.125rem + 2cqi, 2rem);
+  line-height: 1.1;
+}
+@utility text-score-hero {
+  font-size: clamp(2rem, 1.25rem + 6cqi, 3.5rem);
+  line-height: 1;
+}
+
+/* `phone-landscape:` is a phone turned sideways (short and wide), where the
+   scoring screen puts the score and the pad side by side (step 4.6). */
+@custom-variant phone-landscape (@media (orientation: landscape) and (max-height: 31.25rem));
+
+/* `dark:` utilities follow the theme button (the `.dark` class on <html>), not
+   the phone's own setting. Kept last: a statement, not a block. */
+@custom-variant dark (&:where(.dark, .dark *));

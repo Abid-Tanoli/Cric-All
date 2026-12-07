@@ -8,13 +8,13 @@ describe('registration branching screen', () => {
     const onSelect = vi.fn();
     render(<RegistrationBranch onSelect={onSelect} />);
 
-    const cards = screen.getAllByRole('button', { name: / \/ / });
+    const cards = screen.getAllByRole('button', { pressed: false });
     expect(cards).toHaveLength(6);
     expect(screen.getByText('آپ کیا رجسٹر کر رہے ہیں؟')).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'Player / کھلاڑی' })).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'Foundation / NGO / فاؤنڈیشن / این جی او' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: /^Player/ })).toBeTruthy();
+    expect(screen.getByRole('button', { name: /^Foundation \/ NGO/ })).toBeTruthy();
 
-    fireEvent.click(screen.getByRole('button', { name: 'Local club / مقامی کلب' }));
+    fireEvent.click(screen.getByRole('button', { name: /^Local club/ }));
     expect(onSelect).toHaveBeenCalledWith(expect.objectContaining({ key: 'local_club', orgType: 'local_club' }));
   });
 });

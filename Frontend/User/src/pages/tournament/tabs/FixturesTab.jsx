@@ -73,9 +73,9 @@ export default function FixturesTab({ matches = [] }) {
               key={option.value}
               type="button"
               onClick={() => setStatus(option.value)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider border transition ${
+              className={`px-3 py-1.5 rounded-lg text-sm font-bold capitalize border transition ${
                 status === option.value
-                  ? "bg-cric-accent text-white border-cric-accent"
+                  ? "bg-cric-accent text-cric-on-accent border-cric-accent"
                   : "bg-cric-bg text-cric-muted border-cric-border hover:text-cric-text"
               }`}
             >
@@ -111,9 +111,9 @@ export default function FixturesTab({ matches = [] }) {
 
       {hasResults && (
         <div className="space-y-8">
-          <MatchGroup title="Live" color="bg-red-600" matches={grouped.live} />
-          <MatchGroup title="Results" color="bg-green-600" matches={grouped.completed} />
-          <MatchGroup title="Upcoming" color="bg-blue-600" matches={grouped.upcoming} />
+          <MatchGroup title="Live" color="bg-destructive" matches={grouped.live} />
+          <MatchGroup title="Results" color="bg-success" matches={grouped.completed} />
+          <MatchGroup title="Upcoming" color="bg-link" matches={grouped.upcoming} />
         </div>
       )}
     </div>

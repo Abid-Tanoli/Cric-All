@@ -165,8 +165,8 @@ describe("LocationFilters", () => {
       </MemoryRouter>
     );
 
-    // The panel starts collapsed; open it.
-    fireEvent.click(screen.getByRole("button", { name: /^Location/i }));
+    // The place picker opens in a dialog from the compact Place button.
+    fireEvent.click(screen.getByRole("button", { name: /^Place: Anywhere/i }));
 
     // Filters do not force a default country, so pick one first.
     fireEvent.change(screen.getByLabelText("Country"), { target: { value: "Pakistan" } });
@@ -189,8 +189,9 @@ describe("LocationFilters", () => {
         <RouteProbe />
       </MemoryRouter>
     );
-    await waitFor(() => expect(screen.getByRole("button", { name: /^Clear$/i })).toBeInTheDocument());
-    fireEvent.click(screen.getByRole("button", { name: /^Clear$/i }));
+    fireEvent.click(screen.getByRole("button", { name: /^Place: Chosen place/i }));
+    await waitFor(() => expect(screen.getByRole("button", { name: "Clear place" })).toBeInTheDocument());
+    fireEvent.click(screen.getByRole("button", { name: "Clear place" }));
     await waitFor(() => {
       expect(JSON.parse(screen.getByTestId("query").textContent)).toEqual({});
     });

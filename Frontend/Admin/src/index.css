@@ -1,5 +1,8 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap');
 @import "tailwindcss";
+/* Design tokens (route B, Tape Ball): docs/brand. Fonts are self-hosted and imported in main.jsx. */
+@import "tw-animate-css";
+@import "../../Shared/styles/shadcn-base.css";
+@import "../../Shared/styles/tokens.css";
 @import "../../Shared/styles/theme.css";
 @import "../../Shared/styles/ui-kit.css";
 
@@ -139,7 +142,6 @@
   .table-responsive td,
   .table-responsive th {
     padding: 10px 8px;
-    font-size: 12px;
   }
   .table-col-hide-mobile { display: none; }
 }
@@ -207,7 +209,6 @@
 @media (max-width: 640px) {
   .commentary-box {
     max-height: 200px;
-    font-size: 13px;
   }
 }
 
@@ -236,21 +237,14 @@
   }
 }
 
-/* ─── TYPOGRAPHY SCALE ─── */
-@media (max-width: 480px) {
-  h1 { font-size: clamp(20px, 5vw, 32px); }
-  h2 { font-size: clamp(18px, 4vw, 24px); }
-  h3 { font-size: clamp(16px, 3.5vw, 20px); }
-  p, td, li { font-size: clamp(12px, 3vw, 14px); }
-}
+/* ─── TYPOGRAPHY ───
+   Brand refresh step 4: no global font sizes here. Classes decide, body
+   text stays 16px and nothing goes below 14px (docs/brand/03-PLAN.md 4.2). */
 
 /* ─── 360px MIN-WIDTH SAFEGUARDS ─── */
 @media (max-width: 360px) {
-  html, body { overflow-x: hidden; }
+  html, body { overflow-x: hidden; overflow-x: clip; }
   .admin-content { padding: 8px !important; }
-  h1 { font-size: clamp(16px, 4.5vw, 20px) !important; }
-  h2 { font-size: clamp(14px, 4vw, 18px) !important; }
-  p, td, li, button, input, select, textarea { font-size: clamp(11px, 3vw, 13px) !important; }
   .score-run-btn { min-height: 44px !important; }
   .modal-content { border-radius: 12px 12px 0 0; }
 }

@@ -257,29 +257,29 @@ export default function Scorecard({
 
     if (!curInn || !scorecard) {
         return (
-            <div className="text-center py-12 text-slate-500 italic text-sm">
+            <div className="text-center py-12 text-muted-foreground italic text-sm">
                 No innings data available.
             </div>
         );
     }
 
     return (
-        <div className="bg-white text-slate-900 rounded-lg border border-slate-200 shadow-sm overflow-hidden animate-fadeIn">
-            <div className="px-4 py-3 border-b border-slate-200 bg-white shadow-sm">
+        <div className="bg-white text-foreground rounded-lg border border-border shadow-sm overflow-hidden animate-fadeIn">
+            <div className="px-4 py-3 border-b border-border bg-white shadow-sm">
                 <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
                     <div>
-                        <h3 className="text-xl sm:text-2xl font-black tracking-tight text-slate-950">
+                        <h3 className="text-xl sm:text-2xl font-black tracking-tight text-foreground">
                             {battingTeamName}
                         </h3>
-                        <p className="text-xs sm:text-sm text-slate-500 font-semibold mt-1">
+                        <p className="text-sm sm:text-sm text-muted-foreground font-semibold mt-1">
                             {tossInfo || "Toss details unavailable."}
                         </p>
                     </div>
                     <div className="sm:text-right">
-                        <div className="text-2xl sm:text-3xl font-black text-slate-950">
+                        <div className="text-2xl sm:text-3xl font-black text-foreground">
                             {curInn.runs || 0}/{curInn.wickets || 0}
                         </div>
-                        <div className="text-xs font-bold text-slate-500">
+                        <div className="text-sm font-bold text-muted-foreground">
                             ({scorecard.oversDisplay}/{selectedMatch?.totalOvers || 20} ov)
                         </div>
                     </div>
@@ -288,28 +288,28 @@ export default function Scorecard({
 
             <div className="overflow-x-auto">
                 <table className="w-full min-w-[420px] sm:min-w-[720px] text-left">
-                    <thead className="bg-slate-50 border-b border-slate-200">
+                    <thead className="bg-muted border-b border-border">
                         <tr>
-                            <th className="py-2.5 pl-4 text-[10px] font-black text-slate-500 uppercase tracking-[0.2em]">Batting</th>
-                            <th className="py-2.5 text-[10px] font-black text-slate-500 uppercase tracking-[0.2em]">&nbsp;</th>
-                            <th className="py-3 text-right text-[10px] font-black text-slate-500 uppercase tracking-widest">R</th>
-                            <th className="py-3 text-right text-[10px] font-black text-slate-500 uppercase tracking-widest">B</th>
-                            <th className="py-3 text-right text-[10px] font-black text-slate-500 uppercase tracking-widest">4s</th>
-                            <th className="py-3 text-right text-[10px] font-black text-slate-500 uppercase tracking-widest">6s</th>
-                            <th className="py-3 pr-5 text-right text-[10px] font-black text-slate-500 uppercase tracking-widest">SR</th>
+                            <th className="py-2.5 pl-4 text-sm font-black text-muted-foreground">Batting</th>
+                            <th className="py-2.5 text-sm font-black text-muted-foreground capitalize">&nbsp;</th>
+                            <th className="py-3 text-right text-sm font-black text-muted-foreground">R</th>
+                            <th className="py-3 text-right text-sm font-black text-muted-foreground">B</th>
+                            <th className="py-3 text-right text-sm font-black text-muted-foreground">4s</th>
+                            <th className="py-3 text-right text-sm font-black text-muted-foreground">6s</th>
+                            <th className="py-3 pr-5 text-right text-sm font-black text-muted-foreground">SR</th>
                         </tr>
                     </thead>
                     <tbody>
                         {scorecard.batting.map((row, idx) => (
-                            <tr key={`${row.id}-${idx}`} className={`${idx % 2 ? "bg-slate-50/40" : "bg-white"} ${row.isNotOut ? "border-l-2 border-l-blue-500" : "border-l-2 border-l-transparent"}`}>
+                            <tr key={`${row.id}-${idx}`} className={`${idx % 2 ? "bg-muted/40" : "bg-white"} ${row.isNotOut ? "border-l-2 border-l-blue-500" : "border-l-2 border-l-transparent"}`}>
                                 <td className="py-3 pl-4 w-[23%]">
-                                    <div className="font-black text-xs text-slate-950">{row.name}</div>
+                                    <div className="font-black text-sm text-foreground">{row.name}</div>
                                 </td>
-                                <td className="py-3 text-xs text-slate-500 w-[42%]">{row.dismissal}</td>
-                                <td className="py-3 text-right font-black text-sm text-slate-950">{row.runs}</td>
-                                <td className="py-3 text-right text-sm text-slate-600">{row.balls}</td>
-                                <td className="py-3 text-right text-sm text-slate-600">{row.fours}</td>
-                                <td className="py-3 text-right text-sm text-slate-600">{row.sixes}</td>
+                                <td className="py-3 text-sm text-muted-foreground w-[42%]">{row.dismissal}</td>
+                                <td className="py-3 text-right font-black text-sm text-foreground">{row.runs}</td>
+                                <td className="py-3 text-right text-sm text-muted-foreground">{row.balls}</td>
+                                <td className="py-3 text-right text-sm text-muted-foreground">{row.fours}</td>
+                                <td className="py-3 text-right text-sm text-muted-foreground">{row.sixes}</td>
                                 <td className="py-3 pr-5 text-right text-sm font-bold text-cric-accent">{row.strikeRate}</td>
                             </tr>
                         ))}
@@ -318,35 +318,35 @@ export default function Scorecard({
             </div>
 
             <div className="grid grid-cols-[23%_1fr_auto] gap-4 items-center px-4 py-3 bg-white">
-                <div className="text-xs font-black text-slate-950">Extras</div>
+                <div className="text-sm font-black text-foreground">Extras</div>
                 <div>
-                    <span className="ml-2 text-xs text-slate-500">
+                    <span className="ml-2 text-sm text-muted-foreground">
                         (w {scorecard.extras.wides || 0}, nb {scorecard.extras.noBalls || 0}, b {scorecard.extras.byes || 0}, lb {scorecard.extras.legByes || 0})
                     </span>
                 </div>
-                <div className="font-black text-sm text-slate-950">{scorecard.extrasTotal}</div>
+                <div className="font-black text-sm text-foreground">{scorecard.extrasTotal}</div>
             </div>
 
-            <div className="grid grid-cols-[23%_1fr_auto] gap-4 items-center px-4 py-3 bg-slate-100 border-y border-slate-200">
-                <div className="text-sm font-black text-slate-950">Total</div>
-                <div className="text-sm font-black text-slate-950">
+            <div className="grid grid-cols-[23%_1fr_auto] gap-4 items-center px-4 py-3 bg-muted border-y border-border">
+                <div className="text-sm font-black text-foreground">Total</div>
+                <div className="text-sm font-black text-foreground">
                     {scorecard.oversDisplay} Ov (RR: {scorecard.runRate})
                 </div>
-                <div className="text-sm font-black text-slate-950">{curInn.runs || 0}/{curInn.wickets || 0}</div>
+                <div className="text-sm font-black text-foreground">{curInn.runs || 0}/{curInn.wickets || 0}</div>
             </div>
 
-            <div className="px-4 py-3 border-b border-slate-200">
-                <div className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500 mb-2">Yet To Bat</div>
-                <div className="text-sm font-semibold leading-relaxed text-slate-800">
+            <div className="px-4 py-3 border-b border-border">
+                <div className="text-sm font-black text-muted-foreground mb-2">Yet To Bat</div>
+                <div className="text-sm font-semibold leading-relaxed text-foreground">
                     {scorecard.yetToBat.length > 0
                         ? scorecard.yetToBat.map((player) => getPlayerName(player, scorecard.playerPool)).join(", ")
                         : "None"}
                 </div>
             </div>
 
-            <div className="px-4 py-3 border-b border-slate-200">
-                <div className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500 mb-2">Fall Of Wickets</div>
-                <div className="text-sm font-semibold leading-relaxed text-slate-800">
+            <div className="px-4 py-3 border-b border-border">
+                <div className="text-sm font-black text-muted-foreground mb-2">Fall Of Wickets</div>
+                <div className="text-sm font-semibold leading-relaxed text-foreground">
                     {scorecard.fallOfWickets.length > 0
                         ? scorecard.fallOfWickets.map((wicket) => {
                             const name = getPlayerName(wicket.player, scorecard.playerPool, "Player");
@@ -359,18 +359,18 @@ export default function Scorecard({
             <div>
                 <div className="overflow-x-auto">
                     <table className="w-full min-w-[500px] sm:min-w-[760px] text-left">
-                        <thead className="bg-slate-50 border-y border-slate-200">
+                        <thead className="bg-muted border-y border-border">
                             <tr>
-                                <th className="py-2.5 pl-4 text-[10px] font-black text-slate-500 uppercase tracking-[0.2em]">Bowling</th>
-                                <th className="py-3 text-right text-[10px] font-black text-slate-500 uppercase tracking-widest">O</th>
-                                <th className="py-3 text-right text-[10px] font-black text-slate-500 uppercase tracking-widest">M</th>
-                                <th className="py-3 text-right text-[10px] font-black text-slate-500 uppercase tracking-widest">R</th>
-                                <th className="py-3 text-right text-[10px] font-black text-slate-500 uppercase tracking-widest">W</th>
-                                <th className="py-3 text-right text-[10px] font-black text-slate-500 uppercase tracking-widest">ECON</th>
-                                <th className="py-3 text-right text-[10px] font-black text-slate-500 uppercase tracking-widest">0S</th>
-                                <th className="py-3 text-right text-[10px] font-black text-slate-500 uppercase tracking-widest">WD</th>
-                                <th className="py-3 text-right text-[10px] font-black text-slate-500 uppercase tracking-widest">NB</th>
-                                <th className="py-3 pr-4 text-right text-[10px] font-black text-slate-500 uppercase tracking-widest">&nbsp;</th>
+                                <th className="py-2.5 pl-4 text-sm font-black text-muted-foreground">Bowling</th>
+                                <th className="py-3 text-right text-sm font-black text-muted-foreground">O</th>
+                                <th className="py-3 text-right text-sm font-black text-muted-foreground">M</th>
+                                <th className="py-3 text-right text-sm font-black text-muted-foreground">R</th>
+                                <th className="py-3 text-right text-sm font-black text-muted-foreground">W</th>
+                                <th className="py-3 text-right text-sm font-black text-muted-foreground">Econ</th>
+                                <th className="py-3 text-right text-sm font-black text-muted-foreground">0S</th>
+                                <th className="py-3 text-right text-sm font-black text-muted-foreground">WD</th>
+                                <th className="py-3 text-right text-sm font-black text-muted-foreground">NB</th>
+                                <th className="py-3 pr-4 text-right text-sm font-black text-muted-foreground capitalize">&nbsp;</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -380,22 +380,22 @@ export default function Scorecard({
 
                                 return (
                                     <React.Fragment key={`${row.id}-${idx}`}>
-                                        <tr className={`${idx % 2 ? "bg-slate-50/40" : "bg-white"} border-b border-slate-100`}>
-                                            <td className="py-3 pl-4 font-black text-xs text-slate-950">{row.name}</td>
-                                            <td className="py-3 text-right font-bold text-sm text-slate-800">{row.overs}</td>
-                                            <td className="py-3 text-right text-sm text-slate-600">{row.maidens}</td>
-                                            <td className="py-3 text-right text-sm text-slate-600">{row.runs}</td>
-                                            <td className="py-3 text-right font-black text-sm text-slate-950">{row.wickets}</td>
-                                            <td className="py-3 text-right text-sm text-slate-600">{row.economy}</td>
-                                            <td className="py-3 text-right text-sm text-slate-600">{row.dotBalls}</td>
-                                            <td className="py-3 text-right text-sm text-slate-600">{row.wides}</td>
-                                            <td className="py-3 text-right text-sm text-slate-600">{row.noBalls}</td>
+                                        <tr className={`${idx % 2 ? "bg-muted/40" : "bg-white"} border-b border-border`}>
+                                            <td className="py-3 pl-4 font-black text-sm text-foreground">{row.name}</td>
+                                            <td className="py-3 text-right font-bold text-sm text-foreground">{row.overs}</td>
+                                            <td className="py-3 text-right text-sm text-muted-foreground">{row.maidens}</td>
+                                            <td className="py-3 text-right text-sm text-muted-foreground">{row.runs}</td>
+                                            <td className="py-3 text-right font-black text-sm text-foreground">{row.wickets}</td>
+                                            <td className="py-3 text-right text-sm text-muted-foreground">{row.economy}</td>
+                                            <td className="py-3 text-right text-sm text-muted-foreground">{row.dotBalls}</td>
+                                            <td className="py-3 text-right text-sm text-muted-foreground">{row.wides}</td>
+                                            <td className="py-3 text-right text-sm text-muted-foreground">{row.noBalls}</td>
                                             <td className="py-3 pr-4 text-right font-black text-sm">
                                                 {row.wickets > 0 && (
                                                     <button
                                                         type="button"
                                                         onClick={() => hasWicketDetails && setExpandedBowlerId(isExpanded ? "" : row.id)}
-                                                        className={`inline-flex h-7 w-7 items-center justify-center rounded-full font-black ${hasWicketDetails ? "text-cric-accent hover:bg-orange-50 hover:text-orange-700 cursor-pointer" : "text-cric-accent cursor-default"}`}
+                                                        className={`inline-flex h-7 w-7 items-center justify-center rounded-full font-black ${hasWicketDetails ? "text-cric-accent hover:bg-primary/15 hover:text-link cursor-pointer" : "text-cric-accent cursor-default"}`}
                                                         title={hasWicketDetails ? "Show wicket details" : "Wicket details unavailable"}
                                                     >
                                                         {isExpanded ? "↑" : "↓"}
@@ -404,16 +404,16 @@ export default function Scorecard({
                                             </td>
                                         </tr>
                                         {isExpanded && hasWicketDetails && (
-                                            <tr className="bg-orange-50/70 border-b border-orange-100">
+                                            <tr className="bg-primary/70 border-b border-warning/40">
                                                 <td colSpan="10" className="px-4 py-3">
-                                                    <div className="text-[10px] font-black uppercase tracking-[0.2em] text-orange-700 mb-2">
+                                                    <div className="text-sm font-black capitalize text-link mb-2">
                                                         Wicket Details
                                                     </div>
                                                     <div className="space-y-1">
                                                         {row.wicketDetails.map((detail, detailIdx) => (
-                                                            <div key={`${detail.dismissedId}-${detailIdx}`} className="text-xs sm:text-sm text-slate-700">
-                                                                <span className="font-black text-slate-950">{detail.batterName}</span>
-                                                                <span className="text-slate-500"> at {detail.over} ov, </span>
+                                                            <div key={`${detail.dismissedId}-${detailIdx}`} className="text-sm sm:text-sm text-muted-foreground">
+                                                                <span className="font-black text-foreground">{detail.batterName}</span>
+                                                                <span className="text-muted-foreground"> at {detail.over} ov, </span>
                                                                 <span className="font-semibold">{detail.dismissal}</span>
                                                             </div>
                                                         ))}
@@ -429,11 +429,11 @@ export default function Scorecard({
                 </div>
             </div>
 
-            <div className="px-4 py-4 bg-white border-t border-slate-200">
-                <div className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500 mb-2">
+            <div className="px-4 py-4 bg-white border-t border-border">
+                <div className="text-sm font-black capitalize text-muted-foreground mb-2">
                     {bowlingTeamName} Playing XI
                 </div>
-                <div className="text-sm font-semibold leading-relaxed text-slate-800">
+                <div className="text-sm font-semibold leading-relaxed text-foreground">
                     {bowlingXI.length > 0
                         ? bowlingXI.map((player) => getPlayerName(player, scorecard.playerPool)).join(", ")
                         : "Not available"}

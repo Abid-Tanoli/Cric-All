@@ -27,7 +27,7 @@ export default function PasswordField({ label, placeholder, error, inputProps, c
   return (
     <div>
       {label && (
-        <label className="block text-xs font-bold uppercase text-cric-muted mb-2">
+        <label className="block text-sm font-bold capitalize text-cric-muted mb-2">
           {label}
         </label>
       )}
@@ -47,7 +47,7 @@ export default function PasswordField({ label, placeholder, error, inputProps, c
           <EyeIcon hidden={!show} />
         </button>
       </div>
-      {error && <p className="mt-2 text-xs text-red-500 font-bold">{error}</p>}
+      {error && <p className="mt-2 text-sm text-destructive font-bold">{error}</p>}
     </div>
   );
 }

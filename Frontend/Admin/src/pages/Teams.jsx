@@ -12,20 +12,21 @@ import api from '../services/api';
 import TeamForm from '../components/admin/teams/TeamForm';
 import ConfirmModal from '../components/ConfirmModal';
 import { ORG_TYPES, orgTypeLabel, TEAM_ROLES, teamRoleLabel } from '../../../Shared/orgTypes.js';
+import { Icon } from "@shared/ui/icons";
 
 const CATEGORIES = [
-  { key: 'all', label: 'All', icon: '📋' },
-  { key: 'School', label: 'School', icon: '🏫' },
-  { key: 'College', label: 'College', icon: '🎓' },
-  { key: 'University', label: 'University', icon: '🏛️' },
-  { key: 'Organization', label: 'Organization', icon: '🏢' },
-  { key: 'Business', label: 'Business', icon: '💼' },
-  { key: 'Industry', label: 'Industry', icon: '🏭' },
-  { key: 'Club', label: 'Club', icon: '🏏' },
-  { key: 'Corporate', label: 'Corporate', icon: '🏢' },
-  { key: 'Academy', label: 'Academy', icon: '⭐' },
-  { key: 'International', label: 'International', icon: '🌍' },
-  { key: 'Other', label: 'Other', icon: '📋' },
+  { key: 'all', label: 'All', icon: 'list' },
+  { key: 'School', label: 'School', icon: 'school' },
+  { key: 'College', label: 'College', icon: 'graduation' },
+  { key: 'University', label: 'University', icon: 'landmark' },
+  { key: 'Organization', label: 'Organization', icon: 'building' },
+  { key: 'Business', label: 'Business', icon: 'briefcase' },
+  { key: 'Industry', label: 'Industry', icon: 'factory' },
+  { key: 'Club', label: 'Club', icon: 'bat' },
+  { key: 'Corporate', label: 'Corporate', icon: 'building' },
+  { key: 'Academy', label: 'Academy', icon: 'star' },
+  { key: 'International', label: 'International', icon: 'globe' },
+  { key: 'Other', label: 'Other', icon: 'list' },
 ];
 
 const Teams = () => {
@@ -99,7 +100,7 @@ const Teams = () => {
 
   const getCategoryIcon = (cat) => {
     const found = CATEGORIES.find(c => c.key === cat);
-    return found?.icon || '📋';
+    return found?.icon || 'list';
   };
 
   const openCreateForm = () => {
@@ -132,27 +133,27 @@ const Teams = () => {
       {/* Header */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-8">
         <div>
-          <h1 className="text-4xl lg:text-5xl font-black text-cric-text">MANAGE TEAMS</h1>
+          <h1 className="text-4xl lg:text-5xl font-black text-cric-text">Manage teams</h1>
           <p className="text-cric-muted font-bold text-sm mt-1">{teams.length} total teams</p>
         </div>
         <div className="flex gap-3">
           <div className="bg-cric-card rounded-xl border border-cric-border flex">
             <button
               onClick={() => setViewMode('grid')}
-              className={`px-4 py-2 font-black text-xs uppercase tracking-wider rounded-l-xl transition-all ${viewMode === 'grid' ? 'bg-cric-accent text-white' : 'text-cric-muted hover:text-cric-text'}`}
+              className={`px-4 py-2 font-black text-sm capitalize rounded-l-xl transition-all ${viewMode === 'grid' ? 'bg-cric-accent text-cric-on-accent' : 'text-cric-muted hover:text-cric-text'}`}
             >
               Grid
             </button>
             <button
               onClick={() => setViewMode('org')}
-              className={`px-4 py-2 font-black text-xs uppercase tracking-wider rounded-r-xl transition-all ${viewMode === 'org' ? 'bg-cric-accent text-white' : 'text-cric-muted hover:text-cric-text'}`}
+              className={`px-4 py-2 font-black text-sm capitalize rounded-r-xl transition-all ${viewMode === 'org' ? 'bg-cric-accent text-cric-on-accent' : 'text-cric-muted hover:text-cric-text'}`}
             >
               Org Tree
             </button>
           </div>
           <button
             onClick={openCreateForm}
-            className="bg-cric-accent hover:bg-[#e55a2b] text-white font-black text-xs uppercase tracking-widest rounded-xl px-6 py-3 transition-all"
+            className="bg-cric-accent hover:bg-primary/90 text-cric-on-accent font-black text-sm capitalize rounded-xl px-6 py-3 transition-all"
           >
             {showForm ? 'Close Form' : '+ Add Team'}
           </button>
@@ -178,15 +179,15 @@ const Teams = () => {
       <div className="grid grid-cols-3 gap-4 mb-6">
         <div className="bg-cric-card rounded-2xl border border-cric-border p-4 text-center">
           <p className="text-3xl font-black text-cric-text">{totalClubs}</p>
-          <p className="text-[10px] font-black uppercase tracking-widest text-cric-muted mt-1">Clubs</p>
+          <p className="text-sm font-black text-cric-muted mt-1">Clubs</p>
         </div>
         <div className="bg-cric-card rounded-2xl border border-cric-border p-4 text-center">
           <p className="text-3xl font-black text-cric-text">{totalTeams}</p>
-          <p className="text-[10px] font-black uppercase tracking-widest text-cric-muted mt-1">Teams</p>
+          <p className="text-sm font-black text-cric-muted mt-1">Teams</p>
         </div>
         <div className="bg-cric-card rounded-2xl border border-cric-border p-4 text-center">
           <p className="text-3xl font-black text-cric-text">{totalPlayers}</p>
-          <p className="text-[10px] font-black uppercase tracking-widest text-cric-muted mt-1">Players</p>
+          <p className="text-sm font-black text-cric-muted mt-1">Players</p>
         </div>
       </div>
 
@@ -197,13 +198,13 @@ const Teams = () => {
             <button
               key={cat.key}
               onClick={() => setFilterCategory(cat.key)}
-              className={`px-4 py-2 rounded-xl font-black text-xs uppercase tracking-wider transition-all ${
+              className={`px-4 py-2 rounded-xl font-black text-sm capitalize transition-all ${
                 filterCategory === cat.key
-                  ? 'bg-cric-accent text-white'
+                  ? 'bg-cric-accent text-cric-on-accent'
                   : 'bg-cric-bg text-cric-muted hover:bg-cric-border'
               }`}
             >
-              {cat.icon} {cat.label}
+              <Icon name={cat.icon} /> {cat.label}
             </button>
           ))}
         </div>
@@ -223,7 +224,7 @@ const Teams = () => {
           >
             <option value="all">All types</option>
             {ORG_TYPES.map((type) => (
-              <option key={type.value} value={type.value}>{type.icon} {type.label}</option>
+              <option key={type.value} value={type.value}>{type.label}</option>
             ))}
           </select>
           <select
@@ -270,13 +271,13 @@ const Teams = () => {
                     {organization.logoUrl ? (
                       <img src={organization.logoUrl} alt="" className="w-12 h-12 rounded-xl object-cover" />
                     ) : (
-                      <div className="w-12 h-12 rounded-xl bg-cric-accent flex items-center justify-center text-white font-black">
+                      <div className="w-12 h-12 rounded-xl bg-cric-accent flex items-center justify-center text-cric-on-accent font-black">
                         {organization.shortName || organization.name.charAt(0)}
                       </div>
                     )}
                     <div className="text-left">
                       <h3 className="text-xl font-bold text-cric-text">{organization.name}</h3>
-                      <p className="text-xs text-cric-muted">{branchCount} branches • {totalPlayers} players</p>
+                      <p className="text-sm text-cric-muted">{branchCount} branches • {totalPlayers} players</p>
                     </div>
                   </div>
                   <span className="text-2xl text-cric-muted">{expandedOrgs[organization._id] ? '−' : '+'}</span>
@@ -287,17 +288,17 @@ const Teams = () => {
                     {branches.map(branch => (
                       <div key={branch._id} className="flex items-center justify-between p-4 pl-16 hover:bg-cric-bg transition-all">
                         <div className="flex items-center gap-3">
-                          <span className="text-lg">{getCategoryIcon(branch.category)}</span>
+                          <span className="text-lg"><Icon name={getCategoryIcon(branch.category)} /></span>
                           <div>
                             <Link to={`/admin/teams/${branch._id}`} className="font-bold text-cric-text hover:text-cric-accent">
                               {branch.name}
                             </Link>
-                            <p className="text-xs text-cric-muted">
+                            <p className="text-sm text-cric-muted">
                               {branch.branchName}{branch.address?.city ? `, ${branch.address.city}` : ''}
                             </p>
                           </div>
                         </div>
-                        <div className="flex items-center gap-4 text-xs text-cric-muted">
+                        <div className="flex items-center gap-4 text-sm text-cric-muted">
                           <span>{branch.players?.length || 0} players</span>
                           <div className="flex gap-2">
                             <Link
@@ -308,7 +309,7 @@ const Teams = () => {
                             </Link>
                             <button
                               onClick={() => handleDelete(branch._id)}
-                              className="text-red-600 hover:text-red-800 font-bold"
+                              className="text-destructive hover:text-destructive font-bold"
                             >
                               Delete
                             </button>
@@ -328,7 +329,7 @@ const Teams = () => {
       {!loading && viewMode === 'grid' && (
         Object.keys(groupedTeams).length === 0 ? (
           <div className="text-center py-20">
-            <p className="text-6xl mb-4">🏏</p>
+            <p className="text-6xl mb-4"><Icon name="bat" /></p>
             <p className="text-xl font-black text-cric-muted">No teams found</p>
             <p className="text-cric-muted text-sm mt-2">Create your first team to get started.</p>
           </div>
@@ -337,7 +338,7 @@ const Teams = () => {
             <div key={category} className="mb-8">
               <div className="flex items-center justify-between mb-4">
                 <h2 className="text-2xl font-bold text-cric-text">
-                  {getCategoryIcon(category)} {category}s ({catTeams.length})
+                  <Icon name={getCategoryIcon(category)} /> {category}s ({catTeams.length})
                 </h2>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -350,7 +351,7 @@ const Teams = () => {
                     >
                       <div
                         className="h-24 flex items-center justify-center relative"
-                        style={{ background: `linear-gradient(135deg, ${team.teamColorPrimary || '#FF6B35'}, ${team.teamColorSecondary || '#e55a2b'})` }}
+                        style={{ background: `linear-gradient(135deg, ${team.teamColorPrimary || 'var(--night)'}, ${team.teamColorSecondary || team.teamColorPrimary || 'var(--night)'})` }}
                       >
                         {team.logo ? (
                           <img src={team.logo} alt={team.name} className="h-16 w-16 object-contain rounded-full bg-white/20 p-1" />
@@ -358,42 +359,42 @@ const Teams = () => {
                           <span className="text-3xl font-black text-white/80">{team.shortName || team.name.substring(0, 3).toUpperCase()}</span>
                         )}
                         {team.branchName && (
-                          <span className="absolute top-2 right-2 bg-white/20 text-white text-[10px] font-bold px-2 py-1 rounded-full">
+                          <span className="absolute top-2 right-2 bg-white/20 text-white text-sm font-bold px-2 py-1 rounded-full">
                             {team.branchName}
                           </span>
                         )}
                       </div>
                       <div className="p-4">
                         <div className="flex items-center gap-2 mb-1">
-                          <span className="text-sm">{getCategoryIcon(team.category)}</span>
+                          <span className="text-sm"><Icon name={getCategoryIcon(team.category)} /></span>
                           <h3 className="text-lg font-bold text-cric-text">{team.name}</h3>
                         </div>
-                        <p className="text-xs text-cric-muted mb-3">
+                        <p className="text-sm text-cric-muted mb-3">
                           <span className="mr-2 rounded-full border border-cric-border bg-cric-bg px-2 py-0.5 font-black">
                             {teamRoleLabel(team.teamRole)}
                           </span>
                           {team.organization}{team.organization && team.address?.city ? ` • ` : ''}{team.address?.city || ''}
                         </p>
-                        <div className="flex items-center gap-4 text-xs text-cric-muted mb-3">
-                          <span>👥 {team.players?.length || 0} players</span>
-                          {org && <span>🏢 {org.organization?.shortName || org.organization?.name}</span>}
+                        <div className="flex items-center gap-4 text-sm text-cric-muted mb-3">
+                          <span><Icon name="users" /> {team.players?.length || 0} players</span>
+                          {org && <span><Icon name="building" /> {org.organization?.shortName || org.organization?.name}</span>}
                         </div>
                         <div className="flex gap-2">
                           <button
                             onClick={() => navigate(`/admin/teams/${team._id}`)}
-                            className="flex-1 bg-cric-accent hover:bg-[#e55a2b] text-white font-black text-[10px] uppercase tracking-widest rounded-xl py-2 transition-all"
+                            className="flex-1 bg-cric-accent hover:bg-primary/90 text-cric-on-accent font-black text-sm capitalize rounded-xl py-2 transition-all"
                           >
                             View
                           </button>
                           <Link
                             to={`/admin/teams/${team._id}/edit`}
-                            className="flex-1 bg-cric-accent hover:bg-[#e55a2b] text-white font-black text-[10px] uppercase tracking-widest rounded-xl py-2 text-center block transition-all"
+                            className="flex-1 bg-cric-accent hover:bg-primary/90 text-cric-on-accent font-black text-sm capitalize rounded-xl py-2 text-center block transition-all"
                           >
                             Edit
                           </Link>
                           <button
                             onClick={() => handleDelete(team._id)}
-                            className="flex-1 bg-red-600 hover:bg-red-700 text-white font-black text-[10px] uppercase tracking-widest rounded-xl py-2 transition-all"
+                            className="flex-1 bg-destructive hover:bg-destructive/90 text-destructive-foreground font-black text-sm capitalize rounded-xl py-2 transition-all"
                           >
                             Delete
                           </button>

@@ -55,11 +55,11 @@ export default function LiveStats({ matchId }) {
   }, [matchId]);
 
   if (loading) {
-    return <div className="rounded-xl bg-white p-6 text-center text-sm font-semibold text-slate-500 ring-1 ring-slate-200">Loading stats...</div>;
+    return <div className="rounded-xl bg-white p-6 text-center text-sm font-semibold text-muted-foreground ring-1 ring-border">Loading stats...</div>;
   }
 
   if (!stats) {
-    return <div className="rounded-xl bg-white p-6 text-center text-sm font-semibold text-slate-500 ring-1 ring-slate-200">No stats available.</div>;
+    return <div className="rounded-xl bg-white p-6 text-center text-sm font-semibold text-muted-foreground ring-1 ring-border">No stats available.</div>;
   }
 
   return (
@@ -73,7 +73,7 @@ export default function LiveStats({ matchId }) {
       <StatsTable
         title="Top Bowlers"
         empty="No bowling stats"
-        columns={["Bowler", "O", "M", "DOT", "R", "W", "Econ"]}
+        columns={["Bowler", "O", "M", "Dots", "R", "W", "Econ"]}
         rows={(stats.topBowlers || []).map((row) => [row.name, row.overs, row.maidens, row.dotBalls, row.runs, row.wickets, row.econ])}
       />
     </div>
@@ -82,31 +82,31 @@ export default function LiveStats({ matchId }) {
 
 function StatsTable({ title, columns, rows, empty }) {
   return (
-    <div className="overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-slate-200">
-      <div className="border-b border-slate-200 bg-slate-50 px-4 py-3">
-        <h3 className="text-sm font-black uppercase tracking-widest text-slate-700">{title}</h3>
+    <div className="overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-border">
+      <div className="border-b border-border bg-muted px-4 py-3">
+        <h3 className="text-sm font-black capitalize text-muted-foreground">{title}</h3>
       </div>
       <div className="overflow-x-auto">
         <table className="w-full min-w-[620px] text-left text-sm">
-          <thead className="bg-slate-50 text-[11px] uppercase tracking-widest text-slate-500">
+          <thead className="bg-muted text-sm capitalize text-muted-foreground">
             <tr>
               {columns.map((column, index) => (
                 <th key={column} className={`px-4 py-3 ${index > 0 ? "text-right" : ""}`}>{column}</th>
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-100">
+          <tbody className="divide-y divide-border">
             {rows.length ? rows.map((row, index) => (
               <tr key={`${row[0]}-${index}`}>
                 {row.map((cell, cellIndex) => (
-                  <td key={cellIndex} className={`px-4 py-3 ${cellIndex === 0 ? "font-black text-slate-900" : "text-right tabular-nums text-slate-700"}`}>
+                  <td key={cellIndex} className={`px-4 py-3 ${cellIndex === 0 ? "font-black text-foreground" : "text-right tabular-nums text-muted-foreground"}`}>
                     {cell}
                   </td>
                 ))}
               </tr>
             )) : (
               <tr>
-                <td colSpan={columns.length} className="px-4 py-8 text-center text-sm font-semibold text-slate-500">{empty}</td>
+                <td colSpan={columns.length} className="px-4 py-8 text-center text-sm font-semibold text-muted-foreground">{empty}</td>
               </tr>
             )}
           </tbody>

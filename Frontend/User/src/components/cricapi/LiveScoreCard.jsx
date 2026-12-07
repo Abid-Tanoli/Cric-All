@@ -5,14 +5,14 @@ export default function LiveScoreCard({ match }) {
   return (
     <Link
       to={`/cricket/match/${match.id}`}
-      className="block rounded-2xl border-2 border-red-500 bg-cric-card p-5 shadow-sm transition hover:shadow-xl"
+      className="block rounded-2xl border-2 border-destructive bg-cric-card p-5 shadow-sm transition hover:shadow-xl"
     >
       <div className="mb-4 flex items-start justify-between gap-3">
         <div>
-          <p className="text-[10px] font-black uppercase tracking-widest text-cric-muted">{match.matchType || "Match"}</p>
+          <p className="text-sm font-black capitalize text-cric-muted">{match.matchType || "Match"}</p>
           <h3 className="mt-1 text-base font-black text-cric-accent">{match.name}</h3>
         </div>
-        <span className="inline-flex items-center gap-1 rounded-full bg-red-600 px-3 py-1 text-[9px] font-black uppercase tracking-widest text-white">
+        <span className="inline-flex items-center gap-1 rounded-full bg-destructive px-3 py-1 text-sm font-black capitalize text-destructive-foreground">
           <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-white" />
           Live
         </span>
@@ -23,10 +23,10 @@ export default function LiveScoreCard({ match }) {
           <div key={`${score.team}-${index}`} className="flex items-center justify-between rounded-xl bg-cric-bg px-3 py-2">
             <div>
               <p className="text-sm font-black text-cric-text">{score.team || `Innings ${index + 1}`}</p>
-              {score.inning && <p className="text-[10px] font-bold text-cric-muted">{score.inning}</p>}
+              {score.inning && <p className="text-sm font-bold text-cric-muted">{score.inning}</p>}
             </div>
             <p className="text-lg font-black tabular-nums text-cric-text">
-              {score.runs}/{score.wickets} <span className="text-xs text-cric-muted">({score.overs})</span>
+              {score.runs}/{score.wickets} <span className="text-sm text-cric-muted">({score.overs})</span>
             </p>
           </div>
         )) : (
@@ -34,7 +34,7 @@ export default function LiveScoreCard({ match }) {
         )}
       </div>
 
-      <p className="mt-4 text-xs font-semibold text-cric-muted">{match.venue || "Venue TBA"}</p>
+      <p className="mt-4 text-sm font-semibold text-cric-muted">{match.venue || "Venue TBA"}</p>
     </Link>
   );
 }

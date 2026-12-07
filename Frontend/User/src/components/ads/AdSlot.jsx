@@ -92,7 +92,7 @@ function EnabledAdSlot({ slot, className }) {
       aria-label="Advertisement"
     >
       <div className="w-full max-w-[728px]">
-        <p className="mb-1 text-center text-[9px] font-bold uppercase tracking-[0.2em] text-cric-muted">
+        <p className="mb-1 text-center text-sm font-bold capitalize text-cric-muted">
           Advertisement
         </p>
         <ins

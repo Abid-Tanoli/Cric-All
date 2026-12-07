@@ -1,9 +1,9 @@
 import { useState, useEffect } from "react";
 
 const SOCKET_STATUS = {
-  connected: { bg: "bg-emerald-500", text: "Connected", show: false },
-  connecting: { bg: "bg-amber-500", text: "Reconnecting...", show: true },
-  disconnected: { bg: "bg-red-500", text: "Disconnected", show: true },
+  connected: { bg: "bg-success", text: "Connected", show: false },
+  connecting: { bg: "bg-primary", text: "Reconnecting...", show: true },
+  disconnected: { bg: "bg-destructive", text: "Disconnected", show: true },
 };
 
 export default function SocketStatusIndicator({ getSocket }) {
@@ -60,7 +60,7 @@ export default function SocketStatusIndicator({ getSocket }) {
   if (!s.show) return null;
 
   return (
-    <div className={`fixed top-0 left-0 right-0 z-[9999] ${s.bg} text-white text-center text-[11px] font-bold py-2 px-4 shadow-lg animate-slideDown`}>
+    <div className={`fixed top-0 left-0 right-0 z-[9999] ${s.bg} text-white text-center text-sm font-bold py-2 px-4 shadow-lg animate-slideDown`}>
       <div className="flex items-center justify-center gap-2">
         <span className={`w-2 h-2 rounded-full ${status === "connecting" ? "bg-white animate-pulse" : "bg-white/80"}`} />
         {s.text}

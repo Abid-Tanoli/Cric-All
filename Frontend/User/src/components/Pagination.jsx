@@ -35,7 +35,7 @@ const PaginationComponent = ({ currentPage, totalPages, onPageChange }) => {
           onClick={() => onPageChange(page)}
           className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
             page === currentPage
-              ? "bg-cric-accent text-white"
+              ? "bg-cric-accent text-cric-on-accent"
               : "border border-cric-border hover:bg-cric-bg"
           }`}
         >

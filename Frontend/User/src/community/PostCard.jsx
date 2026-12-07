@@ -9,6 +9,7 @@ import {
   toAbsoluteMediaUrl,
   videoEmbed,
 } from "./communityConfig";
+import { Icon } from "@shared/ui/icons";
 
 /**
  * One post in a feed (community feed, team/player Posts tab).
@@ -41,7 +42,7 @@ export default function PostCard({ post, compact = false, onLike, likePending, c
           <p className="text-sm font-black text-cric-text truncate" data-testid="post-author">
             {hiddenAuthor ? "Community member" : authorName || "Community member"}
           </p>
-          <p className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[10px] font-bold uppercase tracking-widest text-cric-muted">
+          <p className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-bold capitalize text-cric-muted">
             <span>{kind}</span>
             {teamId ? (
               <>
@@ -68,7 +69,7 @@ export default function PostCard({ post, compact = false, onLike, likePending, c
           </p>
         </div>
         {post.status && post.status !== "published" ? (
-          <span className="shrink-0 rounded-full border border-amber-300 bg-amber-50 px-2.5 py-1 text-[10px] font-black uppercase tracking-widest text-amber-700">
+          <span className="shrink-0 rounded-full border border-warning/40 bg-warning-soft px-2.5 py-1 text-sm font-black capitalize text-warning">
             {post.status}
           </span>
         ) : null}
@@ -118,16 +119,16 @@ export default function PostCard({ post, compact = false, onLike, likePending, c
           href={post.videoUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-3 inline-flex items-center gap-2 rounded-xl border border-cric-border bg-cric-bg px-4 py-3 text-xs font-black uppercase tracking-widest text-cric-accent"
+          className="mt-3 inline-flex items-center gap-2 rounded-xl border border-cric-border bg-cric-bg px-4 py-3 text-sm font-black capitalize text-cric-accent"
         >
-          Watch on Instagram ↗
+          Watch on Instagram <Icon name="external" />
         </a>
       ) : post.videoUrl ? (
         <a
           href={post.videoUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-3 inline-block break-all text-xs font-bold text-cric-accent underline"
+          className="mt-3 inline-block break-all text-sm font-bold text-cric-accent underline"
         >
           {post.videoUrl}
         </a>
@@ -139,17 +140,17 @@ export default function PostCard({ post, compact = false, onLike, likePending, c
           onClick={() => onLike?.(post)}
           disabled={likePending || !onLike}
           aria-pressed={Boolean(post.likedByMe)}
-          className={`min-h-[40px] rounded-lg px-3 text-xs font-black uppercase tracking-widest transition ${
+          className={`min-h-[40px] rounded-lg px-3 text-sm font-black capitalize transition ${
             post.likedByMe
-              ? "bg-cric-accent text-white"
+              ? "bg-cric-accent text-cric-on-accent"
               : "text-cric-muted hover:text-cric-accent disabled:opacity-60"
           }`}
         >
-          ♥ {post.likeCount ?? 0}
+          <Icon name="heart" /> {post.likeCount ?? 0}
         </button>
         <Link
           to={`/community/post/${post._id}`}
-          className="min-h-[40px] flex items-center px-1 text-xs font-black uppercase tracking-widest text-cric-muted hover:text-cric-accent"
+          className="min-h-[40px] flex items-center px-1 text-sm font-black capitalize text-cric-muted hover:text-cric-accent"
         >
           Comments {post.commentCount ?? 0}
         </Link>

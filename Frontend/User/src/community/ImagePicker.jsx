@@ -112,7 +112,7 @@ export default function ImagePicker({ value = [], onChange, max = MAX_IMAGES, di
               onClick={() => removeAt(index)}
               disabled={disabled}
               aria-label="Remove image"
-              className="absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full bg-red-600 text-xs font-black text-white shadow disabled:opacity-60"
+              className="absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full bg-destructive text-sm font-black text-destructive-foreground shadow disabled:opacity-60"
             >
               ×
             </button>
@@ -121,7 +121,7 @@ export default function ImagePicker({ value = [], onChange, max = MAX_IMAGES, di
 
         {canAdd ? (
           <label
-            className={`flex h-20 w-20 cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-cric-border bg-cric-bg text-center text-[10px] font-black uppercase tracking-widest text-cric-muted ${
+            className={`flex h-20 w-20 cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-cric-border bg-cric-bg text-center text-sm font-black capitalize text-cric-muted ${
               disabled || uploading ? "opacity-60" : "hover:border-cric-accent"
             }`}
           >
@@ -142,11 +142,11 @@ export default function ImagePicker({ value = [], onChange, max = MAX_IMAGES, di
         ) : null}
       </div>
 
-      <p className="mt-2 text-[10px] font-semibold text-cric-muted">
+      <p className="mt-2 text-sm font-semibold text-cric-muted">
         {value.length}/{max} images · JPG, PNG or WebP · up to 5 MB each
       </p>
       {error ? (
-        <p role="alert" className="mt-1 text-xs font-bold text-red-600">
+        <p role="alert" className="mt-1 text-sm font-bold text-destructive">
           {error}
         </p>
       ) : null}

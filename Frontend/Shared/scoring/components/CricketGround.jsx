@@ -52,28 +52,16 @@ const FIELD_POSITIONS = [
     { id: "deep_forward_square", name: "Deep forward", x: 350, y: 304, type: "out" },
 ];
 
-const FIELD_LABEL_OFFSETS = {
-    wicket_keeper: { dx: 0, dy: -13 },
-    slip_1: { dx: -2, dy: -12 },
-    slip_2: { dx: -8, dy: -12 },
-    slip_3: { dx: -16, dy: -12 },
-    leg_slip: { dx: 16, dy: -10 },
-    short_leg: { dx: 22, dy: -2 },
-    silly_point: { dx: -24, dy: -2 },
-    silly_mid_off: { dx: -28, dy: 7 },
-    silly_mid_on: { dx: 30, dy: 7 },
-    mid_off: { dx: -18, dy: 16 },
-    mid_on: { dx: 18, dy: 16 },
-    straight_bottom_off: { dx: -10, dy: 15 },
-    straight_bottom_on: { dx: 12, dy: 15 },
-};
 
+// Zone colours follow the ball chips: over the boundary is a six (Tape Yellow),
+// the outfield a four (Boundary Blue). `text` is the readable label colour on
+// each (the token pairs are tested at 4.5:1).
 function getZoneStyle(zone) {
     switch (zone) {
-        case "over_boundary": return { color: "#a855f7", label: "Over Boundary", bg: "rgba(168,85,247,0.15)" };
-        case "outfield": return { color: "#3b82f6", label: "Outfield", bg: "rgba(59,130,246,0.12)" };
-        case "inner_ring": return { color: "#22c55e", label: "Inner Ring", bg: "rgba(34,197,94,0.08)" };
-        default: return { color: "#ff6b35", label: "Infield", bg: "rgba(255,107,53,0.08)" };
+        case "over_boundary": return { color: "var(--ball-six)", text: "var(--ball-six-foreground)", label: "Over boundary" };
+        case "outfield": return { color: "var(--ball-four)", text: "var(--ball-four-foreground)", label: "Outfield" };
+        case "inner_ring": return { color: "var(--success)", text: "var(--success-foreground)", label: "Inner ring" };
+        default: return { color: "var(--night)", text: "var(--night-foreground)", label: "Infield" };
     }
 }
 
@@ -172,16 +160,16 @@ export default function CricketGround({ onShotSelect, activeZone }) {
 
     return (
         <div className="flex flex-col items-center gap-2">
-            <div className="flex flex-wrap gap-3 justify-center text-[9px] font-black uppercase tracking-widest">
+            <div className="flex flex-wrap gap-3 justify-center text-sm font-semibold">
                 {[
-                    { color: "bg-purple-500", label: "Over Boundary" },
-                    { color: "bg-blue-500", label: "Outfield" },
-                    { color: "bg-green-500", label: "Inner Ring" },
-                    { color: "bg-[#ff6b35]", label: "Infield" },
+                    { color: "bg-ball-six", label: "Over boundary" },
+                    { color: "bg-ball-four", label: "Outfield" },
+                    { color: "bg-success", label: "Inner ring" },
+                    { color: "bg-night", label: "Infield" },
                 ].map(item => (
-                    <span key={item.label} className="flex items-center gap-1">
-                        <span className={`w-2 h-2 rounded-full ${item.color}`} />
-                        <span className="text-slate-500">{item.label}</span>
+                    <span key={item.label} className="flex items-center gap-1.5">
+                        <span className={`w-3 h-3 rounded-full ring-1 ring-border ${item.color}`} />
+                        <span className="text-muted-foreground">{item.label}</span>
                     </span>
                 ))}
             </div>
@@ -233,44 +221,39 @@ export default function CricketGround({ onShotSelect, activeZone }) {
                         );
                     })}
 
-                    <text x="52" y="384" fontSize="13" fill="#111827" fontFamily="serif">Off side</text>
-                    <text x="308" y="384" fontSize="13" fill="#111827" fontFamily="serif">On (Leg) side</text>
+                    {/* Outside the circle, on the card: theme text colour. */}
+                    <text x="6" y="396" fontSize="18" fontWeight="600" fill="var(--muted-foreground)">Off side</text>
+                    <text x="394" y="396" fontSize="18" fontWeight="600" fill="var(--muted-foreground)" textAnchor="end">Leg side</text>
 
                     <rect x={CX - 8} y={STRIKER_Y - 18} width="16" height="82" fill="#c9a46a" rx="2" />
                     <line x1={CX - 16} y1={STRIKER_Y - 4} x2={CX + 16} y2={STRIKER_Y - 4} stroke="white" strokeWidth="1.3" />
                     <line x1={CX - 16} y1={NON_STRIKER_Y + 20} x2={CX + 16} y2={NON_STRIKER_Y + 20} stroke="white" strokeWidth="1.3" />
 
-                    <circle cx={CX} cy={STRIKER_Y} r="5" fill="#ff6b35" />
-                    <text x={CX + 10} y={STRIKER_Y + 4} fontSize="9" fontWeight="900" fill="#0f172a">S</text>
-                    <circle cx={CX} cy={NON_STRIKER_Y} r="4" fill="#2563eb" />
-                    <text x={CX - 26} y={NON_STRIKER_Y + 4} fontSize="9" fontWeight="900" fill="#0f172a">NS</text>
-                    <circle cx={CX} cy={BOWLER_Y} r="4" fill="#ef4444" />
-                    <text x={CX - 25} y={BOWLER_Y + 4} fontSize="9" fontWeight="900" fill="#0f172a">Bowler</text>
+                    {/* White labels with a Night Ink outline read on grass and pitch alike. */}
+                    <circle cx={CX} cy={STRIKER_Y} r="5" fill="#ffc20e" stroke="#14213d" strokeWidth="1.2" />
+                    <text x={CX + 12} y={STRIKER_Y + 5} fontSize="16" fontWeight="700" fill="#ffffff" stroke="#14213d" strokeWidth="3" paintOrder="stroke">Striker</text>
+                    <circle cx={CX} cy={NON_STRIKER_Y} r="4" fill="#1f4fd1" stroke="#ffffff" strokeWidth="1" />
+                    <circle cx={CX} cy={BOWLER_Y} r="4" fill="#c8102e" stroke="#ffffff" strokeWidth="1" />
+                    <text x={CX - 12} y={BOWLER_Y + 5} fontSize="16" fontWeight="700" fill="#ffffff" stroke="#14213d" strokeWidth="3" paintOrder="stroke" textAnchor="end">Bowler</text>
 
                     {FIELD_POSITIONS.map(pos => (
                         <g key={pos.id}>
                             <circle cx={pos.x} cy={pos.y} r="8" fill="transparent" onClick={(event) => { event.stopPropagation(); handleClick(event); }} />
                             <circle cx={pos.x} cy={pos.y} r={pos.type === "out" ? 4.6 : pos.type === "close" ? 3.5 : 4.2}
-                                fill={pos.type === "keeper" ? "#ef4444" : pos.type === "out" ? "#ef4444" : "#f59e0b"}
-                                stroke="rgba(255,255,255,0.7)" strokeWidth="0.7" />
-                            <text
-                                x={pos.x + (FIELD_LABEL_OFFSETS[pos.id]?.dx || 0)}
-                                y={pos.y + (FIELD_LABEL_OFFSETS[pos.id]?.dy ?? -7)}
-                                textAnchor="middle"
-                                fontSize={pos.type === "close" ? "6.5" : "7.5"}
-                                fontWeight="700"
-                                fill="#0f172a" pointerEvents="none">
-                                {pos.name}
-                            </text>
+                                fill={pos.type === "keeper" || pos.type === "out" ? "#c8102e" : "#ffffff"}
+                                stroke="#14213d" strokeWidth="0.8">
+                                {/* Position names were 6-8px; the hover label and the shot card name them instead. */}
+                                <title>{pos.name}</title>
+                            </circle>
                         </g>
                     ))}
 
                     {activeZone && (
                         <>
                             <line x1={CX} y1={STRIKER_Y} x2={activeZone.x} y2={activeZone.y}
-                                stroke={activeStyle?.color || "#ff6b35"} strokeWidth="1.5" strokeDasharray="4 3" opacity="0.7" />
+                                stroke="#ffffff" strokeWidth="2" strokeDasharray="4 3" opacity="0.7" />
                             <circle cx={activeZone.x} cy={activeZone.y} r="7"
-                                fill={activeStyle?.color || "#ff6b35"} stroke="white" strokeWidth="1.6" />
+                                fill={activeStyle?.color || "var(--night)"} stroke="white" strokeWidth="2" />
                         </>
                     )}
 
@@ -285,30 +268,32 @@ export default function CricketGround({ onShotSelect, activeZone }) {
 
                 {hoverInfo && (
                     <div className="absolute bottom-1 left-1/2 -translate-x-1/2 pointer-events-none z-10">
-                        <div className="text-[9px] font-black px-3 py-1 rounded-full uppercase tracking-widest shadow-lg whitespace-nowrap"
-                            style={{ background: getZoneStyle(hoverInfo.zone).color, color: "white" }}>
+                        <div className="text-sm font-bold px-3 py-1 rounded-full shadow-lg whitespace-nowrap"
+                            style={{ background: getZoneStyle(hoverInfo.zone).color, color: getZoneStyle(hoverInfo.zone).text }}>
                             {getZoneStyle(hoverInfo.zone).label}
+                            {hoverInfo.nearestPos?.name ? ` · ${hoverInfo.nearestPos.name}` : ""}
                         </div>
                     </div>
                 )}
             </div>
 
             {activeZone ? (
-                <div className="w-full bg-black/30 rounded-2xl p-3 border border-white/5 space-y-1">
+                <div className="w-full bg-muted rounded-2xl p-3 border border-border space-y-1">
                     <div className="flex items-center justify-between">
-                        <span className="text-[9px] font-black uppercase tracking-widest text-slate-500">Shot</span>
-                        <span className="text-[10px] font-black" style={{ color: activeStyle?.color }}>
+                        <span className="text-sm font-bold text-muted-foreground">Shot</span>
+                        <span className="flex items-center gap-1.5 text-sm font-bold text-foreground">
+                            <span className="h-3 w-3 rounded-full ring-1 ring-border" style={{ background: activeStyle?.color }} />
                             {getZoneStyle(activeZone.zone).label}
                         </span>
                     </div>
-                    <div className="text-xs font-bold text-white">{activeZone.shotName}</div>
-                    <div className="text-[9px] text-slate-400">
+                    <div className="text-base font-bold text-foreground">{activeZone.shotName}</div>
+                    <div className="text-sm text-muted-foreground">
                         {activeZone.side}
                         {activeZone.nearestPosition && ` | near ${activeZone.nearestPosition}`}
                     </div>
                 </div>
             ) : (
-                <div className="text-[9px] text-slate-600 uppercase tracking-widest font-black">
+                <div className="text-sm text-muted-foreground font-semibold">
                     Click anywhere on the ground
                 </div>
             )}

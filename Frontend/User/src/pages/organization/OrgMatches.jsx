@@ -416,7 +416,7 @@ export function MatchSetup({ orgId, match, onClose, onSaved }) {
   if (loading) {
     return (
       <div className="mt-3 rounded-xl border border-cric-border bg-cric-bg p-4">
-        <p className="text-xs font-semibold text-cric-muted">Loading match setup…</p>
+        <p className="text-sm font-semibold text-cric-muted">Loading match setup…</p>
       </div>
     );
   }
@@ -475,12 +475,12 @@ export function MatchSetup({ orgId, match, onClose, onSaved }) {
               <div className="flex items-start justify-between gap-2">
                 <div>
                   <p className={eyebrow}>Playing XI</p>
-                  <p className="mt-1 text-sm font-black uppercase tracking-wide">{teamName(team)}</p>
+                  <p className="mt-1 text-sm font-black capitalize">{teamName(team)}</p>
                 </div>
                 <span
-                  className={`rounded-full px-3 py-1 text-[10px] font-black uppercase tracking-widest ${
+                  className={`rounded-full px-3 py-1 text-sm font-black capitalize ${
                     current.xi.length === 11
-                      ? "bg-green-100 text-green-700"
+                      ? "bg-success/5 text-success"
                       : "bg-cric-bg text-cric-muted"
                   }`}
                 >
@@ -488,7 +488,7 @@ export function MatchSetup({ orgId, match, onClose, onSaved }) {
                 </span>
               </div>
 
-              <p className="mt-2 text-[10px] font-bold uppercase tracking-widest text-cric-muted">
+              <p className="mt-2 text-sm font-bold capitalize text-cric-muted">
                 {sourceFor(teamId) === "tournament"
                   ? "From the tournament squad"
                   : sourceFor(teamId) === "event"
@@ -508,13 +508,13 @@ export function MatchSetup({ orgId, match, onClose, onSaved }) {
               />
 
               {squad.length === 0 ? (
-                <p className="mt-3 text-xs font-semibold text-cric-muted">
+                <p className="mt-3 text-sm font-semibold text-cric-muted">
                   This team has no players yet. Add one below or under Teams.
                 </p>
               ) : (
                 <div className="mt-3 max-h-64 space-y-2 overflow-y-auto pr-1">
                   {visible.length === 0 ? (
-                    <p className="text-xs font-semibold text-cric-muted">No player matches that search.</p>
+                    <p className="text-sm font-semibold text-cric-muted">No player matches that search.</p>
                   ) : null}
                   {visible.map((player) => {
                     const playerId = idOf(player);
@@ -527,15 +527,15 @@ export function MatchSetup({ orgId, match, onClose, onSaved }) {
                         aria-pressed={on}
                         className={`flex w-full items-center justify-between gap-3 rounded-lg border px-3 py-2 text-left transition ${
                           on
-                            ? "border-cric-accent bg-cric-accent text-white"
+                            ? "border-cric-accent bg-cric-accent text-cric-on-accent"
                             : "border-cric-border bg-cric-bg text-cric-text hover:border-cric-accent/60"
                         }`}
                       >
-                        <span className="truncate text-xs font-black uppercase tracking-wide">
+                        <span className="truncate text-sm font-black capitalize">
                           {playerName(player)}
                         </span>
                         <span
-                          className={`shrink-0 text-[10px] font-bold uppercase tracking-widest ${
+                          className={`shrink-0 text-sm font-bold capitalize ${
                             on ? "text-white/80" : "text-cric-muted"
                           }`}
                         >
@@ -786,7 +786,7 @@ export function ScorerAssignmentPanel({ orgId, match, onClose, onSaved }) {
       >
         <div className="flex items-start justify-between gap-3 border-b border-ui-divider px-4 py-3">
           <div>
-            <DialogTitle className="text-base uppercase tracking-wide">Scorer</DialogTitle>
+            <DialogTitle className="text-base">Scorer</DialogTitle>
             <p className="mt-1 text-sm text-ui-muted">
               Who may score this fixture?
             </p>
@@ -834,7 +834,7 @@ export function ScorerAssignmentPanel({ orgId, match, onClose, onSaved }) {
                           />
                           <span className="min-w-0">
                             <span className="block truncate font-bold">{row.user.name}</span>
-                            <span className="block text-xs font-semibold uppercase tracking-wide text-ui-muted">
+                            <span className="block text-sm font-semibold capitalize text-ui-muted">
                               {roleLabels(row.roles || [])}
                             </span>
                           </span>
@@ -1032,7 +1032,7 @@ export function MatchForm({ orgId, teams, events = [], initial, seriesId, defaul
           </Field>
         </div>
       )}
-      <label className="flex items-center gap-2 text-xs font-semibold text-slate-700">
+      <label className="flex items-center gap-2 text-sm font-semibold text-muted-foreground">
         <input
           type="checkbox"
           checked={form.useAiCommentary === true}
@@ -1147,14 +1147,14 @@ export default function OrgMatches({ orgId, events = [], canManage = true, canSc
           <div>
             <p className={eyebrow}>Fixtures</p>
             <h2 className={sectionTitle}>Matches</h2>
-            <p className="mt-1 text-xs font-semibold text-cric-muted">
+            <p className="mt-1 text-sm font-semibold text-cric-muted">
               {canManage
                 ? "Schedule a match against another club or a team not on CricAll, then pick the Playing XI and score it."
                 : "View your organization's fixtures and open a match to score it."}
             </p>
           </div>
           {canManage && ownTeamsOf(teams).length < 1 ? (
-            <p className="max-w-xs text-xs font-semibold text-cric-muted">
+            <p className="max-w-xs text-sm font-semibold text-cric-muted">
               Create your team under Teams first.
             </p>
           ) : canManage ? (
@@ -1165,7 +1165,7 @@ export default function OrgMatches({ orgId, events = [], canManage = true, canSc
         </div>
 
         {creating && !teamsLoaded ? (
-          <p className="mt-4 text-xs font-semibold text-cric-muted">Loading your teams…</p>
+          <p className="mt-4 text-sm font-semibold text-cric-muted">Loading your teams…</p>
         ) : null}
         {creating && teamsLoaded && ownTeamsOf(teams).length > 0 ? (
           <div className="mt-4">
@@ -1205,7 +1205,7 @@ export default function OrgMatches({ orgId, events = [], canManage = true, canSc
       ) : matches.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-cric-border bg-cric-card p-10 text-center">
           <p className="text-sm font-black">No fixtures yet</p>
-          <p className="mt-2 text-xs font-semibold text-cric-muted">
+          <p className="mt-2 text-sm font-semibold text-cric-muted">
             {!canManage ? (
               "No fixtures have been added to this organization yet."
             ) : ownTeamsOf(teams).length < 1 ? (
@@ -1229,16 +1229,16 @@ export default function OrgMatches({ orgId, events = [], canManage = true, canSc
               <div key={match._id} className={cardSubtle}>
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-black uppercase tracking-wide">
+                    <p className="truncate text-sm font-black capitalize">
                       {teamName(first)} v {teamName(second)}
                     </p>
-                    <p className="mt-1 text-xs font-semibold text-cric-muted">
+                    <p className="mt-1 text-sm font-semibold text-cric-muted">
                       {formatLabel(match)}
                       {match.venue ? ` · ${match.venue}` : ""}
                       {match.startAt ? ` · ${formatDate(match.startAt)}` : " · Date not set"}
                       {match.event ? ` · ${match.event.name}` : ""}
                     </p>
-                    <p className="mt-1 text-[10px] font-black uppercase tracking-widest text-cric-muted">
+                    <p className="mt-1 text-sm font-black capitalize text-cric-muted">
                       {match.status.replace(/_/g, " ")}
                       {match.hasScore ? " · has a recorded score" : ""}
                     </p>

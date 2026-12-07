@@ -18,7 +18,7 @@ function SponsorLogo({ sponsor, prominent }) {
           className="h-full w-full object-contain"
         />
       </span>
-      <span className={prominent ? "text-xs font-black uppercase tracking-wide" : "text-[10px] font-bold"}>
+      <span className={prominent ? "text-sm font-black capitalize" : "text-sm font-bold"}>
         {sponsor.name}
       </span>
     </>
@@ -58,10 +58,10 @@ export default function SponsorStrip({ sponsors = [], compact = false }) {
       aria-label="Sponsored by"
       className={`${compact ? "mt-3" : "mt-4"} flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-white/10 pt-3 first:mt-0 first:border-t-0 first:pt-0`}
     >
-      <span className="text-[10px] font-black uppercase tracking-[0.18em] text-cric-muted">Sponsored by</span>
+      <span className="text-sm font-black text-cric-muted">Sponsored by</span>
       {title ? (
         <div className="flex items-center gap-2">
-          <span className="rounded bg-cric-accent px-2 py-0.5 text-[9px] font-black uppercase tracking-widest text-white">
+          <span className="rounded bg-cric-accent px-2 py-0.5 text-sm font-black capitalize text-cric-on-accent">
             Title
           </span>
           <SponsorLogo sponsor={title} prominent />

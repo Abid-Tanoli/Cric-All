@@ -2,8 +2,8 @@ export default function ConfirmModal({ open, title, message, confirmLabel, cance
   if (!open) return null;
 
   const btnClass = variant === 'danger'
-    ? 'bg-red-600 hover:bg-red-700 text-white'
-    : 'bg-cric-accent hover:bg-orange-600 text-white';
+    ? 'bg-destructive hover:bg-destructive/90 text-destructive-foreground'
+    : 'bg-cric-accent hover:bg-primary/90 text-cric-on-accent';
 
   return (
     <div className="fixed inset-0 z-[9998] flex items-center justify-center bg-black/60 backdrop-blur-sm animate-fadeIn">
@@ -15,13 +15,13 @@ export default function ConfirmModal({ open, title, message, confirmLabel, cance
         <div className="flex gap-3 px-6 pb-6">
           <button
             onClick={onCancel}
-            className="flex-1 py-3 rounded-xl font-black text-xs uppercase tracking-widest bg-black/5 dark:bg-white/5 text-cric-muted hover:bg-black/10 dark:hover:bg-white/10 transition-all"
+            className="flex-1 py-3 rounded-xl font-black text-sm capitalize bg-black/5 dark:bg-white/5 text-cric-muted hover:bg-black/10 dark:hover:bg-white/10 transition-all"
           >
             {cancelLabel || 'Cancel'}
           </button>
           <button
             onClick={onConfirm}
-            className={`flex-1 py-3 rounded-xl font-black text-xs uppercase tracking-widest transition-all ${btnClass}`}
+            className={`flex-1 py-3 rounded-xl font-black text-sm capitalize transition-all ${btnClass}`}
           >
             {confirmLabel || 'Confirm'}
           </button>

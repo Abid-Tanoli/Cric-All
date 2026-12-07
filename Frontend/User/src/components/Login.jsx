@@ -45,20 +45,20 @@ export default function Login({ onSuccess, onCancel, embedded = false }) {
         <div className="flex items-center justify-between mb-6">
           <div className="flex items-center gap-2">
             <BrandMark size={28} chip />
-            <h3 className="text-xl font-black text-cric-text uppercase tracking-tight">Login</h3>
+            <h3 className="text-xl font-black text-cric-text tracking-tight">Login</h3>
           </div>
           {onCancel && (
             <button
               type="button"
               onClick={onCancel}
-              className="rounded-lg bg-cric-bg px-3 py-2 text-[10px] font-black uppercase tracking-widest text-cric-muted hover:bg-cric-border"
+              className="rounded-lg bg-cric-bg px-3 py-2 text-sm font-black capitalize text-cric-muted hover:bg-cric-border"
             >
               Close
             </button>
           )}
         </div>
 
-        {err && <p className="text-red-500 mb-4 text-sm font-bold">{err}</p>}
+        {err && <p className="text-destructive mb-4 text-sm font-bold">{err}</p>}
 
         {hasGoogleClientId && (
           <>
@@ -78,7 +78,7 @@ export default function Login({ onSuccess, onCancel, embedded = false }) {
               <div className="absolute inset-0 flex items-center">
                 <div className="w-full border-t border-cric-border" />
               </div>
-              <div className="relative flex justify-center text-xs uppercase">
+              <div className="relative flex justify-center text-sm capitalize">
                 <span className="bg-cric-card px-4 text-cric-muted font-bold">or continue with your account</span>
               </div>
             </div>
@@ -87,7 +87,7 @@ export default function Login({ onSuccess, onCancel, embedded = false }) {
 
         <form onSubmit={submit} className="space-y-4">
           <div>
-            <label className="block text-[10px] font-black uppercase tracking-widest text-cric-muted mb-2">Email or phone number</label>
+            <label className="block text-sm font-black text-cric-muted mb-2">Email or phone number</label>
             <input
               placeholder="your@email.com or 0300 1234567"
               type="text"
@@ -98,7 +98,7 @@ export default function Login({ onSuccess, onCancel, embedded = false }) {
             />
           </div>
           <div>
-            <label className="block text-[10px] font-black uppercase tracking-widest text-cric-muted mb-2">Password</label>
+            <label className="block text-sm font-black text-cric-muted mb-2">Password</label>
             <input
               placeholder="Enter your password"
               type="password"
@@ -111,7 +111,7 @@ export default function Login({ onSuccess, onCancel, embedded = false }) {
             <button
               type="submit"
               disabled={loading}
-              className="flex-1 py-3 bg-cric-accent hover:bg-orange-600 disabled:opacity-50 text-white font-black text-xs uppercase tracking-widest rounded-xl transition-all shadow-lg"
+              className="flex-1 py-3 bg-cric-accent hover:bg-primary/90 disabled:opacity-50 text-cric-on-accent font-black text-sm capitalize rounded-xl transition-all shadow-lg"
             >
               {loading ? 'Logging in...' : 'Login'}
             </button>
@@ -119,14 +119,14 @@ export default function Login({ onSuccess, onCancel, embedded = false }) {
               <button
                 type="button"
                 onClick={onCancel}
-                className="px-4 py-3 bg-cric-bg hover:bg-cric-border text-cric-text font-black text-xs uppercase tracking-widest rounded-xl transition-all"
+                className="px-4 py-3 bg-cric-bg hover:bg-cric-border text-cric-text font-black text-sm capitalize rounded-xl transition-all"
               >
                 Cancel
               </button>
             )}
           </div>
           <div className="pt-1 text-center">
-            <Link to="/forgot-password" className="text-xs font-bold text-cric-accent hover:underline">
+            <Link to="/forgot-password" className="text-sm font-bold text-cric-accent hover:underline">
               Forgot password?
             </Link>
           </div>

@@ -9,7 +9,7 @@ export const ORG_TYPES = Object.freeze([
     value: "local_club",
     label: "Local club",
     labelUr: "مقامی کلب",
-    icon: "🏏",
+    icon: "bat",
     description: "A community or neighbourhood cricket club.",
     fields: [],
   },
@@ -17,7 +17,7 @@ export const ORG_TYPES = Object.freeze([
     value: "registered_club",
     label: "Registered club",
     labelUr: "رجسٹرڈ کلب",
-    icon: "📜",
+    icon: "scroll",
     description: "A formally registered club. Registration details can be reviewed for a Verified badge.",
     fields: [
       { key: "registrationNumber", label: "Registration number", hint: "Shown to platform admins only." },
@@ -31,7 +31,7 @@ export const ORG_TYPES = Object.freeze([
     value: "school",
     label: "School",
     labelUr: "اسکول",
-    icon: "🏫",
+    icon: "school",
     description: "A school cricket programme.",
     fields: [
       { key: "institutionName", label: "Institution name" },
@@ -48,7 +48,7 @@ export const ORG_TYPES = Object.freeze([
     value: "college",
     label: "College",
     labelUr: "کالج",
-    icon: "🎓",
+    icon: "graduation",
     description: "A college or intermediate college.",
     fields: [
       { key: "institutionName", label: "Institution name" },
@@ -65,7 +65,7 @@ export const ORG_TYPES = Object.freeze([
     value: "university",
     label: "University",
     labelUr: "یونیورسٹی",
-    icon: "🏛️",
+    icon: "landmark",
     description: "A university or higher-education department.",
     fields: [
       { key: "institutionName", label: "Institution name" },
@@ -77,7 +77,7 @@ export const ORG_TYPES = Object.freeze([
     value: "company",
     label: "Industry / company",
     labelUr: "صنعت / کمپنی",
-    icon: "🏢",
+    icon: "building",
     description: "A corporate or industry team.",
     fields: [
       { key: "companyName", label: "Company name" },
@@ -88,7 +88,7 @@ export const ORG_TYPES = Object.freeze([
     value: "foundation",
     label: "Foundation / NGO",
     labelUr: "فاؤنڈیشن / این جی او",
-    icon: "🤝",
+    icon: "handshake",
     description: "A foundation, trust or non-governmental organisation.",
     fields: [
       { key: "foundationName", label: "Foundation name" },
@@ -100,7 +100,7 @@ export const ORG_TYPES = Object.freeze([
     value: "other",
     label: "Other",
     labelUr: "دیگر",
-    icon: "❓",
+    icon: "help",
     description: "Something else — tell us what it is.",
     fields: [{ key: "typeNote", label: "What kind of organization is it?", type: "textarea" }],
   },
@@ -125,7 +125,7 @@ const metaFor = (value) => BY_VALUE.get(value) || BY_VALUE.get("other");
  * remains switchable in the organization form's type picker.
  */
 export const REGISTRATION_BRANCHES = Object.freeze([
-  { key: "player", label: "Player", labelUr: "کھلاڑی", icon: "🏏", description: "Create a player profile and join teams or events.", orgType: null },
+  { key: "player", label: "Player", labelUr: "کھلاڑی", icon: "bat", description: "Create a player profile and join teams or events.", orgType: null },
   { key: "local_club", label: "Local club", labelUr: "مقامی کلب", icon: metaFor("local_club").icon, description: "A community or neighbourhood cricket club.", orgType: "local_club" },
   { key: "registered_club", label: "Registered club", labelUr: "رجسٹرڈ کلب", icon: metaFor("registered_club").icon, description: "A formally registered club with reviewable details.", orgType: "registered_club" },
   { key: "institution", label: "School / College / University", labelUr: "اسکول / کالج / یونیورسٹی", icon: metaFor("school").icon, description: "An educational institution cricket programme.", orgType: "school" },
@@ -226,9 +226,9 @@ export function serializeTypeDetails(value, details = {}) {
 
 /** Badge copy shared by org settings, team cards and the Admin queue. */
 export const VERIFICATION_BADGES = Object.freeze({
-  verified: { label: "Verified", className: "border-emerald-300 bg-emerald-50 text-emerald-700" },
-  pending: { label: "Pending review", className: "border-amber-300 bg-amber-50 text-amber-700" },
-  rejected: { label: "Not verified", className: "border-red-300 bg-red-50 text-red-700" },
+  verified: { label: "Verified", className: "border-success/40 bg-success/5 text-success" },
+  pending: { label: "Pending review", className: "border-warning/40 bg-warning-soft text-warning" },
+  rejected: { label: "Not verified", className: "border-destructive/40 bg-destructive/10 text-destructive" },
   unverified: { label: "Unverified", className: "border-cric-border bg-cric-bg text-cric-muted" },
 });
 

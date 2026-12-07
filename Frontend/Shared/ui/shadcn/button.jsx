@@ -13,7 +13,7 @@ export const buttonVariants = cva(
         outline: 'border border-ui-border bg-ui-surface text-ui-text hover:bg-ui-divider/60',
         secondary: 'bg-ui-divider text-ui-text hover:bg-ui-divider/70',
         ghost: 'text-ui-text hover:bg-ui-divider/60',
-        link: 'text-ui-primary underline-offset-4 hover:underline',
+        link: 'text-ui-accent underline-offset-4 hover:underline',
       },
       size: {
         // 44px minimum on every size: touch target rule for phones.

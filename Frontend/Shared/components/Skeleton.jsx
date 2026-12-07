@@ -1,7 +1,7 @@
 export function Skeleton({ className = "" }) {
   return (
     <div
-      className={`animate-pulse bg-slate-200 rounded ${className}`}
+      className={`animate-pulse bg-border rounded ${className}`}
       aria-hidden="true"
     />
   );
@@ -9,7 +9,7 @@ export function Skeleton({ className = "" }) {
 
 export function MatchCardSkeleton() {
   return (
-    <div className="bg-white rounded-2xl p-6 border border-slate-200">
+    <div className="bg-white rounded-2xl p-6 border border-border">
       <Skeleton className="h-4 w-32 mb-4" />
       <div className="space-y-3">
         <div className="flex items-center justify-between">
@@ -43,7 +43,7 @@ export function MatchListSkeleton({ count = 6 }) {
 
 export function PlayerCardSkeleton() {
   return (
-    <div className="bg-white rounded-xl p-4 border border-slate-200">
+    <div className="bg-white rounded-xl p-4 border border-border">
       <div className="flex items-center gap-4">
         <Skeleton className="w-16 h-16 rounded-full" />
         <div className="space-y-2 flex-1">

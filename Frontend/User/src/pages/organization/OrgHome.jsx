@@ -73,7 +73,7 @@ export default function OrgHome({ org, access, onStartMatch, onOpen }) {
         {loading ? (
           <p className="text-base text-cric-muted">Loading your matches…</p>
         ) : error ? (
-          <p role="alert" className="text-base font-semibold text-red-700">
+          <p role="alert" className="text-base font-semibold text-destructive">
             {error}
           </p>
         ) : matches.length === 0 ? (
@@ -93,7 +93,7 @@ export default function OrgHome({ org, access, onStartMatch, onOpen }) {
                     </p>
                     <span
                       className={`shrink-0 rounded-full px-3 py-1 text-sm font-bold ${
-                        live ? "bg-green-700 text-white" : "bg-cric-bg text-cric-muted"
+                        live ? "bg-success text-success-foreground" : "bg-cric-bg text-cric-muted"
                       }`}
                     >
                       {live ? "Live" : match.startAt ? formatDate(match.startAt) : "Date not set"}
@@ -115,7 +115,7 @@ export default function OrgHome({ org, access, onStartMatch, onOpen }) {
         <button
           type="button"
           onClick={() => onOpen("matches")}
-          className="mt-3 min-h-[48px] w-full text-base font-semibold text-[var(--ui-primary)] underline underline-offset-4"
+          className="mt-3 min-h-[48px] w-full text-base font-semibold text-[var(--ui-accent)] underline underline-offset-4"
         >
           All matches
         </button>

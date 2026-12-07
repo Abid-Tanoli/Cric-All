@@ -33,22 +33,22 @@ export const secondaryButton = cn(buttonVariants({ variant: "outline" }), "white
 export const dangerButton = cn(buttonVariants({ variant: "outline", size: "sm" }), "whitespace-normal text-center", dangerText);
 
 export const chip =
-  "rounded-full border border-ui-divider bg-ui-bg px-3 py-1 text-xs font-bold uppercase tracking-wide text-ui-muted";
+  "rounded-full border border-ui-divider bg-ui-bg px-3 py-1 text-sm font-bold capitalize text-ui-muted";
 
 export const alertError = "rounded-ui border border-ui-danger/30 bg-ui-danger/10 px-4 py-3 text-sm font-semibold text-ui-danger";
 export const alertSuccess =
   "rounded-ui border border-ui-success/30 bg-ui-success/10 px-4 py-3 text-sm font-semibold text-ui-success";
 export const alertInfo = "rounded-ui border border-ui-divider bg-ui-bg px-4 py-3 text-sm font-semibold text-ui-muted";
 
-export const sectionTitle = "text-base font-bold uppercase tracking-wide text-ui-text";
-export const eyebrow = "text-sm font-semibold uppercase tracking-wide text-ui-muted";
+export const sectionTitle = "text-base font-bold capitalize text-ui-text";
+export const eyebrow = "text-sm font-semibold capitalize text-ui-muted";
 
 export function Stat({ label: text, value, hint }) {
   return (
     <div className={cardSubtle}>
       <p className={eyebrow}>{text}</p>
       <div className="mt-1 text-2xl font-black tabular-nums text-ui-text">{value}</div>
-      {hint ? <p className="mt-1 text-xs font-semibold uppercase tracking-wide text-ui-muted">{hint}</p> : null}
+      {hint ? <p className="mt-1 text-sm font-semibold capitalize text-ui-muted">{hint}</p> : null}
     </div>
   );
 }

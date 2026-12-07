@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "shadcn": {
+      "command": "cmd",
+      "args": ["/c", "npx", "-y", "shadcn@4.23.1", "mcp", "--cwd", "Frontend/User"]
+    }
+  }
+}

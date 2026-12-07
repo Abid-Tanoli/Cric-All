@@ -39,19 +39,19 @@ export default function PartnershipBuilder({ batting, ballByBall }) {
   const totalRuns = partnerships.reduce((sum, p) => sum + p.runs, 0);
 
   return (
-    <div className="bg-[#1e293b] rounded-xl border border-[#334155] p-6">
-      <h3 className="text-[#94a3b8] text-xs font-bold uppercase tracking-widest mb-4">Partnership Builder</h3>
+    <div className="bg-card rounded-xl border border-border p-6">
+      <h3 className="text-muted-foreground text-sm font-bold mb-4">Partnership Builder</h3>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div>
           <div className="flex justify-between items-center mb-4">
-            <span className="text-sm text-[#94a3b8]">Total Partnerships</span>
-            <span className="font-rajdhani font-bold text-white text-lg">{partnerships.length}</span>
+            <span className="text-sm text-muted-foreground">Total Partnerships</span>
+            <span className="font-display font-bold text-foreground text-lg">{partnerships.length}</span>
           </div>
 
           <div className="space-y-2 max-h-64 overflow-y-auto custom-scrollbar">
             {partnerships.length === 0 ? (
-              <p className="text-sm text-[#94a3b8] text-center py-4">No partnership data available</p>
+              <p className="text-sm text-muted-foreground text-center py-4">No partnership data available</p>
             ) : (
               partnerships.map((p, idx) => (
                 <button
@@ -59,17 +59,17 @@ export default function PartnershipBuilder({ batting, ballByBall }) {
                   onClick={() => setSelectedPartnership(idx)}
                   className={`w-full p-3 rounded-lg text-left transition ${
                     selectedPartnership === idx
-                      ? 'bg-[#22c55e]/20 border border-[#22c55e]/50'
-                      : 'bg-[#0f172a] border border-[#334155] hover:border-[#22c55e]/30'
+                      ? 'bg-success/20 border border-success/50'
+                      : 'bg-background border border-border hover:border-success/30'
                   }`}
                 >
                   <div className="flex justify-between items-center">
-                    <span className="text-sm font-bold text-white">
+                    <span className="text-sm font-bold text-foreground">
                       {p.batsmen.map(b => b?.name || 'Player').slice(0, 2).join(' & ')}
                     </span>
-                    <span className="font-rajdhani font-bold text-lg text-white">{p.runs} runs</span>
+                    <span className="font-display font-bold text-lg text-foreground">{p.runs} runs</span>
                   </div>
-                  <div className="flex justify-between items-center mt-1 text-xs text-[#94a3b8]">
+                  <div className="flex justify-between items-center mt-1 text-sm text-muted-foreground">
                     <span>{p.balls} balls</span>
                     <span>SR: {p.balls > 0 ? ((p.runs / p.balls) * 100).toFixed(1) : 0}</span>
                   </div>
@@ -80,34 +80,34 @@ export default function PartnershipBuilder({ batting, ballByBall }) {
         </div>
 
         <div>
-          <div className="bg-[#0f172a] rounded-lg p-4 mb-4">
-            <div className="text-xs text-[#94a3b8] uppercase mb-3">Partnership Distribution</div>
+          <div className="bg-background rounded-lg p-4 mb-4">
+            <div className="text-sm text-muted-foreground mb-3">Partnership Distribution</div>
             <div className="space-y-2">
               {partnerships.slice(0, 5).map((p, idx) => (
                 <div key={`${p.runs}-${p.balls}-dist-${idx}`} className="flex items-center gap-3">
-                  <span className="text-xs text-[#94a3b8] w-4">#{idx + 1}</span>
-                  <div className="flex-1 h-4 bg-[#334155] rounded-full overflow-hidden">
+                  <span className="text-sm text-muted-foreground w-4">#{idx + 1}</span>
+                  <div className="flex-1 h-4 bg-border rounded-full overflow-hidden">
                     <div
-                      className="h-full bg-gradient-to-r from-[#22c55e] to-[#3b82f6] rounded-full"
+                      className="h-full bg-night rounded-full"
                       style={{ width: `${(p.runs / (partnerships[0]?.runs || 1)) * 100}%` }}
                     />
                   </div>
-                  <span className="text-xs font-bold text-white w-12 text-right">{p.runs}</span>
+                  <span className="text-sm font-bold text-foreground w-12 text-right">{p.runs}</span>
                 </div>
               ))}
             </div>
           </div>
 
           <div className="grid grid-cols-2 gap-3">
-            <div className="bg-[#0f172a] p-3 rounded">
-              <div className="text-xs text-[#94a3b8] uppercase">Biggest</div>
-              <div className="font-rajdhani font-bold text-[#22c55e] text-lg">
+            <div className="bg-background p-3 rounded">
+              <div className="text-sm text-muted-foreground">Biggest</div>
+              <div className="font-display font-bold text-success text-lg">
                 {partnerships[0]?.runs || 0} runs
               </div>
             </div>
-            <div className="bg-[#0f172a] p-3 rounded">
-              <div className="text-xs text-[#94a3b8] uppercase">Total Runs</div>
-              <div className="font-rajdhani font-bold text-white text-lg">{totalRuns}</div>
+            <div className="bg-background p-3 rounded">
+              <div className="text-sm text-muted-foreground">Total Runs</div>
+              <div className="font-display font-bold text-foreground text-lg">{totalRuns}</div>
             </div>
           </div>
         </div>

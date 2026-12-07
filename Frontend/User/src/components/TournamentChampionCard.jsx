@@ -2,6 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { teamInitials } from "../utils/teamDisplay";
 import { finalMatchOf, teamId, tournamentChampion } from "../utils/tournamentChampion";
+import { Icon } from "@shared/ui/icons";
 
 // The Home-tab champions card. It borrows the Final match's result line and
 // links both the winning team and that result to their detail pages. Hidden on
@@ -20,11 +21,11 @@ export default function TournamentChampionCard({ tournament, overview = {}, matc
     <section
       data-testid="tournament-champion-card"
       aria-label="Tournament champions"
-      className="min-w-0 overflow-hidden rounded-2xl border border-amber-300/70 bg-cric-card p-5 shadow-sm dark:border-amber-700/70"
+      className="min-w-0 overflow-hidden rounded-2xl border border-warning/70 bg-cric-card p-5 shadow-sm"
     >
-      <div className="flex items-center gap-2 text-amber-700 dark:text-amber-300">
-        <span aria-hidden="true" className="text-xl leading-none">🏆</span>
-        <h2 className="text-[10px] font-black uppercase tracking-widest">Champions</h2>
+      <div className="flex items-center gap-2 text-warning">
+        <span aria-hidden="true" className="text-xl leading-none"><Icon name="trophy" /></span>
+        <h2 className="text-sm font-black">Champions</h2>
       </div>
 
       <div className="mt-3 flex min-w-0 items-center gap-4">
@@ -32,12 +33,12 @@ export default function TournamentChampionCard({ tournament, overview = {}, matc
           <img
             src={winner.logo}
             alt={`${winner.name} logo`}
-            className="h-16 w-16 shrink-0 rounded-full border-4 border-amber-400 object-cover"
+            className="h-16 w-16 shrink-0 rounded-full border-4 border-warning object-cover"
           />
         ) : (
           <div
             aria-label={`${winner.name} logo`}
-            className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border-4 border-amber-400 bg-amber-500/15 text-lg font-black text-amber-700 dark:text-amber-300"
+            className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border-4 border-warning bg-warning/15 text-lg font-black text-warning"
           >
             {teamInitials(winner.name)}
           </div>
@@ -54,7 +55,7 @@ export default function TournamentChampionCard({ tournament, overview = {}, matc
             <p className="block truncate text-xl font-black text-cric-text">{winner.name}</p>
           )}
           {runnerUp && (
-            <p className="mt-1 break-words text-xs font-semibold text-cric-muted">
+            <p className="mt-1 break-words text-sm font-semibold text-cric-muted">
               Runners-up: {runnerUp.name}
             </p>
           )}

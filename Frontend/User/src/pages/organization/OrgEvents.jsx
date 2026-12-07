@@ -170,7 +170,7 @@ export default function OrgEvents({ orgId, events = [], loading, error, onChange
           <div>
             <p className={eyebrow}>Competitions</p>
             <h2 className={sectionTitle}>Events</h2>
-            <p className="mt-1 text-xs font-semibold text-cric-muted">
+            <p className="mt-1 text-sm font-semibold text-cric-muted">
               A league, a cup, a one-off friendly. Fixtures created under Matches can be filed inside
               an event, and the event keeps the count of them.
             </p>
@@ -205,7 +205,7 @@ export default function OrgEvents({ orgId, events = [], loading, error, onChange
       ) : events.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-cric-border bg-cric-card p-10 text-center">
           <p className="text-sm font-black">No events yet</p>
-          <p className="mt-2 text-xs font-semibold text-cric-muted">
+          <p className="mt-2 text-sm font-semibold text-cric-muted">
             Create one above if you run more than a handful of matches. A single match does not need
             an event.
           </p>
@@ -216,13 +216,13 @@ export default function OrgEvents({ orgId, events = [], loading, error, onChange
             <div key={event._id} className={cardSubtle}>
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-black uppercase tracking-wide">{event.name}</p>
-                  <p className="mt-1 text-xs font-semibold text-cric-muted">
+                  <p className="truncate text-sm font-black capitalize">{event.name}</p>
+                  <p className="mt-1 text-sm font-semibold text-cric-muted">
                     {event.eventType}
                     {event.format ? ` · ${event.format}` : ""}
                     {event.venue ? ` · ${event.venue}` : ""}
                   </p>
-                  <p className="mt-1 text-[10px] font-black uppercase tracking-widest text-cric-muted">
+                  <p className="mt-1 text-sm font-black capitalize text-cric-muted">
                     {event.status}
                     {event.startDate ? ` · ${formatDate(event.startDate)}` : ""}
                     {event.totalTeams ? ` · ${event.totalTeams} teams` : ""}

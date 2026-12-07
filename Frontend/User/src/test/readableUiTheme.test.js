@@ -1,4 +1,5 @@
 // T2.2 (B24): rules for the readable UI tokens in Frontend/Shared/styles/theme.css.
+// Their colour values come from tokens.css (route B, Tape Ball), so both files are read.
 // Reads the CSS file itself, so the checks hold for both apps that import it.
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
@@ -6,11 +7,15 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 // jsdom replaces the global URL, so build the path from the file URL string.
-const THEME_PATH = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../../Shared/styles/theme.css");
+const STYLES_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../../Shared/styles");
+const THEME_PATH = path.join(STYLES_DIR, "theme.css");
+const TOKENS_PATH = path.join(STYLES_DIR, "tokens.css");
 const SECTION_MARKER = "Readable UI (T2.2)";
 const ROOT_FONT_PX = 16;
 
 const css = readFileSync(THEME_PATH, "utf8");
+// Statements without a block (@custom-variant) would otherwise join the next selector.
+const tokensCss = readFileSync(TOKENS_PATH, "utf8").replace(/@custom-variant[^;{]*;/g, "");
 
 function stripComments(source) {
   return source.replace(/\/\*[\s\S]*?\*\//g, "");
@@ -84,7 +89,7 @@ function tokensFor(rules, selector) {
   return tokens;
 }
 
-const allRules = parseRules(css);
+const allRules = parseRules(`${tokensCss}\n${css}`);
 const lightTokens = tokensFor(allRules, ":root");
 // `.dark` sits on <html>, so tokens it does not override keep their :root value.
 const darkTokens = { ...lightTokens, ...tokensFor(allRules, ".dark") };
@@ -137,6 +142,8 @@ const COLOUR_PAIRS = [
   ["--ui-text-muted", "--ui-bg"],
   ["--ui-text-muted", "--ui-surface"],
   ["--ui-on-primary", "--ui-primary"],
+  ["--ui-accent", "--ui-surface"],
+  ["--ui-accent", "--ui-bg"],
   ["--ui-on-success", "--ui-success"],
   ["--ui-on-danger", "--ui-danger"],
   ["--ui-on-disabled", "--ui-disabled"],
@@ -156,7 +163,7 @@ describe("readable UI section in theme.css", () => {
     expect(sectionRules.length).toBeGreaterThan(0);
   });
 
-  it("only styles .ui- classes and only adds --ui- tokens, so existing pages look the same", () => {
+  it("only styles .ui- classes and only adds --ui- tokens", () => {
     for (const rule of sectionRules) {
       if (rule.selector === ":root" || rule.selector === ".dark") {
         for (const { property } of rule.declarations) expect(property, rule.selector).toMatch(/^--ui-/);
@@ -166,23 +173,30 @@ describe("readable UI section in theme.css", () => {
     }
   });
 
-  it("keeps the existing --cric-* colours exactly as they ship today", () => {
-    const pick = (tokens) => Object.fromEntries(Object.entries(tokens).filter(([k]) => k.startsWith("--cric-")));
+  it("points the older --cric-* page colours at the route B tokens", () => {
+    const pick = (tokens) =>
+      Object.fromEntries(
+        Object.keys(tokens)
+          .filter((k) => k.startsWith("--cric-"))
+          .map((k) => [k, resolve(`var(${k})`, tokens).toLowerCase()]),
+      );
     expect(pick(lightTokens)).toEqual({
-      "--cric-bg": "#f8fafc",
+      "--cric-bg": "#f7f9fc",
       "--cric-card": "#ffffff",
-      "--cric-accent": "#ff6b35",
-      "--cric-text": "#0f172a",
-      "--cric-muted": "#64748b",
-      "--cric-border": "#e2e8f0",
+      "--cric-accent": "#1f4fd1",
+      "--cric-on-accent": "#ffffff",
+      "--cric-text": "#14213d",
+      "--cric-muted": "#4f5b72",
+      "--cric-border": "#dfe4ee",
     });
-    expect(pick(tokensFor(allRules, ".dark"))).toEqual({
-      "--cric-bg": "#0a0e14",
-      "--cric-card": "#141b24",
-      "--cric-accent": "#ff6b35",
-      "--cric-text": "#e2e8f0",
-      "--cric-muted": "#94a3b8",
-      "--cric-border": "rgba(255, 255, 255, 0.08)",
+    expect(pick(darkTokens)).toEqual({
+      "--cric-bg": "#0e1729",
+      "--cric-card": "#16213a",
+      "--cric-accent": "#8fb0ff",
+      "--cric-on-accent": "#14213d",
+      "--cric-text": "#eef2f8",
+      "--cric-muted": "#b3bdd0",
+      "--cric-border": "#2a3758",
     });
   });
 });
@@ -197,16 +211,18 @@ describe("colour tokens (WCAG 2.2 AA, 4.5:1)", () => {
     }
   }
 
-  it("light theme uses the colours named in 03-UI-UX section 4", () => {
-    expect(lightTokens["--ui-primary"].toLowerCase()).toBe("#c2410c");
-    expect(lightTokens["--ui-on-primary"].toLowerCase()).toBe("#ffffff");
-    expect(lightTokens["--ui-success"].toLowerCase()).toBe("#15803d");
-    expect(lightTokens["--ui-danger"].toLowerCase()).toBe("#b91c1c");
+  it("light theme uses the route B colours (docs/brand/02-BRAND-BRIEF.md)", () => {
+    const value = (name) => resolve(`var(${name})`, lightTokens).toLowerCase();
+    expect(value("--ui-primary")).toBe("#ffc20e");
+    expect(value("--ui-on-primary")).toBe("#14213d");
+    expect(value("--ui-accent")).toBe("#1f4fd1");
+    expect(value("--ui-success")).toBe("#1e7d4f");
+    expect(value("--ui-danger")).toBe("#c8102e");
   });
 
-  it("dark theme keeps the brand orange with dark text (6.82:1)", () => {
-    expect(darkTokens["--ui-primary"].toLowerCase()).toBe("#ff6b35");
-    expect(darkTokens["--ui-on-primary"].toLowerCase()).toBe("#0a0e14");
+  it("dark theme keeps Tape Yellow with Night Ink text (9.87:1)", () => {
+    expect(resolve("var(--ui-primary)", darkTokens).toLowerCase()).toBe("#ffc20e");
+    expect(resolve("var(--ui-on-primary)", darkTokens).toLowerCase()).toBe("#14213d");
   });
 
   it("every colour token a .ui- rule uses is defined in both themes", () => {

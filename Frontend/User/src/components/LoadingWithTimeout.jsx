@@ -15,9 +15,9 @@ export default function LoadingWithTimeout({ label = "Loading...", className = "
   return (
     <div role="status" className={`flex flex-col items-center justify-center py-20 ${className}`}>
       <div className="h-12 w-12 animate-spin rounded-full border-4 border-cric-accent border-t-transparent" aria-hidden="true" />
-      <p className="mt-4 text-xs font-black uppercase tracking-widest text-cric-muted">{label}</p>
+      <p className="mt-4 text-sm font-black capitalize text-cric-muted">{label}</p>
       {slow && (
-        <p className="mt-2 max-w-sm text-center text-xs font-semibold text-cric-muted">
+        <p className="mt-2 max-w-sm text-center text-sm font-semibold text-cric-muted">
           This is taking longer than expected. Please try again soon.
         </p>
       )}

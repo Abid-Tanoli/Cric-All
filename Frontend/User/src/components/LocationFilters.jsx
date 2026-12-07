@@ -1,8 +1,12 @@
 import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import LocationSelect from "../../../Shared/components/LocationSelect.jsx";
+import { Icon } from "@shared/ui/icons";
+import { Button, Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle, cn } from "@shared/ui/shadcn";
 
-export const LOCATION_FILTER_LEVELS = ["country", "province", "district", "city", "town"];
+import { LOCATION_FILTER_LEVELS } from "../utils/locationFilterLevels";
+
+export { LOCATION_FILTER_LEVELS };
 
 /**
  * Reads the shareable location filters from the URL. Empty values are omitted,
@@ -22,15 +26,28 @@ export function hasLocationFilter(searchParams) {
   return LOCATION_FILTER_LEVELS.some((level) => Boolean(searchParams.get(level)));
 }
 
-export default function LocationFilters({ label = "Location" }) {
+/** The most specific place name among the labels LocationSelect reports. */
+function placeName(labels) {
+  if (!labels) return "";
+  for (const level of [...LOCATION_FILTER_LEVELS].reverse()) if (labels[level]) return labels[level];
+  return "";
+}
+
+/**
+ * The place filter in a page's FilterBar: one compact button that shows the
+ * chosen place, opening a dialog (a bottom sheet on phones) with the place
+ * picker. Every change applies at once and lives in the URL.
+ */
+export default function LocationFilters({ label = "Place" }) {
   const [searchParams, setSearchParams] = useSearchParams();
-  const [open, setOpen] = useState(() => hasLocationFilter(searchParams));
+  const [open, setOpen] = useState(false);
   const [resetKey, setResetKey] = useState(0);
+  const [name, setName] = useState("");
 
   const refs = {};
   for (const level of LOCATION_FILTER_LEVELS) refs[`${level}Id`] = searchParams.get(level);
 
-  const apply = (nextRefs) => {
+  const apply = (nextRefs, nextLabels) => {
     const params = new URLSearchParams(searchParams);
     for (const level of LOCATION_FILTER_LEVELS) {
       const id = nextRefs[`${level}Id`];
@@ -38,53 +55,65 @@ export default function LocationFilters({ label = "Location" }) {
       else params.delete(level);
     }
     setSearchParams(params, { replace: true });
+    setName(placeName(nextLabels));
   };
 
   const clear = () => {
     const params = new URLSearchParams(searchParams);
     for (const level of LOCATION_FILTER_LEVELS) params.delete(level);
     setSearchParams(params, { replace: true });
+    setName("");
     // Remount so the control's internal search text is empty too. Filters never
     // force a default country: "all countries" is the unfiltered state.
     setResetKey((key) => key + 1);
   };
 
   const active = hasLocationFilter(searchParams);
+  const shown = active ? name || "Chosen place" : "Anywhere";
 
   return (
-    <div className="rounded-2xl border border-cric-border bg-cric-card p-3">
-      <div className="flex items-center justify-between gap-3">
-        <button
-          type="button"
-          onClick={() => setOpen((value) => !value)}
-          className="text-[10px] font-black uppercase tracking-widest text-cric-text"
-          aria-expanded={open}
-        >
-          {label} {active ? "• filtered" : ""} {open ? "▴" : "▾"}
-        </button>
-        {active && (
-          <button
-            type="button"
-            onClick={clear}
-            className="text-[10px] font-black uppercase tracking-widest text-cric-accent hover:underline"
-          >
-            Clear
-          </button>
+    <>
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        aria-haspopup="dialog"
+        aria-label={`${label}: ${shown}`}
+        className={cn(
+          "inline-flex min-h-11 max-w-full items-center gap-2 rounded-full border py-2 pl-3.5 pr-3 font-semibold outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+          active ? "border-link bg-link/10 text-link" : "border-input bg-card text-foreground hover:bg-accent",
         )}
-      </div>
-      {open && (
-        <div className="mt-3">
+      >
+        <Icon name="pin" className={active ? "" : "text-muted-foreground"} />
+        <span className="truncate">{active ? shown : label}</span>
+        <Icon name="chevronDown" className="text-muted-foreground" />
+      </button>
+
+      <Dialog open={open} onOpenChange={setOpen}>
+        <DialogContent aria-describedby={undefined}>
+          <DialogHeader>
+            <DialogTitle>Filter by place</DialogTitle>
+          </DialogHeader>
           <LocationSelect
             key={resetKey}
             compact
             showLabels={false}
             defaultCountry=""
             value={refs}
-            onChange={(next) => apply(next)}
+            onChange={apply}
             levels={LOCATION_FILTER_LEVELS}
           />
-        </div>
-      )}
-    </div>
+          <DialogFooter className="gap-3">
+            {active ? (
+              <Button variant="outline" size="lg" onClick={clear}>
+                Clear place
+              </Button>
+            ) : null}
+            <Button size="lg" onClick={() => setOpen(false)}>
+              Done
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+    </>
   );
 }

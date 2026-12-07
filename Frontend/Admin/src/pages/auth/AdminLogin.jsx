@@ -69,12 +69,12 @@ export default function AdminLogin() {
         <div className="bg-cric-card rounded-2xl shadow-xl p-6 sm:p-8 border border-cric-border">
           <div className="text-center mb-8">
             <div className="flex justify-center mb-3"><BrandMark size={44} chip /></div>
-            <h1 className="text-3xl font-black text-cric-text">CRICALL ADMIN</h1>
+            <h1 className="text-3xl font-black text-cric-text">CricAll Admin</h1>
             <p className="text-cric-muted mt-2">Sign in to your account</p>
           </div>
 
           {(sessionMessage || error) && (
-            <div className="mb-6 p-4 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-xl text-red-700 dark:text-red-400 text-sm">
+            <div className="mb-6 p-4 bg-destructive/10 border border-destructive/40 rounded-xl text-destructive text-sm">
               {sessionMessage || error}
             </div>
           )}
@@ -97,7 +97,7 @@ export default function AdminLogin() {
                 <div className="absolute inset-0 flex items-center">
                   <div className="w-full border-t border-cric-border" />
                 </div>
-                <div className="relative flex justify-center text-xs uppercase">
+                <div className="relative flex justify-center text-sm capitalize">
                   <span className="bg-cric-card px-4 text-cric-muted font-bold">or continue with email</span>
                 </div>
               </div>
@@ -106,7 +106,7 @@ export default function AdminLogin() {
 
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
             <div>
-              <label className="block text-xs font-bold uppercase text-cric-muted mb-2">
+              <label className="block text-sm font-bold capitalize text-cric-muted mb-2">
                 Email Address
               </label>
               <input
@@ -116,7 +116,7 @@ export default function AdminLogin() {
                 placeholder="admin@cricall.com"
               />
               {errors.email && (
-                <p className="mt-2 text-xs text-red-500 font-bold">{errors.email.message}</p>
+                <p className="mt-2 text-sm text-destructive font-bold">{errors.email.message}</p>
               )}
             </div>
 
@@ -128,7 +128,7 @@ export default function AdminLogin() {
                 inputProps={register("password")}
               />
               <div className="mt-2 text-right">
-                <Link to="/admin/forgot-password" className="text-xs font-bold text-cric-accent hover:underline">
+                <Link to="/admin/forgot-password" className="text-sm font-bold text-cric-accent hover:underline">
                   Forgot password?
                 </Link>
               </div>
@@ -137,7 +137,7 @@ export default function AdminLogin() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3 bg-cric-accent hover:bg-orange-600 disabled:opacity-50 text-white font-black text-sm uppercase tracking-widest rounded-xl transition-all shadow-lg"
+              className="w-full py-3 bg-cric-accent hover:bg-primary/90 disabled:opacity-50 text-cric-on-accent font-black text-sm capitalize rounded-xl transition-all shadow-lg"
             >
               {loading ? "Signing in..." : "Sign In"}
             </button>

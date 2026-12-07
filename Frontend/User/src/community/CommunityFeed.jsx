@@ -6,6 +6,7 @@ import ShareMenu from "./ShareMenu";
 import { KINDS, friendlyWriteError } from "./communityConfig";
 import { getFeed, sharePost, toggleLike } from "../services/communityApi";
 import { Banner, primaryButton } from "../pages/organization/orgStyles";
+import FilterBar, { FilterSelect } from "../components/FilterBar";
 
 // Public community feed with cursor pagination ("Load more") and a kind filter.
 // Rate-limit (429), empty, loading and error states are all handled inline.
@@ -88,30 +89,21 @@ export default function CommunityFeed() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-6 sm:py-8">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-xl font-black uppercase tracking-widest text-cric-text">Community</h1>
+        <h1 className="text-xl font-black text-cric-text">Community</h1>
         <Link to="/community/new" className={primaryButton}>
           Share a post
         </Link>
       </div>
 
-      <div className="mt-4 flex flex-wrap gap-2" role="tablist" aria-label="Filter by type">
-        {[{ value: "", label: "All" }, ...KINDS].map((option) => (
-          <button
-            key={option.value || "all"}
-            type="button"
-            role="tab"
-            aria-selected={kind === option.value}
-            onClick={() => setKind(option.value)}
-            className={`min-h-[40px] rounded-full border px-4 text-[10px] font-black uppercase tracking-widest transition ${
-              kind === option.value
-                ? "border-cric-accent bg-cric-accent text-white"
-                : "border-cric-border bg-cric-card text-cric-muted hover:text-cric-text"
-            }`}
-          >
-            {option.label}
-          </button>
-        ))}
-      </div>
+      {/* One slim filter row (design rule: no stacks of pill chips). */}
+      <FilterBar label="Filter posts" className="mt-4">
+        <FilterSelect
+          label="Post type"
+          value={kind}
+          onChange={setKind}
+          options={[{ value: "", label: "All posts" }, ...KINDS]}
+        />
+      </FilterBar>
 
       {error && posts.length === 0 ? <div className="mt-4"><Banner kind="error">{error}</Banner></div> : null}
 

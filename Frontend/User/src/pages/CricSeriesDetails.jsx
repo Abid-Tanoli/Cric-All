@@ -40,12 +40,12 @@ export default function CricSeriesDetails() {
   return (
     <div className="min-h-screen bg-cric-bg">
 
-      <section className="bg-gradient-to-r from-cric-accent via-cric-accent to-cric-accent py-8 text-white">
+      <section className="bg-night py-8 text-white">
         <div className="mx-auto max-w-7xl px-4">
-          <Link to="/series" className="text-xs font-black uppercase tracking-widest text-blue-200 hover:text-white">Back to series</Link>
-          <h1 className="mt-4 text-3xl font-black uppercase tracking-tight">{series?.name || "Series Details"}</h1>
+          <Link to="/series" className="text-sm font-black text-night-muted hover:text-white">Back to series</Link>
+          <h1 className="mt-4 text-3xl font-black capitalize tracking-tight">{series?.name || "Series Details"}</h1>
           {series && (
-            <div className="mt-3 flex flex-wrap gap-2 text-xs font-bold text-blue-100">
+            <div className="mt-3 flex flex-wrap gap-2 text-sm font-bold text-night-muted">
               <span className="rounded-full bg-white/10 px-3 py-1">{formatDate(series.startDate)} - {formatDate(series.endDate)}</span>
               <span className="rounded-full bg-white/10 px-3 py-1">ODI {series.odi}</span>
               <span className="rounded-full bg-white/10 px-3 py-1">T20 {series.t20}</span>
@@ -62,15 +62,15 @@ export default function CricSeriesDetails() {
           <ErrorState message={error} onRetry={loadSeries} />
         ) : matches.length === 0 ? (
           <div className="rounded-2xl bg-cric-card p-12 text-center shadow-sm ring-1 ring-cric-border">
-            <h2 className="text-xl font-black uppercase text-cric-accent">No matches found</h2>
+            <h2 className="text-xl font-black text-cric-accent">No matches found</h2>
             <p className="mt-2 text-sm font-semibold text-cric-muted">The live data provider did not return fixtures for this series yet.</p>
           </div>
         ) : (
           <>
             {liveMatches.length > 0 && (
               <section>
-                <h2 className="mb-4 flex items-center gap-2 text-xl font-black uppercase tracking-tight text-cric-accent">
-                  <span className="h-6 w-2 rounded-full bg-red-600" />
+                <h2 className="mb-4 flex items-center gap-2 text-xl font-black capitalize tracking-tight text-cric-accent">
+                  <span className="h-6 w-2 rounded-full bg-destructive" />
                   Live Matches
                 </h2>
                 <div className="grid gap-4 md:grid-cols-2">
@@ -80,7 +80,7 @@ export default function CricSeriesDetails() {
             )}
 
             <section>
-              <h2 className="mb-4 text-xl font-black uppercase tracking-tight text-cric-accent">All Series Matches</h2>
+              <h2 className="mb-4 text-xl font-black tracking-tight text-cric-accent">All Series Matches</h2>
               <div className="grid gap-4 md:grid-cols-2">
                 {matches.map((match) => <MatchCard key={match.id} match={match} />)}
               </div>
@@ -88,7 +88,7 @@ export default function CricSeriesDetails() {
 
             {completedMatches.length > 0 && (
               <section>
-                <h2 className="mb-4 text-xl font-black uppercase tracking-tight text-cric-accent">Results</h2>
+                <h2 className="mb-4 text-xl font-black tracking-tight text-cric-accent">Results</h2>
                 <div className="grid gap-4 md:grid-cols-2">
                   {completedMatches.map((match) => <MatchCard key={`result-${match.id}`} match={match} />)}
                 </div>
@@ -97,7 +97,7 @@ export default function CricSeriesDetails() {
 
             {upcomingMatches.length > 0 && (
               <section>
-                <h2 className="mb-4 text-xl font-black uppercase tracking-tight text-cric-accent">Upcoming Fixtures</h2>
+                <h2 className="mb-4 text-xl font-black tracking-tight text-cric-accent">Upcoming Fixtures</h2>
                 <div className="grid gap-4 md:grid-cols-2">
                   {upcomingMatches.map((match) => <MatchCard key={`upcoming-${match.id}`} match={match} />)}
                 </div>

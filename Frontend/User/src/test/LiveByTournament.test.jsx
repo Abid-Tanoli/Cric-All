@@ -91,7 +91,7 @@ const renderLive = (matches, entry = "/live") => {
 
 const group = (name) => screen.getByRole("heading", { level: 2, name }).closest("section");
 const tab = (name) => within(screen.getByRole("group", { name: "Show matches" })).getByRole("button", { name });
-const ageChips = () => within(screen.getByRole("group", { name: "Age" })).getAllByRole("button");
+const ageSelect = () => screen.getByRole("combobox", { name: "Age" });
 
 beforeEach(() => {
   flags.simpleUi = true;
@@ -196,26 +196,26 @@ describe("Matches grouped by tournament (T8.7)", () => {
   });
 });
 
-describe("Age chips on Matches (T8.3)", () => {
-  it("shows one row of age chips, All ages pressed", async () => {
+describe("Age filter on Matches (T8.3)", () => {
+  it("lists every age group, starting on All ages", async () => {
     renderLive([]);
     await screen.findByRole("heading", { level: 1, name: "Matches" });
-    expect(ageChips().map((chip) => chip.textContent)).toEqual(AGE_GROUPS.map((age) => age.label));
-    expect(ageChips().filter((chip) => chip.getAttribute("aria-pressed") === "true").map((chip) => chip.textContent)).toEqual(["All ages"]);
+    expect(Array.from(ageSelect().options).map((option) => option.textContent)).toEqual(AGE_GROUPS.map((age) => age.label));
+    expect(ageSelect().selectedOptions[0].textContent).toBe("All ages");
   });
 
-  it("a chip sets ?ageGroup= and reloads the matches with that filter; All ages clears it", async () => {
+  it("a choice sets ?ageGroup= and reloads the matches with that filter; All ages clears it", async () => {
     renderLive([], "/live?orgType=school");
     await screen.findByRole("heading", { level: 1, name: "Matches" });
     expect(api.get).toHaveBeenLastCalledWith("/matches", expect.objectContaining({ params: { orgType: "school" } }));
 
-    fireEvent.click(screen.getByRole("button", { name: "Under-15" }));
+    fireEvent.change(ageSelect(), { target: { value: "U-15" } });
     expect(screen.getByTestId("url").textContent).toBe("?orgType=school&ageGroup=U-15");
     await waitFor(() =>
       expect(api.get).toHaveBeenLastCalledWith("/matches", expect.objectContaining({ params: { orgType: "school", ageGroup: "U-15" } }))
     );
 
-    fireEvent.click(screen.getByRole("button", { name: "All ages" }));
+    fireEvent.change(ageSelect(), { target: { value: "" } });
     expect(screen.getByTestId("url").textContent).toBe("?orgType=school");
     await waitFor(() => expect(api.get).toHaveBeenLastCalledWith("/matches", expect.objectContaining({ params: { orgType: "school" } })));
   });
@@ -223,7 +223,7 @@ describe("Age chips on Matches (T8.3)", () => {
   it("opens with the age from a shared link", async () => {
     renderLive([], "/live?ageGroup=U-19");
     await screen.findByRole("heading", { level: 1, name: "Matches" });
-    expect(screen.getByRole("button", { name: "Under-19" })).toHaveAttribute("aria-pressed", "true");
+    expect(ageSelect()).toHaveValue("U-19");
     expect(api.get).toHaveBeenCalledWith("/matches", expect.objectContaining({ params: { ageGroup: "U-19" } }));
     // Nothing found for a filter is not "no matches yet".
     expect(screen.getByText("No matches for these filters.")).toBeInTheDocument();

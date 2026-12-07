@@ -18,12 +18,13 @@ import {
   formatDecimal,
 } from "../components/TeamOverviewCards";
 import { Badge, Button, Card, cn } from "@shared/ui/shadcn";
+import { Icon } from "@shared/ui/icons";
 
 function Section({ title, children }) {
   return (
     <section>
       <Card className="gap-0">
-        <h2 className="mb-3 text-sm font-bold uppercase tracking-wide text-ui-muted">
+        <h2 className="mb-3 text-sm font-bold capitalize text-ui-muted">
           {title}
         </h2>
         {children}
@@ -106,7 +107,7 @@ export default function ClubProfile() {
       <div className="flex min-h-screen items-center justify-center bg-cric-bg">
         <div className="text-center">
           <div className="mx-auto mb-4 h-12 w-12 animate-spin rounded-full border-4 border-cric-accent border-t-transparent" />
-          <p className="text-xs font-black uppercase tracking-widest text-cric-muted">
+          <p className="text-sm font-black capitalize text-cric-muted">
             Loading club...
           </p>
         </div>
@@ -148,7 +149,7 @@ export default function ClubProfile() {
     <div className="min-h-screen bg-cric-bg font-sans text-cric-text">
       {/* Cover + identity. Mobile first: a shorter cover and a stacked header. */}
       <header className="relative">
-        <div className="h-36 w-full overflow-hidden bg-gradient-to-br from-[#031d44] to-[#003087] sm:h-48 md:h-60">
+        <div className="h-36 w-full overflow-hidden bg-night sm:h-48 md:h-60">
           {org.coverUrl ? (
             <SafeImage
               src={org.coverUrl}
@@ -171,13 +172,13 @@ export default function ClubProfile() {
             </div>
             <div className="min-w-0 pb-1 sm:pt-14">
               <div className="flex flex-wrap items-center gap-2">
-                <h1 className="break-words text-2xl font-black uppercase tracking-tight sm:text-4xl">
+                <h1 className="break-words text-2xl font-black capitalize tracking-tight sm:text-4xl">
                   {org.name}
                 </h1>
                 {org.verificationStatus === "verified" ? (
                   <Badge
                     variant="outline"
-                    className={cn("uppercase tracking-wider", verificationBadge("verified").className)}
+                    className={cn("capitalize", verificationBadge("verified").className)}
                   >
                     ✓ Verified
                   </Badge>
@@ -185,9 +186,9 @@ export default function ClubProfile() {
               </div>
               <div className="mt-2 flex flex-wrap items-center gap-2 text-sm text-ui-muted">
                 <Badge variant="outline" className="bg-ui-surface">
-                  {orgTypeIcon(org)} {orgTypeLabel(org)}
+                  <Icon name={orgTypeIcon(org)} /> {orgTypeLabel(org)}
                 </Badge>
-                {location ? <span>📍 {location}</span> : null}
+                {location ? <span><Icon name="pin" /> {location}</span> : null}
                 {org.foundedYear ? <span>Est. {org.foundedYear}</span> : null}
               </div>
             </div>
@@ -210,7 +211,7 @@ export default function ClubProfile() {
               href={org.website}
               target="_blank"
               rel="noreferrer"
-              className="mt-3 inline-flex min-h-11 items-center break-all text-sm font-bold text-ui-primary underline-offset-4 hover:underline outline-none focus-visible:ring-2 focus-visible:ring-ui-focus rounded-md"
+              className="mt-3 inline-flex min-h-11 items-center break-all text-sm font-bold text-ui-accent underline-offset-4 hover:underline outline-none focus-visible:ring-2 focus-visible:ring-ui-focus rounded-md"
             >
               {org.website}
             </a>
@@ -241,7 +242,7 @@ export default function ClubProfile() {
                   to={`/teams/${team._id}`}
                   className="flex min-h-14 items-center gap-3 rounded-ui border border-ui-divider bg-ui-bg px-4 py-3 transition-colors hover:border-ui-border hover:bg-ui-surface outline-none focus-visible:ring-2 focus-visible:ring-ui-focus"
                 >
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-cric-accent font-black text-white">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-cric-accent font-black text-cric-on-accent">
                     {team.logo ? (
                       <SafeImage src={team.logo} alt="" className="h-full w-full object-cover" />
                     ) : (
@@ -250,7 +251,7 @@ export default function ClubProfile() {
                   </div>
                   <div className="min-w-0">
                     <p className="truncate font-bold text-ui-text">{team.name}</p>
-                    <p className="text-xs text-ui-muted">
+                    <p className="text-sm text-ui-muted">
                       {teamRoleLabel(team.teamRole)}
                       {team.branchName ? ` • ${team.branchName}` : ""}
                     </p>

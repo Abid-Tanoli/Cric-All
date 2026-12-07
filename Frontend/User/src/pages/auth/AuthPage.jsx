@@ -42,8 +42,8 @@ export default function AuthPage({ initialMode = "login" }) {
             <button
               type="button"
               onClick={() => setMode("login")}
-              className={`min-h-[48px] rounded-xl px-4 py-3 text-xs font-black uppercase tracking-widest transition-all ${
-                mode === "login" ? "bg-cric-accent text-white" : "bg-cric-bg text-cric-muted hover:text-cric-text"
+              className={`min-h-[48px] rounded-xl px-4 py-3 text-sm font-black capitalize transition-all ${
+                mode === "login" ? "bg-cric-accent text-cric-on-accent" : "bg-cric-bg text-cric-muted hover:text-cric-text"
               }`}
             >
               Login
@@ -51,8 +51,8 @@ export default function AuthPage({ initialMode = "login" }) {
             <button
               type="button"
               onClick={() => setMode("register")}
-              className={`min-h-[48px] rounded-xl px-4 py-3 text-xs font-black uppercase tracking-widest transition-all ${
-                mode === "register" ? "bg-cric-accent text-white" : "bg-cric-bg text-cric-muted hover:text-cric-text"
+              className={`min-h-[48px] rounded-xl px-4 py-3 text-sm font-black capitalize transition-all ${
+                mode === "register" ? "bg-cric-accent text-cric-on-accent" : "bg-cric-bg text-cric-muted hover:text-cric-text"
               }`}
             >
               Register
@@ -60,7 +60,7 @@ export default function AuthPage({ initialMode = "login" }) {
             <button
               type="button"
               onClick={continueAsGuest}
-              className="min-h-[48px] rounded-xl border border-cric-border bg-cric-card px-4 py-3 text-xs font-black uppercase tracking-widest text-cric-muted transition-all hover:bg-cric-bg hover:text-cric-text"
+              className="min-h-[48px] rounded-xl border border-cric-border bg-cric-card px-4 py-3 text-sm font-black capitalize text-cric-muted transition-all hover:bg-cric-bg hover:text-cric-text"
             >
               Continue as Guest
             </button>

@@ -1,7 +1,7 @@
 import React from "react";
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import BottomNav, { opensKeyboard } from "../components/BottomNav";
 
 const renderAt = (path, user = null) =>
@@ -31,6 +31,36 @@ describe("Bottom navigation", () => {
       ["Join", "/register"],
     ]);
     expect(document.documentElement).toHaveClass("has-bottom-nav");
+  });
+
+  it("has More as a fifth button that opens the More sheet", () => {
+    const onOpenMore = vi.fn();
+    render(
+      <MemoryRouter initialEntries={["/"]}>
+        <BottomNav user={null} onOpenMore={onOpenMore} />
+      </MemoryRouter>
+    );
+    const more = within(bar()).getByRole("button", { name: "More" });
+    expect(more).toHaveAttribute("aria-haspopup", "dialog");
+    fireEvent.click(more);
+    expect(onOpenMore).toHaveBeenCalledTimes(1);
+  });
+
+  it("shows a red dot on Matches, with words for screen readers, while a match is live", () => {
+    const { rerender } = render(
+      <MemoryRouter initialEntries={["/"]}>
+        <BottomNav user={null} />
+      </MemoryRouter>
+    );
+    expect(screen.queryByTestId("live-dot")).toBeNull();
+    rerender(
+      <MemoryRouter initialEntries={["/"]}>
+        <BottomNav user={null} liveNow />
+      </MemoryRouter>
+    );
+    const matches = within(bar()).getByRole("link", { name: /^Matches\s*, live now$/ });
+    expect(within(matches).getByTestId("live-dot")).toHaveAttribute("aria-hidden", "true");
+    expect(screen.getAllByTestId("live-dot")).toHaveLength(1);
   });
 
   it("signed in, the last one is My club", () => {

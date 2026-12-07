@@ -163,7 +163,7 @@ export default function ManagePlayers() {
         <div className="flex gap-3">
           <Link
             to="/admin/bulk-import"
-            className="px-6 py-3 bg-slate-800 hover:bg-slate-700 text-white rounded-xl font-black text-xs uppercase tracking-widest shadow-lg transition-all active:scale-95"
+            className="px-6 py-3 bg-night hover:bg-night/90 text-night-foreground rounded-xl font-black text-sm capitalize shadow-lg transition-all active:scale-95"
           >
             Bulk Import
           </Link>
@@ -172,7 +172,7 @@ export default function ManagePlayers() {
               setEditingId(null);
               setEditingData({});
             }}
-            className="px-6 py-3 bg-cric-accent hover:bg-[#e55a2b] text-white rounded-xl font-black text-xs uppercase tracking-widest shadow-lg shadow-cric-accent/40 transition-all active:scale-95"
+            className="px-6 py-3 bg-cric-accent hover:bg-primary/90 text-cric-on-accent rounded-xl font-black text-sm capitalize shadow-lg shadow-cric-accent/40 transition-all active:scale-95"
           >
             Assign Entry
           </button>
@@ -184,7 +184,7 @@ export default function ManagePlayers() {
         <div className="xl:col-span-1 space-y-6">
           {/* Add/Edit Form */}
           <div className="bg-cric-card rounded-2xl shadow-xl p-6 border border-cric-border">
-            <h2 className="text-sm font-black text-cric-text uppercase tracking-widest mb-6 pb-4 border-b border-cric-border">
+            <h2 className="text-sm font-black text-cric-text capitalize mb-6 pb-4 border-b border-cric-border">
               {editingId ? "Edit Personnel" : "Draft New Player"}
             </h2>
             <PlayerForm
@@ -200,15 +200,16 @@ export default function ManagePlayers() {
 
           {/* Quick Filters */}
           <div className="bg-cric-card rounded-2xl shadow-xl p-6 border border-cric-border">
-            <h2 className="text-sm font-black text-cric-text uppercase tracking-widest mb-6 pb-4 border-b border-cric-border">
+            <h2 className="text-sm font-black text-cric-text capitalize mb-6 pb-4 border-b border-cric-border">
               Advanced Filters
             </h2>
             <div className="space-y-4">
               <div>
-                <label className="block text-[9px] font-black uppercase tracking-widest text-cric-muted mb-2">
+                <label htmlFor="players-filter-team" className="block text-sm font-black capitalize text-cric-muted mb-2">
                   Filter by Franchise
                 </label>
                 <select
+                  id="players-filter-team"
                   value={filterTeam}
                   onChange={(e) => {
                     setFilterTeam(e.target.value);
@@ -225,10 +226,11 @@ export default function ManagePlayers() {
                 </select>
               </div>
               <div>
-                <label className="block text-[9px] font-black uppercase tracking-widest text-cric-muted mb-2">
+                <label htmlFor="players-filter-campus" className="block text-sm font-black capitalize text-cric-muted mb-2">
                   Campus Location
                 </label>
                 <input
+                  id="players-filter-campus"
                   value={filterCampus}
                   onChange={(e) => {
                     setFilterCampus(e.target.value);
@@ -245,7 +247,7 @@ export default function ManagePlayers() {
         {/* Right Side: Player Grid */}
         <div className="xl:col-span-3">
           <div className="mb-6">
-            <h2 className="text-lg font-black text-cric-text uppercase tracking-widest mb-4">
+            <h2 className="text-lg font-black text-cric-text capitalize mb-4">
               Talent Roster ({pagination.totalPlayers || 0})
             </h2>
             <div className="relative">
@@ -253,6 +255,7 @@ export default function ManagePlayers() {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
               </svg>
               <input
+                aria-label="Search players"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 className="w-full pl-12 pr-6 py-4 bg-cric-card border border-cric-border rounded-2xl outline-none focus:ring-4 focus:ring-cric-accent/10 focus:border-cric-accent font-bold text-cric-text transition-all"
@@ -264,13 +267,13 @@ export default function ManagePlayers() {
           {/* Bulk Delete Actions */}
           {selectedPlayers.length > 0 && (
             <div className="mb-6 p-4 bg-cric-accent/5 border border-cric-accent/20 rounded-xl flex items-center justify-between">
-              <span className="text-sm font-black text-cric-text uppercase tracking-widest">
+              <span className="text-sm font-black text-cric-text capitalize">
                 {selectedPlayers.length} Selected
               </span>
               <button
                 onClick={handleBulkDelete}
                 disabled={bulkDeleting}
-                className="px-6 py-3 bg-red-600 hover:bg-red-500 disabled:opacity-50 disabled:cursor-not-allowed text-white rounded-xl font-black text-xs uppercase tracking-widest shadow-lg shadow-red-900/20 transition-all active:scale-95"
+                className="px-6 py-3 bg-destructive hover:bg-destructive/90 disabled:opacity-50 disabled:cursor-not-allowed text-destructive-foreground rounded-xl font-black text-sm capitalize shadow-sm transition-all active:scale-95"
               >
                 {bulkDeleting ? "Deleting..." : `Delete Selected (${selectedPlayers.length})`}
               </button>
@@ -280,7 +283,7 @@ export default function ManagePlayers() {
           {loading && players.length === 0 && (
             <div className="text-center py-20">
               <div className="inline-block animate-spin rounded-full h-12 w-12 border-4 border-cric-accent border-t-transparent"></div>
-              <p className="mt-4 text-xs font-black text-cric-muted uppercase tracking-widest">
+              <p className="mt-4 text-sm font-black text-cric-muted capitalize">
                 Accessing Records...
               </p>
             </div>
@@ -311,7 +314,7 @@ export default function ManagePlayers() {
                         className="w-16 h-16 rounded-xl object-cover border-2 border-cric-border"
                       />
                     ) : (
-                      <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-cric-accent to-[#e55a2b] flex items-center justify-center text-white font-black text-lg border-2 border-cric-border">
+                      <div className="w-16 h-16 rounded-xl bg-night flex items-center justify-center text-white font-black text-lg border-2 border-cric-border">
                         {p.name?.substring(0, 2).toUpperCase()}
                       </div>
                     )}
@@ -322,11 +325,11 @@ export default function ManagePlayers() {
                       >
                         {p.name}
                       </Link>
-                      <p className="mt-1 flex flex-wrap items-center gap-1.5 text-xs font-bold text-cric-muted">
+                      <p className="mt-1 flex flex-wrap items-center gap-1.5 text-sm font-bold text-cric-muted">
                         <span>{p.role || "Prospect"}</span>
                         <BattingPositionBadge value={p.battingPosition} />
                       </p>
-                      <p className="text-[10px] font-bold text-cric-accent mt-1">
+                      <p className="text-sm font-bold text-cric-accent mt-1">
                         {p.team?.name || "Free Agent"}
                       </p>
                     </div>
@@ -334,10 +337,11 @@ export default function ManagePlayers() {
 
                   <div className="grid grid-cols-2 gap-3 mb-4">
                     <div className="bg-cric-bg rounded-xl p-3 border border-cric-border">
-                      <p className="text-[9px] font-black uppercase tracking-widest text-cric-muted">
+                      <label htmlFor={`runs-${p._id}`} className="block text-sm font-black capitalize text-cric-muted">
                         Total Runs
-                      </p>
+                      </label>
                       <input
+                        id={`runs-${p._id}`}
                         type="number"
                         defaultValue={p.stats?.runs || 0}
                         onBlur={(e) =>
@@ -352,10 +356,11 @@ export default function ManagePlayers() {
                       />
                     </div>
                     <div className="bg-cric-bg rounded-xl p-3 border border-cric-border">
-                      <p className="text-[9px] font-black uppercase tracking-widest text-cric-muted">
+                      <label htmlFor={`wickets-${p._id}`} className="block text-sm font-black capitalize text-cric-muted">
                         Wickets
-                      </p>
+                      </label>
                       <input
+                        id={`wickets-${p._id}`}
                         type="number"
                         defaultValue={p.stats?.wickets || 0}
                         onBlur={(e) =>
@@ -366,7 +371,7 @@ export default function ManagePlayers() {
                             })
                           )
                         }
-                        className="w-full bg-transparent font-black text-cric-text outline-none focus:text-red-600 transition-colors"
+                        className="w-full bg-transparent font-black text-cric-text outline-none focus:text-destructive transition-colors"
                       />
                     </div>
                   </div>
@@ -374,20 +379,20 @@ export default function ManagePlayers() {
                   <div className="flex gap-2">
                     <Link
                       to={`/admin/players/${p._id}`}
-                      className="flex-1 py-2.5 bg-cric-bg hover:bg-cric-accent hover:text-white text-cric-muted font-bold text-[9px] uppercase tracking-widest rounded-xl transition-all border border-cric-border text-center"
+                      className="flex-1 py-2.5 bg-cric-bg hover:bg-cric-accent hover:text-cric-on-accent text-cric-muted font-bold text-sm capitalize rounded-xl transition-all border border-cric-border text-center"
                     >
                       Profile
                     </Link>
                     <button
                       onClick={() => handleEdit(p)}
-                      className="flex-1 py-2.5 bg-cric-bg hover:bg-cric-accent hover:text-white text-cric-muted font-bold text-[9px] uppercase tracking-widest rounded-xl transition-all border border-cric-border"
+                      className="flex-1 py-2.5 bg-cric-bg hover:bg-cric-accent hover:text-cric-on-accent text-cric-muted font-bold text-sm capitalize rounded-xl transition-all border border-cric-border"
                     >
                       Edit
                     </button>
                     <button
                       onClick={() => handleDelete(p._id)}
                       aria-label="Delete player"
-                      className="px-3 py-2.5 bg-cric-bg hover:bg-red-600 hover:text-white text-cric-muted font-bold rounded-xl transition-all border border-cric-border"
+                      className="px-3 py-2.5 bg-cric-bg hover:bg-destructive/90 hover:text-destructive-foreground text-cric-muted font-bold rounded-xl transition-all border border-cric-border"
                     >
                       <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
@@ -401,10 +406,10 @@ export default function ManagePlayers() {
 
           {players.length === 0 && !loading && (
             <div className="text-center py-20 bg-cric-card rounded-2xl border border-cric-border">
-              <p className="text-sm font-black text-cric-muted uppercase tracking-widest">
+              <p className="text-sm font-black text-cric-muted capitalize">
                 No Personnel Recorded
               </p>
-              <p className="text-xs text-cric-muted mt-2">
+              <p className="text-sm text-cric-muted mt-2">
                 Try adjusting your filters or search criteria.
               </p>
             </div>
@@ -416,17 +421,17 @@ export default function ManagePlayers() {
               <button
                 onClick={() => setPage((prev) => Math.max(prev - 1, 1))}
                 disabled={page === 1}
-                className="px-3 sm:px-6 py-2 sm:py-3 bg-cric-card border border-cric-border rounded-xl hover:bg-cric-bg disabled:opacity-30 disabled:cursor-not-allowed text-[9px] sm:text-[10px] font-black uppercase tracking-widest transition-all text-cric-text"
+                className="px-3 sm:px-6 py-2 sm:py-3 bg-cric-card border border-cric-border rounded-xl hover:bg-cric-bg disabled:opacity-30 disabled:cursor-not-allowed text-sm sm:text-sm font-black capitalize transition-all text-cric-text"
               >
                 Prev
               </button>
-              <span className="text-[10px] sm:text-xs font-black text-cric-muted whitespace-nowrap">
+              <span className="text-sm sm:text-sm font-black text-cric-muted whitespace-nowrap">
                 Page {pagination.currentPage} / {pagination.totalPages}
               </span>
               <button
                 onClick={() => setPage((prev) => Math.min(prev + 1, pagination.totalPages))}
                 disabled={page === pagination.totalPages}
-                className="px-3 sm:px-6 py-2 sm:py-3 bg-cric-accent text-white rounded-xl hover:bg-[#e55a2b] disabled:opacity-30 disabled:cursor-not-allowed text-[9px] sm:text-[10px] font-black uppercase tracking-widest transition-all shadow-xl"
+                className="px-3 sm:px-6 py-2 sm:py-3 bg-cric-accent text-cric-on-accent rounded-xl hover:bg-primary/90 disabled:opacity-30 disabled:cursor-not-allowed text-sm sm:text-sm font-black capitalize transition-all shadow-xl"
               >
                 Next
               </button>

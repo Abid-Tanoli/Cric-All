@@ -36,15 +36,15 @@ export default function WagonWheel({ battingData, innings }) {
   const dotBalls = balls.filter(b => b.runs === 0 && !b.isWide && !b.isNoBall).length;
 
   return (
-    <div className="bg-[#1e293b] rounded-xl border border-[#334155] p-6">
-      <h3 className="text-[#94a3b8] text-xs font-bold uppercase tracking-widest mb-4">Wagon Wheel</h3>
+    <div className="bg-card rounded-xl border border-border p-6">
+      <h3 className="text-muted-foreground text-sm font-bold mb-4">Wagon Wheel</h3>
 
       <div className="flex flex-col lg:flex-row items-center gap-8">
         <div className="relative w-64 h-64">
           <svg viewBox="0 0 200 200" className="w-full h-full">
-            <circle cx="100" cy="100" r="95" fill="none" stroke="#334155" strokeWidth="1" />
-            <circle cx="100" cy="100" r="60" fill="none" stroke="#334155" strokeWidth="1" />
-            <circle cx="100" cy="100" r="30" fill="#1e293b" stroke="#334155" strokeWidth="1" />
+            <circle cx="100" cy="100" r="95" fill="none" stroke="var(--border)" strokeWidth="1" />
+            <circle cx="100" cy="100" r="60" fill="none" stroke="var(--border)" strokeWidth="1" />
+            <circle cx="100" cy="100" r="30" fill="var(--muted)" stroke="var(--border)" strokeWidth="1" />
 
             {[0, 45, 90, 135, 180, 225, 270, 315].map((angle, i) => {
               const rad = (angle - 90) * (Math.PI / 180);
@@ -52,7 +52,7 @@ export default function WagonWheel({ battingData, innings }) {
               const y1 = 100 + 30 * Math.sin(rad);
               const x2 = 100 + 95 * Math.cos(rad);
               const y2 = 100 + 95 * Math.sin(rad);
-              return <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke="#334155" strokeWidth="1" />;
+              return <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke="var(--border)" strokeWidth="1" />;
             })}
 
             {balls.map((ball, i) => {
@@ -66,42 +66,42 @@ export default function WagonWheel({ battingData, innings }) {
                   cx={x}
                   cy={y}
                   r={ball.isBoundary ? 4 : 2}
-                  fill={ball.runs === 6 ? '#f59e0b' : ball.runs === 4 ? '#3b82f6' : '#94a3b8'}
+                  fill={ball.runs === 6 ? 'var(--ball-six)' : ball.runs === 4 ? 'var(--ball-four)' : 'var(--muted-foreground)'}
                   opacity={0.8}
                 />
               );
             })}
 
-            <text x="100" y="105" textAnchor="middle" fill="#fff" fontSize="8" fontWeight="bold">Batsman</text>
+            <text x="100" y="105" textAnchor="middle" fill="var(--foreground)" fontSize="14" fontWeight="bold">Batter</text>
           </svg>
         </div>
 
         <div className="space-y-4">
           <div className="grid grid-cols-2 gap-4">
-            <div className="bg-[#0f172a] p-3 rounded">
-              <div className="text-xs text-[#94a3b8] uppercase">Total Balls</div>
-              <div className="text-xl font-rajdhani font-bold text-white">{totalBalls}</div>
+            <div className="bg-background p-3 rounded">
+              <div className="text-sm text-muted-foreground">Total Balls</div>
+              <div className="text-xl font-display font-bold text-foreground">{totalBalls}</div>
             </div>
-            <div className="bg-[#0f172a] p-3 rounded">
-              <div className="text-xs text-[#94a3b8] uppercase">Boundaries</div>
-              <div className="text-xl font-rajdhani font-bold text-[#3b82f6]">{boundaries}</div>
+            <div className="bg-background p-3 rounded">
+              <div className="text-sm text-muted-foreground">Boundaries</div>
+              <div className="text-xl font-display font-bold text-link">{boundaries}</div>
             </div>
-            <div className="bg-[#0f172a] p-3 rounded">
-              <div className="text-xs text-[#94a3b8] uppercase">Dot Balls</div>
-              <div className="text-xl font-rajdhani font-bold text-white">{dotBalls}</div>
+            <div className="bg-background p-3 rounded">
+              <div className="text-sm text-muted-foreground">Dot Balls</div>
+              <div className="text-xl font-display font-bold text-foreground">{dotBalls}</div>
             </div>
-            <div className="bg-[#0f172a] p-3 rounded">
-              <div className="text-xs text-[#94a3b8] uppercase">Boundary %</div>
-              <div className="text-xl font-rajdhani font-bold text-[#22c55e]">
+            <div className="bg-background p-3 rounded">
+              <div className="text-sm text-muted-foreground">Boundary %</div>
+              <div className="text-xl font-display font-bold text-success">
                 {((boundaries / totalBalls) * 100).toFixed(1)}%
               </div>
             </div>
           </div>
 
-          <div className="flex gap-2 text-xs">
-            <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-[#f59e0b]"></span> 6s</span>
-            <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-[#3b82f6]"></span> 4s</span>
-            <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-[#94a3b8]"></span> Other</span>
+          <div className="flex gap-2 text-sm">
+            <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-primary"></span> 6s</span>
+            <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-link"></span> 4s</span>
+            <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-muted-foreground"></span> Other</span>
           </div>
         </div>
       </div>

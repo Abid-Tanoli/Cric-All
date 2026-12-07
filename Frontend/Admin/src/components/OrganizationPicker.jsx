@@ -162,9 +162,9 @@ export default function OrganizationPicker({
   return (
     <div className="space-y-3">
       {loading ? (
-        <p className="text-xs text-slate-500">Loading organizations...</p>
+        <p className="text-sm text-muted-foreground">Loading organizations...</p>
       ) : chain.length === 0 ? (
-        <p className="text-xs text-slate-500">
+        <p className="text-sm text-muted-foreground">
           No organizations yet — add one below.
         </p>
       ) : (
@@ -172,14 +172,14 @@ export default function OrganizationPicker({
           const isDeepest = i === chain.length - 1;
           return (
             <div key={i} className="space-y-1">
-              <label className="text-[10px] font-black uppercase text-slate-400 block mb-1">
+              <label className="text-sm font-black capitalize text-muted-foreground block mb-1">
                 {i === 0 ? "Organization" : `Sub Level ${i}`}
               </label>
               <div className="flex flex-wrap items-center gap-2">
-                <select
+                <select aria-label={i === 0 ? "Organization" : `Sub Level ${i}`}
                   value={level.selected?._id || ""}
                   onChange={(e) => handleSelect(i, e.target.value)}
-                  className="flex-1 min-w-[180px] p-3 bg-white border border-slate-200 rounded-xl font-bold text-slate-800"
+                  className="flex-1 min-w-[180px] p-3 bg-white border border-border rounded-xl font-bold text-foreground"
                 >
                   <option value="">
                     {i === 0 ? "-- Select Organization --" : "-- Stop here --"}
@@ -197,7 +197,7 @@ export default function OrganizationPicker({
                       setAddingAt(addingAt === i ? null : i);
                       setAddError("");
                     }}
-                    className="px-3 py-3 text-xs font-black uppercase tracking-wider text-blue-700 bg-blue-50 border border-blue-200 rounded-xl hover:bg-blue-100 transition-colors"
+                    className="px-3 py-3 text-sm font-black capitalize text-link bg-link/10 border border-link/30 rounded-xl hover:bg-link/10 transition-colors"
                   >
                     {leaf ? "+ Add sub-organization" : "+ Add organization"}
                   </button>
@@ -211,13 +211,13 @@ export default function OrganizationPicker({
                     onChange={(e) => setNewOrgName(e.target.value)}
                     onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), submitAdd())}
                     placeholder={i === 0 ? "New organization name" : "New sub-organization name"}
-                    className="flex-1 min-w-[180px] p-3 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800"
+                    className="flex-1 min-w-[180px] p-3 bg-muted border border-border rounded-xl font-bold text-foreground"
                   />
                   <button
                     type="button"
                     onClick={submitAdd}
                     disabled={!newOrgName.trim()}
-                    className="px-4 py-3 text-xs font-black uppercase tracking-wider text-white bg-blue-600 hover:bg-blue-500 rounded-xl disabled:opacity-40 transition-colors"
+                    className="px-4 py-3 text-sm font-black capitalize text-link-foreground bg-link hover:bg-link/90 rounded-xl disabled:opacity-40 transition-colors"
                   >
                     Add
                   </button>
@@ -228,10 +228,10 @@ export default function OrganizationPicker({
         })
       )}
 
-      {addError && <p className="text-xs text-red-500 font-bold">{addError}</p>}
+      {addError && <p className="text-sm text-destructive font-bold">{addError}</p>}
 
       {!loading && chain.length > 0 && (
-        <p className="text-xs text-slate-500 italic">
+        <p className="text-sm text-muted-foreground italic">
           Chain:{" "}
           {chain.filter((l) => l.selected).map((l) => l.selected.name).join(" → ") ||
             "None"}
@@ -239,7 +239,7 @@ export default function OrganizationPicker({
       )}
 
       {!loading && valueName && !leaf && (
-        <p className="text-xs text-slate-500">Previously selected: {valueName}</p>
+        <p className="text-sm text-muted-foreground">Previously selected: {valueName}</p>
       )}
     </div>
   );

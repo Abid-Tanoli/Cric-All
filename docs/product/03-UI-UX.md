@@ -70,9 +70,9 @@ Medhi ke papers ka poora matn nahi parha ja saka; yeh unke khulase se hai.
 | Score | 40px+ bold |
 | Button | unchai **56px**, scoring pad 64px, aapas mein 8px |
 | Target | kam se kam 48×48 ([Google/Apple 48/44](https://smashingmagazine.com/2024/07/getting-bottom-minimum-wcag-conformant-interactive-element-size/)) |
-| Contrast | Text 4.5:1. Naranji button `#c2410c` par safed = **5.18:1**, ya `#ff6b35` par kala `#0a0e14` = **6.82:1** |
-| Rang | Hara `#15803d` (5.02:1) = haan/live theek; Laal `#b91c1c` (6.47:1) = wicket/khatra; Naranji = asal button |
-| Haroof | App: Inter (maujooda). Urdu madad: Noto Naskh Arabic 15px, `line-height` 1.8. Uppercase aur chaura tracking mana |
+| Contrast | Text 4.5:1. Asal button Tape Yellow `#ffc20e` par Night Ink `#14213d` text = **9.87:1**; peela kabhi text nahi (safed par 1.62:1). Links Boundary Blue `#1f4fd1` = **6.78:1** (Dec 2026 brand refresh, route B; tafseel `docs/brand` aur design-system skill mein) |
+| Rang | Hara `#1e7d4f` (5.12:1) = haan/saved; Laal `#c8102e` (5.88:1) = wicket/khatra/live, hamesha lafz "Live" ke saath; Tape Yellow = asal button |
+| Haroof | App: Atkinson Hyperlegible Next (text), Barlow Semi Condensed (score, bari headings). Urdu madad: Noto Naskh Arabic 15px, `line-height` 1.8. Uppercase aur chaura tracking mana |
 | Hindse | 0–9 |
 | Urdu | Sirf form field ke neeche, ghalti aur tasdeeq mein; us line par `lang="ur" dir="rtl"`. Page LTR rahe |
 | Motion | Chalta text mana (NN/g) |

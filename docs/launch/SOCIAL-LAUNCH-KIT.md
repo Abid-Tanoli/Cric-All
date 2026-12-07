@@ -4,7 +4,8 @@ Tareekh: 29 Nov 2026. Kis ke liye: malik. Accounts **aap khud** banayenge; is fi
 
 Brand:
 - **Naam:** CricAll.
-- **Rang:** gehra `#0a0e14`, naranji `#ff6b35`, safed. Safed background par naranji text ho to `#c2410c` (parhne mein saaf, 5.18:1).
+- **Rang (Dec 2026 ka naya brand, "Tape Ball"):** Night Ink `#14213d` (gehra background, safed text 16:1), Tape Yellow `#ffc20e` (sirf bharne ka rang: us par hamesha Night Ink text, 9.9:1; safed par peela text kabhi nahi, 1.6:1), Boundary Blue `#1f4fd1` (links, safed par 6.8:1), safed. Purana naranji `#ff6b35` ab istemal nahi hota.
+- **Haroof:** Atkinson Hyperlegible Next (text), Barlow Semi Condensed (score aur bari headings).
 - **Logo:** `Frontend/Shared/branding/logo-emblem.png`.
 - **Website:** https://cricall.online
 

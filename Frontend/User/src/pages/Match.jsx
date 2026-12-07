@@ -324,7 +324,7 @@ const Match = () => {
   }
 
   return (
-    <div className="min-h-screen bg-cric-bg overflow-x-hidden">
+    <div className="min-h-screen bg-cric-bg overflow-x-clip">
       <div className="border-b border-cric-border bg-cric-card">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-2 sm:px-6">
           {/* History-aware Back (falls back to Live when opened from a link). */}

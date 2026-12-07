@@ -27,13 +27,13 @@ function CompetitionCard({ orgId, competition, kind, canManage, onOpen, onEdit }
     <div className={cardSubtle}>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="truncate text-sm font-black uppercase tracking-wide">{competition.name}</p>
-          <p className="mt-1 text-xs font-semibold text-cric-muted">
+          <p className="truncate text-sm font-black capitalize">{competition.name}</p>
+          <p className="mt-1 text-sm font-semibold text-cric-muted">
             {label} · {competition.format || competition.matchType || "—"} ·{" "}
             {teamCount(competition)} team{teamCount(competition) === 1 ? "" : "s"}
             {competition.venue ? ` · ${competition.venue}` : ""}
           </p>
-          <p className="mt-1 text-[10px] font-black uppercase tracking-widest text-cric-muted">
+          <p className="mt-1 text-sm font-black capitalize text-cric-muted">
             {formatDate(competition.startDate)} – {formatDate(competition.endDate)} ·{" "}
             {competition.status || "upcoming"}
           </p>
@@ -152,7 +152,7 @@ export default function OrgCompetitions({ orgId, access, onChanged }) {
           <div>
             <p className={eyebrow}>Competitions</p>
             <h2 className={sectionTitle}>Tournaments &amp; series</h2>
-            <p className="mt-1 text-xs font-semibold text-cric-muted">
+            <p className="mt-1 text-sm font-semibold text-cric-muted">
               Tournaments and series your organization owns. Owners and managers can enter teams,
               build fixtures, keep squads, points and awards.
             </p>
@@ -245,7 +245,7 @@ export default function OrgCompetitions({ orgId, access, onChanged }) {
               ) : null}
             </div>
             {tournaments.length === 0 ? (
-              <p className="mt-3 text-xs font-semibold text-cric-muted">
+              <p className="mt-3 text-sm font-semibold text-cric-muted">
                 No tournaments yet.
                 {canManage ? " Create one above to start entering teams and fixtures." : ""}
               </p>
@@ -285,7 +285,7 @@ export default function OrgCompetitions({ orgId, access, onChanged }) {
               ) : null}
             </div>
             {series.length === 0 ? (
-              <p className="mt-3 text-xs font-semibold text-cric-muted">
+              <p className="mt-3 text-sm font-semibold text-cric-muted">
                 No series yet.
                 {canManage ? " Create one above and pick the teams taking part." : ""}
               </p>

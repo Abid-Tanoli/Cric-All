@@ -1,16 +1,16 @@
 import { featureFlags } from "../config/features";
 import { useCommunityConfig } from "../community/CommunityConfigContext";
-import { useCommunityHasPosts } from "../hooks/useCommunityHasPosts";
 import { useCricketProviderStatus, isProviderConfigured } from "../hooks/useCricketProviderStatus";
 
 /**
- * The browse sections after Home, Matches and Tournaments: the desktop header
- * lists them, and on a phone they sit under "More" (03-UI-UX.md §5).
+ * The browse sections after Home, Matches and Tournaments (03-UI-UX.md §5).
+ * Items with `desktop: true` are links in the desktop header; the rest sit in
+ * its More menu. Phones and tablets list every item, in this order, in the More
+ * sheet, so Community comes first there.
  *
- * - Community is a RUNTIME switch (backend setting), not a build flag: it only
- *   appears once GET /community/config says it is on. An empty feed is hidden
- *   too, so visitors are not sent to a blank section; /community itself stays
- *   reachable by URL.
+ * - Community is a RUNTIME switch (backend setting, Admin → Community), not a
+ *   build flag: it appears as soon as GET /community/config says it is on, even
+ *   before the first post (the page invites one). Switched off, it is hidden.
  * - International is also a RUNTIME switch: without a provider configured on
  *   the server the page only shows a "provider unavailable" banner, so it stays
  *   hidden until GET /international/status says one exists.
@@ -21,14 +21,13 @@ import { useCricketProviderStatus, isProviderConfigured } from "../hooks/useCric
  */
 export function useBrowseSections() {
   const { enabled: communityEnabled } = useCommunityConfig();
-  const showCommunity = useCommunityHasPosts(communityEnabled);
   const providerStatus = useCricketProviderStatus();
   const flags = featureFlags();
   return [
+    ...(communityEnabled ? [{ name: "Community", path: "/community", desktop: true }] : []),
+    { name: "Teams", path: "/teams", desktop: true },
+    { name: "Players", path: "/players", desktop: true },
     ...(flags.international && isProviderConfigured(providerStatus) ? [{ name: "International", path: "/international" }] : []),
-    { name: "Teams", path: "/teams" },
-    { name: "Players", path: "/players" },
-    ...(showCommunity ? [{ name: "Community", path: "/community" }] : []),
     ...(flags.highlights ? [{ name: "Highlights", path: "/highlights" }] : []),
     ...(flags.cricketNews ? [{ name: "News", path: "/cricket-news" }] : []),
     ...(flags.videos ? [{ name: "Videos", path: "/videos" }] : []),

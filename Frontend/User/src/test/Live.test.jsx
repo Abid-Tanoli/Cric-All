@@ -102,7 +102,8 @@ describe("Live page", () => {
   it("labels an innings break as a break, not as live play", async () => {
     renderLive([{ ...liveMatch, status: "innings-break" }]);
     expect(await screen.findByText("Innings Break")).toBeInTheDocument();
-    expect(screen.queryByText("LIVE")).not.toBeInTheDocument();
+    // The Live filter button stays; no match card is badged Live.
+    expect(screen.queryAllByText("Live").filter((el) => !el.closest("button"))).toHaveLength(0);
   });
 
   it("credits each innings to the team that batted it and names the toss winner", async () => {

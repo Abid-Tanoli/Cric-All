@@ -33,7 +33,7 @@ export default function OrgTypeFilter({
   };
 
   return (
-    <label className={`flex flex-col gap-1 text-[10px] font-black uppercase tracking-widest text-cric-muted ${className}`}>
+    <label className={`flex flex-col gap-1 text-sm font-black capitalize text-cric-muted ${className}`}>
       {label}
       <select
         aria-label={ariaLabel}
@@ -44,7 +44,7 @@ export default function OrgTypeFilter({
         <option value={ALL}>All types</option>
         {options.map((option) => (
           <option key={option.value} value={option.value}>
-            {option.icon ? `${option.icon} ` : ""}{option.label}
+            {option.label}
           </option>
         ))}
       </select>

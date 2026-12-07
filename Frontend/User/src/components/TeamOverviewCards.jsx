@@ -85,37 +85,37 @@ export function TeamMatchRow({ match, teamId, live = false, result = false, club
     >
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-[10px] font-bold uppercase tracking-wider text-cric-muted">
+          <p className="text-sm font-bold capitalize text-cric-muted">
             {live ? 'In progress' : formatMatchWhen(match.startAt)}
           </p>
           <p className="mt-1 truncate font-bold text-cric-text">{title}</p>
-          {meta ? <p className="truncate text-xs text-cric-muted">{meta}</p> : null}
+          {meta ? <p className="truncate text-sm text-cric-muted">{meta}</p> : null}
           {club && clubScores.length ? (
-            <p className="mt-1 text-xs font-bold text-cric-text">{clubScores.join(' • ')}</p>
+            <p className="mt-1 text-sm font-bold text-cric-text">{clubScores.join(' • ')}</p>
           ) : null}
           {!club && (ourScore || theirScore) && (
-            <p className="mt-1 text-xs font-bold text-cric-text">
+            <p className="mt-1 text-sm font-bold text-cric-text">
               {ourScore || '—'} <span className="font-semibold text-cric-muted">vs</span> {theirScore || '—'}
             </p>
           )}
-          {resultText ? <p className="mt-1 text-xs text-cric-muted">{resultText}</p> : null}
+          {resultText ? <p className="mt-1 text-sm text-cric-muted">{resultText}</p> : null}
         </div>
         {live ? (
-          <span className="shrink-0 rounded-full bg-red-600 px-2 py-1 text-[10px] font-black uppercase tracking-wider text-white">
+          <span className="shrink-0 rounded-full bg-destructive px-2 py-1 text-sm font-black capitalize text-destructive-foreground">
             Live
           </span>
         ) : club ? (
           <span
-            className={`shrink-0 rounded-full px-3 py-1 text-xs font-bold ${
-              result ? 'bg-slate-100 text-slate-700' : 'bg-blue-100 text-blue-800'
+            className={`shrink-0 rounded-full px-3 py-1 text-sm font-bold ${
+              result ? 'bg-muted text-muted-foreground' : 'bg-link/10 text-link'
             }`}
           >
             {result ? 'Result' : 'Upcoming'}
           </span>
         ) : result ? (
           <span
-            className={`shrink-0 rounded-full px-3 py-1 text-xs font-bold ${
-              won ? 'bg-green-100 text-green-800' : lost ? 'bg-red-100 text-red-800' : 'bg-slate-100 text-slate-700'
+            className={`shrink-0 rounded-full px-3 py-1 text-sm font-bold ${
+              won ? 'bg-success/5 text-success' : lost ? 'bg-destructive/10 text-destructive' : 'bg-muted text-muted-foreground'
             }`}
           >
             {won ? 'Won' : lost ? 'Lost' : 'No result'}
@@ -131,8 +131,8 @@ export function PerformerCard({ label, performer, detail }) {
   if (!performer || !performer._id) {
     return (
       <div className="rounded-xl border border-dashed border-cric-border bg-cric-bg px-4 py-5 text-center">
-        <p className="text-[10px] font-black uppercase tracking-widest text-cric-muted">{label}</p>
-        <p className="mt-2 text-xs font-semibold text-cric-muted">No data yet</p>
+        <p className="text-sm font-black capitalize text-cric-muted">{label}</p>
+        <p className="mt-2 text-sm font-semibold text-cric-muted">No data yet</p>
       </div>
     );
   }
@@ -141,7 +141,7 @@ export function PerformerCard({ label, performer, detail }) {
       to={`/players/${performer._id}`}
       className="flex items-center gap-3 rounded-xl border border-cric-border bg-cric-bg px-4 py-3 transition-all hover:border-cric-accent"
     >
-      <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-cric-accent font-black text-white">
+      <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-cric-accent font-black text-cric-on-accent">
         {performer.imageUrl ? (
           <SafeImage src={performer.imageUrl} alt="" className="h-full w-full object-cover" />
         ) : (
@@ -149,9 +149,9 @@ export function PerformerCard({ label, performer, detail }) {
         )}
       </div>
       <div className="min-w-0">
-        <p className="text-[10px] font-black uppercase tracking-widest text-cric-muted">{label}</p>
+        <p className="text-sm font-black capitalize text-cric-muted">{label}</p>
         <p className="truncate font-bold text-cric-text">{performer.name || 'Player'}</p>
-        <p className="text-xs text-cric-muted">{detail(performer)}</p>
+        <p className="text-sm text-cric-muted">{detail(performer)}</p>
       </div>
     </Link>
   );

@@ -72,7 +72,7 @@ export default function BlogGallery({ category, relatedId }) {
                 alt={blog.title} 
               />
             ) : (
-                <div className="w-full h-full bg-cric-accent flex items-center justify-center text-white font-black text-2xl italic">
+                <div className="w-full h-full bg-cric-accent flex items-center justify-center text-cric-on-accent font-black text-2xl italic">
                    BQ NEWS
                 </div>
             )}
@@ -81,35 +81,35 @@ export default function BlogGallery({ category, relatedId }) {
             
             {blog.videoUrl && (
               <div className="absolute inset-0 flex items-center justify-center">
-                <div className="w-14 h-14 bg-red-600 text-white rounded-full flex items-center justify-center shadow-2xl transform group-hover:scale-110 transition-transform">
+                <div className="w-14 h-14 bg-destructive text-destructive-foreground rounded-full flex items-center justify-center shadow-2xl transform group-hover:scale-110 transition-transform">
                    <svg className="w-8 h-8 ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
                 </div>
               </div>
             )}
             
             {blog.isLive && (
-              <div className="absolute top-4 left-4 bg-red-600 text-white px-3 py-1 rounded-lg text-[9px] font-black uppercase tracking-widest animate-pulse border border-white/20">
+              <div className="absolute top-4 left-4 bg-destructive text-destructive-foreground px-3 py-1 rounded-lg text-sm font-black capitalize animate-pulse border border-white/20">
                 LIVE NOW
               </div>
             )}
             
             <div className="absolute bottom-4 left-4 right-4 translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
-               <span className="text-[9px] font-black text-white uppercase tracking-widest bg-white/20 backdrop-blur-md px-3 py-1 rounded-full border border-white/10">
+               <span className="text-sm font-black text-white capitalize bg-white/20 backdrop-blur-md px-3 py-1 rounded-full border border-white/10">
                   Read Article →
                </span>
             </div>
           </div>
           
           <div className="px-1">
-             <h3 className="font-black text-cric-text leading-tight line-clamp-2 group-hover:text-blue-600 transition-colors text-lg uppercase tracking-tighter italic">
+             <h3 className="font-black text-cric-text leading-tight line-clamp-2 group-hover:text-link transition-colors text-lg capitalize tracking-tighter italic">
                {blog.title}
              </h3>
              <div className="flex items-center gap-3 mt-3">
-                <p className="text-[10px] text-blue-600 font-black uppercase tracking-widest">
+                <p className="text-sm text-link font-black capitalize">
                    {blog.category || "General"}
                 </p>
                 <span className="w-1 h-1 bg-cric-border rounded-full" />
-                <p className="text-[9px] text-cric-muted font-bold uppercase tracking-widest">
+                <p className="text-sm text-cric-muted font-bold capitalize">
                    {new Date(blog.createdAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}
                 </p>
              </div>

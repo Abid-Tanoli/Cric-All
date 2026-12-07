@@ -119,7 +119,7 @@ export default defineConfig(({ mode }) => {
         injectManifest: {
           // index.html is deliberately NOT precached: the page shell always comes
           // from the network first, so a deploy is visible immediately.
-          globPatterns: ['**/*.{js,css,svg,png,ico,webmanifest}', 'offline.html'],
+          globPatterns: ['**/*.{js,css,svg,png,ico,webmanifest,woff2}', 'offline.html'],
           globIgnores: ['**/*.map'],
         },
       }),
@@ -146,6 +146,9 @@ export default defineConfig(({ mode }) => {
         'clsx': path.resolve(currentDir, 'node_modules/clsx'),
         'tailwind-merge': path.resolve(currentDir, 'node_modules/tailwind-merge'),
         'sonner': path.resolve(currentDir, 'node_modules/sonner'),
+        // shadcn components from `npx shadcn add` import cn and lucide-react.
+        'cn': path.resolve(currentDir, 'node_modules/cn'),
+        'lucide-react': path.resolve(currentDir, 'node_modules/lucide-react'),
       },
     },
     server: {

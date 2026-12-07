@@ -25,18 +25,18 @@ export default React.memo(function FielderSelector({ players, selectedPlayer, on
 
   return (
     <div className="space-y-4 p-5 rounded-3xl border border-cric-border bg-black/5 dark:bg-white/5">
-      <h4 className="text-[10px] font-black uppercase text-slate-500 tracking-[0.3em]">
+      <h4 className="text-sm font-black capitalize text-muted-foreground">
         FIELDER SELECTION
       </h4>
-      <p className="text-[9px] text-cric-muted">
+      <p className="text-sm text-cric-muted">
         Select which fielder fielded the ball
       </p>
 
       <div className="space-y-2">
-        <label className="text-[9px] font-black uppercase text-slate-500 tracking-widest pl-2">
+        <label className="text-sm font-black capitalize text-muted-foreground pl-2">
           Fielder
         </label>
-        <select
+        <select aria-label="Fielder"
           value={selectedPlayer || ""}
           onChange={e => onPlayerChange(e.target.value)}
           className="w-full bg-black/5 dark:bg-white/5 border border-cric-border rounded-2xl p-4 text-cric-text font-bold outline-none appearance-none cursor-pointer hover:bg-black/10 transition-all"
@@ -49,7 +49,7 @@ export default React.memo(function FielderSelector({ players, selectedPlayer, on
       </div>
 
       <div className="space-y-2">
-        <label className="text-[9px] font-black uppercase text-slate-500 tracking-widest pl-2">
+        <label className="text-sm font-black capitalize text-muted-foreground pl-2">
           Fielding Position
         </label>
         {loading ? (
@@ -57,9 +57,9 @@ export default React.memo(function FielderSelector({ players, selectedPlayer, on
             Loading positions...
           </div>
         ) : error ? (
-          <p role="alert" className="text-sm font-bold text-red-600">{error}</p>
+          <p role="alert" className="text-sm font-bold text-destructive">{error}</p>
         ) : (
-          <select
+          <select aria-label="Fielding position"
             value={selectedPosition || ""}
             onChange={e => onPositionChange(e.target.value)}
             className="w-full bg-black/5 dark:bg-white/5 border border-cric-border rounded-2xl p-4 text-cric-text font-bold outline-none appearance-none cursor-pointer hover:bg-black/10 transition-all"

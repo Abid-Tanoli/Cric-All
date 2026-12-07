@@ -24,10 +24,10 @@ export default function CommunityCreate() {
   return (
     <RequireAuth message="Sign in to share a post with the community.">
       <div className="mx-auto max-w-2xl px-4 py-6 sm:py-8">
-        <Link to="/community" className="text-[10px] font-black uppercase tracking-widest text-cric-muted hover:text-cric-accent">
+        <Link to="/community" className="text-sm font-black capitalize text-cric-muted hover:text-cric-accent">
           ← Back to community
         </Link>
-        <h1 className="mt-3 text-xl font-black uppercase tracking-widest text-cric-text">New post</h1>
+        <h1 className="mt-3 text-xl font-black text-cric-text">New post</h1>
         <div className={`mt-4 ${card}`}>
           <PostForm
             mode="create"
@@ -36,7 +36,7 @@ export default function CommunityCreate() {
           />
         </div>
         {postMode === "approval" ? (
-          <p className="mt-3 text-center text-[10px] font-bold uppercase tracking-widest text-amber-600">
+          <p className="mt-3 text-center text-sm font-bold capitalize text-warning">
             New posts are reviewed by an admin before they appear publicly.
           </p>
         ) : null}

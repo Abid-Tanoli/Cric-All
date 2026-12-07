@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 
-const COLORS = { bar1: '#4f46e5', bar2: '#f59e0b', wicket: '#ef4444' };
+// Team colours from the chart palette; they follow the theme.
+const COLORS = { bar1: 'var(--chart-1)', bar2: 'var(--chart-2)', wicket: 'var(--destructive)' };
 
 export default function ManhattanGraph({ match, innings = 0, compact = false }) {
   const inn1 = match?.innings?.[0];
@@ -26,7 +27,7 @@ export default function ManhattanGraph({ match, innings = 0, compact = false }) 
   }, [inn1, inn2]);
 
   if (data.rows.length === 0) {
-    return <div className="text-gray-500 text-sm text-center py-8">No over data available</div>;
+    return <div className="text-muted-foreground text-sm text-center py-8">No over data available</div>;
   }
 
   const BARS_PER_GROUP = 2;
@@ -41,8 +42,8 @@ export default function ManhattanGraph({ match, innings = 0, compact = false }) 
   const groupW = barW * 2 + gap;
 
   return (
-    <div className="bg-gray-900 dark:bg-cric-card rounded-lg p-3 w-full max-w-full">
-      <div className="flex items-center gap-4 mb-3 text-xs">
+    <div className="bg-card rounded-lg p-3 w-full max-w-full">
+      <div className="flex items-center gap-4 mb-3 text-sm">
         <span className="flex items-center gap-1.5"><span className="w-3 h-3 rounded" style={{backgroundColor: COLORS.bar1}}></span>{team1Name}</span>
         <span className="flex items-center gap-1.5"><span className="w-3 h-3 rounded" style={{backgroundColor: COLORS.bar2}}></span>{team2Name}</span>
       </div>
@@ -51,8 +52,8 @@ export default function ManhattanGraph({ match, innings = 0, compact = false }) 
           const y = PAD.top + (chartH / 5) * i;
           return (
             <g key={i}>
-              <line x1={PAD.left} y1={y} x2={SVG_W - PAD.right} y2={y} stroke="#374151" strokeWidth="0.5" />
-              <text x={PAD.left - 4} y={y + 3} textAnchor="end" className="text-[8px]" fill="#6b7280">
+              <line x1={PAD.left} y1={y} x2={SVG_W - PAD.right} y2={y} stroke="var(--border)" strokeWidth="0.5" />
+              <text x={PAD.left - 4} y={y + 3} textAnchor="end" className="text-sm" fill="var(--muted-foreground)">
                 {Math.round(data.maxRuns * (1 - i / 5))}
               </text>
             </g>
@@ -67,33 +68,33 @@ export default function ManhattanGraph({ match, innings = 0, compact = false }) 
               <rect x={x - barW / 2} y={chartH + PAD.top - h1} width={barW} height={h1} fill={COLORS.bar1} rx="2" />
               <rect x={x + barW / 2} y={chartH + PAD.top - h2} width={barW} height={h2} fill={COLORS.bar2} rx="2" />
               {row.wicket1 > 0 && (
-                <text x={x} y={chartH + PAD.top - h1 - 4} textAnchor="middle" fill={COLORS.wicket} fontSize="8" fontWeight="bold">
+                <text x={x} y={chartH + PAD.top - h1 - 4} textAnchor="middle" fill={COLORS.wicket} fontSize="14" fontWeight="bold">
                   W
                 </text>
               )}
               {row.wicket2 > 0 && (
-                <text x={x + barW / 2 + barW / 2} y={chartH + PAD.top - h2 - 4} textAnchor="middle" fill={COLORS.wicket} fontSize="8" fontWeight="bold">
+                <text x={x + barW / 2 + barW / 2} y={chartH + PAD.top - h2 - 4} textAnchor="middle" fill={COLORS.wicket} fontSize="14" fontWeight="bold">
                   W
                 </text>
               )}
               {i % 2 === 0 && (
-                <text x={x + barW / 2} y={SVG_H - 4} textAnchor="middle" fill="#6b7280" fontSize="8">{row.over}</text>
+                <text x={x + barW / 2} y={SVG_H - 4} textAnchor="middle" fill="var(--muted-foreground)" fontSize="14">{row.over}</text>
               )}
             </g>
           );
         })}
       </svg>
       {!compact && inn1 && inn2 && (
-        <div className="grid grid-cols-2 gap-3 mt-2 text-xs">
-          <div className="bg-gray-800 rounded p-2">
-            <div className="text-gray-400">{team1Name} Highest Over</div>
-            <div className="text-white font-semibold">
+        <div className="grid grid-cols-2 gap-3 mt-2 text-sm">
+          <div className="bg-muted rounded p-2">
+            <div className="text-muted-foreground">{team1Name} Highest Over</div>
+            <div className="text-foreground font-semibold">
               {Math.max(...data.rows.map(r => r.runs1))} runs (Over {data.rows.findIndex(r => r.runs1 === Math.max(...data.rows.map(x => x.runs1))) + 1})
             </div>
           </div>
-          <div className="bg-gray-800 rounded p-2">
-            <div className="text-gray-400">{team2Name} Highest Over</div>
-            <div className="text-white font-semibold">
+          <div className="bg-muted rounded p-2">
+            <div className="text-muted-foreground">{team2Name} Highest Over</div>
+            <div className="text-foreground font-semibold">
               {Math.max(...data.rows.map(r => r.runs2))} runs (Over {data.rows.findIndex(r => r.runs2 === Math.max(...data.rows.map(x => x.runs2))) + 1})
             </div>
           </div>

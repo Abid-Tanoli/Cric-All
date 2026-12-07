@@ -1,5 +1,8 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap');
 @import "tailwindcss";
+/* Design tokens (route B, Tape Ball): docs/brand. Fonts are self-hosted and imported in main.jsx. */
+@import "tw-animate-css";
+@import "../../Shared/styles/shadcn-base.css";
+@import "../../Shared/styles/tokens.css";
 @import "../../Shared/styles/theme.css";
 @import "../../Shared/styles/ui-kit.css";
 @source "../../Shared";
@@ -64,7 +67,6 @@
   .match-meta {
     flex-direction: column;
     gap: 4px;
-    font-size: 12px;
   }
 }
 
@@ -82,7 +84,7 @@
   font-size: 14px;
 }
 @media (max-width: 480px) {
-  .score-tab { padding: 10px 14px; font-size: 13px; }
+  .score-tab { padding: 10px 14px; }
 }
 
 /* ─── SCORECARD TABLE ─── */
@@ -95,7 +97,7 @@
 @media (max-width: 480px) {
   .scorecard-table { min-width: 420px; }
   .scorecard-table td,
-  .scorecard-table th { padding: 8px 6px; font-size: 12px; }
+  .scorecard-table th { padding: 8px 6px; }
   .scorecard-table .col-player {
     max-width: 110px;
     overflow: hidden;
@@ -112,7 +114,7 @@
   font-size: 14px;
 }
 @media (max-width: 480px) {
-  .match-stats-bar { gap: 8px; font-size: 12px; }
+  .match-stats-bar { gap: 8px; }
   .match-stats-bar .stat-item { flex: 1 1 calc(50% - 8px); }
 }
 
@@ -124,7 +126,6 @@
 }
 @media (max-width: 480px) {
   .boundary-meter { gap: 12px; }
-  .boundary-item { font-size: 13px; }
 }
 
 /* ─── SERIES STATS TABLE ─── */
@@ -136,7 +137,7 @@
 @media (max-width: 480px) {
   .series-stats-table { min-width: 560px; }
   .series-stats-table td,
-  .series-stats-table th { padding: 8px 6px; font-size: 11px; }
+  .series-stats-table th { padding: 8px 6px; }
 }
 
 /* ─── PLAYER PROFILE ─── */
@@ -191,8 +192,8 @@
   line-height: 1.6;
 }
 @media (max-width: 480px) {
-  .commentary-item { padding: 10px 12px; font-size: 13px; }
-  .commentary-badge { font-size: 11px; padding: 2px 8px; }
+  .commentary-item { padding: 10px 12px; }
+  .commentary-badge { padding: 2px 8px; }
 }
 
 /* ─── MATCHES GRID ─── */
@@ -208,13 +209,9 @@
   .matches-grid { grid-template-columns: 1fr; gap: 12px; }
 }
 
-/* ─── TYPOGRAPHY SCALE ─── */
-@media (max-width: 480px) {
-  h1 { font-size: clamp(20px, 5vw, 32px); }
-  h2 { font-size: clamp(18px, 4vw, 24px); }
-  h3 { font-size: clamp(16px, 3.5vw, 20px); }
-  p, td, li { font-size: clamp(12px, 3vw, 14px); }
-}
+/* ─── TYPOGRAPHY ───
+   Brand refresh step 4: no global font sizes here. Classes decide, body
+   text stays 16px and nothing goes below 14px (docs/brand/03-PLAN.md 4.2). */
 
 /* ─── MODALS ─── */
 .modal-overlay {
@@ -298,12 +295,9 @@ select.touch-target {
 
 /* Table cell responsive sizing */
 @media (max-width: 480px) {
-  .match-table-scroll table {
-    font-size: 10px;
-  }
   .match-table-scroll th,
   .match-table-scroll td {
-    padding: 4px 3px;
+    padding: 6px 6px;
   }
 }
 
@@ -381,14 +375,10 @@ img {
 
 /* ─── 320px MIN-WIDTH SAFEGUARDS ─── */
 @media (max-width: 360px) {
-  html, body { overflow-x: hidden; }
+  html, body { overflow-x: hidden; overflow-x: clip; }
   .container { padding: 0 8px; }
-  h1 { font-size: clamp(16px, 4.5vw, 20px) !important; }
-  h2 { font-size: clamp(14px, 4vw, 18px) !important; }
-  h3 { font-size: clamp(13px, 3.5vw, 16px) !important; }
-  p, td, li, button, input, select, textarea { font-size: clamp(11px, 3vw, 13px) !important; }
-  .team-name { font-size: 13px !important; }
-  .score-number { font-size: 28px !important; }
+  .team-name { font-size: 14px; }
+  .score-number { font-size: 28px; }
   .live-score-card { border-radius: 8px; }
   .score-header { padding: 10px; }
 }
@@ -396,8 +386,7 @@ img {
 /* ─── GLOBAL TABLE OVERFLOW SAFEGUARD ─── */
 table { min-width: 0; }
 @media (max-width: 640px) {
-  table { font-size: 11px; }
-  th, td { padding: 6px 4px; }
+  th, td { padding: 6px 6px; }
   .overflow-x-auto { -webkit-overflow-scrolling: touch; }
 }
 
@@ -448,7 +437,8 @@ table { min-width: 0; }
   --cric-bottom-nav: 0px;
 }
 
-@media (width < 64rem) {
+/* Phones only: from 640px the rail (NavRail) replaces the bottom bar. */
+@media (width < 40rem) {
   html.has-bottom-nav {
     --cric-bottom-nav: calc(68px + env(safe-area-inset-bottom, 0px));
   }

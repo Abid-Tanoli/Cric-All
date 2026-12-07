@@ -11,33 +11,33 @@ const WinProbabilityChart = ({ winProbHistory = [], currentBattingProb = 50, cur
   const currentOver = latestEntry?.over || 0;
 
   return (
-    <div className="bg-[#0d1b2a] dark:bg-[#020617] rounded-3xl p-6 border border-slate-800/50">
+    <div className="bg-card rounded-3xl p-6 border border-border">
       <div className="flex justify-between items-center mb-4">
-        <h3 className="text-cric-accent text-[10px] font-black uppercase tracking-widest">Win Probability</h3>
-        <span className="text-xs text-cric-muted">Over {currentOver}</span>
+        <h3 className="text-cric-accent text-sm font-black">Win Probability</h3>
+        <span className="text-sm text-cric-muted">Over {currentOver}</span>
       </div>
 
       <div className="space-y-3 mb-4">
         <div className="flex items-center gap-3">
-          <div className="w-16 text-xs text-cric-muted font-medium">{battingTeamName}</div>
-          <div className="flex-1 h-6 bg-slate-800 rounded-full overflow-hidden">
+          <div className="w-16 text-sm text-cric-muted font-medium">{battingTeamName}</div>
+          <div className="flex-1 h-6 bg-muted rounded-full overflow-hidden">
             <div 
-              className="h-full bg-gradient-to-r from-green-500 to-green-400 transition-all duration-500"
+              className="h-full bg-night transition-all duration-500"
               style={{ width: `${currentBattingProb}%` }}
             />
           </div>
-          <div className="w-10 text-right text-sm font-black text-green-400">{currentBattingProb}%</div>
+          <div className="w-10 text-right text-sm font-black text-success">{currentBattingProb}%</div>
         </div>
 
         <div className="flex items-center gap-3">
-          <div className="w-16 text-xs text-cric-muted font-medium">{bowlingTeamName}</div>
-          <div className="flex-1 h-6 bg-slate-800 rounded-full overflow-hidden">
+          <div className="w-16 text-sm text-cric-muted font-medium">{bowlingTeamName}</div>
+          <div className="flex-1 h-6 bg-muted rounded-full overflow-hidden">
             <div 
-              className="h-full bg-gradient-to-r from-red-500 to-red-400 transition-all duration-500"
+              className="h-full bg-night transition-all duration-500"
               style={{ width: `${currentBowlingProb}%` }}
             />
           </div>
-          <div className="w-10 text-right text-sm font-black text-red-400">{currentBowlingProb}%</div>
+          <div className="w-10 text-right text-sm font-black text-destructive">{currentBowlingProb}%</div>
         </div>
       </div>
 
@@ -47,14 +47,14 @@ const WinProbabilityChart = ({ winProbHistory = [], currentBattingProb = 50, cur
             {chartData.slice(-10).map((entry, idx) => (
               <div key={idx} className="flex-1 flex flex-col items-center gap-1">
                 <div 
-                  className="w-full bg-slate-700 rounded-t transition-all hover:bg-slate-600"
+                  className="w-full bg-muted rounded-t transition-all hover:bg-accent"
                   style={{ height: `${entry.batting}%` }}
                 />
-                <span className="text-[8px] text-cric-muted">{entry.over}</span>
+                <span className="text-sm text-cric-muted">{entry.over}</span>
               </div>
             ))}
           </div>
-          <div className="absolute left-1/2 top-0 bottom-0 w-px bg-slate-600 border-l border-dashed" />
+          <div className="absolute left-1/2 top-0 bottom-0 w-px bg-border border-l border-dashed" />
         </div>
       )}
     </div>

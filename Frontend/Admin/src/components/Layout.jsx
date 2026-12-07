@@ -23,7 +23,10 @@ export default function Layout({ children }) {
   return (
     <LayoutContext.Provider value={{ toggleSidebar, sidebarOpen, isLiveScoring }}>
       <SocketStatusIndicator getSocket={getSocket} />
-      <div className="min-h-screen bg-cric-bg text-cric-text transition-colors duration-300 max-w-full overflow-x-hidden">
+      {/* overflow-x-clip (not hidden) here and on <main>: hidden turns them into
+          scroll boxes that never scroll, so sticky bars inside (the scoring
+          Wicket / Submit bar) stop sticking to the screen. The page scrolls. */}
+      <div className="min-h-screen bg-cric-bg text-cric-text transition-colors duration-300 max-w-full overflow-x-clip">
         {sidebarOpen && (
           <div
             className="fixed inset-0 bg-black/50 z-40 lg:hidden"
@@ -38,7 +41,7 @@ export default function Layout({ children }) {
           <div className={isLiveScoring ? "hidden xl:block" : ""}>
             <Navbar onMenuClick={toggleSidebar} compact={isLiveScoring} />
           </div>
-          <main className={`flex-1 overflow-y-auto overflow-x-hidden min-w-0 ${isLiveScoring ? "p-2 sm:p-3 xl:p-8" : "p-4 md:p-6 lg:p-8"}`}>
+          <main className={`flex-1 overflow-x-clip min-w-0${isLiveScoring ? "p-2 sm:p-3 xl:p-8" : "p-4 md:p-6 lg:p-8"}`}>
             {/* Wide screens: content stops at ~1536px instead of stretching edge to edge. */}
             <div className="mx-auto w-full min-w-0 max-w-[96rem]">
             {backFallback && !isLiveScoring ? (

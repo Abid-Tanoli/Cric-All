@@ -16,7 +16,7 @@ export default function BattingPositionBadge({ value, className = "" }) {
   return (
     <span
       data-testid="batting-position-badge"
-      className={`inline-flex shrink-0 items-center rounded-full bg-cric-bg px-1.5 py-0.5 text-[9px] font-black uppercase tracking-wide text-cric-muted ring-1 ring-cric-border ${className}`}
+      className={`inline-flex shrink-0 items-center rounded-full bg-cric-bg px-1.5 py-0.5 text-sm font-black capitalize text-cric-muted ring-1 ring-cric-border ${className}`}
     >
       {label}
     </span>

@@ -2,6 +2,7 @@ import React from "react";
 import { ORG_TYPES, fieldsForOrgType } from "../../../../Shared/orgTypes.js";
 import { Field, cardSubtle } from "./orgStyles";
 import { Input, NativeSelect, Textarea } from "@shared/ui/shadcn";
+import { Icon } from "@shared/ui/icons";
 
 const optionClass = (selected, disabled) =>
   [
@@ -29,10 +30,10 @@ export function OrgTypePicker({ value, onChange, disabled = false }) {
               onClick={() => onChange(type.value)}
               className={optionClass(selected, disabled)}
             >
-              <span aria-hidden="true" className="text-xl leading-none">{type.icon}</span>
+              <span aria-hidden="true" className="text-xl leading-none"><Icon name={type.icon} /></span>
               <span className="min-w-0">
                 <span className="block text-sm font-black text-cric-text">{type.label}</span>
-                <span className="mt-1 block text-[11px] font-semibold leading-snug text-cric-muted">
+                <span className="mt-1 block text-sm font-semibold leading-snug text-cric-muted">
                   {type.description}
                 </span>
               </span>
@@ -51,7 +52,7 @@ export function OrgTypeDetails({ orgType, value = {}, onChange, disabled = false
 
   return (
     <div className={cardSubtle}>
-      <p className="text-[10px] font-black uppercase tracking-widest text-cric-muted">
+      <p className="text-sm font-black capitalize text-cric-muted">
         {ORG_TYPES.find((type) => type.value === orgType)?.label} details
       </p>
       <div className="mt-3 grid gap-4 sm:grid-cols-2">

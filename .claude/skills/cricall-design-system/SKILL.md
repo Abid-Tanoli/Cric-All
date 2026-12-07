@@ -1,0 +1,88 @@
+---
+name: cricall-design-system
+description: How to build or change any CricAll screen with the CricAll design system (route B, "Tape Ball") - colour tokens in Frontend/Shared/styles/tokens.css, the shared shadcn/ui kit in Frontend/Shared/ui/shadcn, Atkinson Hyperlegible Next and Barlow Semi Condensed fonts, dark mode, and the accessibility rules. Use it for every UI task in Frontend/User, Frontend/Admin or Frontend/Shared, even small ones - a new page, a button, a form, a card, a scorecard, a chart, a colour or font change, adding a shadcn component, "make this look better", fixing contrast or layout on phones - and whenever someone mentions tokens, theme, brand, Tailwind classes, shadcn, styling or design for CricAll.
+---
+
+# CricAll design system (route B, Tape Ball)
+
+CricAll is a grassroots cricket app for Pakistani clubs, schools, colleges, universities, companies and NGOs. Many users score matches on cheap Android phones in sunlight and some read little English. The brand comes from the tape-wrapped tennis ball of street cricket. Decisions and reasons: `docs/brand/` (01 research, 02 brief, 03 plan, 04 font spike). Screen rules: `docs/product/03-UI-UX.md`.
+
+## Colour: tokens only
+
+Use the utilities from `tokens.css`. A raw hex or a stock Tailwind colour (`bg-orange-500`, `#ff6b35`, `text-gray-400`) skips the contrast tests and breaks dark mode.
+
+| Need | Classes |
+|---|---|
+| Page / text | `bg-background text-foreground` |
+| Card, sheet, popover | `bg-card text-card-foreground border border-border` |
+| Secondary text | `text-muted-foreground` (quiet fill `bg-muted`) |
+| **Main action, one per screen** | `<Button>` (default variant) = `bg-primary text-primary-foreground`: Tape Yellow with Night Ink text |
+| Links, accent text, selected tab line, active indicator | `text-link`, `border-link`, `bg-link` (Boundary Blue) |
+| Danger: delete, end innings, errors | `bg-destructive text-destructive-foreground` / `text-destructive` |
+| Saved, won, connected | `bg-success text-success-foreground` |
+| Check first, rain delay | `bg-warning-soft text-warning-soft-foreground` |
+| Live match | `bg-live text-live-foreground`, always with the word "Live" |
+| Field edge / focus | `border-input`, `ring-ring` |
+| Ball outcomes | `bg-ball-four/-six/-wicket/-extra/-dot/-run` with the matching `-foreground`; the chip shows 4, 6, W, Wd too. A six written as text ("Six!", a sixes count) is `text-ball-six-text` (dark amber in light, light yellow in dark), never `text-ball-six` |
+| Charts | `var(--chart-1)` ... `var(--chart-5)` in this order; 1 = batting first, 2 = chasing. In SVG: grid `var(--border)`, labels `var(--muted-foreground)`, see-through fills `color-mix(in srgb, var(--chart-1) 20%, transparent)`, so the chart follows the theme |
+| Drawing on a fixed Night Ink field (the wagon wheel ground) | fixed hex that reads on Night Ink: six `#ffc20e`, four `#8fb0ff`, other runs `#c3cbe0`, labels `fill-night-muted`; the field does not change with the theme, so its colours do not either |
+| Dark band (hero, score band, modal header) that stays dark in both themes | `bg-night` with `text-night-foreground` (white) and `text-night-muted` for secondary text; on it, Tape Yellow may be text (`text-primary`, 9.9:1) and Boundary Blue may not |
+| Soft tint behind coloured text | `bg-destructive/10`, `bg-link/10`, `bg-warning-soft`; for green text use `bg-success/5` (at /10 the green text drops under 4.5:1) |
+
+**The one hard rule: Tape Yellow (`primary`) is a fill, never text or a thin line on a light surface.** It is 1.62:1 on white. Selected tabs, active nav, accent words and focus rings use `link`. On a yellow fill the text is always `text-primary-foreground` (Night Ink).
+
+Colour never carries meaning alone: Live has the word, ball chips show their label, badges have text.
+
+**Older names still work** and point at these tokens: `--cric-*` (`bg-cric-card`, `text-cric-muted` ...) and `--ui-*` (`bg-ui-surface`, `text-ui-accent` ...). `cric-accent` is now Boundary Blue; a fill of it carries `text-cric-on-accent`, never `text-white` (white fails in dark mode). New code uses the tokens.css names. Never use `text-ui-primary`: use `text-ui-accent` or `text-link`.
+
+No raw Tailwind palette colours (`slate-*`, `gray-*`, `red-*`, `blue-*`, `purple-*` ...), no `orange`, no gradients and no `#hex` classes in pages: Marhala 6 (4 Dec 2026) moved all of them (about 3,500) to these tokens, and none are left, so keep it at zero. Purple was the old six colour: it became the ball-six tokens. Old category hues became `link` or the chart colours. Only two things keep fixed route B hex values on purpose: drawings on a fixed Night Ink field (row above), and an exported image (the match share card), because CSS variables do not survive the export. An always-dark widget on a light page is a bug: chart and stat cards are `bg-card`, like every other card. White text never sits on `bg-success`, `bg-link`, `bg-destructive` or `bg-primary`: those turn light in dark mode (or are yellow), so use their `-foreground`. A team colour behind white text goes through `heroColour()` (User utils), which darkens light colours toward Night Ink until white reads at 4.5:1.
+
+## Type
+- `font-sans` = Atkinson Hyperlegible Next (body default). `font-display` = Barlow Semi Condensed, for scores and headings of 20px and up (`h1`-`h3` and the old `.font-raj` already use it).
+- Both are self-hosted (Fontsource, imported in each app's `main.jsx`) and precached by the service worker. Do not add Google Fonts links.
+- Body `text-base` (16px); smallest `text-sm` (14px), on every screen width. No `text-xs`, no `text-[7px]`-`text-[13px]`, no inline `fontSize` under 14 (SVG chart labels included), no `uppercase`, no wide `tracking-*` in new code. Printed reports (`PDFReport`) and the stream overlay (`Overlay.jsx`) are the only exceptions. Do not type labels in capitals either ("LIVE", "ECON", "WELCOME BACK"): write "Live", "Econ", "Welcome back". Abbreviations (DRS, NRR, T/NR, ICC) stay. A value the code compares (the scorer's `'NO BALL'` extras) keeps its capitals; map it to a label for the screen.
+- No global font sizes: the apps' `index.css` sets no sizes on `h1`-`h3`, `p`, `td` or `li` and has no small-screen shrink rules. Unlayered CSS like that beats Tailwind classes, so it silently overrode them; size text with classes only.
+- Every changing number (score, overs, run rate, table cells) gets `tabular-nums`. Scores use the fluid utilities from tokens.css, which grow with the nearest `@container` parent (at most 2.5x min): `font-display font-bold tabular-nums` plus `text-score-row` in list rows (20-28px), `text-score` on score cards (24-32px), `text-score-hero` in the match header (32-56px). Put `@container` on the card or row that holds the score.
+- Urdu only in forms, confirmations, errors, connection status and help: `<UrduHint>` (sets `lang="ur" dir="rtl"`). Everything else English.
+
+## Layout, touch, motion
+- One `.page-container` per page; breakpoints `sm`/`md` tablet, `lg` desktop, `wide:` 1440. Page layout follows the screen (`md:grid-cols-2` from 768); a card's inside follows the card: `@container` on the card, then `@sm:` / `@[16rem]:` variants (initials, bigger names) so it looks right in a one-, two- or three-column grid alike. A panel that sits in a narrow column on desktop (the scoring live panel next to the pad) lays out by its own width too: `@container` on the panel, `@sm:` / `@2xl:` on its rows and grid. Screen breakpoints there squeezed names to one letter per line.
+- A tab row that cannot fit on a phone moves the extra tabs into More below `sm` (the match tabs show three, then More); it never cuts a tab label off.
+- `phone-landscape:` (tokens.css) is a phone turned sideways (landscape, at most 500px tall). The scoring screen uses it to put the score beside the pad and bring runs, extras and Wicket / Submit to the top.
+- No sideways scroll at 360, 412, 768, 1024, 1280 or 1440. Long tables scroll inside their own wrapper, never the page.
+- Targets at least 48px, main buttons 56px, scoring pad 64px. The main action fits a 360x640 screen without scrolling.
+- Cards use a border, not a shadow; shadows only on floating things. `rounded-lg` controls, `rounded-xl` cards, `rounded-full` chips.
+- Motion only in answer to a tap, 150-300ms. Reduce-motion users get none (tokens.css).
+- **No emojis, anywhere in the UI** (labels, toasts, empty states, data lists). They render differently on every phone and cannot take the theme colour; `noEmoji.test.js` fails on them. Use the one icon set instead: `import { Icon } from "@shared/ui/icons"` (relative path inside Frontend/Shared), then `<Icon name="trophy" />`. It sizes to the text (1.1em) and takes `currentColor`, so a parent's `text-4xl` or `text-link` sets it. Names live in `ICONS` in `Frontend/Shared/ui/icons.jsx` (Lucide plus `bat` and `ball` cricket glyphs); add a Lucide icon there rather than importing `lucide-react` all over. Data lists store the icon name (`icon: "school"`) and the render site draws `<Icon name={item.icon} />`. Native `<option>` text cannot hold icons: text only. Icons are decorative; for an icon that stands alone pass `label`, and give icon-only buttons an `aria-label`.
+- Dark mode: `.dark` on `<html>` (the theme button). `dark:` utilities follow it (custom variant in tokens.css).
+
+## Navigation and filters
+- **One navigation model:** the same five places everywhere: Home, Matches, Tournaments, My club (Join when signed out), More. Phones (< 640px): `BottomNav`; tablets (640-1023px): `NavRail` on the left (the page shifts by its 100px); desktop: links in `Header`. Other sections, the theme switch and the account live in `MoreSheet`, in `useBrowseSections` order (Community first). The desktop header shows the items marked `desktop: true` (Community, Teams, Players) as links and the rest in its More menu; at 1024 that row is full, so a new header item needs a 1024 check signed in and out (the account button shows only its initial below 1280, Install app only from 1280). Add a section through `useBrowseSections` (siteSections.js), not by editing the bars.
+- Community follows the owner's switch (Admin → Community, `useCommunityConfig`): on, it is listed even with no posts; off, it is hidden everywhere.
+- To hide a component that sets its own `display` (like `InstallAppButton`'s `inline-flex`), wrap it: `<span className="hidden xl:inline-flex"><X /></span>`. A `hidden` class passed into it loses to its own class.
+- Active place: a Tape Yellow pill behind the icon (bars) or a Boundary Blue underline (desktop links). Never a big filled button for "current page".
+- Live matches: `App.jsx` asks `useHasLiveMatch` once a minute and passes `liveNow` to the bars; they draw `<LiveDot>` on Matches plus `<LiveNowText>` (", live now") for screen readers. The dot does not blink.
+- Sticky bars: the header publishes its height as `--app-header-h`; anything that sticks below it uses `sticky top-[var(--app-header-h,0px)]` (see the match tabs and `MatchMiniScore`). Never put `overflow-x-hidden` (or `overflow-y-auto` on something that does not have a fixed height) on a page wrapper, the Admin `Layout` / `<main>`, or `html`/`body`/`#root`: it turns them into scroll boxes that never scroll and switches sticky off (it broke the scoring Submit bar). Use `overflow-x-clip`.
+- Admin: `Admin/src/components/Sidebar.jsx` groups tools under headings, one `<Icon>` per tool, the current page marked with a `bg-sidebar-primary` icon chip on `bg-sidebar-accent`. Add a tool to `SECTIONS` there.
+- **Filters on list pages:** one `FilterBar` row (components/FilterBar.jsx) holding `FilterSelect`s (native selects: the phone's own picker), `LevelFilter`, `AgeFilter`, `LocationFilters` (a Place button opening a dialog) and `ClearFilters`. No stacks of pill chips and no filter sidebars. Keep filter state in the URL so a shared link reproduces the view. Admin has no FilterBar: its lists use the same slim native select (Manage Events → Event type).
+- Status switches (All / Live / Upcoming / Results) are a neutral segmented control (`bg-muted` track, selected `bg-card`), not yellow.
+
+## Components
+Import from the kit: `import { Button, Card, CardHeader, CardTitle, CardContent, Input, Label, UrduHint, Badge, Tabs, Table, Dialog, Sheet, Select, NativeSelect } from "@shared/ui/shadcn"`. Check `Frontend/Shared/ui/shadcn/index.js` before building something new.
+
+### Adding a shadcn/ui component
+`Frontend/User/components.json` (style `radix-vega`, JavaScript) puts files in `Frontend/Shared/ui/shadcn`. The shadcn MCP server (`.mcp.json`) can search the registry.
+1. `cd Frontend/User`, `npx shadcn@latest add <name> --dry-run`, then without `--dry-run`.
+2. A new npm dependency goes into `Frontend/Admin` too, with an alias in all four `vite.config.js` / `vitest.config.js` files (Shared has no node_modules; see the `cn` and `lucide-react` entries).
+3. Admin runs React 18: wrap components that take a `ref` in `React.forwardRef`, like the other kit files.
+4. Fit our rules: controls `min-h-11`+, 16px text (14px for small parts). If old page CSS still changes its size, add its `data-slot` to `Frontend/Shared/styles/ui-kit.css`.
+5. Export it from `index.js`.
+
+## Before a UI task is done
+1. `npm test` in each app you touched (both if Shared changed). `designTokens.test.js` and `readableUiTheme.test.js` fail if a colour loses contrast or yellow is used as text.
+2. `npm run build` passes.
+3. Look at it: dev server from a worktree (`npm run brand`, then `npx vite --port <free port>`), screenshots at 360, 768 and 1280, light and dark.
+4. `docs/product/03-UI-UX.md` section 9 checklist.
+
+## Changing the system
+New colour or rule: edit `tokens.css`, add the pair to `designTokens.test.js`, update `docs/brand` and this skill in the same PR. Compute contrast, never guess; chart colours go through the dataviz skill's validator. Logo (Abid, 4 Dec 2026): CricAll keeps its own emblem, recoloured to route B: Tape Yellow bat and globe, a red cricket ball, Night Ink outlines. It sits on a Night Ink tile (`<BrandMark chip />`, token `brand-tile`, the same in both themes), and app icons, favicons and the share image use Night Ink behind it (`Frontend/Shared/branding/brand.json`). Never put the emblem straight on white or Chalk without the tile: the yellow bat fades there. To change the logo, replace `logo-emblem.png` (see that folder's README); `npm run brand` rebuilds every icon.

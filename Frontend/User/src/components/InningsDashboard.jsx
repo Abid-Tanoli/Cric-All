@@ -26,31 +26,31 @@ export default function InningsDashboard({ innings, match }) {
           <div className="flex items-center gap-2">
             <Link
               to={`/players/${playerId}`}
-              className={`text-[13px] font-black uppercase tracking-tight hover:text-cric-accent hover:underline transition-colors ${isOnStrike ? 'text-cric-accent' : 'text-cric-muted'}`}
+              className={`text-sm font-black capitalize tracking-tight hover:text-cric-accent hover:underline transition-colors ${isOnStrike ? 'text-cric-accent' : 'text-cric-muted'}`}
             >
               {p.name}{isOnStrike ? '*' : ''}
             </Link>
           </div>
         </td>
-        <td className="py-4 text-center font-black text-cric-accent text-[13px]">{b.runs || 0}</td>
-        <td className="py-4 text-center font-bold text-cric-muted text-[13px]">{b.balls || 0}</td>
-        <td className="py-4 text-center font-bold text-cric-muted text-[11px]">{b.fours || 0}</td>
-        <td className="py-4 text-center font-bold text-cric-muted text-[11px]">{b.sixes || 0}</td>
-        <td className="py-4 text-center font-bold text-cric-muted text-[11px]">{b.strikeRate || '0.00'}</td>
-        <td className="py-4 text-center font-bold text-cric-muted text-[10px] hidden md:table-cell uppercase tracking-tighter">
+        <td className="py-4 text-center font-black text-cric-accent text-sm">{b.runs || 0}</td>
+        <td className="py-4 text-center font-bold text-cric-muted text-sm">{b.balls || 0}</td>
+        <td className="py-4 text-center font-bold text-cric-muted text-sm">{b.fours || 0}</td>
+        <td className="py-4 text-center font-bold text-cric-muted text-sm">{b.sixes || 0}</td>
+        <td className="py-4 text-center font-bold text-cric-muted text-sm">{b.strikeRate || '0.00'}</td>
+        <td className="py-4 text-center font-bold text-cric-muted text-sm hidden md:table-cell capitalize tracking-tighter">
           {b.runs || 0} ({b.balls || 0}b)
         </td>
-        <td className="py-4 text-center font-bold text-cric-muted text-[11px] hidden lg:table-cell">
+        <td className="py-4 text-center font-bold text-cric-muted text-sm hidden lg:table-cell">
           <div className="flex gap-0.5 justify-center">
             {getRecentBalls().map((ball, i) => (
               <span key={i} className="w-1.5 h-1.5 rounded-full bg-cric-border" />
             ))}
           </div>
         </td>
-        <td className="py-4 text-center text-cric-muted text-[11px] hidden xl:table-cell">-</td>
-        <td className="py-4 text-center text-cric-muted text-[11px] hidden xl:table-cell">-</td>
-        <td className="py-4 text-center text-cric-muted text-[11px] hidden xl:table-cell">-</td>
-        <td className="py-4 text-center text-cric-muted text-[11px] hidden xl:table-cell">-</td>
+        <td className="py-4 text-center text-cric-muted text-sm hidden xl:table-cell">-</td>
+        <td className="py-4 text-center text-cric-muted text-sm hidden xl:table-cell">-</td>
+        <td className="py-4 text-center text-cric-muted text-sm hidden xl:table-cell">-</td>
+        <td className="py-4 text-center text-cric-muted text-sm hidden xl:table-cell">-</td>
       </tr>
     );
   };
@@ -70,51 +70,51 @@ export default function InningsDashboard({ innings, match }) {
         <td className="py-4 pl-4">
           <Link
             to={`/players/${playerId}`}
-            className="text-[13px] font-black uppercase text-cric-accent tracking-tight hover:text-cric-accent hover:underline transition-colors"
+            className="text-sm font-black capitalize text-cric-accent tracking-tight hover:text-cric-accent hover:underline transition-colors"
           >
             {p.name}
           </Link>
         </td>
-        <td className="py-4 text-center font-bold text-cric-accent text-[13px]">{oversStr}</td>
-        <td className="py-4 text-center font-bold text-cric-muted text-[13px]">{b.maidens || 0}</td>
-        <td className="py-4 text-center font-bold text-cric-muted text-[13px]">{b.runs || 0}</td>
-        <td className="py-4 text-center font-black text-red-600 text-[13px]">{b.wickets || 0}</td>
-        <td className="py-4 text-center font-bold text-cric-muted text-[11px]">{economy}</td>
-        <td className="py-4 text-center font-bold text-cric-muted text-[11px] hidden md:table-cell">{b.dotBalls || 0}</td>
-        <td className="py-4 text-center font-bold text-cric-muted text-[11px] hidden md:table-cell">-</td>
-        <td className="py-4 text-center font-bold text-cric-muted text-[11px] hidden md:table-cell">-</td>
-        <td className="py-4 text-center font-bold text-cric-muted text-[10px] hidden lg:table-cell uppercase tracking-tighter">
+        <td className="py-4 text-center font-bold text-cric-accent text-sm">{oversStr}</td>
+        <td className="py-4 text-center font-bold text-cric-muted text-sm">{b.maidens || 0}</td>
+        <td className="py-4 text-center font-bold text-cric-muted text-sm">{b.runs || 0}</td>
+        <td className="py-4 text-center font-black text-destructive text-sm">{b.wickets || 0}</td>
+        <td className="py-4 text-center font-bold text-cric-muted text-sm">{economy}</td>
+        <td className="py-4 text-center font-bold text-cric-muted text-sm hidden md:table-cell">{b.dotBalls || 0}</td>
+        <td className="py-4 text-center font-bold text-cric-muted text-sm hidden md:table-cell">-</td>
+        <td className="py-4 text-center font-bold text-cric-muted text-sm hidden md:table-cell">-</td>
+        <td className="py-4 text-center font-bold text-cric-muted text-sm hidden lg:table-cell capitalize tracking-tighter">
           {b.wickets || 0}-{b.runs || 0}-{totalOvers}.{remainingBalls}
         </td>
-        <td className="py-4 text-center text-cric-muted text-[11px] hidden xl:table-cell">-</td>
-        <td className="py-4 text-center text-cric-muted text-[11px] hidden xl:table-cell">-</td>
-        <td className="py-4 text-center text-cric-muted text-[11px] hidden xl:table-cell">-</td>
-        <td className="py-4 text-center text-cric-muted text-[11px] hidden xl:table-cell">-</td>
+        <td className="py-4 text-center text-cric-muted text-sm hidden xl:table-cell">-</td>
+        <td className="py-4 text-center text-cric-muted text-sm hidden xl:table-cell">-</td>
+        <td className="py-4 text-center text-cric-muted text-sm hidden xl:table-cell">-</td>
+        <td className="py-4 text-center text-cric-muted text-sm hidden xl:table-cell">-</td>
       </tr>
     );
   };
 
   return (
-    <div className="bg-cric-card rounded-[2rem] shadow-2xl shadow-slate-200 border border-cric-border overflow-hidden mb-6">
+    <div className="bg-cric-card rounded-[2rem] shadow-sm border border-cric-border overflow-hidden mb-6">
       {/* Powerplay Status Indicator */}
       {match?.powerplayConfig?.enabled && innings?.powerplayStatus && (
         <div className={`px-6 py-3 border-b ${innings.powerplayStatus.isActive
-            ? "bg-gradient-to-r from-purple-50 to-blue-50 border-purple-200"
+            ? "bg-muted border-link/30"
             : "bg-cric-bg border-cric-border"
           }`}>
           <div className="flex items-center gap-3">
             <div className={`w-2.5 h-2.5 rounded-full ${innings.powerplayStatus.isActive
-                ? "bg-purple-500 animate-pulse"
+                ? "bg-link animate-pulse"
                 : "bg-cric-muted"
               }`}></div>
-            <span className={`text-xs font-black uppercase tracking-wider ${innings.powerplayStatus.isActive
-                ? "text-purple-700"
+            <span className={`text-sm font-black capitalize ${innings.powerplayStatus.isActive
+                ? "text-link"
                 : "text-cric-muted"
               }`}>
-              {innings.powerplayStatus.isActive ? "⚡ Powerplay Active" : "Powerplay Completed"}
+              {innings.powerplayStatus.isActive ? "Powerplay Active" : "Powerplay Completed"}
             </span>
             {innings.powerplayStatus.isActive && (
-              <span className="text-xs font-bold text-purple-600 ml-2">
+              <span className="text-sm font-bold text-link ml-2">
                 {innings.powerplayStatus.currentOver + 1}/{match.powerplayConfig.overs}
               </span>
             )}
@@ -127,18 +127,18 @@ export default function InningsDashboard({ innings, match }) {
         <table className="w-full border-collapse">
           <thead>
             <tr className="bg-cric-bg/50 border-b border-cric-border">
-              <th className="text-[10px] font-black uppercase text-cric-muted text-left py-4 pl-4 tracking-widest">Batters</th>
-              <th className="text-[10px] font-black uppercase text-cric-muted py-4 tracking-widest w-12">R</th>
-              <th className="text-[10px] font-black uppercase text-cric-muted py-4 tracking-widest w-12">B</th>
-              <th className="text-[10px] font-black uppercase text-cric-muted py-4 tracking-widest w-10">4s</th>
-              <th className="text-[10px] font-black uppercase text-cric-muted py-4 tracking-widest w-10">6s</th>
-              <th className="text-[10px] font-black uppercase text-cric-muted py-4 tracking-widest w-16">SR</th>
-              <th className="text-[10px] font-black uppercase text-cric-muted py-4 tracking-widest w-24 hidden md:table-cell">This Bowler</th>
-              <th className="text-[10px] font-black uppercase text-cric-muted py-4 tracking-widest w-24 hidden lg:table-cell">Last 5 Balls</th>
-              <th className="text-[10px] font-black uppercase text-cric-muted py-4 tracking-widest w-12 hidden xl:table-cell">Mat</th>
-              <th className="text-[10px] font-black uppercase text-cric-muted py-4 tracking-widest w-16 hidden xl:table-cell">Runs</th>
-              <th className="text-[10px] font-black uppercase text-cric-muted py-4 tracking-widest w-12 hidden xl:table-cell">HS</th>
-              <th className="text-[10px] font-black uppercase text-cric-muted py-4 tracking-widest w-16 hidden xl:table-cell">Ave</th>
+              <th className="text-sm font-black text-cric-muted text-left py-4 pl-4">Batters</th>
+              <th className="text-sm font-black text-cric-muted py-4 w-12">R</th>
+              <th className="text-sm font-black text-cric-muted py-4 w-12">B</th>
+              <th className="text-sm font-black text-cric-muted py-4 w-10">4s</th>
+              <th className="text-sm font-black text-cric-muted py-4 w-10">6s</th>
+              <th className="text-sm font-black text-cric-muted py-4 w-16">SR</th>
+              <th className="text-sm font-black text-cric-muted py-4 w-24 hidden md:table-cell">This Bowler</th>
+              <th className="text-sm font-black text-cric-muted py-4 w-24 hidden lg:table-cell">Last 5 Balls</th>
+              <th className="text-sm font-black text-cric-muted py-4 w-12 hidden xl:table-cell">Mat</th>
+              <th className="text-sm font-black text-cric-muted py-4 w-16 hidden xl:table-cell">Runs</th>
+              <th className="text-sm font-black text-cric-muted py-4 w-12 hidden xl:table-cell">HS</th>
+              <th className="text-sm font-black text-cric-muted py-4 w-16 hidden xl:table-cell">Ave</th>
             </tr>
           </thead>
           <tbody>
@@ -154,20 +154,20 @@ export default function InningsDashboard({ innings, match }) {
         <table className="w-full border-collapse">
           <thead>
             <tr className="bg-cric-bg/50 border-b border-cric-border">
-              <th className="text-[10px] font-black uppercase text-cric-muted text-left py-4 pl-4 tracking-widest">Bowlers</th>
-              <th className="text-[10px] font-black uppercase text-cric-muted py-4 tracking-widest w-12">O</th>
-              <th className="text-[10px] font-black uppercase text-cric-muted py-4 tracking-widest w-12">M</th>
-              <th className="text-[10px] font-black uppercase text-cric-muted py-4 tracking-widest w-12">R</th>
-              <th className="text-[10px] font-black uppercase text-cric-muted py-4 tracking-widest w-12">W</th>
-              <th className="text-[10px] font-black uppercase text-cric-muted py-4 tracking-widest w-16">Econ</th>
-              <th className="text-[10px] font-black uppercase text-cric-muted py-4 tracking-widest w-10 hidden md:table-cell">0s</th>
-              <th className="text-[10px] font-black uppercase text-cric-muted py-4 tracking-widest w-10 hidden md:table-cell">4s</th>
-              <th className="text-[10px] font-black uppercase text-cric-muted py-4 tracking-widest w-10 hidden md:table-cell">6s</th>
-              <th className="text-[10px] font-black uppercase text-cric-muted py-4 tracking-widest w-24 hidden lg:table-cell">This Spell</th>
-              <th className="text-[10px] font-black uppercase text-cric-muted py-4 tracking-widest w-12 hidden xl:table-cell">Mat</th>
-              <th className="text-[10px] font-black uppercase text-cric-muted py-4 tracking-widest w-12 hidden xl:table-cell">Wkts</th>
-              <th className="text-[10px] font-black uppercase text-cric-muted py-4 tracking-widest w-16 hidden xl:table-cell">BBI</th>
-              <th className="text-[10px] font-black uppercase text-cric-muted py-4 tracking-widest w-16 hidden xl:table-cell">Ave</th>
+              <th className="text-sm font-black text-cric-muted text-left py-4 pl-4">Bowlers</th>
+              <th className="text-sm font-black text-cric-muted py-4 w-12">O</th>
+              <th className="text-sm font-black text-cric-muted py-4 w-12">M</th>
+              <th className="text-sm font-black text-cric-muted py-4 w-12">R</th>
+              <th className="text-sm font-black text-cric-muted py-4 w-12">W</th>
+              <th className="text-sm font-black text-cric-muted py-4 w-16">Econ</th>
+              <th className="text-sm font-black text-cric-muted py-4 w-10 hidden md:table-cell">0s</th>
+              <th className="text-sm font-black text-cric-muted py-4 w-10 hidden md:table-cell">4s</th>
+              <th className="text-sm font-black text-cric-muted py-4 w-10 hidden md:table-cell">6s</th>
+              <th className="text-sm font-black text-cric-muted py-4 w-24 hidden lg:table-cell">This Spell</th>
+              <th className="text-sm font-black text-cric-muted py-4 w-12 hidden xl:table-cell">Mat</th>
+              <th className="text-sm font-black text-cric-muted py-4 w-12 hidden xl:table-cell">Wkts</th>
+              <th className="text-sm font-black text-cric-muted py-4 w-16 hidden xl:table-cell">BBI</th>
+              <th className="text-sm font-black text-cric-muted py-4 w-16 hidden xl:table-cell">Ave</th>
             </tr>
           </thead>
           <tbody>
@@ -179,15 +179,15 @@ export default function InningsDashboard({ innings, match }) {
       {/* Footer Info */}
       <div className="bg-cric-bg/50 px-4 py-3 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-cric-border">
         <div className="flex items-center gap-2">
-          <span className="text-[9px] font-black text-cric-muted uppercase tracking-[0.2em]">Run Rate:</span>
-          <span className="text-[11px] font-black text-cric-accent uppercase">{innings.runRate || '0.00'}</span>
+          <span className="text-sm font-black text-cric-muted">Run Rate:</span>
+          <span className="text-sm font-black text-cric-accent capitalize">{innings.runRate || '0.00'}</span>
         </div>
         {innings.target > 0 && (
           <>
             <div className="w-1 h-1 bg-cric-border rounded-full" />
             <div className="flex items-center gap-2">
-              <span className="text-[9px] font-black text-cric-muted uppercase tracking-[0.2em]">Required:</span>
-              <span className="text-[11px] font-black text-red-600 uppercase">{innings.requiredRunRate || '0.00'}</span>
+              <span className="text-sm font-black text-cric-muted">Required:</span>
+              <span className="text-sm font-black text-destructive capitalize">{innings.requiredRunRate || '0.00'}</span>
             </div>
           </>
         )}

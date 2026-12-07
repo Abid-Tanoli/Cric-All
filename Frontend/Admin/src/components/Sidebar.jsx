@@ -5,33 +5,85 @@ import { adminFeatureFlags } from "../config/features";
 import { getOpenIssueCount } from "../services/issuesApi";
 import InstallAdminButton from "./InstallAdminButton";
 import BrandMark from "@shared/branding/BrandMark";
+import { Icon } from "@shared/ui/icons";
 import { getAppVersion } from "@shared/pwa/appVersion";
 
-const menuItems = [
-  { to: "/admin", label: "Dashboard", icon: "DB" },
-  { to: "/admin/live", label: "Live Scores", icon: "LS" },
-  { to: "/admin/international", label: "International", icon: "IN", flag: "international" },
-  { to: "/admin/score", label: "Live Scoring", icon: "SC" },
-  { to: "/admin/manual-scorecard", label: "Manual Scorecard", icon: "MS" },
-  { to: "/admin/scorers", label: "Scorer Assignment", icon: "SA" },
-  { to: "/admin/events", label: "Manage Events", icon: "EV" },
-  { to: "/admin/tournaments", label: "Tournaments", icon: "TR" },
-  { to: "/admin/sponsors", label: "Sponsors", icon: "SP" },
-  { to: "/admin/teams", label: "Manage Teams", icon: "TM" },
-  { to: "/admin/organizations", label: "Organizations", icon: "OR" },
-  { to: "/admin/locations", label: "Locations", icon: "LO" },
-  { to: "/admin/issues", label: "Issues", icon: "IS" },
-  { to: "/admin/players", label: "Manage Players", icon: "PL" },
-  { to: "/admin/players/missing-role", label: "Players missing role", icon: "PR" },
-  { to: "/admin/handler-requests", label: "Handler Requests", icon: "HR", flag: "handlerRequests" },
-  { to: "/admin/bulk-import", label: "Bulk Import", icon: "BI" },
-  { to: "/admin/blogs", label: "Manage Blogs", icon: "BL" },
-  { to: "/admin/rankings", label: "Rankings", icon: "RK" },
-  { to: "/admin/sync", label: "Sync Panel", icon: "SY" },
-  { to: "/admin/community", label: "Community", icon: "CM" },
-  { to: "/admin/users/verification", label: "Email verification", icon: "EV" },
-  { to: "/admin/admins", label: "Manage Admins", icon: "AD", superAdminOnly: true },
+// Brand refresh step 3.8 (docs/brand/03-PLAN.md): the Admin sidebar on the
+// route B tokens. Lucide icons from the shared set instead of two-letter
+// codes, sections so 20+ tools are easy to scan, 14px text at the smallest,
+// and the current page marked with a Tape Yellow icon chip (a fill, never text).
+const SECTIONS = [
+  {
+    title: "Overview",
+    items: [{ to: "/admin", label: "Dashboard", icon: "dashboard" }],
+  },
+  {
+    title: "Matches",
+    items: [
+      { to: "/admin/live", label: "Live Scores", icon: "radio" },
+      { to: "/admin/international", label: "International", icon: "globe", flag: "international" },
+      { to: "/admin/score", label: "Live Scoring", icon: "ball" },
+      { to: "/admin/manual-scorecard", label: "Manual Scorecard", icon: "pen" },
+      { to: "/admin/scorers", label: "Scorer Assignment", icon: "userCheck" },
+      { to: "/admin/events", label: "Manage Events", icon: "calendar" },
+    ],
+  },
+  {
+    title: "Competitions",
+    items: [
+      { to: "/admin/tournaments", label: "Tournaments", icon: "trophy" },
+      { to: "/admin/rankings", label: "Rankings", icon: "medal" },
+      { to: "/admin/sponsors", label: "Sponsors", icon: "handshake" },
+    ],
+  },
+  {
+    title: "Teams and players",
+    items: [
+      { to: "/admin/teams", label: "Manage Teams", icon: "users" },
+      { to: "/admin/players", label: "Manage Players", icon: "user" },
+      { to: "/admin/players/missing-role", label: "Players missing role", icon: "userSearch" },
+      { to: "/admin/bulk-import", label: "Bulk Import", icon: "upload" },
+    ],
+  },
+  {
+    title: "Clubs and places",
+    items: [
+      { to: "/admin/organizations", label: "Organizations", icon: "building" },
+      { to: "/admin/handler-requests", label: "Handler Requests", icon: "list", flag: "handlerRequests" },
+      { to: "/admin/locations", label: "Locations", icon: "pin" },
+    ],
+  },
+  {
+    title: "Content",
+    items: [
+      { to: "/admin/blogs", label: "Manage Blogs", icon: "news" },
+      { to: "/admin/community", label: "Community", icon: "message" },
+    ],
+  },
+  {
+    title: "System",
+    items: [
+      { to: "/admin/issues", label: "Issues", icon: "bug" },
+      { to: "/admin/sync", label: "Sync Panel", icon: "refresh" },
+      { to: "/admin/users/verification", label: "Email verification", icon: "mailCheck" },
+      { to: "/admin/admins", label: "Manage Admins", icon: "shield", superAdminOnly: true },
+    ],
+  },
 ];
+
+const ISSUES = "/admin/issues";
+
+const linkClass = ({ isActive }) =>
+  `group flex min-h-11 items-center gap-3 rounded-lg px-2.5 py-1.5 text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring ${
+    isActive
+      ? "bg-sidebar-accent font-bold text-sidebar-accent-foreground"
+      : "font-semibold text-muted-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
+  }`;
+
+const chipClass = (isActive) =>
+  `flex size-8 shrink-0 items-center justify-center rounded-md text-lg ${
+    isActive ? "bg-sidebar-primary text-sidebar-primary-foreground" : ""
+  }`;
 
 export default function Sidebar({ open, onClose }) {
   const user = useSelector((state) => state.auth.user);
@@ -39,11 +91,12 @@ export default function Sidebar({ open, onClose }) {
   const [issueCountFailed, setIssueCountFailed] = React.useState(false);
   const isSuperAdmin = user?.role === "superadmin";
   const flags = adminFeatureFlags();
-  const visibleItems = menuItems.filter(
-    (item) =>
-      (!item.superAdminOnly || isSuperAdmin) &&
-      (!item.flag || flags[item.flag])
-  );
+  const sections = SECTIONS.map((section) => ({
+    ...section,
+    items: section.items.filter(
+      (item) => (!item.superAdminOnly || isSuperAdmin) && (!item.flag || flags[item.flag])
+    ),
+  })).filter((section) => section.items.length > 0);
 
   React.useEffect(() => {
     let active = true;
@@ -73,65 +126,88 @@ export default function Sidebar({ open, onClose }) {
   return (
     <aside
       className={`
-        fixed inset-y-0 left-0 z-50 w-64 bg-cric-card border-r border-cric-border
-        flex flex-col h-full overflow-hidden transition-transform duration-300 ease-in-out
+        fixed inset-y-0 left-0 z-50 flex h-full w-64 flex-col overflow-hidden border-r border-sidebar-border
+        bg-sidebar text-sidebar-foreground transition-transform duration-200 ease-out
         lg:translate-x-0
         ${open ? "translate-x-0" : "-translate-x-full"}
       `}
     >
-      <div className="p-6 border-b border-cric-border">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <BrandMark size={30} chip />
-            <div>
-              <h1 className="text-xl font-black font-raj text-cric-accent tracking-tight">CricAll</h1>
-              <p className="text-xs text-cric-muted mt-1 uppercase tracking-widest font-bold">Admin Panel</p>
-            </div>
+      <div className="flex h-16 shrink-0 items-center justify-between gap-2 border-b border-sidebar-border px-4">
+        <div className="flex min-w-0 items-center gap-2.5">
+          <BrandMark size={30} chip />
+          {/* Spans, not <p>: the app's 360px rule still shrinks every <p> (plan step 4 removes it). */}
+          <div className="min-w-0 leading-none">
+            <span className="block font-display text-2xl font-extrabold tracking-tight text-sidebar-foreground">CricAll</span>
+            <span className="mt-0.5 block text-sm font-semibold text-muted-foreground">Admin</span>
           </div>
-          <button onClick={onClose} className="lg:hidden text-cric-muted hover:text-cric-accent p-1">
-            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          </button>
         </div>
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Close menu"
+          className="flex size-11 items-center justify-center rounded-lg text-xl text-muted-foreground outline-none hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 focus-visible:ring-ring lg:hidden"
+        >
+          <Icon name="close" />
+        </button>
       </div>
-      <nav className="flex-1 min-h-0 p-3 sm:p-4 overflow-y-auto overscroll-contain [scrollbar-width:thin] [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-cric-border hover:[&::-webkit-scrollbar-thumb]:bg-cric-accent/60">
-        <ul className="space-y-0.5 sm:space-y-1">
-          {visibleItems.map((item) => (
-            <li key={item.to}>
-              <NavLink
-                to={item.to}
-                end={item.to === "/admin"}
-                onClick={onClose}
-                className={({ isActive }) =>
-                  `flex items-center gap-3 px-3 sm:px-4 py-2.5 sm:py-3 rounded-lg text-xs sm:text-sm font-bold transition-all duration-200 min-h-[44px] ${
-                    isActive
-                      ? "bg-cric-accent text-white shadow-md shadow-cric-accent/20"
-                      : "text-cric-muted hover:bg-cric-bg hover:text-cric-text"
-                  }`
-                }
-                title={item.to === "/admin/issues" && issueCountFailed ? "Open issue count unavailable" : undefined}
-              >
-                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded bg-current/10 text-[10px] font-black">
-                  {item.icon}
-                </span>
-                {item.label}
-                {item.to === "/admin/issues" && openIssueCount > 0 ? (
-                  <span className="ml-auto rounded-full bg-red-600 px-2 py-0.5 text-[10px] font-black text-white">
-                    {openIssueCount}
-                  </span>
-                ) : null}
-                {item.to === "/admin/issues" && issueCountFailed ? (
-                  <span className="ml-auto rounded-full bg-amber-500 px-2 py-0.5 text-[10px] font-black text-white">!</span>
-                ) : null}
-              </NavLink>
-            </li>
-          ))}
-        </ul>
+      <nav
+        aria-label="Admin"
+        className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-3 py-3 [scrollbar-width:thin] [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-sidebar-border"
+      >
+        {sections.map((section, index) => {
+          const headingId = `admin-nav-${index}`;
+          return (
+            <div key={section.title} className={index > 0 ? "mt-4" : undefined}>
+              {/* "Overview" holds only Dashboard; a heading would add nothing there. */}
+              {index > 0 && (
+                <h2 id={headingId} className="px-2.5 pb-1 text-sm font-semibold text-muted-foreground">
+                  {section.title}
+                </h2>
+              )}
+              <ul className="space-y-0.5" aria-labelledby={index > 0 ? headingId : undefined}>
+                {section.items.map((item) => {
+                  const isIssues = item.to === ISSUES;
+                  return (
+                    <li key={item.to}>
+                      <NavLink
+                        to={item.to}
+                        end={item.to === "/admin"}
+                        onClick={onClose}
+                        className={linkClass}
+                        title={isIssues && issueCountFailed ? "Open issue count unavailable" : undefined}
+                      >
+                        {({ isActive }) => (
+                          <>
+                            <span aria-hidden="true" className={chipClass(isActive)}>
+                              <Icon name={item.icon} />
+                            </span>
+                            <span className="min-w-0 flex-1 truncate">{item.label}</span>
+                            {isIssues && openIssueCount > 0 ? (
+                              <span className="min-w-6 rounded-full bg-destructive px-2 text-center text-sm font-bold tabular-nums text-destructive-foreground">
+                                {openIssueCount}
+                                <span className="sr-only"> open</span>
+                              </span>
+                            ) : null}
+                            {isIssues && issueCountFailed ? (
+                              <span className="rounded-full bg-warning px-2 text-sm font-bold text-warning-foreground">
+                                <span aria-hidden="true">!</span>
+                                <span className="sr-only">count unavailable</span>
+                              </span>
+                            ) : null}
+                          </>
+                        )}
+                      </NavLink>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          );
+        })}
       </nav>
-      <div className="border-t border-cric-border py-2">
+      <div className="shrink-0 border-t border-sidebar-border py-2">
         <InstallAdminButton />
-        <p className="px-4 pt-1 text-[10px] text-cric-muted">Version {getAppVersion()}</p>
+        <span className="block px-4 pt-1 text-sm text-muted-foreground">Version {getAppVersion()}</span>
       </div>
     </aside>
   );

@@ -199,9 +199,9 @@ export default function PostForm({ mode = "create", initial = null, onCreated, o
           ))}
         </select>
         {isEdit ? (
-          <p className="mt-1 text-[10px] font-semibold text-cric-muted">The subject cannot be changed after posting.</p>
+          <p className="mt-1 text-sm font-semibold text-cric-muted">The subject cannot be changed after posting.</p>
         ) : (
-          <p className="mt-1 text-[10px] font-semibold text-cric-muted">
+          <p className="mt-1 text-sm font-semibold text-cric-muted">
             You can only post as yourself, a team you manage, or a player profile you created.
           </p>
         )}
@@ -216,9 +216,9 @@ export default function PostForm({ mode = "create", initial = null, onCreated, o
               type="button"
               onClick={() => setKind(k)}
               aria-pressed={kind === k}
-              className={`min-h-[40px] rounded-lg border px-4 text-xs font-black uppercase tracking-widest transition ${
+              className={`min-h-[40px] rounded-lg border px-4 text-sm font-black capitalize transition ${
                 kind === k
-                  ? "border-cric-accent bg-cric-accent text-white"
+                  ? "border-cric-accent bg-cric-accent text-cric-on-accent"
                   : "border-cric-border bg-cric-bg text-cric-muted hover:text-cric-text"
               }`}
             >
@@ -240,7 +240,7 @@ export default function PostForm({ mode = "create", initial = null, onCreated, o
           className={input}
           placeholder="A short headline"
         />
-        <p className={`mt-1 text-[10px] font-semibold ${titleLeft < 0 ? "text-red-600" : "text-cric-muted"}`}>
+        <p className={`mt-1 text-sm font-semibold ${titleLeft < 0 ? "text-destructive" : "text-cric-muted"}`}>
           {titleLeft} characters left
         </p>
       </div>
@@ -257,7 +257,7 @@ export default function PostForm({ mode = "create", initial = null, onCreated, o
           className={input}
           placeholder="Write your story…"
         />
-        <p className={`mt-1 text-[10px] font-semibold ${bodyLeft < 0 ? "text-red-600" : "text-cric-muted"}`}>
+        <p className={`mt-1 text-sm font-semibold ${bodyLeft < 0 ? "text-destructive" : "text-cric-muted"}`}>
           {bodyLeft} characters left
         </p>
       </div>
@@ -279,7 +279,7 @@ export default function PostForm({ mode = "create", initial = null, onCreated, o
           placeholder="https://www.youtube.com/watch?v=…"
           inputMode="url"
         />
-        <p className="mt-1 text-[10px] font-semibold text-cric-muted">{VIDEO_HINT}</p>
+        <p className="mt-1 text-sm font-semibold text-cric-muted">{VIDEO_HINT}</p>
       </div>
 
       {error ? <Banner kind="error">{error}</Banner> : null}

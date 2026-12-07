@@ -34,14 +34,14 @@ export const orderedBallsForDisplay = (balls = []) =>
 export const ballLabel = (ball) => ballChipText(ball);
 
 export const ballClass = (ball) => {
-  if (ball?.wicketCancelled) return "bg-orange-500 text-white ring-2 ring-red-500";
+  if (ball?.wicketCancelled) return "bg-primary text-primary-foreground ring-2 ring-destructive";
   const tone = ballChipTone(ball);
-  if (tone === "wicket") return "bg-red-600 text-white";
+  if (tone === "wicket") return "bg-destructive text-destructive-foreground";
   if (tone === "extra") {
-    return "bg-orange-100 text-orange-700 ring-1 ring-orange-200 dark:bg-orange-900/30 dark:text-orange-300 dark:ring-orange-800";
+    return "bg-primary/15 text-link ring-1 ring-warning/40";
   }
   if (tone === "boundary") {
-    return ballRuns(ball) === 6 ? "bg-purple-600 text-white" : "bg-cric-accent text-white";
+    return ballRuns(ball) === 6 ? "bg-ball-six text-ball-six-foreground" : "bg-cric-accent text-cric-on-accent";
   }
   if (ballRuns(ball) === 0) return "bg-cric-border text-cric-text";
   return "bg-cric-text text-cric-card";
@@ -93,18 +93,18 @@ export default function RecentBallsStrip({
   const visibleOvers = latestOversForDisplay({ overs, history });
 
   if (visibleOvers.length === 0) {
-    return <p className="text-xs text-cric-muted">{emptyText}</p>;
+    return <p className="text-sm text-cric-muted">{emptyText}</p>;
   }
 
   return (
     <div className={className || "space-y-3"}>
       {showLegend && (
-        <div className="flex gap-2 text-[8px] font-black uppercase text-cric-muted">
+        <div className="flex gap-2 text-sm font-black capitalize text-cric-muted">
           <span className="inline-flex items-center gap-1">
             <span className="h-2 w-2 rounded-full bg-cric-accent" /> Boundary
           </span>
           <span className="inline-flex items-center gap-1">
-            <span className="h-2 w-2 rounded-full bg-red-600" /> Wicket
+            <span className="h-2 w-2 rounded-full bg-destructive" /> Wicket
           </span>
         </div>
       )}
@@ -117,7 +117,7 @@ export default function RecentBallsStrip({
                 key={over._id || over.overNumber}
                 className={`flex shrink-0 items-center gap-3 rounded-xl bg-cric-bg p-3 ring-1 ring-cric-border ${overClassName}`}
               >
-                <div className="shrink-0 whitespace-nowrap text-[10px] font-black uppercase tracking-widest text-cric-muted">
+                <div className="shrink-0 whitespace-nowrap text-sm font-black capitalize text-cric-muted">
                   Over {number(over.overNumber) + 1}: {summary.runs} run{summary.runs === 1 ? "" : "s"}
                   {summary.wickets > 0 ? `, ${summary.wickets} wkt` : ""}
                 </div>
@@ -126,7 +126,7 @@ export default function RecentBallsStrip({
                     <span
                       key={ball._id || `${over.overNumber}-${index}`}
                       title={`${number(over.overNumber)}.${ball.displayBallNumber || ball.ballNumber || index + 1}`}
-                      className={`flex h-8 min-w-8 shrink-0 items-center justify-center rounded-lg px-2 text-xs font-black ${ballClass(ball)}`}
+                      className={`flex h-8 min-w-8 shrink-0 items-center justify-center rounded-lg px-2 text-sm font-black ${ballClass(ball)}`}
                     >
                       {ballLabel(ball)}
                     </span>

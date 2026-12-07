@@ -19,7 +19,7 @@ export default function VideosTab({ tournamentId }) {
   const { loading, error, items } = useMediaList(`/tournaments/${tournamentId}/videos`, "items");
 
   if (loading) return <Panel><p className="text-cric-muted font-bold">Loading videos…</p></Panel>;
-  if (error) return <Panel><p className="text-red-600 font-bold">Could not load videos</p><p className="text-xs text-cric-muted mt-1">{error}</p></Panel>;
+  if (error) return <Panel><p className="text-destructive font-bold">Could not load videos</p><p className="text-sm text-cric-muted mt-1">{error}</p></Panel>;
   if (!items.length) return <Panel><p className="text-cric-muted font-bold">No videos yet.</p></Panel>;
 
   return (

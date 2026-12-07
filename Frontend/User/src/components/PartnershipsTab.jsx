@@ -39,11 +39,11 @@ export default function PartnershipsTab({ match, innings, players }) {
     fetchAll();
   }, [match._id]);
 
-  if (loading) return <div className="text-center text-cric-muted py-6 sm:py-8 text-xs sm:text-sm">Loading partnerships...</div>;
+  if (loading) return <div className="text-center text-cric-muted py-6 sm:py-8 text-sm sm:text-sm">Loading partnerships...</div>;
 
   const formatPartnerships = (partnerships, innIdx) => {
     if (!partnerships || partnerships.length === 0) {
-      return <p className="text-xs sm:text-sm text-cric-muted py-3 sm:py-4">No partnerships recorded for this innings.</p>;
+      return <p className="text-sm sm:text-sm text-cric-muted py-3 sm:py-4">No partnerships recorded for this innings.</p>;
     }
     const inn = allInnings[innIdx];
     return (
@@ -55,17 +55,17 @@ export default function PartnershipsTab({ match, innings, players }) {
               key={p._id || i}
               className={`rounded-xl border p-3 sm:p-4 transition-all ${
                 isActive
-                  ? 'border-green-300 dark:border-green-700 bg-green-50 dark:bg-green-900/20 shadow-sm'
+                  ? 'border-success/40 bg-success/10 shadow-sm'
                   : 'border-cric-border bg-cric-card'
               }`}
             >
               <div className="flex items-center justify-between mb-1.5 sm:mb-2 gap-2">
-                <span className="text-[9px] sm:text-[10px] font-black uppercase tracking-widest text-cric-muted">
+                <span className="text-sm sm:text-sm font-black capitalize text-cric-muted">
                   {p.wicketNumber || p.wicket}{ordinal(number(p.wicketNumber || p.wicket || i + 1))} Wicket Partnership
-                  {(isActive || p.isCurrent) && <span className="ml-1.5 sm:ml-2 text-green-600 dark:text-green-400 text-[8px] sm:text-[9px]">(Current)</span>}
+                  {(isActive || p.isCurrent) && <span className="ml-1.5 sm:ml-2 text-success text-sm sm:text-sm">(Current)</span>}
                 </span>
                 {p.runs > 0 && (
-                  <span className="text-[10px] sm:text-xs font-bold text-cric-muted shrink-0">
+                  <span className="text-sm sm:text-sm font-bold text-cric-muted shrink-0">
                     {((p.runs / (inn?.runs || 1)) * 100).toFixed(1)}% of score
                   </span>
                 )}
@@ -74,7 +74,7 @@ export default function PartnershipsTab({ match, innings, players }) {
                 <div className="w-full bg-cric-bg rounded-full h-1.5 mb-2 sm:mb-3">
                   <div
                     className={`h-1.5 rounded-full transition-all ${
-                      p.runs > 50 ? 'bg-emerald-500' : p.runs > 30 ? 'bg-blue-500' : 'bg-cric-muted'
+                      p.runs > 50 ? 'bg-success' : p.runs > 30 ? 'bg-link' : 'bg-cric-muted'
                     }`}
                     style={{ width: `${Math.max(2, (p.runs / inn.runs) * 100)}%` }}
                   />
@@ -84,26 +84,26 @@ export default function PartnershipsTab({ match, innings, players }) {
                 <div>
                   <div className="flex items-baseline gap-1.5 sm:gap-2">
                     <span className="text-xl sm:text-2xl font-black text-cric-text">{p.runs || 0}</span>
-                    <span className="text-[11px] sm:text-sm text-cric-muted">runs</span>
+                    <span className="text-sm sm:text-sm text-cric-muted">runs</span>
                   </div>
-                  <div className="flex gap-2 sm:gap-3 text-[10px] sm:text-xs text-cric-muted mt-0.5 sm:mt-1">
+                  <div className="flex gap-2 sm:gap-3 text-sm sm:text-sm text-cric-muted mt-0.5 sm:mt-1">
                     <span>{p.balls || 0} balls</span>
                     <span>SR: {p.balls > 0 ? ((p.runs / p.balls) * 100).toFixed(1) : '0.0'}</span>
                   </div>
                 </div>
-                <div className="text-right text-xs sm:text-sm">
+                <div className="text-right text-sm sm:text-sm">
                   <div className="font-medium text-cric-text">{p.batsmen?.[0] || playerName(p.batsman1Id || p.batsman1, players)}</div>
                   <div className="font-medium text-cric-text">{p.batsmen?.[1] || playerName(p.batsman2Id || p.batsman2, players)}</div>
                   {p.fours > 0 || p.sixes > 0 ? (
-                    <div className="text-[10px] sm:text-xs text-cric-muted mt-0.5 sm:mt-1">
-                      {p.fours > 0 && <span className="text-blue-500">{p.fours} 4s </span>}
-                      {p.sixes > 0 && <span className="text-purple-500">{p.sixes} 6s</span>}
+                    <div className="text-sm sm:text-sm text-cric-muted mt-0.5 sm:mt-1">
+                      {p.fours > 0 && <span className="text-link">{p.fours} 4s </span>}
+                      {p.sixes > 0 && <span className="text-ball-six-text">{p.sixes} 6s</span>}
                     </div>
                   ) : null}
                 </div>
               </div>
               {(p.startOver != null || p.endOver != null) && (
-                <div className="mt-1.5 sm:mt-2 text-[9px] sm:text-[10px] font-bold text-cric-muted flex gap-1.5 sm:gap-2">
+                <div className="mt-1.5 sm:mt-2 text-sm sm:text-sm font-bold text-cric-muted flex gap-1.5 sm:gap-2">
                   {p.startOver != null && <span>From Over {p.startOver}</span>}
                   {p.endOver != null && <span>To Over {p.endOver}</span>}
                   {p.startOver != null && p.endOver != null && (
@@ -123,10 +123,10 @@ export default function PartnershipsTab({ match, innings, players }) {
       {allInnings.map((inn, idx) => (
         <section key={idx}>
           <div className="flex items-center gap-2 sm:gap-3 mb-3 sm:mb-4">
-            <h2 className="text-xs sm:text-sm font-black text-cric-text">
+            <h2 className="text-sm sm:text-sm font-black text-cric-text">
               {teamName(getTeamById(match, inn.team))} Innings
             </h2>
-            <span className="text-[10px] sm:text-xs font-bold text-cric-muted">
+            <span className="text-sm sm:text-sm font-bold text-cric-muted">
               {inn.runs || 0}/{inn.wickets || 0} ({formatOvers(inn.balls)} ov)
             </span>
           </div>

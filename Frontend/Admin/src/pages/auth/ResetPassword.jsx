@@ -34,12 +34,12 @@ export default function ResetPassword() {
       <div className="w-full max-w-md">
         <div className="bg-cric-card rounded-2xl shadow-xl p-6 sm:p-8 border border-cric-border">
           <div className="text-center mb-8">
-            <h1 className="text-3xl font-black text-cric-text">RESET PASSWORD</h1>
+            <h1 className="text-3xl font-black text-cric-text">Reset password</h1>
             <p className="text-cric-muted mt-2">Choose a new password for your account</p>
           </div>
 
           {error && (
-            <div className="mb-6 p-4 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-xl text-red-700 dark:text-red-400 text-sm">
+            <div className="mb-6 p-4 bg-destructive/10 border border-destructive/40 rounded-xl text-destructive text-sm">
               {error}
             </div>
           )}
@@ -66,12 +66,12 @@ export default function ResetPassword() {
               }}
             />
 
-            <p className="text-xs text-cric-muted">Use at least 8 characters including a letter and a number.</p>
+            <p className="text-sm text-cric-muted">Use at least 8 characters including a letter and a number.</p>
 
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3 bg-cric-accent hover:bg-orange-600 disabled:opacity-50 text-white font-black text-sm uppercase tracking-widest rounded-xl transition-all shadow-lg"
+              className="w-full py-3 bg-cric-accent hover:bg-primary/90 disabled:opacity-50 text-cric-on-accent font-black text-sm capitalize rounded-xl transition-all shadow-lg"
             >
               {loading ? "Resetting..." : "Reset Password"}
             </button>

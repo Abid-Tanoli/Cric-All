@@ -1,6 +1,6 @@
 import React from 'react'
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
-import { render, screen, fireEvent, waitFor } from '@testing-library/react'
+import { render, screen, fireEvent, waitFor, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { ThemeProvider } from '../context/ThemeContext'
 import Teams from '../pages/Teams'
@@ -52,9 +52,10 @@ describe('Teams organization-type filter (Task 3)', () => {
     await screen.findByText('Alpha Cricket Club')
     const select = screen.getByLabelText('Filter by organization type')
     expect(select).toHaveValue('all')
-    expect(screen.getByRole('option', { name: /All types/i })).toBeInTheDocument()
-    expect(screen.getByRole('option', { name: /Club/i })).toBeInTheDocument()
-    expect(screen.getByRole('option', { name: /School/i })).toBeInTheDocument()
+    // Scoped to this select: the team-category select beside it also lists Club and School.
+    expect(within(select).getByRole('option', { name: /All types/i })).toBeInTheDocument()
+    expect(within(select).getByRole('option', { name: /Club/i })).toBeInTheDocument()
+    expect(within(select).getByRole('option', { name: /School/i })).toBeInTheDocument()
   })
 
   it('filters the team list to the selected organization type', async () => {

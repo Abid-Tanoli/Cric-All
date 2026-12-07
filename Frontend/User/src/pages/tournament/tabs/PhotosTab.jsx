@@ -30,7 +30,7 @@ export default function PhotosTab({ tournamentId }) {
   const { loading, error, items } = useMediaList(`/tournaments/${tournamentId}/photos`, "items");
 
   if (loading) return <Panel><p className="text-cric-muted font-bold">Loading photos…</p></Panel>;
-  if (error) return <Panel><p className="text-red-600 font-bold">Could not load photos</p><p className="text-xs text-cric-muted mt-1">{error}</p></Panel>;
+  if (error) return <Panel><p className="text-destructive font-bold">Could not load photos</p><p className="text-sm text-cric-muted mt-1">{error}</p></Panel>;
   if (!items.length) return <Panel><p className="text-cric-muted font-bold">No photos yet.</p></Panel>;
 
   return (
@@ -38,7 +38,7 @@ export default function PhotosTab({ tournamentId }) {
       {items.map((photo) => (
         <figure key={photo._id} className="bg-cric-card rounded-xl overflow-hidden border border-cric-border">
           <img src={photo.url} alt={photo.caption || "Tournament photo"} loading="lazy" className="w-full aspect-square object-cover" />
-          {photo.caption && <figcaption className="p-2 text-xs text-cric-muted">{photo.caption}</figcaption>}
+          {photo.caption && <figcaption className="p-2 text-sm text-cric-muted">{photo.caption}</figcaption>}
         </figure>
       ))}
     </div>

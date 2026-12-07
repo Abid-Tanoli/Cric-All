@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react';
+import { Icon } from "@shared/ui/icons";
 
 // Ball-by-Ball Commentary Feed - CricAll style
 // Professional commentary display with live updates
@@ -60,13 +61,13 @@ const CommentaryFeed = ({ match, live = true }) => {
 
   // Get ball color based on event
   const getBallIndicatorColor = (ball) => {
-    if (ball.wicketCancelled) return 'bg-orange-600 text-white ring-2 ring-red-500';
-    if (ball.isWicket) return 'bg-red-500 text-white';
-    if (ball.runs === 6) return 'bg-purple-600 text-white';
-    if (ball.runs === 4) return 'bg-green-500 text-white';
-    if (ball.isWide || ball.isNoBall) return 'bg-orange-400 text-white';
-    if (ball.runs === 0) return 'bg-slate-300 text-slate-700';
-    return 'bg-blue-100 text-blue-700';
+    if (ball.wicketCancelled) return 'bg-primary text-primary-foreground ring-2 ring-destructive';
+    if (ball.isWicket) return 'bg-destructive text-destructive-foreground';
+    if (ball.runs === 6) return 'bg-ball-six text-ball-six-foreground';
+    if (ball.runs === 4) return 'bg-success text-success-foreground';
+    if (ball.isWide || ball.isNoBall) return 'bg-primary text-primary-foreground';
+    if (ball.runs === 0) return 'bg-border text-muted-foreground';
+    return 'bg-link/10 text-link';
   };
 
   // Format ball notation
@@ -143,14 +144,14 @@ const CommentaryFeed = ({ match, live = true }) => {
   const reversedOvers = [...groupedByOver].reverse();
 
   return (
-    <div className="bg-cric-card dark:bg-slate-800 rounded-lg shadow-lg overflow-hidden">
+    <div className="bg-cric-card rounded-lg shadow-lg overflow-hidden">
       {/* Header */}
-      <div className="bg-gradient-to-r from-slate-800 to-slate-900 dark:from-slate-900 dark:to-black px-6 py-4">
-        <h3 className="font-bold text-white text-lg">📻 Ball-by-Ball Commentary</h3>
+      <div className="bg-night px-6 py-4">
+        <h3 className="font-bold text-white text-lg"><Icon name="radio" /> Ball-by-Ball Commentary</h3>
         {live && (
           <div className="flex items-center gap-2 mt-1">
-            <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
-            <span className="text-xs text-cric-muted">Live Updates</span>
+            <span className="w-2 h-2 bg-success rounded-full animate-pulse"></span>
+            <span className="text-sm text-cric-muted">Live Updates</span>
           </div>
         )}
       </div>
@@ -158,43 +159,43 @@ const CommentaryFeed = ({ match, live = true }) => {
       {/* Commentary List */}
       <div ref={scrollRef} className="max-h-[600px] overflow-y-auto">
         {reversedOvers.map((over, overIdx) => (
-          <div key={over.overNumber} className="border-b dark:border-slate-700 last:border-b-0">
+          <div key={over.overNumber} className="border-b last:border-b-0">
             {/* Over Header */}
-            <div className="bg-cric-bg dark:bg-slate-700 px-4 py-3 sticky top-0 z-10">
+            <div className="bg-cric-bg px-4 py-3 sticky top-0 z-10">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <span className="text-lg font-black text-cric-text dark:text-white">
                     Over {over.overNumber + 1}
                   </span>
                   {over.balls[0]?.bowler && (
-                    <span className="text-xs font-bold bg-blue-600 text-white px-2 py-1 rounded">
+                    <span className="text-sm font-bold bg-link text-link-foreground px-2 py-1 rounded">
                       {over.balls[0].bowler.name || 'Bowler'}
                     </span>
                   )}
                 </div>
-                <div className="text-xs font-bold text-cric-muted dark:text-slate-300">
+                <div className="text-sm font-bold text-cric-muted">
                   {over.summary || `${over.balls.reduce((sum, ball) => sum + (ball.runs || 0) + (ball.isWide || ball.isNoBall ? 1 : 0), 0)} runs, ${over.balls.filter(ball => ball.isWicket).length} wickets`}
                 </div>
               </div>
             </div>
 
             {/* Balls in Over */}
-            <div className="divide-y dark:divide-slate-700">
+            <div className="divide-y">
               {[...over.balls].reverse().map((ball, ballIdx) => {
                 const bowlerName = ball.bowlerName || ball.bowler?.name || over.balls[0]?.bowler?.name || 'Bowler';
                 const batsmanName = ball.batsmanName || ball.batsmanOnStrike?.name || 'Batsman';
                 const summaryLine = `${over.overNumber}.${ball.displayBall || ball.ballNumber || ball.ballIndex + 1} ${bowlerName} to ${batsmanName}, ${getRunText(ball)}`;
                 const dataPoints = getBallDataPoints(ball);
                 const tagColors = {
-                  "line-length": "bg-blue-900/40 text-blue-300 border-blue-500/30",
-                  movement: "bg-emerald-900/40 text-emerald-300 border-emerald-500/30",
-                  shot: "bg-amber-900/40 text-amber-300 border-amber-500/30",
-                  direction: "bg-violet-900/40 text-violet-300 border-violet-500/30",
+                  "line-length": "bg-link/10 text-link border-link/30",
+                  movement: "bg-success/5 text-success border-success/30",
+                  shot: "bg-warning-soft text-warning-soft-foreground border-warning/30",
+                  direction: "bg-link/10 text-link border-link/30",
                 };
                 return (
                   <div
                     key={ballIdx}
-                    className="px-4 py-3 hover:bg-cric-bg dark:hover:bg-slate-750 transition-colors"
+                    className="px-4 py-3 hover:bg-cric-bg transition-colors"
                   >
                     <div className="flex items-start gap-3">
                       {/* Ball Indicator */}
@@ -213,17 +214,17 @@ const CommentaryFeed = ({ match, live = true }) => {
                         </p>
                         <div className="flex gap-2 mt-1">
                           {ball.wicketCancelled && (
-                            <span className="inline-flex items-center px-2 py-0.5 rounded text-[9px] font-black bg-red-500/20 text-red-600 dark:text-red-400 uppercase tracking-wider">Wicket cancelled</span>
+                            <span className="inline-flex items-center px-2 py-0.5 rounded text-sm font-black bg-destructive/20 text-destructive">Wicket cancelled</span>
                           )}
                           {ball.freeHitNext && (
-                            <span className="inline-flex items-center px-2 py-0.5 rounded text-[9px] font-black bg-purple-500/20 text-purple-600 dark:text-purple-400 uppercase tracking-wider">Free Hit next</span>
+                            <span className="inline-flex items-center px-2 py-0.5 rounded text-sm font-black bg-link/10 text-link">Free Hit next</span>
                           )}
                         </div>
                         {(ball.vividCommentary || ball.commentary) && (
-                          <p className="text-sm text-cric-muted dark:text-slate-300 mt-1 leading-relaxed">
+                          <p className="text-sm text-cric-muted mt-1 leading-relaxed">
                             {ball.vividCommentary || ball.commentary}
                             {ball.isAi && (
-                              <span className="ml-2 inline-flex items-center px-1.5 py-0.5 rounded text-[8px] font-black bg-gradient-to-r from-purple-500/20 to-blue-500/20 text-purple-600 dark:text-purple-400 uppercase tracking-wider border border-purple-500/30">
+                              <span className="ml-2 inline-flex items-center px-1.5 py-0.5 rounded text-sm font-black bg-muted text-link capitalize border border-link/30">
                                 AI
                               </span>
                             )}
@@ -232,7 +233,7 @@ const CommentaryFeed = ({ match, live = true }) => {
                         {dataPoints.length > 0 && (
                           <div className="mt-2 flex flex-wrap gap-1.5">
                             {dataPoints.map(dp => (
-                              <span key={dp.label} className={`px-2 py-0.5 rounded text-[9px] font-bold border ${tagColors[dp.type] || "bg-cric-bg dark:bg-slate-700 text-cric-muted dark:text-slate-300"} uppercase tracking-wide`}>
+                              <span key={dp.label} className={`px-2 py-0.5 rounded text-sm font-bold border ${tagColors[dp.type] || "bg-cric-bg text-cric-muted"} capitalize`}>
                                 {dp.label}
                               </span>
                             ))}

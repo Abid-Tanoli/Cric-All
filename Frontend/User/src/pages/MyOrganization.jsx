@@ -61,13 +61,13 @@ function InboxRow({ invitation, onDone }) {
   // 03-UI-UX.md §4: this is the first thing a club handed over by invitation
   // sees, on a phone, so it gets readable text and two full-size buttons.
   return (
-    <div className="rounded-2xl border border-amber-300 bg-amber-50 p-4 text-amber-950">
+    <div className="rounded-2xl border border-warning/40 bg-warning-soft p-4 text-warning">
       <p className="text-base">
         <strong>{invitation.inviter?.name || "Somebody"}</strong> invited you to join{" "}
         <strong>{invitation.organization?.name}</strong> as{" "}
         {(invitation.roles || []).map(roleLabel).join(", ")}.
       </p>
-      <p className="mt-1 text-sm text-amber-900">
+      <p className="mt-1 text-sm text-warning">
         {invitation.addressedTo ? `Sent to ${invitation.addressedTo}${invitation.channel === "phone" ? " by SMS" : ""} · ` : ""}
         Expires {formatDate(invitation.expiresAt)}
       </p>
@@ -99,7 +99,7 @@ function InboxRow({ invitation, onDone }) {
         </button>
       </div>
       {error ? (
-        <p role="alert" className="mt-2 text-base font-semibold text-red-700">
+        <p role="alert" className="mt-2 text-base font-semibold text-destructive">
           {error}
         </p>
       ) : null}
@@ -359,7 +359,7 @@ export default function MyOrganization() {
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="min-w-0">
               <p className={eyebrow}>Organization dashboard</p>
-              <h1 className="mt-1 text-2xl font-black uppercase tracking-tight">My organizations</h1>
+              <h1 className="mt-1 text-2xl font-black tracking-tight">My organizations</h1>
             </div>
             <Link to="/organization/new" className={primaryButton}>
               + New organization
@@ -370,7 +370,7 @@ export default function MyOrganization() {
               </Link>
             ) : null}
             {active ? (
-              <span className="self-center rounded-full border border-cric-border bg-cric-bg px-3 py-1 text-[10px] font-black uppercase tracking-widest text-cric-muted">
+              <span className="self-center rounded-full border border-cric-border bg-cric-bg px-3 py-1 text-sm font-black capitalize text-cric-muted">
                 {active.isPublic === false ? "Club page: private" : "Club page: public"}
               </span>
             ) : null}
@@ -404,7 +404,7 @@ export default function MyOrganization() {
         ) : orgs.length === 0 ? (
           <div className="rounded-2xl border border-dashed border-cric-border bg-cric-card p-10 text-center shadow-sm">
             <p className="text-sm font-black text-cric-text">You do not belong to any organization yet</p>
-            <p className="mt-2 text-xs font-semibold text-cric-muted">
+            <p className="mt-2 text-sm font-semibold text-cric-muted">
               Create one and become its owner instantly, or wait for an invitation from somebody who
               already runs one.
             </p>
@@ -428,9 +428,9 @@ export default function MyOrganization() {
                     key={org._id}
                     type="button"
                     onClick={() => setActiveId(org._id)}
-                    className={`rounded-lg border px-4 py-2 text-[10px] font-black uppercase tracking-widest transition-all ${
+                    className={`rounded-lg border px-4 py-2 text-sm font-black capitalize transition-all ${
                       active?._id === org._id
-                        ? "border-cric-accent bg-cric-accent text-white"
+                        ? "border-cric-accent bg-cric-accent text-cric-on-accent"
                         : "border-cric-border bg-cric-bg text-cric-muted hover:text-cric-text"
                     }`}
                   >
@@ -449,9 +449,9 @@ export default function MyOrganization() {
                       key={entry.id}
                       type="button"
                       onClick={() => selectTab(entry.id)}
-                      className={`rounded-lg px-4 py-2 text-[10px] font-black uppercase tracking-widest transition-all ${
+                      className={`rounded-lg px-4 py-2 text-sm font-black capitalize transition-all ${
                         activeTab === entry.id
-                          ? "bg-cric-accent text-white"
+                          ? "bg-cric-accent text-cric-on-accent"
                           : "border border-cric-border bg-cric-bg text-cric-muted hover:text-cric-text"
                       }`}
                     >

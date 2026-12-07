@@ -1,4 +1,8 @@
 import { createRoot } from 'react-dom/client'
+// Self-hosted fonts (docs/brand/04-FONT-SPIKE.md), before the app CSS.
+import '@fontsource-variable/atkinson-hyperlegible-next'
+import '@fontsource/barlow-semi-condensed/700.css'
+import '@fontsource/barlow-semi-condensed/800.css'
 import './index.css'
 import './styles/animations.css'
 import App from './App.jsx'

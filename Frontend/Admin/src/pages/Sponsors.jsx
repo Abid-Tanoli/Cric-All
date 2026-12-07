@@ -19,13 +19,13 @@ const BLANK_FORM = {
 };
 
 const inputCls =
-  "border border-slate-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#031d44] w-full";
+  "border border-border rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-ring w-full";
 const btnPrimary =
-  "bg-[#031d44] hover:bg-slate-800 text-white font-black text-xs uppercase tracking-widest rounded-xl px-4 py-2 disabled:opacity-50";
+  "bg-night hover:bg-night/90 text-night-foreground font-black text-sm capitalize rounded-xl px-4 py-2 disabled:opacity-50";
 const btnGhost =
-  "bg-slate-200 hover:bg-slate-300 text-[#031d44] font-black text-xs uppercase tracking-widest rounded-xl px-4 py-2 disabled:opacity-50";
+  "bg-muted hover:bg-accent text-foreground font-black text-sm capitalize rounded-xl px-4 py-2 disabled:opacity-50";
 const btnDanger =
-  "bg-red-600 hover:bg-red-700 text-white font-black text-xs uppercase tracking-widest rounded-xl px-4 py-2 disabled:opacity-50";
+  "bg-destructive hover:bg-destructive/90 text-destructive-foreground font-black text-sm capitalize rounded-xl px-4 py-2 disabled:opacity-50";
 
 const API_ORIGIN = API_BASE_URL.replace(/\/api\/?$/, "");
 const assetUrl = (url) => {
@@ -52,9 +52,9 @@ const formFromSponsor = (sponsor) => ({
 function Field({ label, children, hint }) {
   return (
     <label className="block">
-      <span className="block text-xs font-bold uppercase tracking-widest text-slate-500 mb-1">{label}</span>
+      <span className="block text-sm font-bold capitalize text-muted-foreground mb-1">{label}</span>
       {children}
-      {hint ? <span className="block text-[11px] text-slate-500 mt-1">{hint}</span> : null}
+      {hint ? <span className="block text-sm text-muted-foreground mt-1">{hint}</span> : null}
     </label>
   );
 }
@@ -248,20 +248,20 @@ export default function Sponsors() {
 
   if (status === "loading" && sponsors.length === 0) {
     return (
-      <div className="min-h-screen bg-gradient-to-b from-slate-100 to-slate-50 p-6 lg:p-10">
-        <p className="text-slate-500">Loading sponsors…</p>
+      <div className="min-h-screen bg-muted p-6 lg:p-10">
+        <p className="text-muted-foreground">Loading sponsors…</p>
       </div>
     );
   }
 
   if (status === "error") {
     return (
-      <div className="min-h-screen bg-gradient-to-b from-slate-100 to-slate-50 p-6 lg:p-10">
-        <Link to="/admin/tournaments" className="text-sm font-bold text-[#031d44] hover:underline">
+      <div className="min-h-screen bg-muted p-6 lg:p-10">
+        <Link to="/admin/tournaments" className="text-sm font-bold text-foreground hover:underline">
           ← Back to tournaments
         </Link>
-        <div className="mt-6 bg-white rounded-2xl shadow-xl border border-slate-100 p-6">
-          <p className="text-red-600 font-bold">{error}</p>
+        <div className="mt-6 bg-white rounded-2xl shadow-xl border border-border p-6">
+          <p className="text-destructive font-bold">{error}</p>
           <button type="button" className={`${btnGhost} mt-4`} onClick={() => loadSponsors(filterId)}>
             Retry
           </button>
@@ -271,19 +271,19 @@ export default function Sponsors() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-100 to-slate-50 p-6 lg:p-10">
-      <Link to="/admin/tournaments" className="text-sm font-bold text-[#031d44] hover:underline">
+    <div className="min-h-screen bg-muted p-6 lg:p-10">
+      <Link to="/admin/tournaments" className="text-sm font-bold text-foreground hover:underline">
         ← Back to tournaments
       </Link>
-      <h1 className="text-3xl lg:text-4xl font-black text-[#031d44] mt-2 mb-1" data-testid="sponsors-title">
+      <h1 className="text-3xl lg:text-4xl font-black text-foreground mt-2 mb-1" data-testid="sponsors-title">
         Local sponsors
       </h1>
-      <p className="text-sm text-slate-500 mb-6">
+      <p className="text-sm text-muted-foreground mb-6">
         Plain sponsor content for the public tournament and match strips. AdSense and AdSlot placements
         are managed separately.
       </p>
 
-      <div className="bg-white rounded-2xl shadow-xl border border-slate-100 p-6 mb-6">
+      <div className="bg-white rounded-2xl shadow-xl border border-border p-6 mb-6">
         <div className="flex flex-wrap items-end gap-4">
           <div className="min-w-[240px] flex-1">
             <Field label="Tournament filter">
@@ -302,18 +302,18 @@ export default function Sponsors() {
               </select>
             </Field>
           </div>
-          <p className="text-xs font-bold text-slate-500 pb-3">
+          <p className="text-sm font-bold text-muted-foreground pb-3">
             Showing {sponsors.length} sponsor(s) · {titleCount} active title · {supportingCount} active supporting
           </p>
         </div>
-        <p className="text-[11px] text-slate-500 mt-3">
+        <p className="text-sm text-muted-foreground mt-3">
           A tournament filter shows that tournament&apos;s sponsors plus platform-wide sponsors. Only one
           active title and six active supporting sponsors are allowed per tournament view.
         </p>
       </div>
 
-      <form onSubmit={saveSponsor} className="bg-white rounded-2xl shadow-xl border border-slate-100 p-6 mb-6 max-w-4xl">
-        <h2 className="text-xl font-bold text-[#031d44] mb-4">
+      <form onSubmit={saveSponsor} className="bg-white rounded-2xl shadow-xl border border-border p-6 mb-6 max-w-4xl">
+        <h2 className="text-xl font-bold text-foreground mb-4">
           {editingId ? "Edit sponsor" : "Add a sponsor"}
         </h2>
         <div className="grid gap-4 md:grid-cols-2">
@@ -423,10 +423,10 @@ export default function Sponsors() {
           <img
             src={assetUrl(form.logoUrl)}
             alt="Sponsor logo preview"
-            className="mt-4 h-20 w-20 rounded-xl border border-slate-200 bg-white object-contain"
+            className="mt-4 h-20 w-20 rounded-xl border border-border bg-white object-contain"
           />
         ) : null}
-        <label className="flex items-center gap-2 mt-4 text-xs font-bold text-slate-600">
+        <label className="flex items-center gap-2 mt-4 text-sm font-bold text-muted-foreground">
           <input
             type="checkbox"
             checked={form.active}
@@ -446,16 +446,16 @@ export default function Sponsors() {
         </div>
       </form>
 
-      <div className="bg-white rounded-2xl shadow-xl border border-slate-100 p-6" data-testid="sponsor-list">
-        <h2 className="text-xl font-bold text-[#031d44] mb-4">Sponsors ({sponsors.length})</h2>
+      <div className="bg-white rounded-2xl shadow-xl border border-border p-6" data-testid="sponsor-list">
+        <h2 className="text-xl font-bold text-foreground mb-4">Sponsors ({sponsors.length})</h2>
         {sponsors.length === 0 ? (
-          <p className="text-sm text-slate-500">No sponsors match this filter.</p>
+          <p className="text-sm text-muted-foreground">No sponsors match this filter.</p>
         ) : (
           <div className="space-y-3">
             {sponsors.map((sponsor, index) => (
-              <div key={idOf(sponsor)} className="border border-slate-200 rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
+              <div key={idOf(sponsor)} className="border border-border rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-3 min-w-0">
-                  <span className="h-12 w-12 shrink-0 overflow-hidden rounded-lg border border-slate-200 bg-white">
+                  <span className="h-12 w-12 shrink-0 overflow-hidden rounded-lg border border-border bg-white">
                     <img
                       src={assetUrl(sponsor.logoUrl)}
                       alt={`${sponsor.name} logo`}
@@ -463,8 +463,8 @@ export default function Sponsors() {
                     />
                   </span>
                   <div className="min-w-0">
-                    <p className="font-bold text-[#031d44] truncate">{sponsor.name}</p>
-                    <p className="text-[11px] text-slate-500">
+                    <p className="font-bold text-foreground truncate">{sponsor.name}</p>
+                    <p className="text-sm text-muted-foreground">
                       {sponsor.tier} · {sponsor.scope === "platform" ? "platform-wide" : "tournament"} ·{" "}
                       {sponsor.active ? "active" : "inactive"} · order {sponsor.order || 0}
                       {sponsor.linkUrl ? ` · ${sponsor.linkUrl}` : ""}

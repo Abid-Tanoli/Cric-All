@@ -20,10 +20,10 @@ const zoneAngle = (angle) => {
 };
 
 const getBarColor = (runs) => {
-  if (runs >= 6) return '#a855f7';
-  if (runs >= 4) return '#3b82f6';
-  if (runs >= 2) return '#f59e0b';
-  return '#94a3b8';
+  if (runs >= 6) return 'var(--ball-six-text)';
+  if (runs >= 4) return 'var(--ball-four)';
+  if (runs >= 2) return 'var(--chart-3)';
+  return 'var(--muted-foreground)';
 };
 
 const SpikeGraph = ({ shots = [], playerName = "Batsman" }) => {
@@ -50,34 +50,34 @@ const SpikeGraph = ({ shots = [], playerName = "Batsman" }) => {
   const totalBalls = shots.length;
 
   return (
-    <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-      <div className="px-5 py-3.5 bg-slate-50 border-b border-slate-200">
+    <div className="bg-white rounded-2xl shadow-sm border border-border overflow-hidden">
+      <div className="px-5 py-3.5 bg-muted border-b border-border">
         <div className="flex items-center justify-between">
           <div>
-            <h3 className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Productive Shots</h3>
-            <h2 className="text-lg font-black text-slate-800 mt-0.5">{playerName}</h2>
+            <h3 className="text-sm font-black text-muted-foreground">Productive Shots</h3>
+            <h2 className="text-lg font-black text-foreground mt-0.5">{playerName}</h2>
           </div>
-          <div className="flex items-center gap-4 text-xs">
-            <div><span className="font-black text-slate-800">{totalRuns}</span> <span className="text-slate-400 font-bold">runs</span></div>
-            <div><span className="font-black text-slate-800">{totalBalls}</span> <span className="text-slate-400 font-bold">balls</span></div>
-            <div><span className="font-black text-slate-800">{totalBalls ? ((totalRuns / totalBalls) * 100).toFixed(1) : '0.0'}</span> <span className="text-slate-400 font-bold">SR</span></div>
+          <div className="flex items-center gap-4 text-sm">
+            <div><span className="font-black text-foreground">{totalRuns}</span> <span className="text-muted-foreground font-bold">runs</span></div>
+            <div><span className="font-black text-foreground">{totalBalls}</span> <span className="text-muted-foreground font-bold">balls</span></div>
+            <div><span className="font-black text-foreground">{totalBalls ? ((totalRuns / totalBalls) * 100).toFixed(1) : '0.0'}</span> <span className="text-muted-foreground font-bold">SR</span></div>
           </div>
         </div>
       </div>
 
       <div className="p-5">
-        <div className="flex items-end justify-around gap-1 h-48 border-b border-l border-slate-200 relative">
+        <div className="flex items-end justify-around gap-1 h-48 border-b border-l border-border relative">
           {/* Grid lines */}
           {[0.25, 0.5, 0.75].map(pct => (
-            <div key={pct} className="absolute w-full border-t border-slate-100" style={{ bottom: `${pct * 100}%` }}>
-              <span className="absolute -left-6 -top-2 text-[9px] font-bold text-slate-300">{Math.round(pct * maxCount)}</span>
+            <div key={pct} className="absolute w-full border-t border-border" style={{ bottom: `${pct * 100}%` }}>
+              <span className="absolute -left-6 -top-2 text-sm font-bold text-muted-foreground">{Math.round(pct * maxCount)}</span>
             </div>
           ))}
 
           {ZONES.map(zone => {
             const st = zoneStats[zone.label];
             const height = st.count > 0 ? (st.count / maxCount) * 100 : 2;
-            const color = st.boundaries > 0 || st.sixes > 0 ? '#3b82f6' : '#94a3b8';
+            const color = st.boundaries > 0 || st.sixes > 0 ? 'var(--ball-four)' : 'var(--muted-foreground)';
 
             return (
               <div key={zone.label} className="flex-1 flex flex-col items-center group relative">
@@ -92,14 +92,14 @@ const SpikeGraph = ({ shots = [], playerName = "Batsman" }) => {
                 >
                   {/* Score overlay */}
                   {st.runs > 0 && (
-                    <div className="absolute -top-5 left-1/2 -translate-x-1/2 text-[9px] font-black text-slate-600 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
+                    <div className="absolute -top-5 left-1/2 -translate-x-1/2 text-sm font-black text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
                       {st.runs} runs
                     </div>
                   )}
                 </div>
 
                 {/* Zone label */}
-                <span className="text-[8px] font-bold text-slate-400 uppercase mt-1.5 text-center leading-tight">
+                <span className="text-sm font-bold text-muted-foreground capitalize mt-1.5 text-center leading-tight">
                   {zone.label.split(' ').map((w, i) => <React.Fragment key={i}>{w}<br /></React.Fragment>)}
                 </span>
               </div>
@@ -108,18 +108,18 @@ const SpikeGraph = ({ shots = [], playerName = "Batsman" }) => {
         </div>
 
         {/* Legend */}
-        <div className="flex items-center justify-center gap-4 mt-4 text-[10px] font-bold">
+        <div className="flex items-center justify-center gap-4 mt-4 text-sm font-bold">
           <div className="flex items-center gap-1.5">
-            <div className="w-3 h-3 rounded bg-slate-300" />
-            <span className="text-slate-500">1s/2s</span>
+            <div className="w-3 h-3 rounded bg-border" />
+            <span className="text-muted-foreground">1s/2s</span>
           </div>
           <div className="flex items-center gap-1.5">
-            <div className="w-3 h-3 rounded bg-blue-500" />
-            <span className="text-slate-500">Boundaries</span>
+            <div className="w-3 h-3 rounded bg-link" />
+            <span className="text-muted-foreground">Boundaries</span>
           </div>
           <div className="flex items-center gap-1.5">
-            <div className="w-3 h-3 rounded bg-purple-500" />
-            <span className="text-slate-500">Sixes</span>
+            <div className="w-3 h-3 rounded bg-link" />
+            <span className="text-muted-foreground">Sixes</span>
           </div>
         </div>
 
@@ -129,10 +129,10 @@ const SpikeGraph = ({ shots = [], playerName = "Batsman" }) => {
             {ZONES.filter(z => zoneStats[z.label].count > 0).slice(0, 6).map(zone => {
               const st = zoneStats[zone.label];
               return (
-                <div key={zone.label} className="bg-slate-50 rounded-lg p-2 text-center">
-                  <p className="text-lg font-black text-slate-700">{st.runs}</p>
-                  <p className="text-[8px] font-bold text-slate-400 uppercase">{zone.label}</p>
-                  <p className="text-[8px] text-slate-400">{st.count} balls{st.boundaries > 0 ? ` • ${st.boundaries}×4` : ''}{st.sixes > 0 ? ` • ${st.sixes}×6` : ''}</p>
+                <div key={zone.label} className="bg-muted rounded-lg p-2 text-center">
+                  <p className="text-lg font-black text-muted-foreground">{st.runs}</p>
+                  <p className="text-sm font-bold text-muted-foreground capitalize">{zone.label}</p>
+                  <p className="text-sm text-muted-foreground">{st.count} balls{st.boundaries > 0 ? ` • ${st.boundaries}×4` : ''}{st.sixes > 0 ? ` • ${st.sixes}×6` : ''}</p>
                 </div>
               );
             })}

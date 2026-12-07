@@ -1,7 +1,8 @@
 import React from 'react';
 
 const PartnershipWheel = ({ partnerships = [], totalScore = 0 }) => {
-  const colors = ['#3b82f6', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#ec4899', '#06b6d4', '#84cc16', '#f97316', '#6366f1'];
+  // The chart palette, repeated; CSS variables so the slices follow the theme.
+const colors = ['var(--chart-1)', 'var(--chart-2)', 'var(--chart-3)', 'var(--chart-4)', 'var(--chart-5)'];
   
   const segments = partnerships.map((p, idx) => {
     const percentage = totalScore > 0 ? (p.runs / totalScore) * 100 : 0;
@@ -27,13 +28,13 @@ const PartnershipWheel = ({ partnerships = [], totalScore = 0 }) => {
   };
 
   return (
-    <div className="bg-[#0d1b2a] dark:bg-[#020617] rounded-3xl p-6 border border-slate-800/50">
-      <h3 className="text-cric-accent text-[10px] font-black uppercase tracking-widest mb-4">Partnership Distribution</h3>
+    <div className="bg-card rounded-3xl p-6 border border-border">
+      <h3 className="text-cric-accent text-sm font-black mb-4">Partnership Distribution</h3>
       
       <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
         <div className="relative w-full max-w-[12rem] mx-auto sm:mx-0 sm:w-48 sm:h-48 shrink-0 aspect-square">
           <svg viewBox="0 0 200 200" className="w-full h-full">
-            <circle cx={center} cy={center} r={radius} fill="none" stroke="#1e293b" strokeWidth="30" />
+            <circle cx={center} cy={center} r={radius} fill="none" stroke="var(--muted)" strokeWidth="30" />
             
             {segments.map((seg, idx) => {
               if (seg.percentage < 1) return null;
@@ -56,17 +57,17 @@ const PartnershipWheel = ({ partnerships = [], totalScore = 0 }) => {
               );
             })}
             
-            <text x={center} y={center - 10} textAnchor="middle" className="fill-white text-xs font-black">TOTAL</text>
+            <text x={center} y={center - 10} textAnchor="middle" className="fill-white text-sm font-black">Total</text>
             <text x={center} y={center + 15} textAnchor="middle" className="fill-white text-xl font-black">{totalScore}</text>
           </svg>
         </div>
         
         <div className="flex-1 space-y-2 max-h-48 overflow-y-auto min-w-0 w-full">
           {segments.map((seg, idx) => (
-            <div key={idx} className="flex items-center gap-2 text-xs">
+            <div key={idx} className="flex items-center gap-2 text-sm">
               <div className="w-3 h-3 rounded-full" style={{ backgroundColor: seg.color }} />
               <span className="text-cric-muted">Wkt {seg.wicketNumber}:</span>
-              <span className="text-white font-medium">{seg.runs} runs</span>
+              <span className="text-foreground font-medium">{seg.runs} runs</span>
               <span className="text-cric-muted">({seg.percentage.toFixed(1)}%)</span>
             </div>
           ))}

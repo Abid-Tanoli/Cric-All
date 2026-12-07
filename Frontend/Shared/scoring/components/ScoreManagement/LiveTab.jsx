@@ -41,10 +41,10 @@ export default React.memo(function LiveTab({
 
             <div className="pt-8 border-t border-cric-border">
                 <div className="flex items-center justify-between mb-6">
-                    <h3 className="text-xl font-black font-raj italic uppercase text-cric-accent tracking-tight">Recent Live Commentary</h3>
+                    <h3 className="text-xl font-black font-raj italic text-cric-accent tracking-tight">Recent Live Commentary</h3>
                     <div className="flex items-center gap-2">
-                        <div className="w-2 h-2 bg-red-500 rounded-full animate-pulse" />
-                        <span className="text-[9px] font-black uppercase text-slate-500 tracking-widest">Live Feed</span>
+                        <div className="w-2 h-2 bg-destructive rounded-full animate-pulse" />
+                        <span className="text-sm font-black text-muted-foreground">Live Feed</span>
                     </div>
                 </div>
                 <BallByBallFeed

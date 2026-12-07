@@ -1,11 +1,13 @@
 import React from "react";
 import { useSearchParams } from "react-router-dom";
 import OrgTypeFilter, { orgTypeFromSearchParams } from "./OrgTypeFilter";
+import { FilterSelect } from "./FilterBar";
 import { isFeatureEnabled } from "../config/features";
 
-// T8.1 / docs/product/10-LOCAL-BROWSE.md §3.2: Cricinfo's one chip row
-// (Int'l, Domestic, Youth...) becomes CricAll's local levels. Same `?orgType=`
-// URL value and API filter as OrgTypeFilter, so a shared link keeps working.
+// T8.1 / docs/product/10-LOCAL-BROWSE.md §3.2: CricAll's local levels. Same
+// `?orgType=` URL value and API filter as OrgTypeFilter, so a shared link keeps
+// working. Brand refresh: one compact select in the page's FilterBar instead of
+// a block of pill chips.
 export const LEVELS = [
   { value: "", label: "All" },
   { value: "local_club", label: "Local clubs" },
@@ -16,11 +18,14 @@ export const LEVELS = [
   { value: "company", label: "Companies" },
 ];
 
-/** One side-scrolling row of 48px chips; exactly one is pressed. */
-export function LevelChips({ ariaLabel = "Level", options }) {
+/** The level select: "All levels" first, then the page's own options or LEVELS. */
+export function LevelSelect({ ariaLabel = "Level", options }) {
   const [searchParams, setSearchParams] = useSearchParams();
   const current = orgTypeFromSearchParams(searchParams);
-  const levels = options ? [LEVELS[0], ...options.map(({ value, label }) => ({ value, label }))] : LEVELS;
+  const choices = [
+    { value: "", label: "All levels" },
+    ...(options ? options.map(({ value, label }) => ({ value, label })) : LEVELS.slice(1)),
+  ];
 
   const pick = (value) => {
     const params = new URLSearchParams(searchParams);
@@ -29,35 +34,14 @@ export function LevelChips({ ariaLabel = "Level", options }) {
     setSearchParams(params, { replace: true });
   };
 
-  return (
-    <div role="group" aria-label={ariaLabel} className="col-span-full -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 lg:mx-0 lg:flex-wrap lg:overflow-visible lg:px-0">
-      {levels.map((level) => {
-        const pressed = level.value === current;
-        return (
-          <button
-            key={level.value || "all"}
-            type="button"
-            aria-pressed={pressed}
-            onClick={() => pick(level.value)}
-            className={`min-h-[48px] shrink-0 rounded-full border px-4 !text-base font-semibold ${
-              pressed
-                ? "border-transparent bg-[var(--ui-primary)] text-[var(--ui-on-primary)]"
-                : "border-[var(--ui-border)] bg-[var(--ui-surface)] text-[var(--ui-text)]"
-            }`}
-          >
-            {level.label}
-          </button>
-        );
-      })}
-    </div>
-  );
+  return <FilterSelect label={ariaLabel} value={current} options={choices} onChange={pick} />;
 }
 
 /**
- * The level filter for list pages: chips with the simple UI, the old
- * "Organization type" select without it (VITE_SIMPLE_UI=false).
+ * The level filter for list pages: the compact select with the simple UI, the
+ * old "Organization type" select without it (VITE_SIMPLE_UI=false).
  */
 export default function LevelFilter({ ariaLabel, options }) {
-  if (isFeatureEnabled("simpleUi")) return <LevelChips ariaLabel={ariaLabel || "Level"} options={options} />;
+  if (isFeatureEnabled("simpleUi")) return <LevelSelect ariaLabel={ariaLabel || "Level"} options={options} />;
   return <OrgTypeFilter {...(ariaLabel ? { ariaLabel } : {})} {...(options ? { options } : {})} />;
 }

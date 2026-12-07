@@ -120,7 +120,7 @@ export default function TournamentHub() {
 
   return (
     <div className="bg-cric-bg min-h-screen">
-      <div className="bg-gradient-to-r from-cric-text via-slate-800 to-cric-text text-white">
+      <div className="bg-night text-white">
         <div
           className="relative"
           style={banner ? { backgroundImage: `url(${banner})`, backgroundSize: "cover", backgroundPosition: "center" } : undefined}
@@ -144,25 +144,25 @@ export default function TournamentHub() {
                 </div>
               )}
               <div className="min-w-0">
-                <h1 className="text-3xl font-black uppercase tracking-tight mb-2 truncate">{tournament.name}</h1>
+                <h1 className="text-3xl font-black capitalize tracking-tight mb-2 truncate">{tournament.name}</h1>
                 <div className="flex items-center gap-3 text-sm text-white/70 flex-wrap">
                   {tournament.type && (
-                    <span className="px-3 py-1 bg-white/10 rounded-full text-xs font-bold uppercase">{String(tournament.type).replace("-", " ")}</span>
+                    <span className="px-3 py-1 bg-white/10 rounded-full text-sm font-bold capitalize">{String(tournament.type).replace("-", " ")}</span>
                   )}
                   {(overview.format || tournament.format) && (
-                    <span className="px-3 py-1 bg-white/10 rounded-full text-xs font-bold uppercase">{overview.format || tournament.format}</span>
+                    <span className="px-3 py-1 bg-white/10 rounded-full text-sm font-bold capitalize">{overview.format || tournament.format}</span>
                   )}
                   <span
-                    className={`px-3 py-1 rounded-full text-xs font-bold uppercase ${
-                      displayStatus === "live" ? "bg-red-600 text-white animate-pulse"
-                        : displayStatus === "ongoing" ? "bg-red-600 text-white"
-                          : displayStatus === "completed" ? "bg-green-600 text-white"
+                    className={`px-3 py-1 rounded-full text-sm font-bold capitalize ${
+                      displayStatus === "live" ? "bg-destructive text-destructive-foreground animate-pulse"
+                        : displayStatus === "ongoing" ? "bg-destructive text-destructive-foreground"
+                          : displayStatus === "completed" ? "bg-success text-success-foreground"
                             : "bg-white/20 text-white"
                     }`}
                   >
                     {displayStatus}
                   </span>
-                  <span className="text-xs">{counts.matches} Matches</span>
+                  <span className="text-sm">{counts.matches} Matches</span>
                   <ShareButton title={tournament.name} />
                 </div>
                 <p className="text-sm text-white/60 mt-2">
@@ -189,7 +189,7 @@ export default function TournamentHub() {
                   key={t.key}
                   to={to}
                   aria-current={active ? "page" : undefined}
-                  className={`px-6 py-4 text-xs font-black uppercase tracking-widest transition-all relative shrink-0 ${
+                  className={`px-6 py-4 text-sm font-black capitalize transition-all relative shrink-0 ${
                     active ? "text-white" : "text-white/50 hover:text-white"
                   }`}
                 >

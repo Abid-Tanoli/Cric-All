@@ -12,6 +12,7 @@ import {
 import { orgTypeIcon, orgTypeLabel, verificationBadge } from "../../../../Shared/orgTypes.js";
 import { Banner, Stat, cardSubtle, eyebrow, sectionTitle } from "./orgStyles";
 import { Card } from "@shared/ui/shadcn";
+import { Icon } from "@shared/ui/icons";
 
 const AUDIT_ACTIONS = {
   "org.created": "Organization created",
@@ -86,9 +87,9 @@ export default function OrgOverview({ org, access, onGoToTab }) {
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="min-w-0">
             <h2 className={sectionTitle}>{org.name}</h2>
-            <p className="mt-1 text-xs font-semibold text-cric-muted">
+            <p className="mt-1 text-sm font-semibold text-cric-muted">
               {org.shortName ? `${org.shortName} · ` : ""}
-              {orgTypeIcon(org)} {orgTypeLabel(org)}
+              <Icon name={orgTypeIcon(org)} /> {orgTypeLabel(org)}
               {org.slug ? ` · /${org.slug}` : ""}
             </p>
             {org.description ? (
@@ -99,14 +100,14 @@ export default function OrgOverview({ org, access, onGoToTab }) {
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <span
-              className={`rounded-full border px-3 py-1 text-[10px] font-black uppercase tracking-widest ${
+              className={`rounded-full border px-3 py-1 text-sm font-black capitalize ${
                 verificationBadge(org.verificationStatus).className
               }`}
             >
               {verificationBadge(org.verificationStatus).label}
             </span>
             {org.isActive === false && (
-              <span className="rounded-full border border-red-300 bg-red-50 px-3 py-1 text-[10px] font-black uppercase tracking-widest text-red-700">
+              <span className="rounded-full border border-destructive/40 bg-destructive/10 px-3 py-1 text-sm font-black capitalize text-destructive">
                 Deactivated by platform
               </span>
             )}
@@ -124,7 +125,7 @@ export default function OrgOverview({ org, access, onGoToTab }) {
       <Card className="gap-0 sm:p-6">
         <h2 className={sectionTitle}>Your access</h2>
         {access?.isPlatformAdmin && (
-          <p className="mt-2 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-xs font-bold text-amber-900">
+          <p className="mt-2 rounded-xl border border-warning/40 bg-warning-soft px-4 py-3 text-sm font-bold text-warning">
             You are viewing this organization as a CricAll platform admin. Your access is supervisory and
             is recorded in the organization audit log.
           </p>
@@ -137,7 +138,7 @@ export default function OrgOverview({ org, access, onGoToTab }) {
               <span
                 key={role}
                 title={ORG_ROLE_DESCRIPTIONS[role]}
-                className="rounded-full border border-cric-accent bg-cric-accent/10 px-3 py-1 text-[10px] font-black uppercase tracking-widest text-cric-accent"
+                className="rounded-full border border-cric-accent bg-cric-accent/10 px-3 py-1 text-sm font-black capitalize text-cric-accent"
               >
                 {roleLabel(role)}
               </span>
@@ -151,9 +152,9 @@ export default function OrgOverview({ org, access, onGoToTab }) {
             return (
               <div
                 key={permission}
-                className={`flex items-center gap-2 rounded-lg border px-3 py-2 text-[10px] font-black uppercase tracking-widest ${
+                className={`flex items-center gap-2 rounded-lg border px-3 py-2 text-sm font-black capitalize ${
                   granted
-                    ? "border-green-300 bg-green-50 text-green-800"
+                    ? "border-success/40 bg-success/5 text-success"
                     : "border-cric-border bg-cric-bg text-cric-muted opacity-60"
                 }`}
               >
@@ -187,7 +188,7 @@ export default function OrgOverview({ org, access, onGoToTab }) {
       {canSeeAudit && (
         <Card className="gap-0 sm:p-6">
           <h2 className={sectionTitle}>Recent activity</h2>
-          <p className="mt-1 text-xs font-semibold text-cric-muted">
+          <p className="mt-1 text-sm font-semibold text-cric-muted">
             Every membership, role and invitation change is recorded.
           </p>
           {audit.length === 0 ? (
@@ -197,12 +198,12 @@ export default function OrgOverview({ org, access, onGoToTab }) {
               {audit.map((entry) => (
                 <li key={entry._id} className={cardSubtle}>
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <p className="text-xs font-black text-cric-text">
+                    <p className="text-sm font-black text-cric-text">
                       {AUDIT_ACTIONS[entry.action] || entry.action}
                     </p>
                     <p className={eyebrow}>{formatDateTime(entry.createdAt)}</p>
                   </div>
-                  <p className="mt-1 text-[10px] font-bold uppercase tracking-wider text-cric-muted">
+                  <p className="mt-1 text-sm font-bold capitalize text-cric-muted">
                     by {entry.actorLabel || entry.actorType || "system"}
                     {entry.targetLabel ? ` · ${entry.targetLabel}` : ""}
                   </p>

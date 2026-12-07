@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { Icon } from "@shared/ui/icons";
 
 const ToastNotifications = ({ events = [] }) => {
   const [visibleToasts, setVisibleToasts] = useState([]);
@@ -19,39 +20,39 @@ const ToastNotifications = ({ events = [] }) => {
   const getToastStyle = (type) => {
     switch (type) {
       case 'wicket':
-        return 'bg-red-600 border-red-400 text-white';
+        return 'bg-ball-wicket border-ball-wicket text-ball-wicket-foreground';
       case 'four':
-        return 'bg-blue-600 border-blue-400 text-white';
+        return 'bg-ball-four border-ball-four text-ball-four-foreground';
       case 'six':
-        return 'bg-purple-600 border-purple-400 text-white';
+        return 'bg-ball-six border-ball-six text-ball-six-foreground';
       case '50':
       case '100':
-        return 'bg-amber-500 border-amber-400 text-white';
+        return 'bg-primary border-warning text-primary-foreground';
       case 'over':
-        return 'bg-slate-600 border-slate-400 text-white';
+        return 'bg-night border-night text-night-foreground';
       case 'innings':
-        return 'bg-purple-600 border-purple-400 text-white';
+        return 'bg-link border-link text-link-foreground';
       case 'result':
-        return 'bg-green-600 border-green-400 text-white';
+        return 'bg-success border-success text-success-foreground';
       case 'drs':
-        return 'bg-teal-600 border-teal-400 text-white';
+        return 'bg-night border-night text-night-foreground';
       default:
-        return 'bg-slate-700 border-slate-500 text-white';
+        return 'bg-night border-input text-night-foreground';
     }
   };
 
   const getIcon = (type) => {
     switch (type) {
-      case 'wicket': return '🏏';
-      case 'four': return '4';
-      case 'six': return '6';
-      case '50': return '5️⃣0';
-      case '100': return '💯';
-      case 'over': return '📊';
-      case 'innings': return '🔄';
-      case 'result': return '🏆';
-      case 'drs': return '📺';
-      default: return '•';
+      case 'wicket': return 'out';
+      case 'four': return 'bat';
+      case 'six': return 'six';
+      case '50': return 'award';
+      case '100': return 'award';
+      case 'over': return 'chart';
+      case 'innings': return 'swap';
+      case 'result': return 'trophy';
+      case 'drs': return 'tv';
+      default: return 'info';
     }
   };
 
@@ -65,11 +66,11 @@ const ToastNotifications = ({ events = [] }) => {
           className={`px-4 py-3 rounded-xl border-2 shadow-xl animate-slide-in-right ${getToastStyle(toast.type)}`}
         >
           <div className="flex items-center gap-3">
-            <span className="text-lg">{getIcon(toast.type)}</span>
+            <span className="text-lg"><Icon name={getIcon(toast.type)} /></span>
             <div>
-              <p className="font-black text-sm uppercase">{toast.message || toast.type}</p>
+              <p className="font-black text-sm capitalize">{toast.message || toast.type}</p>
               {toast.player && (
-                <p className="text-xs opacity-90">{toast.player}</p>
+                <p className="text-sm opacity-90">{toast.player}</p>
               )}
             </div>
           </div>

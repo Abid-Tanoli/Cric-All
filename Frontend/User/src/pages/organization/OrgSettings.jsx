@@ -221,7 +221,7 @@ export default function OrgSettings({ org, access, onSaved }) {
     <form onSubmit={save} className="space-y-4">
       <Card className="gap-0 sm:p-6">
         <h2 className={sectionTitle}>Organization settings</h2>
-        <p className="mt-1 text-xs font-semibold text-cric-muted">
+        <p className="mt-1 text-sm font-semibold text-cric-muted">
           {editable
             ? "Changes take effect immediately and are recorded in the activity log."
             : "Your roles do not allow changing these details."}
@@ -247,7 +247,7 @@ export default function OrgSettings({ org, access, onSaved }) {
           <OrgTypePicker value={form.orgType} onChange={chooseType} />
           <OrgTypeDetails orgType={form.orgType} value={form.typeDetails} onChange={setDetail} />
           {typeDetailsError ? (
-            <p role="alert" className="mt-1 text-xs font-bold text-red-600">
+            <p role="alert" className="mt-1 text-sm font-bold text-destructive">
               {typeDetailsError}
             </p>
           ) : null}
@@ -324,7 +324,7 @@ export default function OrgSettings({ org, access, onSaved }) {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className={sectionTitle}>Social links</h2>
-            <p className="mt-1 text-xs font-semibold text-cric-muted">
+            <p className="mt-1 text-sm font-semibold text-cric-muted">
               {can(permissions, PERMISSIONS.MANAGE_SOCIAL_LINKS) || editable
                 ? "Add any network — the list is not limited to the presets."
                 : "Only owners and admins can change these."}
@@ -341,7 +341,7 @@ export default function OrgSettings({ org, access, onSaved }) {
 
         <fieldset disabled={!editable || busy} className="mt-4 space-y-3">
           {socialEntries.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-cric-border bg-cric-bg p-5 text-center text-xs font-semibold text-cric-muted">
+            <div className="rounded-xl border border-dashed border-cric-border bg-cric-bg p-5 text-center text-sm font-semibold text-cric-muted">
               No social links yet.
             </div>
           ) : (
@@ -366,7 +366,7 @@ export default function OrgSettings({ org, access, onSaved }) {
             ))
           )}
           {socialLinksError ? (
-            <p role="alert" className="mt-1 text-xs font-bold text-red-600">
+            <p role="alert" className="mt-1 text-sm font-bold text-destructive">
               {socialLinksError}
             </p>
           ) : null}
@@ -382,7 +382,7 @@ export default function OrgSettings({ org, access, onSaved }) {
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">
             <h2 className={sectionTitle}>Public club page</h2>
-            <p className="mt-1 text-xs font-semibold text-cric-muted">
+            <p className="mt-1 text-sm font-semibold text-cric-muted">
               {org?.slug ? (
                 <>
                   Lives at{" "}
@@ -396,7 +396,7 @@ export default function OrgSettings({ org, access, onSaved }) {
               )}
             </p>
           </div>
-          <label className="flex items-center gap-2 text-xs font-bold text-cric-text">
+          <label className="flex items-center gap-2 text-sm font-bold text-cric-text">
             <input
               type="checkbox"
               checked={form.isPublic}
@@ -414,9 +414,9 @@ export default function OrgSettings({ org, access, onSaved }) {
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 className={sectionTitle}>Verification</h2>
-              <p className="mt-1 text-xs font-semibold text-cric-muted">
+              <p className="mt-1 text-sm font-semibold text-cric-muted">
                 Current status:{" "}
-                <span className={`rounded-full border px-2 py-0.5 text-[10px] font-black uppercase tracking-widest ${verificationBadge(org?.verificationStatus).className}`}>
+                <span className={`rounded-full border px-2 py-0.5 text-sm font-black capitalize ${verificationBadge(org?.verificationStatus).className}`}>
                   {verificationBadge(org?.verificationStatus).label}
                 </span>
               </p>
@@ -436,7 +436,7 @@ export default function OrgSettings({ org, access, onSaved }) {
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 className={sectionTitle}>Danger zone</h2>
-              <p className="mt-1 text-xs font-semibold text-cric-muted">
+              <p className="mt-1 text-sm font-semibold text-cric-muted">
                 Organization deletion is handled by the platform administrator. Send a request with your reason.
               </p>
             </div>

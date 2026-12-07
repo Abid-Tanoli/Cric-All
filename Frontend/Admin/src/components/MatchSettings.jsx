@@ -3,6 +3,7 @@ import axios from 'axios';
 import api, { API_BASE_URL } from '../services/api';
 import { useToast } from './Toast';
 import ConfirmModal from './ConfirmModal';
+import { Icon } from "@shared/ui/icons";
 
 const MatchSettings = ({ match, onClose, onUpdate }) => {
     const [activeTab, setActiveTab] = useState('overs');
@@ -109,11 +110,11 @@ const MatchSettings = ({ match, onClose, onUpdate }) => {
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
             <div className="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-hidden">
                 {/* Header */}
-                <div className="bg-gradient-to-r from-[#031d44] to-[#0a2d5e] text-white p-6">
+                <div className="bg-night text-white p-6">
                     <div className="flex justify-between items-center">
                         <div>
-                            <h2 className="text-2xl font-black uppercase tracking-tight">Match Settings</h2>
-                            <p className="text-blue-200 text-sm mt-1">
+                            <h2 className="text-2xl font-black tracking-tight">Match Settings</h2>
+                            <p className="text-night-muted text-sm mt-1">
                                 {match.teams?.[0]?.name || 'Team A'} vs {match.teams?.[1]?.name || 'Team B'}
                             </p>
                         </div>
@@ -127,16 +128,16 @@ const MatchSettings = ({ match, onClose, onUpdate }) => {
                 </div>
 
                 {/* Tabs */}
-                <div className="flex border-b border-slate-200">
+                <div className="flex border-b border-border">
                     {[
-                        { key: 'overs', label: '🔄 Overs' },
-                        { key: 'drs', label: '🎯 DRS' },
-                        { key: 'superover', label: '⚡ Super Over' }
+                        { key: 'overs', label: 'Overs' },
+                        { key: 'drs', label: 'DRS' },
+                        { key: 'superover', label: 'Super Over' }
                     ].map(tab => (
                         <button
                             key={tab.key}
                             onClick={() => setActiveTab(tab.key)}
-                            className={`flex-1 py-3 text-xs font-black uppercase tracking-widest transition-all ${activeTab === tab.key ? 'bg-[#031d44] text-white' : 'text-slate-600 hover:bg-slate-50'}`}
+                            className={`flex-1 py-3 text-sm font-black capitalize transition-all ${activeTab === tab.key ? 'bg-night text-night-foreground' : 'text-muted-foreground hover:bg-accent'}`}
                         >
                             {tab.label}
                         </button>
@@ -149,43 +150,43 @@ const MatchSettings = ({ match, onClose, onUpdate }) => {
                     {activeTab === 'overs' && (
                         <div className="space-y-6">
                             <div>
-                                <h3 className="text-sm font-black text-[#031d44] uppercase mb-3">Adjust Overs</h3>
-                                <div className="bg-slate-50 rounded-xl p-4 mb-4">
-                                    <p className="text-xs text-slate-500 mb-1">Current Overs</p>
-                                    <p className="text-3xl font-black text-[#031d44]">{match.totalOvers || 20}</p>
+                                <h3 className="text-sm font-black text-foreground mb-3">Adjust Overs</h3>
+                                <div className="bg-muted rounded-xl p-4 mb-4">
+                                    <p className="text-sm text-muted-foreground mb-1">Current Overs</p>
+                                    <p className="text-3xl font-black text-foreground">{match.totalOvers || 20}</p>
                                 </div>
                                 <div className="mb-4">
-                                    <label className="text-xs font-bold text-slate-500 uppercase mb-2 block">New Overs</label>
-                                    <input
+                                    <label className="text-sm font-bold text-muted-foreground mb-2 block">New Overs</label>
+                                    <input aria-label="New Overs"
                                         type="number"
                                         value={newOvers}
                                         onChange={(e) => setNewOvers(Number(e.target.value))}
                                         min="1"
                                         max="90"
-                                        className="w-full border border-slate-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#031d44]"
+                                        className="w-full border border-border rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-ring"
                                     />
                                 </div>
                                 <div className="grid grid-cols-2 gap-3">
                                     <button
                                         onClick={handleReduceOvers}
                                         disabled={loading || newOvers >= match.totalOvers}
-                                        className="bg-orange-600 hover:bg-orange-700 text-white py-3 rounded-xl font-black text-xs uppercase tracking-widest disabled:opacity-50"
+                                        className="bg-primary hover:bg-primary/90 text-primary-foreground py-3 rounded-xl font-black text-sm capitalize disabled:opacity-50"
                                     >
                                         Reduce Overs
                                     </button>
                                     <button
                                         onClick={handleIncreaseOvers}
                                         disabled={loading || newOvers <= match.totalOvers}
-                                        className="bg-green-600 hover:bg-green-700 text-white py-3 rounded-xl font-black text-xs uppercase tracking-widest disabled:opacity-50"
+                                        className="bg-success hover:bg-success/90 text-success-foreground py-3 rounded-xl font-black text-sm capitalize disabled:opacity-50"
                                     >
                                         Increase Overs
                                     </button>
                                 </div>
                             </div>
 
-                            <div className="bg-blue-50 border border-blue-200 rounded-xl p-4">
-                                <p className="text-xs font-bold text-blue-700 mb-2">ℹ️ Note</p>
-                                <ul className="text-xs text-blue-600 space-y-1">
+                            <div className="bg-link/10 border border-link/30 rounded-xl p-4">
+                                <p className="text-sm font-bold text-link mb-2"><Icon name="info" /> Note</p>
+                                <ul className="text-sm text-link space-y-1">
                                     <li>• Reducing overs affects the target score</li>
                                     <li>• Increasing overs is common in tape ball matches</li>
                                     <li>• DLS method may apply for rain interruptions</li>
@@ -199,7 +200,7 @@ const MatchSettings = ({ match, onClose, onUpdate }) => {
                         <div className="space-y-6">
                             <div>
                                 <div className="flex items-center justify-between mb-4">
-                                    <h3 className="text-sm font-black text-[#031d44] uppercase">Decision Review System</h3>
+                                    <h3 className="text-sm font-black text-foreground">Decision Review System</h3>
                                     <label className="flex items-center gap-2">
                                         <input
                                             type="checkbox"
@@ -207,24 +208,24 @@ const MatchSettings = ({ match, onClose, onUpdate }) => {
                                             onChange={(e) => setDrsEnabled(e.target.checked)}
                                             className="w-4 h-4"
                                         />
-                                        <span className="text-xs font-bold text-slate-600">Enable DRS</span>
+                                        <span className="text-sm font-bold text-muted-foreground">Enable DRS</span>
                                     </label>
                                 </div>
 
                                 {drsEnabled && (
                                     <div className="space-y-4">
                                         {match.teams?.map((team, idx) => (
-                                            <div key={team._id} className="bg-slate-50 rounded-xl p-4">
+                                            <div key={team._id} className="bg-muted rounded-xl p-4">
                                                 <div className="flex items-center justify-between mb-3">
-                                                    <h4 className="font-bold text-sm text-slate-800">{team.name}</h4>
-                                                    <span className="text-lg font-black text-blue-600">
+                                                    <h4 className="font-bold text-sm text-foreground">{team.name}</h4>
+                                                    <span className="text-lg font-black text-link">
                                                         {drsRemaining[`team${idx + 1}`]} reviews left
                                                     </span>
                                                 </div>
                                                 <button
                                                     onClick={() => handleDRSReview(team._id)}
                                                     disabled={drsRemaining[`team${idx + 1}`] <= 0}
-                                                    className="w-full bg-red-600 hover:bg-red-700 text-white py-2 rounded-xl font-bold text-xs uppercase disabled:opacity-50"
+                                                    className="w-full bg-destructive hover:bg-destructive/90 text-destructive-foreground py-2 rounded-xl font-bold text-sm capitalize disabled:opacity-50"
                                                 >
                                                     Request Review
                                                 </button>
@@ -234,9 +235,9 @@ const MatchSettings = ({ match, onClose, onUpdate }) => {
                                 )}
                             </div>
 
-                            <div className="bg-blue-50 border border-blue-200 rounded-xl p-4">
-                                <p className="text-xs font-bold text-blue-700 mb-2">ℹ️ DRS Rules</p>
-                                <ul className="text-xs text-blue-600 space-y-1">
+                            <div className="bg-link/10 border border-link/30 rounded-xl p-4">
+                                <p className="text-sm font-bold text-link mb-2"><Icon name="info" /> DRS Rules</p>
+                                <ul className="text-sm text-link space-y-1">
                                     <li>• Each team gets 2 reviews per innings</li>
                                     <li>• Unsuccessful reviews are lost</li>
                                     <li>• Third umpire reviews using technology</li>
@@ -250,10 +251,10 @@ const MatchSettings = ({ match, onClose, onUpdate }) => {
                     {activeTab === 'superover' && (
                         <div className="space-y-6">
                             <div>
-                                <h3 className="text-sm font-black text-[#031d44] uppercase mb-3">Super Over</h3>
-                                <div className="bg-orange-50 border border-orange-200 rounded-xl p-4 mb-4">
-                                    <p className="text-xs font-bold text-orange-700 mb-2">⚠️ When to Use Super Over</p>
-                                    <ul className="text-xs text-orange-600 space-y-1">
+                                <h3 className="text-sm font-black text-foreground mb-3">Super Over</h3>
+                                <div className="bg-primary/15 border border-warning/40 rounded-xl p-4 mb-4">
+                                    <p className="text-sm font-bold text-link mb-2"><Icon name="warning" /> When to Use Super Over</p>
+                                    <ul className="text-sm text-link space-y-1">
                                         <li>• Match is tied after regular overs</li>
                                         <li>• Knockout/elimination matches only</li>
                                         <li>• Both teams bat for 1 over each</li>
@@ -268,23 +269,23 @@ const MatchSettings = ({ match, onClose, onUpdate }) => {
                                         onChange={(e) => setSuperOverEnabled(e.target.checked)}
                                         className="w-4 h-4"
                                     />
-                                    <span className="text-xs font-bold text-slate-600">Enable Super Option</span>
+                                    <span className="text-sm font-bold text-muted-foreground">Enable Super Option</span>
                                 </label>
 
                                 {superOverEnabled && (
                                     <button
                                         onClick={handleSuperOver}
                                         disabled={loading}
-                                        className="w-full bg-[#031d44] hover:bg-slate-800 text-white py-4 rounded-xl font-black text-sm uppercase tracking-widest disabled:opacity-50"
+                                        className="w-full bg-night hover:bg-night/90 text-night-foreground py-4 rounded-xl font-black text-sm capitalize disabled:opacity-50"
                                     >
                                         Start Super Over
                                     </button>
                                 )}
                             </div>
 
-                            <div className="bg-blue-50 border border-blue-200 rounded-xl p-4">
-                                <p className="text-xs font-bold text-blue-700 mb-2">ℹ️ Super Over Rules</p>
-                                <ul className="text-xs text-blue-600 space-y-1">
+                            <div className="bg-link/10 border border-link/30 rounded-xl p-4">
+                                <p className="text-sm font-bold text-link mb-2"><Icon name="info" /> Super Over Rules</p>
+                                <ul className="text-sm text-link space-y-1">
                                     <li>• Each team selects 3 batsmen</li>
                                     <li>• Different bowler must bowl (not from last over)</li>
                                     <li>• If still tied, continue with more super overs</li>
@@ -296,10 +297,10 @@ const MatchSettings = ({ match, onClose, onUpdate }) => {
                 </div>
 
                 {/* Footer */}
-                <div className="border-t border-slate-200 p-4 bg-slate-50">
+                <div className="border-t border-border p-4 bg-muted">
                     <button
                         onClick={onClose}
-                        className="w-full bg-slate-200 hover:bg-slate-300 text-[#031d44] font-black text-sm uppercase tracking-widest rounded-xl py-3"
+                        className="w-full bg-muted hover:bg-accent text-foreground font-black text-sm capitalize rounded-xl py-3"
                     >
                         Close
                     </button>

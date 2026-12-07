@@ -1,8 +1,13 @@
-/* ─── Shared Theme Foundation ─── */
+/* ─── Shared Theme Foundation ───
+   Colours and fonts come from tokens.css (route B, Tape Ball). The `--cric-*`
+   and `--ui-*` names below are older names for those tokens, kept so existing
+   pages follow the new design; new code uses the tokens.css utilities
+   (bg-primary, text-link, text-muted-foreground ...). */
 @theme {
   --color-cric-bg: var(--cric-bg);
   --color-cric-card: var(--cric-card);
   --color-cric-accent: var(--cric-accent);
+  --color-cric-on-accent: var(--cric-on-accent);
   --color-cric-text: var(--cric-text);
   --color-cric-muted: var(--cric-muted);
   --color-cric-border: var(--cric-border);
@@ -17,6 +22,7 @@
   --color-ui-divider: var(--ui-divider);
   --color-ui-primary: var(--ui-primary);
   --color-ui-on-primary: var(--ui-on-primary);
+  --color-ui-accent: var(--ui-accent);
   --color-ui-success: var(--ui-success);
   --color-ui-on-success: var(--ui-on-success);
   --color-ui-danger: var(--ui-danger);
@@ -38,22 +44,18 @@
   to { transform: translateY(0); opacity: 1; }
 }
 
+/* Older page tokens. `--cric-accent` was the logo orange; it is now Boundary
+   Blue (`--link`), because pages use it both as text and as a fill under white
+   text, and Tape Yellow can be neither. Fills that carry text use
+   `text-cric-on-accent`. Values follow `.dark` through the tokens. */
 :root {
-  --cric-bg: #f8fafc;
-  --cric-card: #ffffff;
-  --cric-accent: #ff6b35;
-  --cric-text: #0f172a;
-  --cric-muted: #64748b;
-  --cric-border: #e2e8f0;
-}
-
-.dark {
-  --cric-bg: #0a0e14;
-  --cric-card: #141b24;
-  --cric-accent: #ff6b35;
-  --cric-text: #e2e8f0;
-  --cric-muted: #94a3b8;
-  --cric-border: rgba(255, 255, 255, 0.08);
+  --cric-bg: var(--background);
+  --cric-card: var(--card);
+  --cric-accent: var(--link);
+  --cric-on-accent: var(--link-foreground);
+  --cric-text: var(--foreground);
+  --cric-muted: var(--muted-foreground);
+  --cric-border: var(--border);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -61,19 +63,24 @@ html, body, #root {
   width: 100%;
   min-height: 100%;
   margin: 0;
+  /* clip, not hidden: hidden makes body and #root scroll boxes, and then the
+     sticky header and match tabs scroll away. hidden stays as the fallback
+     for browsers without clip. */
   overflow-x: hidden;
+  overflow-x: clip;
   max-width: 100vw;
 }
 
 body {
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-text);
   background-color: var(--cric-bg);
   color: var(--cric-text);
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
+/* `.font-raj` is the old Rajdhani class; it now gives the score face. */
 h1, h2, h3, .font-raj {
-  font-family: 'Rajdhani', sans-serif;
+  font-family: var(--font-score);
 }
 
 * {
@@ -90,37 +97,42 @@ h1, h2, h3, .font-raj {
 
 /* ─── Readable UI (T2.2) ───────────────────────────────────────────────────────
    Opt-in tokens and classes for Frontend/Shared/ui (BigButton, Card, Field,
-   Sheet). Only `.ui-*` classes and `--ui-*` tokens live here, so pages that do
-   not use them look exactly as before. Rules: 03-UI-UX.md sections 4 and 9.
+   Sheet) and the shared kit. Only `.ui-*` classes and `--ui-*` tokens live
+   here; the colour values come from tokens.css. Rules: 03-UI-UX.md sections
+   4 and 9.
 
    - Every text/background pair is at least 4.5:1 (WCAG 2.2 AA), in light and
      dark. Light is the default (sunlight); `.dark` on <html> switches.
    - Text is 16px, never below 14px, never uppercase.
    - Targets are at least 48px; buttons and fields 56px; scoring pad 64px.
-   - Every font-size here is !important on purpose: both apps' index.css force
-     `p, li, button, input, select, textarea` to 11px with !important at 360px
-     wide. A class selector with !important wins over those element selectors,
-     so the new components keep their size at 360px. */
+   - Every font-size here is !important: the apps' index.css used to force
+     `p, li, button, input, select, textarea` to 11px at 360px wide (removed in
+     brand refresh step 4). The !important stays so older page rules still
+     cannot shrink the kit. */
 :root {
-  --ui-bg: #f8fafc;
-  --ui-surface: #ffffff;
-  --ui-text: #0f172a;
-  --ui-text-muted: #475569;
-  --ui-border: #64748b;
-  --ui-divider: #e2e8f0;
-  --ui-primary: #c2410c;
-  --ui-on-primary: #ffffff;
-  --ui-success: #15803d;
-  --ui-on-success: #ffffff;
-  --ui-danger: #b91c1c;
-  --ui-on-danger: #ffffff;
-  --ui-disabled: #e2e8f0;
-  --ui-on-disabled: #475569;
-  --ui-focus: #c2410c;
-  --ui-overlay: rgba(15, 23, 42, 0.6);
+  /* Colours: names for the tokens.css values (light and dark both follow). */
+  --ui-bg: var(--background);
+  --ui-surface: var(--card);
+  --ui-text: var(--foreground);
+  --ui-text-muted: var(--muted-foreground);
+  --ui-border: var(--input);
+  --ui-divider: var(--border);
+  --ui-primary: var(--primary);
+  --ui-on-primary: var(--primary-foreground);
+  /* Accent text, selected tabs and indicator lines: never --ui-primary,
+     which is Tape Yellow and only works as a fill. */
+  --ui-accent: var(--link);
+  --ui-success: var(--success);
+  --ui-on-success: var(--success-foreground);
+  --ui-danger: var(--destructive);
+  --ui-on-danger: var(--destructive-foreground);
+  --ui-disabled: var(--disabled);
+  --ui-on-disabled: var(--disabled-foreground);
+  --ui-focus: var(--ring);
+  --ui-overlay: var(--overlay);
 
-  --ui-font-family: 'Inter', system-ui, sans-serif;
-  --ui-font-family-urdu: 'Noto Naskh Arabic', 'Noto Nastaliq Urdu', serif;
+  --ui-font-family: var(--font-text);
+  --ui-font-family-urdu: var(--font-urdu);
   --ui-font-size-small: 0.875rem;
   --ui-font-size-body: 1rem;
   --ui-font-size-button: 1.125rem;
@@ -141,25 +153,6 @@ h1, h2, h3, .font-raj {
   --ui-space-4: 16px;
   --ui-space-5: 24px;
   --ui-radius: 12px;
-}
-
-.dark {
-  --ui-bg: #0a0e14;
-  --ui-surface: #141b24;
-  --ui-text: #e2e8f0;
-  --ui-text-muted: #94a3b8;
-  --ui-border: #94a3b8;
-  --ui-divider: rgba(255, 255, 255, 0.12);
-  --ui-primary: #ff6b35;
-  --ui-on-primary: #0a0e14;
-  --ui-success: #4ade80;
-  --ui-on-success: #0a0e14;
-  --ui-danger: #f87171;
-  --ui-on-danger: #0a0e14;
-  --ui-disabled: #1e293b;
-  --ui-on-disabled: #94a3b8;
-  --ui-focus: #ff6b35;
-  --ui-overlay: rgba(0, 0, 0, 0.7);
 }
 
 /* BigButton: one primary per screen, the rest secondary. */

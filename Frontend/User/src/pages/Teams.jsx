@@ -3,18 +3,21 @@ import { Link, useSearchParams } from "react-router-dom";
 import { api } from "../services/api";
 import LoadingWithTimeout from "../components/LoadingWithTimeout";
 import LocationFilters, { locationQueryFromSearchParams } from "../components/LocationFilters";
+import { LOCATION_FILTER_LEVELS } from "../utils/locationFilterLevels";
+import FilterBar, { ClearFilters, FilterSelect } from "../components/FilterBar";
 import { orgTypeFromSearchParams } from "../components/OrgTypeFilter";
 import LevelFilter from "../components/LevelFilter";
 import AgeFilter from "../components/AgeFilter";
 import { activeAgeGroup } from "../utils/ageGroups";
 import { Button, Card, Input, Badge, cn } from "@shared/ui/shadcn";
 import { normalizeOrgType, orgTypeIcon, orgTypeLabel, teamRoleLabel, verificationBadge } from "../../../Shared/orgTypes.js";
+import { Icon } from "@shared/ui/icons";
 
 const ICONS = {
-  School: "🏫", College: "🎓", University: "🏛️",
-  Organization: "🏢", Business: "💼", Industry: "🏭",
-  Club: "🏏", Corporate: "🏢", Academy: "⭐",
-  International: "🌍", Other: "📋",
+  School: "school", College: "graduation", University: "landmark",
+  Organization: "building", Business: "briefcase", Industry: "factory",
+  Club: "bat", Corporate: "building", Academy: "star",
+  International: "globe", Other: "list",
 };
 
 export default function Teams() {
@@ -104,42 +107,16 @@ export default function Teams() {
   return (
     <div className="min-h-screen bg-cric-bg text-cric-text font-sans">
 
-      <div className="bg-cric-accent text-white py-16 relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-blue-600/10 rounded-full -mr-48 -mt-48 blur-3xl" />
+      <div className="bg-night text-night-foreground py-16 relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 relative">
-          <h1 className="text-5xl font-black uppercase tracking-tighter italic mb-4">🏏 Teams Directory</h1>
-          <p className="text-blue-200/60 font-black uppercase tracking-widest text-sm">Explore teams by category</p>
+          <h1 className="text-5xl font-black capitalize tracking-tighter italic mb-4"><Icon name="bat" /> Teams Directory</h1>
+          <p className="text-night-muted font-bold text-sm">Explore teams by category</p>
         </div>
       </div>
 
       <div className="max-w-7xl mx-auto px-4 py-8">
         {/* Search & Filter */}
-        <Card className="mb-8">
-          <div className="flex flex-wrap gap-2" role="group" aria-label="Team category">
-            <Button
-              size="sm"
-              variant={activeCategory === "all" ? "default" : "secondary"}
-              aria-pressed={activeCategory === "all"}
-              onClick={() => setActiveCategory("all")}
-            >
-              📋 All
-            </Button>
-            {visibleCategories.map(cat => (
-              <Button
-                key={cat}
-                size="sm"
-                variant={activeCategory === cat ? "default" : "secondary"}
-                aria-pressed={activeCategory === cat}
-                onClick={() => setActiveCategory(cat)}
-              >
-                {ICONS[cat] || "📋"} {cat}
-              </Button>
-            ))}
-          </div>
-          <div className="max-w-sm space-y-2">
-            <LevelFilter ariaLabel="Filter by organization type" options={orgTypeOptions} />
-            <AgeFilter />
-          </div>
+        <Card className="mb-8 gap-3">
           <Input
             type="search"
             aria-label="Search teams or organizations"
@@ -147,16 +124,26 @@ export default function Teams() {
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
           />
-          <div>
+          {/* One slim row instead of a cloud of category chips. */}
+          <FilterBar label="Filter teams">
+            <FilterSelect
+              label="Team category"
+              value={activeCategory === "all" ? "" : activeCategory}
+              options={[{ value: "", label: "All categories" }, ...visibleCategories.map((cat) => ({ value: cat, label: cat }))]}
+              onChange={(value) => setActiveCategory(value || "all")}
+            />
+            <LevelFilter ariaLabel="Filter by organization type" options={orgTypeOptions} />
+            <AgeFilter />
             <LocationFilters />
-          </div>
+            <ClearFilters keys={["orgType", "ageGroup", ...LOCATION_FILTER_LEVELS]} />
+          </FilterBar>
         </Card>
 
         {loading ? (
           <LoadingWithTimeout label="Loading Teams..." />
         ) : error ? (
           <div className="flex flex-col items-center justify-center py-20">
-            <div className="text-5xl mb-4">⚠️</div>
+            <div className="text-5xl mb-4"><Icon name="warning" /></div>
             <h2 className="text-2xl font-black text-cric-text mb-2">Teams unavailable</h2>
             <p className="text-cric-muted text-sm mb-4">
               Teams could not be loaded right now. Please try again soon.
@@ -165,7 +152,7 @@ export default function Teams() {
           </div>
         ) : Object.keys(groupedTeams).length === 0 ? (
           <div className="text-center py-20">
-            <p className="text-6xl mb-4">🏏</p>
+            <p className="text-6xl mb-4"><Icon name="bat" /></p>
             <p className="text-xl font-black text-cric-muted">No teams found</p>
             <p className="text-cric-muted text-sm mt-2">Check back later for new teams.</p>
           </div>
@@ -173,8 +160,8 @@ export default function Teams() {
           Object.entries(groupedTeams).map(([category, catTeams]) => (
             <div key={category} className="mb-10">
               <div className="flex items-center gap-3 mb-6">
-                <span className="text-3xl">{ICONS[category] || "📋"}</span>
-                <h2 className="text-3xl font-black text-cric-accent uppercase tracking-tighter italic">
+                <span className="text-3xl"><Icon name={ICONS[category] || "list"} /></span>
+                <h2 className="text-3xl font-black text-cric-accent capitalize tracking-tighter italic">
                   {category}s
                 </h2>
                 <Badge variant="secondary">
@@ -204,29 +191,29 @@ export default function Teams() {
                         <h3 className="font-bold text-cric-accent group-hover:text-cric-accent transition-colors">
                           {team.name}
                         </h3>
-                        <span className="text-xs opacity-50">{ICONS[category]}</span>
+                        <span className="text-sm opacity-50"><Icon name={ICONS[category]} /></span>
                       </div>
-                      <div className="flex flex-wrap items-center gap-2 text-xs text-cric-muted">
-                        {team.organization && <span>🏢 {team.organization}</span>}
-                        <span className="rounded-full border border-cric-border bg-cric-bg px-2 py-0.5 text-[10px] font-black uppercase tracking-wider">
+                      <div className="flex flex-wrap items-center gap-2 text-sm text-cric-muted">
+                        {team.organization && <span><Icon name="building" /> {team.organization}</span>}
+                        <span className="rounded-full border border-cric-border bg-cric-bg px-2 py-0.5 text-sm font-black capitalize">
                           {teamRoleLabel(team.teamRole)}
                         </span>
-                        {team.branchName && <span>📍 {team.branchName}</span>}
+                        {team.branchName && <span><Icon name="pin" /> {team.branchName}</span>}
                         {team.organizationRef ? (
-                          <span className="rounded-full border border-cric-border bg-cric-bg px-2 py-0.5 text-[10px] font-black uppercase tracking-wider">
-                            {orgTypeIcon(team.organizationRef)} {orgTypeLabel(team.organizationRef)}
+                          <span className="rounded-full border border-cric-border bg-cric-bg px-2 py-0.5 text-sm font-black capitalize">
+                            <Icon name={orgTypeIcon(team.organizationRef)} /> {orgTypeLabel(team.organizationRef)}
                           </span>
                         ) : null}
                         {team.organizationRef?.verificationStatus === "verified" ? (
-                          <span className={`rounded-full border px-2 py-0.5 text-[10px] font-black uppercase tracking-wider ${verificationBadge("verified").className}`}>
+                          <span className={`rounded-full border px-2 py-0.5 text-sm font-black capitalize ${verificationBadge("verified").className}`}>
                             ✓ Verified
                           </span>
                         ) : null}
                       </div>
                       <div className="flex items-center justify-between mt-3 pt-3 border-t border-ui-divider">
-                        <span className="text-xs text-cric-muted">👥 {team.players?.length || 0} players</span>
+                        <span className="text-sm text-cric-muted"><Icon name="users" /> {team.players?.length || 0} players</span>
                         {team.address?.city && (
-                          <span className="text-xs text-cric-muted">📍 {team.address.city}</span>
+                          <span className="text-sm text-cric-muted"><Icon name="pin" /> {team.address.city}</span>
                         )}
                       </div>
                     </div>
@@ -235,9 +222,9 @@ export default function Teams() {
                       <div className="border-t border-ui-divider px-4 py-2">
                         <Link
                           to={`/club/${team.organizationRef.slug}`}
-                          className="text-[10px] font-black uppercase tracking-wider text-cric-accent hover:underline"
+                          className="text-sm font-black capitalize text-cric-accent hover:underline"
                         >
-                          🏟 {team.organizationRef.name || "Club"} page
+                          <Icon name="ground" /> {team.organizationRef.name || "Club"} page
                         </Link>
                       </div>
                     ) : null}

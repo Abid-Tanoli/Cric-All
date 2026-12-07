@@ -1,5 +1,6 @@
 import { number, idOf, sameId, teamName, longTeamName, playerName, getTeamById, getPlayingXI, formatOvers, formatBowlerOvers, strikeRate, getCrr, economyRate, dismissalParts } from "../utils/matchHelpers";
 import InfoBlock from "./InfoBlock";
+import { Icon } from "@shared/ui/icons";
 
 export default function ScorecardTab({ match, innings, selectedInnings, setSelectedInnings, battingTeam, players }) {
   const extras = innings?.extras || {};
@@ -16,11 +17,11 @@ export default function ScorecardTab({ match, innings, selectedInnings, setSelec
       {momName && (
         <div
           data-testid="player-of-the-match"
-          className="flex items-center gap-3 rounded-xl bg-amber-50 px-3 sm:px-4 py-2.5 sm:py-3 ring-1 ring-amber-200"
+          className="flex items-center gap-3 rounded-xl bg-warning-soft px-3 sm:px-4 py-2.5 sm:py-3 ring-1 ring-warning/40"
         >
-          <span aria-hidden="true" className="text-lg sm:text-xl">🏅</span>
+          <span aria-hidden="true" className="text-lg sm:text-xl"><Icon name="medal" /></span>
           <div className="min-w-0">
-            <p className="text-[9px] sm:text-[10px] font-black uppercase tracking-[0.18em] text-amber-700">Player of the Match</p>
+            <p className="text-sm sm:text-sm font-black text-warning">Player of the Match</p>
             <p className="text-sm sm:text-base font-black text-cric-text truncate">{momName}</p>
           </div>
         </div>
@@ -33,8 +34,8 @@ export default function ScorecardTab({ match, innings, selectedInnings, setSelec
               type="button"
               key={inn._id || index}
               onClick={() => setSelectedInnings(index)}
-              className={`shrink-0 rounded-lg px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-black transition-all ${
-                selectedInnings === index ? "bg-cric-accent text-white" : "bg-cric-card text-cric-muted ring-1 ring-cric-border"
+              className={`shrink-0 rounded-lg px-3 sm:px-4 py-1.5 sm:py-2 text-sm sm:text-sm font-black transition-all ${
+                selectedInnings === index ? "bg-cric-accent text-cric-on-accent" : "bg-cric-card text-cric-muted ring-1 ring-cric-border"
               }`}
             >
               {teamName(team)}
@@ -46,11 +47,11 @@ export default function ScorecardTab({ match, innings, selectedInnings, setSelec
       <div className="overflow-hidden rounded-xl bg-cric-card shadow-sm ring-1 ring-cric-border">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-cric-border bg-cric-bg px-3 sm:px-4 py-2 sm:py-3">
           <h2 className="text-sm sm:text-base font-black text-cric-text">{longTeamName(battingTeam)}</h2>
-          <div className="text-sm sm:text-base font-black tabular-nums text-cric-text">{number(innings?.runs)}/{number(innings?.wickets)} <span className="text-xs font-bold text-cric-muted">({formatOvers(innings?.balls)} ov)</span></div>
+          <div className="text-sm sm:text-base font-black tabular-nums text-cric-text">{number(innings?.runs)}/{number(innings?.wickets)} <span className="text-sm font-bold text-cric-muted">({formatOvers(innings?.balls)} ov)</span></div>
         </div>
         <div className="overflow-x-auto no-scrollbar">
-          <table className="w-full min-w-[400px] sm:min-w-[600px] text-left text-xs sm:text-sm">
-            <thead className="bg-cric-bg text-[10px] sm:text-[11px] uppercase tracking-widest text-cric-muted">
+          <table className="w-full min-w-[400px] sm:min-w-[600px] text-left text-sm sm:text-sm">
+            <thead className="bg-cric-bg text-sm sm:text-sm capitalize text-cric-muted">
               <tr>
                 <th className="px-2 sm:px-4 py-2 sm:py-3">Batter</th>
                 <th className="px-2 sm:px-4 py-2 sm:py-3">How Out</th>
@@ -68,7 +69,7 @@ export default function ScorecardTab({ match, innings, selectedInnings, setSelec
                 return (
                   <tr key={idOf(row.player)} className={!row.isOut ? "border-l-4 border-l-emerald-500" : ""}>
                     <td className="px-2 sm:px-4 py-2 sm:py-3 font-black text-cric-text">{playerName(row.player, players)}</td>
-                    <td className="px-2 sm:px-4 py-2 sm:py-3 text-cric-muted text-[10px] sm:text-xs leading-tight break-words max-w-[120px] sm:max-w-none">{dismissal.how}</td>
+                    <td className="px-2 sm:px-4 py-2 sm:py-3 text-cric-muted text-sm sm:text-sm leading-tight break-words max-w-[120px] sm:max-w-none">{dismissal.how}</td>
                     <td className="hidden sm:table-cell px-2 sm:px-4 py-2 sm:py-3 text-cric-muted">{dismissal.bowler}</td>
                     <td className="px-1 sm:px-3 py-2 sm:py-3 text-right font-black tabular-nums text-cric-text">{number(row.runs)}</td>
                     <td className="px-1 sm:px-3 py-2 sm:py-3 text-right tabular-nums text-cric-muted">{number(row.balls)}</td>
@@ -80,7 +81,7 @@ export default function ScorecardTab({ match, innings, selectedInnings, setSelec
               })}
               <tr className="bg-cric-bg font-bold">
                 <td className="px-2 sm:px-4 py-2 sm:py-3 text-cric-text">Extras</td>
-                <td className="px-2 sm:px-4 py-2 sm:py-3 text-cric-muted text-[10px] sm:text-xs" colSpan={2}>
+                <td className="px-2 sm:px-4 py-2 sm:py-3 text-cric-muted text-sm sm:text-sm" colSpan={2}>
                   w {number(extras.wides)}, nb {number(extras.noBalls)}, b {number(extras.byes)}, lb {number(extras.legByes)}
                 </td>
                 <td className="px-1 sm:px-3 py-2 sm:py-3 text-right font-black tabular-nums text-cric-text">{totalExtras}</td>
@@ -88,7 +89,7 @@ export default function ScorecardTab({ match, innings, selectedInnings, setSelec
               </tr>
               <tr className="bg-cric-accent/10 font-black">
                 <td className="px-2 sm:px-4 py-2 sm:py-3 text-cric-text">Total</td>
-                <td className="px-2 sm:px-4 py-2 sm:py-3 text-cric-muted text-[10px] sm:text-xs" colSpan={2}>{formatOvers(innings?.balls)} Ov (RR: {getCrr(innings)})</td>
+                <td className="px-2 sm:px-4 py-2 sm:py-3 text-cric-muted text-sm sm:text-sm" colSpan={2}>{formatOvers(innings?.balls)} Ov (RR: {getCrr(innings)})</td>
                 <td className="px-1 sm:px-3 py-2 sm:py-3 text-right font-black tabular-nums text-cric-text">{number(innings?.runs)}/{number(innings?.wickets)}</td>
                 <td colSpan={4} />
               </tr>
@@ -98,24 +99,24 @@ export default function ScorecardTab({ match, innings, selectedInnings, setSelec
       </div>
 
       <div className="rounded-xl bg-cric-card p-3 sm:p-4 shadow-sm ring-1 ring-cric-border">
-        <h3 className="text-[10px] sm:text-xs font-black uppercase tracking-[0.18em] text-cric-muted mb-2 sm:mb-3">Fall of Wickets</h3>
+        <h3 className="text-sm sm:text-sm font-black text-cric-muted mb-2 sm:mb-3">Fall of Wickets</h3>
         {(innings?.fallOfWickets || []).length ? (
           <div className="grid gap-1.5 sm:gap-2 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
             {innings.fallOfWickets.map((w, i) => (
-              <div key={i} className="flex items-center gap-2 sm:gap-3 text-xs sm:text-sm bg-cric-bg rounded-lg px-2 sm:px-3 py-1.5 sm:py-2">
+              <div key={i} className="flex items-center gap-2 sm:gap-3 text-sm sm:text-sm bg-cric-bg rounded-lg px-2 sm:px-3 py-1.5 sm:py-2">
                 <span className="font-black text-cric-text shrink-0 min-w-[2.5rem] sm:min-w-[3rem]">{number(w.wicket || w.wickets || i + 1)}-{number(w.runs)}</span>
                 <span className="text-cric-muted flex-1 truncate">{playerName(w.player, players)}</span>
                 {/* `overs` is stored as a decimal over notation ("8.3"); 0/null
                     means the fall of wicket has no over recorded, so print no
                     text instead of a misleading "0.0 ov". */}
                 {w.overs ? (
-                  <span className="text-[10px] sm:text-xs font-bold text-cric-muted shrink-0">{w.overs} ov</span>
+                  <span className="text-sm sm:text-sm font-bold text-cric-muted shrink-0">{w.overs} ov</span>
                 ) : null}
               </div>
             ))}
           </div>
         ) : (
-          <p className="text-xs sm:text-sm text-cric-muted">No wickets yet</p>
+          <p className="text-sm sm:text-sm text-cric-muted">No wickets yet</p>
         )}
       </div>
 
@@ -126,8 +127,8 @@ export default function ScorecardTab({ match, innings, selectedInnings, setSelec
       <div className="overflow-hidden rounded-xl bg-cric-card shadow-sm ring-1 ring-cric-border">
         <div className="border-b border-cric-border bg-cric-bg px-3 sm:px-4 py-2 sm:py-3 font-black text-sm sm:text-base text-cric-text">Bowling</div>
         <div className="overflow-x-auto no-scrollbar">
-          <table className="w-full min-w-[400px] sm:min-w-[580px] text-left text-xs sm:text-sm">
-            <thead className="bg-cric-bg text-[10px] sm:text-[11px] uppercase tracking-widest text-cric-muted">
+          <table className="w-full min-w-[400px] sm:min-w-[580px] text-left text-sm sm:text-sm">
+            <thead className="bg-cric-bg text-sm sm:text-sm capitalize text-cric-muted">
               <tr>
                 <th className="px-2 sm:px-4 py-2 sm:py-3">Bowler</th>
                 <th className="px-1 sm:px-3 py-2 sm:py-3 text-right">O</th>

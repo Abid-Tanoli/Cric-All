@@ -54,19 +54,19 @@ export default function AdminRegister() {
       <div className="w-full max-w-md">
         <div className="bg-cric-card rounded-2xl shadow-xl p-8 border border-cric-border">
           <div className="text-center mb-8">
-            <h1 className="text-3xl font-black text-cric-text">CREATE ACCOUNT</h1>
+            <h1 className="text-3xl font-black text-cric-text">Create account</h1>
             <p className="text-cric-muted mt-2">Join the CricAll Admin Panel</p>
           </div>
 
           {error && (
-            <div className="mb-6 p-4 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-xl text-red-700 dark:text-red-400 text-sm">
+            <div className="mb-6 p-4 bg-destructive/10 border border-destructive/40 rounded-xl text-destructive text-sm">
               {error}
             </div>
           )}
 
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
             <div>
-              <label className="block text-xs font-bold uppercase text-cric-muted mb-2">
+              <label className="block text-sm font-bold capitalize text-cric-muted mb-2">
                 Full Name
               </label>
               <input
@@ -76,12 +76,12 @@ export default function AdminRegister() {
                 placeholder="John Doe"
               />
               {errors.name && (
-                <p className="mt-2 text-xs text-red-500 font-bold">{errors.name.message}</p>
+                <p className="mt-2 text-sm text-destructive font-bold">{errors.name.message}</p>
               )}
             </div>
 
             <div>
-              <label className="block text-xs font-bold uppercase text-cric-muted mb-2">
+              <label className="block text-sm font-bold capitalize text-cric-muted mb-2">
                 Email Address
               </label>
               <input
@@ -91,7 +91,7 @@ export default function AdminRegister() {
                 placeholder="admin@cricall.com"
               />
               {errors.email && (
-                <p className="mt-2 text-xs text-red-500 font-bold">{errors.email.message}</p>
+                <p className="mt-2 text-sm text-destructive font-bold">{errors.email.message}</p>
               )}
             </div>
 
@@ -111,7 +111,7 @@ export default function AdminRegister() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3 bg-cric-accent hover:bg-orange-600 disabled:opacity-50 text-white font-black text-sm uppercase tracking-widest rounded-xl transition-all shadow-lg"
+              className="w-full py-3 bg-cric-accent hover:bg-primary/90 disabled:opacity-50 text-cric-on-accent font-black text-sm capitalize rounded-xl transition-all shadow-lg"
             >
               {loading ? "Creating Account..." : "Create Account"}
             </button>

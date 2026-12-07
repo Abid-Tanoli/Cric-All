@@ -77,7 +77,7 @@ const providerMessage = (status) => {
 function FlagBox({ code }) {
   const isPak = String(code).toUpperCase().includes('PAK');
   return (
-    <span className={`inline-flex h-5 w-7 items-center justify-center rounded-sm text-[9px] font-black text-white ${isPak ? 'bg-emerald-700' : 'bg-blue-700'}`}>
+    <span className={`inline-flex h-5 w-7 items-center justify-center rounded-sm text-sm font-black text-foreground ${isPak ? 'bg-success' : 'bg-link'}`}>
       {String(code).slice(0, 3).toUpperCase()}
     </span>
   );
@@ -88,7 +88,7 @@ function Panel({ title, action, children }) {
     <section className="rounded-lg border border-cric-border bg-cric-card shadow-sm">
       <div className="flex items-center justify-between border-b border-cric-border px-4 py-3">
         <h2 className="text-sm font-black text-cric-text">{title}</h2>
-        {action && <span className="text-[11px] font-bold text-cric-accent">{action}</span>}
+        {action && <span className="text-sm font-bold text-cric-accent">{action}</span>}
       </div>
       {children}
     </section>
@@ -98,8 +98,8 @@ function Panel({ title, action, children }) {
 function ResultCard({ match, seriesName }) {
   return (
     <Link to={`/international/match/${getMatchId(match)}`} className="block border-b border-cric-border px-4 py-4 last:border-0 hover:bg-cric-bg">
-      <p className="text-[10px] font-black uppercase tracking-widest text-cric-muted">Result</p>
-      <p className="mt-1 line-clamp-2 text-xs font-semibold text-cric-muted">{matchDescription(match, seriesName)}</p>
+      <p className="text-sm font-black text-cric-muted">Result</p>
+      <p className="mt-1 line-clamp-2 text-sm font-semibold text-cric-muted">{matchDescription(match, seriesName)}</p>
       <div className="mt-4 space-y-3">
         {asArray(match.score).map((score, index) => {
           const code = teamCode(score, match, index);
@@ -123,8 +123,8 @@ function FixtureCard({ match, seriesName }) {
   const teams = asArray(match.teamInfo).length ? match.teamInfo : asArray(match.teams).map(team => ({ shortname: team, name: team }));
   return (
     <Link to={`/international/match/${getMatchId(match)}`} className="block border-b border-cric-border px-4 py-4 last:border-0 hover:bg-cric-bg">
-      <p className="text-xs font-black text-cric-text">{match.startLabel || formatDate(match.dateTimeGMT || match.date, { hour: undefined })}</p>
-      <p className="mt-1 line-clamp-2 text-xs font-semibold text-cric-muted">{matchDescription(match, seriesName)}</p>
+      <p className="text-sm font-black text-cric-text">{match.startLabel || formatDate(match.dateTimeGMT || match.date, { hour: undefined })}</p>
+      <p className="mt-1 line-clamp-2 text-sm font-semibold text-cric-muted">{matchDescription(match, seriesName)}</p>
       <div className="mt-4 space-y-3">
         {teams.map((team, index) => {
           const code = team.shortname || team.name || team;
@@ -149,10 +149,10 @@ function StatsPanel({ seriesName }) {
   return (
     <Panel title="Stats & Records" action="See All">
       <div className="px-4 py-4">
-        <p className="text-[11px] font-black uppercase leading-5 tracking-widest text-cric-text">{seriesName || 'Series records'}</p>
+        <p className="text-sm font-black capitalize leading-5 text-cric-text">{seriesName || 'Series records'}</p>
         <div className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3">
           {statsLinks.map(item => (
-            <button key={item} className="text-left text-xs font-bold text-cric-text hover:text-cric-accent">
+            <button key={item} className="text-left text-sm font-bold text-cric-text hover:text-cric-accent">
               <span className="mr-2 text-cric-accent">&gt;</span>{item}
             </button>
           ))}
@@ -168,12 +168,12 @@ function LeaderPanel({ title, rows }) {
       <div className="divide-y divide-cric-border">
         {rows.length ? rows.map((row, index) => (
           <div key={`${row.name}-${index}`} className="flex items-center gap-3 px-4 py-4">
-            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-cric-bg text-xs font-black text-cric-muted">
+            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-cric-bg text-sm font-black text-cric-muted">
               {row.name.split(' ').map(part => part[0]).join('').slice(0, 2)}
             </div>
             <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-black text-cric-text">{row.name} <span className="text-xs font-semibold text-cric-muted">{row.team}</span></p>
-              <p className="mt-1 text-[11px] font-semibold text-cric-muted">{row.detail}</p>
+              <p className="truncate text-sm font-black text-cric-text">{row.name} <span className="text-sm font-semibold text-cric-muted">{row.team}</span></p>
+              <p className="mt-1 text-sm font-semibold text-cric-muted">{row.detail}</p>
             </div>
             <span className="text-2xl font-black text-cric-text">{row.value || row.rating}</span>
           </div>
@@ -204,14 +204,14 @@ function HeroVideo({ highlights }) {
   }
   const href = first.watchUrl || first.embedUrl || '#';
   return (
-    <a href={href} target="_blank" rel="noreferrer" className="group block overflow-hidden rounded-lg bg-slate-950 text-white shadow-sm">
-      <div className="relative min-h-[260px] bg-gradient-to-br from-cric-accent via-blue-900 to-slate-950 p-6">
+    <a href={href} target="_blank" rel="noreferrer" className="group block overflow-hidden rounded-lg bg-night text-night-foreground shadow-sm">
+      <div className="relative min-h-[260px] bg-night p-6">
         {first.thumbnail ? <img src={first.thumbnail} alt={first.title} className="absolute inset-0 h-full w-full object-cover opacity-70" /> : null}
-        <div className="absolute bottom-5 left-5 flex h-16 w-16 items-center justify-center rounded-full bg-blue-500 text-xs font-black uppercase tracking-widest transition group-hover:scale-105">Play</div>
+        <div className="absolute bottom-5 left-5 flex h-16 w-16 items-center justify-center rounded-full bg-link text-sm font-black transition group-hover:scale-105">Play</div>
       </div>
       <div className="p-5">
         <h2 className="text-2xl font-black leading-tight">{first.title || 'Series video'}</h2>
-        <p className="mt-2 text-sm font-semibold text-slate-200">{first.description || first.channelName || 'CricAll video'}</p>
+        <p className="mt-2 text-sm font-semibold text-muted-foreground">{first.description || first.channelName || 'CricAll video'}</p>
       </div>
     </a>
   );
@@ -223,7 +223,7 @@ function StoryList({ highlights }) {
     <div className="space-y-4">
       {searchLinks.length ? searchLinks.map(item => (
         <a key={item.watchUrl} href={item.watchUrl} target="_blank" rel="noreferrer" className="flex gap-4 rounded-lg border border-cric-border bg-cric-card p-4 shadow-sm hover:bg-cric-bg">
-          <div className="flex h-24 w-36 flex-shrink-0 items-center justify-center rounded bg-cric-accent px-3 text-center text-xs font-black uppercase tracking-widest text-white">Highlights</div>
+          <div className="flex h-24 w-36 flex-shrink-0 items-center justify-center rounded bg-cric-accent px-3 text-center text-sm font-black text-cric-on-accent">Highlights</div>
           <div>
             <h3 className="line-clamp-2 text-base font-black text-cric-text">{item.title}</h3>
             <p className="mt-2 text-sm font-semibold text-cric-muted">{formatDate(item.matchDate || item.publishedAt)} - Open video</p>
@@ -323,7 +323,7 @@ export default function InternationalSeriesDetail() {
             {asArray(team.players || team.squad).map(player => (
               <div key={player.name || player} className="rounded bg-cric-bg px-3 py-2 text-sm font-bold text-cric-text">
                 {player.name || player}
-                {player.role && <span className="ml-2 text-xs font-semibold text-cric-muted">{player.role}</span>}
+                {player.role && <span className="ml-2 text-sm font-semibold text-cric-muted">{player.role}</span>}
               </div>
             ))}
           </div>
@@ -410,7 +410,7 @@ export default function InternationalSeriesDetail() {
           <div className="mx-auto max-w-lg px-4 text-center">
             <p className="text-lg font-black text-cric-text">{title}</p>
             <p className="mt-2 text-sm font-semibold leading-6 text-cric-muted">{body}</p>
-            <Link to="/international" className="mt-4 inline-block rounded-md bg-cric-accent px-4 py-2 text-xs font-black uppercase tracking-widest text-white">Back to International</Link>
+            <Link to="/international" className="mt-4 inline-block rounded-md bg-cric-accent px-4 py-2 text-sm font-black text-cric-on-accent">Back to International</Link>
           </div>
         </div>
       </div>
@@ -426,7 +426,7 @@ export default function InternationalSeriesDetail() {
             <button
               key={item}
               onClick={() => setActiveSection(item)}
-              className={`whitespace-nowrap text-xs font-bold ${activeSection === item ? 'text-cric-accent' : 'text-cric-muted hover:text-cric-text'}`}
+              className={`whitespace-nowrap text-sm font-bold ${activeSection === item ? 'text-cric-accent' : 'text-cric-muted hover:text-cric-text'}`}
             >
               {item}
             </button>
@@ -435,22 +435,22 @@ export default function InternationalSeriesDetail() {
       </div>
 
       <main className="mx-auto max-w-7xl px-4 py-6">
-        <div className="mb-5 text-xs font-semibold text-cric-muted">
+        <div className="mb-5 text-sm font-semibold text-cric-muted">
           <Link to="/international" className="hover:text-cric-accent">International</Link>
           <span className="px-2">&gt;</span>
           <span>{info.name || 'Series detail'}</span>
         </div>
 
         <div className="mb-6 rounded-lg border border-cric-border bg-cric-card px-4 py-3">
-          <p className="text-[10px] font-black uppercase tracking-widest text-cric-muted">Series Status</p>
+          <p className="text-sm font-black text-cric-muted">Series Status</p>
           <h1 className="mt-1 text-lg font-black text-cric-text">{info.name?.replace(' ODI Series', '') || 'Series detail'}</h1>
           <p className="mt-1 text-sm font-semibold text-cric-muted">{seriesSummary(matches, info)}</p>
         </div>
 
         {(liveProviderMessage || !matches.length) && (
-          <div className="mb-6 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3">
-            <p className="text-[10px] font-black uppercase tracking-widest text-amber-700">Live Data Notice</p>
-            <p className="mt-1 text-sm font-bold leading-6 text-amber-900">
+          <div className="mb-6 rounded-lg border border-warning/40 bg-warning-soft px-4 py-3">
+            <p className="text-sm font-black text-warning">Live Data Notice</p>
+            <p className="mt-1 text-sm font-bold leading-6 text-warning">
               {liveProviderMessage || 'Series metadata loaded, but the current live provider did not return fixtures or results for this series.'}
             </p>
           </div>
@@ -465,7 +465,7 @@ export default function InternationalSeriesDetail() {
                   <EmptyPanelMessage>No fixtures available from the live provider yet.</EmptyPanelMessage>
                 )}
               </div>
-              <div className="px-4 py-3 text-center text-xs font-bold text-cric-accent">View All Fixtures</div>
+              <div className="px-4 py-3 text-center text-sm font-bold text-cric-accent">View All Fixtures</div>
             </Panel>
 
             <Panel title="Results">
@@ -474,7 +474,7 @@ export default function InternationalSeriesDetail() {
                   <EmptyPanelMessage>No results available from the live provider yet.</EmptyPanelMessage>
                 )}
               </div>
-              <div className="px-4 py-3 text-center text-xs font-bold text-cric-accent">View All Results</div>
+              <div className="px-4 py-3 text-center text-sm font-bold text-cric-accent">View All Results</div>
             </Panel>
 
             <StatsPanel seriesName={info.name} />
@@ -494,10 +494,10 @@ export default function InternationalSeriesDetail() {
               <div className="space-y-4 px-4 py-4">
                 {squad.length ? squad.map(team => (
                   <div key={team.teamName || team.name}>
-                    <p className="mb-2 text-[10px] font-black uppercase tracking-widest text-cric-muted">{team.teamName || team.name}</p>
+                    <p className="mb-2 text-sm font-black capitalize text-cric-muted">{team.teamName || team.name}</p>
                     <div className="flex flex-wrap gap-2">
                       {asArray(team.players || team.squad).slice(0, 8).map(player => (
-                        <span key={player.name || player} className="rounded bg-cric-bg px-2 py-1 text-[11px] font-bold text-cric-text">{player.name || player}</span>
+                        <span key={player.name || player} className="rounded bg-cric-bg px-2 py-1 text-sm font-bold text-cric-text">{player.name || player}</span>
                       ))}
                     </div>
                   </div>
