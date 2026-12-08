@@ -77,7 +77,7 @@ Qaida: `pages/` mein `shadow-*`, `rounded-2xl/3xl`, `font-black`, `italic`, grad
 | Radius | 8px `rounded-lg`: button, input, select, tab · 12px `rounded-xl`: card, tile, tasveer · `rounded-full`: badge, avatar, segmented track | Sab |
 | Type | Page title 28px (desktop 32) bold · section 20px semibold · card title 18px semibold · body 16 · chhota 14. Weights 400/600/700. Score: `text-score-*` | Display font 20px aur upar |
 | Spacing | 4px grid · sections ke beech 24 (phone) / 32 (desktop) · card padding 16 / 20 · list row kam az kam 56px | Sab |
-| Container | Har page ek `.page-container` (max 1200, `wide:` 1280). Band bhi container ke andar, poori screen nahi | Sab |
+| Container | Har page ek `.page-container` (max 1280px, 1440 se 1408px; `ui-kit.css`). Band bhi container ke andar, poori screen nahi | Sab |
 | Icons | Lucide; row mein 20px, nav mein 24px. Page title se pehle icon nahi | Sab |
 
 ## 5. Patterns (kit mein naye)
@@ -162,7 +162,7 @@ Har PR: tests, build, 360/768/1280 light + dark screenshots, `03-UI-UX.md` §9, 
 
 | Marhala | Kaam | Size |
 |---|---|---|
-| D0 buniyad | Ratchet test; elevation, radius, type tokens; patterns: PageHeader, SectionHeader, EntityHeader, StatTile, MatchRow, EntityCard, Segmented, Badge, Callout, EmptyState/ErrorState; FilterSheet; `/_kit` page; skill update | M |
+| D0 buniyad | Ratchet test; elevation, radius, type tokens; patterns: PageHeader, SectionHeader, EntityHeader, StatTile, MatchRow, EntityCard, Segmented, Badge, Callout, EmptyState/ErrorState; FilterSheet; `/_kit` page; skill update. **Ho gaya (8 Dec 2026, `feat/design-d0`):** `Shared/ui/patterns`, `designGuard.test.js`, `text-title-*`, kit Card border-only, Badge live/neutral/warning, `/_kit` | M |
 | D1 list pages | Template A: Matches, Tournaments, Series, Teams, Players, Rankings, News. Shadow, gradient, italic khatam; Rankings mein City/Country ki jagah sirf Place; Z1 ad ki jagah | L |
 | D2 detail pages | Template B: Team, Club, Player, Series. Ek back, tabs + More, neutral tiles, rail layout, Z2/Z4. `feat/club-page-squad-media` ka kaam yahan (faisla 4) | L |
 | D3 match + Home | Template C/D: toolbar saaf, POTM Callout, innings Segmented, Home ke fail sections chhupana, Z3/Z5 | M |

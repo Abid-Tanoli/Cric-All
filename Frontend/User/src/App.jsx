@@ -73,6 +73,9 @@ const Overlay = lazy(() => import("./pages/Overlay"));
 const CommunityIndex = lazy(() => import("./community/CommunityIndex"));
 const CommunityPost = lazy(() => import("./community/CommunityPost"));
 const CommunityCreate = lazy(() => import("./community/CommunityCreate"));
+// Dev-only preview of every page pattern (docs/brand/07-DESIGN-ARCHITECTURE.md
+// §5). `import.meta.env.DEV` is false in a build, so the page is not shipped.
+const KitPreview = import.meta.env.DEV ? lazy(() => import("./pages/dev/KitPreview")) : null;
 
 // Single shared layout header. Previously the Header was rendered separately
 // on each page, which left several routes (News, Videos, Highlights, Match,
@@ -266,6 +269,7 @@ function AppShell() {
             <Route path="/about" element={<ErrorBoundary><About /></ErrorBoundary>} />
             <Route path="/contact" element={<ErrorBoundary><Contact /></ErrorBoundary>} />
             <Route path="/terms" element={<ErrorBoundary><Terms /></ErrorBoundary>} />
+            {KitPreview ? <Route path="/_kit" element={<ErrorBoundary><KitPreview /></ErrorBoundary>} /> : null}
             <Route path="*" element={<ErrorBoundary><NotFound /></ErrorBoundary>} />
           </Routes>
         </Suspense>

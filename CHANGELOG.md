@@ -9,6 +9,12 @@ Groups: **Added** (new), **Changed** (behaviour changed), **Fixed** (bug), **Sec
 
 ## [Unreleased]
 
+### Added
+- Design foundation D0: shared page patterns in `Frontend/Shared/ui/patterns` (PageHeader, SectionHeader, EntityHeader, EntityCard, StatTile, MatchRow, Segmented, ResponsiveFilters with a phone filter sheet, Callout, EmptyState, ErrorState); title sizes `text-title-page`, `text-title-section` and `text-title-card`; a dev-only `/_kit` preview page; and a design ratchet test that stops card shadows, big radii, `font-black`, italics, gradients, extra Night Ink bands, old colour names and hand-made page buttons from growing ([#143](https://github.com/Abid-Tanoli/Cric-All/pull/143)).
+
+### Changed
+- Kit `Card` has a border and no shadow, on the tokens.css colours; kit `Badge` has `live`, `neutral` and `warning` variants and 14px text ([#143](https://github.com/Abid-Tanoli/Cric-All/pull/143)).
+
 ### Maintenance
 - Removed 23 finished or outdated files: one-off reports and audits (Oct tournament, community feature, fixes A/B, task 0, round 5, phase 11, phase status), the old community task notes, the July system overview, the Render and Vercel deploy guides, the Vite template README in `Frontend/Admin`, and the logo designer handoff (brief, PDF and its print script), unused since Abid kept his own logo on 4 Dec. README and CONTRIBUTING now point to docs/vps-deploy-runbook.md. Everything stays in git history ([#142](https://github.com/Abid-Tanoli/Cric-All/pull/142))
 

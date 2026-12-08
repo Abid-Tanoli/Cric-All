@@ -4,14 +4,19 @@ import { cva } from 'class-variance-authority'
 import { cn, focusRing } from './utils'
 
 // ---- Badge
-export const badgeVariants = cva('inline-flex items-center gap-1 whitespace-nowrap rounded-full border px-2.5 py-0.5 font-semibold', {
+// Text carries the meaning, never the colour alone ("Live", "Completed").
+// Write the label with a capital first letter, not in capitals.
+export const badgeVariants = cva('inline-flex items-center gap-1 whitespace-nowrap rounded-full border px-2.5 py-0.5 text-sm font-semibold', {
   variants: {
     variant: {
-      default: 'border-transparent bg-ui-primary text-ui-on-primary',
-      secondary: 'border-transparent bg-ui-divider text-ui-text',
-      success: 'border-transparent bg-ui-success text-ui-on-success',
-      destructive: 'border-transparent bg-ui-danger text-ui-on-danger',
-      outline: 'border-ui-border text-ui-text',
+      default: 'border-transparent bg-primary text-primary-foreground',
+      secondary: 'border-transparent bg-muted text-foreground',
+      neutral: 'border-transparent bg-muted text-foreground',
+      success: 'border-transparent bg-success text-success-foreground',
+      destructive: 'border-transparent bg-destructive text-destructive-foreground',
+      live: 'border-transparent bg-live text-live-foreground',
+      warning: 'border-transparent bg-warning-soft text-warning-soft-foreground',
+      outline: 'border-border text-foreground',
     },
   },
   defaultVariants: { variant: 'default' },
