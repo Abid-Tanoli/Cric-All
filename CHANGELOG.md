@@ -9,6 +9,11 @@ Groups: **Added** (new), **Changed** (behaviour changed), **Fixed** (bug), **Sec
 
 ## [Unreleased]
 
+### Documentation
+- The 8 Dec deploy (VPS `47dbbbe` → `225036a`, `user-frontend` only, live build `20261208.1010`) is recorded in the changelog, the plan and the handoff, together with the phone, tablet and desktop checks Claude ran on 7 Dec and what is left for Abid ([#141](https://github.com/Abid-Tanoli/Cric-All/pull/141))
+
+## 2026-12-08
+
 ### Fixed
 - Home: on a live match card, the side still to bat says "Yet to bat" instead of 0/0, as the Matches page already did; both now use one shared check for an innings that has begun ([#140](https://github.com/Abid-Tanoli/Cric-All/pull/140))
 

@@ -1,15 +1,16 @@
 # Handoff: agli baar kisi bhi PC se kya karna hai
 
-Tareekh: 7 Dec 2026. Office PC se likha, deploy ke baad. Doosre PC par Claude ke paas is PC ki memory nahi hogi, is liye sab yahan hai. Har naye handoff par yeh file badal di jaye.
+Tareekh: 8 Dec 2026. Office PC se likha, deploy ke baad. Doosre PC par Claude ke paas is PC ki memory nahi hogi, is liye sab yahan hai. Har naye handoff par yeh file badal di jaye.
 
 ## 1. Halat
-- **Master: `47dbbbe`.** CI hara (Backend, Frontend User, Frontend Admin). Is docs PR ke ilawa koi PR khula nahi.
-- **VPS par bhi `47dbbbe`** (7 Dec ka deploy, `0781567` se). Is deploy mein #136 se #138 live hue:
+- **Master: `225036a`.** CI hara (Backend, Frontend User, Frontend Admin). Is docs PR ke ilawa koi PR khula nahi.
+- **VPS par bhi `225036a`** (8 Dec ka deploy, `47dbbbe` se): sirf `user-frontend` naya bana, build `20261208.1010`. Is mein #139 (docs) aur #140 live hue: Home ke live card par jis team ne abhi batting nahi ki, us ke aage ab "Yet to bat" aata hai, 0/0 nahi. Home aur Matches ek hi check istemal karte hain (`startedInnings()`, `utils/matchHelpers.js`).
+- **7 Dec ke deploy** (`0781567` → `47dbbbe`) mein #136 se #138 live hue:
   - #137: brand refresh (route B, "Tape Ball"). Naye rang: Tape Yellow sirf fill, hamesha Night Ink text ke saath; Boundary Blue links; Chalk aur Night Ink ki sathein. Apne fonts: Atkinson Hyperlegible Next aur Barlow Semi Condensed. Emojis ki jagah Lucide icons (`<Icon name>`). Har screen par ek navigation: phone par 5 tabs + More, tablet par baayen rail, desktop par header. 14px se chhota text kahin nahi. CricAll logo naye rangon mein. Har page shared rangon par. axe aur Lighthouse ki jaanch ke fixes, aur har form field ka naam.
   - #138: `docs/brand`: research, brand brief, plan, font spike, designer handoff, user test kit.
   - Docs: #136.
-- Deploy mein `user-frontend` aur `admin-frontend` naye bane (dono par build `20261207.1353`). Brand ka kaam sirf frontend mein tha: backend, `.env` ya migration nahi.
-- **Rollback point ab `0781567`** hai (`git checkout 0781567`, phir wohi `docker compose --profile local-mongo up -d --build user-frontend admin-frontend`; agle deploy se pehle `git checkout master`).
+- 7 Dec ke deploy mein `user-frontend` aur `admin-frontend` naye bane (dono par build `20261207.1353`). Brand ka kaam sirf frontend mein tha: backend, `.env` ya migration nahi.
+- **Rollback point ab `47dbbbe`** hai (`git checkout 47dbbbe`, phir `docker compose --profile local-mongo up -d --build user-frontend`; agle deploy se pehle `git checkout master`).
 
 ## 2. Kisi bhi PC par pehle
 ```bash
@@ -18,7 +19,7 @@ git checkout master
 ```bash
 git pull origin master
 ```
-`git log --oneline -1` mein `47dbbbe` (ya is se naya) aana chahiye. Local test chalane hon to `Backend`, `Frontend/User` aur `Frontend/Admin` mein `npm ci` karein: #129 ke baad User aur Admin mein kit ke packages hain (Radix, `class-variance-authority`, `tailwind-merge`, `sonner`), aur #137 ke baad fonts (`@fontsource-variable/atkinson-hyperlegible-next`, `@fontsource/barlow-semi-condensed`), `lucide-react` aur `tw-animate-css`.
+`git log --oneline -1` mein `225036a` (ya is se naya) aana chahiye. Local test chalane hon to `Backend`, `Frontend/User` aur `Frontend/Admin` mein `npm ci` karein: #129 ke baad User aur Admin mein kit ke packages hain (Radix, `class-variance-authority`, `tailwind-merge`, `sonner`), aur #137 ke baad fonts (`@fontsource-variable/atkinson-hyperlegible-next`, `@fontsource/barlow-semi-condensed`), `lucide-react` aur `tw-animate-css`.
 
 Office PC par `gh` install nahi, aur Docker Desktop band rehta hai. PR GitHub ki website se khulte hain: Claude compare link, title aur body deta hai, PR Abid khud kholte hain. Backend tests ko chalta API aur MongoDB chahiye (CI jaisa, `.github/workflows/ci.yml`); `npm test` / `npm run start:test` chalayein, `.env` ka asli database kabhi na lein.
 
@@ -33,17 +34,16 @@ Tareeqa [docs/vps-deploy-runbook.md](../vps-deploy-runbook.md) ke shuru mein "Ro
 
 Repo root ki do untracked files, `player-name-cleanup*.csv`, ko na commit karein na delete. Un mein khilariyon ke naam hain.
 
-## 4. 7 Dec ke deploy ki jaanch
+## 4. 7 aur 8 Dec ke deploy ki jaanch
+- **8 Dec (Claude ne bahar se dekha, 10:12 UTC):** `cricall.online` par build `20261208.1010`; Admin abhi `20261207.1353` par, jo theek hai kyunki Admin nahi badla; `https://api.cricall.online/api/health` mein `dbConnected: true`; #140 ka check live code mein. 20 Nov wala atka hua match ab live nahi: Home par "7 results", Matches par laal dot nahi. Us waqt koi match live nahi tha, is liye "Yet to bat" wala card agle live match mein dekhein.
 - **Ho gayi (Claude ne bahar se dekha, 7 Dec 13:59 UTC):** `cricall.online` aur `admin.cricall.online` dono par build `20261207.1353`; CSS mein Tape Yellow `#ffc20e`, Atkinson Hyperlegible Next aur Barlow Semi Condensed; `theme-color` `#14213d` (Night Ink); `https://api.cricall.online/api/health` mein `dbConnected: true`. Merge ke baad `master` par CI hara.
-- **Baqi, phone par cache saaf kar ke:**
-  - Home, Matches, ek match ka page aur team page naye rangon mein; neeche 5 tabs (Home, Matches, Tournaments, My club ya Join, More); koi match live ho to Matches par laal dot.
-  - Header, footer aur login pages par naya logo.
-  - Pehle se khule tab mein "A new version is ready" banner (#127 ke baad pehla deploy jis mein yeh dikhna chahiye).
-  - Tablet par baayen rail; desktop par header ke links aur More menu.
-  - **Admin:** naya sidebar; scoring mein Wicket/Submit wali patti neeche chipki rahe.
+- **7 Dec ko Claude ne built-in browser mein dekha (375, 768 aur 1280 px):** Home, Matches, match page, club aur team page naye rangon mein; phone par neeche 5 tabs aur More sheet (Community sab se upar), tablet par baayen rail, desktop par header ke links; naya logo; 14px se chhota text nahi; side mein scroll nahi; Admin login page naye fonts aur logo ke saath. Club ka naam cover ke neeche aata hai (2 Dec wali jaanch bhi ho gayi).
+- **Baqi (aap, phone par cache saaf kar ke):**
+  - Pehle se khule tab mein "A new version is ready" banner.
+  - **Admin** (sign in kar ke): naya sidebar; scoring mein Wicket/Submit wali patti neeche chipki rahe.
   - Dhoop mein sasta Android: peele button par Night Ink text aasani se parha jaye.
 - **5 users ke saath test:** [brand/06-USER-TEST-KIT.md](../brand/06-USER-TEST-KIT.md).
-- 2 Dec ki baqi phone jaanch ab naye design par ek saath ho sakti hai: My club ka "Start a match" form, Tournaments → Manage ke buttons, "Request deletion" (sirf **Cancel**), team aur club page, Admin ka Back button, format wizard (#131) test club par.
+- 2 Dec ki baqi phone jaanch ab naye design par ek saath ho sakti hai: My club ka "Start a match" form, Tournaments → Manage ke buttons, "Request deletion" (sirf **Cancel**), Admin ka Back button, format wizard (#131) test club par.
 - Ahrefs mein naya Site Audit crawl. Search Console jorna baqi hai.
 
 ## 5. Phir yeh kaam (sirf aap kar sakte hain)
@@ -55,7 +55,7 @@ Repo root ki do untracked files, `player-name-cleanup*.csv`, ko na commit karein
 6. **T0.9:** off-site backup aur restore ka test, SMTP, credentials.
 
 ## 6. Baqi code ka kaam (plan 05)
-- 28 Nov, 30 Nov, 2 Dec aur 7 Dec ke deploy wale tasks ki live jaanch (plan mein "Live jaanch baqi"); jaanch ke baad row [COMPLETED.md](COMPLETED.md) mein.
+- 28 Nov, 30 Nov, 2 Dec, 7 Dec aur 8 Dec ke deploy wale tasks ki live jaanch (plan mein "Live jaanch baqi"); jaanch ke baad row [COMPLETED.md](COMPLETED.md) mein.
 - T6.3 ka Event/Incubation hissa (handler hissa ho gaya).
 - T8.5: rankings level ke hisaab se.
 - T1.8: socket scoring rooms ka faisla baqi.
