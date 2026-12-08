@@ -266,7 +266,7 @@ Ordered so that a failure tells you which step broke.
 | 5 | Login and scoring work | Log in as the rotated admin, score a ball | Admin dashboard loads, a ball commits, the scorecard updates |
 | 6 | Google sign-in still offered | Open both frontends | The Google button is **visible** and completes. A missing button means `GOOGLE_CLIENT_ID` and the frontend build arg disagree |
 | 7 | Old sessions really are dead | Reuse a token captured before the rotation | `401`/unauthorized. If it still works, the new secret did not reach the running container |
-| 8 | Automated suites | `npm test` in `Backend/`, then `npm run test:e2e` in `Backend/` | Both green. Full suite baseline is **306/306**, E2E baseline is **78/78** across 7/7 scenarios — see `Backend/docs/e2e-results.md` and `docs/phase-status.md` |
+| 8 | Automated suites | `npm test` in `Backend/`, then `npm run test:e2e` in `Backend/` | Both green. Full suite baseline is **306/306**, E2E baseline is **78/78** across 7/7 scenarios — see `Backend/docs/e2e-results.md` |
 
 **Test suites need their own env.** `Backend/test` and the E2E runner use
 `mongodb-memory-server`; they must not be pointed at the production cluster or

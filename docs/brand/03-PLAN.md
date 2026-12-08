@@ -39,7 +39,7 @@ Research: [01-RESEARCH.md](01-RESEARCH.md) · Brief: [02-BRAND-BRIEF.md](02-BRAN
 | # | Faisla | Mera mashwara |
 |---|---|---|
 | F1 | Rasta: A Scorebook, B Tape Ball, C Outfield | ✅ **B Tape Ball** (aap ka faisla, 2 Dec 2026) |
-| F2 | Logo kaun banaye: (a) designer brief se, (b) AI tool ke khaake + designer/Claude SVG mein, (c) Claude seedha SVG concept code mein banaye | ✅ **(d) Apna maujooda logo, sirf naye rang** (aap ka faisla, 4 Dec 2026; is se pehle 2 Dec ko "(a) designer" chuna tha). Designer brief (`logo-brief.html`, [05-DESIGNER-HANDOFF.md](05-DESIGNER-HANDOFF.md)) baad ke liye rakha hai |
+| F2 | Logo kaun banaye: (a) designer brief se, (b) AI tool ke khaake + designer/Claude SVG mein, (c) Claude seedha SVG concept code mein banaye | ✅ **(d) Apna maujooda logo, sirf naye rang** (aap ka faisla, 4 Dec 2026; is se pehle 2 Dec ko "(a) designer" chuna tha). Designer brief (`logo-brief.html`, PDF, `05-DESIGNER-HANDOFF.md`) 8 Dec ki safai mein hata diya; zaroorat ho to git history mein hai |
 | F3 | Line (tagline): "Every match counts" / "Your match, live" / "Cricket for all" | "Cricket for all" (naam se jurti hai) |
 | F4 | UI font: Atkinson Hyperlegible Next ya Inter | Spike (1.1) ho gaya: **Atkinson** (tabular hindse hain, 33KB, I/l/1 alag). Score: **Barlow Semi Condensed 700**, Big Shoulders nahi ([04-FONT-SPIKE.md](04-FONT-SPIKE.md)). Aap ki haan baqi |
 | F5 | Urdu font: Noto Nastaliq Urdu, Gulzar, ya Noto Naskh rakhein | 3-5 users ke saath dikha kar (1.2) |
