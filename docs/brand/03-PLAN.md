@@ -3,6 +3,8 @@
 Tareekh: 2 Dec 2026 · Branch `feat/brand-refresh` (worktree `.worktrees/brand-refresh`, `origin/master` `916dfbe` se)
 Research: [01-RESEARCH.md](01-RESEARCH.md) · Brief: [02-BRAND-BRIEF.md](02-BRAND-BRIEF.md) · Visual board: `docs/brand/brand-directions.html` (artifact link chat mein)
 
+**Agla qadam (8 Dec 2026):** live site ki jaanch mein har page alag bana nikla. Ek dhancha (tokens → kit → patterns → templates), har device ke liye ad zones aur SEO ka plan: [07-DESIGN-ARCHITECTURE.md](07-DESIGN-ARCHITECTURE.md).
+
 **Halat (3 Dec 2026):** Marhala 2 (tokens + fonts) ho gaya, branch `feat/brand-tokens`. Us mein emojis ki jagah ek icon set (Lucide, `<Icon name>`) bhi aa gaya, aur ek test naye emojis rokta hai. Purani bekaar docs `chore/docs-cleanup` branch par hata di gayin.
 
 **Marhala 3 mukammal (3 Dec 2026, branch `feat/brand-navbar`, `feat/brand-tokens` ke upar):** 3.1 AppShell, 3.2 phone ke 5 tabs + More sheet (theme switch yahan), 3.3 tablet rail, 3.4 desktop header (links, More menu, account menu), 3.5 live match ho to Matches par laal nuqta (har minute check), 3.6 match page par score header guzar jaye to tabs ke neeche chhoti score patti, 3.7 scoring par navbar nahi, 3.8 Admin sidebar naye rang, Lucide icons aur hisson (headings) ke saath. Saath mein Matches, Teams, Tournaments aur Players ke filters ek patli line (selects + Place + Clear filters) mein; chips ke dher aur filter sidebar khatam. Ek purana bug bhi theek: `html/body/#root` par `overflow-x: hidden` ki wajah se upar ki bar kisi page par chipakti nahi thi; ab `clip`. **Marhala 4 ke liye:** footer ke Legal links 9px; 360px par `p` ko 11-13px karne wala rule Admin mein bhi lagta hai. (Dono Marhala 4 mein theek.)
