@@ -1,6 +1,6 @@
 # CricAll design architecture: ek dhancha, ads aur SEO
 
-Tareekh: 8 Dec 2026 · Halat: **draft, aap ki manzoori ka intezar** · Branch `docs/design-architecture`
+Tareekh: 8 Dec 2026 · Halat: **manzoor (#142); faisle section 11 mein, 8 Dec 2026** · Agla kaam: D0 (branch `feat/design-d0`)
 Pehle: [03-PLAN.md](03-PLAN.md) (brand refresh, live 7 Dec) · Qawaid: `.claude/skills/cricall-design-system/SKILL.md` · Screen rules: [../product/03-UI-UX.md](../product/03-UI-UX.md)
 
 Brand refresh ne rang aur font badal diye, lekin har page ab bhi apne tareeqe se bana hai, is liye site bikhri hui lagti hai. Ye document batata hai: (1) live site par kya ghalat hai, (2) design ka dhancha kya hoga, (3) ads har device par kahan aayenge, (4) SEO ke liye kya chahiye, (5) kaam kis tarteeb se hoga.
@@ -124,10 +124,10 @@ Ek dev-only page `/_kit` sab patterns 360/768/1280 par dikhaye, taake naya page 
 
 | Zone | Phone (<640) | Tablet (640-1023) | Desktop (≥1024) | Pages |
 |---|---|---|---|---|
-| Z1 list ke beech | 6th row ke baad, 300x250 | 728x90 | 728x90 | List pages (A) |
+| Z1 list ke beech | Pehla 6th row ke baad, phir har ~2 screen (takreeban 1,500px) ke baad; 300x250 | 728x90 | 728x90 | List pages (A) |
 | Z2 detail ke andar | Stat tiles ke baad, 300x250 | 728x90 | 728x90 | Team, club, player, series (B) |
 | Z3 match | Pehli innings ke scorecard ke baad, 300x250 | 728x90 | Rail mein (Z4) | Match (C) |
-| Z4 desktop rail | nahi | nahi | 1280+ par daayen 300x600, header ke neeche sticky | B aur C |
+| Z4 desktop rail | nahi | nahi | 1280+ par daayen ek hi unit: 300x600 (na bhare to 300x250), header ke neeche sticky | B aur C |
 | Z5 Home | Latest results ke baad, 300x250 | 728x90 | Daayen column mein 300x250 | Home |
 
 **Qaide:**
@@ -136,7 +136,8 @@ Ek dev-only page `/_kit` sab patterns 360/768/1280 par dikhaye, taake naya page 
 - "Advertisement" label 14px, muted.
 - Score band, BottomNav aur sticky Submit bar ke saath ya upar kabhi nahi. Anchor aur vignette (Auto ads) band: phone par anchor ad BottomNav ko dhak deta hai.
 - Khali page (empty state, error, 404) par ad nahi (policy: content ke baghair ad nahi).
-- Page par max 2 in-content, desktop par rail alag (faisla aap ka, section 11).
+- Ginti (faisla 3): phone par content ki lambai ke hisaab se, har ~2 screen ke baad ek, max 3 (chhote page par 1). Tablet aur desktop par max 2 in-content + rail. Owner pages 1. Forms, scoring, auth aur khali pages 0.
+- Page ke upar banner, anchor, vignette aur popup kabhi nahi: pehli screen sirf content.
 - AdSense script tab load ho jab pehla slot screen ke qareeb aaye (IntersectionObserver), taake pehli screen tez rahe.
 - Naya slot ID `VITE_ADSENSE_SLOT_RAIL` (maujooda HOME, MATCH, TEAM, LIST ke saath).
 
@@ -145,7 +146,7 @@ Ek dev-only page `/_kit` sab patterns 360/768/1280 par dikhaye, taake naya page 
 **Achha hai (8 Dec check):** robots.txt (AdSense crawler ko ijazat), do sitemaps (static 10 URL + API 27 URL: clubs, teams, tournaments, matches), ads.txt sahi, har route ka title, description aur canonical browser mein, JSON-LD `Organization`, private pages noindex (T5.2).
 
 **Kami:**
-1. **Server ka HTML har URL par ek jaisa:** title, description, og:title, og:image sab generic. WhatsApp aur Facebook JavaScript nahi chalate, is liye har team ya match link ka preview "CricAll | Live Cricket Scores & Local Tournaments" dikhata hai. Google render karta hai, lekin der se. Hal: public routes (`/match/:id`, `/teams/:id`, `/club/:slug`, `/series/:id`, `/players/:id`) ke meta tags API se HTML mein dal kar bhejna (nginx → API; DB badle baghair).
+1. **Server ka HTML har URL par ek jaisa:** title, description, og:title, og:image sab generic. WhatsApp aur Facebook JavaScript nahi chalate, is liye har team ya match link ka preview "CricAll | Live Cricket Scores & Local Tournaments" dikhata hai. Google render karta hai, lekin der se. Hal: public routes (`/match/:id`, `/teams/:id`, `/club/:slug`, `/series/:id`, `/players/:id`) ke meta tags API se HTML mein dal kar bhejna (nginx → API; DB badle baghair). **Faisla 5: haan, D5 mein.** Har visitor ko wahi HTML milega; bot ke liye alag HTML nahi (Google use cloaking samajhta hai).
 2. Browser mein bhi `og:title` page ke saath nahi badalta.
 3. JSON-LD kam hai: match = `SportsEvent`, team = `SportsTeam`, club = `SportsOrganization`, detail pages = `BreadcrumbList`, Home = `WebSite` + search.
 4. Static sitemap mein `/players`, `/series`, `/highlights`, `/teams/leagues` nahi; API sitemap mein player pages nahi.
@@ -163,11 +164,11 @@ Har PR: tests, build, 360/768/1280 light + dark screenshots, `03-UI-UX.md` §9, 
 |---|---|---|
 | D0 buniyad | Ratchet test; elevation, radius, type tokens; patterns: PageHeader, SectionHeader, EntityHeader, StatTile, MatchRow, EntityCard, Segmented, Badge, Callout, EmptyState/ErrorState; FilterSheet; `/_kit` page; skill update | M |
 | D1 list pages | Template A: Matches, Tournaments, Series, Teams, Players, Rankings, News. Shadow, gradient, italic khatam; Rankings mein City/Country ki jagah sirf Place; Z1 ad ki jagah | L |
-| D2 detail pages | Template B: Team, Club, Player, Series. Ek back, tabs + More, neutral tiles, rail layout, Z2/Z4. `feat/club-page-squad-media` ka kaam yahan (aap ka faisla) | L |
+| D2 detail pages | Template B: Team, Club, Player, Series. Ek back, tabs + More, neutral tiles, rail layout, Z2/Z4. `feat/club-page-squad-media` ka kaam yahan (faisla 4) | L |
 | D3 match + Home | Template C/D: toolbar saaf, POTM Callout, innings Segmented, Home ke fail sections chhupana, Z3/Z5 | M |
 | D4 Admin + forms | Admin pages, forms, dashboard: kit Button/Card, shadow ki jagah border, template E | L |
 | D5 SEO | Server meta (API + nginx), JSON-LD types, sitemap additions, har page ka og | M |
-| D6 ads on | Slot IDs, test mode, Lighthouse CLS check, phir `VITE_ADS_ENABLED=true` (AdSense approval ke baad, aap ka faisla) | S |
+| D6 ads on | `placements.js` faisla 3 ke mutabiq (phone max 3, desktop 2 + rail), rail slot ID, test mode, Lighthouse CLS check, phir `VITE_ADS_ENABLED=true` (AdSense approval ke baad, aap ka faisla) | S |
 
 D5 baaqi marhalon se alag files chhoota hai, is liye D1 ke saath chal sakta hai.
 
@@ -179,10 +180,30 @@ D5 baaqi marhalon se alag files chhoota hai, is liye D1 ke saath chal sakta hai.
 - Har page 360px par: sideways scroll nahi, main button pehli screen mein.
 - 5 users ka test ([06-USER-TEST-KIT.md](06-USER-TEST-KIT.md)): har kaam bina madad.
 
-## 11. Faisle jo aap ke hain
+## 11. Faisle (8 Dec 2026)
 
-1. Night Ink band sirf Home hero aur match score band par (mashwara), ya list pages par bhi?
-2. Desktop 1280+ par daayen rail ad (300x600): haan ya nahi?
-3. Page par ads: 2 (mashwara), ya desktop par rail mila kar 3?
-4. `feat/club-page-squad-media` (club page: squad, photos, videos, posts; kabhi merge nahi hua) D2 mein shamil karein?
-5. D5 ke liye API aur VPS nginx mein chhoti tabdeeli: manzoor?
+Aap ne kaha: "sab khud decide karo, professional sites par jaise hota hai", aur Google par "cricket scoring app" ke nataij wali sites dekh kar un se behtar. Faisle neeche hain; un ki buniyad ye jaanch hai.
+
+### 11.1 Doosri sites mein kya dekha (8 Dec 2026)
+
+| Site | Kya dekha | Hamara sabaq |
+|---|---|---|
+| CricHeroes (cricheroes.com) | Page se pehle Cloudflare ka "Verify you are human" check; asli browser ko bhi rok diya. Asal kaam app mein | Public pages par bot check kabhi nahi: link khulte hi score dikhe, aur Google aur WhatsApp ko poora page mile |
+| CricClubs (cricclubs.com) | Wahi Cloudflare check | Wahi |
+| Stumps (stumpsapp.com) | Dark marketing page; title aur description server HTML mein; ek page par kai `h1` (footer ki headings bhi), 12px capital text | Har page par ek h1; server meta zaroori; light aur parhne layak text |
+| SportsOS (nicorsports.com) | Server-rendered HTML, canonical, ek saaf h1 | Server meta aur canonical aam standard hai |
+| ESPNcricinfo (ads wali professional site) | Light page. Desktop: upar 250px poori chaurai ka banner, daayen 300px rail mein 4 ads. Phone: upar 50px banner, har takreeban 1,500px par 300x250 (3), neeche 50px: kul 5. Har ad ki jagah pehle se `min-height` ke saath, page nahi uchhalta. JSON-LD: WebPage, BreadcrumbList, har match ka `BroadcastEvent` | Ad ki jagah pehle se rakhna: haan. Itne ads nahi: upar ka banner content neeche dhakelta hai aur 5-6 ads page bhari karte hain |
+
+Cricbuzz browser pane mein khul nahi saka; is liye us ka muqabla is jaanch mein nahi.
+
+**CricAll in se behtar kahan hoga:** link khulte hi score (koi bot check ya app download ki shart nahi); har match, team aur club ka apna server meta aur preview; ad pehli screen par nahi aur ginti kam, magar jagah pehle se rakhi hui (page nahi uchhalta); dhoop mein parhne layak light page; forms mein Urdu madad.
+
+### 11.2 Faisle
+
+| # | Sawal | Faisla | Kyun |
+|---|---|---|---|
+| 1 | Night Ink band kahan | Sirf Home hero aur match/live score band. List pages par light `PageHeader`, detail pages par light `EntityHeader` | Professional score sites light page par chalti hain aur sirf score ko zor deti hain; dhoop mein light page behtar parhta hai; 179 band ki jagah 2 |
+| 2 | Desktop rail ad | Haan, 1280+ par daayen ek hi sticky unit (300x600, na bhare to 300x250), detail aur match pages par. 1024-1279 par rail nahi | Cricinfo rail mein 4 ads rakhta hai; ek sticky unit zyada der nazar aata hai aur page saaf rehta hai |
+| 3 | Page par kitne ads | Phone: har ~2 screen content ke baad ek 300x250, max 3, chhote page par 1. Tablet aur desktop: max 2 in-content + rail. Owner pages 1. Forms, scoring, auth aur khali pages 0. Upar banner, anchor, vignette, popup kabhi nahi | Cricinfo phone par 5 aur desktop par 6 rakhta hai; hum kam magar achhi jagah: pehle content, CLS 0 |
+| 4 | `feat/club-page-squad-media` | D2 mein shamil. Data ka hissa (`clubMedia.js`, backend test, `ScrollToTop`) wese hi liya jayega; UI naye `EntityHeader` aur Tabs par dobara banega. Us worktree ki 6 bina-commit files D2 se pehle dekhi jayengi | Squad, photos, videos aur posts har achhe club page par hote hain; kaam aur tests pehle se bane hain |
+| 5 | Server meta (API + nginx) | Haan, D5 mein. Har visitor ko wahi HTML, sirf meta tags; DB mein tabdeeli nahi. VPS par nginx config badlegi (deploy se pehle aap se poochha jayega) | Stumps, SportsOS aur Cricinfo sab server HTML mein title, description aur canonical bhejte hain; Pakistan mein links WhatsApp par share hote hain aur preview abhi generic hai |
