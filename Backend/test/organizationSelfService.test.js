@@ -8,6 +8,7 @@ import mongoose from "mongoose";
 import { startTestDb, stopTestDb, mockReq, mockRes } from "./helpers/testDb.js";
 import User from "../src/models/User.js";
 import TeamOrganization from "../src/models/TeamOrganization.js";
+import Team from "../src/models/Team.js";
 import Membership from "../src/models/Membership.js";
 import Invitation from "../src/models/Invitation.js";
 import AuditLog from "../src/models/AuditLog.js";
@@ -120,31 +121,51 @@ async function makeOrg(owner, overrides = {}) {
 }
 
 // ---------------------------------------------------------------------------
-// Signup creates a real, owned organization
+// Signup makes the account only; the club form makes the one organization
 // ---------------------------------------------------------------------------
-test("organization admin registration creates an owned organization and owner Membership", async () => {
+test("organization admin registration creates no organization; the club form then creates exactly one", async () => {
+  // The app sends a new club owner from sign-up straight to the club form.
+  // Signup used to create a bare copy as well (typed "other", no team), so
+  // every new owner ended up with two clubs of the same name.
   const req = mockReq({
     body: {
-      name: "Green Principal",
-      email: "org-admin@openctest.dev",
+      name: "Lyari Captain",
+      email: "club-owner@openctest.dev",
       password: "password-123",
       accountType: "organization_admin",
-      organizationName: "Greenfield College",
-      organizationCategory: "College",
+      organizationName: "Lyari Lions",
+      organizationCategory: "Club",
     },
   });
   const res = mockRes();
   await registerUser(req, res);
 
   assert.strictEqual(res.statusCode, 201, JSON.stringify(res.body));
-  assert.ok(res.body.organization?._id, "register response includes the created organization");
-  assert.ok(res.body.organization.slug, "organization has a public slug");
+  assert.strictEqual(res.body.organization, undefined, "register response carries no organization");
 
-  const user = await User.findOne({ email: "org-admin@openctest.dev" });
-  const org = await TeamOrganization.findById(res.body.organization._id);
-  assert.ok(org.owner.equals(user._id));
+  const user = await User.findOne({ email: "club-owner@openctest.dev" });
+  assert.strictEqual(user.accountType, "organization_admin");
+  assert.strictEqual(user.organizationName, "Lyari Lions", "the name is kept on the account");
+  assert.strictEqual(await TeamOrganization.countDocuments({ owner: user._id }), 0);
+  assert.strictEqual(await Membership.countDocuments({ user: user._id }), 0);
 
-  const membership = await Membership.findOne({ organization: org._id, user: user._id });
+  // The club form: one organization, the chosen type, its first team.
+  user.emailVerified = true;
+  const createRes = mockRes();
+  await createOrganization(
+    mockReq({ user, principalType: "user", body: { name: "Lyari Lions", orgType: "local_club" } }),
+    createRes,
+  );
+  assert.strictEqual(createRes.statusCode, 201, JSON.stringify(createRes.body));
+  assert.strictEqual(createRes.body.defaultTeamCreated, true);
+
+  const orgs = await TeamOrganization.find({ owner: user._id });
+  assert.strictEqual(orgs.length, 1, "exactly one club");
+  assert.strictEqual(orgs[0].orgType, "local_club");
+  assert.strictEqual(orgs[0].slug, "lyari-lions", "no -2 slug from a hidden twin");
+  assert.strictEqual(await Team.countDocuments({ organizationRef: orgs[0]._id }), 1);
+
+  const membership = await Membership.findOne({ organization: orgs[0]._id, user: user._id });
   assert.ok(membership, "owner Membership row exists");
   assert.deepEqual(membership.roles, ["owner"]);
   assert.strictEqual(membership.status, "active");

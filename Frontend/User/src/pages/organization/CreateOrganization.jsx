@@ -60,9 +60,12 @@ export default function CreateOrganization() {
   const storedUser = getStoredUser();
   const requestedType = searchParams.get("orgType");
   const orgTypeFromUrl = ORG_TYPE_VALUES.includes(requestedType) ? requestedType : "";
+  // Sign-up sends the club name it collected, so it is not typed twice.
+  const nameFromUrl = (searchParams.get("name") || "").trim().slice(0, 150);
 
   const [form, setForm] = useState(() => ({
     ...emptyForm,
+    name: nameFromUrl,
     orgType: orgTypeFromUrl || emptyForm.orgType,
     type: legacyTypeForOrgType(orgTypeFromUrl || emptyForm.orgType),
     typeDetails: emptyTypeDetails(orgTypeFromUrl || emptyForm.orgType),
