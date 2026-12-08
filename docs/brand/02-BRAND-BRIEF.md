@@ -120,7 +120,7 @@ The green field: the most literal cricket colour.
 
 ## 12. Appendix: prompts for an AI image tool (concept sketches only)
 
-> Decision 2 Dec 2026: a designer will draw the logo from this brief, so these prompts are kept only for reference. They are left out of the designer version (`logo-brief.html` / PDF).
+> Decision 2 Dec 2026: a designer will draw the logo from this brief, so these prompts are kept only for reference. They were left out of the designer version (`logo-brief.html` / PDF), which was removed on 8 Dec 2026 after Abid kept his own logo; it is in git history.
 
 AI images are raster and often messy at the edges, so use them only to explore ideas. The chosen idea must be redrawn as clean SVG by a designer (or by Claude in code) before use.
 

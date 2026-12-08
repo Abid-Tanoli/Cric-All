@@ -49,7 +49,7 @@ CricAll/
 │   └── Shared/          # Cross-app components & services
 ├── api/                 # Vercel serverless entry
 ├── CONTRIBUTING.md      # This file
-├── DEPLOYMENT.md        # Vercel deployment guide
+├── docs/                # Product docs, runbooks, brand
 └── README.md            # Full project documentation
 ```
 
@@ -204,7 +204,7 @@ This controls both HTTP CORS and Socket.IO CORS.
 
 ## Deployment
 
-See `DEPLOYMENT.md` for Vercel deployment instructions.
+See `docs/vps-deploy-runbook.md` for the VPS deploy, backup and rollback steps.
 
 ## Code Style
 

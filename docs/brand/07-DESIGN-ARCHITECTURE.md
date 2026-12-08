@@ -1,0 +1,188 @@
+# CricAll design architecture: ek dhancha, ads aur SEO
+
+Tareekh: 8 Dec 2026 · Halat: **draft, aap ki manzoori ka intezar** · Branch `docs/design-architecture`
+Pehle: [03-PLAN.md](03-PLAN.md) (brand refresh, live 7 Dec) · Qawaid: `.claude/skills/cricall-design-system/SKILL.md` · Screen rules: [../product/03-UI-UX.md](../product/03-UI-UX.md)
+
+Brand refresh ne rang aur font badal diye, lekin har page ab bhi apne tareeqe se bana hai, is liye site bikhri hui lagti hai. Ye document batata hai: (1) live site par kya ghalat hai, (2) design ka dhancha kya hoga, (3) ads har device par kahan aayenge, (4) SEO ke liye kya chahiye, (5) kaam kis tarteeb se hoga.
+
+## 1. Jaanch: kya ghalat hai (8 Dec 2026)
+
+Live site cricall.online, phone (375px) aur desktop (1280px), light aur dark. Saath mein code ki ginti (`Frontend/User`, `Frontend/Admin`, `Frontend/Shared`, tests ke baghair).
+
+### 1.1 Live site par
+
+| # | Kya dekha | Kahan | Asar |
+|---|---|---|---|
+| 1 | Page ka header 6 tarah ka: seedha h1; Night Ink band + tircha (italic) mota title + icon; Night Ink band seedha; band + upar chhota label + peele tabs; team ke rang ka grey band; Night patti + initial tile | Matches; Teams, Players; Tournaments; Rankings; team page; club page | Har page naya app lagta hai |
+| 2 | Back do baar: upar "Back" bar aur band ke andar "← Back to Teams" | Team page | Uljhan, jagah zaya |
+| 3 | Ek hi filter card mein 4 shakal ke controls: gol pill select, poori chaurai ka chakor select, grey bhara input, sirf border wala input, alag "Reset" button | Players, Tournaments, Rankings | Bikhra hua, "chip cloud" jaisa |
+| 4 | Phone par filters 2-3 qataron mein phail jate hain. Rankings mein Place button ke saath City aur Country ke alag text box (ek kaam do baar) | Matches, Teams, Players, Rankings | Pehli screen filters se bhar jati hai, content neeche chala jata hai |
+| 5 | Filters kahin shadow wale card mein, kahin baghair card ke | Teams, Players vs Matches | Be-tarteeb |
+| 6 | Stat tiles har ek alag rang mein (neela, hara, neela, amber, siyah), shadow ke saath | Team page | Rang ka koi matlab nahi; qaida hai: rang = matlab |
+| 7 | Section headings kahin neeli + tirchi + icon ("Clubs"), kahin neeli ("CricAll Local Events"), kahin siyah ("Latest results") | Teams, Tournaments, Home | Heading pehchan mein nahi aati |
+| 8 | Team card par hare se neele gradient ka cover; tournament card poora Night Ink | Teams, Tournaments | Gradient qaide ke khilaf; cards aapas mein mel nahi khate |
+| 9 | Player of the Match peele "warning" rang mein | Match page | Warning ka rang inaam ke liye ghalat |
+| 10 | Innings switch neela bhara, Rankings ka Team/Player switch peela. Qaida: switch neutral (`bg-muted`) | Match, Rankings | Teen tarah ke switch |
+| 11 | Series tabs ki qatar kat'ti hai ("Te…") aur scrollbar dikhta hai. Qaida: zyada tabs More mein | Series page | Label kat jata hai |
+| 12 | Badge: chhota "completed" hara, "Completed" hara gol, grey gol chips | Tournaments, Series | Capital/small aur shakal alag |
+| 13 | Desktop par Home container ke andar, Teams aur team page poori screen (1274px) | Home vs Teams | Page badalte hi layout uchhalta hai |
+| 14 | Home par "Stories are taking longer than expected" aur khali grey skeleton dikhte rahe; hero mein "7 results" | Home | Pehli screen par error, bharosa kam |
+| 15 | Match page ke toolbar mein "CricAll" naam dobara aur alag theme button (theme More sheet mein bhi hai) | Match page | Ek cheez do jagah |
+
+### 1.2 Code mein (ginti)
+
+| Cheez | Ginti | Qaida |
+|---|---|---|
+| `shadow-*` classes | 505 (170 files) | Card par border; shadow sirf tairti cheez (menu, dialog) par |
+| `rounded-2xl` / `3xl` / `rounded-[..px]` | 417 | Controls `rounded-lg`, cards `rounded-xl`, chips `rounded-full` |
+| `font-black` | 1,980 | Sirf 400 / 600 / 700 |
+| `italic` | 85 | Tircha text nahi |
+| Night Ink band (`bg-night`) | 179 (74 files) | Sirf score band aur Home hero |
+| Purane rang ke naam `cric-*` / `ui-*` | 5,211 / 266 | Naya code tokens.css ke naam |
+| Kit se `Button` / `Card` import | 22 / 18 files | Har page kit se |
+| Apna `<button>` | 529 | Kit ka `Button` |
+| Opacity tints (`/10`, `/20` …) | 1,217 | Sirf qaide wale (`/5`, `/10`) |
+| Apna bada hero h1 (`text-4xl` ya bada) | 59 files | Ek `PageHeader` |
+
+**Nateeja:** masla rangon ka nahi, **dhanche ka** hai. Har page apna button, card aur header khud banata hai, is liye har page alag lagta hai. Hal: chand patterns banayein, har page unhi se bane, aur ek test site ko wapas bigadne na de.
+
+## 2. Paanch asool
+
+1. **Ek screen, ek kaam:** har screen par ek peela main button. Baaqi sab neutral.
+2. **Sab kit se:** page apna button, card, header ya badge nahi banata. Nayi zaroorat ho to pattern kit mein jata hai.
+3. **Rang ka matlab hai:** peela = main kaam, neela = link ya selected, hara = jeet ya saved, laal = khatra ya wicket, Live = laal + lafz "Live". Sajawat ke liye rang nahi.
+4. **Content pehle, ad baad:** ad kabhi score, main button ya form ke upar ya beech mein nahi.
+5. **Phone pehle:** pehle 360px par theek, phir 768, phir 1280.
+
+## 3. Dhancha (layers)
+
+```
+Tokens (Shared/styles/tokens.css)       rang, font, radius, shadow, spacing
+  Primitives (Shared/ui/shadcn)         Button, Card, Badge, Input, Select, Tabs, Sheet, Skeleton
+    Patterns (Shared/ui/patterns, naya) PageHeader, SectionHeader, EntityHeader, StatTile, MatchRow,
+                                        EntityCard, FilterBar, Segmented, Callout, EmptyState, AdSlot
+      Templates                         List, Detail, Match, Home, Form
+        Pages                           sirf templates aur patterns jodte hain
+```
+
+Qaida: `pages/` mein `shadow-*`, `rounded-2xl/3xl`, `font-black`, `italic`, gradient, nayi `bg-night` aur apna `<button>` nahi. Ek **ratchet test** (`designGuard.test.js`, `noEmoji.test.js` jaisa) har cheez ki ginti yaad rakhta hai: ginti sirf kam ho sakti hai, barhi to test fail. Har PR ke saath ginti neeche aati hai, aakhir mein 0.
+
+## 4. Scales (ek hi set)
+
+| Scale | Values | Kahan |
+|---|---|---|
+| Rang | tokens.css ke naam (skill ki table). `cric-*` / `ui-*` alias chalte rahenge, naye kaam mein nahi; codemod se dheere dheere badlenge | Sab |
+| Surface | Sirf 3: `background` (page), `card` (card), `muted` (halka bhara: track, hover). Night band sirf Home hero aur match score band | Sab |
+| Elevation | 0 = border (har card, tile, list) · 1 = `shadow-md` sirf menu, popover, sticky bottom bar, toast · 2 = `shadow-lg` sirf dialog aur sheet | Sab |
+| Radius | 8px `rounded-lg`: button, input, select, tab · 12px `rounded-xl`: card, tile, tasveer · `rounded-full`: badge, avatar, segmented track | Sab |
+| Type | Page title 28px (desktop 32) bold · section 20px semibold · card title 18px semibold · body 16 · chhota 14. Weights 400/600/700. Score: `text-score-*` | Display font 20px aur upar |
+| Spacing | 4px grid · sections ke beech 24 (phone) / 32 (desktop) · card padding 16 / 20 · list row kam az kam 56px | Sab |
+| Container | Har page ek `.page-container` (max 1200, `wide:` 1280). Band bhi container ke andar, poori screen nahi | Sab |
+| Icons | Lucide; row mein 20px, nav mein 24px. Page title se pehle icon nahi | Sab |
+
+## 5. Patterns (kit mein naye)
+
+| Pattern | Kaam | Kis ki jagah |
+|---|---|---|
+| `PageHeader` | h1, ek line subtitle, zaroorat ho to ek action. Desktop par breadcrumb | 59 apne hero |
+| `SectionHeader` | h2 + ginti + "See all" link | Neeli aur tirchi headings |
+| `EntityHeader` | Logo ya initials, naam, 2-3 chips, Share/Follow. Team ka rang upar 4px ki patti mein | Team, club, player, series ke hero |
+| `StatTile` | Label + number (`tabular-nums`), sab ek rang (card par siyah) | Rangeen tiles |
+| `MatchRow` | Do teams, score ya "Yet to bat", natija, tournament. Home, Matches, Team, Series sab par ek | 4-5 alag result lists |
+| `EntityCard` | Team, club, player, tournament card; `@container`; logo + naam + meta. Gradient cover nahi | Gradient aur Night cards |
+| `FilterBar` (maujood) + `FilterSheet` | Desktop: ek qatar. Phone: search + ek "Filters (2)" button jo Sheet kholta hai. Select `rounded-lg`, pill nahi | 2-3 qatar wale pill |
+| `Segmented` | All/Live/Upcoming/Results, innings, Team/Player: neutral track | Neela aur peela switch |
+| `Tabs` | Neeli underline; phone par 3 + More | Kat'ti tab qatar |
+| `Badge` | live, success, neutral, warning; pehla harf capital ("Completed") | Teen tarah ke badge |
+| `Callout` | Inaam (Player of the Match), info: card + icon, warning rang nahi | Peela POTM |
+| `EmptyState` / `ErrorState` | Ek line + ek button; error par "Try again" aur khamosh retry | "Taking longer" text |
+| `Skeleton` | Asal content jitna size (CLS na ho) | Khali grey dabbe |
+| `BackBar` | Ek hi back, hamesha ek jagah (`PageBackBar`) | Band ke andar dusra back |
+| `AdSlot` | Section 7 | Maujooda AdSlot |
+
+Ek dev-only page `/_kit` sab patterns 360/768/1280 par dikhaye, taake naya page banane se pehle dekh lein.
+
+## 6. Page templates aur flow
+
+| Template | Tarteeb | Pages |
+|---|---|---|
+| **A. List** | PageHeader → FilterBar → list ya grid → "Load more" → footer. Ad 6th item ke baad | Matches, Tournaments, Series, Teams, Players, Rankings, News |
+| **B. Detail** | BackBar → EntityHeader → StatTiles (max 4: phone 2x2, desktop ek qatar) → Tabs → content. Desktop 1280+ par daayen rail | Team, Club, Player, Series/Tournament |
+| **C. Match** | BackBar (Share aur PDF ek "…" menu mein) → score band (Night) → Tabs → content | Match |
+| **D. Home** | Hero (ek button) → Live now → Latest results → Find your team → Tournaments → footer. Jo section fail ya khali ho wo chhup jaye | Home |
+| **E. Form / owner** | BackBar → title → ek column (max 640px) → sticky Submit. Ads nahi | Club/team/player/match banana, settings, scoring |
+
+**Smooth flow (do safar):**
+- *Fan:* Home → live match → scorecard → team → player → wapas. Har detail page ke aakhir mein "Related" (team ke matches, player ki team), taake safar wahin khatam na ho.
+- *Owner:* Join → club → team → players → match → scoring → share. Har save ke baad "Ab kya karein" card (agla qadam, ek button). Back hamesha upar baayen; main button hamesha neeche ya form ke aakhir mein.
+
+## 7. Ads (AdSense) har device ke liye
+
+**Abhi:** ads live par band hain (`VITE_ADS_ENABLED=false`, 8 Dec ko check kiya). `placements.js` achha hai: forms, scoring, auth, settings, offline aur 404 par ad nahi; page par max 2; owner pages par 1. Masle: `AdSlot` upar 100px khali margin rakhta hai, sirf 120px ki jagah rakhta hai, ad na aaye to khud ko chhupa deta hai (page uchhalta hai, CLS), aur har device ke liye ek hi size.
+
+**Zones:**
+
+| Zone | Phone (<640) | Tablet (640-1023) | Desktop (≥1024) | Pages |
+|---|---|---|---|---|
+| Z1 list ke beech | 6th row ke baad, 300x250 | 728x90 | 728x90 | List pages (A) |
+| Z2 detail ke andar | Stat tiles ke baad, 300x250 | 728x90 | 728x90 | Team, club, player, series (B) |
+| Z3 match | Pehli innings ke scorecard ke baad, 300x250 | 728x90 | Rail mein (Z4) | Match (C) |
+| Z4 desktop rail | nahi | nahi | 1280+ par daayen 300x600, header ke neeche sticky | B aur C |
+| Z5 Home | Latest results ke baad, 300x250 | 728x90 | Daayen column mein 300x250 | Home |
+
+**Qaide:**
+- Jagah pehle se rakhi jaye (`min-height`: 300x250 ke liye 250px, 728x90 ke liye 90px, 300x600 ke liye 600px). Ad na aaye to halka "Advertisement" dabba rahe, gaayab na ho: CLS 0.
+- Ad aur kisi button ya link ke beech kam az kam 24px (galti se click AdSense policy ke khilaf hai). 100px wala margin hata kar 24-32px.
+- "Advertisement" label 14px, muted.
+- Score band, BottomNav aur sticky Submit bar ke saath ya upar kabhi nahi. Anchor aur vignette (Auto ads) band: phone par anchor ad BottomNav ko dhak deta hai.
+- Khali page (empty state, error, 404) par ad nahi (policy: content ke baghair ad nahi).
+- Page par max 2 in-content, desktop par rail alag (faisla aap ka, section 11).
+- AdSense script tab load ho jab pehla slot screen ke qareeb aaye (IntersectionObserver), taake pehli screen tez rahe.
+- Naya slot ID `VITE_ADSENSE_SLOT_RAIL` (maujooda HOME, MATCH, TEAM, LIST ke saath).
+
+## 8. SEO: ranking ke liye kya zaroori hai
+
+**Achha hai (8 Dec check):** robots.txt (AdSense crawler ko ijazat), do sitemaps (static 10 URL + API 27 URL: clubs, teams, tournaments, matches), ads.txt sahi, har route ka title, description aur canonical browser mein, JSON-LD `Organization`, private pages noindex (T5.2).
+
+**Kami:**
+1. **Server ka HTML har URL par ek jaisa:** title, description, og:title, og:image sab generic. WhatsApp aur Facebook JavaScript nahi chalate, is liye har team ya match link ka preview "CricAll | Live Cricket Scores & Local Tournaments" dikhata hai. Google render karta hai, lekin der se. Hal: public routes (`/match/:id`, `/teams/:id`, `/club/:slug`, `/series/:id`, `/players/:id`) ke meta tags API se HTML mein dal kar bhejna (nginx → API; DB badle baghair).
+2. Browser mein bhi `og:title` page ke saath nahi badalta.
+3. JSON-LD kam hai: match = `SportsEvent`, team = `SportsTeam`, club = `SportsOrganization`, detail pages = `BreadcrumbList`, Home = `WebSite` + search.
+4. Static sitemap mein `/players`, `/series`, `/highlights`, `/teams/leagues` nahi; API sitemap mein player pages nahi.
+5. Har page par ek h1 (PageHeader pakka karega), saaf H2, aur andar ke links (team → players → matches) EntityCard se.
+6. Har match aur tournament page par khud bani ek line, jaise "Sky Sports beat Young Star by 9 wickets at Tahirabad Ground, 1 Nov 2026". Har page ka apna text local search ("Baldia T20 points table") mein madad karta hai.
+7. Title ka pattern: `Young Star vs Sky Sports, All Baldia T20 – Scorecard | CricAll`.
+8. Core Web Vitals: CLS (skeleton aur ad ki jagah sahi size), LCP (pehli screen halki), Home par fail hone wala Stories section chhupana.
+9. Google Search Console aur Bing Webmaster Tools mein dono sitemaps submit karna (aap ka kaam).
+
+## 9. Kaam ka plan (har marhala ek PR)
+
+Har PR: tests, build, 360/768/1280 light + dark screenshots, `03-UI-UX.md` §9, ratchet ginti neeche. Push, merge aur deploy se pehle aap se poochha jayega.
+
+| Marhala | Kaam | Size |
+|---|---|---|
+| D0 buniyad | Ratchet test; elevation, radius, type tokens; patterns: PageHeader, SectionHeader, EntityHeader, StatTile, MatchRow, EntityCard, Segmented, Badge, Callout, EmptyState/ErrorState; FilterSheet; `/_kit` page; skill update | M |
+| D1 list pages | Template A: Matches, Tournaments, Series, Teams, Players, Rankings, News. Shadow, gradient, italic khatam; Rankings mein City/Country ki jagah sirf Place; Z1 ad ki jagah | L |
+| D2 detail pages | Template B: Team, Club, Player, Series. Ek back, tabs + More, neutral tiles, rail layout, Z2/Z4. `feat/club-page-squad-media` ka kaam yahan (aap ka faisla) | L |
+| D3 match + Home | Template C/D: toolbar saaf, POTM Callout, innings Segmented, Home ke fail sections chhupana, Z3/Z5 | M |
+| D4 Admin + forms | Admin pages, forms, dashboard: kit Button/Card, shadow ki jagah border, template E | L |
+| D5 SEO | Server meta (API + nginx), JSON-LD types, sitemap additions, har page ka og | M |
+| D6 ads on | Slot IDs, test mode, Lighthouse CLS check, phir `VITE_ADS_ENABLED=true` (AdSense approval ke baad, aap ka faisla) | S |
+
+D5 baaqi marhalon se alag files chhoota hai, is liye D1 ke saath chal sakta hai.
+
+## 10. Kaise pata chalega ke theek ho gaya
+
+- Ratchet: cards par shadow 0, `rounded-2xl/3xl` 0, `font-black` 0, `italic` 0, gradient 0, `pages/` mein apna `<button>` 0.
+- Lighthouse (phone): Accessibility 95+, SEO 100, Best practices 95+, CLS 0.1 se kam, ads ke saath.
+- axe: 0 serious.
+- Har page 360px par: sideways scroll nahi, main button pehli screen mein.
+- 5 users ka test ([06-USER-TEST-KIT.md](06-USER-TEST-KIT.md)): har kaam bina madad.
+
+## 11. Faisle jo aap ke hain
+
+1. Night Ink band sirf Home hero aur match score band par (mashwara), ya list pages par bhi?
+2. Desktop 1280+ par daayen rail ad (300x600): haan ya nahi?
+3. Page par ads: 2 (mashwara), ya desktop par rail mila kar 3?
+4. `feat/club-page-squad-media` (club page: squad, photos, videos, posts; kabhi merge nahi hua) D2 mein shamil karein?
+5. D5 ke liye API aur VPS nginx mein chhoti tabdeeli: manzoor?
