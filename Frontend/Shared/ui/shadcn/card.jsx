@@ -5,7 +5,7 @@ export function Card({ className, ...props }) {
   return (
     <div
       data-slot="card"
-      className={cn('flex flex-col gap-4 rounded-ui border border-ui-divider bg-ui-surface p-4 text-ui-text shadow-sm sm:p-5', className)}
+      className={cn('flex flex-col gap-4 rounded-xl border border-border bg-card p-4 text-card-foreground sm:p-5', className)}
       {...props}
     />
   )
@@ -20,7 +20,7 @@ export function CardTitle({ className, as: Tag = 'h3', ...props }) {
 }
 
 export function CardDescription({ className, ...props }) {
-  return <p data-slot="card-description" className={cn('text-ui-muted', className)} {...props} />
+  return <p data-slot="card-description" className={cn('text-muted-foreground', className)} {...props} />
 }
 
 export function CardContent({ className, ...props }) {

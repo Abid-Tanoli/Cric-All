@@ -9,10 +9,17 @@ Groups: **Added** (new), **Changed** (behaviour changed), **Fixed** (bug), **Sec
 
 ## [Unreleased]
 
+### Added
+- Design foundation D0: shared page patterns in `Frontend/Shared/ui/patterns` (PageHeader, SectionHeader, EntityHeader, EntityCard, StatTile, MatchRow, Segmented, ResponsiveFilters with a phone filter sheet, Callout, EmptyState, ErrorState); title sizes `text-title-page`, `text-title-section` and `text-title-card`; a dev-only `/_kit` preview page; and a design ratchet test that stops card shadows, big radii, `font-black`, italics, gradients, extra Night Ink bands, old colour names and hand-made page buttons from growing ([#143](https://github.com/Abid-Tanoli/Cric-All/pull/143)).
+
+### Changed
+- Kit `Card` has a border and no shadow, on the tokens.css colours; kit `Badge` has `live`, `neutral` and `warning` variants and 14px text ([#143](https://github.com/Abid-Tanoli/Cric-All/pull/143)).
+
 ### Maintenance
 - Removed 23 finished or outdated files: one-off reports and audits (Oct tournament, community feature, fixes A/B, task 0, round 5, phase 11, phase status), the old community task notes, the July system overview, the Render and Vercel deploy guides, the Vite template README in `Frontend/Admin`, and the logo designer handoff (brief, PDF and its print script), unused since Abid kept his own logo on 4 Dec. README and CONTRIBUTING now point to docs/vps-deploy-runbook.md. Everything stays in git history ([#142](https://github.com/Abid-Tanoli/Cric-All/pull/142))
 
 ### Documentation
+- Design plan decisions (`docs/brand/07-DESIGN-ARCHITECTURE.md` §11): Night Ink band only on the Home hero and the match score band, one sticky rail ad at 1280+, at most 3 ads on a phone and 2 plus the rail on desktop, the club page branch folded into D2, and server-side meta for public pages in D5. Based on a look at CricHeroes, CricClubs, Stumps, SportsOS and ESPNcricinfo ([#143](https://github.com/Abid-Tanoli/Cric-All/pull/143)).
 - Design architecture plan (`docs/brand/07-DESIGN-ARCHITECTURE.md`): what the 8 Dec review of the live site found (six page-header styles, mixed filters, shadows and colours without meaning), one layer model from tokens to page templates, ad zones for phone, tablet and desktop, the SEO gaps, and phases D0 to D6 ([#142](https://github.com/Abid-Tanoli/Cric-All/pull/142)).
 - The 8 Dec deploy (VPS `47dbbbe` → `225036a`, `user-frontend` only, live build `20261208.1010`) is recorded in the changelog, the plan and the handoff, together with the phone, tablet and desktop checks Claude ran on 7 Dec and what is left for Abid ([#141](https://github.com/Abid-Tanoli/Cric-All/pull/141))
 

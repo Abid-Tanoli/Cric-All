@@ -278,6 +278,29 @@
   line-height: 1;
 }
 
+/* Design architecture D0 (docs/brand/07-DESIGN-ARCHITECTURE.md §4): one title
+   scale, used by the patterns in Shared/ui/patterns. Pair with font-display.
+   text-title-page: the one h1 of a page (28px on a phone, 32px from ~1024px)
+   text-title-section: an h2 section heading (20px)
+   text-title-card: a card or row title (18px)
+   Weights: 400 body, 600 titles, 700 page title and scores; never 900.
+   Elevation: 0 = border (every card, tile, list); 1 = the medium shadow
+   only on floating things (menu, popover, sticky bottom bar, toast); 2 = the
+   large shadow only on dialogs and sheets. Radius: rounded-lg controls, rounded-xl cards,
+   rounded-full chips, badges and avatars. */
+@utility text-title-page {
+  font-size: clamp(1.75rem, 1.4rem + 0.9vw, 2rem);
+  line-height: 1.15;
+}
+@utility text-title-section {
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
+@utility text-title-card {
+  font-size: 1.125rem;
+  line-height: 1.35;
+}
+
 /* `phone-landscape:` is a phone turned sideways (short and wide), where the
    scoring screen puts the score and the pad side by side (step 4.6). */
 @custom-variant phone-landscape (@media (orientation: landscape) and (max-height: 31.25rem));

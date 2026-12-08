@@ -70,6 +70,27 @@ No raw Tailwind palette colours (`slate-*`, `gray-*`, `red-*`, `blue-*`, `purple
 ## Components
 Import from the kit: `import { Button, Card, CardHeader, CardTitle, CardContent, Input, Label, UrduHint, Badge, Tabs, Table, Dialog, Sheet, Select, NativeSelect } from "@shared/ui/shadcn"`. Check `Frontend/Shared/ui/shadcn/index.js` before building something new.
 
+### Page patterns (build pages from these)
+Plan and reasons: `docs/brand/07-DESIGN-ARCHITECTURE.md` (decisions in §11). Pages are built from `import { ... } from "@shared/ui/patterns"`, not from hand-made headers, tiles and rows. Preview them all at `/_kit` on the User dev server (dev only, not in builds) at 360, 768 and 1280, light and dark.
+
+| Pattern | Use for |
+|---|---|
+| `PageHeader` | The one h1 of a list page: title, one-line description, at most one action, desktop breadcrumbs. Light, no icon before the title |
+| `SectionHeader` | An h2 with an optional count ("8 teams") and a "See all" action. Night Ink, never blue or slanted |
+| `EntityHeader` | Top of a detail page (team, club, player, series): logo or initials, name as h1 (`titleAs` only if the page already has an h1), chips, actions. A team colour is a 4px stripe, never a band |
+| `EntityCard` | A team, club, player or tournament in a grid; `as={Link}` makes the whole card a link. No gradient cover |
+| `StatGrid` + `StatTile` | Up to four numbers (2 columns on a phone, 4 from 1024px). Every tile the same colour |
+| `MatchRow` | Any match in any list: two sides, score or "Yet to bat", Live badge with the word, result line in Night Ink |
+| `Segmented` | All / Live / Upcoming / Results, innings, Team / Player: neutral track, never yellow or blue |
+| `ResponsiveFilters` | Wraps FilterSelect & co.: one row from 640px; on a phone the search plus one "Filters (n)" button opening a bottom sheet |
+| `Callout` | A highlighted note. `tone="neutral"` for awards (Player of the Match); `warning` only for a real warning |
+| `EmptyState` / `ErrorState` | Nothing yet / failed to load: one line and one way forward ("Try again") |
+| `EntityAvatar` | Logo, or initials when there is none |
+
+Night Ink band (`bg-night`): only the Home hero and the match score band (decision 1). Type scale: `text-title-page` (h1, 28-32px), `text-title-section` (h2, 20px), `text-title-card` (18px), all with `font-display`; weights 400, 600 and 700 only.
+
+**Design ratchet:** `Frontend/User/src/test/designGuard.test.js` counts card shadows, `rounded-2xl`/`3xl`/`rounded-[..]`, `font-black`, `italic`, gradients, `bg-night`, old `cric-*`/`ui-*` colour names and hand-made `<button>` in pages, across both apps and Shared. A count may only go down: if yours went up, use the kit or a pattern; if it went down, run `node scripts/designCounts.mjs --write` in `Frontend/User` and commit the lower baseline (the test also fails while the baseline is higher than the code).
+
 ### Adding a shadcn/ui component
 `Frontend/User/components.json` (style `radix-vega`, JavaScript) puts files in `Frontend/Shared/ui/shadcn`. The shadcn MCP server (`.mcp.json`) can search the registry.
 1. `cd Frontend/User`, `npx shadcn@latest add <name> --dry-run`, then without `--dry-run`.
@@ -79,7 +100,7 @@ Import from the kit: `import { Button, Card, CardHeader, CardTitle, CardContent,
 5. Export it from `index.js`.
 
 ## Before a UI task is done
-1. `npm test` in each app you touched (both if Shared changed). `designTokens.test.js` and `readableUiTheme.test.js` fail if a colour loses contrast or yellow is used as text.
+1. `npm test` in each app you touched (both if Shared changed). `designTokens.test.js` and `readableUiTheme.test.js` fail if a colour loses contrast or yellow is used as text; `designGuard.test.js` fails if retired patterns grow.
 2. `npm run build` passes.
 3. Look at it: dev server from a worktree (`npm run brand`, then `npx vite --port <free port>`), screenshots at 360, 768 and 1280, light and dark.
 4. `docs/product/03-UI-UX.md` section 9 checklist.
