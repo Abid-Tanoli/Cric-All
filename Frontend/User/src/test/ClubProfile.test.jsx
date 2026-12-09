@@ -131,7 +131,7 @@ describe("ClubProfile", () => {
     await waitFor(() => expect(screen.getByText("Gulberg Stars")).toBeInTheDocument());
     expect(api.get).toHaveBeenCalledWith("/organizations/public/gulberg-stars");
     expect(screen.getByText("A neighbourhood cricket club in Lahore.")).toBeInTheDocument();
-    expect(screen.getByText("✓ Verified")).toBeInTheDocument();
+    expect(screen.getByText("Verified")).toBeInTheDocument();
     expect(screen.getByText(/Local club/)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Instagram" })).toHaveAttribute(
       "href",

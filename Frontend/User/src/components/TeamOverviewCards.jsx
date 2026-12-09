@@ -1,6 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import SafeImage from '../../../Shared/components/SafeImage.jsx';
+import { Badge } from '@shared/ui/shadcn';
+import { EntityAvatar } from '@shared/ui/patterns';
 
 // PR 7 built these two cards for the team page; PR 8's club page needs the same
 // fixture and performer rendering, so they live here and both pages import them.
@@ -29,11 +31,16 @@ export function formatDecimal(value) {
   return Number.isFinite(Number(value)) ? Number(value).toFixed(2) : '0.00';
 }
 
+// A live match can hold an innings record for the side that has not batted
+// yet (0/0, no balls): that is not a score, it is "Yet to bat".
+const hasStarted = (entry) =>
+  Number(entry.runs) > 0 || Number(entry.wickets) > 0 || Number(entry.balls) > 0 || Number(entry.overs) > 0;
+
 /** "154/6 (20)" for one team's innings in a match, or "" when it did not bat. */
 function scoreLineFor(match, teamId) {
   if (!teamId) return '';
   const innings = (match.innings || []).filter(
-    (entry) => String(idOf(entry.team)) === String(teamId),
+    (entry) => String(idOf(entry.team)) === String(teamId) && hasStarted(entry),
   );
   if (innings.length === 0) return '';
   return innings
@@ -81,45 +88,36 @@ export function TeamMatchRow({ match, teamId, live = false, result = false, club
   return (
     <Link
       to={`/match/${idOf(match)}`}
-      className="block rounded-xl border border-cric-border bg-cric-bg px-4 py-3 transition-all hover:border-cric-accent"
+      className="block px-4 py-3 outline-none transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
     >
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-sm font-bold capitalize text-cric-muted">
+          <p className="text-sm text-muted-foreground">
             {live ? 'In progress' : formatMatchWhen(match.startAt)}
           </p>
-          <p className="mt-1 truncate font-bold text-cric-text">{title}</p>
-          {meta ? <p className="truncate text-sm text-cric-muted">{meta}</p> : null}
+          <p className="mt-1 truncate font-semibold text-foreground">{title}</p>
+          {meta ? <p className="truncate text-sm text-muted-foreground">{meta}</p> : null}
           {club && clubScores.length ? (
-            <p className="mt-1 text-sm font-bold text-cric-text">{clubScores.join(' • ')}</p>
+            <p className="mt-1 text-sm font-semibold tabular-nums text-foreground">{clubScores.join(' • ')}</p>
           ) : null}
           {!club && (ourScore || theirScore) && (
-            <p className="mt-1 text-sm font-bold text-cric-text">
-              {ourScore || '—'} <span className="font-semibold text-cric-muted">vs</span> {theirScore || '—'}
+            <p className="mt-1 text-sm font-semibold tabular-nums text-foreground">
+              {ourScore || (live ? 'Yet to bat' : '—')} <span className="font-normal text-muted-foreground">vs</span>{' '}
+              {theirScore || (live ? 'Yet to bat' : '—')}
             </p>
           )}
-          {resultText ? <p className="mt-1 text-sm text-cric-muted">{resultText}</p> : null}
+          {resultText ? <p className="mt-1 text-sm text-muted-foreground">{resultText}</p> : null}
         </div>
         {live ? (
-          <span className="shrink-0 rounded-full bg-destructive px-2 py-1 text-sm font-black capitalize text-destructive-foreground">
-            Live
-          </span>
+          <Badge variant="live" className="shrink-0">Live</Badge>
         ) : club ? (
-          <span
-            className={`shrink-0 rounded-full px-3 py-1 text-sm font-bold ${
-              result ? 'bg-muted text-muted-foreground' : 'bg-link/10 text-link'
-            }`}
-          >
+          <Badge variant={result ? 'neutral' : 'outline'} className="shrink-0">
             {result ? 'Result' : 'Upcoming'}
-          </span>
+          </Badge>
         ) : result ? (
-          <span
-            className={`shrink-0 rounded-full px-3 py-1 text-sm font-bold ${
-              won ? 'bg-success/5 text-success' : lost ? 'bg-destructive/10 text-destructive' : 'bg-muted text-muted-foreground'
-            }`}
-          >
+          <Badge variant={won ? 'success' : lost ? 'destructive' : 'neutral'} className="shrink-0">
             {won ? 'Won' : lost ? 'Lost' : 'No result'}
-          </span>
+          </Badge>
         ) : null}
       </div>
     </Link>
@@ -130,28 +128,22 @@ export function TeamMatchRow({ match, teamId, live = false, result = false, club
 export function PerformerCard({ label, performer, detail }) {
   if (!performer || !performer._id) {
     return (
-      <div className="rounded-xl border border-dashed border-cric-border bg-cric-bg px-4 py-5 text-center">
-        <p className="text-sm font-black capitalize text-cric-muted">{label}</p>
-        <p className="mt-2 text-sm font-semibold text-cric-muted">No data yet</p>
+      <div className="rounded-xl border border-dashed border-border px-4 py-5 text-center">
+        <p className="text-sm font-semibold text-muted-foreground">{label}</p>
+        <p className="mt-2 text-sm text-muted-foreground">No data yet</p>
       </div>
     );
   }
   return (
     <Link
       to={`/players/${performer._id}`}
-      className="flex items-center gap-3 rounded-xl border border-cric-border bg-cric-bg px-4 py-3 transition-all hover:border-cric-accent"
+      className="flex items-center gap-3 rounded-xl border border-border px-4 py-3 outline-none transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring"
     >
-      <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-cric-accent font-black text-cric-on-accent">
-        {performer.imageUrl ? (
-          <SafeImage src={performer.imageUrl} alt="" className="h-full w-full object-cover" />
-        ) : (
-          (performer.name || '?').charAt(0).toUpperCase()
-        )}
-      </div>
+      <EntityAvatar src={performer.imageUrl} name={performer.name || 'Player'} size="md" />
       <div className="min-w-0">
-        <p className="text-sm font-black capitalize text-cric-muted">{label}</p>
-        <p className="truncate font-bold text-cric-text">{performer.name || 'Player'}</p>
-        <p className="text-sm text-cric-muted">{detail(performer)}</p>
+        <p className="text-sm text-muted-foreground">{label}</p>
+        <p className="truncate font-semibold text-foreground">{performer.name || 'Player'}</p>
+        <p className="text-sm text-muted-foreground">{detail(performer)}</p>
       </div>
     </Link>
   );

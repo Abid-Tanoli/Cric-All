@@ -1,6 +1,9 @@
 import { useState } from "react";
+import { Button } from "@shared/ui/shadcn";
+import { Icon } from "@shared/ui/icons";
 
-const ShareButton = ({ url, title, text, onShare }) => {
+/** Share the page (the phone's share sheet), or copy its link where there is none. */
+const ShareButton = ({ url, title, text, onShare, className }) => {
   const [copied, setCopied] = useState(false);
 
   const handleShare = async () => {
@@ -14,7 +17,9 @@ const ShareButton = ({ url, title, text, onShare }) => {
     if (navigator.share) {
       try {
         await navigator.share({ title: title || document.title, text: text || "", url: shareUrl });
-      } catch {}
+      } catch {
+        // The visitor closed the share sheet.
+      }
       return;
     }
 
@@ -22,21 +27,16 @@ const ShareButton = ({ url, title, text, onShare }) => {
       await navigator.clipboard.writeText(shareUrl);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
-    } catch {}
+    } catch {
+      // No clipboard access: nothing to do.
+    }
   };
 
   return (
-    <button
-      onClick={handleShare}
-      className={`text-sm font-bold px-2 py-1 rounded-lg border transition ${
-        copied
-          ? "bg-success text-success-foreground border-success"
-          : "text-cric-muted hover:text-cric-accent border-cric-border hover:border-cric-accent/50"
-      }`}
-      title="Share"
-    >
+    <Button variant="outline" onClick={handleShare} className={className}>
+      <Icon name={copied ? "check" : "share"} />
       {copied ? "Copied!" : "Share"}
-    </button>
+    </Button>
   );
 };
 

@@ -23,9 +23,9 @@ const Breakdown = ({ row }) => {
   return (
     <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
       {items.map(([label, value]) => (
-        <div key={label} className="rounded-lg bg-cric-bg px-3 py-2">
-          <div className="text-sm capitalize text-cric-muted font-bold">{label}</div>
-          <div className={`text-sm font-black ${(value || 0) < 0 ? "text-destructive" : "text-cric-text"}`}>
+        <div key={label} className="rounded-lg bg-background px-3 py-2">
+          <div className="text-sm capitalize text-muted-foreground font-bold">{label}</div>
+          <div className={`text-sm font-bold ${(value || 0) < 0 ? "text-destructive" : "text-foreground"}`}>
             {value == null ? "—" : Number(value).toFixed(2)}
           </div>
         </div>
@@ -47,24 +47,24 @@ const PodiumPlayer = ({ player, position }) => {
 
   return (
     <div
-      className={`flex min-w-0 flex-col items-center rounded-xl border border-cric-border bg-cric-card px-3 py-4 text-center ${
+      className={`flex min-w-0 flex-col items-center rounded-xl border border-border bg-card px-3 py-4 text-center ${
         first ? "order-1 md:order-2 md:scale-105" : position === 2 ? "order-2 md:order-1 md:mt-6" : "order-3 md:mt-6"
       }`}
       data-testid={`podium-place-${position}`}
     >
-      <span className="rounded-full bg-primary px-3 py-1 text-sm font-black capitalize text-primary-foreground">
+      <span className="rounded-full bg-primary px-3 py-1 text-sm font-bold capitalize text-primary-foreground">
         {position === 1 ? "1st place" : position === 2 ? "2nd place" : "3rd place"}
       </span>
       {player.imageUrl ? (
         <img
           src={player.imageUrl}
           alt={player.name || "Player"}
-          className={`${size} mt-3 rounded-full border-4 ${first ? "border-warning" : "border-cric-border"} object-cover`}
+          className={`${size} mt-3 rounded-full border-4 ${first ? "border-warning" : "border-border"} object-cover`}
         />
       ) : (
         <div
           aria-label={`${player.name || "Player"} avatar`}
-          className={`${size} mt-3 flex items-center justify-center rounded-full border-4 ${first ? "border-warning bg-warning/15 text-warning" : "border-cric-border bg-cric-bg text-cric-muted"} font-black`}
+          className={`${size} mt-3 flex items-center justify-center rounded-full border-4 ${first ? "border-warning bg-warning/15 text-warning" : "border-border bg-background text-muted-foreground"} font-bold`}
           data-testid={`podium-avatar-${player.playerId || position}`}
         >
           {initials}
@@ -72,13 +72,13 @@ const PodiumPlayer = ({ player, position }) => {
       )}
       <div className="mt-3 min-w-0">
         {player.playerId ? (
-          <Link to={`/players/${player.playerId}`} className="break-words font-black text-cric-text hover:text-cric-accent">
+          <Link to={`/players/${player.playerId}`} className="break-words font-bold text-foreground hover:text-link">
             {player.name || "Player"}
           </Link>
         ) : (
-          <span className="break-words font-black text-cric-text">{player.name || "Player"}</span>
+          <span className="break-words font-bold text-foreground">{player.name || "Player"}</span>
         )}
-        <div className="mt-1 break-words text-sm text-cric-muted">{player.team || ""}</div>
+        <div className="mt-1 break-words text-sm text-muted-foreground">{player.team || ""}</div>
       </div>
     </div>
   );
@@ -112,12 +112,12 @@ export default function PlayerOfTournament({ data, officialAwards, stats = {} })
   return (
     <>
       <TournamentAwardsShowcase stats={stats} showDerived />
-      <div className="bg-cric-card rounded-2xl shadow-sm overflow-hidden border border-cric-border">
-      <div className="p-6 border-b border-cric-border bg-primary text-primary-foreground">
-        <h3 className="text-xl font-black capitalize tracking-tight flex items-center gap-2">
+      <div className="bg-card rounded-xl overflow-hidden border border-border">
+      <div className="p-6 border-b border-border bg-muted text-foreground">
+        <h3 className="text-xl font-bold capitalize flex items-center gap-2">
           <span className="text-2xl"><Icon name="star" /></span> Player of the Tournament
         </h3>
-        <p className="text-sm text-primary-foreground/80 mt-1">
+        <p className="text-sm text-muted-foreground mt-1">
           Impact ranking, not just runs or wickets · {isCompleted ? "Final ranking" : "provisional until the Final is completed"}
         </p>
         <p className="text-sm text-primary-foreground mt-2 max-w-3xl">
@@ -127,8 +127,8 @@ export default function PlayerOfTournament({ data, officialAwards, stats = {} })
       </div>
 
       {podiumPlayers.length > 0 && (
-        <section className="border-b border-cric-border px-4 py-5 sm:px-6" data-testid="tournament-podium">
-          <h4 className="mb-4 text-center text-sm font-black capitalize text-cric-muted">
+        <section className="border-b border-border px-4 py-5 sm:px-6" data-testid="tournament-podium">
+          <h4 className="mb-4 text-center text-sm font-bold capitalize text-muted-foreground">
             {isOfficialPodium ? "Official Top 3" : "Top 3 by impact points"}
           </h4>
           <div className="mx-auto grid max-w-4xl grid-cols-1 items-end gap-3 md:grid-cols-3">
@@ -141,48 +141,48 @@ export default function PlayerOfTournament({ data, officialAwards, stats = {} })
             ))}
           </div>
           {officialNote && isOfficialPodium ? (
-            <p className="mx-auto mt-3 max-w-3xl text-center text-sm text-cric-muted">{officialNote}</p>
+            <p className="mx-auto mt-3 max-w-3xl text-center text-sm text-muted-foreground">{officialNote}</p>
           ) : null}
         </section>
       )}
 
       {!leader && (
-        <div className="px-4 py-8 text-center text-cric-muted">
+        <div className="px-4 py-8 text-center text-muted-foreground">
           The Player of the Tournament ranking appears once matches are completed.
         </div>
       )}
 
       {leader && (
-        <div className="p-6 border-b border-cric-border bg-cric-bg/60">
+        <div className="p-6 border-b border-border bg-background/60">
           <div className="flex flex-col sm:flex-row sm:items-center gap-4">
             {leader.imageUrl ? (
               <img
                 src={leader.imageUrl}
                 alt={leader.name}
-                className="w-20 h-20 rounded-2xl object-cover border-2 border-warning shrink-0"
+                className="w-20 h-20 rounded-xl object-cover border-2 border-warning shrink-0"
               />
             ) : (
-              <div className="w-20 h-20 rounded-2xl bg-warning/15 border-2 border-warning flex items-center justify-center text-2xl font-black text-warning shrink-0">
+              <div className="w-20 h-20 rounded-xl bg-warning/15 border-2 border-warning flex items-center justify-center text-2xl font-bold text-warning shrink-0">
                 {(leader.name || "?").charAt(0)}
               </div>
             )}
             <div className="min-w-0 flex-1">
-              <div className="text-sm font-black text-warning">Leader</div>
+              <div className="text-sm font-bold text-warning">Leader</div>
               {leader.playerId ? (
-                <Link to={`/players/${leader.playerId}`} className="text-xl font-black text-cric-text hover:text-cric-accent">
+                <Link to={`/players/${leader.playerId}`} className="text-xl font-bold text-foreground hover:text-link">
                   {leader.name}
                 </Link>
               ) : (
-                <span className="text-xl font-black text-cric-text">{leader.name}</span>
+                <span className="text-xl font-bold text-foreground">{leader.name}</span>
               )}
-              <div className="text-sm text-cric-muted">
+              <div className="text-sm text-muted-foreground">
                 {leader.team}
                 {leader.matches ? ` · ${leader.matches} matches` : ""}
               </div>
             </div>
             <div className="text-left sm:text-right">
-              <div className="text-sm font-black text-cric-muted">Impact</div>
-              <div className="text-3xl font-black text-warning">{leader.impact}</div>
+              <div className="text-sm font-bold text-muted-foreground">Impact</div>
+              <div className="text-3xl font-bold text-warning">{leader.impact}</div>
             </div>
           </div>
           <div className="mt-4">
@@ -194,7 +194,7 @@ export default function PlayerOfTournament({ data, officialAwards, stats = {} })
       {rows.length > 0 && (
         <div className="overflow-x-auto">
           <table className="w-full text-sm text-left">
-            <thead className="bg-cric-bg text-cric-muted capitalize text-sm font-bold">
+            <thead className="bg-background text-muted-foreground capitalize text-sm font-bold">
               <tr>
                 <th className="px-3 py-3">#</th>
                 <th className="px-4 py-3">Player</th>
@@ -211,35 +211,35 @@ export default function PlayerOfTournament({ data, officialAwards, stats = {} })
                 return (
                   <React.Fragment key={key}>
                     <tr
-                      className={`hover:bg-cric-bg transition-colors cursor-pointer ${open ? "bg-cric-bg" : ""}`}
+                      className={`hover:bg-background transition-colors cursor-pointer ${open ? "bg-background" : ""}`}
                       onClick={() => setOpenId(open ? null : key)}
                       aria-expanded={open}
                     >
-                      <td className="px-3 py-3 font-bold text-cric-muted">{row.rank}</td>
+                      <td className="px-3 py-3 font-bold text-muted-foreground">{row.rank}</td>
                       <td className="px-4 py-3">
                         {row.playerId ? (
                           <Link
                             to={`/players/${row.playerId}`}
-                            className="font-bold text-cric-text hover:text-cric-accent"
+                            className="font-bold text-foreground hover:text-link"
                             onClick={(event) => event.stopPropagation()}
                           >
                             {row.name}
                           </Link>
                         ) : (
-                          <span className="font-bold text-cric-text">{row.name}</span>
+                          <span className="font-bold text-foreground">{row.name}</span>
                         )}
-                        <div className="text-sm text-cric-muted">{row.team}</div>
+                        <div className="text-sm text-muted-foreground">{row.team}</div>
                       </td>
                       <td className="px-3 py-3 text-center" title="Matches played">{row.matches || 0}</td>
                       <td className="px-3 py-3 text-center">{row.runs || 0}</td>
                       <td className="px-3 py-3 text-center">{row.wickets || 0}</td>
-                      <td className="px-3 py-3 text-center font-black text-warning">{row.impact}</td>
+                      <td className="px-3 py-3 text-center font-bold text-warning">{row.impact}</td>
                     </tr>
                     {open && (
-                      <tr className="bg-cric-bg/70">
+                      <tr className="bg-background/70">
                         <td colSpan={6} className="px-4 py-3">
                           <Breakdown row={row} />
-                          <div className="mt-2 text-sm text-cric-muted">
+                          <div className="mt-2 text-sm text-muted-foreground">
                             {row.innings ? `${row.innings} innings · ${row.runs} runs` : "No innings"}
                             {row.ballsBowled ? ` · ${row.oversText} overs · ${row.wickets} wickets` : ""}
                             {row.manOfMatchAwards ? ` · ${row.manOfMatchAwards}x Player of the Match` : ""}
@@ -256,16 +256,16 @@ export default function PlayerOfTournament({ data, officialAwards, stats = {} })
       )}
 
       {explanation.length > 0 && (
-        <details className="border-t border-cric-border px-4 py-3">
-          <summary className="cursor-pointer text-sm font-black capitalize text-cric-muted">
+        <details className="border-t border-border px-4 py-3">
+          <summary className="cursor-pointer text-sm font-bold capitalize text-muted-foreground">
             How points are calculated
           </summary>
-          <ul className="mt-3 space-y-1 text-sm text-cric-muted list-disc pl-5">
+          <ul className="mt-3 space-y-1 text-sm text-muted-foreground list-disc pl-5">
             {explanation.map((line) => (
               <li key={line}>{line}</li>
             ))}
           </ul>
-          <p className="mt-3 text-sm text-cric-muted/80">
+          <p className="mt-3 text-sm text-muted-foreground/80">
             Tap any row in the top 10 to see its breakdown. Fielding is only counted where the scorecard records it.
           </p>
         </details>

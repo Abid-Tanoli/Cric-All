@@ -1,8 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { heroColour } from "../utils/heroColour";
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link, useSearchParams } from 'react-router-dom';
 import { api } from '../services/api';
-import SafeImage from '../../../Shared/components/SafeImage.jsx';
 import ShareMenu from '../community/ShareMenu';
 import { useCommunityConfig } from '../community/CommunityConfigContext';
 import PostsTab from '../community/PostsTab';
@@ -19,22 +17,95 @@ import {
   TeamMatchRow,
   formatDecimal,
 } from '../components/TeamOverviewCards';
-import { Badge, Button, Card, Tabs, TabsContent, TabsList, TabsTrigger, cn } from '@shared/ui/shadcn';
-import { Icon, hasIcon } from "@shared/ui/icons";
-
-// Small capitalize heading at the top of each card.
-const SECTION_TITLE = 'text-sm font-bold capitalize text-ui-muted';
-// Chips on the coloured team header.
-const HERO_CHIP = 'border-white/20 bg-white/10 text-white';
+import { Button } from '@shared/ui/shadcn';
+import {
+  DetailLayout,
+  DetailTabs,
+  EmptyState,
+  EntityAvatar,
+  EntityCard,
+  EntityHeader,
+  ErrorState,
+  SectionHeader,
+  StatGrid,
+  StatTile,
+} from '@shared/ui/patterns';
+import { Icon, hasIcon } from '@shared/ui/icons';
 
 const idOf = (v) => v?._id || v?.id || v;
 
+// Tabs a link can open directly (`/teams/:id?tab=squad`, used by the club page).
+const TAB_KEYS = ['about', 'squad', 'stats', 'matches', 'branches', 'posts'];
+
+/** A titled block of a detail page: a section heading, then a bordered box. */
+function Panel({ id, title, count, action, children, flush = false }) {
+  return (
+    <section aria-labelledby={id} className="space-y-3">
+      <SectionHeader id={id} title={title} count={count} action={action} as="h2" />
+      <div className={flush ? 'overflow-hidden rounded-xl border border-border bg-card' : 'rounded-xl border border-border bg-card p-4'}>
+        {children}
+      </div>
+    </section>
+  );
+}
+
+/** Fixtures in one bordered list, a divider between rows. */
+function MatchList({ matches, teamId, empty, live = false, result = false }) {
+  if (!matches.length) return <p className="px-4 py-4 text-muted-foreground">{empty}</p>;
+  return (
+    <ul className="divide-y divide-border">
+      {matches.map((match) => (
+        <li key={match._id}>
+          <TeamMatchRow match={match} teamId={teamId} live={live} result={result} />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** W / L / D as letters on a small chip: the letter carries the meaning, the colour only helps. */
+function FormGuide({ form }) {
+  if (!form) return null;
+  const tone = { W: 'bg-success text-success-foreground', L: 'bg-destructive text-destructive-foreground' };
+  return (
+    <div className="flex flex-wrap items-center gap-3 rounded-xl border border-border bg-card px-4 py-3">
+      <span className="text-sm font-semibold text-muted-foreground">Form guide</span>
+      <ol className="flex gap-1.5" aria-label="Recent results, newest last">
+        {form.split('').map((ch, i) => (
+          <li
+            key={i}
+            className={`flex size-8 items-center justify-center rounded-full text-sm font-bold ${tone[ch] || 'bg-muted text-muted-foreground'}`}
+          >
+            {ch}
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
+/** A label above a value, for the About details. */
+function Detail({ label, children }) {
+  if (children == null || children === '' || children === false) return null;
+  return (
+    <div className="min-w-0">
+      <dt className="text-sm text-muted-foreground">{label}</dt>
+      <dd className="break-words font-semibold text-foreground">{children}</dd>
+    </div>
+  );
+}
+
 export default function TeamProfile() {
   const { id } = useParams();
+  const [searchParams] = useSearchParams();
   const [profile, setProfile] = useState(null);
   const [orgChain, setOrgChain] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [activeTab, setActiveTab] = useState('about');
+  const [loadError, setLoadError] = useState(false);
+  const [activeTab, setActiveTab] = useState(() => {
+    const requested = searchParams.get('tab');
+    return TAB_KEYS.includes(requested) ? requested : 'about';
+  });
   // The squad actions are shown only when the organization's own access
   // endpoint says this account may manage players. The server re-checks every
   // write, so this is a display decision, not the authorization.
@@ -49,6 +120,7 @@ export default function TeamProfile() {
 
   useEffect(() => {
     fetchTeam();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
 
   // Optional share polish: the tab title and description use the team name once
@@ -69,6 +141,7 @@ export default function TeamProfile() {
 
   const fetchTeam = async () => {
     try {
+      setLoadError(false);
       const res = await api.get(`/teams/${id}`);
       const data = res.data.data || res.data;
       setProfile(data);
@@ -96,36 +169,43 @@ export default function TeamProfile() {
       }
     } catch (e) {
       console.error(e);
+      if (e?.response?.status !== 404) setLoadError(true);
     }
     setLoading(false);
   };
 
-  
-
   const tabs = [
-    { key: 'about', label: 'About' },
-    { key: 'squad', label: 'Squad' },
-    { key: 'stats', label: 'Stats' },
-    { key: 'matches', label: 'Matches' },
-    { key: 'branches', label: 'Branches' },
-    ...(communityEnabled ? [{ key: 'posts', label: 'Posts' }] : []),
+    { value: 'about', label: 'About' },
+    { value: 'squad', label: 'Squad' },
+    { value: 'matches', label: 'Matches' },
+    { value: 'stats', label: 'Stats' },
+    { value: 'branches', label: 'Branches' },
+    ...(communityEnabled ? [{ value: 'posts', label: 'Posts' }] : []),
   ];
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-cric-bg flex items-center justify-center">
-        <div className="text-center">
-          <div className="w-12 h-12 border-4 border-cric-accent border-t-transparent rounded-full animate-spin mx-auto mb-4" />
-          <p className="text-cric-muted font-black text-sm">Loading Team...</p>
-        </div>
+      <div className="page-container py-16 text-center text-muted-foreground" role="status">
+        Loading team...
       </div>
     );
   }
 
   if (!profile) {
     return (
-      <div className="min-h-screen bg-cric-bg flex items-center justify-center">
-        <p className="text-destructive font-bold text-xl">Team not found</p>
+      <div className="page-container py-10">
+        {loadError ? (
+          <ErrorState
+            title="This team did not load"
+            description="Check your connection and try again."
+            onRetry={() => {
+              setLoading(true);
+              fetchTeam();
+            }}
+          />
+        ) : (
+          <EmptyState icon="users" title="Team not found" description="The link may be old, or the team was removed." />
+        )}
       </div>
     );
   }
@@ -155,670 +235,402 @@ export default function TeamProfile() {
       setRemovingId(null);
     }
   };
-  const getRoleColor = (role) => {
-    const colors = {
-      Batsman: 'bg-primary/15 text-link border-warning/40',
-      Bowler: 'bg-success/5 text-success border-success/40',
-      'All-Rounder': 'bg-link/10 text-link border-link/30',
-      'Wicket-Keeper': 'bg-link/10 text-link border-link/30',
-    };
-    return colors[role] || 'bg-muted text-foreground border-border';
-  };
 
-  const renderFormGuide = (form) => {
-    if (!form) return null;
-    return (
-      <div className="flex gap-1">
-        {form.split('').map((ch, i) => (
-          <span
-            key={i}
-            className={`w-8 h-8 rounded-full text-sm font-bold flex items-center justify-center ${
-              ch === 'W' ? 'bg-success text-success-foreground' :
-              ch === 'L' ? 'bg-destructive text-destructive-foreground' :
-              ch === 'D' ? 'bg-link text-link-foreground' :
-              'bg-border text-white'
-            }`}
-          >
-            {ch}
-          </span>
-        ))}
-      </div>
-    );
-  };
+  const place =
+    team.privacy?.location !== 'hidden'
+      ? [
+          locationLine(team.locationLabels, [team.address?.city, team.address?.country].filter(Boolean).join(', ')),
+          team.homeGround,
+        ]
+      : [];
+  const description = [...place, team.establishedYear ? `Est. ${team.establishedYear}` : '']
+    .filter(Boolean)
+    .join(' · ');
 
-  
-
-  const primaryColor = team.primaryColor || '#14213d';
-  // White text sits on the hero, so a light team colour is darkened toward Night Ink.
-  const heroBg = heroColour(primaryColor);
-
-  return (
-    <div className="min-h-screen bg-cric-bg text-cric-text font-sans">
-
-      {/* The hero is the team colour (Night Ink by default) in both themes, made
-          dark enough for white text (heroColour), so its text is white like the
-          chips and links in it. */}
-      <div className="bg-cric-accent text-white py-12 relative overflow-hidden" style={{backgroundColor: heroBg}}>
-        <div className="absolute top-0 right-0 w-96 h-96 bg-white/5 rounded-full -mr-48 -mt-48 blur-3xl" />
-        <div className="page-container relative">
-          <div className="flex items-center justify-between gap-2 mb-4">
-            <Button asChild variant="ghost" size="sm" className="-ml-2 text-white/85 hover:bg-white/10 hover:text-white">
-              <Link to="/teams">← Back to Teams</Link>
-            </Button>
-            <ShareMenu kind="team" id={id} title={`${team.name} on CricAll`} tone="onNight" />
-          </div>
-
-          {/* Organization Chain */}
-          {orgChain.length > 0 && (
-            <div className="flex items-center gap-1.5 text-sm font-bold text-white mb-3 flex-wrap">
-              {orgChain.map((org, idx) => (
-                <React.Fragment key={org._id}>
-                  {idx > 0 && <span className="text-white/70" aria-hidden="true">→</span>}
-                  {org.slug && org.isPublic !== false ? (
-                    <Link
-                      to={`/club/${org.slug}`}
-                      className="text-white underline-offset-2 hover:underline"
-                    >
-                      {org.name}
-                    </Link>
-                  ) : (
-                    <span>{org.name}</span>
-                  )}
-                </React.Fragment>
-              ))}
-              <span className="text-white/70" aria-hidden="true">→</span>
-              <span className="text-white">{team.shortName || team.name}</span>
-            </div>
+  // The club chain ("Gulberg Stars → Under-19") above the name; each public club links to its page.
+  const kicker = orgChain.length ? (
+    <span className="flex flex-wrap items-center gap-1.5">
+      {orgChain.map((org, idx) => (
+        <React.Fragment key={org._id}>
+          {idx > 0 ? <Icon name="chevron" className="text-muted-foreground" /> : null}
+          {org.slug && org.isPublic !== false ? (
+            <Link to={`/club/${org.slug}`} className="text-link underline-offset-2 hover:underline">
+              {org.name}
+            </Link>
+          ) : (
+            <span>{org.name}</span>
           )}
+        </React.Fragment>
+      ))}
+    </span>
+  ) : null;
 
-          <div className="flex items-center gap-4 sm:gap-6 mt-4">
-            {team.logo ? (
-              <img src={team.logo} alt={team.name} className="w-20 h-20 sm:w-24 sm:h-24 shrink-0 rounded-2xl border-4 border-white/20 object-cover bg-white" />
-            ) : (
-              <div className="w-20 h-20 sm:w-24 sm:h-24 shrink-0 rounded-2xl border-4 border-white/20 bg-white/10 flex items-center justify-center text-4xl font-black">
-                {team.shortName?.charAt(0) || team.name?.charAt(0)}
-              </div>
-            )}
-            <div className="min-w-0">
-              <h1 className="text-3xl sm:text-4xl font-black capitalize tracking-tighter italic break-words">{team.name}</h1>
-              <div className="flex flex-wrap gap-2 mt-2">
-                <Badge variant="outline" className={HERO_CHIP}>
-                  {teamRoleLabel(team.teamRole)}
-                </Badge>
-                {team.category && (
-                  <Badge variant="outline" className={HERO_CHIP}>{team.category}</Badge>
-                )}
-                {team.organization && (
-                  <Badge variant="outline" className={HERO_CHIP}>{team.organization}</Badge>
-                )}
-                {team.organizationRef ? (
-                  <Badge variant="outline" className={HERO_CHIP}>
-                    <Icon name={orgTypeIcon(team.organizationRef)} /> {orgTypeLabel(team.organizationRef)}
-                  </Badge>
-                ) : null}
-                {team.organizationRef?.verificationStatus === 'verified' ? (
-                  <Badge variant="outline" className={HERO_CHIP}>
-                    <Icon name="check" /> Verified
-                  </Badge>
-                ) : null}
-                {team.branchName && (
-                  <Badge variant="outline" className={HERO_CHIP}>{team.branchName}</Badge>
-                )}
-                {team.incubationGroup && (
-                  <Badge variant="outline" className={HERO_CHIP}>Incubation</Badge>
-                )}
-              </div>
-              <p className="text-white/75 text-sm mt-2">
-                {team.privacy?.location !== 'hidden' && (
-                  <>
-                    {locationLine(team.locationLabels, [team.address?.city, team.address?.country].filter(Boolean).join(', '))}
-                    {team.homeGround ? ` • ${team.homeGround}` : ''}
-                  </>
-                )}
-                {team.establishedYear ? ` • Est. ${team.establishedYear}` : ''}
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
+  const meta = [
+    teamRoleLabel(team.teamRole),
+    team.organizationRef ? { label: orgTypeLabel(team.organizationRef), icon: orgTypeIcon(team.organizationRef) } : null,
+    team.organizationRef?.verificationStatus === 'verified' ? { label: 'Verified', icon: 'check' } : null,
+  ].filter(Boolean);
 
-      {/* Stats Bar */}
-      <div className="page-container -mt-6 relative z-10">
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 sm:gap-4">
-          <Card className="items-center gap-0 p-4 text-center sm:p-4">
-            <div className="text-2xl font-black text-cric-accent tabular-nums leading-tight">{players.length}</div>
-            <div className="text-sm font-bold text-ui-muted">Players</div>
-          </Card>
-          <Card className="items-center gap-0 p-4 text-center sm:p-4">
-            <div className="text-2xl font-black text-success tabular-nums leading-tight">{ranking?.matchesPlayed || 0}</div>
-            <div className="text-sm font-bold text-ui-muted">Played</div>
-          </Card>
-          <Card className="items-center gap-0 p-4 text-center sm:p-4">
-            <div className="text-2xl font-black text-cric-accent tabular-nums leading-tight">{ranking?.matchesWon || 0}</div>
-            <div className="text-sm font-bold text-ui-muted">Won</div>
-          </Card>
-          <Card className="items-center gap-0 p-4 text-center sm:p-4">
-            <div className="text-2xl font-black text-warning tabular-nums leading-tight">{ranking?.points || 0}</div>
-            <div className="text-sm font-bold text-ui-muted">Points</div>
-          </Card>
-          <Card className="col-span-2 items-center gap-0 p-4 text-center sm:col-span-1 sm:p-4">
-            <div className="text-2xl font-black text-foreground tabular-nums leading-tight">{ranking?.netRunRate?.toFixed(2) || '0.00'}</div>
-            <div className="text-sm font-bold text-ui-muted">NRR</div>
-          </Card>
-        </div>
-      </div>
-
-      {/* Form Guide */}
-      {ranking?.form && (
-        <div className="page-container mt-4">
-          <Card className="flex-row flex-wrap items-center gap-4 p-4 sm:p-4">
-            <span className="text-sm font-bold text-ui-muted">Form Guide:</span>
-            {renderFormGuide(ranking.form)}
-          </Card>
-        </div>
-      )}
-
-      {/* Tabs: one root holds the tab row and the panel, so each trigger points at a real panel */}
-      <Tabs value={activeTab} onValueChange={setActiveTab} className="gap-0">
-      <div className="page-container mt-6">
-          <TabsList aria-label="Team sections" className="gap-1 rounded-none border-b border-ui-divider bg-transparent p-0">
-            {tabs.map(tab => (
-              <TabsTrigger
-                key={tab.key}
-                value={tab.key}
-                onClick={() => setActiveTab(tab.key)}
-                className="rounded-none border-b-2 border-transparent px-4 data-[state=active]:border-ui-accent data-[state=active]:bg-transparent data-[state=active]:text-ui-accent data-[state=active]:shadow-none"
-              >
-                {tab.label}
-              </TabsTrigger>
-            ))}
-          </TabsList>
-      </div>
-
-      <TabsContent value={activeTab} className="page-container py-6 space-y-6">
-
-        {/* ──── About Tab ──── */}
-        {activeTab === 'about' && (
-          <div className="space-y-6">
-
-            {/* ── Overview (PR 7): live, upcoming, recent results, performers ──
-                Desktop: matches on the left, performers on the right. */}
-            <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start wide:grid-cols-[minmax(0,1fr)_440px]">
-              <div className="min-w-0 space-y-6">
-              {liveMatches.length > 0 && (
-                <section
-                  aria-labelledby="team-live-heading"
-                  className="rounded-ui border border-ui-danger/30 bg-ui-danger/10 p-4 sm:p-5"
-                >
-                  <h3 id="team-live-heading" className="mb-4 text-sm font-bold capitalize text-ui-danger">
-                    Live now
-                  </h3>
-                  <div className="space-y-3">
-                    {liveMatches.map((match) => (
-                      <TeamMatchRow key={match._id} match={match} teamId={id} live />
-                    ))}
-                  </div>
-                </section>
-              )}
-
-              <section><Card className="gap-0">
-                <h3 className={cn(SECTION_TITLE, "mb-3")}>Upcoming matches</h3>
-                {upcomingMatches.length === 0 ? (
-                  <p className="py-2 text-sm font-semibold text-cric-muted">No upcoming matches yet.</p>
-                ) : (
-                  <div className="space-y-3">
-                    {upcomingMatches.map((match) => (
-                      <TeamMatchRow key={match._id} match={match} teamId={id} />
-                    ))}
-                  </div>
-                )}
-              </Card></section>
-
-              <section><Card className="gap-0">
-                <h3 className={cn(SECTION_TITLE, "mb-3")}>Recent results</h3>
-                {recentMatches.length === 0 ? (
-                  <p className="py-2 text-sm font-semibold text-cric-muted">No completed matches yet.</p>
-                ) : (
-                  <div className="space-y-3">
-                    {recentMatches.map((match) => (
-                      <TeamMatchRow key={match._id} match={match} teamId={id} result />
-                    ))}
-                  </div>
-                )}
-              </Card></section>
-
-              </div>
-              <div className="min-w-0 space-y-6">
-              <section><Card className="gap-0">
-                <h3 className={cn(SECTION_TITLE, "mb-3")}>Top performers</h3>
-                {!topPerformers.topRunScorer && !topPerformers.topWicketTaker && !topPerformers.bestStrikeRate ? (
-                  <p className="py-2 text-sm font-semibold text-cric-muted">
-                    No individual performances recorded yet.
-                  </p>
-                ) : (
-                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 lg:grid-cols-1">
-                    <PerformerCard
-                      label="Top run scorer"
-                      performer={topPerformers.topRunScorer}
-                      detail={(player) => `${player.runs} runs in ${player.matches} matches`}
-                    />
-                    <PerformerCard
-                      label="Top wicket taker"
-                      performer={topPerformers.topWicketTaker}
-                      detail={(player) => `${player.wickets} wickets in ${player.matches} matches`}
-                    />
-                    <PerformerCard
-                      label="Best strike rate"
-                      performer={topPerformers.bestStrikeRate}
-                      detail={(player) =>
-                        `${formatDecimal(player.strikeRate)} SR over ${player.matches} matches`
-                      }
-                    />
-                  </div>
-                )}
-              </Card></section>
-
-              <section><Card className="gap-0">
-                <h3 className={cn(SECTION_TITLE, "mb-3")}>Best players</h3>
-                {topPerformers.bestPlayers.length === 0 ? (
-                  <p className="py-2 text-sm font-semibold text-cric-muted">No ranked players yet.</p>
-                ) : (
-                  <ol className="space-y-2">
-                    {topPerformers.bestPlayers.map((performer, index) => (
-                      <li
-                        key={performer._id || index}
-                        className="flex items-center gap-3 rounded-xl border border-cric-border bg-cric-bg px-4 py-3"
-                      >
-                        <span className="w-5 shrink-0 text-center text-sm font-black text-cric-muted">
-                          {index + 1}
-                        </span>
-                        <div className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-cric-accent font-black text-cric-on-accent">
-                          {performer.imageUrl ? (
-                            <SafeImage src={performer.imageUrl} alt="" className="h-full w-full object-cover" />
-                          ) : (
-                            (performer.name || '?').charAt(0).toUpperCase()
-                          )}
-                        </div>
-                        <div className="min-w-0 flex-1">
-                          <Link
-                            to={`/players/${performer._id}`}
-                            className="block truncate font-bold text-cric-accent"
-                          >
-                            {performer.name || 'Player'}
-                          </Link>
-                          <p className="text-sm font-semibold text-cric-muted">
-                            {performer.runs} runs • {performer.wickets} wkts • {performer.matches} mat
-                          </p>
-                        </div>
-                      </li>
-                    ))}
-                  </ol>
-                )}
-              </Card></section>
-              </div>
-            </div>
-
-            {/* Organization Chain Card */}
-            {orgChain.length > 0 && (
-              <Card className="gap-0">
-                <h3 className={cn(SECTION_TITLE, "mb-3")}>Organization Hierarchy</h3>
-                <div className="flex flex-wrap items-center gap-2 text-sm">
-                  {orgChain.map((org, idx) => (
-                    <React.Fragment key={org._id}>
-                      <div className="bg-cric-bg rounded-lg px-3 py-1.5 font-bold text-cric-text text-sm">
-                        {org.slug && org.isPublic !== false ? (
-                          <Link to={`/club/${org.slug}`} className="hover:text-cric-accent hover:underline">
-                            {org.name}
-                          </Link>
-                        ) : (
-                          org.name
-                        )}
-                        {org.level && <span className="text-cric-muted ml-1">({org.level})</span>}
-                      </div>
-                      {idx < orgChain.length - 1 && <span className="text-muted-foreground text-lg">→</span>}
-                    </React.Fragment>
-                  ))}
-                </div>
-              </Card>
-            )}
-
-            {/* Team Details */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {/* Contact Info */}
-              {team.privacy?.contactInfo !== 'hidden' && (
-              <Card className="gap-0">
-                <h3 className={cn(SECTION_TITLE, "mb-3")}>Contact</h3>
-                <div className="space-y-3 text-sm">
-                  {(team.contactPhone || team.phone) && (
-                    <div className="flex items-center gap-3">
-                      <span aria-hidden="true" className="w-8 h-8 shrink-0 rounded-lg bg-ui-bg flex items-center justify-center text-cric-accent"><Icon name="phone" /></span>
-                      <div>
-                        <p className="text-sm font-bold text-cric-muted">Phone</p>
-                        <p className="font-semibold text-cric-text">{team.contactPhone || team.phone}</p>
-                      </div>
-                    </div>
-                  )}
-                  {(team.contactEmail || team.email) && (
-                    <div className="flex items-center gap-3">
-                      <span aria-hidden="true" className="w-8 h-8 shrink-0 rounded-lg bg-ui-bg flex items-center justify-center text-cric-accent"><Icon name="mail" /></span>
-                      <div>
-                        <p className="text-sm font-bold text-cric-muted">Email</p>
-                        <p className="font-semibold text-cric-text">{team.contactEmail || team.email}</p>
-                      </div>
-                    </div>
-                  )}
-                  {team.website && (
-                    <div className="flex items-center gap-3">
-                      <span aria-hidden="true" className="w-8 h-8 shrink-0 rounded-lg bg-ui-bg flex items-center justify-center text-cric-accent"><Icon name="globe" /></span>
-                      <div>
-                        <p className="text-sm font-bold text-cric-muted">Website</p>
-                        <a href={team.website} target="_blank" rel="noopener noreferrer" className="font-semibold text-cric-accent hover:underline">{team.website}</a>
-                      </div>
-                    </div>
-                  )}
-                  {!team.contactPhone && !team.phone && !team.contactEmail && !team.email && !team.website && (
-                    <p className="text-cric-muted text-center py-4">No contact information available</p>
-                  )}
-                </div>
-              </Card>
-              )}
-
-              {/* Social & Colors */}
-              <Card className="gap-0">
-                <h3 className={cn(SECTION_TITLE, "mb-3")}>Social & Branding</h3>
-                <div className="space-y-3">
-                  {team.primaryColor && (
-                    <div className="flex items-center gap-3">
-                      <span className="w-8 h-8 rounded-lg flex items-center justify-center" style={{backgroundColor: primaryColor}}>
-                        <span className="text-white text-sm font-black">C</span>
-                      </span>
-                      <div>
-                        <p className="text-sm font-bold text-cric-muted">Primary Color</p>
-                        <p className="font-semibold text-cric-text text-sm font-mono">{primaryColor}</p>
-                      </div>
-                    </div>
-                  )}
-                  {team.privacy?.socialLinks !== 'hidden' && socialButtons(team)}
-                </div>
-              </Card>
-            </div>
-
-            {/* Roles: Admin, Scorer, Commentator */}
-            {(team.adminRef || team.scorerRef || team.commentatorRef) && (
-              <Card className="gap-0">
-                <h3 className={cn(SECTION_TITLE, "mb-3")}>Team Personnel</h3>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                  {team.adminRef && (
-                    <div className="bg-link/10 rounded-xl p-4 border border-link/30">
-                      <p className="text-sm font-black text-link capitalize mb-1"><Icon name="shield" /> Admin</p>
-                      <p className="font-bold text-cric-text">{typeof team.adminRef === 'object' ? team.adminRef.name || team.adminRef.email : team.adminRef}</p>
-                    </div>
-                  )}
-                  {team.scorerRef && (
-                    <div className="bg-success/5 rounded-xl p-4 border border-success/40">
-                      <p className="text-sm font-black text-success capitalize mb-1"><Icon name="chart" /> Scorer</p>
-                      <p className="font-bold text-cric-text">{typeof team.scorerRef === 'object' ? team.scorerRef.name || team.scorerRef.email : team.scorerRef}</p>
-                    </div>
-                  )}
-                  {team.commentatorRef && (
-                    <div className="bg-warning-soft rounded-xl p-4 border border-warning/40">
-                      <p className="text-sm font-black text-warning capitalize mb-1"><Icon name="mic" /> Commentator</p>
-                      <p className="font-bold text-cric-text">{typeof team.commentatorRef === 'object' ? team.commentatorRef.name || team.commentatorRef.email : team.commentatorRef}</p>
-                    </div>
-                  )}
-                </div>
-              </Card>
-            )}
-
-            {/* Description */}
-            {team.description && (
-              <Card className="gap-0">
-                <h3 className={cn(SECTION_TITLE, "mb-2")}>About</h3>
-                <p className="text-sm text-cric-muted leading-relaxed">{team.description}</p>
-              </Card>
-            )}
-
-            {/* Home Ground / Venue */}
-            {team.fullAddress && team.privacy?.location !== 'hidden' && (
-              <Card className="gap-0">
-                <h3 className={cn(SECTION_TITLE, "mb-2")}><Icon name="ground" /> Home Ground</h3>
-                <p className="font-bold text-cric-text">{team.fullAddress}</p>
-                {team.latitude && team.longitude && (
-                  <div className="mt-3 h-48 rounded-xl overflow-hidden">
-                    <iframe width="100%" height="100%" loading="lazy" referrerPolicy="no-referrer-when-downgrade"
-                      src={`https://www.google.com/maps?q=${team.latitude},${team.longitude}&z=15&output=embed`} />
-                  </div>
-                )}
-              </Card>
-            )}
-
-            {/* Gallery */}
-            {team.privacy?.media !== 'hidden' && team.media && team.media.some(m => m.url) && (
-              <Card className="gap-0">
-                <h3 className={cn(SECTION_TITLE, "mb-3")}>Gallery</h3>
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-                  {team.media.map((m, i) => m.url ? (
-                    <a key={i} href={m.url} target="_blank" rel="noopener noreferrer" className="group relative rounded-lg overflow-hidden border border-cric-border">
-                      <img src={m.url} alt={m.caption || 'photo'} className="w-full h-32 object-cover group-hover:scale-105 transition-transform" />
-                      {m.caption && <span className="absolute bottom-0 inset-x-0 bg-black/60 text-white text-sm font-bold px-2 py-1 truncate">{m.caption}</span>}
-                    </a>
-                  ) : null)}
-                </div>
-              </Card>
-            )}
-
-            {/* Videos */}
-            {team.privacy?.media !== 'hidden' && team.videos && team.videos.some(v => v.url) && (
-              <Card className="gap-0">
-                <h3 className={cn(SECTION_TITLE, "mb-3")}>Videos</h3>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                  {team.videos.map((v, i) => v.url ? (
-                    <a key={i} href={v.url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 bg-cric-bg rounded-lg border border-cric-border px-4 py-3 hover:border-cric-accent transition-all">
-                      <span className="w-10 h-10 rounded-full bg-cric-accent text-cric-on-accent flex items-center justify-center text-sm flex-shrink-0"><Icon name="play" /></span>
-                      <div className="min-w-0">
-                        <p className="font-bold text-cric-text text-sm truncate">{v.title || 'Watch Video'}</p>
-                        <p className="text-sm text-cric-muted truncate">{v.url}</p>
-                      </div>
-                    </a>
-                  ) : null)}
-                </div>
-              </Card>
-            )}
+  const hasPerformers = topPerformers.topRunScorer || topPerformers.topWicketTaker || topPerformers.bestStrikeRate;
+  const performersRail = (
+    <>
+      <Panel id="team-performers" title="Top performers">
+        {!hasPerformers ? (
+          <p className="text-muted-foreground">No individual performances recorded yet.</p>
+        ) : (
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 xl:grid-cols-1">
+            <PerformerCard
+              label="Top run scorer"
+              performer={topPerformers.topRunScorer}
+              detail={(player) => `${player.runs} runs in ${player.matches} matches`}
+            />
+            <PerformerCard
+              label="Top wicket taker"
+              performer={topPerformers.topWicketTaker}
+              detail={(player) => `${player.wickets} wickets in ${player.matches} matches`}
+            />
+            <PerformerCard
+              label="Best strike rate"
+              performer={topPerformers.bestStrikeRate}
+              detail={(player) => `${formatDecimal(player.strikeRate)} SR over ${player.matches} matches`}
+            />
           </div>
         )}
+      </Panel>
 
-        {/* ──── Squad Tab ──── */}
-        {activeTab === 'squad' && (
-          <div>
-            <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-              <h2 className="text-2xl font-black text-cric-accent">Squad ({players.length})</h2>
-              {canManageSquad && players.length > 0 ? (
-                <SquadManager orgId={teamOrgId} teamId={id} onChanged={fetchTeam} refreshSignal={squadRefresh} />
+      <Panel id="team-best-players" title="Best players" flush>
+        {topPerformers.bestPlayers.length === 0 ? (
+          <p className="px-4 py-4 text-muted-foreground">No ranked players yet.</p>
+        ) : (
+          <ol className="divide-y divide-border">
+            {topPerformers.bestPlayers.map((performer, index) => (
+              <li key={performer._id || index} className="flex items-center gap-3 px-4 py-3">
+                <span className="w-5 shrink-0 text-center text-sm font-semibold tabular-nums text-muted-foreground">
+                  {index + 1}
+                </span>
+                <EntityAvatar src={performer.imageUrl} name={performer.name || 'Player'} size="sm" />
+                <div className="min-w-0 flex-1">
+                  <Link to={`/players/${performer._id}`} className="block truncate font-semibold text-link hover:underline">
+                    {performer.name || 'Player'}
+                  </Link>
+                  <p className="text-sm tabular-nums text-muted-foreground">
+                    {performer.runs} runs • {performer.wickets} wkts • {performer.matches} mat
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        )}
+      </Panel>
+    </>
+  );
+
+  const contactRows = [
+    (team.contactPhone || team.phone) && { icon: 'phone', label: 'Phone', value: team.contactPhone || team.phone },
+    (team.contactEmail || team.email) && { icon: 'mail', label: 'Email', value: team.contactEmail || team.email },
+    team.website && {
+      icon: 'globe',
+      label: 'Website',
+      value: (
+        <a href={team.website} target="_blank" rel="noopener noreferrer" className="text-link hover:underline">
+          {team.website}
+        </a>
+      ),
+    },
+  ].filter(Boolean);
+
+  const personName = (ref) => (typeof ref === 'object' ? ref.name || ref.email : ref);
+
+  return (
+    <div className="page-container space-y-5 pb-10 pt-4">
+      <EntityHeader
+        name={team.name}
+        logo={team.logo}
+        colour={team.primaryColor}
+        kicker={kicker}
+        meta={meta}
+        description={description || undefined}
+        actions={<ShareMenu kind="team" id={id} title={`${team.name} on CricAll`} variant="outline" />}
+      />
+
+      <StatGrid label="Team record">
+        <StatTile label="Players" value={players.length} />
+        <StatTile label="Played" value={ranking?.matchesPlayed || 0} />
+        <StatTile label="Won" value={ranking?.matchesWon || 0} />
+        <StatTile label="NRR" value={ranking?.netRunRate?.toFixed(2) || '0.00'} />
+      </StatGrid>
+
+      <FormGuide form={ranking?.form} />
+
+      <DetailTabs label="Team sections" tabs={tabs} value={activeTab} onValueChange={setActiveTab}>
+        {activeTab === 'about' && (
+          <DetailLayout rail={performersRail} railLabel="Top performers">
+            {liveMatches.length > 0 && (
+              <section aria-labelledby="team-live-heading" className="space-y-3">
+                <SectionHeader id="team-live-heading" title="Live now" />
+                <div className="overflow-hidden rounded-xl border border-live/40 bg-card">
+                  <MatchList matches={liveMatches} teamId={id} live empty="" />
+                </div>
+              </section>
+            )}
+
+            <Panel id="team-upcoming" title="Upcoming matches" flush>
+              <MatchList matches={upcomingMatches} teamId={id} empty="No upcoming matches yet." />
+            </Panel>
+
+            <Panel id="team-recent" title="Recent results" flush>
+              <MatchList matches={recentMatches} teamId={id} result empty="No completed matches yet." />
+            </Panel>
+
+            {team.description && (
+              <Panel id="team-about" title="About">
+                <p className="max-w-prose text-foreground">{team.description}</p>
+              </Panel>
+            )}
+
+            <Panel id="team-details" title="Team details">
+              <dl className="grid gap-4 sm:grid-cols-2">
+                <Detail label="Category">{team.category}</Detail>
+                <Detail label="Organization">{team.organization}</Detail>
+                <Detail label="Branch">{team.branchName}</Detail>
+                <Detail label="Programme">{team.incubationGroup ? 'Incubation' : null}</Detail>
+                {team.privacy?.contactInfo !== 'hidden' &&
+                  contactRows.map((row) => (
+                    <Detail key={row.label} label={row.label}>
+                      <span className="inline-flex items-center gap-2">
+                        <Icon name={row.icon} className="text-muted-foreground" />
+                        {row.value}
+                      </span>
+                    </Detail>
+                  ))}
+                <Detail label="Team colour">
+                  {team.primaryColor ? (
+                    <span className="inline-flex items-center gap-2">
+                      <span aria-hidden="true" className="size-5 rounded-full border border-border" style={{ backgroundColor: team.primaryColor }} />
+                      <span className="font-mono">{team.primaryColor}</span>
+                    </span>
+                  ) : null}
+                </Detail>
+                <Detail label="Admin">{team.adminRef ? personName(team.adminRef) : null}</Detail>
+                <Detail label="Scorer">{team.scorerRef ? personName(team.scorerRef) : null}</Detail>
+                <Detail label="Commentator">{team.commentatorRef ? personName(team.commentatorRef) : null}</Detail>
+              </dl>
+              {team.privacy?.contactInfo !== 'hidden' && contactRows.length === 0 ? (
+                <p className="mt-4 text-sm text-muted-foreground">No contact information available</p>
               ) : null}
-            </div>
+              {team.privacy?.socialLinks !== 'hidden' ? <div className="mt-4">{socialButtons(team)}</div> : null}
+            </Panel>
+
+            {team.fullAddress && team.privacy?.location !== 'hidden' && (
+              <Panel id="team-ground" title="Home ground">
+                <p className="font-semibold text-foreground">{team.fullAddress}</p>
+                {team.latitude && team.longitude && (
+                  <div className="mt-3 h-48 overflow-hidden rounded-lg border border-border">
+                    <iframe
+                      title={`Map of ${team.fullAddress}`}
+                      width="100%"
+                      height="100%"
+                      loading="lazy"
+                      referrerPolicy="no-referrer-when-downgrade"
+                      src={`https://www.google.com/maps?q=${team.latitude},${team.longitude}&z=15&output=embed`}
+                    />
+                  </div>
+                )}
+              </Panel>
+            )}
+
+            {team.privacy?.media !== 'hidden' && team.media && team.media.some((m) => m.url) && (
+              <Panel id="team-gallery" title="Gallery">
+                <ul className="grid grid-cols-2 gap-3 md:grid-cols-4">
+                  {team.media.map((m, i) =>
+                    m.url ? (
+                      <li key={i}>
+                        <a href={m.url} target="_blank" rel="noopener noreferrer" className="block overflow-hidden rounded-lg border border-border">
+                          <img src={m.url} alt={m.caption || 'Team photo'} loading="lazy" className="h-32 w-full object-cover" />
+                          {m.caption && <span className="block truncate px-2 py-1 text-sm text-muted-foreground">{m.caption}</span>}
+                        </a>
+                      </li>
+                    ) : null,
+                  )}
+                </ul>
+              </Panel>
+            )}
+
+            {team.privacy?.media !== 'hidden' && team.videos && team.videos.some((v) => v.url) && (
+              <Panel id="team-videos" title="Videos" flush>
+                <ul className="divide-y divide-border">
+                  {team.videos.map((v, i) =>
+                    v.url ? (
+                      <li key={i}>
+                        <a href={v.url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 px-4 py-3 hover:bg-accent">
+                          <span aria-hidden="true" className="flex size-10 shrink-0 items-center justify-center rounded-full bg-muted text-foreground">
+                            <Icon name="play" />
+                          </span>
+                          <span className="min-w-0">
+                            <span className="block truncate font-semibold text-foreground">{v.title || 'Watch video'}</span>
+                            <span className="block truncate text-sm text-muted-foreground">{v.url}</span>
+                          </span>
+                        </a>
+                      </li>
+                    ) : null,
+                  )}
+                </ul>
+              </Panel>
+            )}
+          </DetailLayout>
+        )}
+
+        {activeTab === 'squad' && (
+          <div className="space-y-4">
+            <SectionHeader
+              title="Squad"
+              count={players.length}
+              action={
+                canManageSquad && players.length > 0 ? (
+                  <SquadManager orgId={teamOrgId} teamId={id} onChanged={fetchTeam} refreshSignal={squadRefresh} />
+                ) : null
+              }
+            />
 
             {squadError ? (
-              <p role="alert" className="mb-4 rounded-ui border border-ui-danger/30 bg-ui-danger/10 px-4 py-3 text-sm font-semibold text-ui-danger">
+              <p role="alert" className="rounded-lg border border-destructive/30 bg-destructive/10 px-4 py-3 text-sm font-semibold text-destructive">
                 {squadError}
               </p>
             ) : null}
 
             {players.length === 0 ? (
               canManageSquad ? (
-                <div className="rounded-ui border border-dashed border-ui-border bg-ui-surface px-4 py-10 text-center">
-                  <p className="text-lg font-black text-cric-text">Add your first players</p>
-                  <p className="mt-1 text-sm font-semibold text-cric-muted">
-                    Type a name, pick somebody who is already on CricAll, or paste a list. No account is needed.
-                  </p>
-                  <div className="mt-5 flex justify-center">
-                    <SquadManager orgId={teamOrgId} teamId={id} onChanged={fetchTeam} refreshSignal={squadRefresh} />
-                  </div>
-                </div>
+                <EmptyState
+                  icon="users"
+                  title="Add your first players"
+                  description="Type a name, pick somebody who is already on CricAll, or paste a list. No account is needed."
+                  action={<SquadManager orgId={teamOrgId} teamId={id} onChanged={fetchTeam} refreshSignal={squadRefresh} />}
+                />
               ) : (
-                <p className="text-cric-muted text-center py-12">No players in this team yet.</p>
+                <EmptyState icon="users" title="No players in this team yet." />
               )
             ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+              <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                 {players.map((player) => (
-                  <Card
-                    key={player._id}
-                    className="group gap-0 transition-shadow hover:shadow-lg"
-                  >
-                    <Link to={`/players/${player._id}`} className="block min-w-0">
-                      <div className="flex items-center gap-4 mb-3">
-                        <div className="w-14 h-14 shrink-0 rounded-xl bg-night flex items-center justify-center text-white font-black text-lg group-hover:scale-110 transition-transform">
-                          {player.imageUrl ? (
-                            <SafeImage src={player.imageUrl} alt="" className="w-full h-full object-cover rounded-xl" />
-                          ) : (
-                            player.name?.charAt(0)
-                          )}
-                        </div>
-                        <div className="min-w-0">
-                          <div className="flex items-center gap-2 min-w-0">
-                            <h3 className="font-bold text-cric-accent group-hover:text-cric-accent transition-colors truncate">{player.name}</h3>
-                            {player.jerseyNumber != null && (
-                              <span
-                                className="shrink-0 rounded-md bg-cric-accent/10 px-1.5 py-0.5 text-sm font-black text-cric-accent"
-                                title="Jersey number"
-                              >
-                                #{player.jerseyNumber}
-                              </span>
-                            )}
-                          </div>
-                          <span className={`mt-1 inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-sm font-bold ${getRoleColor(player.playingRole)}`}>
-                            <span>{player.playingRole || player.role || 'Player'}</span>
-                            <BattingPositionBadge value={player.battingPosition} />
+                  <li key={player._id} className="flex">
+                    <EntityCard
+                      className="relative w-full"
+                      name={player.name}
+                      logo={player.imageUrl}
+                      title={
+                        <Link to={`/players/${player._id}`} className="outline-none after:absolute after:inset-0 hover:underline">
+                          {player.name}
+                        </Link>
+                      }
+                      subtitle={player.playingRole || player.role || 'Player'}
+                      badge={
+                        player.jerseyNumber != null ? (
+                          <span title="Jersey number" className="text-sm font-semibold tabular-nums text-muted-foreground">
+                            #{player.jerseyNumber}
                           </span>
-                        </div>
-                      </div>
-                      <div className="grid grid-cols-3 gap-2 text-center">
+                        ) : null
+                      }
+                      footer={
+                        canManageSquad ? (
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={() => handleRemoveFromSquad(player)}
+                            disabled={removingId === player._id}
+                            aria-label={`Remove ${player.name} from the squad`}
+                            className="relative z-10 w-full text-destructive hover:text-destructive"
+                          >
+                            {removingId === player._id ? 'Removing…' : 'Remove from squad'}
+                          </Button>
+                        ) : null
+                      }
+
+                    >
+                      <BattingPositionBadge value={player.battingPosition} />
+                      <dl className="mt-2 grid grid-cols-3 gap-2 text-sm">
                         <div>
-                          <p className="text-lg font-black text-cric-text">{player.stats?.runs || 0}</p>
-                          <p className="text-sm font-bold text-cric-muted">Runs</p>
+                          <dt className="text-muted-foreground">Runs</dt>
+                          <dd className="font-semibold tabular-nums text-foreground">{player.stats?.runs || 0}</dd>
                         </div>
                         <div>
-                          <p className="text-lg font-black text-cric-text">{player.stats?.wickets || 0}</p>
-                          <p className="text-sm font-bold text-cric-muted">Wkts</p>
+                          <dt className="text-muted-foreground">Wkts</dt>
+                          <dd className="font-semibold tabular-nums text-foreground">{player.stats?.wickets || 0}</dd>
                         </div>
                         <div>
-                          <p className="text-lg font-black text-cric-text">{player.stats?.matches || 0}</p>
-                          <p className="text-sm font-bold text-cric-muted">Mat</p>
+                          <dt className="text-muted-foreground">Mat</dt>
+                          <dd className="font-semibold tabular-nums text-foreground">{player.stats?.matches || 0}</dd>
                         </div>
-                      </div>
-                    </Link>
-                    {canManageSquad ? (
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        onClick={() => handleRemoveFromSquad(player)}
-                        disabled={removingId === player._id}
-                        aria-label={`Remove ${player.name} from the squad`}
-                        className="mt-4 w-full text-ui-danger hover:text-ui-danger"
-                      >
-                        {removingId === player._id ? 'Removing…' : 'Remove from squad'}
-                      </Button>
-                    ) : null}
-                  </Card>
+                      </dl>
+                    </EntityCard>
+                  </li>
                 ))}
-              </div>
+              </ul>
             )}
           </div>
         )}
 
-        {/* ──── Stats Tab ──── */}
+        {activeTab === 'matches' && (
+          <div className="space-y-6">
+            <Panel id="team-matches-upcoming" title="Upcoming matches" flush>
+              <MatchList matches={upcomingMatches} teamId={id} empty="No upcoming matches yet." />
+            </Panel>
+            <Panel id="team-matches-recent" title="Recent results" count={recentMatches.length || null} flush>
+              <MatchList matches={recentMatches} teamId={id} result empty="No completed matches yet." />
+            </Panel>
+          </div>
+        )}
+
         {activeTab === 'stats' && (
-          <Card className="gap-0 sm:p-8">
-            <h2 className="text-2xl font-black text-cric-accent mb-6">Team Statistics</h2>
+          <div className="space-y-4">
+            <SectionHeader title="Team statistics" />
             {ranking ? (
               <>
-                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-                  <div className="bg-cric-bg rounded-xl p-4 text-center">
-                    <div className="text-3xl font-black text-cric-accent tabular-nums leading-tight">{ranking.matchesPlayed || 0}</div>
-                    <div className="text-sm font-bold text-ui-muted">Played</div>
-                  </div>
-                  <div className="bg-success/5 rounded-xl p-4 text-center">
-                    <div className="text-3xl font-black text-success tabular-nums leading-tight">{ranking.matchesWon || 0}</div>
-                    <div className="text-sm font-bold text-ui-muted">Won</div>
-                  </div>
-                  <div className="bg-destructive/10 rounded-xl p-4 text-center">
-                    <div className="text-3xl font-black text-destructive tabular-nums leading-tight">{ranking.matchesLost || 0}</div>
-                    <div className="text-sm font-bold text-ui-muted">Lost</div>
-                  </div>
-                  <div className="bg-warning-soft rounded-xl p-4 text-center">
-                    <div className="text-3xl font-black text-warning tabular-nums leading-tight">{ranking.points || 0}</div>
-                    <div className="text-sm font-bold text-ui-muted">Points</div>
-                  </div>
-                  <div className="bg-link/10 rounded-xl p-4 text-center">
-                    <div className="text-3xl font-black text-link tabular-nums leading-tight">{ranking.overallRank ? `#${ranking.overallRank}` : '-'}</div>
-                    <div className="text-sm font-bold text-ui-muted">Overall Rank</div>
-                  </div>
-                  <div className="bg-link/10 rounded-xl p-4 text-center">
-                    <div className="text-3xl font-black text-link tabular-nums leading-tight">{ranking.categoryRank ? `#${ranking.categoryRank}` : '-'}</div>
-                    <div className="text-sm font-bold text-ui-muted">Category Rank</div>
-                  </div>
-                </div>
-                {ranking.form && (
-                  <div className="mt-6 flex items-center gap-4">
-                    <span className="text-sm font-bold text-ui-muted">Form Guide:</span>
-                    {renderFormGuide(ranking.form)}
-                  </div>
-                )}
+                <StatGrid label="Results" className="lg:grid-cols-3">
+                  <StatTile label="Played" value={ranking.matchesPlayed || 0} />
+                  <StatTile label="Won" value={ranking.matchesWon || 0} />
+                  <StatTile label="Lost" value={ranking.matchesLost || 0} />
+                  <StatTile label="Points" value={ranking.points || 0} />
+                  <StatTile label="Overall rank" value={ranking.overallRank ? `#${ranking.overallRank}` : '–'} />
+                  <StatTile label="Category rank" value={ranking.categoryRank ? `#${ranking.categoryRank}` : '–'} />
+                </StatGrid>
+                <FormGuide form={ranking.form} />
               </>
             ) : (
-              <p className="text-cric-muted text-center py-8">No statistics available yet.</p>
+              <EmptyState icon="chart" title="No statistics available yet." description="They appear after this team's first scored match." />
             )}
-          </Card>
+          </div>
         )}
 
-        {/* ──── Matches Tab ──── */}
-        {activeTab === 'matches' && (
-          <Card className="gap-0 sm:p-8">
-            <h2 className="text-2xl font-black text-cric-accent mb-6">Recent Matches</h2>
-            {recentMatches.length === 0 ? (
-              <p className="text-cric-muted text-center py-8">No completed matches yet.</p>
-            ) : (
-              <div className="space-y-3">
-                {recentMatches.map(match => (
-                  <TeamMatchRow key={match._id} match={match} teamId={id} result />
-                ))}
-              </div>
-            )}
-          </Card>
-        )}
-
-        {/* ──── Branches Tab ──── */}
         {activeTab === 'branches' && (
-          <Card className="gap-0 sm:p-8">
-            <h2 className="text-2xl font-black text-cric-accent mb-6">
-              <Icon name="branch" /> {team.organization || 'Organization'} Branches
-            </h2>
+          <div className="space-y-4">
+            <SectionHeader title={`${team.organization || 'Organization'} branches`} count={branches?.length || null} />
             {branches && branches.length > 0 ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                {branches.map(branch => (
-                  <Link
-                    key={branch._id}
-                    to={`/teams/${branch._id}`}
-                    className="rounded-ui border border-ui-divider bg-ui-bg p-5 transition-colors hover:bg-ui-surface hover:shadow-sm outline-none focus-visible:ring-2 focus-visible:ring-ui-focus"
-                  >
-                    <p className="font-bold text-cric-accent text-lg">{branch.name}</p>
-                    <p className="text-sm text-cric-muted">{branch.branchName}{branch.city ? `, ${branch.city}` : ''}</p>
-                    <p className="text-sm text-cric-muted mt-2">{branch.players?.length || 0} players</p>
-                  </Link>
+              <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {branches.map((branch) => (
+                  <li key={branch._id} className="flex">
+                    <EntityCard
+                      as={Link}
+                      to={`/teams/${branch._id}`}
+                      className="relative w-full"
+                      title={branch.name}
+                      subtitle={[branch.branchName, branch.city].filter(Boolean).join(', ') || undefined}
+                      meta={[{ label: `${branch.players?.length || 0} players`, icon: 'users' }]}
+                    />
+                  </li>
                 ))}
-              </div>
+              </ul>
             ) : (
-              <p className="text-cric-muted text-center py-8">No other branches for this organization.</p>
+              <EmptyState icon="branch" title="No other branches for this organization." />
             )}
-          </Card>
+          </div>
         )}
 
         {activeTab === 'posts' && (
-          <Card>
+          <div className="rounded-xl border border-border bg-card p-4">
             <PostsTab kind="team" subjectId={id} subjectName={team.name} />
-          </Card>
+          </div>
         )}
-      </TabsContent>
-      </Tabs>
+      </DetailTabs>
     </div>
   );
 }
@@ -826,33 +638,27 @@ export default function TeamProfile() {
 const socialButtons = (team) => {
   const sl = (key, legacy) => team.socialLinks?.[key] || team[legacy];
   const links = [
-    ['facebook', 'Facebook', '#1877F2', 'f', sl('facebook', 'facebookUrl')],
-    ['instagram', 'Instagram', '#E4405F', 'ig', sl('instagram', 'instagramUrl')],
-    ['twitter', 'X', '#000000', 'X', sl('twitter', 'twitterUrl')],
-    ['youtube', 'YouTube', '#FF0000', 'play', sl('youtube', 'youtubeUrl')],
-    ['whatsapp', 'WhatsApp', '#25D366', 'wa', sl('whatsapp', '')],
-  ].filter(([,,, , url]) => url);
+    ['facebook', 'Facebook', 'facebook', sl('facebook', 'facebookUrl')],
+    ['instagram', 'Instagram', 'instagram', sl('instagram', 'instagramUrl')],
+    ['twitter', 'X', 'twitter', sl('twitter', 'twitterUrl')],
+    ['youtube', 'YouTube', 'youtube', sl('youtube', 'youtubeUrl')],
+    ['whatsapp', 'WhatsApp', 'whatsapp', sl('whatsapp', '')],
+  ].filter(([, , , url]) => url);
   if (links.length === 0) {
-    return <p className="text-cric-muted text-sm">No social links available</p>;
+    return <p className="text-sm text-muted-foreground">No social links available</p>;
   }
   return (
-    <div className="flex flex-wrap gap-2 mt-2">
-      {links.map(([key, label, color, icon, url]) => (
-        <SocialBtn key={key} url={url} label={label} color={color} icon={icon} />
+    <ul className="flex flex-wrap gap-2" aria-label="Social links">
+      {links.map(([key, label, icon, url]) => (
+        <li key={key}>
+          <Button asChild variant="outline" size="sm">
+            <a href={url} target="_blank" rel="noopener noreferrer">
+              {hasIcon(icon) ? <Icon name={icon} /> : null}
+              {label}
+            </a>
+          </Button>
+        </li>
       ))}
-    </div>
+    </ul>
   );
 };
-
-const SocialBtn = ({ url, label, color, icon }) => (
-  <a
-    href={url}
-    target="_blank"
-    rel="noopener noreferrer"
-    title={label}
-    className="inline-flex min-h-11 items-center gap-1.5 rounded-ui px-3 text-sm font-bold text-white transition-opacity hover:opacity-90 outline-none focus-visible:ring-2 focus-visible:ring-ui-focus focus-visible:ring-offset-2"
-    style={{ backgroundColor: color }}
-  >
-    {hasIcon(icon) ? <Icon name={icon} /> : icon} {label}
-  </a>
-);

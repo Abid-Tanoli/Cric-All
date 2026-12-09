@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { teamPreviewUrl, playerPreviewUrl, postPreviewUrl } from "./communityConfig";
 import { Icon } from "@shared/ui/icons";
+import { Button } from "@shared/ui/shadcn";
 
 // A simple, dependency-free share menu.
 //
@@ -38,8 +39,9 @@ async function enrichWithOpenGraph(previewHref) {
   }
 }
 
-// tone="onNight" is for a dark band (Night Ink or a team hero): white text, as the default muted text is too faint there.
-export default function ShareMenu({ kind = "post", id, title = "", onShare, disabled, tone = "default" }) {
+// variant is the kit Button variant of the trigger: "ghost" in a post's action
+// row, "outline" in a page header next to the other header actions.
+export default function ShareMenu({ kind = "post", id, title = "", onShare, disabled, variant = "ghost" }) {
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
 
@@ -88,16 +90,17 @@ export default function ShareMenu({ kind = "post", id, title = "", onShare, disa
 
   return (
     <div className="relative inline-block" data-testid="share-menu">
-      <button
+      <Button
         type="button"
+        variant={variant}
         onClick={() => setOpen((v) => !v)}
         disabled={disabled}
         aria-haspopup="menu"
         aria-expanded={open}
-        className={`min-h-[40px] rounded-lg px-3 text-sm font-black capitalize transition disabled:opacity-60 ${tone === "onNight" ? "text-night-foreground hover:underline underline-offset-2" : "text-cric-muted hover:text-cric-accent"}`}
       >
+        <Icon name="share" />
         Share
-      </button>
+      </Button>
 
       {open ? (
         <>
@@ -110,7 +113,7 @@ export default function ShareMenu({ kind = "post", id, title = "", onShare, disa
           />
           <div
             role="menu"
-            className="absolute right-0 z-20 mt-2 w-52 overflow-hidden rounded-xl border border-cric-border bg-cric-card shadow-xl"
+            className="absolute right-0 z-20 mt-2 w-52 overflow-hidden rounded-xl border border-border bg-popover text-popover-foreground shadow-lg"
           >
             {MENU_ITEMS.map((item) => (
               <a
@@ -120,7 +123,7 @@ export default function ShareMenu({ kind = "post", id, title = "", onShare, disa
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={handleLinkClick}
-                className="flex items-center gap-3 px-4 py-3 text-sm font-bold text-cric-text hover:bg-cric-bg"
+                className="flex items-center gap-3 px-4 py-3 font-semibold text-foreground hover:bg-accent"
               >
                 <Icon name={item.icon} />
                 {item.label}
@@ -134,7 +137,7 @@ export default function ShareMenu({ kind = "post", id, title = "", onShare, disa
                   handleNative();
                   setOpen(false);
                 }}
-                className="flex w-full items-center gap-3 px-4 py-3 text-sm font-bold text-cric-text hover:bg-cric-bg"
+                className="flex w-full items-center gap-3 px-4 py-3 font-semibold text-foreground hover:bg-accent"
               >
                 <span aria-hidden="true"><Icon name="smartphone" /></span>
                 Share via device
@@ -144,12 +147,12 @@ export default function ShareMenu({ kind = "post", id, title = "", onShare, disa
               type="button"
               role="menuitem"
               onClick={handleCopy}
-              className="flex w-full items-center gap-3 border-t border-cric-border px-4 py-3 text-sm font-bold text-cric-text hover:bg-cric-bg"
+              className="flex w-full items-center gap-3 border-t border-border px-4 py-3 font-semibold text-foreground hover:bg-accent"
             >
               <span aria-hidden="true"><Icon name="link" /></span>
               {copied ? "Copied!" : "Copy link"}
             </button>
-            <p className="border-t border-cric-border px-4 py-2 text-sm font-semibold text-cric-muted">
+            <p className="border-t border-border px-4 py-2 text-sm text-muted-foreground">
               Instagram: use “Share via device” or copy the link.
             </p>
           </div>

@@ -16,7 +16,7 @@ function StatusLabel({ status }) {
         ? "bg-destructive/10 text-destructive"
         : "bg-muted text-muted-foreground";
   return (
-    <span className={`px-2 py-0.5 rounded text-sm font-black capitalize ${tone}`}>
+    <span className={`px-2 py-0.5 rounded text-sm font-bold capitalize ${tone}`}>
       {label}
     </span>
   );
@@ -46,19 +46,19 @@ function BracketTeam({ team, completed = false, showScore = true }) {
   const score = team.score;
   return (
     <div className={`flex items-center gap-2 px-3 py-2 ${isWinner ? "bg-success/10" : ""}`}>
-      <span className="w-6 h-6 rounded bg-white border border-cric-border flex items-center justify-center overflow-hidden shrink-0">
+      <span className="w-6 h-6 rounded bg-white border border-border flex items-center justify-center overflow-hidden shrink-0">
         {team.logo ? (
           <img src={team.logo} alt="" className="w-5 h-5 object-contain" />
         ) : (
-          <span className="text-sm font-bold text-cric-muted">{name.charAt(0)}</span>
+          <span className="text-sm font-bold text-muted-foreground">{name.charAt(0)}</span>
         )}
       </span>
-      <span className={`flex-1 truncate text-sm ${isWinner ? "font-black text-cric-text" : "font-semibold text-cric-text/80"}`}>
+      <span className={`flex-1 truncate text-sm ${isWinner ? "font-bold text-foreground" : "font-semibold text-foreground/80"}`}>
         {name}
-        {isWinner && <span className="ml-1 text-sm font-black text-success">W</span>}
+        {isWinner && <span className="ml-1 text-sm font-bold text-success">W</span>}
       </span>
       {showScore && score && (
-        <span className="text-sm font-bold text-cric-muted tabular-nums">
+        <span className="text-sm font-bold text-muted-foreground tabular-nums">
           {score.runs}/{score.wickets}
         </span>
       )}
@@ -77,13 +77,13 @@ function BracketPlaceholder({ match }) {
   return (
     <div
       data-testid={`bracket-placeholder-${match.stage || "unknown"}`}
-      className="border border-dashed border-cric-border rounded-xl overflow-hidden bg-cric-bg/40"
+      className="border border-dashed border-border rounded-xl overflow-hidden bg-background/40"
     >
-      <p className="px-3 py-2 text-center text-sm font-black capitalize text-cric-muted">
+      <p className="px-3 py-2 text-center text-sm font-bold capitalize text-muted-foreground">
         {heading}
       </p>
       {teams.length ? (
-        <div className="divide-y divide-cric-border">
+        <div className="divide-y divide-border">
           {teams.map((team, index) => (
             <BracketTeam
               key={team._id || team.name || index}
@@ -94,7 +94,7 @@ function BracketPlaceholder({ match }) {
           ))}
         </div>
       ) : (
-        <p className="pb-3 text-center text-sm text-cric-muted/60">Awaiting previous round</p>
+        <p className="pb-3 text-center text-sm text-muted-foreground/60">Awaiting previous round</p>
       )}
     </div>
   );
@@ -107,16 +107,16 @@ function BracketFooter({ match, completed }) {
 
   if (completed && description) {
     return (
-      <div className="px-3 py-2 border-t border-cric-border bg-cric-bg/30">
-        <p className="text-sm font-bold text-cric-text/80 line-clamp-2">{description}</p>
+      <div className="px-3 py-2 border-t border-border bg-background/30">
+        <p className="text-sm font-bold text-foreground/80 line-clamp-2">{description}</p>
       </div>
     );
   }
   if (!startAt && !venue) return null;
   return (
-    <div className="px-3 py-2 border-t border-cric-border bg-cric-bg/30">
-      {startAt && <p className="text-sm font-bold text-cric-text/80">{startAt}</p>}
-      {venue && <p className="text-sm font-semibold text-cric-muted">{venue}</p>}
+    <div className="px-3 py-2 border-t border-border bg-background/30">
+      {startAt && <p className="text-sm font-bold text-foreground/80">{startAt}</p>}
+      {venue && <p className="text-sm font-semibold text-muted-foreground">{venue}</p>}
     </div>
   );
 }
@@ -131,15 +131,15 @@ function BracketMatch({ match }) {
     <Link
       to={`/match/${match.matchId}`}
       data-testid={`bracket-match-${match.matchId}`}
-      className="block border border-cric-border rounded-xl overflow-hidden bg-cric-card hover:shadow-md hover:border-cric-accent/40 transition-all"
+      className="block border border-border rounded-xl overflow-hidden bg-card hover:bg-accent hover:border-link/40 transition-colors"
     >
-      <div className="flex items-center justify-between gap-2 px-3 py-2 border-b border-cric-border bg-cric-bg/60">
-        <span className="text-sm font-black capitalize text-cric-muted">
+      <div className="flex items-center justify-between gap-2 px-3 py-2 border-b border-border bg-background/60">
+        <span className="text-sm font-bold capitalize text-muted-foreground">
           {match.stageLabel || "Match"}
         </span>
         <StatusLabel status={match.status} />
       </div>
-      <div className="divide-y divide-cric-border">
+      <div className="divide-y divide-border">
         {teams.length ? (
           teams.map((team, index) => (
             <BracketTeam
@@ -151,8 +151,8 @@ function BracketMatch({ match }) {
           ))
         ) : (
           <>
-            <div className="px-3 py-2 text-sm font-semibold text-cric-muted">TBD</div>
-            <div className="px-3 py-2 text-sm font-semibold text-cric-muted">TBD</div>
+            <div className="px-3 py-2 text-sm font-semibold text-muted-foreground">TBD</div>
+            <div className="px-3 py-2 text-sm font-semibold text-muted-foreground">TBD</div>
           </>
         )}
       </div>
@@ -165,23 +165,23 @@ function Bracket({ bracket, tournament }) {
   const stages = (bracket?.stages || []).filter((stage) => (stage.matches || []).length > 0);
   if (!stages.length) {
     return (
-      <div className="bg-cric-card rounded-2xl shadow-sm p-12 text-center border border-cric-border">
-        <p className="text-cric-muted font-bold text-lg mb-2">Bracket Not Available</p>
-        <p className="text-sm text-cric-muted/60">The knockout draw will appear when fixtures are created.</p>
+      <div className="bg-card rounded-xl p-12 text-center border border-border">
+        <p className="text-muted-foreground font-bold text-lg mb-2">Bracket Not Available</p>
+        <p className="text-sm text-muted-foreground/60">The knockout draw will appear when fixtures are created.</p>
       </div>
     );
   }
 
   return (
-    <div className="bg-cric-card rounded-2xl shadow-sm overflow-hidden border border-cric-border">
-      <div className="p-6 border-b border-cric-border bg-night text-white">
-        <h3 className="text-xl font-black tracking-tight">Knockout Bracket</h3>
-        <p className="text-sm text-white/60 mt-1">{tournament?.name}</p>
+    <div className="bg-card rounded-xl overflow-hidden border border-border">
+      <div className="p-6 border-b border-border bg-muted text-foreground">
+        <h3 className="text-xl font-bold">Knockout Bracket</h3>
+        <p className="text-sm text-muted-foreground mt-1">{tournament?.name}</p>
       </div>
       <div className="p-4 sm:p-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {stages.map((stage) => (
           <section key={stage.stage} className="min-w-0">
-            <h4 className="text-sm font-black capitalize text-cric-muted mb-3">{stage.label}</h4>
+            <h4 className="text-sm font-bold capitalize text-muted-foreground mb-3">{stage.label}</h4>
             <div className="space-y-3">
               {(stage.matches || []).map((match, index) => (
                 <BracketMatch key={match.matchId || `placeholder-${stage.stage}-${index}`} match={match} />
@@ -191,9 +191,9 @@ function Bracket({ bracket, tournament }) {
         ))}
       </div>
       {bracket?.champion?._id && (
-        <div className="px-4 sm:px-6 py-4 border-t border-cric-border bg-success/10 flex items-center gap-3">
-          <span className="text-sm font-black text-success">Champion</span>
-          <Link to={`/teams/${bracket.champion._id}`} className="font-black text-cric-text hover:text-cric-accent">
+        <div className="px-4 sm:px-6 py-4 border-t border-border bg-success/10 flex items-center gap-3">
+          <span className="text-sm font-bold text-success">Champion</span>
+          <Link to={`/teams/${bracket.champion._id}`} className="font-bold text-foreground hover:text-link">
             {bracket.champion.name || bracket.champion.shortName}
           </Link>
         </div>
@@ -208,9 +208,9 @@ export default function TableTab({ standings = [], bracket = null, tournament })
 
   if (!hasBracket && !hasPoints) {
     return (
-      <div className="bg-cric-card rounded-2xl shadow-sm p-12 text-center border border-cric-border">
-        <p className="text-cric-muted font-bold text-lg mb-2">Points Table Not Available</p>
-        <p className="text-sm text-cric-muted/60">Standings will appear after matches are played.</p>
+      <div className="bg-card rounded-xl p-12 text-center border border-border">
+        <p className="text-muted-foreground font-bold text-lg mb-2">Points Table Not Available</p>
+        <p className="text-sm text-muted-foreground/60">Standings will appear after matches are played.</p>
       </div>
     );
   }
@@ -220,14 +220,14 @@ export default function TableTab({ standings = [], bracket = null, tournament })
       {hasBracket && <Bracket bracket={bracket} tournament={tournament} />}
 
       {hasPoints && (
-        <div className="bg-cric-card rounded-2xl shadow-sm overflow-hidden border border-cric-border">
-          <div className="p-6 border-b border-cric-border bg-night text-white">
-            <h3 className="text-xl font-black tracking-tight">Points Table</h3>
-            <p className="text-sm text-white/60 mt-1">{tournament?.name}</p>
+        <div className="bg-card rounded-xl overflow-hidden border border-border">
+          <div className="p-6 border-b border-border bg-muted text-foreground">
+            <h3 className="text-xl font-bold">Points Table</h3>
+            <p className="text-sm text-muted-foreground mt-1">{tournament?.name}</p>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-sm text-left">
-              <thead className="bg-cric-bg text-cric-muted capitalize text-sm font-bold">
+              <thead className="bg-background text-muted-foreground capitalize text-sm font-bold">
                 <tr>
                   <th className="px-4 py-3">Pos</th>
                   <th className="px-4 py-3">Team</th>
@@ -236,37 +236,37 @@ export default function TableTab({ standings = [], bracket = null, tournament })
                   <th className="px-2 py-3 text-center">L</th>
                   <th className="px-2 py-3 text-center">T/NR</th>
                   <th className="px-4 py-3 text-center">NRR</th>
-                  <th className="px-4 py-3 text-center bg-cric-card text-link">PTS</th>
+                  <th className="px-4 py-3 text-center bg-card text-link">PTS</th>
                   <th className="px-4 py-3">Form</th>
                   <th className="px-4 py-3">Next</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border">
                 {standings.map((entry, idx) => (
-                  <tr key={entry.team?._id || idx} className={idx < 4 ? "bg-success/30" : "hover:bg-cric-bg"}>
-                    <td className="px-4 py-4 font-bold text-cric-muted">{idx + 1}</td>
+                  <tr key={entry.team?._id || idx} className={idx < 4 ? "bg-success/30" : "hover:bg-background"}>
+                    <td className="px-4 py-4 font-bold text-muted-foreground">{idx + 1}</td>
                     <td className="px-4 py-4">
-                      <Link to={`/teams/${entry.team?._id}`} className="flex items-center gap-3 hover:text-cric-accent">
-                        <span className="w-8 h-8 rounded bg-white border border-cric-border flex items-center justify-center overflow-hidden">
+                      <Link to={`/teams/${entry.team?._id}`} className="flex items-center gap-3 hover:text-link">
+                        <span className="w-8 h-8 rounded bg-white border border-border flex items-center justify-center overflow-hidden">
                           {entry.team?.logo ? (
                             <img src={entry.team.logo} alt="" className="w-6 h-6 object-contain" />
                           ) : (
                             <span className="text-sm font-bold">{entry.team?.shortName || "T"}</span>
                           )}
                         </span>
-                        <span className="font-bold text-cric-text">{entry.team?.name || entry.team?.shortName}</span>
+                        <span className="font-bold text-foreground">{entry.team?.name || entry.team?.shortName}</span>
                       </Link>
                     </td>
                     <td className="px-2 py-4 text-center font-medium">{entry.matchesPlayed || 0}</td>
                     <td className="px-2 py-4 text-center text-success font-bold">{entry.won || 0}</td>
                     <td className="px-2 py-4 text-center text-destructive font-bold">{entry.lost || 0}</td>
-                    <td className="px-2 py-4 text-center text-cric-muted font-medium">
+                    <td className="px-2 py-4 text-center text-muted-foreground font-medium">
                       {(entry.tied || 0) + (entry.noResult || 0)}
                     </td>
-                    <td className="px-4 py-4 text-center font-bold text-cric-accent">
+                    <td className="px-4 py-4 text-center font-bold text-link">
                       {Number(entry.netRunRate || 0).toFixed(3)}
                     </td>
-                    <td className="px-4 py-4 text-center font-black bg-cric-card text-link text-lg">{entry.points || 0}</td>
+                    <td className="px-4 py-4 text-center font-bold bg-card text-link text-lg">{entry.points || 0}</td>
                     <td className="px-4 py-4">
                       <div className="flex gap-1">
                         {(entry.form || []).map((f, i) => (
@@ -275,9 +275,9 @@ export default function TableTab({ standings = [], bracket = null, tournament })
                         {(!entry.form || entry.form.length === 0) && <span className="text-sm text-muted-foreground">-</span>}
                       </div>
                     </td>
-                    <td className="px-4 py-4 text-sm text-cric-muted">
+                    <td className="px-4 py-4 text-sm text-muted-foreground">
                       {entry.next ? (
-                        <Link to={`/match/${entry.next.matchId}`} className="font-bold text-cric-text hover:text-cric-accent">
+                        <Link to={`/match/${entry.next.matchId}`} className="font-bold text-foreground hover:text-link">
                           vs {entry.next.opponent}
                           <span className="block text-sm font-normal">
                             {entry.next.startAt ? new Date(entry.next.startAt).toLocaleDateString("en-US", { month: "short", day: "numeric" }) : ""}
