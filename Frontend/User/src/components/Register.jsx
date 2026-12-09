@@ -11,25 +11,28 @@ import { Icon } from "@shared/ui/icons";
 
 const hasGoogleClientId = Boolean(import.meta.env.VITE_GOOGLE_CLIENT_ID && import.meta.env.VITE_GOOGLE_CLIENT_ID !== 'your_google_client_id.apps.googleusercontent.com');
 
-const organizationCategories = [
-  'School',
-  'College',
-  'University',
-  'Organization',
-  'Business',
-  'Industry',
-  'Club',
-  'Academy',
-  'League',
-  'Other',
-];
+// The account's informational category, taken from the card the person chose.
+// The organization's real type is set in the club form after sign-up.
+const CATEGORY_BY_BRANCH = {
+  local_club: 'Club',
+  registered_club: 'Club',
+  institution: 'School',
+  company: 'Business',
+  foundation: 'Organization',
+};
+
+/** The club form, with the chosen type and the name typed at sign-up. */
+function clubFormPath(orgType, organizationName = '') {
+  const params = new URLSearchParams({ orgType });
+  const cleanName = organizationName.trim();
+  if (cleanName) params.set('name', cleanName);
+  return `/organization/new?${params.toString()}`;
+}
 
 export default function Register({ onSuccess, onCancel, embedded = false }) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [accountType, setAccountType] = useState('handler');
-  const [organizationCategory, setOrganizationCategory] = useState('School');
   const [organizationName, setOrganizationName] = useState('');
   const [phone, setPhone] = useState('');
   const [joinIntent, setJoinIntent] = useState('');
@@ -45,15 +48,15 @@ export default function Register({ onSuccess, onCancel, embedded = false }) {
   });
 
   const branch = REGISTRATION_BRANCHES.find((item) => item.key === branchKey) || null;
+  // Every organization card (picked here or preselected by ?branch / ?orgType)
+  // signs the person up as a club admin; the club itself is made afterwards.
+  const accountType = branch?.orgType ? 'organization_admin' : 'handler';
 
   const chooseBranch = (next) => {
     setBranchKey(next.key);
     setErr(null);
     if (next.orgType && getStoredUser()) {
-      navigate(`/organization/new?orgType=${next.orgType}`, { replace: true });
-    } else if (next.orgType) {
-      // Keep the sign-up fields unchanged; only remember which org form to open.
-      setAccountType('organization_admin');
+      navigate(clubFormPath(next.orgType), { replace: true });
     }
   };
 
@@ -61,7 +64,9 @@ export default function Register({ onSuccess, onCancel, embedded = false }) {
     const signedInUser = postSignup.user;
     setPostSignup(null);
     if (branch?.orgType) {
-      navigate(`/organization/new?orgType=${branch.orgType}`, { replace: true });
+      // The club form is the only place the organization is created, so it
+      // gets its type, location and first team, and there is never a twin.
+      navigate(clubFormPath(branch.orgType, organizationName), { replace: true });
     } else {
       onSuccess?.(signedInUser);
     }
@@ -111,7 +116,7 @@ export default function Register({ onSuccess, onCancel, embedded = false }) {
     try {
       const data = await register(name, email, password, {
         accountType,
-        organizationCategory,
+        organizationCategory: CATEGORY_BY_BRANCH[branch?.key] || 'Other',
         organizationName,
         phone,
         joinIntent,
@@ -321,23 +326,16 @@ export default function Register({ onSuccess, onCancel, embedded = false }) {
 
               <div className="rounded-xl border border-cric-border bg-cric-bg p-4">
                 <p className="mb-3 text-sm font-black text-cric-muted">Handler details</p>
-                <div className="grid gap-4 md:grid-cols-2">
-                  <select aria-label="Organization category"
-                    value={organizationCategory}
-                    onChange={e => setOrganizationCategory(e.target.value)}
-                    className="w-full rounded-lg border border-cric-border bg-cric-card px-3 py-3 text-sm font-bold text-cric-text focus:outline-none focus:ring-2 focus:ring-cric-accent/30 focus:border-cric-accent"
-                  >
-                    {organizationCategories.map(category => (
-                      <option key={category} value={category}>{category}</option>
-                    ))}
-                  </select>
-                  <input
-                    placeholder="Organization, school, college, club or league name"
-                    value={organizationName}
-                    onChange={e => setOrganizationName(e.target.value)}
-                    className="w-full rounded-lg border border-cric-border bg-cric-card px-3 py-3 text-sm font-semibold text-cric-text focus:outline-none focus:ring-2 focus:ring-cric-accent/30 focus:border-cric-accent"
-                  />
-                </div>
+                <input
+                  aria-label="Organization name"
+                  placeholder="Organization, school, college, club or league name"
+                  value={organizationName}
+                  onChange={e => setOrganizationName(e.target.value)}
+                  className="w-full rounded-lg border border-cric-border bg-cric-card px-3 py-3 text-sm font-semibold text-cric-text focus:outline-none focus:ring-2 focus:ring-cric-accent/30 focus:border-cric-accent"
+                />
+                <p className="mt-2 text-sm font-semibold text-cric-muted">
+                  After you verify your email, you add your club&apos;s details and its first team is created.
+                </p>
                 <div className="mt-4">
                   <input
                     placeholder="What will you manage? e.g. school league, club tournament"
