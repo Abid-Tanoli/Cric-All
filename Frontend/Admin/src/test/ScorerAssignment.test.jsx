@@ -53,7 +53,10 @@ describe("ScorerAssignment", () => {
   it("lists the club members for the chosen fixture and saves the ticks", async () => {
     render(<ScorerAssignment />);
 
-    fireEvent.change(await screen.findByLabelText("Fixture"), { target: { value: "m1" } });
+    // The select is on screen before the fixtures load. Choosing "m1" before
+    // its option exists leaves the select empty, so wait for the option.
+    await screen.findByRole("option", { name: /alpha v beta/i });
+    fireEvent.change(screen.getByLabelText("Fixture"), { target: { value: "m1" } });
 
     const ann = await screen.findByLabelText("assign Ann");
     fireEvent.click(ann);
