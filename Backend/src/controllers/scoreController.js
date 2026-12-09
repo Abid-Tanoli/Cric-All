@@ -19,6 +19,7 @@ import { computeChaseState } from "../utils/resultHelpers.js";
 import { getBowlerQuota, getBowlerBalls, isOverInProgress, currentOverNumber, previousCompletedOver, overBowlerMatches } from "../services/scoring/bowlerRules.js";
 import { ensureMatchInnings } from "../utils/matchInnings.js";
 import { computeBallAccounting } from "../services/scoring/ballAccounting.js";
+import { inningsOrderProblem, laterInningsProblem } from "../services/scoring/inningsOrder.js";
 
 // Match-level AI commentary is opt-in. Documents saved before the field existed
 // read as false and keep the deterministic commentary path.
@@ -167,6 +168,11 @@ export const updateScore = async (req, res) => {
     }
     if (innings.status === "completed") {
       return res.status(409).json({ message: "Cannot score a completed innings", code: "INNINGS_COMPLETED" });
+    }
+    // Innings are played in order (see services/scoring/inningsOrder.js).
+    const orderProblem = inningsOrderProblem(match, inningsIndex);
+    if (orderProblem) {
+      return res.status(409).json(orderProblem);
     }
     wicketType = normalizeWicketType(wicketType);
 
@@ -1311,6 +1317,12 @@ export const revertLastBall = async (req, res) => {
     }
     if (!innings || !innings.oversHistory || innings.oversHistory.length === 0) {
       return res.status(400).json({ message: "No balls to revert" });
+    }
+    // Undoing the last ball of an innings reopens it, so an earlier innings
+    // can only be undone once every later innings is empty again.
+    const laterProblem = laterInningsProblem(match, inningsIndex, { undo: true });
+    if (laterProblem) {
+      return res.status(409).json(laterProblem);
     }
 
     // Walk back over any empty overs left behind by an earlier revert.

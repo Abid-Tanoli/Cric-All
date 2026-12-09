@@ -16,6 +16,7 @@ Groups: **Added** (new), **Changed** (behaviour changed), **Fixed** (bug), **Sec
 - Kit `Card` has a border and no shadow, on the tokens.css colours; kit `Badge` has `live`, `neutral` and `warning` variants and 14px text ([#143](https://github.com/Abid-Tanoli/Cric-All/pull/143)).
 
 ### Fixed
+- Scoring keeps innings in order. The server used to take balls for innings 2 while innings 1 was still being played, and then closed the match with a result; it now answers 409 `INNINGS_NOT_STARTED`, refuses balls for an innings once a later one has begun (`LATER_INNINGS_STARTED`), and Undo takes the later innings' balls off first.
 - Sign-up as a club, school, company or foundation no longer makes a second club. The server used to create a bare copy at sign-up (typed "other", no team, category School by default) before the app opened the club form, so new owners ended up with two clubs of the same name. Sign-up now makes the account only, the redundant category picker is gone, and the club form opens with the name already filled in, so the one club gets its real type and first team
 
 ### Maintenance
