@@ -4,6 +4,9 @@ import Loader from "./Loader";
 import ErrorState from "./ErrorState";
 import { getCurrentMatches } from "../../services/cricApi";
 import { useCricketProviderStatus, isProviderConfigured } from "../../hooks/useCricketProviderStatus";
+import { Button } from "@shared/ui/shadcn";
+import { Icon } from "@shared/ui/icons";
+import { EmptyState, SectionHeader } from "@shared/ui/patterns";
 
 export default function LiveMatchesSection() {
   const [matches, setMatches] = useState([]);
@@ -38,22 +41,23 @@ export default function LiveMatchesSection() {
     if (providerStatus !== null) loadLiveMatches();
   }, [loadLiveMatches, providerStatus]);
 
-  if (providerStatus !== null && !providerConfigured) return null;
+  // Nothing until the status is known: a heading that shows and then vanishes
+  // made the Matches page jump (CLS) on every visit without a provider.
+  if (!providerConfigured) return null;
 
   return (
-    <section className="mb-10">
-      <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h2 className="flex items-center gap-2 text-xl font-black capitalize tracking-tight text-cric-accent">
-            <span className="h-6 w-2 rounded-full bg-destructive" />
-            CricAll Live Matches
-          </h2>
-          <p className="text-sm font-semibold text-cric-muted">Live scores are cached briefly to protect API quota.</p>
-        </div>
-        <button onClick={loadLiveMatches} className="rounded-xl bg-cric-accent px-4 py-2 text-sm font-black capitalize text-cric-on-accent">
-          Refresh
-        </button>
-      </div>
+    <section aria-labelledby="provider-live" className="space-y-4">
+      <SectionHeader
+        id="provider-live"
+        title="Other live matches"
+        description="From the live cricket data provider, refreshed every few minutes."
+        action={
+          <Button variant="outline" onClick={loadLiveMatches}>
+            <Icon name="refresh" />
+            Refresh
+          </Button>
+        }
+      />
 
       {loading ? (
         <Loader label="Loading external live scores..." />
@@ -64,9 +68,7 @@ export default function LiveMatchesSection() {
           {matches.map((match) => <LiveScoreCard key={match.id} match={match} />)}
         </div>
       ) : (
-        <div className="rounded-2xl bg-cric-card p-8 text-center text-sm font-bold text-cric-muted ring-1 ring-cric-border">
-          No external live matches right now.
-        </div>
+        <EmptyState icon="tv" title="No other live matches right now." />
       )}
     </section>
   );

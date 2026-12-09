@@ -1,47 +1,30 @@
 import React from "react";
 import BlogGallery from "../components/BlogGallery";
 import { featureFlags } from "../config/features";
+import { EmptyState, PageHeader, SectionHeader } from "@shared/ui/patterns";
 
+// D1 (template A): a light PageHeader and plain section headings, no Night band.
 export default function News() {
+  const showBlogs = featureFlags().blogs;
   return (
-    <div className="bg-cric-bg min-h-screen">
-      <div className="bg-night pt-32 pb-20 px-4 text-center relative overflow-hidden">
-        
-        <div className="max-w-4xl mx-auto relative z-10">
-          <h1 className="text-5xl md:text-7xl font-black text-night-foreground italic capitalize tracking-tighter leading-none mb-6">
-            Latest <span className="text-primary">Stories</span>
-          </h1>
-          <p className="text-night-muted text-lg md:text-xl font-bold max-w-2xl mx-auto">
-            Official reports, press releases, and behind-the-scenes insights from the league.
-          </p>
-        </div>
-      </div>
+    <div className="page-container space-y-8 pb-8">
+      <PageHeader title="News" description="Reports, press releases and match analysis from CricAll." className="pb-0" />
 
-      <div className="max-w-7xl mx-auto px-4 py-20">
-         <div className="space-y-16">
-            {featureFlags().blogs && (
-              <>
-                <section>
-                   <div className="flex items-center gap-4 mb-12">
-                      <div className="h-0.5 flex-1 bg-cric-border" />
-                      <h2 className="text-2xl font-black text-cric-accent tracking-tighter italic">Top Headlines</h2>
-                      <div className="h-0.5 flex-1 bg-cric-border" />
-                   </div>
-                   <BlogGallery category="General" />
-                </section>
+      {showBlogs ? (
+        <>
+          <section aria-labelledby="news-headlines" className="space-y-4">
+            <SectionHeader id="news-headlines" title="Top headlines" />
+            <BlogGallery category="General" />
+          </section>
 
-                <section>
-                   <div className="flex items-center gap-4 mb-12">
-                      <div className="h-0.5 flex-1 bg-cric-border" />
-                      <h2 className="text-2xl font-black text-cric-accent tracking-tighter italic">Match Analysis</h2>
-                      <div className="h-0.5 flex-1 bg-cric-border" />
-                   </div>
-                   <BlogGallery category="Match" />
-                </section>
-              </>
-            )}
-         </div>
-      </div>
+          <section aria-labelledby="news-analysis" className="space-y-4">
+            <SectionHeader id="news-analysis" title="Match analysis" />
+            <BlogGallery category="Match" />
+          </section>
+        </>
+      ) : (
+        <EmptyState icon="news" title="No stories yet." description="Check back soon for reports and match analysis." />
+      )}
     </div>
   );
 }

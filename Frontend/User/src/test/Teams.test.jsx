@@ -20,6 +20,6 @@ describe('Teams', () => {
         </MemoryRouter>
       </ThemeProvider>
     )
-    expect(screen.getByText('Loading Teams...')).toBeInTheDocument()
+    expect(screen.getByText('Loading teams...')).toBeInTheDocument()
   })
 })

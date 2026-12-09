@@ -3,15 +3,18 @@ import { Link, useSearchParams } from "react-router-dom";
 import { api } from "../services/api";
 import SeriesCard from "../components/cricapi/SeriesCard";
 import Loader from "../components/cricapi/Loader";
-import ErrorState from "../components/cricapi/ErrorState";
+import ProviderErrorState from "../components/cricapi/ErrorState";
 import { orgTypeFromSearchParams } from "../components/OrgTypeFilter";
 import LevelFilter from "../components/LevelFilter";
 import AgeFilter from "../components/AgeFilter";
-import FilterBar, { ClearFilters, FilterSelect } from "../components/FilterBar";
+import { ClearFilters, FilterSelect } from "../components/FilterBar";
+import useFilterCount from "../hooks/useFilterCount";
 import { activeAgeGroup } from "../utils/ageGroups";
 import { useCricketProviderStatus, isProviderConfigured } from "../hooks/useCricketProviderStatus";
 import { buildTournamentAwards } from "../utils/tournamentAwards";
 import { Icon } from "@shared/ui/icons";
+import { Badge, Button, Input } from "@shared/ui/shadcn";
+import { EmptyState, EntityCard, ErrorState, PageHeader, ResponsiveFilters, SectionHeader } from "@shared/ui/patterns";
 
 const LOCAL_TYPES = ["single-match", "series", "tri-series", "tournament", "world-cup", "champions-trophy", "league"];
 
@@ -20,10 +23,25 @@ const typeLabel = (type) => {
   return words.charAt(0).toUpperCase() + words.slice(1);
 };
 
+const URL_FILTER_KEYS = ["orgType", "ageGroup"];
+
+// Sentence case, one variant per meaning: red only while something is being played.
+const STATUS_BADGE = {
+  live: { label: "Live", variant: "live" },
+  ongoing: { label: "In progress", variant: "live" },
+  upcoming: { label: "Upcoming", variant: "outline" },
+  completed: { label: "Completed", variant: "neutral" },
+};
+
+const formatStart = (value) => {
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? "" : date.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+};
+
 const STATUS_FILTERS = [
   { key: "", label: "All" },
   { key: "live", label: "Live" },
-  { key: "ongoing", label: "In Progress" },
+  { key: "ongoing", label: "In progress" },
   { key: "upcoming", label: "Upcoming" },
   { key: "completed", label: "Completed" },
 ];
@@ -167,145 +185,147 @@ export default function SeriesList() {
     return names;
   }, [events]);
 
-  return (
-    <div className="min-h-screen bg-cric-bg">
-      <div className="bg-night py-8 text-white">
-        <div className="mx-auto max-w-7xl px-4">
-          <h1 className="mb-2 text-3xl font-black tracking-tight">Series & Tournaments</h1>
-          <p className="text-sm text-night-muted">
-            {showProvider
-              ? "Live cricket series, tournaments, fixtures, and your local CricAll events."
-              : "Series, tournaments and leagues run on CricAll."}
-          </p>
-        </div>
-      </div>
+  const filterCount = useFilterCount(URL_FILTER_KEYS, (statusFilter ? 1 : 0) + (filter ? 1 : 0));
+  const clearOwnFilters = () => {
+    setStatusFilter("");
+    setFilter("");
+  };
 
-      <main className="mx-auto max-w-7xl space-y-10 px-4 py-6">
-        <section className="rounded-2xl bg-cric-card p-4 shadow-sm ring-1 ring-cric-border">
-          <label htmlFor="series-search" className="mb-2 block text-sm font-black text-cric-muted">Search Series & Tournaments</label>
-          <input
-            id="series-search"
+  return (
+    <div className="page-container space-y-6 pb-8">
+      <PageHeader
+        title="Tournaments"
+        description={showProvider
+          ? "Live cricket series and the tournaments, leagues and series run on CricAll."
+          : "Series, tournaments and leagues run on CricAll."}
+        className="pb-0"
+      />
+
+      {/* One row from 640px (search + selects); on a phone the selects move into the Filters sheet. */}
+      <ResponsiveFilters
+        label="Filter tournaments"
+        activeCount={filterCount}
+        search={
+          <Input
+            type="search"
+            aria-label="Search tournaments"
+            placeholder="Search by name"
             value={search}
             onChange={(event) => setSearch(event.target.value)}
-            placeholder="Search by name..."
-            className="w-full rounded-xl border border-cric-border bg-cric-bg px-4 py-3 text-sm font-bold text-cric-text outline-none focus:border-ring"
           />
-          <FilterBar label="Filter tournaments" className="mt-3">
-            <LevelFilter />
-            <AgeFilter />
-            <ClearFilters keys={["orgType", "ageGroup"]} />
-          </FilterBar>
-        </section>
+        }
+      >
+        <LevelFilter />
+        <AgeFilter />
+        <FilterSelect
+          label="Status"
+          value={statusFilter}
+          onChange={setStatusFilter}
+          options={STATUS_FILTERS.map(({ key, label }) => ({
+            value: key,
+            label: key
+              ? `${label} (${events.filter((event) => event.status === key).length})`
+              : `Any status (${events.length})`,
+          }))}
+        />
+        <FilterSelect
+          label="Event type"
+          value={filter}
+          onChange={setFilter}
+          options={[
+            { value: "", label: `Any type (${events.length})` },
+            ...LOCAL_TYPES.map((type) => ({
+              value: type,
+              label: `${typeLabel(type)} (${events.filter((event) => event.eventType === type).length})`,
+            })),
+          ]}
+        />
+        <ClearFilters keys={URL_FILTER_KEYS} active={Boolean(statusFilter || filter)} onClear={clearOwnFilters} />
+      </ResponsiveFilters>
 
-        {showProvider && (
-          <section>
-            <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
-              <div>
-                <h2 className="text-xl font-black tracking-tight text-cric-accent">Current Live Series & Tournaments</h2>
-                <p className="text-sm font-semibold text-cric-muted">Uses CricAll backend live cricket provider data.</p>
-              </div>
-              <button onClick={loadData} className="rounded-xl bg-cric-accent px-4 py-2 text-sm font-black capitalize text-cric-on-accent">
+      {showProvider && (
+        <section aria-labelledby="provider-series" className="space-y-4">
+          <SectionHeader
+            id="provider-series"
+            title="Current live series & tournaments"
+            description="From the live cricket data provider."
+            action={
+              <Button variant="outline" onClick={loadData}>
+                <Icon name="refresh" />
                 Refresh
-              </button>
-            </div>
+              </Button>
+            }
+          />
 
-            {providerLoading && !providerSeries.length ? (
-              <Loader label="Loading live series..." />
-            ) : (providerError || apiStatus?.lastError) && !providerSeries.length ? (
-              <ErrorState
-                title="Live cricket data unavailable"
-                message={apiStatus?.lastError || providerError}
-                onRetry={loadData}
-              />
-            ) : searchedCricSeries.length ? (
-              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                {searchedCricSeries.map((series) => <SeriesCard key={series.id} series={series} />)}
-              </div>
-            ) : (
-              <div className="rounded-2xl bg-cric-card p-8 text-center text-sm font-bold text-cric-muted ring-1 ring-cric-border">
-                No live series or tournaments found for this search.
-              </div>
-            )}
-          </section>
-        )}
-
-        <section>
-          <div className="mb-4">
-            <h2 className="text-xl font-black tracking-tight text-cric-accent">CricAll Local Events</h2>
-            <p className="text-sm font-semibold text-cric-muted">Your own app events, tournaments, leagues and created matches.</p>
-          </div>
-
-          {/* One slim filter row (design rule: no stacks of pill chips). */}
-          <FilterBar label="Filter local events" className="mb-6">
-            <FilterSelect
-              label="Status"
-              value={statusFilter}
-              onChange={setStatusFilter}
-              options={STATUS_FILTERS.map(({ key, label }) => ({
-                value: key,
-                label: key
-                  ? `${label} (${events.filter((event) => event.status === key).length})`
-                  : `Any status (${events.length})`,
-              }))}
+          {providerLoading && !providerSeries.length ? (
+            <Loader label="Loading live series..." />
+          ) : (providerError || apiStatus?.lastError) && !providerSeries.length ? (
+            <ProviderErrorState
+              title="Live cricket data unavailable"
+              message={apiStatus?.lastError || providerError}
+              onRetry={loadData}
             />
-            <FilterSelect
-              label="Event type"
-              value={filter}
-              onChange={setFilter}
-              options={[
-                { value: "", label: `Any type (${events.length})` },
-                ...LOCAL_TYPES.map((type) => ({
-                  value: type,
-                  label: `${typeLabel(type)} (${events.filter((event) => event.eventType === type).length})`,
-                })),
-              ]}
-            />
-          </FilterBar>
-
-          {localLoading ? (
-            <Loader label="Loading local events..." />
-          ) : localError ? (
-            <ErrorState title="Local events unavailable" message={localError} onRetry={loadData} />
-          ) : localEvents.length ? (
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-              {localEvents.map((event) => (
-                <Link key={event._id} to={`/series/${event.slug || event._id}`} className="group overflow-hidden rounded-2xl border border-cric-border bg-cric-card shadow-lg transition-all hover:shadow-xl">
-                  <div className="relative flex aspect-[4/3] items-center justify-center bg-night p-6">
-                    {event.logo ? <img src={event.logo} alt={event.name} className="h-full w-full object-contain" /> : <span className="text-6xl font-black text-white/80">{event.name?.charAt(0)}</span>}
-                    <span
-                      data-testid={`local-status-${event._id}`}
-                      className={`absolute right-3 top-3 rounded-full px-2 py-0.5 text-sm font-bold capitalize ${event.status === "live" ? "bg-destructive text-destructive-foreground" : event.status === "ongoing" ? "bg-destructive text-destructive-foreground" : event.status === "completed" ? "bg-success text-success-foreground" : "bg-white/15 text-night-foreground"}`}
-                    >
-                      {event.status === "ongoing" ? "in progress" : (event.status || "upcoming")}
-                    </span>
-                  </div>
-                  <div className="p-4">
-                  <p className="text-sm font-bold capitalize text-cric-muted">{event.eventType?.replace("-", " ") || "event"}</p>
-                  <h3 className="truncate text-base font-black capitalize tracking-tight text-cric-accent transition-colors group-hover:text-cric-accent">{event.name}</h3>
-                  <div className="mt-2 flex items-center gap-3 text-sm font-bold text-cric-muted">
-                      <span>{event.teams?.length || 0} Teams</span>
-                      <span>-</span>
-                      <span>{event.matches?.length || 0} Matches</span>
-                      {event.startDate && <><span>-</span><span>{new Date(event.startDate).toLocaleDateString()}</span></>}
-                    </div>
-                    {championByEvent.get(String(event._id)) && (
-                      <p data-testid={`local-champion-${event._id}`} className="mt-2 truncate text-sm font-bold text-warning">
-                        Champions: <span className="text-cric-text">{championByEvent.get(String(event._id))}</span>
-                      </p>
-                    )}
-                  </div>
-                </Link>
-              ))}
+          ) : searchedCricSeries.length ? (
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {searchedCricSeries.map((series) => <SeriesCard key={series.id} series={series} />)}
             </div>
           ) : (
-            <div className="rounded-2xl border border-cric-border bg-cric-card p-16 text-center shadow-xl">
-              <span className="mb-4 block text-5xl"><Icon name="bat" /></span>
-              <h4 className="text-xl font-black text-cric-accent">No Events Found</h4>
-              <p className="mt-2 text-sm text-cric-muted">Check back later for upcoming series and tournaments.</p>
-            </div>
+            <EmptyState icon="search" title="No live series for this search." />
           )}
         </section>
-      </main>
+      )}
+
+      <section aria-labelledby={showProvider ? "local-series" : undefined} className="space-y-4">
+        {showProvider ? <SectionHeader id="local-series" title="On CricAll" count={localEvents.length} /> : null}
+
+        {localLoading ? (
+          <Loader label="Loading tournaments..." />
+        ) : localError ? (
+          <ErrorState title="Tournaments did not load" description={localError} onRetry={loadData} />
+        ) : localEvents.length ? (
+          <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {localEvents.map((event) => {
+              const status = STATUS_BADGE[event.status] || STATUS_BADGE.upcoming;
+              const champion = championByEvent.get(String(event._id));
+              return (
+                <li key={event._id} className="flex">
+                  <EntityCard
+                    as={Link}
+                    to={`/series/${event.slug || event._id}`}
+                    className="w-full"
+                    title={event.name}
+                    subtitle={typeLabel(event.eventType || "event")}
+                    logo={event.logo}
+                    badge={
+                      <Badge data-testid={`local-status-${event._id}`} variant={status.variant}>
+                        {status.label}
+                      </Badge>
+                    }
+                    meta={[
+                      { label: `${event.teams?.length || 0} teams`, icon: "users" },
+                      { label: `${event.matches?.length || 0} matches`, icon: "bat" },
+                      ...(event.startDate ? [{ label: formatStart(event.startDate), icon: "calendar" }] : []),
+                    ]}
+                  >
+                    {champion ? (
+                      <p data-testid={`local-champion-${event._id}`} className="flex min-w-0 items-center gap-1.5 text-muted-foreground">
+                        <Icon name="trophy" />
+                        <span className="truncate">Champions: <span className="font-semibold text-foreground">{champion}</span></span>
+                      </p>
+                    ) : null}
+                  </EntityCard>
+                </li>
+              );
+            })}
+          </ul>
+        ) : (
+          <EmptyState
+            icon="trophy"
+            title={searchTerm || statusFilter || filter || filterCount ? "No tournaments match these filters." : "No tournaments yet."}
+            description="Check back later for new series and tournaments."
+          />
+        )}
+      </section>
     </div>
   );
 }

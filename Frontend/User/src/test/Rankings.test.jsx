@@ -58,7 +58,7 @@ describe('Rankings page (Task 4)', () => {
       </MemoryRouter>
     )
 
-    fireEvent.click(screen.getByRole('button', { name: 'Player Rankings' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Player rankings' }))
     await waitFor(() => expect(screen.getByText('Striker Sam')).toBeTruthy())
 
     const firstCall = callsFor('/players/rankings')[0]
@@ -74,7 +74,7 @@ describe('Rankings page (Task 4)', () => {
         <Rankings />
       </MemoryRouter>
     )
-    fireEvent.click(screen.getByRole('button', { name: 'Player Rankings' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Player rankings' }))
     await waitFor(() => expect(callsFor('/players/rankings').length).toBeGreaterThan(0))
 
     fireEvent.click(screen.getByRole('button', { name: 'Bowling' }))
@@ -85,21 +85,48 @@ describe('Rankings page (Task 4)', () => {
     })
   })
 
-  it('passes organization-type and location filters to the team request', async () => {
+  it('passes organization-type and the Place filter (from the URL) to the team request', async () => {
     render(
-      <MemoryRouter>
+      <MemoryRouter initialEntries={['/rankings?city=lahore']}>
         <Rankings />
       </MemoryRouter>
     )
     await waitFor(() => expect(callsFor('/rankings-v2/overall').length).toBeGreaterThan(0))
 
     fireEvent.change(screen.getByLabelText('Organization type'), { target: { value: 'local_club' } })
-    fireEvent.change(screen.getByLabelText('City'), { target: { value: 'Lahore' } })
 
     await waitFor(() => {
       const last = callsFor('/rankings-v2/overall').at(-1)
       expect(last[1].params.orgType).toBe('local_club')
-      expect(last[1].params.city).toBe('Lahore')
+      expect(last[1].params.city).toBe('lahore')
+    })
+  })
+
+  it('has one Place filter and no separate City or Country boxes', async () => {
+    render(
+      <MemoryRouter>
+        <Rankings />
+      </MemoryRouter>
+    )
+    await waitFor(() => expect(callsFor('/rankings-v2/overall').length).toBeGreaterThan(0))
+    expect(screen.getByRole('button', { name: /^Place:/ })).toBeInTheDocument()
+    expect(screen.queryByLabelText('City')).toBeNull()
+    expect(screen.queryByLabelText('Country')).toBeNull()
+  })
+
+  it('filters a player board by a ranked team', async () => {
+    render(
+      <MemoryRouter>
+        <Rankings />
+      </MemoryRouter>
+    )
+    await waitFor(() => expect(screen.getByText('Alpha CC')).toBeTruthy())
+    fireEvent.click(screen.getByRole('button', { name: 'Player rankings' }))
+    fireEvent.change(screen.getByRole('combobox', { name: 'Team' }), { target: { value: 'team1' } })
+
+    await waitFor(() => {
+      const last = callsFor('/players/rankings').at(-1)
+      expect(last[1].params.teamId).toBe('team1')
     })
   })
 

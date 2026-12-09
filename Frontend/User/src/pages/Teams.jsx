@@ -4,21 +4,26 @@ import { api } from "../services/api";
 import LoadingWithTimeout from "../components/LoadingWithTimeout";
 import LocationFilters, { locationQueryFromSearchParams } from "../components/LocationFilters";
 import { LOCATION_FILTER_LEVELS } from "../utils/locationFilterLevels";
-import FilterBar, { ClearFilters, FilterSelect } from "../components/FilterBar";
+import { ClearFilters, FilterSelect } from "../components/FilterBar";
+import useFilterCount from "../hooks/useFilterCount";
 import { orgTypeFromSearchParams } from "../components/OrgTypeFilter";
 import LevelFilter from "../components/LevelFilter";
 import AgeFilter from "../components/AgeFilter";
 import { activeAgeGroup } from "../utils/ageGroups";
-import { Button, Card, Input, Badge, cn } from "@shared/ui/shadcn";
-import { normalizeOrgType, orgTypeIcon, orgTypeLabel, teamRoleLabel, verificationBadge } from "../../../Shared/orgTypes.js";
+import { Input } from "@shared/ui/shadcn";
+import { normalizeOrgType, orgTypeIcon, orgTypeLabel, teamRoleLabel } from "../../../Shared/orgTypes.js";
 import { Icon } from "@shared/ui/icons";
+import { EmptyState, EntityCard, ErrorState, PageHeader, ResponsiveFilters, SectionHeader } from "@shared/ui/patterns";
 
-const ICONS = {
-  School: "school", College: "graduation", University: "landmark",
-  Organization: "building", Business: "briefcase", Industry: "factory",
-  Club: "bat", Corporate: "building", Academy: "star",
-  International: "globe", Other: "list",
+// Section titles: plain plurals ("Industrys" used to slip through).
+const PLURAL = {
+  School: "Schools", College: "Colleges", University: "Universities",
+  Organization: "Organizations", Business: "Businesses", Industry: "Industries",
+  Club: "Clubs", Corporate: "Corporate teams", Academy: "Academies",
+  International: "International teams", Other: "Other teams",
 };
+
+const URL_FILTER_KEYS = ["orgType", "ageGroup", ...LOCATION_FILTER_LEVELS];
 
 export default function Teams() {
   const [teams, setTeams] = useState([]);
@@ -104,137 +109,107 @@ export default function Teams() {
     }
   });
 
+  const filterCount = useFilterCount(URL_FILTER_KEYS, activeCategory !== "all" ? 1 : 0);
+
   return (
-    <div className="min-h-screen bg-cric-bg text-cric-text font-sans">
+    <div className="page-container space-y-6 pb-8">
+      <PageHeader title="Teams" description="Find a team by category, level, age group or place." className="pb-0" />
 
-      <div className="bg-night text-night-foreground py-16 relative overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 relative">
-          <h1 className="text-5xl font-black capitalize tracking-tighter italic mb-4"><Icon name="bat" /> Teams Directory</h1>
-          <p className="text-night-muted font-bold text-sm">Explore teams by category</p>
-        </div>
-      </div>
-
-      <div className="max-w-7xl mx-auto px-4 py-8">
-        {/* Search & Filter */}
-        <Card className="mb-8 gap-3">
+      {/* One row from 640px; on a phone the selects move into the Filters sheet. */}
+      <ResponsiveFilters
+        label="Filter teams"
+        activeCount={filterCount}
+        search={
           <Input
             type="search"
             aria-label="Search teams or organizations"
-            placeholder="Search teams or organizations..."
+            placeholder="Search teams or organizations"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
           />
-          {/* One slim row instead of a cloud of category chips. */}
-          <FilterBar label="Filter teams">
-            <FilterSelect
-              label="Team category"
-              value={activeCategory === "all" ? "" : activeCategory}
-              options={[{ value: "", label: "All categories" }, ...visibleCategories.map((cat) => ({ value: cat, label: cat }))]}
-              onChange={(value) => setActiveCategory(value || "all")}
-            />
-            <LevelFilter ariaLabel="Filter by organization type" options={orgTypeOptions} />
-            <AgeFilter />
-            <LocationFilters />
-            <ClearFilters keys={["orgType", "ageGroup", ...LOCATION_FILTER_LEVELS]} />
-          </FilterBar>
-        </Card>
+        }
+      >
+        <FilterSelect
+          label="Team category"
+          value={activeCategory === "all" ? "" : activeCategory}
+          options={[{ value: "", label: "All categories" }, ...visibleCategories.map((cat) => ({ value: cat, label: cat }))]}
+          onChange={(value) => setActiveCategory(value || "all")}
+        />
+        <LevelFilter ariaLabel="Filter by organization type" options={orgTypeOptions} />
+        <AgeFilter />
+        <LocationFilters />
+        <ClearFilters keys={URL_FILTER_KEYS} active={activeCategory !== "all"} onClear={() => setActiveCategory("all")} />
+      </ResponsiveFilters>
 
-        {loading ? (
-          <LoadingWithTimeout label="Loading Teams..." />
-        ) : error ? (
-          <div className="flex flex-col items-center justify-center py-20">
-            <div className="text-5xl mb-4"><Icon name="warning" /></div>
-            <h2 className="text-2xl font-black text-cric-text mb-2">Teams unavailable</h2>
-            <p className="text-cric-muted text-sm mb-4">
-              Teams could not be loaded right now. Please try again soon.
-            </p>
-            <Button onClick={fetchTeams}>Try Again</Button>
-          </div>
-        ) : Object.keys(groupedTeams).length === 0 ? (
-          <div className="text-center py-20">
-            <p className="text-6xl mb-4"><Icon name="bat" /></p>
-            <p className="text-xl font-black text-cric-muted">No teams found</p>
-            <p className="text-cric-muted text-sm mt-2">Check back later for new teams.</p>
-          </div>
-        ) : (
-          Object.entries(groupedTeams).map(([category, catTeams]) => (
-            <div key={category} className="mb-10">
-              <div className="flex items-center gap-3 mb-6">
-                <span className="text-3xl"><Icon name={ICONS[category] || "list"} /></span>
-                <h2 className="text-3xl font-black text-cric-accent capitalize tracking-tighter italic">
-                  {category}s
-                </h2>
-                <Badge variant="secondary">
-                  {catTeams.length} team{catTeams.length > 1 ? 's' : ''}
-                </Badge>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-                {catTeams.map(team => (
-                  <Card
-                    key={team._id}
-                    className={cn("group gap-0 overflow-hidden p-0 transition-shadow hover:shadow-lg sm:p-0")}
-                  >
-                    <Link to={`/teams/${team._id}`} className="block">
-                    <div
-                      className="h-20 flex items-center justify-center relative"
-                      style={{ background: `linear-gradient(135deg, ${team.teamColorPrimary || '#031d44'}, ${team.teamColorSecondary || '#003087'})` }}
-                    >
-                      {team.logo ? (
-                        <img src={team.logo} alt="" width={56} height={56} loading="lazy" className="h-14 w-14 object-contain rounded-full bg-white/20 p-1" />
-                      ) : (
-                        <span className="text-2xl font-black text-white/80">{team.shortName || team.name.substring(0, 3).toUpperCase()}</span>
-                      )}
-                    </div>
-                    <div className="p-4">
-                      <div className="flex items-start justify-between mb-2">
-                        <h3 className="font-bold text-cric-accent group-hover:text-cric-accent transition-colors">
-                          {team.name}
-                        </h3>
-                        <span className="text-sm opacity-50"><Icon name={ICONS[category]} /></span>
-                      </div>
-                      <div className="flex flex-wrap items-center gap-2 text-sm text-cric-muted">
-                        {team.organization && <span><Icon name="building" /> {team.organization}</span>}
-                        <span className="rounded-full border border-cric-border bg-cric-bg px-2 py-0.5 text-sm font-black capitalize">
-                          {teamRoleLabel(team.teamRole)}
-                        </span>
-                        {team.branchName && <span><Icon name="pin" /> {team.branchName}</span>}
-                        {team.organizationRef ? (
-                          <span className="rounded-full border border-cric-border bg-cric-bg px-2 py-0.5 text-sm font-black capitalize">
-                            <Icon name={orgTypeIcon(team.organizationRef)} /> {orgTypeLabel(team.organizationRef)}
-                          </span>
-                        ) : null}
-                        {team.organizationRef?.verificationStatus === "verified" ? (
-                          <span className={`rounded-full border px-2 py-0.5 text-sm font-black capitalize ${verificationBadge("verified").className}`}>
-                            ✓ Verified
-                          </span>
-                        ) : null}
-                      </div>
-                      <div className="flex items-center justify-between mt-3 pt-3 border-t border-ui-divider">
-                        <span className="text-sm text-cric-muted"><Icon name="users" /> {team.players?.length || 0} players</span>
-                        {team.address?.city && (
-                          <span className="text-sm text-cric-muted"><Icon name="pin" /> {team.address.city}</span>
-                        )}
-                      </div>
-                    </div>
-                    </Link>
-                    {team.organizationRef?.slug && team.organizationRef.isPublic !== false ? (
-                      <div className="border-t border-ui-divider px-4 py-2">
-                        <Link
-                          to={`/club/${team.organizationRef.slug}`}
-                          className="text-sm font-black capitalize text-cric-accent hover:underline"
-                        >
-                          <Icon name="ground" /> {team.organizationRef.name || "Club"} page
-                        </Link>
-                      </div>
-                    ) : null}
-                  </Card>
+      {loading ? (
+        <LoadingWithTimeout label="Loading teams..." />
+      ) : error ? (
+        <ErrorState title="Teams did not load" description="Please try again in a moment." onRetry={fetchTeams} />
+      ) : Object.keys(groupedTeams).length === 0 ? (
+        <EmptyState
+          icon="users"
+          title={searchTerm || filterCount ? "No teams match these filters." : "No teams yet."}
+          description="Check back later for new teams."
+        />
+      ) : (
+        Object.entries(groupedTeams).map(([category, catTeams]) => {
+          const headingId = `teams-${category.toLowerCase()}`;
+          return (
+            <section key={category} aria-labelledby={headingId} className="space-y-4">
+              <SectionHeader
+                id={headingId}
+                title={PLURAL[category] || category}
+                count={`${catTeams.length} team${catTeams.length > 1 ? "s" : ""}`}
+              />
+              <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                {catTeams.map((team) => (
+                  <li key={team._id} className="flex">
+                    <TeamCard team={team} />
+                  </li>
                 ))}
-              </div>
-            </div>
-          ))
-        )}
-      </div>
+              </ul>
+            </section>
+          );
+        })
+      )}
     </div>
+  );
+}
+
+/**
+ * One team. The name is the card's link (stretched over the whole card) so
+ * the club page link in the footer can be a second, separate link.
+ */
+function TeamCard({ team }) {
+  const org = team.organizationRef;
+  const subtitle = [org ? orgTypeLabel(org) : "", team.organization || team.branchName].filter(Boolean).join(" · ");
+  const clubLink = org?.slug && org.isPublic !== false;
+  return (
+    <EntityCard
+      className="relative w-full transition-colors focus-within:ring-2 focus-within:ring-ring hover:bg-accent"
+      title={
+        <Link to={`/teams/${team._id}`} className="outline-none after:absolute after:inset-0 after:content-['']">
+          {team.name}
+        </Link>
+      }
+      name={team.name}
+      subtitle={subtitle || undefined}
+      logo={team.logo}
+      colour={team.teamColorPrimary || undefined}
+      meta={[
+        { label: teamRoleLabel(team.teamRole), icon: "shield" },
+        { label: `${team.players?.length || 0} players`, icon: "users" },
+        ...(team.address?.city ? [{ label: team.address.city, icon: "pin" }] : []),
+        ...(org?.verificationStatus === "verified" ? [{ label: "Verified", icon: "check" }] : []),
+      ]}
+      footer={
+        clubLink ? (
+          <Link to={`/club/${org.slug}`} className="relative z-10 inline-flex min-h-11 items-center gap-1.5 font-semibold text-link underline-offset-4 hover:underline">
+            <Icon name={orgTypeIcon(org)} />
+            {org.name || "Club"} page
+          </Link>
+        ) : null
+      }
+    />
   );
 }

@@ -29,7 +29,7 @@ describe("Players directory copy", () => {
     const { container } = renderPage();
 
     expect(screen.getByRole("heading", { level: 1, name: "Players" })).toBeInTheDocument();
-    expect(screen.getByRole("option", { name: "All Teams" })).toBeInTheDocument();
+    expect(screen.getByRole("option", { name: "All teams" })).toBeInTheDocument();
     expect(await screen.findByText(player.name)).toBeInTheDocument();
     expect(container).not.toHaveTextContent(/scouter|franchise|personnel|legends/i);
     expect(screen.queryByPlaceholderText(/scouts/i)).not.toBeInTheDocument();
@@ -39,8 +39,8 @@ describe("Players directory copy", () => {
     renderPage();
     await screen.findByText(player.name);
 
-    fireEvent.change(screen.getByPlaceholderText("Search players by name..."), { target: { value: "zzz" } });
-    expect(screen.getByText("No Players Found")).toBeInTheDocument();
+    fireEvent.change(screen.getByPlaceholderText("Search players by name"), { target: { value: "zzz" } });
+    expect(screen.getByText("No players found")).toBeInTheDocument();
   });
 
   it("has no campus filter and never sends a campus parameter", async () => {
@@ -48,11 +48,11 @@ describe("Players directory copy", () => {
     await screen.findByText(player.name);
 
     expect(screen.queryByText(/campus/i)).not.toBeInTheDocument();
-    fireEvent.change(screen.getByDisplayValue("All Teams"), { target: { value: "t1" } });
+    fireEvent.change(screen.getByDisplayValue("All teams"), { target: { value: "t1" } });
     await waitFor(() => expect(api.get).toHaveBeenCalledWith("/players", { params: { limit: 100, team: "t1", page: 1 } }));
 
-    fireEvent.click(screen.getByRole("button", { name: "Reset" }));
-    expect(screen.getByDisplayValue("All Teams")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Clear filters" }));
+    expect(screen.getByDisplayValue("All teams")).toBeInTheDocument();
     const sent = api.get.mock.calls.filter(([url]) => url === "/players");
     for (const [, options] of sent) {
       expect(Object.keys(options.params).map((key) => key.toLowerCase())).not.toContain("campus");
@@ -95,7 +95,7 @@ describe("Players directory paging and role filter", () => {
     });
     renderPage();
     await screen.findByText("Opener");
-    const roleSelect = screen.getByDisplayValue("All Roles");
+    const roleSelect = screen.getByDisplayValue("All roles");
 
     fireEvent.change(roleSelect, { target: { value: "Bowler" } });
     expect(screen.getByText("Quick")).toBeInTheDocument();

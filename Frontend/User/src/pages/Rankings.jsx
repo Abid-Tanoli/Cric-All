@@ -3,12 +3,21 @@ import { Link, useSearchParams } from "react-router-dom";
 import { api } from "../services/api";
 import LoadingWithTimeout from "../components/LoadingWithTimeout";
 import LocationFilters, { locationQueryFromSearchParams } from "../components/LocationFilters";
+import { LOCATION_FILTER_LEVELS } from "../utils/locationFilterLevels";
 import { orgTypeFromSearchParams } from "../components/OrgTypeFilter";
 import LevelFilter from "../components/LevelFilter";
+import { ClearFilters, FilterSelect } from "../components/FilterBar";
+import useFilterCount from "../hooks/useFilterCount";
+import { NativeSelect, cn } from "@shared/ui/shadcn";
+import { EmptyState, EntityAvatar, PageHeader, ResponsiveFilters, Segmented } from "@shared/ui/patterns";
+
+// D1 (template A): PageHeader, a neutral Team/Player switch, one filter row and
+// a plain leaderboard. Place is the one location filter: the old City and
+// Country text boxes (and the player "scope" box) asked for the same thing twice.
 
 const SECTIONS = [
-  { key: "teams", label: "Team Rankings" },
-  { key: "players", label: "Player Rankings" },
+  { value: "teams", label: "Team rankings" },
+  { value: "players", label: "Player rankings" },
 ];
 
 const TEAM_TYPES = [
@@ -20,27 +29,18 @@ const TEAM_TYPES = [
   { value: "international_team", label: "International team" },
 ];
 
-// Task 4: one leaderboard per player discipline. `type` is the value the
+// Task 4: one leaderboard per player discipline. `endpoint` is the `type` the
 // consolidated player-ranking controller understands.
 const PLAYER_BOARDS = [
-  { key: "batting", label: "Batting", endpoint: "batting", metric: "Runs", metricOf: (item) => item.runs || 0 },
-  { key: "bowling", label: "Bowling", endpoint: "bowling", metric: "Wickets", metricOf: (item) => item.wickets || 0 },
-  { key: "all-rounder", label: "All-Rounder", endpoint: "all-rounder", metric: "Points", metricOf: (item) => Number(item.rankingPoints || item.points || 0).toFixed(0) },
-  { key: "fielder", label: "Fielding", endpoint: "fielder", metric: "Dismissals", metricOf: (item) => (item.catches || 0) + (item.runOuts || 0) + (item.stumpings || 0) },
-  { key: "wicket-keeper", label: "Wicket-Keeping", endpoint: "wicket-keeper", metric: "Dismissals", metricOf: (item) => (item.catches || 0) + (item.stumpings || 0) + (item.runOuts || 0) },
+  { value: "batting", label: "Batting", endpoint: "batting", metric: "Runs", metricOf: (item) => item.runs || 0 },
+  { value: "bowling", label: "Bowling", endpoint: "bowling", metric: "Wickets", metricOf: (item) => item.wickets || 0 },
+  { value: "all-rounder", label: "All-rounder", endpoint: "all-rounder", metric: "Points", metricOf: (item) => Number(item.rankingPoints || item.points || 0).toFixed(0) },
+  { value: "fielder", label: "Fielding", endpoint: "fielder", metric: "Dismissals", metricOf: (item) => (item.catches || 0) + (item.runOuts || 0) + (item.stumpings || 0) },
+  { value: "wicket-keeper", label: "Wicket-keeping", endpoint: "wicket-keeper", metric: "Dismissals", metricOf: (item) => (item.catches || 0) + (item.stumpings || 0) + (item.runOuts || 0) },
 ];
 
-const PLAYER_SCOPES = [
-  { key: "country", label: "Country", placeholder: "Country name" },
-  { key: "city", label: "City", placeholder: "City name" },
-  { key: "district", label: "District", placeholder: "District name" },
-  { key: "town", label: "Town", placeholder: "Town name" },
-  { key: "pre-town", label: "Area", placeholder: "Area or pre-town name" },
-  { key: "team", label: "Team", placeholder: "Team name or ID" },
-];
-
-const rankBadgeClasses = (rank) =>
-  rank <= 3 ? "bg-warning-soft text-warning" : "bg-cric-bg text-cric-muted";
+const TEAM_URL_KEYS = ["orgType", ...LOCATION_FILTER_LEVELS];
+const PLAYER_URL_KEYS = [...LOCATION_FILTER_LEVELS];
 
 function cleanParams(params) {
   return Object.fromEntries(
@@ -50,7 +50,7 @@ function cleanParams(params) {
 
 export default function Rankings() {
   const [section, setSection] = useState("teams");
-  const [searchParams, setSearchParams] = useSearchParams();
+  const [searchParams] = useSearchParams();
   const locationQuery = locationQueryFromSearchParams(searchParams);
   const locationKey = JSON.stringify(locationQuery);
   const teamOrgType = orgTypeFromSearchParams(searchParams);
@@ -58,43 +58,25 @@ export default function Rankings() {
   const [teamItems, setTeamItems] = useState([]);
   const [teamLoading, setTeamLoading] = useState(true);
   const [teamType, setTeamType] = useState("");
-  const [teamCity, setTeamCity] = useState("");
-  const [teamCountry, setTeamCountry] = useState("");
 
   const [playerItems, setPlayerItems] = useState([]);
   const [playerLoading, setPlayerLoading] = useState(true);
   const [playerBoard, setPlayerBoard] = useState("batting");
-  const [playerScope, setPlayerScope] = useState("country");
-  const [playerScopeValue, setPlayerScopeValue] = useState("");
+  const [playerTeam, setPlayerTeam] = useState("");
 
   const teamParams = useMemo(
-    () => ({
-      ...cleanParams({
-        limit: 100,
-        orgType: teamOrgType,
-        teamType,
-        city: teamCity.trim(),
-        country: teamCountry.trim(),
-      }),
-      ...locationQuery,
-    }),
+    () => ({ ...cleanParams({ limit: 100, orgType: teamOrgType, teamType }), ...locationQuery }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [teamOrgType, teamType, teamCity, teamCountry, locationKey]
+    [teamOrgType, teamType, locationKey]
   );
 
-  const playerParams = useMemo(() => {
-    const board = PLAYER_BOARDS.find((item) => item.key === playerBoard) || PLAYER_BOARDS[0];
-    return {
-      ...cleanParams({
-        limit: 100,
-        type: board.endpoint,
-        scope: playerScope,
-        scopeValue: playerScopeValue.trim(),
-      }),
-      ...locationQuery,
-    };
+  const activeBoard = PLAYER_BOARDS.find((item) => item.value === playerBoard) || PLAYER_BOARDS[0];
+
+  const playerParams = useMemo(
+    () => ({ ...cleanParams({ limit: 100, type: activeBoard.endpoint, teamId: playerTeam }), ...locationQuery }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [playerBoard, playerScope, playerScopeValue, locationKey]);
+    [activeBoard.endpoint, playerTeam, locationKey]
+  );
 
   useEffect(() => {
     let cancelled = false;
@@ -134,270 +116,163 @@ export default function Rankings() {
     };
   }, [playerParams]);
 
-  const activeBoard = PLAYER_BOARDS.find((item) => item.key === playerBoard) || PLAYER_BOARDS[0];
-  const activeScope = PLAYER_SCOPES.find((item) => item.key === playerScope) || PLAYER_SCOPES[0];
+  // The player board's team filter lists the ranked teams (already loaded).
+  const teamOptions = useMemo(() => {
+    const seen = new Map();
+    for (const item of teamItems) {
+      const team = item.team || {};
+      if (team._id && team.name && !seen.has(team._id)) seen.set(team._id, team.name);
+    }
+    return [
+      { value: "", label: "All teams" },
+      ...[...seen].map(([value, label]) => ({ value, label })).sort((a, b) => a.label.localeCompare(b.label)),
+    ];
+  }, [teamItems]);
 
-  const resetTeamFilters = () => {
-    const params = new URLSearchParams(searchParams);
-    params.delete("orgType");
-    setSearchParams(params, { replace: true });
-    setTeamType("");
-    setTeamCity("");
-    setTeamCountry("");
-  };
+  const teamFilterCount = useFilterCount(TEAM_URL_KEYS, teamType ? 1 : 0);
+  const playerFilterCount = useFilterCount(PLAYER_URL_KEYS, playerTeam ? 1 : 0);
 
   return (
-    <div className="min-h-screen bg-cric-bg text-cric-text font-sans">
-      <div className="bg-night text-night-foreground">
-        <div className="mx-auto max-w-7xl px-4 py-10">
-          <p className="text-sm font-bold text-night-muted">CricAll Leaderboards</p>
-          <h1 className="mt-3 text-4xl font-black tracking-tight sm:text-5xl">Rankings</h1>
-          <p className="mt-3 max-w-3xl text-sm font-semibold text-night-muted">
-            Team and player leaderboards, filterable by organization type, team type and location.
-          </p>
+    <div className="page-container space-y-4 pb-8">
+      <PageHeader title="Rankings" description="Team and player leaderboards from matches scored on CricAll." className="pb-0" />
 
-          <div className="mt-8 flex gap-2 overflow-x-auto pb-2 no-scrollbar">
-            {SECTIONS.map((item) => (
-              <button
-                key={item.key}
-                onClick={() => setSection(item.key)}
-                aria-pressed={section === item.key}
-                className={`shrink-0 rounded-xl px-5 py-3 text-sm font-black capitalize transition-all ${
-                  section === item.key ? "bg-primary text-primary-foreground" : "bg-white/10 text-night-foreground hover:bg-white/20"
-                }`}
-              >
-                {item.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </div>
+      <Segmented label="Rankings view" options={SECTIONS} value={section} onChange={setSection} />
 
-      <main className="mx-auto max-w-7xl px-4 py-8">
-        <div className="mb-6">
-          <LocationFilters />
-        </div>
-        {section === "teams" ? (
-          <section aria-label="Team Rankings">
-            <div className="mb-6 rounded-2xl border border-cric-border bg-cric-card p-4 shadow-sm">
-              <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-4">
-                <LevelFilter ariaLabel="Organization type" />
-                <label className="flex flex-col gap-1 text-sm font-black capitalize text-cric-muted">
-                  Team type
-                  <select
-                    id="team-type-filter"
-                    aria-label="Team type"
-                    value={teamType}
-                    onChange={(event) => setTeamType(event.target.value)}
-                    className="rounded-xl border border-cric-border bg-cric-bg px-4 py-3 text-sm font-bold text-cric-text outline-none focus:border-ring"
-                  >
-                    {TEAM_TYPES.map((type) => (
-                      <option key={type.value || "all"} value={type.value}>
-                        {type.label}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-                <label className="flex flex-col gap-1 text-sm font-black capitalize text-cric-muted">
-                  City
-                  <input
-                    id="team-city-filter"
-                    aria-label="City"
-                    value={teamCity}
-                    onChange={(event) => setTeamCity(event.target.value)}
-                    placeholder="City name"
-                    className="rounded-xl border border-cric-border bg-cric-bg px-4 py-3 text-sm font-bold text-cric-text outline-none focus:border-ring"
-                  />
-                </label>
-                <label className="flex flex-col gap-1 text-sm font-black capitalize text-cric-muted">
-                  Country
-                  <input
-                    id="team-country-filter"
-                    aria-label="Country"
-                    value={teamCountry}
-                    onChange={(event) => setTeamCountry(event.target.value)}
-                    placeholder="Country name"
-                    className="rounded-xl border border-cric-border bg-cric-bg px-4 py-3 text-sm font-bold text-cric-text outline-none focus:border-ring"
-                  />
-                </label>
-              </div>
-              <button
-                onClick={resetTeamFilters}
-                className="mt-4 rounded-xl border border-cric-border px-4 py-2 text-sm font-black capitalize text-cric-muted hover:bg-cric-bg"
-              >
-                Clear Filters
-              </button>
-            </div>
+      {section === "teams" ? (
+        <section aria-label="Team rankings" className="space-y-4">
+          <ResponsiveFilters label="Filter team rankings" activeCount={teamFilterCount}>
+            <LevelFilter ariaLabel="Organization type" />
+            <FilterSelect label="Team type" value={teamType} onChange={setTeamType} options={TEAM_TYPES} />
+            <LocationFilters />
+            <ClearFilters keys={TEAM_URL_KEYS} active={Boolean(teamType)} onClear={() => setTeamType("")} />
+          </ResponsiveFilters>
 
-            {teamLoading ? (
-              <RankingsLoading label="Loading team rankings..." />
-            ) : teamItems.length === 0 ? (
-              <EmptyState message="No team rankings match these filters." />
-            ) : (
-              <div className="overflow-hidden rounded-2xl border border-cric-border bg-cric-card shadow-xl">
-                <div className="grid grid-cols-[64px_1fr_90px_90px] gap-3 bg-cric-accent px-4 py-4 text-sm font-black capitalize text-cric-on-accent sm:grid-cols-[80px_1fr_120px_120px]">
-                  <span>Rank</span>
-                  <span>Team</span>
-                  <span className="text-center">Rating</span>
-                  <span className="text-center">NRR</span>
-                </div>
-                <div className="divide-y divide-cric-bg">
-                  {teamItems.map((item, index) => {
-                    const team = item.team || {};
-                    const rank = item.overallRank || item.categoryRank || index + 1;
-                    return (
-                      <Link
-                        key={item._id || team._id || index}
-                        to={`/teams/${team._id || ""}`}
-                        className="grid grid-cols-[64px_1fr_90px_90px] gap-3 px-4 py-4 transition-all hover:bg-cric-bg sm:grid-cols-[80px_1fr_120px_120px]"
-                      >
-                        <div className="flex items-center">
-                          <span className={`flex h-10 w-10 items-center justify-center rounded-xl text-sm font-black ${rankBadgeClasses(rank)}`}>
-                            {rank}
-                          </span>
-                        </div>
-                        <div className="flex min-w-0 items-center gap-3">
-                          {team.logo && <img src={team.logo} alt="" className="h-9 w-9 rounded-lg object-cover" />}
-                          <div className="min-w-0">
-                            <p className="truncate font-black text-cric-text">{team.name || "-"}</p>
-                            <p className="truncate text-sm font-bold capitalize text-cric-muted">
-                              {team.branchName || team.shortName || "Team"}
-                            </p>
-                          </div>
-                        </div>
-                        <span className="self-center text-center text-sm font-black text-cric-accent">
-                          {Number(item.rating || item.points || 0).toFixed(1)}
-                        </span>
-                        <span className="self-center text-center text-sm font-bold text-cric-muted">
-                          {Number(item.netRunRate || 0).toFixed(2)}
-                        </span>
-                      </Link>
-                    );
-                  })}
-                </div>
-              </div>
-            )}
-          </section>
-        ) : (
-          <section aria-label="Player Rankings">
-            <div className="mb-4 flex gap-2 overflow-x-auto pb-2 no-scrollbar">
+          {teamLoading ? (
+            <LoadingWithTimeout label="Loading team rankings..." />
+          ) : teamItems.length === 0 ? (
+            <EmptyState
+              icon="trophy"
+              title="No team rankings match these filters."
+              description="Change the filters, or score more matches to fill this board."
+            />
+          ) : (
+            <Leaderboard
+              columns={["Team", "Rating", "NRR"]}
+              rows={teamItems.map((item, index) => {
+                const team = item.team || {};
+                return {
+                  key: item._id || team._id || index,
+                  rank: item.overallRank || item.categoryRank || index + 1,
+                  to: `/teams/${team._id || ""}`,
+                  name: team.name || "-",
+                  sub: team.branchName || team.shortName || "Team",
+                  logo: team.logo,
+                  values: [Number(item.rating || item.points || 0).toFixed(1), Number(item.netRunRate || 0).toFixed(2)],
+                };
+              })}
+            />
+          )}
+        </section>
+      ) : (
+        <section aria-label="Player rankings" className="space-y-4">
+          {/* Five boards do not fit a phone row without cutting a label: a select there, the switch from 640px. */}
+          <div className="sm:hidden">
+            <NativeSelect aria-label="Leaderboard" value={playerBoard} onChange={(event) => setPlayerBoard(event.target.value)}>
               {PLAYER_BOARDS.map((board) => (
-                <button
-                  key={board.key}
-                  onClick={() => setPlayerBoard(board.key)}
-                  aria-pressed={playerBoard === board.key}
-                  className={`shrink-0 rounded-full px-4 py-2 text-sm font-black capitalize transition-all ${
-                    playerBoard === board.key ? "bg-cric-accent text-cric-on-accent" : "bg-cric-card text-cric-muted hover:bg-cric-bg"
-                  }`}
-                >
+                <option key={board.value} value={board.value}>
                   {board.label}
-                </button>
+                </option>
               ))}
-            </div>
+            </NativeSelect>
+          </div>
+          <div className="hidden sm:block">
+            <Segmented label="Leaderboard" options={PLAYER_BOARDS} value={playerBoard} onChange={setPlayerBoard} />
+          </div>
 
-            <div className="mb-6 rounded-2xl border border-cric-border bg-cric-card p-4 shadow-sm">
-              <div className="grid gap-3 md:grid-cols-[220px_1fr_auto] md:items-end">
-                <label className="flex flex-col gap-1 text-sm font-black capitalize text-cric-muted">
-                  Scope
-                  <select
-                    id="player-scope"
-                    aria-label="Player scope"
-                    value={playerScope}
-                    onChange={(event) => setPlayerScope(event.target.value)}
-                    className="rounded-xl border border-cric-border bg-cric-bg px-4 py-3 text-sm font-bold text-cric-text outline-none focus:border-ring"
-                  >
-                    {PLAYER_SCOPES.map((scope) => (
-                      <option key={scope.key} value={scope.key}>
-                        {scope.label}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-                <label className="flex flex-col gap-1 text-sm font-black capitalize text-cric-muted">
-                  Filter value
-                  <input
-                    id="player-scope-value"
-                    aria-label="Player scope value"
-                    value={playerScopeValue}
-                    onChange={(event) => setPlayerScopeValue(event.target.value)}
-                    placeholder={activeScope.placeholder}
-                    className="rounded-xl border border-cric-border bg-cric-bg px-4 py-3 text-sm font-bold text-cric-text outline-none focus:border-ring"
-                  />
-                </label>
-                <button
-                  onClick={() => setPlayerScopeValue("")}
-                  className="rounded-xl border border-cric-border px-4 py-3 text-sm font-black capitalize text-cric-muted hover:bg-cric-bg"
-                >
-                  Clear Filter
-                </button>
-              </div>
-            </div>
+          <ResponsiveFilters label="Filter player rankings" activeCount={playerFilterCount}>
+            <FilterSelect label="Team" value={playerTeam} onChange={setPlayerTeam} options={teamOptions} />
+            <LocationFilters />
+            <ClearFilters keys={PLAYER_URL_KEYS} active={Boolean(playerTeam)} onClear={() => setPlayerTeam("")} />
+          </ResponsiveFilters>
 
-            {playerLoading ? (
-              <RankingsLoading label="Loading player rankings..." />
-            ) : playerItems.length === 0 ? (
-              <EmptyState message="No player rankings match these filters." />
-            ) : (
-              <div className="overflow-hidden rounded-2xl border border-cric-border bg-cric-card shadow-xl">
-                <div className="grid grid-cols-[64px_1fr_100px_80px] gap-3 bg-cric-accent px-4 py-4 text-sm font-black capitalize text-cric-on-accent sm:grid-cols-[80px_1fr_140px_100px]">
-                  <span>Rank</span>
-                  <span>Player</span>
-                  <span className="text-center">{activeBoard.metric}</span>
-                  <span className="text-center">Matches</span>
-                </div>
-                <div className="divide-y divide-cric-bg">
-                  {playerItems.map((item, index) => {
-                    const team = item.team || {};
-                    const rank = item.rank || index + 1;
-                    return (
-                      <Link
-                        key={item._id || index}
-                        to={`/players/${item._id || ""}`}
-                        className="grid grid-cols-[64px_1fr_100px_80px] gap-3 px-4 py-4 transition-all hover:bg-cric-bg sm:grid-cols-[80px_1fr_140px_100px]"
-                      >
-                        <div className="flex items-center">
-                          <span className={`flex h-10 w-10 items-center justify-center rounded-xl text-sm font-black ${rankBadgeClasses(rank)}`}>
-                            {rank}
-                          </span>
-                        </div>
-                        <div className="min-w-0">
-                          <p className="truncate font-black text-cric-text">{item.name || "-"}</p>
-                          <p className="truncate text-sm font-bold capitalize text-cric-muted">
-                            {team.name || item.playingRole || "Player"}
-                          </p>
-                        </div>
-                        <span className="self-center text-center text-sm font-black text-cric-accent">
-                          {activeBoard.metricOf(item)}
-                        </span>
-                        <span className="self-center text-center text-sm font-bold text-cric-muted">
-                          {item.matches || 0}
-                        </span>
-                      </Link>
-                    );
-                  })}
-                </div>
-              </div>
-            )}
-          </section>
-        )}
-      </main>
+          {playerLoading ? (
+            <LoadingWithTimeout label="Loading player rankings..." />
+          ) : playerItems.length === 0 ? (
+            <EmptyState
+              icon="trophy"
+              title="No player rankings match these filters."
+              description="Change the filters, or score more matches to fill this board."
+            />
+          ) : (
+            <Leaderboard
+              columns={["Player", activeBoard.metric, "Matches"]}
+              rows={playerItems.map((item, index) => ({
+                key: item._id || index,
+                rank: item.rank || index + 1,
+                to: `/players/${item._id || ""}`,
+                name: item.name || "-",
+                sub: item.team?.name || item.playingRole || "Player",
+                logo: item.imageUrl,
+                values: [activeBoard.metricOf(item), item.matches || 0],
+              }))}
+            />
+          )}
+        </section>
+      )}
     </div>
   );
 }
 
-function RankingsLoading({ label }) {
+/**
+ * A ranked list: a quiet header row, then one link per row. Numbers are
+ * tabular and right-aligned; the top three get a filled rank chip.
+ */
+function Leaderboard({ columns, rows }) {
+  // Phone: narrow number columns and no avatar, so names have room at 360px.
+  const grid = "grid grid-cols-[2.25rem_minmax(0,1fr)_3.75rem_3.25rem] items-center gap-2 sm:grid-cols-[3.5rem_minmax(0,1fr)_7rem_6rem] sm:gap-3";
   return (
-    <div className="rounded-2xl border border-cric-border bg-cric-card">
-      <LoadingWithTimeout label={label} className="py-12" />
-    </div>
-  );
-}
-
-function EmptyState({ message }) {
-  return (
-    <div className="rounded-2xl border border-cric-border bg-cric-card p-12 text-center">
-      <p className="text-xl font-black text-cric-muted">{message}</p>
-      <p className="mt-2 text-sm text-cric-muted">Adjust the filters or complete more matches to populate this board.</p>
+    <div className="overflow-hidden rounded-xl border border-border bg-card">
+      <div className={cn(grid, "border-b border-border bg-muted px-3 py-2 text-sm font-semibold text-muted-foreground sm:px-4")} aria-hidden="true">
+        <span>Rank</span>
+        <span>{columns[0]}</span>
+        <span className="text-right">{columns[1]}</span>
+        <span className="text-right">{columns[2]}</span>
+      </div>
+      <ol className="divide-y divide-border">
+        {rows.map((row) => (
+          <li key={row.key}>
+            <Link
+              to={row.to}
+              className={cn(grid, "min-h-14 px-3 py-3 outline-none sm:px-4 transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring")}
+            >
+              <span
+                className={cn(
+                  "flex size-9 items-center justify-center rounded-lg font-display font-bold tabular-nums",
+                  row.rank <= 3 ? "bg-muted text-foreground" : "text-muted-foreground",
+                )}
+              >
+                <span className="sr-only">Rank </span>
+                {row.rank}
+              </span>
+              <span className="flex min-w-0 items-center gap-3">
+                <EntityAvatar src={row.logo} name={row.name} size="sm" className="hidden sm:inline-flex" />
+                <span className="min-w-0">
+                  <span className="block truncate font-semibold text-foreground">{row.name}</span>
+                  <span className="block truncate text-sm text-muted-foreground">{row.sub}</span>
+                </span>
+              </span>
+              <span className="text-right font-display font-bold tabular-nums text-foreground">
+                <span className="sr-only">{columns[1]} </span>
+                {row.values[0]}
+              </span>
+              <span className="text-right tabular-nums text-muted-foreground">
+                <span className="sr-only">{columns[2]} </span>
+                {row.values[1]}
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ol>
     </div>
   );
 }

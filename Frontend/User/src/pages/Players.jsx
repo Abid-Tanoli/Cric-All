@@ -1,13 +1,26 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { useSearchParams } from "react-router-dom";
 import PlayerCard, { playerRoleOf } from "../components/PlayerCard";
 import { api } from "../services/api";
 import LocationFilters, { locationQueryFromSearchParams } from "../components/LocationFilters";
 import { LOCATION_FILTER_LEVELS } from "../utils/locationFilterLevels";
-import FilterBar, { ClearFilters } from "../components/FilterBar";
+import { ClearFilters, FilterSelect } from "../components/FilterBar";
+import useFilterCount from "../hooks/useFilterCount";
+import LoadingWithTimeout from "../components/LoadingWithTimeout";
 import { orgTypeFromSearchParams } from "../components/OrgTypeFilter";
 import LevelFilter from "../components/LevelFilter";
-import { Button, Card, Input, NativeSelect } from "@shared/ui/shadcn";
+import { Input } from "@shared/ui/shadcn";
+import { EmptyState, PageHeader, ResponsiveFilters } from "@shared/ui/patterns";
+
+const URL_FILTER_KEYS = ["orgType", ...LOCATION_FILTER_LEVELS];
+
+const ROLE_OPTIONS = [
+  { value: "", label: "All roles" },
+  { value: "Batsman", label: "Batsman" },
+  { value: "Bowler", label: "Bowler" },
+  { value: "All-Rounder", label: "All-rounder" },
+  { value: "Wicket-Keeper", label: "Wicket-keeper" },
+];
 
 // The API returns at most 100 players a page. Search and the role filter run on
 // the loaded list, so the directory loads every page (B11: with 126 players,
@@ -82,81 +95,57 @@ export default function Players() {
     p.name?.toLowerCase().includes(search.toLowerCase()) && matchesRole(p, filterRole)
   );
 
+  const ownFilters = (filterTeam ? 1 : 0) + (filterRole ? 1 : 0);
+  const filterCount = useFilterCount(URL_FILTER_KEYS, ownFilters);
+  const clearOwnFilters = () => {
+    setFilterTeam("");
+    setFilterRole("");
+    setSearch("");
+  };
+
   return (
-    <div className="min-h-screen bg-cric-bg text-cric-text font-sans">
+    <div className="page-container space-y-6 pb-8">
+      <PageHeader title="Players" description="Browse players from teams across CricAll." className="pb-0" />
 
-      {/* Hero */}
-      <div className="bg-night text-night-foreground py-10 sm:py-14 relative overflow-hidden">
-        <div className="page-container relative">
-          <h1 className="text-4xl sm:text-5xl font-black tracking-tighter italic mb-3">Players</h1>
-          <p className="text-night-muted font-bold text-sm">Browse players from teams across CricAll</p>
-        </div>
-      </div>
+      {/* One row from 640px (search + selects); on a phone the selects move into the Filters sheet. */}
+      <ResponsiveFilters
+        label="Filter players"
+        activeCount={filterCount}
+        search={
+          <Input
+            type="search"
+            aria-label="Search players by name"
+            placeholder="Search players by name"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
+        }
+      >
+        <FilterSelect
+          label="Filter by team"
+          value={filterTeam}
+          onChange={setFilterTeam}
+          options={[{ value: "", label: "All teams" }, ...teams.map((t) => ({ value: t._id, label: t.name }))]}
+        />
+        <FilterSelect label="Filter by role" value={filterRole} onChange={setFilterRole} options={ROLE_OPTIONS} />
+        <LevelFilter />
+        <LocationFilters />
+        <ClearFilters keys={URL_FILTER_KEYS} active={Boolean(ownFilters || search)} onClear={clearOwnFilters} />
+      </ResponsiveFilters>
 
-      {/* Search and filters (kit Card, like the Teams list) */}
-      <div className="page-container pt-6">
-        <Card className="gap-3">
-          <div className="grid gap-3 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)_auto] md:items-center">
-            <div className="relative">
-              <svg aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-ui-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-              </svg>
-              <Input
-                type="text"
-                aria-label="Search players by name"
-                placeholder="Search players by name..."
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                className="pl-10"
-              />
-            </div>
-            <NativeSelect aria-label="Filter by team" value={filterTeam} onChange={(e) => setFilterTeam(e.target.value)}>
-              <option value="">All Teams</option>
-              {teams.map(t => <option key={t._id} value={t._id}>{t.name}</option>)}
-            </NativeSelect>
-            <NativeSelect aria-label="Filter by role" value={filterRole} onChange={(e) => setFilterRole(e.target.value)}>
-              <option value="">All Roles</option>
-              <option value="Batsman">Batsman</option>
-              <option value="Bowler">Bowler</option>
-              <option value="All-Rounder">All-Rounder</option>
-              <option value="Wicket-Keeper">Wicket-Keeper</option>
-            </NativeSelect>
-            <Button variant="outline" onClick={() => { setFilterTeam(""); setFilterRole(""); setSearch(""); }}>
-              Reset
-            </Button>
-          </div>
-          <FilterBar label="Filter players">
-            <LevelFilter />
-            <LocationFilters />
-            <ClearFilters keys={["orgType", ...LOCATION_FILTER_LEVELS]} />
-          </FilterBar>
-        </Card>
-      </div>
-
-      <div className="page-container py-8">
-        {loading ? (
-          <div className="flex flex-col items-center justify-center py-24">
-            <div className="w-12 h-12 border-4 border-link border-t-transparent rounded-full animate-spin mb-4" />
-            <p className="text-cric-muted font-black text-sm">Loading players...</p>
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6">
-            {filteredPlayers.map((player) => (
-              <PlayerCard key={player._id} player={player} />
-            ))}
-
-            {filteredPlayers.length === 0 && (
-              <div className="col-span-full py-32 flex flex-col items-center justify-center bg-cric-card rounded-[2rem] border border-cric-border shadow-sm">
-                <div className="w-16 h-16 bg-cric-bg rounded-full flex items-center justify-center mb-6">
-                  <svg className="w-8 h-8 text-muted-foreground" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
-                </div>
-                <h4 className="text-xl font-black text-cric-accent tracking-tighter italic">No Players Found</h4>
-                <p className="text-cric-muted text-sm mt-2 text-center max-w-xs text-sm font-black">Try a different name, team or role.</p>
-              </div>
-            )}
-          </div>
-        )}
-      </div>
+      {loading ? (
+        <LoadingWithTimeout label="Loading players..." />
+      ) : filteredPlayers.length ? (
+        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          {filteredPlayers.map((player) => (
+            <li key={player._id} className="flex">
+              <PlayerCard player={player} />
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <EmptyState icon="search" title="No players found" description="Try a different name, team or role." />
+      )}
     </div>
   );
 }

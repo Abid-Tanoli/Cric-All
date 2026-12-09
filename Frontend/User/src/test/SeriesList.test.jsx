@@ -101,8 +101,8 @@ describe("SeriesList local events and tournaments", () => {
   it("shows the derived ongoing status as in progress", async () => {
     renderPage();
 
-    expect(await screen.findByTestId(`local-status-${ONGOING_ID}`)).toHaveTextContent("in progress");
-    expect(screen.getByTestId(`local-status-${COMPLETED_ID}`)).toHaveTextContent("completed");
+    expect(await screen.findByTestId(`local-status-${ONGOING_ID}`)).toHaveTextContent("In progress");
+    expect(screen.getByTestId(`local-status-${COMPLETED_ID}`)).toHaveTextContent("Completed");
   });
 
   it("shows the champion on a completed tournament card", async () => {
@@ -174,7 +174,7 @@ describe("SeriesList external provider block", () => {
     renderPage();
     await screen.findByText(ongoingTournament.name);
 
-    fireEvent.change(screen.getByLabelText(/Search Series & Tournaments/i), { target: { value: "champions" } });
+    fireEvent.change(screen.getByRole("searchbox", { name: "Search tournaments" }), { target: { value: "champions" } });
     expect(screen.getByText(completedTournament.name)).toBeInTheDocument();
     expect(screen.queryByText(ongoingTournament.name)).not.toBeInTheDocument();
     expect(screen.queryByText(localEvent.name)).not.toBeInTheDocument();
