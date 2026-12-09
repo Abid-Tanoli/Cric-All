@@ -23,22 +23,22 @@ export function useMediaList(url, key) {
 }
 
 function Panel({ children }) {
-  return <div className="bg-cric-card rounded-2xl shadow-sm border border-cric-border p-8 text-center">{children}</div>;
+  return <div className="bg-card rounded-xl border border-border p-8 text-center">{children}</div>;
 }
 
 export default function PhotosTab({ tournamentId }) {
   const { loading, error, items } = useMediaList(`/tournaments/${tournamentId}/photos`, "items");
 
-  if (loading) return <Panel><p className="text-cric-muted font-bold">Loading photos…</p></Panel>;
-  if (error) return <Panel><p className="text-destructive font-bold">Could not load photos</p><p className="text-sm text-cric-muted mt-1">{error}</p></Panel>;
-  if (!items.length) return <Panel><p className="text-cric-muted font-bold">No photos yet.</p></Panel>;
+  if (loading) return <Panel><p className="text-muted-foreground font-bold">Loading photos…</p></Panel>;
+  if (error) return <Panel><p className="text-destructive font-bold">Could not load photos</p><p className="text-sm text-muted-foreground mt-1">{error}</p></Panel>;
+  if (!items.length) return <Panel><p className="text-muted-foreground font-bold">No photos yet.</p></Panel>;
 
   return (
     <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
       {items.map((photo) => (
-        <figure key={photo._id} className="bg-cric-card rounded-xl overflow-hidden border border-cric-border">
+        <figure key={photo._id} className="bg-card rounded-xl overflow-hidden border border-border">
           <img src={photo.url} alt={photo.caption || "Tournament photo"} loading="lazy" className="w-full aspect-square object-cover" />
-          {photo.caption && <figcaption className="p-2 text-sm text-cric-muted">{photo.caption}</figcaption>}
+          {photo.caption && <figcaption className="p-2 text-sm text-muted-foreground">{photo.caption}</figcaption>}
         </figure>
       ))}
     </div>

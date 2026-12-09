@@ -8,6 +8,7 @@ import NavRail from "./components/NavRail";
 import MoreSheet from "./components/MoreSheet";
 import { useHasLiveMatch } from "./hooks/useHasLiveMatch";
 import PageBackBar from "./components/PageBackBar";
+import ScrollToTop from "./components/ScrollToTop";
 import Footer from "./components/Footer";
 import OfflineBanner from "./components/OfflineBanner";
 import InstallAppBanner from "./components/InstallAppBanner";
@@ -287,6 +288,7 @@ function App() {
     <ThemeProvider>
       <CommunityConfigProvider>
         <Router>
+          <ScrollToTop />
           <RouteMeta />
           <AppShell />
         </Router>

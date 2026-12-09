@@ -12,20 +12,20 @@ function embedUrl(media) {
 }
 
 function Panel({ children }) {
-  return <div className="bg-cric-card rounded-2xl shadow-sm border border-cric-border p-8 text-center">{children}</div>;
+  return <div className="bg-card rounded-xl border border-border p-8 text-center">{children}</div>;
 }
 
 export default function VideosTab({ tournamentId }) {
   const { loading, error, items } = useMediaList(`/tournaments/${tournamentId}/videos`, "items");
 
-  if (loading) return <Panel><p className="text-cric-muted font-bold">Loading videos…</p></Panel>;
-  if (error) return <Panel><p className="text-destructive font-bold">Could not load videos</p><p className="text-sm text-cric-muted mt-1">{error}</p></Panel>;
-  if (!items.length) return <Panel><p className="text-cric-muted font-bold">No videos yet.</p></Panel>;
+  if (loading) return <Panel><p className="text-muted-foreground font-bold">Loading videos…</p></Panel>;
+  if (error) return <Panel><p className="text-destructive font-bold">Could not load videos</p><p className="text-sm text-muted-foreground mt-1">{error}</p></Panel>;
+  if (!items.length) return <Panel><p className="text-muted-foreground font-bold">No videos yet.</p></Panel>;
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
       {items.map((video) => (
-        <div key={video._id} className="bg-cric-card rounded-xl overflow-hidden border border-cric-border">
+        <div key={video._id} className="bg-card rounded-xl overflow-hidden border border-border">
           <div className="aspect-video bg-black">
             <iframe
               src={embedUrl(video)}
@@ -36,7 +36,7 @@ export default function VideosTab({ tournamentId }) {
               allowFullScreen
             />
           </div>
-          {video.caption && <p className="p-3 text-sm font-bold text-cric-text">{video.caption}</p>}
+          {video.caption && <p className="p-3 text-sm font-bold text-foreground">{video.caption}</p>}
         </div>
       ))}
     </div>

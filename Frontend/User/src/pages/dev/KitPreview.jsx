@@ -3,6 +3,8 @@ import { Link } from "react-router-dom";
 import { Badge, Button, Card, CardContent, CardHeader, CardTitle, Input } from "@shared/ui/shadcn";
 import {
   Callout,
+  DetailLayout,
+  DetailTabs,
   EmptyState,
   EntityCard,
   EntityHeader,
@@ -44,6 +46,7 @@ export default function KitPreview() {
   const [status, setStatus] = useState("all");
   const [level, setLevel] = useState("club");
   const [age, setAge] = useState("");
+  const [tab, setTab] = useState("about");
   const toggleTheme = () => document.documentElement.classList.toggle("dark");
 
   return (
@@ -125,6 +128,27 @@ export default function KitPreview() {
           <StatTile label="Won" value={1} />
           <StatTile label="Net run rate" value="2.80" hint="After 2 matches" />
         </StatGrid>
+        <DetailTabs
+          label="Team sections"
+          sticky={false}
+          value={tab}
+          onValueChange={setTab}
+          tabs={[
+            { value: "about", label: "About" },
+            { value: "squad", label: "Squad" },
+            { value: "matches", label: "Matches" },
+            { value: "stats", label: "Stats" },
+            { value: "branches", label: "Branches" },
+            { value: "posts", label: "Posts" },
+          ]}
+        >
+          <DetailLayout
+            railLabel="Top performers"
+            rail={<Callout tone="neutral" title="Rail at 1280+">Below the main column on smaller screens.</Callout>}
+          >
+            <EmptyState icon="calendar" title={`The ${tab} tab`} description="Three tabs on a phone, five on a tablet, the rest under More." />
+          </DetailLayout>
+        </DetailTabs>
       </Section>
 
       <Section title="Entity cards">

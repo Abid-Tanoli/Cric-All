@@ -237,6 +237,47 @@ test("only public teams of the club are listed", async () => {
   assert.equal(res.body.organization.branchCount, 1);
 });
 
+test("each team carries its squad, photos and videos for the club page; private media stays blank", async () => {
+  const org = await makeOrg({ slug: "squad-media" });
+  const open = await makeTeam(org, {
+    name: "Open XI",
+    media: [{ url: "/uploads/team.jpg", caption: "Team photo" }],
+    videos: [{ url: "https://youtu.be/dQw4w9WgXcQ", title: "Final" }],
+  });
+  await makeTeam(org, {
+    name: "Shy XI",
+    media: [{ url: "/uploads/shy.jpg", caption: "Not for the public" }],
+    videos: [{ url: "https://youtu.be/dQw4w9WgXcQ", title: "Private video" }],
+    privacy: { media: "hidden" },
+  });
+  const star = await Player.create({
+    name: "Club Star",
+    team: open._id,
+    playingRole: "Batsman",
+    jerseyNumber: 7,
+    imageUrl: "/uploads/star.jpg",
+    phone: "03001234567",
+  });
+  await Team.updateOne({ _id: open._id }, { $addToSet: { players: star._id } });
+
+  const res = await readClub("squad-media");
+  assert.equal(res.statusCode, 200, JSON.stringify(res.body));
+  const byName = Object.fromEntries(res.body.teams.map((team) => [team.name, team]));
+
+  const squad = byName["Open XI"].players;
+  assert.equal(squad.length, 1);
+  assert.equal(squad[0].name, "Club Star");
+  assert.equal(squad[0].jerseyNumber, 7);
+  assert.equal(squad[0].playingRole, "Batsman");
+  assert.equal(squad[0].imageUrl, "/uploads/star.jpg");
+  assert.ok(!("phone" in squad[0]), "a squad entry never carries the player's phone");
+
+  assert.deepEqual(byName["Open XI"].media.map((m) => m.caption), ["Team photo"]);
+  assert.deepEqual(byName["Open XI"].videos.map((v) => v.title), ["Final"]);
+  assert.deepEqual(byName["Shy XI"].media, [], "a team that keeps its media private shows none");
+  assert.deepEqual(byName["Shy XI"].videos, []);
+});
+
 test("upcoming fixtures and recent results span every public team of the club", async () => {
   const org = await makeOrg({ slug: "fixtures-club" });
   const first = await makeTeam(org, { name: "First XI" });

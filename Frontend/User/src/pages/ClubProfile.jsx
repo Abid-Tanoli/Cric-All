@@ -1,37 +1,36 @@
 import React, { useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams, useSearchParams } from "react-router-dom";
 import { api } from "../services/api";
 import { setMetaAttribute } from "../hooks/usePageMeta";
 import SafeImage from "../../../Shared/components/SafeImage.jsx";
 import NotFound from "./NotFound";
 import { locationLine } from "../../../Shared/utils/locationDisplay.js";
-import {
-  orgTypeIcon,
-  orgTypeLabel,
-  teamRoleLabel,
-  verificationBadge,
-} from "../../../Shared/orgTypes.js";
+import { orgTypeIcon, orgTypeLabel, teamRoleLabel } from "../../../Shared/orgTypes.js";
 import {
   EMPTY_PERFORMERS,
   PerformerCard,
   TeamMatchRow,
   formatDecimal,
 } from "../components/TeamOverviewCards";
-import { Badge, Button, Card, cn } from "@shared/ui/shadcn";
-import { Icon } from "@shared/ui/icons";
-
-function Section({ title, children }) {
-  return (
-    <section>
-      <Card className="gap-0">
-        <h2 className="mb-3 text-sm font-bold capitalize text-ui-muted">
-          {title}
-        </h2>
-        {children}
-      </Card>
-    </section>
-  );
-}
+import { Button } from "@shared/ui/shadcn";
+import {
+  DetailLayout,
+  DetailTabs,
+  EntityCard,
+  EntityHeader,
+  ErrorState,
+  StatGrid,
+  StatTile,
+} from "@shared/ui/patterns";
+import {
+  PhotosSection,
+  PostsSection,
+  Section,
+  SquadSection,
+  VideosSection,
+} from "./club/ClubSections";
+import useClubPosts from "./club/useClubPosts";
+import { clubPhotos, clubVideos } from "./club/clubMedia";
 
 const SOCIAL_LABELS = {
   facebook: "Facebook",
@@ -45,12 +44,43 @@ const SOCIAL_LABELS = {
   telegram: "Telegram",
 };
 
+const NO_TEAMS = [];
+const TAB_KEYS = ["overview", "squad", "photos", "videos", "posts"];
+
+/** Fixtures of the club in one bordered list; both sides may be the club's own teams. */
+function ClubMatches({ id, title, matches, empty, live = false, result = false }) {
+  if (live && !matches.length) return null;
+  return (
+    <Section id={id} title={title}>
+      <div className={`overflow-hidden rounded-xl border bg-card ${live ? "border-live/40" : "border-border"}`}>
+        {matches.length === 0 ? (
+          <p className="px-4 py-4 text-muted-foreground">{empty}</p>
+        ) : (
+          <ul className="divide-y divide-border">
+            {matches.map((match) => (
+              <li key={match._id}>
+                <TeamMatchRow match={match} club live={live} result={result} />
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </Section>
+  );
+}
+
 export default function ClubProfile() {
   const { slug } = useParams();
+  const [searchParams] = useSearchParams();
   const [club, setClub] = useState(null);
   const [loading, setLoading] = useState(true);
   const [missing, setMissing] = useState(false);
   const [attempt, setAttempt] = useState(0);
+  const [activeTab, setActiveTab] = useState(() => {
+    const requested = searchParams.get("tab");
+    return TAB_KEYS.includes(requested) ? requested : "overview";
+  });
+  const posts = useClubPosts(club?.teams || NO_TEAMS);
 
   useEffect(() => {
     let cancelled = false;
@@ -62,8 +92,7 @@ export default function ClubProfile() {
         if (!cancelled) setClub(res.data?.data || res.data);
       } catch (error) {
         if (!cancelled) {
-          const notFound =
-            error?.response?.status === 404 || error?.response?.status === 400;
+          const notFound = error?.response?.status === 404 || error?.response?.status === 400;
           setClub(null);
           setMissing(notFound);
           if (!notFound) console.error(error);
@@ -76,7 +105,6 @@ export default function ClubProfile() {
     return () => {
       cancelled = true;
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [slug, attempt]);
 
   useEffect(() => {
@@ -104,13 +132,8 @@ export default function ClubProfile() {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-cric-bg">
-        <div className="text-center">
-          <div className="mx-auto mb-4 h-12 w-12 animate-spin rounded-full border-4 border-cric-accent border-t-transparent" />
-          <p className="text-sm font-black capitalize text-cric-muted">
-            Loading club...
-          </p>
-        </div>
+      <div className="page-container py-16 text-center text-muted-foreground" role="status">
+        Loading club...
       </div>
     );
   }
@@ -120,218 +143,164 @@ export default function ClubProfile() {
   // A network or server failure is not "this club does not exist".
   if (!club?.organization) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-cric-bg px-4">
-        <div role="alert" className="text-center">
-          <p className="text-sm font-semibold text-cric-text">Could not load this club.</p>
-          <Button className="mt-4" onClick={() => setAttempt((current) => current + 1)}>
-            Try again
-          </Button>
-        </div>
+      <div className="page-container py-10">
+        <ErrorState title="Could not load this club." onRetry={() => setAttempt((current) => current + 1)} />
       </div>
     );
   }
 
   const org = club.organization;
-  const teams = club.teams || [];
+  const teams = club.teams || NO_TEAMS;
   const liveMatches = club.liveMatches || [];
   const upcomingMatches = club.upcomingMatches || [];
   const recentResults = club.recentResults || [];
   const topPerformers = club.topPerformers || EMPTY_PERFORMERS;
+  const hasPerformers = Boolean(topPerformers.topRunScorer || topPerformers.topWicketTaker || topPerformers.bestStrikeRate);
   const socialLinks = Object.entries(org.socialLinks || {}).filter(([, url]) => url);
+  const photos = clubPhotos(teams);
+  const videos = clubVideos(teams);
+  const playerCount = teams.reduce((sum, team) => sum + (team.players?.length || 0), 0);
   const location = locationLine(
     org.locationLabels,
-    [org.location?.area || org.location?.city, org.location?.country]
-      .filter(Boolean)
-      .join(", "),
+    [org.location?.area || org.location?.city, org.location?.country].filter(Boolean).join(", "),
+  );
+
+  // A media or posts tab shows only when there is something in it.
+  const tabs = [
+    { value: "overview", label: "Overview" },
+    { value: "squad", label: "Squad" },
+    photos.length ? { value: "photos", label: "Photos" } : null,
+    videos.length ? { value: "videos", label: "Videos" } : null,
+    posts.length ? { value: "posts", label: "Posts" } : null,
+  ].filter(Boolean);
+  const openTab = tabs.some((tab) => tab.value === activeTab) ? activeTab : "overview";
+
+  const meta = [
+    { label: orgTypeLabel(org), icon: orgTypeIcon(org) },
+    org.verificationStatus === "verified" ? { label: "Verified", icon: "check" } : null,
+  ].filter(Boolean);
+
+  const performersRail = (
+    <Section id="club-performers" title="Top performers">
+      {hasPerformers ? (
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 xl:grid-cols-1">
+          <PerformerCard
+            label="Top run scorer"
+            performer={topPerformers.topRunScorer}
+            detail={(player) => `${player.runs} runs in ${player.matches} matches`}
+          />
+          <PerformerCard
+            label="Top wicket taker"
+            performer={topPerformers.topWicketTaker}
+            detail={(player) => `${player.wickets} wickets in ${player.matches} matches`}
+          />
+          <PerformerCard
+            label="Best strike rate"
+            performer={topPerformers.bestStrikeRate}
+            detail={(player) => `${formatDecimal(player.strikeRate)} SR over ${player.matches} matches`}
+          />
+        </div>
+      ) : (
+        <p className="rounded-xl border border-border bg-card px-4 py-4 text-muted-foreground">
+          No individual performances recorded yet.
+        </p>
+      )}
+    </Section>
   );
 
   return (
-    <div className="min-h-screen bg-cric-bg font-sans text-cric-text">
-      {/* Cover + identity. Mobile first: a shorter cover and a stacked header. */}
-      <header className="relative">
-        <div className="h-36 w-full overflow-hidden bg-night sm:h-48 md:h-60">
-          {org.coverUrl ? (
-            <SafeImage
-              src={org.coverUrl}
-              alt=""
-              className="h-full w-full object-cover"
-            />
-          ) : null}
+    <div className="page-container space-y-5 pb-10 pt-4">
+      {org.coverUrl ? (
+        <div className="overflow-hidden rounded-xl border border-border bg-muted">
+          <SafeImage src={org.coverUrl} alt="" className="h-28 w-full object-cover sm:h-44 lg:h-56" />
         </div>
+      ) : null}
 
-        <div className="page-container">
-          {/* From 640px the logo overlaps the cover and the name starts just below it
-              (dark text on the dark cover was unreadable). */}
-          <div className="-mt-10 flex flex-col gap-4 sm:-mt-12 sm:flex-row sm:items-start">
-            <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-2xl border-4 border-ui-bg bg-white text-3xl font-black text-cric-accent shadow-lg sm:h-24 sm:w-24">
-              {org.logoUrl ? (
-                <SafeImage src={org.logoUrl} alt={org.name} className="h-full w-full object-cover" />
+      <EntityHeader
+        name={org.name}
+        logo={org.logoUrl}
+        meta={meta}
+        description={[location, org.foundedYear ? `Est. ${org.foundedYear}` : ""].filter(Boolean).join(" · ") || undefined}
+      />
+
+      <StatGrid label="Club at a glance">
+        <StatTile label="Teams" value={teams.length} />
+        <StatTile label="Players" value={playerCount} />
+        <StatTile label="Upcoming" value={upcomingMatches.length} />
+        <StatTile label="Results" value={recentResults.length} />
+      </StatGrid>
+
+      <DetailTabs label="Club sections" tabs={tabs} value={openTab} onValueChange={setActiveTab}>
+        {openTab === "overview" && (
+          <DetailLayout rail={performersRail} railLabel="Top performers">
+            <ClubMatches id="club-live" title="Live now" matches={liveMatches} live />
+            <ClubMatches id="club-upcoming" title="Upcoming matches" matches={upcomingMatches} empty="No upcoming matches yet." />
+            <ClubMatches id="club-recent" title="Recent results" matches={recentResults} result empty="No completed matches yet." />
+
+            <Section id="club-teams" title="Teams" count={teams.length || null}>
+              {teams.length === 0 ? (
+                <p className="rounded-xl border border-border bg-card px-4 py-4 text-muted-foreground">
+                  This club has not published a team yet.
+                </p>
               ) : (
-                (org.name || "?").charAt(0).toUpperCase()
+                <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                  {teams.map((team) => (
+                    <li key={team._id} className="flex">
+                      <EntityCard
+                        as={Link}
+                        to={`/teams/${team._id}`}
+                        className="w-full"
+                        title={team.name}
+                        logo={team.logo}
+                        subtitle={[teamRoleLabel(team.teamRole), team.branchName].filter(Boolean).join(" • ")}
+                        meta={[{ label: `${team.players?.length || 0} players`, icon: "users" }]}
+                      />
+                    </li>
+                  ))}
+                </ul>
               )}
-            </div>
-            <div className="min-w-0 pb-1 sm:pt-14">
-              <div className="flex flex-wrap items-center gap-2">
-                <h1 className="break-words text-2xl font-black capitalize tracking-tight sm:text-4xl">
-                  {org.name}
-                </h1>
-                {org.verificationStatus === "verified" ? (
-                  <Badge
-                    variant="outline"
-                    className={cn("capitalize", verificationBadge("verified").className)}
+            </Section>
+
+            <Section id="club-about" title="About">
+              <div className="rounded-xl border border-border bg-card p-4">
+                {org.description ? (
+                  <p className="max-w-prose whitespace-pre-line text-foreground">{org.description}</p>
+                ) : (
+                  <p className="text-muted-foreground">This club has not added a description yet.</p>
+                )}
+                {org.website ? (
+                  <a
+                    href={org.website}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="mt-3 inline-flex min-h-11 items-center break-all font-semibold text-link underline-offset-4 hover:underline"
                   >
-                    ✓ Verified
-                  </Badge>
+                    {org.website}
+                  </a>
+                ) : null}
+                {socialLinks.length ? (
+                  <ul className="mt-3 flex flex-wrap gap-2" aria-label="Social links">
+                    {socialLinks.map(([key, url]) => (
+                      <li key={key}>
+                        <Button asChild variant="outline" size="sm">
+                          <a href={url} target="_blank" rel="noreferrer">
+                            {SOCIAL_LABELS[key] || key}
+                          </a>
+                        </Button>
+                      </li>
+                    ))}
+                  </ul>
                 ) : null}
               </div>
-              <div className="mt-2 flex flex-wrap items-center gap-2 text-sm text-ui-muted">
-                <Badge variant="outline" className="bg-ui-surface">
-                  <Icon name={orgTypeIcon(org)} /> {orgTypeLabel(org)}
-                </Badge>
-                {location ? <span><Icon name="pin" /> {location}</span> : null}
-                {org.foundedYear ? <span>Est. {org.foundedYear}</span> : null}
-              </div>
-            </div>
-          </div>
-        </div>
-      </header>
+            </Section>
+          </DetailLayout>
+        )}
 
-      <main className="page-container grid gap-4 py-6 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start wide:grid-cols-[minmax(0,1fr)_440px]">
-        <div className="min-w-0 space-y-4">
-        <Section title="About">
-          {org.description ? (
-            <p className="whitespace-pre-line text-sm text-cric-text">{org.description}</p>
-          ) : (
-            <p className="text-sm font-semibold text-ui-muted">
-              This club has not added a description yet.
-            </p>
-          )}
-          {org.website ? (
-            <a
-              href={org.website}
-              target="_blank"
-              rel="noreferrer"
-              className="mt-3 inline-flex min-h-11 items-center break-all text-sm font-bold text-ui-accent underline-offset-4 hover:underline outline-none focus-visible:ring-2 focus-visible:ring-ui-focus rounded-md"
-            >
-              {org.website}
-            </a>
-          ) : null}
-          {socialLinks.length ? (
-            <div className="mt-4 flex flex-wrap gap-2">
-              {socialLinks.map(([key, url]) => (
-                <Button key={key} asChild variant="outline" size="sm" className="rounded-full">
-                  <a href={url} target="_blank" rel="noreferrer">
-                    {SOCIAL_LABELS[key] || key}
-                  </a>
-                </Button>
-              ))}
-            </div>
-          ) : null}
-        </Section>
-
-        <Section title={`Teams${teams.length ? ` (${teams.length})` : ""}`}>
-          {teams.length === 0 ? (
-            <p className="text-sm font-semibold text-ui-muted">
-              This club has not published a team yet.
-            </p>
-          ) : (
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {teams.map((team) => (
-                <Link
-                  key={team._id}
-                  to={`/teams/${team._id}`}
-                  className="flex min-h-14 items-center gap-3 rounded-ui border border-ui-divider bg-ui-bg px-4 py-3 transition-colors hover:border-ui-border hover:bg-ui-surface outline-none focus-visible:ring-2 focus-visible:ring-ui-focus"
-                >
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-cric-accent font-black text-cric-on-accent">
-                    {team.logo ? (
-                      <SafeImage src={team.logo} alt="" className="h-full w-full object-cover" />
-                    ) : (
-                      (team.shortName || team.name || "?").charAt(0).toUpperCase()
-                    )}
-                  </div>
-                  <div className="min-w-0">
-                    <p className="truncate font-bold text-ui-text">{team.name}</p>
-                    <p className="text-sm text-ui-muted">
-                      {teamRoleLabel(team.teamRole)}
-                      {team.branchName ? ` • ${team.branchName}` : ""}
-                    </p>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          )}
-        </Section>
-
-        {liveMatches.length ? (
-          <Section title="Live now">
-            <div className="space-y-3">
-              {liveMatches.map((match) => (
-                <TeamMatchRow key={match._id} match={match} club live />
-              ))}
-            </div>
-          </Section>
-        ) : null}
-
-        <Section title="Upcoming matches">
-          {upcomingMatches.length === 0 ? (
-            <p className="text-sm font-semibold text-ui-muted">No upcoming matches yet.</p>
-          ) : (
-            <div className="space-y-3">
-              {upcomingMatches.map((match) => (
-                <TeamMatchRow key={match._id} match={match} club />
-              ))}
-            </div>
-          )}
-        </Section>
-
-        <Section title="Recent results">
-          {recentResults.length === 0 ? (
-            <p className="text-sm font-semibold text-ui-muted">
-              No completed matches yet.
-            </p>
-          ) : (
-            <div className="space-y-3">
-              {recentResults.map((match) => (
-                <TeamMatchRow key={match._id} match={match} club result />
-              ))}
-            </div>
-          )}
-        </Section>
-
-        </div>
-
-        <aside className="min-w-0 space-y-4" aria-label="Club performers">
-        <Section title="Top performers">
-          {!topPerformers.topRunScorer &&
-          !topPerformers.topWicketTaker &&
-          !topPerformers.bestStrikeRate ? (
-            <p className="text-sm font-semibold text-ui-muted">
-              No individual performances recorded yet.
-            </p>
-          ) : (
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 lg:grid-cols-1">
-              <PerformerCard
-                label="Top run scorer"
-                performer={topPerformers.topRunScorer}
-                detail={(player) => `${player.runs} runs in ${player.matches} matches`}
-              />
-              <PerformerCard
-                label="Top wicket taker"
-                performer={topPerformers.topWicketTaker}
-                detail={(player) => `${player.wickets} wickets in ${player.matches} matches`}
-              />
-              <PerformerCard
-                label="Best strike rate"
-                performer={topPerformers.bestStrikeRate}
-                detail={(player) =>
-                  `${formatDecimal(player.strikeRate)} SR over ${player.matches} matches`
-                }
-              />
-            </div>
-          )}
-        </Section>
-        </aside>
-      </main>
+        {openTab === "squad" && <SquadSection id="club-squad" teams={teams} />}
+        {openTab === "photos" && <PhotosSection id="club-photos" photos={photos} />}
+        {openTab === "videos" && <VideosSection id="club-videos" videos={videos} />}
+        {openTab === "posts" && <PostsSection id="club-posts" posts={posts} teams={teams} />}
+      </DetailTabs>
     </div>
   );
 }

@@ -285,11 +285,12 @@ describe("tournament stats tabs", () => {
       />,
     );
 
-    expect(screen.getByText("Total Runs")).toBeInTheDocument();
+    expect(screen.getByText("Runs")).toBeInTheDocument();
     expect(screen.getByText("1191")).toBeInTheDocument();
     expect(screen.getByText("42")).toBeInTheDocument();
     expect(screen.getByText("61")).toBeInTheDocument();
-    expect(screen.getByText("132")).toBeInTheDocument();
-    expect(screen.getByText("Total Matches")).toBeInTheDocument();
+    expect(screen.getByText("132 fours")).toBeInTheDocument();
+    expect(screen.getByText("Matches")).toBeInTheDocument();
+    expect(screen.getByText("1 completed · 1 upcoming")).toBeInTheDocument();
   });
 });

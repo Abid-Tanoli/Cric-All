@@ -1,7 +1,7 @@
 const FormTracker = ({ recentMatches, playerId }) => {
   if (!recentMatches || recentMatches.length === 0) {
     return (
-      <div className="text-center py-8 text-cric-muted text-sm font-bold">
+      <div className="text-center py-8 text-muted-foreground text-sm font-bold">
         No recent match data available for form tracker
       </div>
     );
@@ -40,7 +40,7 @@ const FormTracker = ({ recentMatches, playerId }) => {
 
   if (lastInnings.length === 0) {
     return (
-      <div className="text-center py-8 text-cric-muted text-sm font-bold">
+      <div className="text-center py-8 text-muted-foreground text-sm font-bold">
         No recent match data available for form tracker
       </div>
     );
@@ -55,12 +55,12 @@ const FormTracker = ({ recentMatches, playerId }) => {
   const chartWidth = lastInnings.length * (barWidth + 8);
 
   return (
-    <div className="bg-cric-card rounded-xl shadow-sm border border-cric-border overflow-hidden">
-      <div className="bg-cric-accent px-6 py-4">
-        <h3 className="text-lg font-black text-cric-on-accent capitalize tracking-tight">
+    <div className="bg-card rounded-xl border border-border overflow-hidden">
+      <div className="border-b border-border px-6 py-4">
+        <h3 className="text-lg font-bold text-foreground capitalize">
           Form Tracker
         </h3>
-        <p className="text-sm text-cric-on-accent/60 font-bold">
+        <p className="text-sm text-muted-foreground font-bold">
           Last {lastInnings.length} innings
         </p>
       </div>
@@ -166,7 +166,7 @@ const FormTracker = ({ recentMatches, playerId }) => {
         </div>
 
         {/* Legend */}
-        <div className="flex items-center justify-center gap-6 mt-4 text-sm font-bold text-cric-muted">
+        <div className="flex items-center justify-center gap-6 mt-4 text-sm font-bold text-muted-foreground">
           <div className="flex items-center gap-2">
             <span className="w-3 h-3 rounded-sm bg-success" />
             50+

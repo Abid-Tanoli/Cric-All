@@ -81,8 +81,8 @@ describe("player profile stats and identity", () => {
     expect(screen.getByTestId("batting-position-badge")).toHaveTextContent("Opener");
     expect(screen.getAllByText("54").length).toBeGreaterThan(0);
 
-    fireEvent.click(screen.getByRole("button", { name: "Batting" }));
-    await waitFor(() => expect(screen.getByText("Detailed Batting Stats")).toBeInTheDocument());
+    fireEvent.click(screen.getByRole("tab", { name: "Batting" }));
+    await waitFor(() => expect(screen.getByText("Detailed batting stats")).toBeInTheDocument());
     expect(screen.getByText("Overall")).toBeInTheDocument();
     expect(screen.getAllByText("54").length).toBeGreaterThan(0);
   });

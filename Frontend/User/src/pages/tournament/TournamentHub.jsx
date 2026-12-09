@@ -7,6 +7,8 @@ import ShareButton from "../../components/ShareButton";
 import { locationLine } from "../../../../Shared/utils/locationDisplay.js";
 import TournamentChampionHero from "../../components/TournamentChampionHero";
 import SponsorStrip from "../../components/SponsorStrip";
+import { Badge } from "@shared/ui/shadcn";
+import { DetailLayout, DetailTabs, EntityHeader } from "@shared/ui/patterns";
 import HomeTab from "./tabs/HomeTab";
 import FixturesTab from "./tabs/FixturesTab";
 import TableTab from "./tabs/TableTab";
@@ -39,10 +41,23 @@ const TAB_COMPONENTS = {
 
 function Spinner() {
   return (
-    <div className="min-h-screen bg-cric-bg flex items-center justify-center">
-      <div className="animate-spin rounded-full h-12 w-12 border-4 border-cric-accent border-t-transparent" />
+    <div className="page-container py-16 text-center text-muted-foreground" role="status">
+      Loading tournament...
     </div>
   );
+}
+
+// "live" means a match is in progress; "ongoing" that the tournament has
+// started but nothing is live this minute (the same words as the list page).
+const STATUS_BADGE = {
+  live: { label: "Live", variant: "live" },
+  ongoing: { label: "In progress", variant: "outline" },
+  completed: { label: "Completed", variant: "neutral" },
+};
+
+function StatusBadge({ status }) {
+  const badge = STATUS_BADGE[status] || { label: "Upcoming", variant: "outline" };
+  return <Badge variant={badge.variant}>{badge.label}</Badge>;
 }
 
 function FallbackToSeries() {
@@ -87,7 +102,6 @@ export default function TournamentHub() {
   if (status !== "ready" || !tournament) return <FallbackToSeries />;
 
   const overview = content?.overview || {};
-  const banner = overview.bannerImage || tournament.logo || "";
   // The content endpoint derives this from the fixtures. "live" means a match
   // is actually in progress; "ongoing" means the tournament has started or its
   // final is scheduled but no match is live right now.
@@ -118,100 +132,60 @@ export default function TournamentHub() {
     basePath,
   };
 
+  const where = [
+    formatRange(overview.startDate || tournament.startDate, overview.endDate || tournament.endDate),
+    overview.venue || tournament.venue,
+    locationLine(tournament.locationLabels, overview.city) || overview.city,
+  ]
+    .filter(Boolean)
+    .join(" · ");
+  const meta = [
+    tournament.type ? String(tournament.type).replace("-", " ").replace(/^./, (c) => c.toUpperCase()) : null,
+    overview.format || tournament.format || null,
+    { label: `${counts.matches} matches`, icon: "ball" },
+  ].filter(Boolean);
+  const showBanner = Boolean(overview.bannerImage) && overview.bannerImage !== tournament.logo;
+  const content_ = slug ? (
+    <ArticleDetail tournamentId={hub.id} slug={slug} basePath={basePath} />
+  ) : (
+    <DetailLayout
+      rail={showSidebar ? <TournamentSidebar standings={standings} bracket={bracket} stats={stats} /> : null}
+      railLabel="Table and leaders"
+    >
+      {TabComponent ? <TabComponent {...params} /> : null}
+    </DetailLayout>
+  );
+
   return (
-    <div className="bg-cric-bg min-h-screen">
-      <div className="bg-night text-white">
-        <div
-          className="relative"
-          style={banner ? { backgroundImage: `url(${banner})`, backgroundSize: "cover", backgroundPosition: "center" } : undefined}
-        >
-          {banner && <div className="absolute inset-0 bg-black/50" />}
-          <div className="relative max-w-7xl mx-auto px-4 py-8">
-            <div className="flex items-center gap-3 text-sm text-white/60 mb-4">
-              <Link to="/" className="hover:text-white transition-colors">Home</Link>
-              <span>/</span>
-              <Link to="/series" className="hover:text-white transition-colors">Series</Link>
-              <span>/</span>
-              <span className="text-white/90 truncate">{tournament.name}</span>
-            </div>
-
-            <div className="flex items-center gap-6">
-              {tournament.logo ? (
-                <img src={tournament.logo} alt={tournament.name} className="w-24 h-24 rounded-2xl object-cover border-2 border-white/20" />
-              ) : (
-                <div className="w-24 h-24 rounded-2xl bg-white/10 flex items-center justify-center border-2 border-white/20">
-                  <span className="text-4xl font-black text-white/80">{tournament.name?.charAt(0)}</span>
-                </div>
-              )}
-              <div className="min-w-0">
-                <h1 className="text-3xl font-black capitalize tracking-tight mb-2 truncate">{tournament.name}</h1>
-                <div className="flex items-center gap-3 text-sm text-white/70 flex-wrap">
-                  {tournament.type && (
-                    <span className="px-3 py-1 bg-white/10 rounded-full text-sm font-bold capitalize">{String(tournament.type).replace("-", " ")}</span>
-                  )}
-                  {(overview.format || tournament.format) && (
-                    <span className="px-3 py-1 bg-white/10 rounded-full text-sm font-bold capitalize">{overview.format || tournament.format}</span>
-                  )}
-                  <span
-                    className={`px-3 py-1 rounded-full text-sm font-bold capitalize ${
-                      displayStatus === "live" ? "bg-destructive text-destructive-foreground animate-pulse"
-                        : displayStatus === "ongoing" ? "bg-destructive text-destructive-foreground"
-                          : displayStatus === "completed" ? "bg-success text-success-foreground"
-                            : "bg-white/20 text-white"
-                    }`}
-                  >
-                    {displayStatus}
-                  </span>
-                  <span className="text-sm">{counts.matches} Matches</span>
-                  <ShareButton title={tournament.name} />
-                </div>
-                <p className="text-sm text-white/60 mt-2">
-                  {formatRange(overview.startDate || tournament.startDate, overview.endDate || tournament.endDate)}
-                  {(overview.venue || tournament.venue) && ` - ${overview.venue || tournament.venue}`}
-                  {(locationLine(tournament.locationLabels, overview.city) || overview.city) &&
-                    ` - ${locationLine(tournament.locationLabels, overview.city) || overview.city}`}
-                </p>
-              </div>
-            </div>
-
-            <TournamentChampionHero tournament={tournament} overview={overview} />
-            <SponsorStrip sponsors={sponsors} />
-          </div>
+    <div className="page-container space-y-5 pb-10 pt-4">
+      {showBanner ? (
+        <div className="overflow-hidden rounded-xl border border-border bg-muted">
+          <img src={overview.bannerImage} alt="" className="h-28 w-full object-cover sm:h-44 lg:h-56" />
         </div>
+      ) : null}
 
-        <div className="bg-white/5 backdrop-blur-md border-t border-white/10 overflow-x-auto">
-          <div className="max-w-7xl mx-auto px-4 flex">
-            {tabs.map((t) => {
-              const to = t.path ? `${basePath}/${t.path}` : basePath;
-              const active = t.key === activeKey;
-              return (
-                <Link
-                  key={t.key}
-                  to={to}
-                  aria-current={active ? "page" : undefined}
-                  className={`px-6 py-4 text-sm font-black capitalize transition-all relative shrink-0 ${
-                    active ? "text-white" : "text-white/50 hover:text-white"
-                  }`}
-                >
-                  {t.label}
-                  {active && <span className="absolute bottom-0 left-0 right-0 h-1.5 bg-cric-accent rounded-t" />}
-                </Link>
-              );
-            })}
-          </div>
-        </div>
-      </div>
+      <EntityHeader
+        name={tournament.name}
+        logo={tournament.logo}
+        kicker={<StatusBadge status={displayStatus} />}
+        meta={meta}
+        description={where || undefined}
+        actions={<ShareButton title={tournament.name} />}
+      />
 
-      <div className="max-w-7xl mx-auto px-4 py-8">
-        {slug ? (
-          <ArticleDetail tournamentId={hub.id} slug={slug} basePath={basePath} />
-        ) : (
-          <div className={showSidebar ? "grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_320px] gap-8" : ""}>
-            <div className="min-w-0">{TabComponent ? <TabComponent {...params} /> : null}</div>
-            {showSidebar && <TournamentSidebar standings={standings} bracket={bracket} stats={stats} />}
-          </div>
-        )}
-      </div>
+      <TournamentChampionHero tournament={tournament} overview={overview} />
+      <SponsorStrip sponsors={sponsors} />
+
+      <DetailTabs
+        label="Tournament sections"
+        // "Fixtures & Results" is long: two tabs and More fit a 360 screen, three do not.
+        phoneCount={2}
+        linkAs={Link}
+        value={activeKey}
+        tabs={tabs.map((t) => ({ value: t.key, label: t.label, to: t.path ? `${basePath}/${t.path}` : basePath }))}
+      />
+
+      {content_}
     </div>
   );
 }

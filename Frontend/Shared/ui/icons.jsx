@@ -1,7 +1,7 @@
 import React from 'react'
 import {
   AlarmClock, ArrowLeftRight, Award, Ban, Bandage, Briefcase, Building2, Calendar, Camera, ChartColumn,
-  ChevronDown, ChevronRight, LogIn, LogOut, SlidersHorizontal, Sun, UserPlus,
+  ChevronDown, ChevronLeft, ChevronRight, LogIn, LogOut, SlidersHorizontal, Sun, UserPlus,
   CircleCheck, CircleHelp, CircleX, Clapperboard, ClipboardList, Crown, Dices, Download, ExternalLink,
   Factory, FileText, Flag, Flame, GitBranch, Globe, GraduationCap, Hand, Handshake, Heart, Hospital,
   House, Image, Info, Landmark, LayoutGrid, Link, Lock, LockOpen, Mail, MapPin, Medal, MessageCircle,
@@ -144,6 +144,7 @@ export const ICONS = {
   // navigation
   chevron: ChevronRight,
   chevronDown: ChevronDown,
+  chevronLeft: ChevronLeft,
   login: LogIn,
   logout: LogOut,
   userPlus: UserPlus,

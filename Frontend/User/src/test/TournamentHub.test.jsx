@@ -141,7 +141,7 @@ beforeEach(() => {
 describe("TournamentHub routing and deep links", () => {
   it("renders the hub root (Home) with the right sidebar", async () => {
     renderHub(`/series/${TOURNAMENT_ID}`);
-    expect(await screen.findByText("Total Matches")).toBeInTheDocument();
+    expect(await screen.findByLabelText("Tournament at a glance")).toBeInTheDocument();
     expect(screen.getByTestId("tournament-sidebar")).toBeInTheDocument();
     expect(screen.getByText("Runny Raja")).toBeInTheDocument();
     expect(screen.getByText("Wicky Waqar")).toBeInTheDocument();
@@ -167,7 +167,8 @@ describe("TournamentHub routing and deep links", () => {
     });
     renderHub(`/series/${TOURNAMENT_ID}`);
 
-    expect(await screen.findByText("ongoing")).toBeInTheDocument();
+    // "ongoing" reads "In progress", the same words as the tournaments list.
+    expect(await screen.findByText("In progress")).toBeInTheDocument();
     expect(
       screen.getByText(/October 11, 2026 - November 1, 2026/),
     ).toBeInTheDocument();
@@ -210,7 +211,7 @@ describe("TournamentHub routing and deep links", () => {
 
   it("shows every registry tab when the tournament has content", async () => {
     renderHub(`/series/${TOURNAMENT_ID}`);
-    await screen.findByText("Total Matches");
+    await screen.findByLabelText("Tournament at a glance");
     expect(screen.getByText(/Fixtures & Results/)).toBeInTheDocument();
     expect(screen.getByText("Table")).toBeInTheDocument();
     expect(screen.getByText("Stats")).toBeInTheDocument();
@@ -227,7 +228,7 @@ describe("TournamentHub routing and deep links", () => {
     await waitFor(() =>
       expect(screen.getByTestId("location").textContent).toBe(`/series/${TOURNAMENT_ID}`)
     );
-    expect(await screen.findByText("Total Matches")).toBeInTheDocument();
+    expect(await screen.findByLabelText("Tournament at a glance")).toBeInTheDocument();
     expect(screen.queryByText("Photos")).not.toBeInTheDocument();
     expect(screen.queryByText("Videos")).not.toBeInTheDocument();
     expect(screen.queryByText("Articles")).not.toBeInTheDocument();

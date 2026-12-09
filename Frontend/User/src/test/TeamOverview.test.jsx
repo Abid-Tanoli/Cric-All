@@ -199,6 +199,25 @@ describe("Team page overview — live, upcoming, recent, performers", () => {
     expect(screen.getByText("Crescent XI won by 4 runs")).toBeInTheDocument();
   });
 
+  it("says Yet to bat for the live side whose innings has not started, not 0/0", async () => {
+    renderTeam({
+      ...fullProfile,
+      liveMatches: [
+        {
+          ...liveMatches[0],
+          innings: [
+            { team: { _id: TEAM_ID }, runs: 86, wickets: 3, overs: 10 },
+            { team: { _id: "team-5" }, runs: 0, wickets: 0, overs: 0 },
+          ],
+        },
+      ],
+    });
+
+    const live = await screen.findByText(/86\/3 \(10\)/);
+    expect(live).toHaveTextContent("86/3 (10) vs Yet to bat");
+    expect(screen.queryByText(/0\/0/)).not.toBeInTheDocument();
+  });
+
   it("lists the top performers with their key number and the best players", async () => {
     renderTeam(fullProfile);
 

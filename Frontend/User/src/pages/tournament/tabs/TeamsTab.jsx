@@ -10,19 +10,19 @@ function SquadCard({ squad }) {
   const isWK = (id) => (squad.wicketKeepers || []).some((w) => String(w?._id || w) === String(id));
 
   return (
-    <div className="bg-cric-card rounded-xl shadow-sm overflow-hidden border border-cric-border">
-      <div className="bg-night text-white p-4">
+    <div className="bg-card rounded-xl overflow-hidden border border-border">
+      <div className="bg-muted text-foreground p-4">
         <div className="flex items-center gap-3">
           {team.logo && <img src={team.logo} alt="" className="w-10 h-10 rounded-lg object-cover" />}
           <div>
-            <h3 className="text-lg font-black capitalize">{team.name || squad.name || "Team"}</h3>
-            <p className="text-sm text-night-muted font-bold">{players.length} Players</p>
+            <h3 className="text-lg font-bold capitalize">{team.name || squad.name || "Team"}</h3>
+            <p className="text-sm text-muted-foreground font-bold">{players.length} Players</p>
           </div>
         </div>
       </div>
       <div className="p-4">
         {players.length === 0 ? (
-          <p className="text-sm text-cric-muted">Squad not announced yet.</p>
+          <p className="text-sm text-muted-foreground">Squad not announced yet.</p>
         ) : (
           <div className="flex flex-wrap gap-2">
             {players.map((player) => {
@@ -31,11 +31,11 @@ function SquadCard({ squad }) {
                 <Link
                   key={id}
                   to={`/players/${id}`}
-                  className="px-3 py-1.5 bg-cric-bg hover:bg-cric-card hover:text-cric-accent rounded-lg text-sm font-bold transition-colors flex items-center gap-1"
+                  className="px-3 py-1.5 bg-background hover:bg-card hover:text-link rounded-lg text-sm font-bold transition-colors flex items-center gap-1"
                 >
                   {player.name}
                   <BattingPositionBadge value={player.battingPosition} />
-                  {isC(id) && <span className="text-cric-accent">(C)</span>}
+                  {isC(id) && <span className="text-link">(C)</span>}
                   {isVC(id) && <span className="text-success">(VC)</span>}
                   {isWK(id) && <span className="text-link">(WK)</span>}
                   {player.isPlayingXI && <span className="text-success">(XI)</span>}
@@ -53,16 +53,16 @@ function TeamTile({ team }) {
   return (
     <Link
       to={`/teams/${team._id}`}
-      className="bg-cric-card rounded-xl shadow-sm border border-cric-border p-4 flex items-center gap-3 hover:shadow-md transition-all"
+      className="bg-card rounded-xl border border-border p-4 flex items-center gap-3 hover:bg-accent transition-colors"
     >
-      <span className="w-10 h-10 rounded-lg bg-white border border-cric-border flex items-center justify-center overflow-hidden">
+      <span className="w-10 h-10 rounded-lg bg-white border border-border flex items-center justify-center overflow-hidden">
         {team.logo ? (
           <img src={team.logo} alt="" className="w-full h-full object-contain" />
         ) : (
-          <span className="text-sm font-bold text-cric-muted">{team.shortName || team.name?.charAt(0) || "T"}</span>
+          <span className="text-sm font-bold text-muted-foreground">{team.shortName || team.name?.charAt(0) || "T"}</span>
         )}
       </span>
-      <span className="font-bold text-cric-text">{team.name || team.shortName}</span>
+      <span className="font-bold text-foreground">{team.name || team.shortName}</span>
     </Link>
   );
 }
@@ -76,14 +76,14 @@ export default function TeamsTab({ teams = [], squads = [], stats = {} }) {
     <div className="space-y-8">
       {teamStats.length > 0 && (
         <div>
-          <h2 className="text-xl font-black text-cric-text capitalize tracking-tight flex items-center gap-2 mb-4">
+          <h2 className="text-xl font-bold text-foreground capitalize flex items-center gap-2 mb-4">
             <span className="w-2 h-6 bg-link rounded-full" />
             Team Stats
           </h2>
-          <div className="bg-cric-card rounded-2xl shadow-sm overflow-hidden border border-cric-border">
+          <div className="bg-card rounded-xl overflow-hidden border border-border">
             <div className="overflow-x-auto">
               <table className="w-full text-sm text-left">
-                <thead className="bg-cric-bg text-cric-muted capitalize text-sm font-bold">
+                <thead className="bg-background text-muted-foreground capitalize text-sm font-bold">
                   <tr>
                     <th className="px-4 py-3">Team</th>
                     <th className="px-2 py-3 text-center">M</th>
@@ -100,14 +100,14 @@ export default function TeamsTab({ teams = [], squads = [], stats = {} }) {
                 </thead>
                 <tbody className="divide-y divide-border">
                   {teamStats.map((row) => (
-                    <tr key={row.teamId} className="hover:bg-cric-bg transition-colors">
+                    <tr key={row.teamId} className="hover:bg-background transition-colors">
                       <td className="px-4 py-3">
-                        <Link to={`/teams/${row.teamId}`} className="flex items-center gap-2 font-bold text-cric-text hover:text-cric-accent">
-                          <span className="w-7 h-7 rounded bg-white border border-cric-border flex items-center justify-center overflow-hidden">
+                        <Link to={`/teams/${row.teamId}`} className="flex items-center gap-2 font-bold text-foreground hover:text-link">
+                          <span className="w-7 h-7 rounded bg-white border border-border flex items-center justify-center overflow-hidden">
                             {row.logo ? (
                               <img src={row.logo} alt="" className="w-5 h-5 object-contain" />
                             ) : (
-                              <span className="text-sm font-bold text-cric-muted">{(row.name || "T").charAt(0)}</span>
+                              <span className="text-sm font-bold text-muted-foreground">{(row.name || "T").charAt(0)}</span>
                             )}
                           </span>
                           {row.name || "Team"}
@@ -116,7 +116,7 @@ export default function TeamsTab({ teams = [], squads = [], stats = {} }) {
                       <td className="px-2 py-3 text-center">{row.played || 0}</td>
                       <td className="px-2 py-3 text-center text-success font-bold">{row.won || 0}</td>
                       <td className="px-2 py-3 text-center text-destructive font-bold">{row.lost || 0}</td>
-                      <td className="px-2 py-3 text-center font-black text-link">{row.runs ?? 0}</td>
+                      <td className="px-2 py-3 text-center font-bold text-link">{row.runs ?? 0}</td>
                       <td className="px-2 py-3 text-center font-bold">{row.wickets ?? 0}</td>
                       <td className="px-2 py-3 text-center">{row.fours || 0}</td>
                       <td className="px-2 py-3 text-center">{row.sixes || 0}</td>
@@ -133,13 +133,13 @@ export default function TeamsTab({ teams = [], squads = [], stats = {} }) {
       )}
 
       <div>
-        <h2 className="text-xl font-black text-cric-text capitalize tracking-tight flex items-center gap-2 mb-4">
+        <h2 className="text-xl font-bold text-foreground capitalize flex items-center gap-2 mb-4">
           <span className="w-2 h-6 bg-link rounded-full" />
           Team Squads
         </h2>
         {squads.length === 0 ? (
-          <div className="bg-cric-card rounded-2xl shadow-sm p-12 text-center border border-cric-border">
-            <p className="text-cric-muted font-bold">Squads not announced yet</p>
+          <div className="bg-card rounded-xl p-12 text-center border border-border">
+            <p className="text-muted-foreground font-bold">Squads not announced yet</p>
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -152,7 +152,7 @@ export default function TeamsTab({ teams = [], squads = [], stats = {} }) {
 
       {teamsWithoutSquad.length > 0 && (
         <div>
-          <h2 className="text-lg font-black text-cric-text tracking-tight mb-4">Teams</h2>
+          <h2 className="text-lg font-bold text-foreground mb-4">Teams</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
             {teamsWithoutSquad.map((team) => (
               <TeamTile key={team._id} team={team} />
