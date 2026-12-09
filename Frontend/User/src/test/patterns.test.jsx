@@ -121,6 +121,47 @@ describe("MatchRow", () => {
   });
 });
 
+describe("MatchRow in a grouped list (D1)", () => {
+  it("names a special state in the badge and keeps a quiet note beside it", () => {
+    render(<MatchRow status="live" statusLabel="Innings break" note="Scorecard only" teams={[{ name: "A", score: "120/4" }, { name: "B" }]} />);
+    expect(screen.getByText("Innings break")).toBeInTheDocument();
+    expect(screen.queryByText("Live")).toBeNull();
+    expect(screen.getByText("Scorecard only")).toBeInTheDocument();
+  });
+
+  it("a finished match never says Yet to bat, and shows a Result badge only when asked", () => {
+    const { rerender } = render(<MatchRow status="result" teams={[{ name: "A", score: "120/4" }, { name: "B" }]} />);
+    expect(screen.queryByText("Yet to bat")).toBeNull();
+    expect(screen.queryByText("Result")).toBeNull();
+    rerender(<MatchRow status="result" statusLabel="Result" teams={[{ name: "A", score: "120/4" }, { name: "B" }]} />);
+    expect(screen.getByText("Result")).toBeInTheDocument();
+  });
+
+  it("an inset row has no border of its own", () => {
+    const { container } = render(<MatchRow inset status="upcoming" teams={[{ name: "A" }, { name: "B" }]} />);
+    const row = container.querySelector("[data-slot=match-row]");
+    expect(row).not.toHaveClass("border");
+    expect(row).not.toHaveClass("rounded-xl");
+  });
+});
+
+describe("EntityCard slots (D1)", () => {
+  it("shows a status badge, quiet facts (not pills) and a body line", () => {
+    render(
+      <EntityCard
+        title="Baldia T20"
+        badge={<span>Completed</span>}
+        meta={[{ label: "8 teams", icon: "users" }]}
+      >
+        <p>Champions: Sky Sports</p>
+      </EntityCard>,
+    );
+    expect(screen.getByText("Completed")).toBeInTheDocument();
+    expect(screen.getByText("8 teams").closest("[data-slot=badge]")).toBeNull();
+    expect(screen.getByText("Champions: Sky Sports")).toBeInTheDocument();
+  });
+});
+
 describe("Segmented", () => {
   it("marks the chosen option and reports a new choice", () => {
     const onChange = vi.fn();

@@ -79,12 +79,12 @@ export default function LocationFilters({ label = "Place" }) {
         aria-haspopup="dialog"
         aria-label={`${label}: ${shown}`}
         className={cn(
-          "inline-flex min-h-11 max-w-full items-center gap-2 rounded-full border py-2 pl-3.5 pr-3 font-semibold outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+          "inline-flex min-h-11 max-w-full items-center gap-2 rounded-lg border py-2 pl-3.5 pr-3 font-semibold outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
           active ? "border-link bg-link/10 text-link" : "border-input bg-card text-foreground hover:bg-accent",
         )}
       >
         <Icon name="pin" className={active ? "" : "text-muted-foreground"} />
-        <span className="truncate">{active ? shown : label}</span>
+        <span className="flex-1 truncate text-left">{active ? shown : label}</span>
         <Icon name="chevronDown" className="text-muted-foreground" />
       </button>
 

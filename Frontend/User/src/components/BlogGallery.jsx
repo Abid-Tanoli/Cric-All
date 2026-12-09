@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { api } from "../services/api";
+import { Icon } from "@shared/ui/icons";
+import { Badge } from "@shared/ui/shadcn";
 
 export default function BlogGallery({ category, relatedId }) {
   const [blogs, setBlogs] = useState([]);
@@ -22,7 +24,7 @@ export default function BlogGallery({ category, relatedId }) {
         // Ensure we handle arrays correctly depending on API response
         const data = Array.isArray(res.data) ? res.data : (res.data.blogs || []);
         setBlogs(data);
-      } catch (err) {
+      } catch {
         setBlogs([]);
       } finally {
         setLoading(false);
@@ -34,17 +36,19 @@ export default function BlogGallery({ category, relatedId }) {
   if (loading) {
     return (
       <div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 animate-pulse">
-          {[1, 2, 3].map(i => (
-            <div key={i} className="space-y-4">
-              <div className="aspect-video bg-cric-border rounded-2xl" />
-              <div className="h-4 bg-cric-border rounded w-3/4" />
-              <div className="h-3 bg-cric-border rounded w-1/2" />
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3" aria-hidden="true">
+          {[1, 2, 3].map((i) => (
+            <div key={i} className="animate-pulse overflow-hidden rounded-xl border border-border bg-card">
+              <div className="aspect-video bg-muted" />
+              <div className="space-y-2 p-4">
+                <div className="h-4 w-3/4 rounded bg-muted" />
+                <div className="h-4 w-1/2 rounded bg-muted" />
+              </div>
             </div>
           ))}
         </div>
         {slow && (
-          <p role="status" className="mt-6 text-center text-sm font-semibold text-cric-muted">
+          <p role="status" className="mt-4 text-center text-muted-foreground">
             Stories are taking longer than expected. Please try again soon.
           </p>
         )}
@@ -54,68 +58,53 @@ export default function BlogGallery({ category, relatedId }) {
 
   if (blogs.length === 0) {
     return (
-      <p role="status" className="text-center text-sm font-bold text-cric-muted">
+      <p role="status" className="text-center text-muted-foreground">
         {slow ? "Stories are taking longer than expected. Please try again soon." : "No stories yet."}
       </p>
     );
   }
 
+  // D1: one quiet card per story (border, no shadow, no hover zoom or overlay).
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-      {blogs.map(blog => (
-        <div key={blog._id} className="group cursor-pointer">
-          <div className="aspect-video rounded-[1.5rem] overflow-hidden mb-5 relative shadow-lg group-hover:shadow-2xl transition-all duration-500 bg-cric-bg">
-            {blog.imageUrl ? (
-              <img 
-                src={blog.imageUrl} 
-                className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                alt={blog.title} 
-              />
-            ) : (
-                <div className="w-full h-full bg-cric-accent flex items-center justify-center text-cric-on-accent font-black text-2xl italic">
-                   BQ NEWS
+    <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+      {blogs.map((blog) => (
+        <li key={blog._id}>
+          <article className="flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card text-card-foreground">
+            <div className="relative aspect-video bg-muted">
+              {blog.imageUrl ? (
+                <img src={blog.imageUrl} alt="" loading="lazy" decoding="async" className="size-full object-cover" />
+              ) : (
+                <div className="flex size-full items-center justify-center text-4xl text-muted-foreground">
+                  <Icon name="news" />
                 </div>
-            )}
-            
-            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-            
-            {blog.videoUrl && (
-              <div className="absolute inset-0 flex items-center justify-center">
-                <div className="w-14 h-14 bg-destructive text-destructive-foreground rounded-full flex items-center justify-center shadow-2xl transform group-hover:scale-110 transition-transform">
-                   <svg className="w-8 h-8 ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              )}
+              {blog.isLive || blog.videoUrl ? (
+                <div className="absolute left-3 top-3 flex gap-2">
+                  {blog.isLive ? <Badge variant="live">Live</Badge> : null}
+                  {blog.videoUrl ? (
+                    <Badge variant="neutral" className="bg-card">
+                      <Icon name="play" />
+                      Video
+                    </Badge>
+                  ) : null}
                 </div>
-              </div>
-            )}
-            
-            {blog.isLive && (
-              <div className="absolute top-4 left-4 bg-destructive text-destructive-foreground px-3 py-1 rounded-lg text-sm font-black capitalize animate-pulse border border-white/20">
-                LIVE NOW
-              </div>
-            )}
-            
-            <div className="absolute bottom-4 left-4 right-4 translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
-               <span className="text-sm font-black text-white capitalize bg-white/20 backdrop-blur-md px-3 py-1 rounded-full border border-white/10">
-                  Read Article →
-               </span>
+              ) : null}
             </div>
-          </div>
-          
-          <div className="px-1">
-             <h3 className="font-black text-cric-text leading-tight line-clamp-2 group-hover:text-link transition-colors text-lg capitalize tracking-tighter italic">
-               {blog.title}
-             </h3>
-             <div className="flex items-center gap-3 mt-3">
-                <p className="text-sm text-link font-black capitalize">
-                   {blog.category || "General"}
-                </p>
-                <span className="w-1 h-1 bg-cric-border rounded-full" />
-                <p className="text-sm text-cric-muted font-bold capitalize">
-                   {new Date(blog.createdAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}
-                </p>
-             </div>
-          </div>
-        </div>
+            <div className="flex flex-1 flex-col gap-2 p-4">
+              <h3 className="line-clamp-2 font-display text-title-card font-semibold text-foreground">{blog.title}</h3>
+              <p className="mt-auto text-sm text-muted-foreground">
+                {blog.category || "General"}
+                {blog.createdAt ? (
+                  <>
+                    {" · "}
+                    {new Date(blog.createdAt).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" })}
+                  </>
+                ) : null}
+              </p>
+            </div>
+          </article>
+        </li>
       ))}
-    </div>
+    </ul>
   );
 }
