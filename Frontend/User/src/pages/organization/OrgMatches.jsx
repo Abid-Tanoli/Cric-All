@@ -6,9 +6,9 @@ import {
   addOrgTeamPlayer,
   createOrgMatch,
   getMatchDetail,
+  getMatchScorerCandidates,
   getMatchScorers,
   getMatchSquads,
-  listOrgMembers,
   listOrgMatches,
   listOrgTeamsManaged,
   setMatchPlayingXI,
@@ -19,7 +19,7 @@ import {
   setMatchTwelfthMan,
   updateOrgMatch,
 } from "../../services/organizationApi";
-import { PERMISSIONS, can, formatDate, roleLabels } from "../../lib/orgUi";
+import { formatDate, roleLabels } from "../../lib/orgUi";
 import { Banner, Field, cardSubtle, eyebrow, sectionTitle } from "./orgStyles";
 import { Button, Card, Dialog, DialogContent, DialogFooter, DialogTitle, Input, NativeSelect } from "@shared/ui/shadcn";
 
@@ -140,6 +140,11 @@ export function MatchSetup({ orgId, match, onClose, onSaved }) {
   const [notice, setNotice] = useState("");
 
   const matchTeams = match.teams || [];
+  // An away fixture (another club hosts it): this club sets only its own team.
+  // The toss and the other side stay with the host.
+  const isAway = Boolean(match.isAway);
+  const ownTeamIds = new Set((match.ownTeamIds || []).map(String));
+  const editableTeams = isAway ? matchTeams.filter((team) => ownTeamIds.has(idOf(team))) : matchTeams;
 
   useEffect(() => {
     let alive = true;
@@ -327,12 +332,13 @@ export function MatchSetup({ orgId, match, onClose, onSaved }) {
   };
 
   const save = async () => {
-    const teamsToSave = matchTeams
+    const teamsToSave = editableTeams
       .map(idOf)
       .filter((teamId) => selectionFor(teamId).xi.length === 11);
+    const saveToss = !isAway && Boolean(toss.winner);
 
-    if (!teamsToSave.length && !toss.winner) {
-      setErr("Pick a full Playing XI (11 players) or record the toss first.");
+    if (!teamsToSave.length && !saveToss) {
+      setErr(isAway ? "Pick a full Playing XI (11 players) first." : "Pick a full Playing XI (11 players) or record the toss first.");
       return;
     }
 
@@ -362,7 +368,7 @@ export function MatchSetup({ orgId, match, onClose, onSaved }) {
     try {
       // Clear stored reserve roles before the XI when a nomination changed, so
       // a player moving into the XI is never blocked by the previous nomination.
-      for (const team of matchTeams) {
+      for (const team of editableTeams) {
         const teamId = idOf(team);
         const current = selectionFor(teamId);
         const storedTwelfth = (detail?.twelfthMan || []).find((entry) => idOf(entry.team) === teamId);
@@ -375,7 +381,7 @@ export function MatchSetup({ orgId, match, onClose, onSaved }) {
         }
       }
 
-      if (toss.winner) {
+      if (saveToss) {
         await setMatchToss(match._id, toss.winner, toss.decision);
       }
 
@@ -426,6 +432,11 @@ export function MatchSetup({ orgId, match, onClose, onSaved }) {
       {err ? <Banner kind="error">{err}</Banner> : null}
       {notice ? <Banner kind="success">{notice}</Banner> : null}
 
+      {isAway ? (
+        <p className="text-sm font-semibold text-muted-foreground">
+          {match.host?.name ? `${match.host.name} hosts this match.` : "Another club hosts this match."} You pick your own team here; the host records the toss and runs the scoring.
+        </p>
+      ) : (
       <div className="rounded-xl border border-cric-border bg-cric-card p-4">
         <p className={eyebrow}>Toss</p>
         <div className="mt-3 grid gap-3 sm:grid-cols-2">
@@ -454,9 +465,10 @@ export function MatchSetup({ orgId, match, onClose, onSaved }) {
           </Field>
         </div>
       </div>
+      )}
 
       <div className="grid gap-4 md:grid-cols-2">
-        {matchTeams.map((team) => {
+        {editableTeams.map((team) => {
           const teamId = idOf(team);
           const current = selectionFor(teamId);
           const squad = squadFor(teamId);
@@ -710,8 +722,9 @@ export function MatchSetup({ orgId, match, onClose, onSaved }) {
 }
 
 /**
- * Owner-facing scorer picker. Candidates are the club's active members whose
- * roles grant score_match; the backend repeats that check on save. An empty
+ * Owner-facing scorer picker. Candidates are the active members whose roles
+ * grant score_match in the host club and, in a club vs club fixture, in the
+ * visiting club (the server lists them; it repeats the check on save). An empty
  * selection is meaningful — it restores the club-wide scoring rule.
  */
 export function ScorerAssignmentPanel({ orgId, match, onClose, onSaved }) {
@@ -725,12 +738,15 @@ export function ScorerAssignmentPanel({ orgId, match, onClose, onSaved }) {
     let alive = true;
     setLoading(true);
     setErr("");
-    Promise.all([getMatchScorers(match._id), listOrgMembers(orgId, { limit: 200 })])
-      .then(([assignment, roster]) => {
+    Promise.all([getMatchScorers(match._id), getMatchScorerCandidates(match._id)])
+      .then(([assignment, response]) => {
         if (!alive) return;
-        const eligible = (Array.isArray(roster?.items) ? roster.items : []).filter(
-          (row) => row.user && can(row.permissions || [], PERMISSIONS.SCORE_MATCH)
-        );
+        const eligible = (Array.isArray(response?.candidates) ? response.candidates : []).map((row) => ({
+          _id: row._id,
+          user: { _id: row._id, name: row.name },
+          roles: row.roles || [],
+          club: row.club || null,
+        }));
         const assigned = (assignment?.assignedScorers || []).map(idOf);
         setMembers(eligible);
         setSelected(
@@ -747,6 +763,9 @@ export function ScorerAssignmentPanel({ orgId, match, onClose, onSaved }) {
       alive = false;
     };
   }, [orgId, match._id]);
+
+  // Name the club on each row only when both clubs supply scorers.
+  const twoClubs = members.some((row) => row.club && !row.club.isHost);
 
   const toggle = (userId) => {
     setSelected((prev) =>
@@ -837,6 +856,11 @@ export function ScorerAssignmentPanel({ orgId, match, onClose, onSaved }) {
                             <span className="block text-sm font-semibold capitalize text-ui-muted">
                               {roleLabels(row.roles || [])}
                             </span>
+                            {twoClubs && row.club?.name ? (
+                              <span className="block truncate text-sm font-semibold text-muted-foreground">
+                                {row.club.name}
+                              </span>
+                            ) : null}
                           </span>
                         </label>
                       </li>
@@ -1188,7 +1212,7 @@ export default function OrgMatches({ orgId, events = [], canManage = true, canSc
       {notice ? (
         <div className="space-y-2">
           <Banner kind={notice.kind}>{notice.text}</Banner>
-          {notice.matchId && canScore ? (
+          {notice.matchId && canScore && !matches.find((m) => m._id === notice.matchId)?.isAway ? (
             <Button asChild><Link
               to={`/organization/${orgId}/matches/${notice.matchId}/score/live`}
             >
@@ -1225,6 +1249,10 @@ export default function OrgMatches({ orgId, events = [], canManage = true, canSc
         <div className="space-y-3">
           {matches.map((match) => {
             const [first, second] = match.teams || [];
+            // An away fixture is another club's: this club may open it, set its
+            // own team and, once the host has chosen them, score it.
+            const away = Boolean(match.isAway);
+            const showScoring = canScore && (!away || match.assignedToMe);
             return (
               <div key={match._id} className={cardSubtle}>
                 <div className="flex flex-wrap items-start justify-between gap-3">
@@ -1242,9 +1270,15 @@ export default function OrgMatches({ orgId, events = [], canManage = true, canSc
                       {match.status.replace(/_/g, " ")}
                       {match.hasScore ? " · has a recorded score" : ""}
                     </p>
+                    {away ? (
+                      <p className="mt-1 text-sm font-semibold text-muted-foreground">
+                        Away{match.host?.name ? ` · hosted by ${match.host.name}` : ""}
+                        {match.assignedToMe ? " · you are the scorer" : ""}
+                      </p>
+                    ) : null}
                   </div>
                   <div className="flex flex-wrap gap-2">
-                    {canScore ? (
+                    {showScoring ? (
                       <Button asChild><Link
                         to={`/organization/${orgId}/matches/${match._id}/score/live`}
                       >
@@ -1258,7 +1292,12 @@ export default function OrgMatches({ orgId, events = [], canManage = true, canSc
                     >
                       {copiedOverlayId === String(match._id) ? "OBS link copied" : "Copy OBS overlay link"}
                     </Button>
-                    {canManage ? (
+                    {canManage && away && (match.ownTeamIds || []).length ? (
+                      <Button variant="outline" type="button" onClick={() => setSetupFor(setupFor?._id === match._id ? null : match)}>
+                        Set our XI
+                      </Button>
+                    ) : null}
+                    {canManage && !away ? (
                       <>
                         <Button variant="outline"
                           type="button"
@@ -1290,12 +1329,14 @@ export default function OrgMatches({ orgId, events = [], canManage = true, canSc
                         />
                       </>
                     ) : null}
-                    <IssueReportButton
-                      orgId={orgId}
-                      targetType="match"
-                      targetId={match._id}
-                      initialSubject={`Issue with ${teamName(first)} v ${teamName(second)}`}
-                    />
+                    {!away ? (
+                      <IssueReportButton
+                        orgId={orgId}
+                        targetType="match"
+                        targetId={match._id}
+                        initialSubject={`Issue with ${teamName(first)} v ${teamName(second)}`}
+                      />
+                    ) : null}
                   </div>
                 </div>
 

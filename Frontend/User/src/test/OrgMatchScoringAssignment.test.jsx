@@ -86,6 +86,56 @@ describe("OrgMatchScoring assignment pre-check", () => {
     expect(await screen.findByTestId("scoring-screen")).toBeInTheDocument();
   });
 
+  it("blocks an away fixture the host has not given to this user, even for their own club's owner", async () => {
+    getMyOrgAccess.mockResolvedValue({
+      roles: ["owner"],
+      permissions: ["create_match", "score_match", "view_analytics"],
+      isPlatformAdmin: false,
+    });
+    listOrgMatches.mockResolvedValue({
+      items: [{ _id: "match-1", status: "upcoming", isAway: true, host: { _id: "org-host", name: "Lions" }, assignedToMe: false }],
+    });
+    getMatchDetail.mockResolvedValue({
+      _id: "match-1", organizationRef: "org-host", status: "upcoming", assignedScorers: [], teams: [],
+    });
+    renderPage();
+
+    expect(await screen.findByText("Not assigned as scorer")).toBeInTheDocument();
+    expect(screen.getByText(/host club runs the scoring for this match/i)).toBeInTheDocument();
+    expect(screen.queryByTestId("scoring-screen")).toBeNull();
+  });
+
+  it("opens an away fixture for the scorer the host chose", async () => {
+    listOrgMatches.mockResolvedValue({
+      items: [{ _id: "match-1", status: "live", isAway: true, host: { _id: "org-host", name: "Lions" }, assignedToMe: true }],
+    });
+    getMatchDetail.mockResolvedValue({
+      _id: "match-1", organizationRef: "org-host", status: "live", assignedScorers: ["user-handler"], teams: [],
+    });
+    renderPage();
+
+    expect(await screen.findByTestId("scoring-screen")).toBeInTheDocument();
+  });
+
+  it("sends a chosen away scorer back to the host for setup, even when they own their club", async () => {
+    getMyOrgAccess.mockResolvedValue({
+      roles: ["owner"],
+      permissions: ["create_match", "score_match", "view_analytics"],
+      isPlatformAdmin: false,
+    });
+    listOrgMatches.mockResolvedValue({
+      items: [{ _id: "match-1", status: "upcoming", isAway: true, host: { _id: "org-host", name: "Lions" }, assignedToMe: true }],
+    });
+    getMatchDetail.mockResolvedValue({
+      _id: "match-1", organizationRef: "org-host", status: "upcoming", assignedScorers: ["user-handler"], teams: [],
+    });
+    renderPage();
+
+    expect(await screen.findByText("Match setup needed")).toBeInTheDocument();
+    expect(screen.getByText(/Lions sets both Playing XIs, the toss and the opening players/)).toBeInTheDocument();
+    expect(screen.queryByTestId("scoring-screen")).toBeNull();
+  });
+
   it("keeps the club-wide rule when no scorer is assigned", async () => {
     getMatchDetail.mockResolvedValue({
       _id: "match-1",

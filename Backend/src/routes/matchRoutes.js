@@ -11,6 +11,7 @@ import {
   setMOM,
   setMatchScorers,
   getMatchScorers,
+  getMatchScorerCandidates,
   getMatchStats,
   getMatchLiveStats,
   getMatchSummary,
@@ -111,6 +112,11 @@ const scoring = (idParam) => [protect, requireVerifiedEmail, requireMatchScoreAc
 // `score_handler` runs the innings and calls the toss; it must not appoint the
 // captain, vice-captain or wicket-keepers.
 const squad = (idParam) => [protect, requireVerifiedEmail, requireMatchAccess(idParam, PERMISSIONS.CREATE_MATCH), validateObjectId(idParam)];
+// The same gate for a route whose body names one team (`teamId`). In a club vs
+// club fixture the visiting club's owner/admin/manager may set their own
+// team's XI, roles, 12th Man and Super Sub here; the host's team stays the
+// host's (see resolveVisitingClubAccess in middleware/matchAccess.js).
+const teamSquad = (idParam) => [protect, requireVerifiedEmail, requireMatchAccess(idParam, PERMISSIONS.CREATE_MATCH, { teamScoped: true }), validateObjectId(idParam)];
 // Wiping an innings or the whole match is fixture repair, not scoring (B19): a
 // score_handler runs the innings but must not be able to erase it. Same
 // create_match gate as the squad routes (platform admins plus the club's
@@ -189,8 +195,9 @@ router.put("/:id/mom", ...scoring("id"), setMOM);
 // admins plus the club's owner/admin/manager). The consequence of the
 // assignment is enforced by the score_match guard.
 router.get("/:id/scorers", ...squad("id"), getMatchScorers);
+router.get("/:id/scorer-candidates", ...squad("id"), getMatchScorerCandidates);
 router.put("/:id/scorers", ...squad("id"), setMatchScorers);
-router.put("/:matchId/playing-xi", ...squad("matchId"), setPlayingXI);
+router.put("/:matchId/playing-xi", ...teamSquad("matchId"), setPlayingXI);
 router.put("/:matchId/openers", ...squad("matchId"), setOpeners);
 router.put("/:matchId/format", ...adminOnly, validateObjectId("matchId"), async (req, res) => {
   try {
@@ -211,11 +218,11 @@ router.put("/:matchId/format", ...adminOnly, validateObjectId("matchId"), async 
 });
 router.put("/:matchId/toss", ...scoring("matchId"), updateToss);
 router.put("/:matchId/squad15", ...squad("matchId"), setSquad15);
-router.put("/:matchId/twelfth-man", ...squad("matchId"), setTwelfthMan);
-router.put("/:matchId/super-sub", ...squad("matchId"), setSuperSub);
+router.put("/:matchId/twelfth-man", ...teamSquad("matchId"), setTwelfthMan);
+router.put("/:matchId/super-sub", ...teamSquad("matchId"), setSuperSub);
 router.put("/:matchId/impact-player", ...squad("matchId"), setImpactPlayer);
 router.put("/:matchId/bowling-xi", ...squad("matchId"), setBowlingXI);
-router.put("/:matchId/team-roles", ...squad("matchId"), setTeamRoles);
+router.put("/:matchId/team-roles", ...teamSquad("matchId"), setTeamRoles);
 
 router.delete("/:id", ...adminOnly, validateObjectId("id"), deleteMatch);
 

@@ -187,6 +187,11 @@ export const getMatchSquads = (matchId) => unwrap(api.get(`/matches/${matchId}/s
 // guard as the write, so a score_handler cannot inspect another fixture's list.
 export const getMatchScorers = (matchId) => unwrap(api.get(`/matches/${matchId}/scorers`));
 
+// Who the host may choose: scorers of the host club and, in a club vs club
+// fixture, of the visiting club (names only for the visiting club).
+export const getMatchScorerCandidates = (matchId) =>
+  unwrap(api.get(`/matches/${matchId}/scorer-candidates`));
+
 export const setMatchScorers = (matchId, scorerIds) =>
   unwrap(api.put(`/matches/${matchId}/scorers`, { scorerIds }));
 

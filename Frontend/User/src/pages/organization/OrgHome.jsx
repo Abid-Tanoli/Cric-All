@@ -99,7 +99,12 @@ export default function OrgHome({ org, access, onStartMatch, onOpen }) {
                       {live ? "Live" : match.startAt ? formatDate(match.startAt) : "Date not set"}
                     </span>
                   </div>
-                  {canScore ? (
+                  {match.isAway ? (
+                    <p className="text-sm font-semibold text-muted-foreground">
+                      Away{match.host?.name ? ` · hosted by ${match.host.name}` : ""}
+                    </p>
+                  ) : null}
+                  {canScore && (!match.isAway || match.assignedToMe) ? (
                     <Link
                       to={`/organization/${org._id}/matches/${match._id}/score/live`}
                       className={`ui-button ui-button--block ${live ? "ui-button--primary" : "ui-button--secondary"}`}

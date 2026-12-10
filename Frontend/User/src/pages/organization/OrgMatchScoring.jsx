@@ -50,6 +50,8 @@ export default function OrgMatchScoring() {
   const [access, setAccess] = useState(null);
   const [orgMatches, setOrgMatches] = useState([]);
   const [matchDetail, setMatchDetail] = useState(null);
+  // "host" when the fixture is another club's and the host has not chosen
+  // this user as scorer; "club" for a fixture of this club assigned elsewhere.
   const [assignmentBlocked, setAssignmentBlocked] = useState(false);
   const [toasts, setToasts] = useState([]);
   const [overlayCopied, setOverlayCopied] = useState(false);
@@ -109,7 +111,9 @@ export default function OrgMatchScoring() {
         }
         const detail = await getMatchDetail(matchId);
         const detailOrgId = idOf(detail.organizationRef);
-        if (detailOrgId && detailOrgId !== String(orgId)) {
+        // An away fixture belongs to its host club, which the list names.
+        const expectedHost = target.isAway ? idOf(target.host) : String(orgId);
+        if (detailOrgId && detailOrgId !== expectedHost) {
           setAccess(organizationAccess);
           setOrgMatches([]);
           setLoading(false);
@@ -122,13 +126,18 @@ export default function OrgMatchScoring() {
         // assigned fixture is not open to every score_handler in the club.
         const assigned = (detail.assignedScorers || []).map(idOf);
         const roles = organizationAccess?.roles || [];
-        const supervisory = Boolean(organizationAccess?.isPlatformAdmin) ||
-          roles.some((role) => ["owner", "admin", "manager"].includes(role));
+        const platformAdmin = Boolean(organizationAccess?.isPlatformAdmin);
+        const supervisory = platformAdmin || roles.some((role) => ["owner", "admin", "manager"].includes(role));
         const userId = signedInUserId();
-        if (assigned.length && userId && !supervisory && !assigned.includes(userId)) {
+        // An away fixture is scored only by the user the host has chosen; this
+        // club's own owner/manager has no supervisory say over it.
+        const blocked = target.isAway
+          ? !platformAdmin && !assigned.includes(userId)
+          : assigned.length && userId && !supervisory && !assigned.includes(userId);
+        if (blocked) {
           setAccess(organizationAccess);
           setOrgMatches(matches);
-          setAssignmentBlocked(true);
+          setAssignmentBlocked(target.isAway ? "host" : "club");
           setLoading(false);
           return;
         }
@@ -149,12 +158,18 @@ export default function OrgMatchScoring() {
 
   const permissions = access?.permissions || [];
   const canScore = can(permissions, PERMISSIONS.SCORE_MATCH);
-  const canSetup = can(permissions, PERMISSIONS.CREATE_MATCH);
+  // On an away fixture the host sets both XIs, the toss and the openers;
+  // the visiting club's chosen scorer only scores.
+  const awayFixture = orgMatches.find((item) => item.isAway && idOf(item) === String(matchId)) || null;
+  const canSetup = can(permissions, PERMISSIONS.CREATE_MATCH) && !awayFixture;
   const matchAllowed = useMemo(() => {
     const ids = new Set(orgMatches.map((item) => idOf(item)));
+    // Away fixtures this user was chosen to score (the server says so).
+    const awayScorable = new Set(orgMatches.filter((item) => item.isAway && item.assignedToMe).map((item) => idOf(item)));
     return (match) => {
       const matchIdValue = idOf(match);
       if (!ids.has(matchIdValue)) return false;
+      if (awayScorable.has(matchIdValue)) return true;
       const organizationId = idOf(match?.organizationRef);
       return !organizationId || organizationId === String(orgId);
     };
@@ -209,7 +224,9 @@ export default function OrgMatchScoring() {
   if (assignmentBlocked) {
     return (
       <AccessMessage orgId={orgId} title="Not assigned as scorer">
-        You are not assigned as scorer for this match, ask the club owner
+        {assignmentBlocked === "host"
+          ? "The host club runs the scoring for this match. Ask the host to choose you as the scorer."
+          : "You are not assigned as scorer for this match, ask the club owner"}
       </AccessMessage>
     );
   }
@@ -233,7 +250,9 @@ export default function OrgMatchScoring() {
   if (!canSetup && setupNeeded) {
     return (
       <AccessMessage orgId={orgId} title="Match setup needed">
-        The Playing XI, toss and opening players must be set by an organization owner or admin before you can score. Ask them to finish setup, then return here.
+        {awayFixture
+          ? `${awayFixture.host?.name || "The host club"} sets both Playing XIs, the toss and the opening players before you can score. Ask them to finish setup, then return here.`
+          : "The Playing XI, toss and opening players must be set by an organization owner or admin before you can score. Ask them to finish setup, then return here."}
       </AccessMessage>
     );
   }

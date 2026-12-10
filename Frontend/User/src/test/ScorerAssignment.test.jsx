@@ -5,44 +5,30 @@ import { act, fireEvent, render, screen } from "@testing-library/react";
 vi.mock("../services/organizationApi", () => ({
   getMatchScorers: vi.fn(),
   setMatchScorers: vi.fn(),
-  listOrgMembers: vi.fn(),
+  getMatchScorerCandidates: vi.fn(),
 }));
 
 import { ScorerAssignmentPanel } from "../pages/organization/OrgMatches";
 import {
   getMatchScorers,
   setMatchScorers,
-  listOrgMembers,
+  getMatchScorerCandidates,
 } from "../services/organizationApi";
 
 const match = { _id: "match-1", teams: [] };
 
-const roster = {
-  items: [
-    {
-      _id: "membership-1",
-      user: { _id: "user-1", name: "Ann Scorer" },
-      roles: ["score_handler"],
-      permissions: ["score_match", "view_analytics"],
-    },
-    {
-      _id: "membership-2",
-      user: { _id: "user-2", name: "Bob Manager" },
-      roles: ["manager"],
-      permissions: ["create_match", "score_match"],
-    },
-    {
-      _id: "membership-3",
-      user: { _id: "user-3", name: "Cara Player" },
-      roles: ["player"],
-      permissions: ["view_analytics"],
-    },
+// The server lists only members who may score (a player is never a candidate).
+const hostClub = { _id: "org-1", name: "Lions", isHost: true };
+const candidates = {
+  candidates: [
+    { _id: "user-1", name: "Ann Scorer", roles: ["score_handler"], club: hostClub },
+    { _id: "user-2", name: "Bob Manager", roles: ["manager"], club: hostClub },
   ],
 };
 
 beforeEach(() => {
   vi.clearAllMocks();
-  listOrgMembers.mockResolvedValue(roster);
+  getMatchScorerCandidates.mockResolvedValue(candidates);
   getMatchScorers.mockResolvedValue({
     matchId: "match-1",
     assignedScorers: [{ _id: "user-1", name: "Ann Scorer" }],
@@ -53,6 +39,26 @@ beforeEach(() => {
 });
 
 describe("owner scorer picker", () => {
+  it("offers the visiting club's scorer too, named with their club", async () => {
+    getMatchScorerCandidates.mockResolvedValue({
+      candidates: [
+        ...candidates.candidates,
+        { _id: "user-9", name: "Tariq Away", roles: ["score_handler"], club: { _id: "org-2", name: "Tigers", isHost: false } },
+      ],
+    });
+    getMatchScorers.mockResolvedValue({ matchId: "match-1", assignedScorers: [] });
+    setMatchScorers.mockResolvedValue({ assignedScorers: [{ _id: "user-9", name: "Tariq Away" }] });
+    render(<ScorerAssignmentPanel orgId="org-1" match={match} onClose={vi.fn()} onSaved={vi.fn()} />);
+
+    fireEvent.click(await screen.findByLabelText("assign Tariq Away"));
+    expect(screen.getByText("Tigers")).toBeInTheDocument();
+    expect(screen.getAllByText("Lions")).toHaveLength(2);
+    await act(async () => {
+      fireEvent.click(screen.getByRole("button", { name: "Save" }));
+    });
+    expect(setMatchScorers).toHaveBeenCalledWith("match-1", ["user-9"]);
+  });
+
   it("pre-checks the assigned scorer, hides ineligible members and saves", async () => {
     const onSaved = vi.fn();
     render(<ScorerAssignmentPanel orgId="org-1" match={match} onClose={vi.fn()} onSaved={onSaved} />);
