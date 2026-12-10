@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { formatOvers, idOf, inningsOfTeam, longTeamName, sameId, startedInnings } from "../../utils/matchHelpers";
+import { isFinished, matchRowStatus, matchRowTeams } from "../../utils/matchRow";
 import LevelFilter from "../../components/LevelFilter";
 import AgeFilter from "../../components/AgeFilter";
 import LocationFilters from "../../components/LocationFilters";
@@ -35,45 +35,17 @@ const FILTER_KEYS = ["orgType", "ageGroup", ...LOCATION_FILTER_LEVELS];
 const NOTHING_TEXT = "No matches yet. Check back soon.";
 const NOTHING_FILTERED_TEXT = "No matches for these filters.";
 
-/** The row's status for MatchRow, and its badge when it is not plain Live / Upcoming. */
-function statusOf(match) {
-  const status = String(match?.status || "");
-  if (status.startsWith("innings")) return { status: "live", label: "Innings break" };
-  if (status === "super_over") return { status: "live", label: "Super over" };
-  if (status === "toss_done") return { status: "live", label: "Toss done" };
-  if (status === "live" || status === "in_progress") return { status: "live" };
-  if (status === "completed") return { status: "result", label: "Result" };
-  if (status === "abandoned") return { status: "result", label: "Abandoned" };
-  return { status: "upcoming" };
-}
-
 function matchLabel(match) {
   if (match.stageLabel) return match.stageLabel;
   const number = match.matchNumber || match.seriesMatchNumber;
   return number ? `Match ${number}` : "";
 }
 
-/** MatchRow's team lines: a match that has not started has no 0/0. */
-function teamLines(match, finished) {
-  const winner = finished ? idOf(match.result?.winner || match.winner) : "";
-  return (match.teams || []).slice(0, 2).map((team, index) => {
-    const innings = startedInnings(inningsOfTeam(match, team, index));
-    const overs = innings?.balls ? formatOvers(innings.balls) : innings?.overs ? String(innings.overs) : "";
-    return {
-      name: longTeamName(team),
-      logo: team?.logo,
-      score: innings ? `${innings.runs || 0}/${innings.wickets ?? 0}` : undefined,
-      overs: overs ? `${overs} ov` : undefined,
-      won: winner ? sameId(team, winner) : undefined,
-    };
-  });
-}
-
 function MatchItem({ match }) {
-  const { status, label } = statusOf(match);
+  const { status, label } = matchRowStatus(match);
   const meta = [matchLabel(match), match.venue, whenText(match)].filter(Boolean).join(" · ");
   // Only a finished match has a result line; a live one may carry a stale draft.
-  const finished = match.status === "completed" || match.status === "abandoned";
+  const finished = isFinished(match);
   const resultLine = finished ? match.result?.description || match.resultText : "";
   return (
     <li>
@@ -85,7 +57,7 @@ function MatchItem({ match }) {
         statusLabel={label}
         note={match.source === "manual" ? "Scorecard only" : undefined}
         meta={meta}
-        teams={teamLines(match, finished)}
+        teams={matchRowTeams(match, finished)}
         result={resultLine}
       />
     </li>

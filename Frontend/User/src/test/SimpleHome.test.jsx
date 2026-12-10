@@ -2,12 +2,24 @@ import React from "react";
 import { render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import SimpleHome, { LEVEL_TILES, homeSections } from "../pages/home/SimpleHome";
+import SimpleHome, { LEVEL_TILES } from "../pages/home/SimpleHome";
+import { homeSections } from "../pages/home/homeSections";
 import CommunityConfigContext from "../community/CommunityConfigContext";
 import { getFeed } from "../services/communityApi";
+import useBlogs from "../components/useBlogs";
 
 vi.mock("../services/communityApi", () => ({ getFeed: vi.fn(), getCommunityConfig: vi.fn() }));
-vi.mock("../components/BlogGallery", () => ({ default: () => null }));
+vi.mock("../components/BlogGallery", () => ({
+  default: () => null,
+  BlogList: ({ blogs }) => (
+    <ul>
+      {blogs.map((b) => (
+        <li key={b._id}>{b.title}</li>
+      ))}
+    </ul>
+  ),
+}));
+vi.mock("../components/useBlogs", () => ({ default: vi.fn() }));
 vi.mock("../components/GlobalSearch", () => ({ default: () => null }));
 vi.mock("../components/ads/AdSlot", () => ({ default: () => null }));
 
@@ -52,7 +64,12 @@ const renderHome = (props = {}, community = { enabled: false }) =>
 const section = (id) => document.querySelector(`section[aria-labelledby="${id}"]`);
 const hrefs = (el) => [...el.querySelectorAll("a")].map((a) => a.getAttribute("href"));
 
-beforeEach(() => getFeed.mockReset().mockResolvedValue({ posts: [] }));
+const rows = (id) => [...section(id).querySelectorAll('[data-slot="match-row"]')];
+
+beforeEach(() => {
+  getFeed.mockReset().mockResolvedValue({ posts: [] });
+  useBlogs.mockReset().mockReturnValue({ blogs: [], loading: false, failed: false, slow: false });
+});
 
 // T8.4 / docs/product/10-LOCAL-BROWSE.md §3.1: CricAll's own Home, not a copy of
 // any big site's layout.
@@ -64,11 +81,14 @@ describe("Simple Home", () => {
     expect(results.map((m) => m._id)).toEqual(["done", "old"]);
   });
 
-  it("opens with one hero: a summary and one big button", () => {
+  it("opens with one hero: fixed words and one big button", () => {
     renderHome();
     const hero = section("home-hero");
     expect(hero).toHaveTextContent("Local cricket, live");
-    expect(hero).toHaveTextContent("1 live now · 2 coming up · 2 results");
+    // D3: no counts in the hero ("7 results" read like search results, and the
+    // text changed size when matches loaded).
+    expect(hero).toHaveTextContent("Clubs, schools and colleges score their matches here, ball by ball.");
+    expect(hero.textContent).not.toMatch(/\d/);
     expect(hrefs(hero)).toEqual(["/register"]);
     expect(hero).toHaveTextContent("Score your match free");
   });
@@ -115,19 +135,25 @@ describe("Simple Home", () => {
     expect(waiting.textContent).not.toMatch(/\d+\/\d+/);
   });
 
-  it("coming up lists the next matches with a date block, soonest first", () => {
+  it("coming up lists the next matches with their start time, soonest first", () => {
     renderHome();
-    const rows = [...section("home-next").querySelectorAll("li")].map((li) => li.textContent);
-    expect(rows[0]).toMatch(/Ittehad Sports v Orangi Warriors/);
-    expect(rows[1]).toMatch(/Sky Sports v Young Star/);
-    expect(rows[1]).toMatch(/Orangi Premier League · KMC Ground/);
+    const [first, second] = rows("home-next");
+    expect(first).toHaveTextContent("Ittehad Sports");
+    expect(first).toHaveTextContent("Orangi Warriors");
+    expect(second).toHaveTextContent("Sky Sports");
+    expect(second).toHaveTextContent("Young Star");
+    expect(second).toHaveTextContent("Orangi Premier League · KMC Ground");
+    // The badge is the start day and time, not the word "Upcoming".
+    expect(first.textContent).not.toMatch(/Upcoming/);
+    expect(first).toHaveAttribute("href", "/match/next-soon");
   });
 
   it("latest results show the result and mark paper scorecards", () => {
     renderHome();
     const results = section("home-results");
-    const first = results.querySelector("li");
-    expect(first).toHaveTextContent("Orangi United v Family Stallions");
+    const [first] = rows("home-results");
+    expect(first).toHaveTextContent("Orangi United");
+    expect(first).toHaveTextContent("Family Stallions");
     expect(first).toHaveTextContent("Orangi United won by 5 wickets");
     expect(first).toHaveTextContent("Scorecard only");
     expect(hrefs(results)).toContain("/live");
@@ -141,12 +167,13 @@ describe("Simple Home", () => {
 
   it("lists tournaments by their public link", () => {
     renderHome();
-    expect(hrefs(section("home-tournaments"))).toEqual(["/series/opl-2026", "/tournaments"]);
+    expect(hrefs(section("home-tournaments")).sort()).toEqual(["/series/opl-2026", "/tournaments"]);
   });
 
   it("with no matches it says so and still offers the levels", () => {
     renderHome({ matches: [] });
-    expect(screen.getByText("No matches yet. Be the first club to score one.")).toBeInTheDocument();
+    expect(screen.getByText("No matches yet")).toBeInTheDocument();
+    expect(screen.getByText("Be the first club to score one.")).toBeInTheDocument();
     expect(section("home-live")).toBeNull();
     expect(section("home-levels")).not.toBeNull();
   });
@@ -166,5 +193,20 @@ describe("Simple Home", () => {
     renderHome({}, { enabled: true });
     await waitFor(() => expect(getFeed).toHaveBeenCalled());
     expect(section("home-community")).toBeNull();
+  });
+
+  it("leaves Stories out while there are none, or they fail or are slow to load", () => {
+    useBlogs.mockReturnValue({ blogs: [], loading: false, failed: true, slow: true });
+    renderHome();
+    expect(section("home-stories")).toBeNull();
+    expect(screen.queryByText(/taking longer than expected/)).toBeNull();
+  });
+
+  it("shows Stories with a link to all of them once some have loaded", () => {
+    useBlogs.mockReturnValue({ blogs: [{ _id: "b1", title: "Final day at KMC" }], loading: false, failed: false, slow: false });
+    renderHome();
+    const stories = section("home-stories");
+    expect(stories).toHaveTextContent("Final day at KMC");
+    expect(hrefs(stories)).toContain("/news");
   });
 });

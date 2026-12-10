@@ -45,21 +45,21 @@ export default function CommentaryTab({
 
   return (
     <section className="space-y-3 sm:space-y-4">
-      <div className="bg-cric-card rounded-xl shadow-sm border border-cric-border p-1.5 sm:p-2 flex items-center justify-between flex-wrap gap-1.5 sm:gap-2">
+      <div className="bg-card rounded-xl border border-border p-1.5 sm:p-2 flex items-center justify-between flex-wrap gap-1.5 sm:gap-2">
         <div className="flex gap-1">
           {[
             { key: 'all', label: 'All' },
-            { key: 'fours', label: 'Fours', color: 'bg-cric-accent' },
+            { key: 'fours', label: 'Fours', color: 'bg-link' },
             { key: 'sixes', label: 'Sixes', color: 'bg-ball-six' },
             { key: 'wickets', label: 'Wickets', color: 'bg-destructive' },
           ].map(f => (
             <button
               key={f.key}
               onClick={() => setFilter(f.key)}
-              className={`px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg text-sm sm:text-sm font-black capitalize transition-all ${
+              className={`px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg text-sm sm:text-sm font-bold capitalize transition-colors ${
                 filter === f.key
-                  ? `${f.color || 'bg-cric-accent'} text-cric-on-accent`
-                  : 'text-cric-muted hover:text-cric-text bg-cric-bg'
+                  ? `${f.color || 'bg-link'} text-link-foreground`
+                  : 'text-muted-foreground hover:text-foreground bg-background'
               }`}
             >
               {f.label}
@@ -68,8 +68,8 @@ export default function CommentaryTab({
         </div>
         <button
           onClick={() => setCompact(c => !c)}
-          className={`px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg text-sm sm:text-sm font-black capitalize transition-all ${
-            compact ? 'bg-cric-accent text-cric-on-accent' : 'text-cric-muted hover:text-cric-text bg-cric-bg'
+          className={`px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg text-sm sm:text-sm font-bold capitalize transition-colors ${
+            compact ? 'bg-link text-link-foreground' : 'text-muted-foreground hover:text-foreground bg-background'
           }`}
         >
           {compact ? 'Full' : 'Compact'}
@@ -82,7 +82,7 @@ export default function CommentaryTab({
         return (
           <div
             key={over._id || over.overNumber}
-            className="overflow-hidden rounded-xl bg-cric-card p-2 shadow-sm ring-1 ring-cric-border sm:p-3"
+            className="overflow-hidden rounded-xl bg-card p-2 ring-1 ring-border sm:p-3"
           >
             <OverSummaryCard entry={entry} />
 
@@ -104,13 +104,13 @@ export default function CommentaryTab({
           </div>
         );
       }) : (
-        <div className="rounded-xl bg-cric-card p-6 sm:p-8 text-center shadow-sm ring-1 ring-cric-border">
+        <div className="rounded-xl bg-card p-6 sm:p-8 text-center ring-1 ring-border">
           <p className="text-2xl sm:text-3xl mb-2 sm:mb-3">Commentary</p>
-          <p className="text-sm sm:text-sm font-black text-cric-muted">
+          <p className="text-sm sm:text-sm font-bold text-muted-foreground">
             {filter === 'all' ? 'No commentary yet.' : `No ${filter} in this match.`}
           </p>
           {filter !== 'all' && (
-            <button onClick={() => setFilter('all')} className="mt-2 text-sm font-bold text-cric-accent hover:underline">
+            <button onClick={() => setFilter('all')} className="mt-2 text-sm font-bold text-link hover:underline">
               Show all commentary
             </button>
           )}
@@ -121,7 +121,7 @@ export default function CommentaryTab({
         <button
           type="button"
           onClick={onLoadMore}
-          className="w-full rounded-xl bg-cric-accent px-4 py-3 font-black text-cric-on-accent text-sm sm:text-sm hover:opacity-90 transition-all shadow-md"
+          className="w-full rounded-xl bg-link px-4 py-3 font-bold text-link-foreground text-sm sm:text-sm hover:opacity-90 transition-colors"
         >
           Load More Commentary
         </button>

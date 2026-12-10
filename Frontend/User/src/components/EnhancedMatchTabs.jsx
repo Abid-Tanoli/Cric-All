@@ -1,9 +1,10 @@
 ﻿import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
-  PRIMARY_TABS, MORE_TABS, idOf, sameId, teamName, longTeamName, playerName,
-  number, formatOvers, getMatchBanner, collectPlayers, currentInningsOf, getTeamById,
-  getTarget, getRrr, getCrr, getResultLine, getTossLine
+  PRIMARY_TABS, MORE_TABS, idOf, sameId, longTeamName,
+  number, formatOvers, collectPlayers, currentInningsOf, getTeamById,
+  getTarget, getRrr, getCrr, getResultLine
 } from "../utils/matchHelpers";
+import { matchBandLabel, matchRowStatus } from "../utils/matchRow";
 
 import SummaryTab from "./SummaryTab";
 import ScoreSummary from "./ScoreSummary";
@@ -28,11 +29,49 @@ import {
   DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, cn,
 } from "@shared/ui/shadcn";
 
+/**
+ * The match state in the score band. A live state is the live colour and
+ * always says "Live"; anything else is a quiet outline on the Night band.
+ */
+function MatchStatusBadge({ match }) {
+  const label = matchBandLabel(match);
+  if (!label) return null;
+  if (matchRowStatus(match).status === "live") {
+    return (
+      <Badge variant="live" className="gap-1.5">
+        <span aria-hidden="true" className="size-2 rounded-full bg-current" />
+        {label}
+      </Badge>
+    );
+  }
+  return (
+    <Badge variant="outline" className="border-night-muted/60 text-night-foreground">
+      {label}
+    </Badge>
+  );
+}
+
+/*
+ * How many match tabs fit in the row: 3 on a phone and a small tablet, 4 from
+ * 768px, 6 from 1024px and all 12 from 1280px (measured: the 12 labels need
+ * about 1,130px). The rest sit under More, so a label is never cut off (D3).
+ */
+const ROW_COUNTS = [3, 4, 6];
+const tabRowClass = (index) =>
+  index < 3 ? "" : index < 4 ? "hidden md:inline-flex" : index < 6 ? "hidden lg:inline-flex" : "hidden xl:inline-flex";
+const tabMenuClass = (index) => (index < 4 ? "md:hidden" : index < 6 ? "lg:hidden" : "xl:hidden");
+const moreButtonClass = (count) => (count <= 3 ? "hidden" : count <= 4 ? "md:hidden" : count <= 6 ? "lg:hidden" : "xl:hidden");
+// More carries the underline at the widths where the open tab is inside it.
+const moreActiveClass = (index) =>
+  index < 3 ? "" : index < 4 ? "max-md:border-link max-md:text-link" : index < 6 ? "max-lg:border-link max-lg:text-link" : "border-link text-link";
+const moreLabelClass = (index) =>
+  index < 3 ? "hidden" : index < 4 ? "hidden sm:inline md:hidden" : index < 6 ? "hidden sm:inline lg:hidden" : "hidden sm:inline";
+
 // Underlined tab look (scoreboard style) on the kit Tabs trigger.
 const TAB_CLASS =
-  "rounded-none border-b-2 border-transparent px-3 hover:text-ui-text data-[state=active]:border-ui-accent data-[state=active]:bg-transparent data-[state=active]:text-ui-accent data-[state=active]:shadow-none";
+  "rounded-none border-b-2 border-transparent px-2 sm:px-3 hover:text-foreground data-[state=active]:border-link data-[state=active]:bg-transparent data-[state=active]:text-link data-[state=active]:shadow-none";
 
-const EnhancedMatchTabs = ({ match, matchId }) => {
+const EnhancedMatchTabs = ({ match, matchId, afterContent = null }) => {
   // A manually entered (paper) match has no ball-by-ball timeline, so the
   // live/commentary/overs tabs are hidden and the page opens on the scorecard.
   const isManual = match?.source === "manual";
@@ -51,23 +90,17 @@ const EnhancedMatchTabs = ({ match, matchId }) => {
   const effectiveTab = availableTabs.some((tab) => tab.id === activeTab)
     ? activeTab
     : (isManual ? "scorecard" : "live");
-  const isMoreTab = visibleMoreTabs.some((tab) => tab.id === effectiveTab);
-  // Phones (under 640px) fit three tabs and More; the rest of the first row moves into More
-  // there, so no tab is cut off.
-  const PHONE_TABS = 3;
-  const phoneMoreTabs = visiblePrimaryTabs.slice(PHONE_TABS);
-  const phoneMoreTab = phoneMoreTabs.find((tab) => tab.id === effectiveTab);
+  const activeIndex = Math.max(0, availableTabs.findIndex((tab) => tab.id === effectiveTab));
+  const activeLabel = availableTabs[activeIndex]?.label || "";
 
   const players = useMemo(() => collectPlayers(match), [match]);
   const currentInnings = currentInningsOf(match);
-  const currentIndex = Math.min(number(match?.currentInnings), Math.max((match?.innings || []).length - 1, 0));
   const battingTeam = getTeamById(match, currentInnings?.team);
   const bowlingTeam = (match?.teams || []).find((team) => !sameId(team, currentInnings?.team));
   const target = getTarget(match);
   const rrr = getRrr(match, currentInnings);
   const selectedInningsData = match?.innings?.[selectedInnings] || currentInnings;
   const selectedBattingTeam = getTeamById(match, selectedInningsData?.team);
-  const banner = getMatchBanner(match);
 
   // Step 3.6: when the hero has scrolled up under the app header, show the
   // mini scoreboard under the tabs. The header publishes its height as
@@ -106,37 +139,32 @@ const EnhancedMatchTabs = ({ match, matchId }) => {
   const currentPartnership = (currentInnings?.partnerships || [])[(currentInnings?.partnerships || []).length - 1] || { runs: 0, balls: 0 };
 
   return (
-    <main className="min-h-screen bg-cric-bg text-cric-text overflow-x-clip">
+    <div className="min-h-screen bg-background text-foreground overflow-x-clip">
       <section ref={heroRef} className="bg-night text-night-foreground">
         <div className="@container page-container py-3">
-          <div className="flex flex-wrap items-center justify-between gap-2 text-sm sm:text-sm font-semibold capitalize text-night-muted">
-            <span className="min-w-0 truncate">{match.tournament?.name || match.matchType || "Live Cricket"}</span>
-            {banner?.text ? (
-              <Badge variant="outline" className={cn("border-white/30 text-night-foreground", banner.tone)}>
-                {banner.live && <span aria-hidden="true" className="h-2 w-2 rounded-full bg-current" />}
-                {banner.text}
-              </Badge>
-            ) : null}
+          <div className="flex flex-wrap items-center justify-between gap-2 text-sm font-semibold text-night-muted">
+            <span className="min-w-0 truncate">{match.tournament?.name || match.matchType || "Live cricket"}</span>
+            <MatchStatusBadge match={match} />
           </div>
           <div className="mt-3 sm:mt-4 grid gap-3 lg:grid-cols-[1fr_auto] lg:items-end">
             <div className="min-w-0">
-              <h1 className="text-xl sm:text-2xl lg:text-3xl font-black tracking-tight break-words leading-tight">
+              <h1 className="font-display text-title-page font-bold break-words">
                 {longTeamName(match.teams?.[0])} vs {longTeamName(match.teams?.[1])}
               </h1>
               <p className="mt-1 text-sm text-night-muted break-words">{match.venue || "Venue TBC"}</p>
               {getResultLine(match) && <p className="mt-1.5 text-sm font-semibold text-night-foreground">{getResultLine(match)}</p>}
             </div>
-            <Card className="match-score-card gap-0 border-transparent px-4 py-3 shadow-lg sm:px-4 sm:py-3 w-full sm:w-auto sm:min-w-[160px] lg:text-right">
-              <div className="text-sm font-bold capitalize text-ui-muted truncate">{longTeamName(battingTeam)}</div>
+            <Card className="match-score-card gap-0 border-transparent px-4 py-3 sm:px-4 sm:py-3 w-full sm:w-auto sm:min-w-[160px] lg:text-right">
+              <div className="text-sm font-semibold text-muted-foreground truncate">{longTeamName(battingTeam)}</div>
               <div className="mt-1 font-display text-score-hero font-bold tabular-nums">
                 {number(currentInnings?.runs)}/{number(currentInnings?.wickets)}
               </div>
-              <div className="text-sm font-semibold text-ui-muted mt-1">
+              <div className="text-sm font-semibold text-muted-foreground mt-1">
                 {formatOvers(currentInnings?.balls)} ov
-                {target > 0 && <span className="ml-1.5 text-ui-accent">T:{target}</span>}
+                {target > 0 && <span className="ml-1.5 text-link">T:{target}</span>}
               </div>
               {rrr && target > 0 && (
-                <div className="text-sm font-semibold text-ui-muted mt-0.5">RRR {rrr}</div>
+                <div className="text-sm font-semibold text-muted-foreground mt-0.5">RRR {rrr}</div>
               )}
             </Card>
           </div>
@@ -144,17 +172,11 @@ const EnhancedMatchTabs = ({ match, matchId }) => {
       </section>
 
       <Tabs value={effectiveTab} onValueChange={setActiveTab} className="gap-0">
-      <nav aria-label="Match sections" className="sticky top-[var(--app-header-h,0px)] z-30 border-b border-ui-divider bg-ui-surface/95 backdrop-blur supports-[backdrop-filter]:bg-ui-surface/90">
+      <nav aria-label="Match sections" className="sticky top-[var(--app-header-h,0px)] z-30 border-b border-border bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/90">
         <div className="page-container flex items-center gap-1">
           <TabsList className="min-w-0 flex-1 gap-1 rounded-none bg-transparent p-0">
-            {visiblePrimaryTabs.map((tab, index) => (
-              <TabsTrigger key={tab.id} value={tab.id} onClick={() => setActiveTab(tab.id)} className={cn(TAB_CLASS, index >= PHONE_TABS && "hidden sm:inline-flex")}>
-                {tab.label}
-              </TabsTrigger>
-            ))}
-            {/* Desktop: every tab in one row. Phones open the rest from More. */}
-            {visibleMoreTabs.map((tab) => (
-              <TabsTrigger key={tab.id} value={tab.id} onClick={() => setActiveTab(tab.id)} className={cn(TAB_CLASS, "hidden lg:inline-flex")}>
+            {availableTabs.map((tab, index) => (
+              <TabsTrigger key={tab.id} value={tab.id} onClick={() => setActiveTab(tab.id)} className={cn(TAB_CLASS, tabRowClass(index))}>
                 {tab.label}
               </TabsTrigger>
             ))}
@@ -164,37 +186,28 @@ const EnhancedMatchTabs = ({ match, matchId }) => {
               <Button
                 variant="ghost"
                 className={cn(
-                  "lg:hidden shrink-0 rounded-none border-b-2 px-3",
-                  isMoreTab || moreOpen
-                    ? "border-ui-accent text-ui-accent"
-                    : phoneMoreTab
-                      ? "border-ui-accent text-ui-accent sm:border-transparent sm:text-ui-muted"
-                      : "border-transparent text-ui-muted",
+                  "shrink-0 gap-1.5 rounded-none border-b-2 border-transparent px-2 text-muted-foreground sm:px-3",
+                  moreButtonClass(availableTabs.length),
+                  moreOpen ? "border-link text-link" : moreActiveClass(activeIndex),
                 )}
               >
-                More {isMoreTab ? ` · ${visibleMoreTabs.find((t) => t.id === effectiveTab)?.label}` : ""}
-                {phoneMoreTab && <span className="sm:hidden">· {phoneMoreTab.label}</span>}
+                More
+                {/* Which section is open, where the row has room for it (not on a phone). */}
+                <span className={cn("max-w-32 truncate", moreLabelClass(activeIndex))}>· {activeLabel}</span>
               </Button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="min-w-[180px]">
-              {phoneMoreTabs.map((tab) => (
-                <DropdownMenuItem
-                  key={tab.id}
-                  onSelect={() => setActiveTab(tab.id)}
-                  className={cn("sm:hidden", effectiveTab === tab.id && "bg-ui-primary/10 font-semibold text-ui-accent")}
-                >
-                  {tab.label}
-                </DropdownMenuItem>
-              ))}
-              {visibleMoreTabs.map((tab) => (
-                <DropdownMenuItem
-                  key={tab.id}
-                  onSelect={() => setActiveTab(tab.id)}
-                  className={effectiveTab === tab.id ? "bg-ui-primary/10 font-semibold text-ui-accent" : undefined}
-                >
-                  {tab.label}
-                </DropdownMenuItem>
-              ))}
+            <DropdownMenuContent align="end" className="min-w-48">
+              {availableTabs.map((tab, index) =>
+                index < ROW_COUNTS[0] ? null : (
+                  <DropdownMenuItem
+                    key={tab.id}
+                    onSelect={() => setActiveTab(tab.id)}
+                    className={cn(tabMenuClass(index), effectiveTab === tab.id && "font-semibold text-link")}
+                  >
+                    {tab.label}
+                  </DropdownMenuItem>
+                ),
+              )}
             </DropdownMenuContent>
           </DropdownMenu>
         </div>
@@ -317,9 +330,10 @@ const EnhancedMatchTabs = ({ match, matchId }) => {
           </aside>
           </div>
         )}
+        {afterContent ? <div className="mt-6 min-w-0">{afterContent}</div> : null}
       </TabsContent>
       </Tabs>
-    </main>
+    </div>
   );
 };
 
