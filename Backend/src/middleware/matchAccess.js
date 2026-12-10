@@ -2,6 +2,7 @@ import mongoose from "mongoose";
 import Match from "../models/Match.js";
 import { PERMISSIONS, roleHasPermission } from "../permissions/orgPermissions.js";
 import { isPlatformAdmin, resolveOrgAccess } from "./orgAccess.js";
+import { visitingClubTeams } from "../services/visitingClubs.js";
 
 // Phase 9: who may write to a match.
 //
@@ -39,10 +40,71 @@ import { isPlatformAdmin, resolveOrgAccess } from "./orgAccess.js";
  * and is what the audit entry records so a later reader can tell which rule let
  * the call through.
  */
+/**
+ * The visiting-club rule (club vs club fixtures, see services/visitingClubs.js).
+ * Called only when the host club itself does not let the caller through.
+ *
+ *   CREATE_MATCH with a team id: a visiting club's owner/admin/manager may set
+ *               the XI, roles, 12th Man and Super Sub of THEIR OWN team only.
+ *   SCORE_MATCH: the host runs the scoring. A visiting club's scorer may score
+ *               only once the host has named them in `assignedScorers`.
+ *   anything else (toss, scorers, reset, fixture edits) stays with the host.
+ *
+ * Returns null when the caller is not in any visiting club, so the host's own
+ * refusal stands.
+ */
+async function resolveVisitingClubAccess(req, match, requiredPermission, teamId) {
+  const clubs = await visitingClubTeams(match);
+  if (!clubs.size) return null;
+
+  const standings = await Promise.all(
+    [...new Set(clubs.values())].map(async (orgId) => [orgId, await resolveOrgAccess({ _id: orgId }, req.user)])
+  );
+  const memberOf = standings.filter(([, access]) => access.membership);
+  if (!memberOf.length) return null;
+  const permitted = memberOf.filter(([, access]) => roleHasPermission(access.roles, requiredPermission));
+  const deny = (reason, code, organization = memberOf[0][0]) => ({
+    allowed: false, via: "none", reason, code, organization, requiredPermission,
+  });
+
+  if (!permitted.length) {
+    return deny(
+      requiredPermission === PERMISSIONS.SCORE_MATCH
+        ? "Your role in your club does not allow scoring."
+        : "Your role in your club does not allow setting the squads for a match.",
+      "ORG_PERMISSION_DENIED"
+    );
+  }
+
+  if (requiredPermission === PERMISSIONS.SCORE_MATCH) {
+    const userId = String(req.user?._id || req.user?.id || "");
+    const assigned = (match?.assignedScorers || []).map((id) => String(id?._id || id));
+    if (assigned.includes(userId)) {
+      return { allowed: true, via: "assigned_scorer", organization: permitted[0][0], requiredPermission };
+    }
+    return deny(
+      "The host club runs the scoring for this match. Ask the host to choose you as the scorer.",
+      "MATCH_SCORER_NOT_ASSIGNED"
+    );
+  }
+
+  if (requiredPermission === PERMISSIONS.CREATE_MATCH && teamId) {
+    const teamOrg = clubs.get(String(teamId));
+    const own = teamOrg && permitted.find(([orgId]) => orgId === teamOrg);
+    if (own) {
+      return { allowed: true, via: "visiting_club", organization: teamOrg, teamId: String(teamId), requiredPermission };
+    }
+    return deny("You can set only your own club's team for this match.", "MATCH_TEAM_NOT_YOURS");
+  }
+
+  return deny("Only the host club can change this for this match.", "MATCH_HOST_ONLY");
+}
+
 export async function resolveMatchAccess(
   req,
   match,
-  requiredPermission = PERMISSIONS.SCORE_MATCH
+  requiredPermission = PERMISSIONS.SCORE_MATCH,
+  { teamId = null } = {}
 ) {
   if (!req?.user) return { allowed: false, via: "none", reason: "Not signed in" };
 
@@ -67,6 +129,10 @@ export async function resolveMatchAccess(
   }
 
   const access = await resolveOrgAccess({ _id: organizationId }, req.user);
+  if (!access.membership || !roleHasPermission(access.roles, requiredPermission)) {
+    const visiting = await resolveVisitingClubAccess(req, match, requiredPermission, teamId);
+    if (visiting) return visiting;
+  }
   if (!access.membership) {
     return {
       allowed: false,
@@ -133,7 +199,7 @@ export const resolveMatchScoreAccess = (req, match) =>
  *
  * Sets `req.matchAccess` for downstream controllers and auditing.
  */
-export function requireMatchAccess(idParam = "matchId", permission = PERMISSIONS.SCORE_MATCH, { roleDeniedMessage } = {}) {
+export function requireMatchAccess(idParam = "matchId", permission = PERMISSIONS.SCORE_MATCH, { roleDeniedMessage, teamScoped = false } = {}) {
   return async (req, res, next) => {
     try {
       if (!req.user) return res.status(401).json({ message: "Not authorized" });
@@ -143,10 +209,13 @@ export function requireMatchAccess(idParam = "matchId", permission = PERMISSIONS
         return res.status(400).json({ message: "Match id is not valid" });
       }
 
-      const match = await Match.findById(matchId).select("organizationRef assignedScorers").lean();
+      const match = await Match.findById(matchId).select("organizationRef assignedScorers teams").lean();
       if (!match) return res.status(404).json({ message: "Match not found" });
 
-      const access = await resolveMatchAccess(req, match, permission);
+      // A team-scoped route (the body names one team) lets a visiting club
+      // change its own team; every other route stays with the host.
+      const teamId = teamScoped && req.body?.teamId ? String(req.body.teamId) : null;
+      const access = await resolveMatchAccess(req, match, permission, { teamId });
       req.matchAccess = access;
       if (!access.allowed) {
         return res.status(403).json({

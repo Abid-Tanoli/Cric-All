@@ -19,6 +19,8 @@ import {
 import { PERMISSIONS, roleHasPermission } from "../permissions/orgPermissions.js";
 import { getPlatformSettings } from "../models/SystemSettings.js";
 import { recordAudit } from "../utils/audit.js";
+import { scoringClubIds, visitingClubTeams } from "../services/visitingClubs.js";
+import TeamOrganization from "../models/TeamOrganization.js";
 import { buildMatchInnings, ensureMatchInnings } from "../utils/matchInnings.js";
 import { updateTournamentPoints } from "../services/tournamentService.js";
 import { runPostMatchPipeline } from "../services/postMatch.js";
@@ -761,31 +763,36 @@ export const setMatchScorers = async (req, res) => {
       return res.status(400).json({ message: "One or more scorers do not exist" });
     }
 
-    // A club fixture may only be run by its own members. Platform admins keep
-    // their existing ability to assign anybody to a match with no tenant; an
-    // org-owned match uses the same tenant for the candidate list, whoever is
-    // calling. Permission checks use the role map, never a hand-written list.
+    // A club fixture may only be run by members of the clubs playing it: the
+    // host, or a visiting club whose own team is in the fixture (the host picks
+    // the scorer; see services/visitingClubs.js). Platform admins keep their
+    // existing ability to assign anybody to a match with no tenant. Permission
+    // checks use the role map, never a hand-written list.
     if (match.organizationRef && unique.length) {
       const memberships = await Membership.find({
-        organization: match.organizationRef,
+        organization: { $in: await scoringClubIds(match) },
         user: { $in: unique },
         status: "active",
       }).select("user roles").lean();
-      const byUser = new Map(memberships.map((row) => [String(row.user), row]));
+      const rolesByUser = new Map();
+      for (const row of memberships) {
+        const key = String(row.user);
+        rolesByUser.set(key, [...(rolesByUser.get(key) || []), ...(row.roles || [])]);
+      }
 
-      const outsiders = unique.filter((id) => !byUser.has(id));
+      const outsiders = unique.filter((id) => !rolesByUser.has(id));
       if (outsiders.length) {
         return res.status(422).json({
-          message: "Scorers must be active members of this organization.",
+          message: "Scorers must be active members of one of the clubs playing this match.",
           code: "MATCH_SCORER_NOT_MEMBER",
         });
       }
       const unprivileged = unique.filter(
-        (id) => !roleHasPermission(byUser.get(id).roles || [], PERMISSIONS.SCORE_MATCH)
+        (id) => !roleHasPermission(rolesByUser.get(id) || [], PERMISSIONS.SCORE_MATCH)
       );
       if (unprivileged.length) {
         return res.status(422).json({
-          message: "Scorers must have the Score Match permission in this organization.",
+          message: "Scorers must have the Score Match permission in their club.",
           code: "MATCH_SCORER_NO_SCORE_PERMISSION",
         });
       }
@@ -849,6 +856,59 @@ export const getMatchScorers = async (req, res) => {
   } catch (error) {
     console.error("Error reading scorers:", error);
     return res.status(400).json({ message: "Failed to read scorers", error: error.message });
+  }
+};
+
+/**
+ * Who the host may choose as scorer: the active members with Score Match in
+ * the host club and in each visiting club (a club whose own team plays this
+ * fixture). Same create_match gate as the assignment route. A visiting club's
+ * members are listed by name only; their email stays with their own club.
+ */
+export const getMatchScorerCandidates = async (req, res) => {
+  try {
+    const match = await Match.findById(req.params.id).select("organizationRef teams").lean();
+    if (!match) return res.status(404).json({ message: "Match not found" });
+    if (!match.organizationRef) return res.status(200).json({ matchId: match._id, candidates: [] });
+
+    const hostId = String(match.organizationRef);
+    const visiting = await visitingClubTeams(match);
+    const clubIds = [hostId, ...new Set(visiting.values())];
+
+    const [clubs, memberships] = await Promise.all([
+      TeamOrganization.find({ _id: { $in: clubIds } }).select("name").lean(),
+      Membership.find({ organization: { $in: clubIds }, status: "active" })
+        .select("user organization roles")
+        .populate("user", "name email")
+        .lean(),
+    ]);
+    const clubName = new Map(clubs.map((club) => [String(club._id), club.name]));
+
+    const candidates = [];
+    const seen = new Set();
+    // Host first, then the visiting clubs, so the list reads home then away.
+    for (const clubId of clubIds) {
+      for (const row of memberships) {
+        if (String(row.organization) !== clubId || !row.user) continue;
+        if (!roleHasPermission(row.roles || [], PERMISSIONS.SCORE_MATCH)) continue;
+        const userId = String(row.user._id);
+        if (seen.has(userId)) continue;
+        seen.add(userId);
+        const isHost = clubId === hostId;
+        candidates.push({
+          _id: userId,
+          name: row.user.name || "",
+          ...(isHost ? { email: row.user.email || "" } : {}),
+          roles: row.roles || [],
+          club: { _id: clubId, name: clubName.get(clubId) || "", isHost },
+        });
+      }
+    }
+
+    return res.status(200).json({ matchId: match._id, candidates });
+  } catch (error) {
+    console.error("Error reading scorer candidates:", error);
+    return res.status(400).json({ message: "Failed to read scorer candidates", error: error.message });
   }
 };
 

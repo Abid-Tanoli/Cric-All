@@ -17,7 +17,11 @@ import { buildMatchInnings } from "../utils/matchInnings.js";
 //
 //   1. every document is looked up WITH organizationRef in the query. A fixture
 //      belonging to another organization is a 404, never a 403 — whether
-//      somebody else's fixture exists is not this caller's business;
+//      somebody else's fixture exists is not this caller's business. The one
+//      exception is the list: it also shows a club its away fixtures (another
+//      club's fixture in which this club's own team plays), marked `isAway`,
+//      read-only here; the visiting club's own-team actions go through the
+//      match routes (see middleware/matchAccess.js);
 //   2. the tenant key comes from the authorized `req.org`, never the body, so a
 //      member cannot file a fixture under an organization they do not belong to;
 //   3. every cross-organization reference (the two teams, an event, the squad
@@ -240,24 +244,57 @@ const hasRecordedScore = (match) =>
 export const listOrgMatches = async (req, res) => {
   try {
     const { search, status, eventId, limit = 50 } = req.query || {};
-    const query = { organizationRef: req.org._id };
-    if (status) query.status = status;
-    if (eventId && mongoose.Types.ObjectId.isValid(eventId)) query.event = eventId;
+    const orgId = String(req.org._id);
+
+    // A club's fixtures are the ones it hosts plus its away fixtures: another
+    // club's fixture in which one of this club's own (non-guest) teams plays.
+    // The away clause needs a host, so a platform fixture with no tenant is
+    // not listed here.
+    const ownTeams = await Team.find({ organizationRef: req.org._id, isGuest: { $ne: true } })
+      .select("_id")
+      .lean();
+    const ownTeamIds = ownTeams.map((team) => team._id);
+    const clauses = [{
+      $or: [
+        { organizationRef: req.org._id },
+        ...(ownTeamIds.length
+          ? [{ teams: { $in: ownTeamIds }, organizationRef: { $nin: [null, req.org._id] } }]
+          : []),
+      ],
+    }];
     if (search) {
       const term = escapeRegex(search);
-      query.$or = [{ title: { $regex: term, $options: "i" } }, { venue: { $regex: term, $options: "i" } }];
+      clauses.push({ $or: [{ title: { $regex: term, $options: "i" } }, { venue: { $regex: term, $options: "i" } }] });
     }
+    const query = { $and: clauses };
+    if (status) query.status = status;
+    if (eventId && mongoose.Types.ObjectId.isValid(eventId)) query.event = eventId;
 
     const safeLimit = Math.min(Math.max(Number(limit) || 50, 1), 200);
     const matches = await Match.find(query)
-      .select(MATCH_SUMMARY_FIELDS)
+      .select(`${MATCH_SUMMARY_FIELDS} assignedScorers`)
       .populate("teams", "name shortName logo")
       .populate("event", "name shortName")
+      .populate("organizationRef", "name")
       .sort({ startAt: -1, createdAt: -1 })
       .limit(safeLimit)
       .lean();
 
-    res.status(200).json({ items: matches.map(matchSummary), total: matches.length });
+    const ownIds = new Set(ownTeamIds.map(String));
+    const userId = String(req.user?._id || req.user?.id || "");
+    const items = matches.map((match) => {
+      const host = match.organizationRef;
+      const isAway = String(host?._id || host || "") !== orgId;
+      return {
+        ...matchSummary(match),
+        isAway,
+        host: isAway && host ? { _id: host._id || host, name: host.name || "" } : null,
+        ownTeamIds: (match.teams || []).map((team) => String(team._id || team)).filter((id) => ownIds.has(id)),
+        assignedToMe: (match.assignedScorers || []).some((id) => String(id?._id || id) === userId),
+      };
+    });
+
+    res.status(200).json({ items, total: items.length });
   } catch (error) {
     res.status(500).json({ message: "Failed to load your fixtures" });
   }
