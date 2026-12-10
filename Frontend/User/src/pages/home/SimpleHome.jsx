@@ -2,41 +2,28 @@ import React, { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { teamShortName } from "../../utils/teamDisplay";
 import { formatOvers, inningsOfTeam, startedInnings } from "../../utils/matchHelpers";
+import { matchBandLabel, matchRowTeams } from "../../utils/matchRow";
+import { whenText } from "../live/matchGroups";
+import { homeSections } from "./homeSections";
 import { ORG_TYPES } from "@shared/orgTypes.js";
 import { useCommunityConfig } from "../../community/CommunityConfigContext";
 import { getFeed } from "../../services/communityApi";
 import { postNames, timeAgo } from "../../community/communityConfig";
 import GlobalSearch from "../../components/GlobalSearch";
-import BlogGallery from "../../components/BlogGallery";
+import { BlogList } from "../../components/BlogGallery";
+import useBlogs from "../../components/useBlogs";
 import AdSlot from "../../components/ads/AdSlot";
-import { Badge, Button, Card, CardTitle, Skeleton } from "@shared/ui/shadcn";
+import { Badge, Button, Skeleton } from "@shared/ui/shadcn";
+import { EmptyState, EntityAvatar, MatchRow, SectionHeader, useMediaQuery } from "@shared/ui/patterns";
 import { Icon } from "@shared/ui/icons";
 
-// T8.4: CricAll's own phone Home (docs/product/10-LOCAL-BROWSE.md §3.1).
-// Big-site ideas were only a starting point; this page is built for local
-// cricket and for people who read little: one hero with one button, stacked
-// full-width sections (live, coming up, results), big scores and full team
-// names, and the local levels (club, school, college...) as tiles.
+// T8.4 / D3: CricAll's own Home (docs/brand/07-DESIGN-ARCHITECTURE.md §6,
+// template D). One Night Ink hero with one button, then Live now, Latest
+// results and Coming up; Find your team, search, tournaments and community
+// beside them on a desktop. A section with nothing to show, or one that
+// failed to load (Stories), is left out instead of showing an error.
 
-const LIVE = new Set(["live", "in_progress", "toss_done", "innings-break", "innings_break"]);
-const NEXT = new Set(["upcoming", "scheduled", "pending"]);
 const SHOWN = 4;
-// Keyboard focus ring for the plain list-row links (kit Buttons have their own).
-const ROW_LINK = "rounded-md outline-none hover:bg-ui-divider/40 focus-visible:ring-2 focus-visible:ring-ui-focus";
-
-const time = (value, fallback) => {
-  const t = new Date(value || "").getTime();
-  return Number.isNaN(t) ? fallback : t;
-};
-
-/** Live matches, the next ones by start time, and the latest results. */
-export function homeSections(matches = []) {
-  return {
-    live: matches.filter((m) => LIVE.has(m.status)),
-    next: matches.filter((m) => NEXT.has(m.status)).sort((a, b) => time(a.startAt, 8.64e15) - time(b.startAt, 8.64e15)),
-    results: matches.filter((m) => m.status === "completed").sort((a, b) => time(b.startAt, 0) - time(a.startAt, 0)),
-  };
-}
 
 const tournamentName = (match) => (match?.tournament && typeof match.tournament === "object" ? match.tournament.name : "") || match?.series || "";
 const fullName = (team) => team?.name || teamShortName(team) || "TBD";
@@ -56,102 +43,106 @@ export const LEVEL_TILES = Object.keys(PLURAL).map((value) => ({
   icon: ORG_TYPES.find((t) => t.value === value)?.icon || "",
 }));
 
-function Initials({ team }) {
+// A plain list inside one bordered card; rows are divided, not boxed.
+const LIST = "divide-y divide-border overflow-hidden rounded-xl border border-border bg-card text-card-foreground";
+const ROW_LINK =
+  "flex min-h-14 items-center justify-between gap-3 px-4 py-3 font-semibold outline-none transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring";
+
+const POST_LINK =
+  "block px-4 py-3 outline-none transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring";
+
+function MoreLink({ to, children }) {
   return (
-    <span aria-hidden="true" className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ui-bg text-sm font-bold text-ui-text @[16rem]:flex">
-      {teamShortName(team).slice(0, 3)}
-    </span>
+    <Link to={to} className="flex min-h-12 items-center font-semibold text-link underline-offset-4 hover:underline">
+      {children}
+    </Link>
+  );
+}
+
+function Section({ id, title, action, children }) {
+  return (
+    <section aria-labelledby={id} className="space-y-3">
+      {/* Centre the title on the 48px "All ..." link, so the two sit on one line. */}
+      <SectionHeader id={id} title={title} action={action} className="items-center" />
+      {children}
+    </section>
   );
 }
 
 function LiveCard({ match }) {
-  const breakTime = String(match.status).startsWith("innings");
   return (
     <li className="min-w-0">
-      {/* @container: the card sizes its own text, in a one-column phone list or a three-column desktop grid. */}
-      <Card className="@container h-full gap-0">
-      <p className="flex min-w-0 items-center gap-2 text-sm font-semibold">
-        <Badge variant="destructive" className="gap-1.5">
-          <span aria-hidden="true" className="h-2 w-2 shrink-0 animate-pulse rounded-full bg-current" />
-          {breakTime ? "Innings break" : "Live now"}
-        </Badge>
-        {tournamentName(match) ? <span className="truncate font-normal text-ui-muted">· {tournamentName(match)}</span> : null}
-      </p>
-      <ul className="mt-3 space-y-3">
-        {(match.teams || []).slice(0, 2).map((team, index) => {
-          const innings = startedInnings(inningsOfTeam(match, team, index));
-          const overs = innings?.balls ? formatOvers(innings.balls) : innings?.overs ? String(innings.overs) : "";
-          return (
-            <li key={team?._id || index} className="flex items-center gap-3">
-              <Initials team={team} />
-              <span className="min-w-0 flex-1 truncate text-base font-semibold text-ui-text @sm:text-lg">{fullName(team)}</span>
-              {innings ? (
-                <span className="shrink-0 text-right">
-                  <span className="block font-display text-score font-bold tabular-nums text-ui-text">
-                    {innings.runs || 0}/{innings.wickets ?? 0}
+      {/* @container: the card sizes its own text, in a one-column phone list or a two-column grid. */}
+      <div className="@container flex h-full flex-col rounded-xl border border-border bg-card p-4 text-card-foreground">
+        <p className="flex min-w-0 items-center gap-2 text-sm">
+          <Badge variant="live" className="gap-1.5">
+            <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-current" />
+            {matchBandLabel(match)}
+          </Badge>
+          {tournamentName(match) ? <span className="truncate text-muted-foreground">{tournamentName(match)}</span> : null}
+        </p>
+        <ul className="mt-3 space-y-3">
+          {(match.teams || []).slice(0, 2).map((team, index) => {
+            const innings = startedInnings(inningsOfTeam(match, team, index));
+            const overs = innings?.balls ? formatOvers(innings.balls) : innings?.overs ? String(innings.overs) : "";
+            return (
+              <li key={team?._id || index} className="flex items-center gap-3">
+                <EntityAvatar src={team?.logo} name={fullName(team)} size="sm" className="hidden @[16rem]:flex" />
+                <span className="min-w-0 flex-1 truncate font-semibold @sm:text-lg">{fullName(team)}</span>
+                {innings ? (
+                  <span className="shrink-0 text-right">
+                    <span className="block font-display text-score font-bold tabular-nums">
+                      {innings.runs || 0}/{innings.wickets ?? 0}
+                    </span>
+                    {overs ? <span className="block text-sm tabular-nums text-muted-foreground">{overs} overs</span> : null}
                   </span>
-                  {overs ? <span className="block text-sm text-ui-muted">{overs} overs</span> : null}
-                </span>
-              ) : (
-                <span className="shrink-0 text-sm text-ui-muted">Yet to bat</span>
-              )}
-            </li>
-          );
-        })}
-      </ul>
-      <Button asChild size="lg" className="mt-4 w-full">
-        <Link to={`/match/${match._id}`}>Follow live</Link>
-      </Button>
-      </Card>
+                ) : (
+                  <span className="shrink-0 text-sm text-muted-foreground">Yet to bat</span>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+        <div className="mt-auto pt-4">
+          {/* Outline: the hero keeps the one Tape Yellow button of the screen. */}
+          <Button asChild size="lg" variant="outline" className="w-full">
+            <Link to={`/match/${match._id}`}>Follow live</Link>
+          </Button>
+        </div>
+      </div>
     </li>
   );
 }
 
-function DateBlock({ value }) {
-  const date = new Date(value || "");
-  if (Number.isNaN(date.getTime())) {
-    return <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-ui-bg text-sm text-ui-muted">TBC</span>;
-  }
-  return (
-    <span className="flex h-14 w-14 shrink-0 flex-col items-center justify-center rounded-xl bg-ui-bg leading-tight">
-      <span className="text-xl font-bold text-ui-text">{date.getDate()}</span>
-      <span className="text-sm text-ui-muted">{date.toLocaleDateString(undefined, { month: "short" })}</span>
-    </span>
-  );
-}
-
-function NextRow({ match }) {
-  const [a, b] = match.teams || [];
-  const date = new Date(match.startAt || "");
-  const when = Number.isNaN(date.getTime()) ? "" : date.toLocaleString(undefined, { weekday: "short", hour: "numeric", minute: "2-digit" });
+function ResultItem({ match }) {
   return (
     <li>
-      <Link to={`/match/${match._id}`} className={`flex items-center gap-3 py-3 ${ROW_LINK}`}>
-        <DateBlock value={match.startAt} />
-        <span className="min-w-0 flex-1">
-          <span className="block truncate text-base font-semibold text-ui-text">
-            {fullName(a)} v {fullName(b)}
-          </span>
-          <span className="block truncate text-sm text-ui-muted">{[when, tournamentName(match), match.venue].filter(Boolean).join(" · ")}</span>
-        </span>
-      </Link>
+      <MatchRow
+        as={Link}
+        to={`/match/${match._id}`}
+        inset
+        status="result"
+        note={match.source === "manual" ? "Scorecard only" : undefined}
+        meta={tournamentName(match)}
+        teams={matchRowTeams(match, true)}
+        result={match.result?.description}
+      />
     </li>
   );
 }
 
-function ResultRow({ match }) {
-  const [a, b] = match.teams || [];
+function NextItem({ match }) {
   return (
     <li>
-      <Link to={`/match/${match._id}`} className={`block py-3 ${ROW_LINK}`}>
-        <span className="block truncate text-base font-semibold text-ui-text">
-          {fullName(a)} v {fullName(b)}
-        </span>
-        {match.result?.description ? <span className="block text-base text-ui-accent">{match.result.description}</span> : null}
-        <span className="block truncate text-sm text-ui-muted">
-          {[tournamentName(match), match.source === "manual" ? "Scorecard only" : ""].filter(Boolean).join(" · ")}
-        </span>
-      </Link>
+      <MatchRow
+        as={Link}
+        to={`/match/${match._id}`}
+        inset
+        status="upcoming"
+        statusLabel={whenText(match) || undefined}
+        meta={[tournamentName(match), match.venue].filter(Boolean).join(" · ")}
+        teams={matchRowTeams(match, false)}
+      />
     </li>
   );
 }
@@ -177,184 +168,154 @@ function CommunityPreview() {
   // soon as the switch is on; an empty card here would only be clutter).
   if (!enabled || posts.length === 0) return null;
   return (
-    <section aria-labelledby="home-community">
-    <Card className="gap-2">
-      <CardTitle as="h2" id="home-community">
-        Community
-      </CardTitle>
-      <ul className="divide-y divide-ui-divider">
+    <Section id="home-community" title="Community" action={<MoreLink to="/community">Open Community</MoreLink>}>
+      <ul className={LIST}>
         {posts.map((post) => {
           const { authorName } = postNames(post);
           const text = String(post.title || post.body || "").trim();
           return (
             <li key={post._id}>
-              <Link to={`/community/post/${post._id}`} className={`block py-3 ${ROW_LINK}`}>
-                <span className="block text-base font-semibold text-ui-text">{text.length > 90 ? `${text.slice(0, 90)}…` : text || "Photo"}</span>
-                <span className="block text-sm text-ui-muted">{[authorName, timeAgo(post.createdAt)].filter(Boolean).join(" · ")}</span>
+              <Link to={`/community/post/${post._id}`} className={POST_LINK}>
+                <span className="block font-semibold">{text.length > 90 ? `${text.slice(0, 90)}…` : text || "Photo"}</span>
+                <span className="block text-sm font-normal text-muted-foreground">{[authorName, timeAgo(post.createdAt)].filter(Boolean).join(" · ")}</span>
               </Link>
             </li>
           );
         })}
       </ul>
-      <Button asChild variant="outline" size="lg" className="w-full">
-        <Link to="/community">Open Community</Link>
-      </Button>
-    </Card>
-    </section>
+    </Section>
   );
 }
 
-function Section({ id, title, children, more = null }) {
+/** CricAll's own stories; the whole section stays out while there are none or they fail to load. */
+function HomeStories() {
+  const { blogs } = useBlogs("General");
+  if (blogs.length === 0) return null;
   return (
-    <section aria-labelledby={id}>
-      <h2 id={id} className="mb-2 text-xl font-bold text-ui-text">
-        {title}
-      </h2>
-      {children}
-      {more}
-    </section>
+    <Section id="home-stories" title="Stories" action={<MoreLink to="/news">All stories</MoreLink>}>
+      <BlogList blogs={blogs.slice(0, 4)} />
+    </Section>
   );
 }
-
-const moreLink = (to, label) => (
-  <Button asChild variant="link" className="mt-1 min-h-12 px-0 underline">
-    <Link to={to}>{label}</Link>
-  </Button>
-);
 
 export default function SimpleHome({ matches = [], loading = false, tournaments = [], user = null }) {
   const { live, next, results } = useMemo(() => homeSections(matches), [matches]);
-  const summary = [
-    live.length ? `${live.length} live now` : "",
-    next.length ? `${next.length} coming up` : "",
-    results.length ? `${results.length} results` : "",
-  ].filter(Boolean);
+  // Z5 (§7): after Latest results on phones and tablets, in the right column
+  // on a desktop. One unit either way, never two.
+  const desktop = useMediaQuery("(min-width: 1024px)", false);
+  const firstLoad = loading && matches.length === 0;
 
   return (
-    <div className="min-h-screen bg-ui-bg text-ui-text">
-      {/* Phone: one column in the original order. Desktop (lg+): matches on the
-          left, team finder / search / tournaments / community on the right. */}
+    <div className="min-h-screen bg-background text-foreground">
       <div className="page-container space-y-6 py-4 lg:py-6">
-        <section aria-labelledby="home-hero" className="rounded-2xl bg-night p-5 text-night-foreground">
-          <h1 id="home-hero" className="text-2xl font-bold">
+        {/* Fixed words, not counts: the hero does not change size when matches load. */}
+        <section aria-labelledby="home-hero" className="rounded-xl bg-night p-5 text-night-foreground sm:p-6">
+          <h1 id="home-hero" className="font-display text-title-page font-bold">
             Local cricket, live
           </h1>
-          <p className="mt-1 text-base text-night-muted">
-            {loading && matches.length === 0
-              ? "Loading matches…"
-              : summary.length
-                ? summary.join(" · ")
-                : "Clubs, schools and colleges score their matches here, ball by ball."}
-          </p>
-          <Button asChild size="lg" className="mt-4 w-full lg:w-auto">
+          <p className="mt-1 text-night-muted">Clubs, schools and colleges score their matches here, ball by ball.</p>
+          <Button asChild size="lg" className="mt-4 w-full sm:w-auto">
             <Link to={user ? "/organization" : "/register"}>{user ? "Open My club" : "Score your match free"}</Link>
           </Button>
         </section>
 
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start wide:grid-cols-[minmax(0,1fr)_400px]">
-        <div className="min-w-0 space-y-6">
-        {/* While the first load runs, hold roughly the space a live card and the coming-up list
-            take, so the sections below do not jump down when matches arrive. */}
-        {loading && matches.length === 0 ? (
-          <div aria-hidden="true" data-testid="home-matches-skeleton" className="space-y-6">
-            <div className="space-y-3">
-              <Skeleton className="h-7 w-28" />
-              <Skeleton className="h-56 w-full" />
-            </div>
-            <div className="space-y-3">
-              <Skeleton className="h-7 w-32" />
-              <Skeleton className="h-44 w-full" />
-            </div>
+          <div className="min-w-0 space-y-6">
+            {/* While the first load runs, hold roughly the space a live card and a list
+                take, so the sections below do not jump down when matches arrive. */}
+            {firstLoad ? (
+              <div aria-hidden="true" data-testid="home-matches-skeleton" className="space-y-6">
+                <div className="space-y-3">
+                  <Skeleton className="h-7 w-28" />
+                  <Skeleton className="h-56 w-full" />
+                </div>
+                <div className="space-y-3">
+                  <Skeleton className="h-7 w-32" />
+                  <Skeleton className="h-44 w-full" />
+                </div>
+              </div>
+            ) : null}
+
+            {live.length > 0 ? (
+              <Section id="home-live" title="Live now">
+                {/* One live match takes the full width; two or more share columns. */}
+                <ul className={`grid gap-3 ${live.length > 1 ? "md:grid-cols-2" : ""}`}>
+                  {live.map((match) => (
+                    <LiveCard key={match._id} match={match} />
+                  ))}
+                </ul>
+              </Section>
+            ) : null}
+
+            {results.length > 0 ? (
+              <Section id="home-results" title="Latest results" action={<MoreLink to="/live">All results</MoreLink>}>
+                <ul className={LIST}>
+                  {results.slice(0, SHOWN).map((match) => (
+                    <ResultItem key={match._id} match={match} />
+                  ))}
+                </ul>
+              </Section>
+            ) : null}
+
+            {/* Ads stay below the scores and away from scoring (AdSlot decides). */}
+            {!desktop ? <AdSlot /> : null}
+
+            {next.length > 0 ? (
+              <Section id="home-next" title="Coming up" action={<MoreLink to="/live">All matches</MoreLink>}>
+                <ul className={LIST}>
+                  {next.slice(0, SHOWN).map((match) => (
+                    <NextItem key={match._id} match={match} />
+                  ))}
+                </ul>
+              </Section>
+            ) : null}
+
+            {!loading && matches.length === 0 ? (
+              <EmptyState icon="ball" title="No matches yet" description="Be the first club to score one." />
+            ) : null}
           </div>
-        ) : null}
 
-        {live.length > 0 ? (
-          <Section id="home-live" title="Live now">
-            {/* One live match takes the full width; two or more share columns. */}
-            <ul className={`grid gap-3 ${live.length > 1 ? "md:grid-cols-2" : ""}`}>
-              {live.map((match) => (
-                <LiveCard key={match._id} match={match} />
-              ))}
-            </ul>
-          </Section>
-        ) : null}
+          <aside className="min-w-0 space-y-6" aria-label="Find teams and tournaments">
+            <Section id="home-levels" title="Find your team">
+              <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-2">
+                {LEVEL_TILES.map((tile) => (
+                  <li key={tile.value}>
+                    <Link
+                      to={`/teams?orgType=${tile.value}`}
+                      className="flex min-h-14 items-center gap-2 rounded-xl border border-border bg-card px-3 font-semibold text-card-foreground outline-none transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                    >
+                      <Icon name={tile.icon} className="shrink-0 text-xl text-link" />
+                      {tile.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </Section>
 
-        {next.length > 0 ? (
-          <Section id="home-next" title="Coming up" more={moreLink("/live", "All matches")}>
-            <Card className="gap-0 py-0 sm:py-0">
-            <ul className="divide-y divide-ui-divider">
-              {next.slice(0, SHOWN).map((match) => (
-                <NextRow key={match._id} match={match} />
-              ))}
-            </ul>
-            </Card>
-          </Section>
-        ) : null}
+            <GlobalSearch />
 
-        {results.length > 0 ? (
-          <Section id="home-results" title="Latest results" more={moreLink("/live", "All results")}>
-            <Card className="gap-0 py-0 sm:py-0">
-            <ul className="divide-y divide-ui-divider">
-              {results.slice(0, SHOWN).map((match) => (
-                <ResultRow key={match._id} match={match} />
-              ))}
-            </ul>
-            </Card>
-          </Section>
-        ) : null}
+            {tournaments.length > 0 ? (
+              <Section id="home-tournaments" title="Tournaments" action={<MoreLink to="/tournaments">All tournaments</MoreLink>}>
+                <ul className={LIST}>
+                  {tournaments.slice(0, 5).map((t) => (
+                    <li key={t._id}>
+                      <Link to={`/series/${t.slug || t._id}`} className={ROW_LINK}>
+                        <span className="min-w-0 truncate">{t.name}</span>
+                        <Icon name="chevron" className="shrink-0 text-muted-foreground" />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </Section>
+            ) : null}
 
-        {!loading && matches.length === 0 ? <Card><p className="text-base">No matches yet. Be the first club to score one.</p></Card> : null}
+            <CommunityPreview />
+
+            {desktop ? <AdSlot /> : null}
+          </aside>
         </div>
 
-        <aside className="min-w-0 space-y-6" aria-label="Find teams and tournaments">
-
-        <Section id="home-levels" title="Find your team">
-          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-2">
-            {LEVEL_TILES.map((tile) => (
-              <li key={tile.value}>
-                <Link
-                  to={`/teams?orgType=${tile.value}`}
-                  className="flex min-h-16 items-center gap-2 rounded-ui border border-ui-divider bg-ui-surface px-3 text-base font-semibold text-ui-text shadow-sm outline-none transition-colors hover:border-ui-border hover:bg-ui-divider/40 focus-visible:ring-2 focus-visible:ring-ui-focus focus-visible:ring-offset-2 focus-visible:ring-offset-ui-bg"
-                >
-                  <span aria-hidden="true" className="text-xl">
-                    <Icon name={tile.icon} />
-                  </span>
-                  {tile.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </Section>
-
-        <GlobalSearch />
-
-        {tournaments.length > 0 ? (
-          <Section id="home-tournaments" title="Tournaments" more={moreLink("/tournaments", "All tournaments")}>
-            <Card className="gap-0 py-0 sm:py-0">
-            <ul className="divide-y divide-ui-divider">
-              {tournaments.slice(0, 5).map((t) => (
-                <li key={t._id}>
-                  <Link to={`/series/${t.slug || t._id}`} className={`flex min-h-14 items-center justify-between gap-3 text-base font-semibold text-ui-text ${ROW_LINK}`}>
-                    <span className="min-w-0 truncate">{t.name}</span>
-                    <span aria-hidden="true" className="text-xl text-ui-muted">›</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            </Card>
-          </Section>
-        ) : null}
-
-        <CommunityPreview />
-        </aside>
-        </div>
-
-        {/* Ads stay below the fold and away from scoring (AdSlot decides). */}
-        <AdSlot />
-
-        <Section id="home-stories" title="Stories">
-          <BlogGallery category="General" />
-        </Section>
+        <HomeStories />
       </div>
     </div>
   );

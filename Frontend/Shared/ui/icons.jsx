@@ -9,6 +9,7 @@ import {
   Share2, Shield, Smartphone, Snowflake, Square, Star, Tag, Target, Thermometer, Triangle, TriangleAlert,
   TrendingUp, Trophy, Tv, User, Users, Waves, X, Zap,
   Bug, LayoutDashboard, MailCheck, PenLine, Upload, UserCheck, UserRoundSearch,
+  Ellipsis, Printer,
 } from 'lucide-react'
 import { cn } from './shadcn/utils'
 
@@ -129,6 +130,7 @@ export const ICONS = {
   swap: ArrowLeftRight,
   refresh: RefreshCw,
   download: Download,
+  printer: Printer,
   save: Save,
   note: FileText,
   tag: Tag,
@@ -145,6 +147,7 @@ export const ICONS = {
   chevron: ChevronRight,
   chevronDown: ChevronDown,
   chevronLeft: ChevronLeft,
+  more: Ellipsis,
   login: LogIn,
   logout: LogOut,
   userPlus: UserPlus,

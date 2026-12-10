@@ -17,7 +17,7 @@ export default function CurrentPlayers({ striker, nonStriker, bowler, strikerId,
     <div className="overflow-hidden">
       <div className="overflow-x-auto match-table-scroll">
         <table className="w-full min-w-[360px] sm:min-w-[520px] text-sm sm:text-sm text-left">
-          <thead className="bg-cric-bg text-sm sm:text-sm font-black capitalize text-cric-muted">
+          <thead className="bg-background text-sm sm:text-sm font-bold capitalize text-muted-foreground">
             <tr>
               <th className="px-2 sm:px-3 py-1.5 sm:py-2">Batters</th>
               <th className="px-1 sm:px-2 py-1.5 sm:py-2 text-right">R</th>
@@ -29,31 +29,31 @@ export default function CurrentPlayers({ striker, nonStriker, bowler, strikerId,
               <th className="hidden sm:table-cell px-2 py-2 text-right">Last 5 ov</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-cric-border">
+          <tbody className="divide-y divide-border">
             {batterRows.length ? batterRows.map((row) => {
               const active = sameId(row?.player, strikerId);
               return (
-                <tr key={idOf(row?.player)} className={active ? "bg-cric-accent/5" : ""}>
-                  <td className="px-2 sm:px-3 py-1.5 sm:py-2 font-black text-cric-text">
+                <tr key={idOf(row?.player)} className={active ? "bg-link/5" : ""}>
+                  <td className="px-2 sm:px-3 py-1.5 sm:py-2 font-bold text-foreground">
                     {playerName(row?.player, players)}
                     {active && <span className="ml-0.5 text-destructive">*</span>}
                   </td>
-                  <td className="px-1 sm:px-2 py-1.5 sm:py-2 text-right font-black tabular-nums">{number(row?.runs)}</td>
+                  <td className="px-1 sm:px-2 py-1.5 sm:py-2 text-right font-bold tabular-nums">{number(row?.runs)}</td>
                   <td className="px-1 sm:px-2 py-1.5 sm:py-2 text-right tabular-nums">{number(row?.balls)}</td>
                   <td className="px-1 sm:px-2 py-1.5 sm:py-2 text-right tabular-nums">{number(row?.fours)}</td>
                   <td className="px-1 sm:px-2 py-1.5 sm:py-2 text-right tabular-nums">{number(row?.sixes)}</td>
                   <td className="px-1 sm:px-2 py-1.5 sm:py-2 text-right tabular-nums">{strikeRate(row?.runs, row?.balls)}</td>
-                  <td className="hidden sm:table-cell px-2 py-2 text-right text-cric-muted">-</td>
-                  <td className="hidden sm:table-cell px-2 py-2 text-right text-cric-muted">-</td>
+                  <td className="hidden sm:table-cell px-2 py-2 text-right text-muted-foreground">-</td>
+                  <td className="hidden sm:table-cell px-2 py-2 text-right text-muted-foreground">-</td>
                 </tr>
               );
             }) : (
               <tr>
-                <td className="px-3 py-3 text-cric-muted text-sm" colSpan={6}>Batters will appear after scoring starts.</td>
+                <td className="px-3 py-3 text-muted-foreground text-sm" colSpan={6}>Batters will appear after scoring starts.</td>
               </tr>
             )}
           </tbody>
-          <thead className="bg-cric-bg text-sm sm:text-sm font-black capitalize text-cric-muted">
+          <thead className="bg-background text-sm sm:text-sm font-bold capitalize text-muted-foreground">
             <tr>
               <th className="px-2 sm:px-3 py-1.5 sm:py-2">Bowlers</th>
               <th className="px-1 sm:px-2 py-1.5 sm:py-2 text-right">O</th>
@@ -69,14 +69,14 @@ export default function CurrentPlayers({ striker, nonStriker, bowler, strikerId,
             {bowlerRows.length ? (
               bowlerRows.map((row, index) => (
                 <tr key={`${idOf(row?.player)}-${index}`}>
-                  <td className="px-2 sm:px-3 py-1.5 sm:py-2 font-black text-cric-text">
-                    <span className="mr-1 text-sm sm:text-sm capitalize text-cric-muted">{index === 0 ? "Now" : "Prev"}</span>
+                  <td className="px-2 sm:px-3 py-1.5 sm:py-2 font-bold text-foreground">
+                    <span className="mr-1 text-sm sm:text-sm capitalize text-muted-foreground">{index === 0 ? "Now" : "Prev"}</span>
                     {playerName(row?.player, players)}
                   </td>
                   <td className="px-1 sm:px-2 py-1.5 sm:py-2 text-right tabular-nums">{formatBowlerOvers(row)}</td>
                   <td className="px-1 sm:px-2 py-1.5 sm:py-2 text-right tabular-nums">{number(row?.maidens)}</td>
                   <td className="px-1 sm:px-2 py-1.5 sm:py-2 text-right tabular-nums">{number(row?.runs)}</td>
-                  <td className="px-1 sm:px-2 py-1.5 sm:py-2 text-right font-black tabular-nums">{number(row?.wickets)}</td>
+                  <td className="px-1 sm:px-2 py-1.5 sm:py-2 text-right font-bold tabular-nums">{number(row?.wickets)}</td>
                   <td className="px-1 sm:px-2 py-1.5 sm:py-2 text-right tabular-nums">{row?.economy || economyRate(row?.runs, row?.balls)}</td>
                   <td className="hidden sm:table-cell px-2 py-2 text-right tabular-nums">{number(row?.dots ?? row?.dotBalls)}</td>
                   <td className="hidden sm:table-cell px-2 py-2 text-right tabular-nums">{number(row?.wides)}/{number(row?.noBalls)}</td>
@@ -84,7 +84,7 @@ export default function CurrentPlayers({ striker, nonStriker, bowler, strikerId,
               ))
             ) : (
               <tr>
-                <td className="px-3 py-3 text-cric-muted text-sm" colSpan={6}>Bowler will appear after scoring starts.</td>
+                <td className="px-3 py-3 text-muted-foreground text-sm" colSpan={6}>Bowler will appear after scoring starts.</td>
               </tr>
             )}
           </tbody>

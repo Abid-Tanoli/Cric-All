@@ -19,8 +19,8 @@ export default function GraphsTab({ match, matchId, innings }) {
       .finally(() => setLoading(false));
   }, [matchId, match?._id]);
 
-  if (loading) return <div className="text-center text-cric-muted py-6 sm:py-8 text-sm sm:text-sm">Loading graphs...</div>;
-  if (!graphData) return <div className="text-center text-cric-muted py-6 sm:py-8 text-sm sm:text-sm">No graph data available</div>;
+  if (loading) return <div className="text-center text-muted-foreground py-6 sm:py-8 text-sm sm:text-sm">Loading graphs...</div>;
+  if (!graphData) return <div className="text-center text-muted-foreground py-6 sm:py-8 text-sm sm:text-sm">No graph data available</div>;
 
   const inn1 = match?.innings?.[0];
   const inn2 = match?.innings?.[1];
@@ -28,7 +28,7 @@ export default function GraphsTab({ match, matchId, innings }) {
   return (
     <div className="space-y-4 sm:space-y-6">
       <section className="match-card">
-        <h3 className="text-sm sm:text-sm font-black text-cric-text mb-2 sm:mb-3 flex items-center gap-1.5 sm:gap-2">
+        <h3 className="text-sm sm:text-sm font-bold text-foreground mb-2 sm:mb-3 flex items-center gap-1.5 sm:gap-2">
           <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-link"></span>
           Runs Per Over (Manhattan)
         </h3>
@@ -36,7 +36,7 @@ export default function GraphsTab({ match, matchId, innings }) {
       </section>
 
       <section className="match-card">
-        <h3 className="text-sm sm:text-sm font-black text-cric-text mb-2 sm:mb-3 flex items-center gap-1.5 sm:gap-2">
+        <h3 className="text-sm sm:text-sm font-bold text-foreground mb-2 sm:mb-3 flex items-center gap-1.5 sm:gap-2">
           <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-primary"></span>
           Innings Progression (Worm)
         </h3>
@@ -45,7 +45,7 @@ export default function GraphsTab({ match, matchId, innings }) {
 
       {inn2 && (
         <section className="match-card">
-          <h3 className="text-sm sm:text-sm font-black text-cric-text mb-2 sm:mb-3 flex items-center gap-1.5 sm:gap-2">
+          <h3 className="text-sm sm:text-sm font-bold text-foreground mb-2 sm:mb-3 flex items-center gap-1.5 sm:gap-2">
             <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-success"></span>
             Run Rate Comparison
           </h3>
@@ -55,7 +55,7 @@ export default function GraphsTab({ match, matchId, innings }) {
 
       {graphData.winProbability?.length > 0 && (
         <section className="match-card">
-          <h3 className="text-sm sm:text-sm font-black text-cric-text mb-2 sm:mb-3 flex items-center gap-1.5 sm:gap-2">
+          <h3 className="text-sm sm:text-sm font-bold text-foreground mb-2 sm:mb-3 flex items-center gap-1.5 sm:gap-2">
             <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-chart-5"></span>
             Win Probability
           </h3>
@@ -72,7 +72,7 @@ export default function GraphsTab({ match, matchId, innings }) {
       )}
 
       <section className="match-card">
-        <h3 className="text-sm sm:text-sm font-black text-cric-text mb-2 sm:mb-3 flex items-center gap-1.5 sm:gap-2">
+        <h3 className="text-sm sm:text-sm font-bold text-foreground mb-2 sm:mb-3 flex items-center gap-1.5 sm:gap-2">
           <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-link"></span>
           Shot Zone Analysis
         </h3>

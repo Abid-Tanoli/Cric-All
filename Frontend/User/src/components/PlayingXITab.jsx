@@ -1,4 +1,5 @@
 import { number, idOf, sameId, teamName, longTeamName, playerName, getPlayingXI, getTossLine, statusLabel, formatOvers } from "../utils/matchHelpers";
+import { Badge } from "@shared/ui/shadcn";
 import SquadSection from "./SquadSection";
 import BattingPositionBadge from "@shared/components/BattingPositionBadge";
 
@@ -25,23 +26,13 @@ export default function PlayingXITab({ match, players, squads }) {
 
   return (
     <section className="space-y-3 sm:space-y-4">
-      <div className="rounded-xl bg-night p-4 sm:p-5 text-night-foreground shadow-sm">
-        <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3">
-          <div>
-            <p className="text-sm sm:text-sm font-black capitalize text-night-muted">
-              {hasAnnouncedXI ? "Playing XI" : "Squad"}
-            </p>
-            <h2 className="mt-1 text-xl sm:text-2xl font-black">
-              {hasAnnouncedXI ? "Playing XI" : "Squad"}
-            </h2>
-            <p className="mt-1 text-sm sm:text-sm text-night-muted">
-              {hasAnnouncedXI ? getTossLine(match) : "Playing XI not announced"}
-            </p>
-          </div>
-          <div className="rounded-lg bg-white/10 px-3 sm:px-4 py-1.5 sm:py-2 text-sm sm:text-sm font-black capitalize">
-            {statusLabel(match?.status)}
-          </div>
+      {/* D3: a light header; the Night band is for the score only. */}
+      <div className="flex flex-wrap items-start justify-between gap-2 rounded-xl border border-border bg-card p-4 text-card-foreground sm:p-5">
+        <div className="min-w-0">
+          <h2 className="font-display text-title-section font-semibold">{hasAnnouncedXI ? "Playing XI" : "Squad"}</h2>
+          <p className="mt-1 text-muted-foreground">{hasAnnouncedXI ? getTossLine(match) : "Playing XI not announced"}</p>
         </div>
+        <Badge variant="neutral">{statusLabel(match?.status)}</Badge>
       </div>
 
       <div className="grid gap-3 sm:gap-4 lg:grid-cols-2">
@@ -70,33 +61,33 @@ export default function PlayingXITab({ match, players, squads }) {
           const isBattingNow = matchIsLive && sameId(currentTeamId, teamId);
 
           return (
-            <div key={teamId || team?.name} className={`overflow-hidden rounded-xl bg-cric-card shadow-sm ring-1 ${isBattingNow ? "ring-cric-accent" : "ring-cric-border"}`}>
-              <div className={`px-3 sm:px-4 py-2 sm:py-3 ${isBattingNow ? "bg-cric-accent/5" : "bg-cric-bg"} border-b border-cric-border`}>
+            <div key={teamId || team?.name} className={`overflow-hidden rounded-xl bg-card ring-1 ${isBattingNow ? "ring-link" : "ring-border"}`}>
+              <div className={`px-3 sm:px-4 py-2 sm:py-3 ${isBattingNow ? "bg-link/5" : "bg-background"} border-b border-border`}>
                 <div className="flex items-center justify-between gap-2 sm:gap-3">
                   <div className="flex min-w-0 items-center gap-2 sm:gap-3">
-                    <div className="flex h-8 w-8 sm:h-10 sm:w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-cric-card ring-1 ring-cric-border">
-                      {team.logo ? <img src={team.logo} alt={longTeamName(team)} className="h-full w-full object-cover" /> : <span className="font-black text-cric-text text-sm sm:text-base">{teamName(team).charAt(0)}</span>}
+                    <div className="flex h-8 w-8 sm:h-10 sm:w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-card ring-1 ring-border">
+                      {team.logo ? <img src={team.logo} alt={longTeamName(team)} className="h-full w-full object-cover" /> : <span className="font-bold text-foreground text-sm sm:text-base">{teamName(team).charAt(0)}</span>}
                     </div>
                     <div className="min-w-0">
-                      <h3 className="truncate text-sm sm:text-base font-black text-cric-text">{longTeamName(team)}</h3>
-                      <p className="text-sm sm:text-sm font-bold capitalize text-cric-muted">
+                      <h3 className="truncate text-sm sm:text-base font-bold text-foreground">{longTeamName(team)}</h3>
+                      <p className="text-sm sm:text-sm font-bold capitalize text-muted-foreground">
                         {displayPlayers.length || 0} players {isBattingNow ? "- batting now" : ""}
                       </p>
                     </div>
                   </div>
-                  <div className="text-right text-sm sm:text-sm font-black capitalize text-cric-muted shrink-0">
+                  <div className="text-right text-sm sm:text-sm font-bold capitalize text-muted-foreground shrink-0">
                     {innings ? `${number(innings.runs)}/${number(innings.wickets)} (${formatOvers(innings.balls)})` : "Not started"}
                   </div>
                 </div>
               </div>
 
               {!hasXI && (
-                <div className="border-b border-cric-border bg-warning/70 px-3 sm:px-4 py-2 text-sm sm:text-sm font-bold text-warning">
+                <div className="border-b border-border bg-warning/70 px-3 sm:px-4 py-2 text-sm sm:text-sm font-bold text-warning">
                   Playing XI not announced — showing the full squad.
                 </div>
               )}
 
-              <div className="divide-y divide-cric-border">
+              <div className="divide-y divide-border">
                 {displayPlayers.map((player, index) => {
                   const playerId = idOf(player);
                   const isCaptain = sameId(roles.captain, playerId);
@@ -105,22 +96,22 @@ export default function PlayingXITab({ match, players, squads }) {
                   const hasBatted = battingIds.has(playerId);
 
                   return (
-                    <div key={playerId || index} className="flex items-center justify-between gap-2 sm:gap-3 px-3 sm:px-4 py-2 sm:py-3 hover:bg-cric-accent/5">
+                    <div key={playerId || index} className="flex items-center justify-between gap-2 sm:gap-3 px-3 sm:px-4 py-2 sm:py-3 hover:bg-link/5">
                       <div className="flex min-w-0 items-center gap-2 sm:gap-3">
-                        <span className="flex h-6 w-6 sm:h-7 sm:w-7 shrink-0 items-center justify-center rounded-full bg-cric-bg text-sm sm:text-sm font-black text-cric-muted">
+                        <span className="flex h-6 w-6 sm:h-7 sm:w-7 shrink-0 items-center justify-center rounded-full bg-background text-sm sm:text-sm font-bold text-muted-foreground">
                           {index + 1}
                         </span>
                         <div className="min-w-0">
-                          <p className="truncate text-sm sm:text-sm font-black text-cric-text">{player ? playerName(player, players) : `Player ${index + 1}`}</p>
+                          <p className="truncate text-sm sm:text-sm font-bold text-foreground">{player ? playerName(player, players) : `Player ${index + 1}`}</p>
                           <div className="mt-0.5 sm:mt-1 flex flex-wrap gap-0.5 sm:gap-1">
-                            {isCaptain && <span className="rounded-full bg-link/10 px-1.5 sm:px-2 py-0.5 text-sm sm:text-sm font-black text-link">C</span>}
-                            {isViceCaptain && <span className="rounded-full bg-success/5 px-1.5 sm:px-2 py-0.5 text-sm sm:text-sm font-black text-success">VC</span>}
-                            {isKeeper && <span className="rounded-full bg-warning-soft px-1.5 sm:px-2 py-0.5 text-sm sm:text-sm font-black text-warning">WK</span>}
-                            {hasBatted && <span className="rounded-full bg-cric-bg px-1.5 sm:px-2 py-0.5 text-sm sm:text-sm font-black text-cric-muted">Batted</span>}
+                            {isCaptain && <span className="rounded-full bg-link/10 px-1.5 sm:px-2 py-0.5 text-sm sm:text-sm font-bold text-link">C</span>}
+                            {isViceCaptain && <span className="rounded-full bg-success/5 px-1.5 sm:px-2 py-0.5 text-sm sm:text-sm font-bold text-success">VC</span>}
+                            {isKeeper && <span className="rounded-full bg-warning-soft px-1.5 sm:px-2 py-0.5 text-sm sm:text-sm font-bold text-warning">WK</span>}
+                            {hasBatted && <span className="rounded-full bg-background px-1.5 sm:px-2 py-0.5 text-sm sm:text-sm font-bold text-muted-foreground">Batted</span>}
                           </div>
                         </div>
                       </div>
-                      <span className="flex shrink-0 items-center gap-1 text-sm sm:text-sm font-bold capitalize text-cric-muted">
+                      <span className="flex shrink-0 items-center gap-1 text-sm sm:text-sm font-bold capitalize text-muted-foreground">
                           <span>{player?.playingRole || player?.role || ""}</span>
                           <BattingPositionBadge value={player?.battingPosition} />
                         </span>

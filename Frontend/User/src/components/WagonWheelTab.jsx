@@ -58,18 +58,18 @@ export default function WagonWheelTab({ match, players }) {
   }, [matchId, fetchShots]);
 
   if (loading) {
-    return <div className="p-6 sm:p-8 text-center text-cric-muted text-sm sm:text-sm">Loading wagon wheel...</div>;
+    return <div className="p-6 sm:p-8 text-center text-muted-foreground text-sm sm:text-sm">Loading wagon wheel...</div>;
   }
 
   return (
     <div className="space-y-4 sm:space-y-6">
       <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-4">
-        <label htmlFor="batsman-filter" className="text-sm sm:text-sm font-medium text-cric-muted">Filter by Batsman:</label>
+        <label htmlFor="batsman-filter" className="text-sm sm:text-sm font-medium text-muted-foreground">Filter by Batsman:</label>
         <select
           id="batsman-filter"
           value={selectedBatsman || ""}
           onChange={(e) => setSelectedBatsman(e.target.value || null)}
-          className="w-full sm:w-auto px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg border border-cric-border bg-cric-card text-cric-text text-sm sm:text-sm"
+          className="w-full sm:w-auto px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg border border-border bg-card text-foreground text-sm sm:text-sm"
         >
           <option value="">All Batsmen</option>
           {battingPlayers.map((b) => (

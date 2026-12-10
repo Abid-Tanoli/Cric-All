@@ -1,37 +1,10 @@
-import React, { useEffect, useState } from "react";
-import { api } from "../services/api";
+import React from "react";
 import { Icon } from "@shared/ui/icons";
 import { Badge } from "@shared/ui/shadcn";
+import useBlogs from "./useBlogs";
 
 export default function BlogGallery({ category, relatedId }) {
-  const [blogs, setBlogs] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [slow, setSlow] = useState(false);
-
-  useEffect(() => {
-    const timer = window.setTimeout(() => setSlow(true), 8000);
-    return () => window.clearTimeout(timer);
-  }, [category, relatedId]);
-
-  useEffect(() => {
-    const fetchBlogs = async () => {
-      setLoading(true);
-      try {
-        let url = `/blogs?category=${category}`;
-        if (relatedId) url += `&relatedId=${relatedId}`;
-        
-        const res = await api.get(url, { params: { limit: 8 }, timeout: 6000 });
-        // Ensure we handle arrays correctly depending on API response
-        const data = Array.isArray(res.data) ? res.data : (res.data.blogs || []);
-        setBlogs(data);
-      } catch {
-        setBlogs([]);
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchBlogs();
-  }, [category, relatedId]);
+  const { blogs, loading, slow } = useBlogs(category, relatedId);
 
   if (loading) {
     return (
@@ -64,7 +37,11 @@ export default function BlogGallery({ category, relatedId }) {
     );
   }
 
-  // D1: one quiet card per story (border, no shadow, no hover zoom or overlay).
+  return <BlogList blogs={blogs} />;
+}
+
+/** D1: one quiet card per story (border, no shadow, no hover zoom or overlay). */
+export function BlogList({ blogs }) {
   return (
     <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
       {blogs.map((blog) => (

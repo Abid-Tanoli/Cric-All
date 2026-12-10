@@ -16,10 +16,10 @@ const TONES = {
  * A highlighted note inside a page. Warning colours only for real warnings,
  * never for an award.
  */
-export function Callout({ icon = 'info', title, children, tone = 'neutral', action, className }) {
+export function Callout({ icon = 'info', title, children, tone = 'neutral', action, className, ...props }) {
   const style = TONES[tone] || TONES.neutral
   return (
-    <div data-slot="callout" data-tone={tone} className={cn('flex items-start gap-3 rounded-xl border p-4', style.box, className)}>
+    <div data-slot="callout" data-tone={tone} className={cn('flex items-start gap-3 rounded-xl border p-4', style.box, className)} {...props}>
       <Icon name={icon} className={cn('mt-0.5 text-xl', style.icon)} />
       <div className="min-w-0 flex-1">
         {title ? <p className="font-semibold">{title}</p> : null}

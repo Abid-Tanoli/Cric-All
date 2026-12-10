@@ -34,7 +34,7 @@ export default function StatsTab({ match, players }) {
   const isSecondInnings = match.currentInnings === 1;
 
   if (loading) {
-    return <div className="p-6 sm:p-8 text-center text-cric-muted text-sm sm:text-sm">Loading stats...</div>;
+    return <div className="p-6 sm:p-8 text-center text-muted-foreground text-sm sm:text-sm">Loading stats...</div>;
   }
 
   return (

@@ -3,14 +3,14 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import { api } from "../services/api";
 import EnhancedMatchTabs from "../components/EnhancedMatchTabs";
 import ToastNotifications from "../components/ToastNotifications";
-import ThemeToggle from "../components/ThemeToggle";
-import ShareButton from "../components/ShareButton";
-import PDFReport from "../components/PDFReport";
+import MatchActions from "../components/match/MatchActions";
 import { initSocket, joinMatchRoom, leaveMatchRoom } from "../services/socket";
 import AdSlot from "../components/ads/AdSlot";
 import SponsorStrip from "../components/SponsorStrip";
 import LoadingWithTimeout from "../components/LoadingWithTimeout";
 import { BackButton } from "@shared/ui/shadcn/back-button";
+import { Button } from "@shared/ui/shadcn";
+import { ErrorState } from "@shared/ui/patterns";
 
 const Match = () => {
   const { matchId } = useParams();
@@ -303,7 +303,7 @@ const Match = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-cric-bg flex items-center justify-center">
+      <div className="flex min-h-screen items-center justify-center bg-background">
         <LoadingWithTimeout label="Loading match scorecard..." />
       </div>
     );
@@ -311,42 +311,39 @@ const Match = () => {
 
   if (!match) {
     return (
-      <div className="min-h-screen bg-cric-bg flex flex-col items-center justify-center gap-3 px-4 text-center text-cric-text">
-        <h1 className="text-xl font-black">Match unavailable</h1>
-        <p className="text-sm text-cric-muted">
-          This scorecard is not available right now. Please check back later.
-        </p>
-        <Link className="text-sm font-bold text-cric-accent underline" to="/live">
-          Back to live scores
-        </Link>
+      <div className="page-container py-8">
+        <ErrorState
+          title="Match unavailable"
+          description="This scorecard is not available right now. Please check back later."
+          onRetry={() => {
+            setLoading(true);
+            loadMatch();
+          }}
+        />
+        <div className="mt-4 flex justify-center">
+          <Button asChild variant="outline">
+            <Link to="/live">Back to live scores</Link>
+          </Button>
+        </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-cric-bg overflow-x-clip">
-      <div className="border-b border-cric-border bg-cric-card">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-2 sm:px-6">
-          {/* History-aware Back (falls back to Live when opened from a link). */}
-          <BackButton navigate={navigate} fallback="/live" label="Live" className="shrink-0 text-cric-muted" />
-          <Link to="/" className="text-sm font-black font-raj text-cric-text truncate">CricAll</Link>
-          <div className="flex items-center gap-2">
-            <PDFReport match={match} label="PDF" />
-            <ShareButton
-              title={`${match.teams?.[0]?.name || "Match"} vs ${match.teams?.[1]?.name || ""}`.trim()}
-              text="Follow the live score on CricAll"
-            />
-            <ThemeToggle />
-          </div>
-        </div>
-      </div>
+    <div className="min-h-screen overflow-x-clip bg-background">
+      {/* Template C: one Back on the left (history-aware, Live when opened from a
+          link) and one "…" menu with Share and Print / PDF on the right. The
+          brand name and the theme switch live in the header and the More sheet. */}
+      <nav aria-label="Back" className="mx-auto flex w-full max-w-7xl items-center justify-between gap-2 px-2 py-1 sm:px-4">
+        <BackButton navigate={navigate} fallback="/live" label="Live" className="shrink-0" />
+        <MatchActions match={match} />
+      </nav>
       <ToastNotifications events={events} />
-      <EnhancedMatchTabs matchId={matchId} match={match} />
-      <div className="mx-auto max-w-7xl px-3 sm:px-6">
+      {/* Z3 (§7): under the open tab's content, never above the score. */}
+      <EnhancedMatchTabs matchId={matchId} match={match} afterContent={<AdSlot />} />
+      <div className="page-container">
         <SponsorStrip sponsors={sponsors} compact />
       </div>
-      {/* Below the scorecard summary, never above the score. */}
-      <AdSlot />
     </div>
   );
 };
