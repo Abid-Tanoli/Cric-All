@@ -10,6 +10,8 @@ directory on the VPS, with Docker Compose and the `local-mongo` profile.
   edits (host ports, Mongo config), and for checking a fresh setup. They are
   not the per-deploy steps.
 - **Sections 6.1, 8 and 10** are reference: uploads, email, off-site backups.
+- **Section 11** is a one-time nginx change for link previews (design D5),
+  done once after the release that adds `GET /api/seo/page`.
 
 > **Secret handling:** never paste a real password into a command line, this
 > document, a commit, a chat, or a ticket. Type passwords only into an editor or
@@ -788,3 +790,111 @@ Do this once a quarter, on a calm day, and tick the boxes:
 
 If any box fails, keep the local backups, fix the cause, and redo the test in
 the same quarter. Never disable encryption or retention to make it pass.
+
+## 11. Server meta for public pages (nginx, one time)
+
+WhatsApp, Facebook and other link previews do not run JavaScript, so before
+this change every match, team, club, tournament and player link showed the home
+page's title and picture. The backend now answers `GET /api/seo/page?path=…`
+with the User app's own page (`app.html`, read from the `user-frontend`
+container) carrying that page's title, description, picture, canonical link and
+JSON-LD. Host nginx sends those paths to it. Every visitor, person or crawler,
+gets the same HTML, and the app then runs as usual. A private team or club, a
+draft scorecard or an unaccepted match request gets the plain page.
+
+Do this once, **after** the release with this change is deployed (the routine
+deploy rebuilds `backend` and `user-frontend`). No `.env` change is needed: in
+Docker the backend reads the app page from `http://user-frontend:3000/app.html`
+(`SEO_SHELL_URL` in `Backend/.env.example` overrides it). Paste one line at a
+time.
+
+1. Find the nginx file for `cricall.online`:
+
+   ```bash
+   sudo grep -rl "server_name cricall.online" /etc/nginx/
+   ```
+
+2. Back up that file (put its path in place of `<file>`):
+
+   ```bash
+   sudo cp <file> <file>.bak-d5
+   ```
+
+3. Open it with `sudo nano <file>`. In the `server { … }` block for
+   `cricall.online` that has `listen 443`, add these two blocks just above the
+   existing `location / {`. Copy any other `proxy_set_header` lines your
+   `location /` already has into both blocks:
+
+   ```nginx
+   # Detail pages: their own title, description and picture from the API.
+   location ~ ^/(match|matches|summary|teams|club|series|players)/[^/]+ {
+       proxy_pass http://127.0.0.1:5050/api/seo/page?path=$request_uri;
+       proxy_set_header Host $host;
+       proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+       proxy_set_header X-Forwarded-Proto $scheme;
+       proxy_connect_timeout 2s;
+       proxy_read_timeout 5s;
+       # If the API is down, slow or answers an error, serve the app as before.
+       proxy_intercept_errors on;
+       error_page 400 404 500 502 503 504 = @cricall_app;
+   }
+
+   location @cricall_app {
+       proxy_pass http://127.0.0.1:3300;
+       proxy_set_header Host $host;
+       proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+       proxy_set_header X-Forwarded-Proto $scheme;
+   }
+   ```
+
+   `5050` and `3300` are this VPS's host ports for the backend and the User
+   app; if `docker compose ps` shows others, use those.
+
+4. Check the file, then reload (a reload keeps live connections):
+
+   ```bash
+   sudo nginx -t
+   ```
+
+   ```bash
+   sudo systemctl reload nginx
+   ```
+
+   Reload only if `nginx -t` says `syntax is ok` and `test is successful`.
+
+5. Check a team page. Take a team id from `https://cricall.online/teams`
+   (open a team; the id is the last part of the address):
+
+   ```bash
+   curl -s https://cricall.online/teams/<team-id> | grep -o "<title>[^<]*"
+   ```
+
+   Expect `<title>Team name – Cricket Team | CricAll`. Then check that the
+   home page is unchanged (expect `<title>CricAll | Live Cricket Scores …`):
+
+   ```bash
+   curl -s https://cricall.online/ | grep -o "<title>[^<]*"
+   ```
+
+6. Open the same team link in a browser: the page must load as before. Paste
+   one match link into the Facebook Sharing Debugger
+   (`developers.facebook.com/tools/debug`) and press "Scrape Again" to see the
+   new preview; WhatsApp keeps an old preview for a link it has already shown,
+   so test with a link not shared before.
+
+**To undo:** copy the backup back, check, reload:
+
+```bash
+sudo cp <file>.bak-d5 <file>
+```
+
+```bash
+sudo nginx -t
+```
+
+```bash
+sudo systemctl reload nginx
+```
+
+The app works the same without this block; only link previews go back to the
+home page's title and picture.

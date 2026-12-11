@@ -137,7 +137,6 @@ describe("ClubProfile", () => {
       "href",
       "https://instagram.com/gulberg"
     );
-    await waitFor(() => expect(document.title).toBe("Gulberg Stars | CricAll"));
   });
 
   it("links each team to its team page", async () => {

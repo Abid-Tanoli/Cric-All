@@ -239,15 +239,45 @@ describe("index.html head", () => {
     expect(metaContent(indexHtml, "property", "og:image")).toBe(`${SITE_URL}/social-share.png`);
   });
 
-  it("has one Organization JSON-LD block with public facts only", () => {
+  // The backend swaps these exact tags for a detail page's own (design D5,
+  // Backend/src/services/seoPageService.js renderShell). A tag written another
+  // way would silently keep the home text in WhatsApp and Facebook previews.
+  it("keeps the tag shapes the server rewrites for match, team, club, tournament and player pages", () => {
+    expect(indexHtml).toMatch(/<title>[^<]*<\/title>/);
+    for (const [attr, name] of [
+      ["name", "description"],
+      ["property", "og:type"],
+      ["property", "og:title"],
+      ["property", "og:description"],
+      ["property", "og:image"],
+      ["name", "twitter:title"],
+      ["name", "twitter:description"],
+      ["name", "twitter:image"],
+    ]) {
+      expect(indexHtml, name).toMatch(new RegExp(`<meta ${attr}="${name}" content="[^"]*"\\s*/?>`));
+    }
+    expect(indexHtml).toMatch(/<div id="seo-fallback"[^>]*>\s*<h2>[^<]*<\/h2>\s*<p>[^<]*<\/p>/);
+    expect(indexHtml).toContain('id="root"');
+  });
+
+  it("has the Organization and WebSite JSON-LD blocks with public facts only", () => {
     const blocks = [...indexHtml.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
-    expect(blocks).toHaveLength(1);
+    expect(blocks).toHaveLength(2);
     expect(JSON.parse(blocks[0][1])).toEqual({
       "@context": "https://schema.org",
       "@type": "Organization",
       name: "CricAll",
       url: SITE_URL,
       logo: `${SITE_URL}/icons/icon-512.png`,
+    });
+    // No SearchAction: the site has no search page for it to point at.
+    expect(JSON.parse(blocks[1][1])).toEqual({
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      name: "CricAll",
+      url: `${SITE_URL}/`,
+      inLanguage: "en",
+      publisher: { "@type": "Organization", name: "CricAll", url: SITE_URL },
     });
     // The logo is the 512px app icon that `npm run brand` writes to public/icons/.
     expect(read("../Shared/branding/build-brand.mjs")).toContain("file: 'icon-512.png'");

@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { api } from "../services/api";
-import { setMetaAttribute } from "../hooks/usePageMeta";
 import SafeImage from "../../../Shared/components/SafeImage.jsx";
 import NotFound from "./NotFound";
 import { locationLine } from "../../../Shared/utils/locationDisplay.js";
@@ -107,28 +106,8 @@ export default function ClubProfile() {
     };
   }, [slug, attempt]);
 
-  useEffect(() => {
-    if (!club?.organization?.name) return;
-    const org = club.organization;
-    document.title = `${org.name} | CricAll`;
-    // Without this the canonical link still points at the previously visited
-    // page, and search engines treat the club page as a duplicate of it.
-    setMetaAttribute(
-      'link[rel="canonical"]',
-      "href",
-      { tag: "link", attribute: "rel", value: "canonical" },
-      `${window.location.origin}/club/${org.slug || slug}`,
-    );
-    const description = document.querySelector('meta[name="description"]');
-    if (description) {
-      description.setAttribute(
-        "content",
-        org.description
-          ? org.description.slice(0, 160)
-          : `Fixtures, results and top performers for ${org.name}, a cricket club on CricAll.`,
-      );
-    }
-  }, [club, slug]);
+  // The title, description, canonical and share tags come from RouteMeta
+  // (useEntityMeta), the same texts the server writes for a fresh visit.
 
   if (loading) {
     return (

@@ -123,21 +123,8 @@ export default function TeamProfile() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
 
-  // Optional share polish: the tab title and description use the team name once
-  // it has loaded, so a shared link reads "Crescent XI" rather than the generic
-  // directory title the router set on the way in.
-  useEffect(() => {
-    const loadedTeam = profile?.team;
-    if (!loadedTeam?.name) return;
-    document.title = `${loadedTeam.name} | CricAll`;
-    const description = document.querySelector('meta[name="description"]');
-    if (description) {
-      description.setAttribute(
-        'content',
-        `Fixtures, results, squad and top performers for ${loadedTeam.name}, a cricket team on CricAll.`,
-      );
-    }
-  }, [profile]);
+  // The tab title, description and share tags name the team through RouteMeta
+  // (useEntityMeta): the same texts the server writes for a fresh visit.
 
   const fetchTeam = async () => {
     try {
