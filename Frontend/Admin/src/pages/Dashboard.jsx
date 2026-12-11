@@ -1,164 +1,133 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchMatches } from "../store/slices/matchesSlice";
 import { fetchPlayers } from "../store/slices/playersSlice";
 import { fetchTeams } from "../store/slices/teamSlice";
 import { Link } from "react-router-dom";
 import GlobalSearch from "../components/GlobalSearch";
+import { Badge, Button } from "@shared/ui/shadcn";
+import { EmptyState, PageHeader, SectionHeader, StatGrid, StatTile } from "@shared/ui/patterns";
+import { Icon } from "@shared/ui/icons";
+
+// The places an admin opens most, after the main action in the header.
+const QUICK_LINKS = [
+  { to: "/admin/live", icon: "radio", title: "Live scores", text: "Matches being scored now" },
+  { to: "/admin/players", icon: "users", title: "Players", text: "Add or edit players" },
+  { to: "/admin/teams", icon: "shield", title: "Teams", text: "Squads and team details" },
+];
+
+const LIVE = new Set(["live", "pending_tie_resolution"]);
+
+function StatusBadge({ status }) {
+  if (LIVE.has(status)) return <Badge variant="live">Live</Badge>;
+  if (status === "completed") return <Badge variant="neutral">Completed</Badge>;
+  const label = String(status || "upcoming").replace(/_/g, " ");
+  return <Badge variant="outline">{label.charAt(0).toUpperCase() + label.slice(1)}</Badge>;
+}
+
+// Only innings that have started: a side yet to bat shows no "0/0".
+const scoreLine = (innings = []) => {
+  const started = innings.filter((inn) => inn && ((inn.runs || 0) > 0 || (inn.wickets || 0) > 0 || (inn.balls || inn.legalBalls || 0) > 0 || inn.overs > 0));
+  return started.length ? started.map((inn) => `${inn.runs || 0}/${inn.wickets || 0}`).join(" · ") : "Not started";
+};
 
 export default function Dashboard() {
-    const dispatch = useDispatch();
-    const { matches } = useSelector((state) => state.matches);
-    const { players } = useSelector((state) => state.players);
-    const { teams } = useSelector((state) => state.teams);
-    const { user } = useSelector((state) => state.auth);
+  const dispatch = useDispatch();
+  const { matches } = useSelector((state) => state.matches);
+  const { players } = useSelector((state) => state.players);
+  const { teams } = useSelector((state) => state.teams);
+  const { user } = useSelector((state) => state.auth);
 
-    const [stats, setStats] = useState({
-        totalMatches: 0,
-        liveMatches: 0,
-        upcomingMatches: 0,
-        completedMatches: 0,
-    });
+  useEffect(() => {
+    dispatch(fetchMatches());
+    dispatch(fetchPlayers());
+    dispatch(fetchTeams());
+  }, [dispatch]);
 
-    useEffect(() => {
-        dispatch(fetchMatches());
-        dispatch(fetchPlayers());
-        dispatch(fetchTeams());
-    }, [dispatch]);
+  const stats = useMemo(
+    () => ({
+      total: matches.length,
+      live: matches.filter((m) => LIVE.has(m.status)).length,
+    }),
+    [matches]
+  );
 
-    useEffect(() => {
-        if (matches.length > 0) {
-            const live = matches.filter(
-                (m) => m.status === "live" || m.status === "pending_tie_resolution"
-            ).length;
-            const upcoming = matches.filter((m) => m.status === "upcoming").length;
-            const completed = matches.filter((m) => m.status === "completed").length;
-            setStats({
-                totalMatches: matches.length,
-                liveMatches: live,
-                upcomingMatches: upcoming,
-                completedMatches: completed,
-            });
+  return (
+    <div className="flex flex-col gap-6">
+      <PageHeader
+        title="Dashboard"
+        description={`Welcome back, ${user?.name || "Admin"}. Here is what is happening today.`}
+        action={
+          <Button asChild>
+            <Link to="/admin/events">Create match or tournament</Link>
+          </Button>
         }
-    }, [matches]);
+      />
 
-    return (
-        <div className="min-h-screen bg-cric-bg p-6 lg:p-10">
-            {/* Header */}
-            <div className="mb-10">
-                <h1 className="text-4xl lg:text-5xl font-black text-cric-text tracking-tight">
-                    Welcome back, {user?.name || "Admin"}!
-                </h1>
-                <p className="text-cric-muted mt-2 font-medium">
-                    Here's what's happening with your cricket management system today.
-                </p>
-            </div>
+      <GlobalSearch />
 
-            {/* Global Search Bar */}
-            <div className="mb-12">
-                <GlobalSearch />
-            </div>
+      <StatGrid label="Totals">
+        <StatTile label="Matches" value={stats.total} />
+        <StatTile label="Live now" value={stats.live} />
+        <StatTile label="Teams" value={teams.length} />
+        <StatTile label="Players" value={players.length} />
+      </StatGrid>
 
-            {/* Stats Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
-                <div className="bg-cric-card rounded-2xl shadow-lg p-6 border border-cric-border">
-                    <p className="text-sm font-black text-cric-muted">Total Matches</p>
-                    <p className="text-4xl font-black text-cric-text mt-2">{stats.totalMatches}</p>
-                </div>
-                <div className="bg-cric-card rounded-2xl shadow-lg p-6 border border-cric-border">
-                    <p className="text-sm font-black text-cric-muted">Live Matches</p>
-                    <p className="text-4xl font-black text-success mt-2">{stats.liveMatches}</p>
-                </div>
-                <div className="bg-cric-card rounded-2xl shadow-lg p-6 border border-cric-border">
-                    <p className="text-sm font-black text-cric-muted">Total Teams</p>
-                    <p className="text-4xl font-black text-link mt-2">{teams.length}</p>
-                </div>
-                <div className="bg-cric-card rounded-2xl shadow-lg p-6 border border-cric-border">
-                    <p className="text-sm font-black text-cric-muted">Total Players</p>
-                    <p className="text-4xl font-black text-cric-text mt-2">{players.length}</p>
-                </div>
-            </div>
-
-            {/* Quick Actions */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
-                <Link
-                    to="/admin/events"
-                    className="p-6 bg-night text-white rounded-2xl shadow-xl hover:shadow-2xl transition-all active:scale-95"
-                >
-                    <h3 className="text-sm font-black">Create Match / Tournament</h3>
-                    <p className="text-sm text-night-muted mt-2">Schedule events across all categories</p>
-                </Link>
-                <Link
-                    to="/admin/live"
-                    className="p-6 bg-success text-success-foreground rounded-2xl shadow-xl hover:shadow-2xl transition-all active:scale-95"
-                >
-                    <h3 className="text-sm font-black">Live Scores</h3>
-                    <p className="text-sm text-success-foreground mt-2">View ongoing matches</p>
-                </Link>
-                <Link
-                    to="/admin/players"
-                    className="p-6 bg-link text-link-foreground rounded-2xl shadow-xl hover:shadow-2xl transition-all active:scale-95"
-                >
-                    <h3 className="text-sm font-black">Manage Players</h3>
-                    <p className="text-sm text-link-foreground mt-2">Add or edit players</p>
-                </Link>
-            </div>
-
-            {/* Recent Matches */}
-            <div className="bg-cric-card rounded-2xl shadow-xl border border-cric-border p-6">
-                <div className="flex justify-between items-center mb-6">
-                    <h2 className="text-lg font-black text-cric-text capitalize">
-                        Recent Matches
-                    </h2>
-                    <Link to="/admin/events" className="text-sm font-bold text-cric-accent hover:underline">
-                        View All →
-                    </Link>
-                </div>
-
-                <div className="space-y-4">
-                    {matches.slice(0, 5).map((match) => (
-                        <div
-                            key={match._id}
-                            className="flex flex-col sm:flex-row sm:items-center justify-between p-4 bg-cric-bg rounded-xl border border-cric-border"
-                        >
-                            <div>
-                                <p className="font-bold text-cric-text">
-                                    {match.teams?.[0]?.name || "Team A"} vs{" "}
-                                    {match.teams?.[1]?.name || "Team B"}
-                                </p>
-                                <p className="text-sm text-cric-muted mt-1">
-                                    {new Date(match.startAt).toLocaleDateString()}
-                                </p>
-                            </div>
-                            <div className="flex items-center gap-4 mt-2 sm:mt-0">
-                                <p className="text-sm font-bold text-cric-text">
-                                    {match.innings?.[0]?.runs || 0}/{match.innings?.[0]?.wickets || 0}
-                                    {" | "}
-                                    {match.innings?.[1]?.runs || 0}/{match.innings?.[1]?.wickets || 0}
-                                </p>
-                                <span
-                                    className={`px-3 py-1 rounded-lg text-sm font-black capitalize ${match.status === "live"
-                                        ? "bg-success/5 text-success"
-                                        : match.status === "completed"
-                                            ? "bg-border text-muted-foreground"
-                                            : "bg-link/10 text-link"
-                                        }`}
-                                >
-                                    {match.status?.replace(/_/g, " ")}
-                                </span>
-                            </div>
-                        </div>
-                    ))}
-                </div>
-
-                {matches.length === 0 && (
-                    <div className="text-center py-10">
-                        <p className="text-sm font-black text-cric-muted capitalize">
-                            No matches found
-                        </p>
-                    </div>
-                )}
-            </div>
+      <section aria-labelledby="dashboard-quick-links" className="flex flex-col gap-3">
+        <SectionHeader id="dashboard-quick-links" title="Quick links" />
+        <div className="grid gap-3 sm:grid-cols-3">
+          {QUICK_LINKS.map((item) => (
+            <Link
+              key={item.to}
+              to={item.to}
+              className="flex min-h-16 items-center gap-3 rounded-xl border border-border bg-card p-4 text-card-foreground transition-colors hover:bg-accent"
+            >
+              <Icon name={item.icon} className="shrink-0 text-xl text-link" />
+              <span className="min-w-0">
+                <span className="block font-semibold text-foreground">{item.title}</span>
+                <span className="block text-sm text-muted-foreground">{item.text}</span>
+              </span>
+            </Link>
+          ))}
         </div>
-    );
+      </section>
+
+      <section aria-labelledby="dashboard-recent" className="flex flex-col gap-3">
+        <SectionHeader
+          id="dashboard-recent"
+          title="Recent matches"
+          className="items-center"
+          action={
+            <Link to="/admin/events" className="inline-flex min-h-12 items-center font-semibold text-link hover:underline">
+              View all
+            </Link>
+          }
+        />
+        {matches.length === 0 ? (
+          <EmptyState icon="calendar" title="No matches yet" description="Matches you create show up here." />
+        ) : (
+          <ul className="divide-y divide-border rounded-xl border border-border bg-card">
+            {matches.slice(0, 5).map((match) => (
+              <li key={match._id} className="flex flex-col gap-2 p-4 sm:flex-row sm:items-center sm:justify-between">
+                <div className="min-w-0">
+                  <p className="font-semibold text-foreground">
+                    {match.teams?.[0]?.name || "Team A"} vs {match.teams?.[1]?.name || "Team B"}
+                  </p>
+                  <p className="text-sm text-muted-foreground">
+                    {match.startAt ? new Date(match.startAt).toLocaleDateString() : "Date to be set"}
+                  </p>
+                </div>
+                <div className="flex items-center gap-3">
+                  <p className="font-display font-bold tabular-nums text-foreground">
+                    {scoreLine(match.innings)}
+                  </p>
+                  <StatusBadge status={match.status} />
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+    </div>
+  );
 }

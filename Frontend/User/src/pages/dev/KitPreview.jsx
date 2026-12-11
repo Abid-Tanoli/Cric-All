@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import { Badge, Button, Card, CardContent, CardHeader, CardTitle, Input } from "@shared/ui/shadcn";
+import { Badge, Button, Card, CardContent, CardHeader, CardTitle, Input, Label, NativeSelect, Textarea, UrduHint } from "@shared/ui/shadcn";
 import {
   Callout,
   DetailLayout,
@@ -9,6 +9,8 @@ import {
   EntityCard,
   EntityHeader,
   ErrorState,
+  FormPage,
+  FormSection,
   MatchRow,
   PageHeader,
   ResponsiveFilters,
@@ -175,6 +177,44 @@ export default function KitPreview() {
         <div className="grid gap-3 md:grid-cols-2">
           <EmptyState icon="calendar" title="No matches yet" description="Matches appear here once a club adds them." action={<Button asChild variant="outline"><Link to="/tournaments">Browse tournaments</Link></Button>} />
           <ErrorState onRetry={() => {}} />
+        </div>
+      </Section>
+
+      <Section title="Form page (template E)">
+        <div className="rounded-xl border border-dashed border-border p-4">
+          <FormPage
+            titleAs="h3"
+            title="Create a team"
+            description="One column, at most 640px wide. The Submit bar sticks to the bottom."
+            onSubmit={(event) => event.preventDefault()}
+            actions={
+              <>
+                <Button type="button" variant="outline">Cancel</Button>
+                <Button type="submit">Create team</Button>
+              </>
+            }
+          >
+            <FormSection id="kit-team" title="Details" description="The name players and scorers will see.">
+              <div className="flex flex-col gap-2">
+                <Label htmlFor="kit-team-name">Team name</Label>
+                <Input id="kit-team-name" placeholder="Karachi Falcons" />
+                <UrduHint>Team ka naam likhein</UrduHint>
+              </div>
+              <div className="flex flex-col gap-2">
+                <Label htmlFor="kit-team-role">Team</Label>
+                <NativeSelect id="kit-team-role" defaultValue="first">
+                  <option value="first">First XI</option>
+                  <option value="u19">Under 19</option>
+                </NativeSelect>
+              </div>
+            </FormSection>
+            <FormSection id="kit-team-about" title="About">
+              <div className="flex flex-col gap-2">
+                <Label htmlFor="kit-team-about-text">Short description</Label>
+                <Textarea id="kit-team-about-text" rows={3} />
+              </div>
+            </FormSection>
+          </FormPage>
         </div>
       </Section>
 

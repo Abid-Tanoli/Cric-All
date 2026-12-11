@@ -170,7 +170,7 @@ export default function OrgEvents({ orgId, events = [], loading, error, onChange
           <div>
             <p className={eyebrow}>Competitions</p>
             <h2 className={sectionTitle}>Events</h2>
-            <p className="mt-1 text-sm font-semibold text-cric-muted">
+            <p className="mt-1 text-sm font-semibold text-muted-foreground">
               A league, a cup, a one-off friendly. Fixtures created under Matches can be filed inside
               an event, and the event keeps the count of them.
             </p>
@@ -200,12 +200,12 @@ export default function OrgEvents({ orgId, events = [], loading, error, onChange
 
       {loading ? (
         <Card className="gap-0 sm:p-6">
-          <p className="text-sm font-semibold text-cric-muted">Loading events…</p>
+          <p className="text-sm font-semibold text-muted-foreground">Loading events…</p>
         </Card>
       ) : events.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-cric-border bg-cric-card p-10 text-center">
-          <p className="text-sm font-black">No events yet</p>
-          <p className="mt-2 text-sm font-semibold text-cric-muted">
+        <div className="rounded-xl border border-dashed border-border bg-card p-10 text-center">
+          <p className="text-sm font-bold">No events yet</p>
+          <p className="mt-2 text-sm font-semibold text-muted-foreground">
             Create one above if you run more than a handful of matches. A single match does not need
             an event.
           </p>
@@ -216,13 +216,13 @@ export default function OrgEvents({ orgId, events = [], loading, error, onChange
             <div key={event._id} className={cardSubtle}>
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-black capitalize">{event.name}</p>
-                  <p className="mt-1 text-sm font-semibold text-cric-muted">
+                  <p className="truncate text-sm font-bold capitalize">{event.name}</p>
+                  <p className="mt-1 text-sm font-semibold text-muted-foreground">
                     {event.eventType}
                     {event.format ? ` · ${event.format}` : ""}
                     {event.venue ? ` · ${event.venue}` : ""}
                   </p>
-                  <p className="mt-1 text-sm font-black capitalize text-cric-muted">
+                  <p className="mt-1 text-sm font-bold capitalize text-muted-foreground">
                     {event.status}
                     {event.startDate ? ` · ${formatDate(event.startDate)}` : ""}
                     {event.totalTeams ? ` · ${event.totalTeams} teams` : ""}

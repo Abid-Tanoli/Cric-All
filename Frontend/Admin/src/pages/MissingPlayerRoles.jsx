@@ -135,14 +135,14 @@ export default function MissingPlayerRoles() {
     .join(", ");
 
   return (
-    <div className="min-h-screen bg-cric-bg p-6 lg:p-10">
+    <div className="min-w-0">
       <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-black capitalize text-cric-text">
+          <h1 className="text-3xl font-bold capitalize text-foreground">
             Players missing role
           </h1>
-          <p className="mt-2 text-sm text-cric-muted">
-            <span className="rounded-full bg-cric-accent/15 px-3 py-1 font-black text-cric-accent">
+          <p className="mt-2 text-sm text-muted-foreground">
+            <span className="rounded-full bg-link/15 px-3 py-1 font-bold text-link">
               {total} remaining
             </span>
           </p>
@@ -151,7 +151,7 @@ export default function MissingPlayerRoles() {
           <button
             type="button"
             onClick={applyAllSuggestions}
-            className="rounded-xl border border-cric-border px-4 py-3 text-sm font-black capitalize text-cric-text hover:bg-cric-card"
+            className="rounded-xl border border-border px-4 py-3 text-sm font-bold capitalize text-foreground hover:bg-card"
           >
             Apply all suggestions
           </button>
@@ -159,7 +159,7 @@ export default function MissingPlayerRoles() {
             type="button"
             onClick={startBulkSave}
             disabled={busy}
-            className="rounded-xl bg-cric-accent px-4 py-3 text-sm font-black capitalize text-cric-on-accent disabled:opacity-50"
+            className="rounded-lg px-4 py-3 text-sm font-semibold disabled:opacity-50 transition-colors inline-flex items-center justify-center gap-2 min-h-12 bg-primary text-primary-foreground hover:bg-primary/90"
           >
             Set role for selected
           </button>
@@ -178,7 +178,7 @@ export default function MissingPlayerRoles() {
           placeholder="Search players…"
           value={search}
           onChange={(event) => setSearch(event.target.value)}
-          className="min-w-64 flex-1 rounded-xl border border-cric-border bg-cric-card px-4 py-3 text-sm text-cric-text"
+          className="min-w-64 flex-1 rounded-xl border border-border bg-card px-4 py-3 text-sm text-foreground"
         />
         <select
           aria-label="Team filter"
@@ -187,7 +187,7 @@ export default function MissingPlayerRoles() {
             setTeam(event.target.value);
             setPage(1);
           }}
-          className="rounded-xl border border-cric-border bg-cric-card px-4 py-3 text-sm text-cric-text"
+          className="rounded-xl border border-border bg-card px-4 py-3 text-sm text-foreground"
         >
           <option value="">All teams</option>
           {teams.map((item) => (
@@ -198,10 +198,10 @@ export default function MissingPlayerRoles() {
         </select>
       </div>
 
-      <div className="overflow-x-auto rounded-2xl border border-cric-border bg-cric-card">
+      <div className="overflow-x-auto rounded-xl border border-border bg-card">
         <table className="min-w-full text-sm">
           <thead>
-            <tr className="text-sm font-black capitalize text-cric-muted">
+            <tr className="text-sm font-bold capitalize text-muted-foreground">
               <th className="p-3"><span className="sr-only">Select</span></th>
               <th className="p-3 text-left">Player</th>
               <th className="p-3 text-left">Team / Organization</th>
@@ -213,7 +213,7 @@ export default function MissingPlayerRoles() {
           </thead>
           <tbody>
             {players.map((player) => (
-              <tr key={player._id} className="border-t border-cric-border/60">
+              <tr key={player._id} className="border-t border-border/60">
                 <td className="p-3">
                   <input
                     type="checkbox"
@@ -222,18 +222,18 @@ export default function MissingPlayerRoles() {
                     onChange={() => toggle(player._id)}
                   />
                 </td>
-                <td className="p-3 font-bold text-cric-text">
+                <td className="p-3 font-bold text-foreground">
                   {player.name}
-                  <div className="text-sm font-medium text-cric-muted">Current: {player.role || "blank"}</div>
+                  <div className="text-sm font-medium text-muted-foreground">Current: {player.role || "blank"}</div>
                 </td>
-                <td className="p-3 text-cric-muted">
+                <td className="p-3 text-muted-foreground">
                   {player.teams?.length ? player.teams.map((item) => item.name).join(", ") : "No team"}
                   {player.organization ? <div className="text-sm">{player.organization}</div> : null}
                 </td>
-                <td className="p-3 text-cric-muted">
+                <td className="p-3 text-muted-foreground">
                   {player.battingStyle || "—"} / {player.bowlingStyle || "—"}
                 </td>
-                <td className="p-3 text-cric-muted">
+                <td className="p-3 text-muted-foreground">
                   {player.stats?.matches || 0} / {player.stats?.runs || 0} / {player.stats?.wickets || 0}
                 </td>
                 <td className="p-3">
@@ -241,7 +241,7 @@ export default function MissingPlayerRoles() {
                     aria-label={`Role for ${player.name}`}
                     value={roles[player._id] || ""}
                     onChange={(event) => setRole(player._id, event.target.value)}
-                    className="rounded-lg border border-cric-border bg-cric-bg px-2 py-2 text-sm text-cric-text"
+                    className="rounded-lg border border-border bg-background px-2 py-2 text-sm text-foreground"
                   >
                     <option value="">Choose role…</option>
                     {ROLES.map((role) => (
@@ -255,19 +255,19 @@ export default function MissingPlayerRoles() {
                       type="button"
                       aria-label={`Use suggestion for ${player.name}`}
                       onClick={() => useSuggestion(player)}
-                      className="rounded-lg border border-cric-border px-2 py-2 text-sm font-black text-cric-accent"
+                      className="rounded-lg border border-border px-2 py-2 text-sm font-bold text-link"
                     >
                       Use {player.suggestedRole}
                     </button>
                   ) : (
-                    <span className="text-sm text-cric-muted">No data</span>
+                    <span className="text-sm text-muted-foreground">No data</span>
                   )}
                 </td>
               </tr>
             ))}
             {!players.length && (
               <tr>
-                <td colSpan={7} className="p-6 text-center text-cric-muted">
+                <td colSpan={7} className="p-6 text-center text-muted-foreground">
                   No players missing a role.
                 </td>
               </tr>
@@ -276,12 +276,12 @@ export default function MissingPlayerRoles() {
         </table>
       </div>
 
-      <div className="mt-4 flex items-center justify-between text-sm font-black capitalize text-cric-muted">
+      <div className="mt-4 flex items-center justify-between text-sm font-bold capitalize text-muted-foreground">
         <button
           type="button"
           onClick={() => setPage((value) => Math.max(1, value - 1))}
           disabled={page <= 1}
-          className="rounded-lg border border-cric-border px-4 py-2 disabled:opacity-40"
+          className="rounded-lg border border-border px-4 py-2 disabled:opacity-40"
         >
           Prev
         </button>
@@ -290,7 +290,7 @@ export default function MissingPlayerRoles() {
           type="button"
           onClick={() => setPage((value) => value + 1)}
           disabled={page >= Math.ceil(total / 25)}
-          className="rounded-lg border border-cric-border px-4 py-2 disabled:opacity-40"
+          className="rounded-lg border border-border px-4 py-2 disabled:opacity-40"
         >
           Next
         </button>

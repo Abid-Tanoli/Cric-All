@@ -31,7 +31,7 @@ const ShareButton = ({ url, title, text, onShare }) => {
       className={`text-sm font-bold px-2 py-1 rounded-lg border transition ${
         copied
           ? "bg-success text-success-foreground border-success"
-          : "text-cric-muted hover:text-cric-accent border-cric-border hover:border-cric-accent/50"
+          : "text-muted-foreground hover:text-link border-border hover:border-link/50"
       }`}
       title="Share"
     >

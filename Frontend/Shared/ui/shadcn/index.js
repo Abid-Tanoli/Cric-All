@@ -3,7 +3,7 @@
  * shared by the User (React 19) and Admin (React 18) apps.
  *
  * One token set: the `--ui-*` variables in Frontend/Shared/styles/theme.css,
- * exposed as `bg-ui-surface`, `text-ui-muted`, `ring-ui-focus`, `rounded-ui`
+ * exposed as `bg-card`, `text-muted-foreground`, `ring-ring`, `rounded-ui`
  * and so on. Light by default, `.dark` on <html> switches. Every control is at
  * least 44px tall and has a visible keyboard focus ring.
  *

@@ -15,7 +15,7 @@ export function BackButton({ navigate, fallback = '/', label = 'Back', className
       data-slot="back-button"
       onClick={() => goBack(navigate, fallback)}
       className={cn(
-        `inline-flex min-h-11 min-w-11 items-center gap-1.5 rounded-ui px-2 font-semibold text-ui-text hover:bg-ui-divider/60 ${focusRing}`,
+        `inline-flex min-h-11 min-w-11 items-center gap-1.5 rounded-ui px-2 font-semibold text-foreground hover:bg-border/60 ${focusRing}`,
         className,
       )}
       {...props}

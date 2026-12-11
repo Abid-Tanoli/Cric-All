@@ -5,6 +5,8 @@ import PhotoInput from '../../../../../Shared/components/PhotoInput.jsx';
 import LocationSelect from '../../../../../Shared/components/LocationSelect.jsx';
 import { TEAM_ROLES } from '../../../../../Shared/orgTypes.js';
 import { Icon } from "@shared/ui/icons";
+import { Button } from "@shared/ui/shadcn";
+import { DetailTabs, FormActions } from "@shared/ui/patterns";
 
 const CATEGORIES = ["School", "College", "University", "Organization", "Business", "Industry", "Club", "Corporate", "Academy", "International", "Other"];
 const AGE_GROUPS = ["U-10", "U-13", "U-15", "U-17", "U-19", "Open"];
@@ -250,49 +252,41 @@ export default function TeamForm({ editMode, currentTeam, onSave, onCancel }) {
   );
 
   const tabs = [
-    { key: 'basic', label: 'Basic Info' },
-    { key: 'location', label: 'Location & Contact' },
-    { key: 'media', label: 'Media & Social' },
+    { key: 'basic', label: 'Details' },
+    { key: 'location', label: 'Location' },
+    { key: 'media', label: 'Media and social' },
     { key: 'players', label: 'Players' },
-    { key: 'stats', label: 'Stats & Ranking' },
+    { key: 'stats', label: 'Stats' },
   ];
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
-      {/* Tabs */}
-      <div className="flex border-b border-border gap-1">
-        {tabs.map(tab => (
-          <button
-            key={tab.key}
-            type="button"
-            onClick={() => setActiveTab(tab.key)}
-            className={`px-6 py-3 font-bold text-sm capitalize transition-all rounded-t-xl ${
-              activeTab === tab.key
-                ? 'bg-cric-accent text-cric-on-accent'
-                : 'text-cric-muted hover:text-cric-text hover:bg-cric-bg'
-            }`}
-          >
-            {tab.label}
-          </button>
-        ))}
-      </div>
+      {/* Underline tabs (D3 DetailTabs): the panels below are its content. */}
+      <DetailTabs
+        label="Team form sections"
+        phoneCount={2}
+        sticky={false}
+        value={activeTab}
+        onValueChange={setActiveTab}
+        tabs={tabs.map((tab) => ({ value: tab.key, label: tab.label }))}
+      >
 
       {/* Tab 1: Basic Info */}
       {activeTab === 'basic' && (
         <div className="space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               <div>
-                <label className="text-sm font-black text-cric-muted block mb-1">Category *</label>
-                <select aria-label="Category" {...register('category', { required: true })} className="w-full bg-cric-card border border-cric-border rounded-xl px-4 py-3 text-cric-text">
+                <label className="mb-1 block text-sm font-semibold text-foreground">Category *</label>
+                <select aria-label="Category" {...register('category', { required: true })} className="w-full min-h-12 rounded-lg border border-input bg-card px-3 py-2 text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
                   {CATEGORIES.map(c => <option key={c} value={c}>{c}</option>)}
                 </select>
               </div>
               <div>
-                <label className="text-sm font-black text-cric-muted block mb-1">Team role</label>
+                <label className="mb-1 block text-sm font-semibold text-foreground">Team role</label>
                 <select aria-label="Team role"
                   {...register('teamRole')}
                   defaultValue={editMode && currentTeam?.teamRole ? currentTeam.teamRole : '1st XI'}
-                  className="w-full bg-cric-card border border-cric-border rounded-xl px-4 py-3 text-cric-text"
+                  className="w-full min-h-12 rounded-lg border border-input bg-card px-3 py-2 text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   {TEAM_ROLES.map(role => <option key={role} value={role}>{role}</option>)}
                 </select>
@@ -300,24 +294,24 @@ export default function TeamForm({ editMode, currentTeam, onSave, onCancel }) {
           </div>
 
           {selectedCategory && (
-            <div className="bg-cric-bg rounded-2xl p-6 border border-cric-border">
-              <h4 className="text-sm font-black text-cric-text capitalize mb-4 flex items-center gap-2">
+            <div className="rounded-xl border border-border bg-background p-4 sm:p-6">
+              <h4 className="mb-4 flex items-center gap-2 font-semibold text-foreground">
                 <Icon name="building" /> Organization / Institution Hierarchy — {selectedCategory}
               </h4>
-              <p className="text-sm text-cric-muted mb-4">
+              <p className="text-sm text-muted-foreground mb-4">
                 Select the organization chain from top to bottom. Each level filters the next.
                 You can stop at any level — the deepest selected org becomes the parent.
               </p>
               <div className="space-y-4">
                 {orgChain.map((level, i) => (
                   <div key={i}>
-                    <label className="text-sm font-black capitalize text-cric-muted block mb-1">
+                    <label className="mb-1 block text-sm font-semibold text-foreground">
                       {i === 0 ? 'Main Organization' : `Sub Level ${i}`}
                     </label>
                     <select aria-label={i === 0 ? 'Main Organization' : `Sub Level ${i}`}
                       value={level.selected?._id || ''}
                       onChange={(e) => handleOrgSelect(i, e.target.value)}
-                      className="w-full bg-cric-card border border-cric-border rounded-xl px-4 py-3 text-cric-text"
+                      className="w-full min-h-12 rounded-lg border border-input bg-card px-3 py-2 text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     >
                       <option value="">-- Select --</option>
                       {level.orgs.map(org => (
@@ -327,24 +321,24 @@ export default function TeamForm({ editMode, currentTeam, onSave, onCancel }) {
                   </div>
                 ))}
                 {orgChain.length > 0 && (
-                  <p className="text-sm text-cric-muted italic">
+                  <p className="text-sm text-muted-foreground">
                     Chain: {orgChain.filter(l => l.selected).map(l => l.selected?.name).join(' → ')}
                   </p>
                 )}
                 {orgChain.length === 0 && (
-                  <p className="text-sm text-cric-muted italic">No organizations found. You can type one below or leave empty.</p>
+                  <p className="text-sm text-muted-foreground">No organizations found. You can type one below or leave empty.</p>
                 )}
               </div>
               <input type="hidden" {...register('organizationRef')} />
               <input type="hidden" {...register('categoryRef')} />
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
                 <div>
-                  <label className="text-sm font-black text-cric-muted block mb-1">OR Type Organization Name (free text)</label>
-                  <input {...register('organization')} placeholder="e.g., BanoQabil, Al-Khidmat" className="w-full bg-cric-card border border-cric-border rounded-xl px-4 py-3 text-cric-text" />
+                  <label className="mb-1 block text-sm font-semibold text-foreground">OR Type Organization Name (free text)</label>
+                  <input {...register('organization')} placeholder="e.g., BanoQabil, Al-Khidmat" className="w-full min-h-12 rounded-lg border border-input bg-card px-3 py-2 text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" />
                 </div>
                 <div>
-                  <label className="text-sm font-black text-cric-muted block mb-1">Branch / Campus Name</label>
-                  <input {...register('branchName')} placeholder="e.g., North Campus, Gulberg" className="w-full bg-cric-card border border-cric-border rounded-xl px-4 py-3 text-cric-text" />
+                  <label className="mb-1 block text-sm font-semibold text-foreground">Branch / Campus Name</label>
+                  <input {...register('branchName')} placeholder="e.g., North Campus, Gulberg" className="w-full min-h-12 rounded-lg border border-input bg-card px-3 py-2 text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" />
                 </div>
               </div>
             </div>
@@ -352,37 +346,37 @@ export default function TeamForm({ editMode, currentTeam, onSave, onCancel }) {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             <div>
-              <label className="text-sm font-black text-cric-muted block mb-1">Team Name *</label>
-              <input {...register('name', { required: true })} placeholder="Team Name" className="w-full bg-cric-card border border-cric-border rounded-xl px-4 py-3 text-cric-text" />
+              <label className="mb-1 block text-sm font-semibold text-foreground">Team Name *</label>
+              <input {...register('name', { required: true })} placeholder="Team Name" className="w-full min-h-12 rounded-lg border border-input bg-card px-3 py-2 text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" />
             </div>
             <div>
-              <label className="text-sm font-black text-cric-muted block mb-1">Short Name</label>
-              <input {...register('shortName')} placeholder="Short Name" className="w-full bg-cric-card border border-cric-border rounded-xl px-4 py-3 text-cric-text" />
+              <label className="mb-1 block text-sm font-semibold text-foreground">Short Name</label>
+              <input {...register('shortName')} placeholder="Short Name" className="w-full min-h-12 rounded-lg border border-input bg-card px-3 py-2 text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" />
             </div>
             <div>
-              <label className="text-sm font-black text-cric-muted block mb-1">Established Year</label>
-              <input aria-label="Established Year" {...register('establishedYear')} type="number" placeholder="2024" className="w-full bg-cric-card border border-cric-border rounded-xl px-4 py-3 text-cric-text" />
+              <label className="mb-1 block text-sm font-semibold text-foreground">Established Year</label>
+              <input aria-label="Established Year" {...register('establishedYear')} type="number" placeholder="2024" className="w-full min-h-12 rounded-lg border border-input bg-card px-3 py-2 text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" />
             </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             <div>
-              <label className="text-sm font-black text-cric-muted block mb-1">Home Ground</label>
-              <input {...register('homeGround')} placeholder="Home Ground" className="w-full bg-cric-card border border-cric-border rounded-xl px-4 py-3 text-cric-text" />
+              <label className="mb-1 block text-sm font-semibold text-foreground">Home Ground</label>
+              <input {...register('homeGround')} placeholder="Home Ground" className="w-full min-h-12 rounded-lg border border-input bg-card px-3 py-2 text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" />
             </div>
             <div>
-              <label className="text-sm font-black text-cric-muted block mb-1">Primary Color</label>
-              <input aria-label="Primary Color" {...register('teamColorPrimary')} type="color" className="w-full bg-cric-card border border-cric-border rounded-xl px-4 py-2 h-12" />
+              <label className="mb-1 block text-sm font-semibold text-foreground">Primary Color</label>
+              <input aria-label="Primary Color" {...register('teamColorPrimary')} type="color" className="w-full min-h-12 rounded-lg border border-input bg-card px-3 py-2 text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" />
             </div>
             <div>
-              <label className="text-sm font-black text-cric-muted block mb-1">Secondary Color</label>
-              <input aria-label="Secondary Color" {...register('teamColorSecondary')} type="color" className="w-full bg-cric-card border border-cric-border rounded-xl px-4 py-2 h-12" />
+              <label className="mb-1 block text-sm font-semibold text-foreground">Secondary Color</label>
+              <input aria-label="Secondary Color" {...register('teamColorSecondary')} type="color" className="w-full min-h-12 rounded-lg border border-input bg-card px-3 py-2 text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" />
             </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="text-sm font-black text-cric-muted block mb-1">Logo</label>
+              <label className="mb-1 block text-sm font-semibold text-foreground">Logo</label>
               <PhotoInput
                 value={watch('logo') || ''}
                 onChange={(url) => setValue('logo', url)}
@@ -390,21 +384,21 @@ export default function TeamForm({ editMode, currentTeam, onSave, onCancel }) {
               />
             </div>
             <div>
-              <label className="text-sm font-black text-cric-muted block mb-1">Owner Name</label>
-              <input {...register('ownername')} placeholder="Owner" className="w-full bg-cric-card border border-cric-border rounded-xl px-4 py-3 text-cric-text" />
+              <label className="mb-1 block text-sm font-semibold text-foreground">Owner Name</label>
+              <input {...register('ownername')} placeholder="Owner" className="w-full min-h-12 rounded-lg border border-input bg-card px-3 py-2 text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" />
             </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="text-sm font-black text-cric-muted block mb-1">Age Group</label>
-              <select aria-label="Age Group" {...register('ageGroup')} className="w-full bg-cric-card border border-cric-border rounded-xl px-4 py-3 text-cric-text">
+              <label className="mb-1 block text-sm font-semibold text-foreground">Age Group</label>
+              <select aria-label="Age Group" {...register('ageGroup')} className="w-full min-h-12 rounded-lg border border-input bg-card px-3 py-2 text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
                 {AGE_GROUPS.map(a => <option key={a} value={a}>{a}</option>)}
               </select>
             </div>
             <div>
-              <label className="text-sm font-black text-cric-muted block mb-1">Sub Category</label>
-              <input {...register('subCategory')} placeholder="e.g., Pre-Medical" className="w-full bg-cric-card border border-cric-border rounded-xl px-4 py-3 text-cric-text" />
+              <label className="mb-1 block text-sm font-semibold text-foreground">Sub Category</label>
+              <input {...register('subCategory')} placeholder="e.g., Pre-Medical" className="w-full min-h-12 rounded-lg border border-input bg-card px-3 py-2 text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" />
             </div>
           </div>
         </div>
@@ -413,8 +407,8 @@ export default function TeamForm({ editMode, currentTeam, onSave, onCancel }) {
       {/* Tab 2: Location & Contact */}
       {activeTab === 'location' && (
         <div className="space-y-6">
-          <div className="bg-cric-bg rounded-2xl p-6 border border-cric-border">
-            <h4 className="font-black text-sm text-cric-text mb-4">Location tree</h4>
+          <div className="rounded-xl border border-border bg-background p-4 sm:p-6">
+            <h4 className="mb-4 font-semibold text-foreground">Location tree</h4>
             <LocationSelect
               compact
               value={locationRefs}
@@ -432,25 +426,25 @@ export default function TeamForm({ editMode, currentTeam, onSave, onCancel }) {
             />
           </div>
 
-          <div className="bg-cric-bg rounded-2xl p-6 border border-cric-border">
-            <h4 className="font-black text-sm capitalize text-cric-text mb-4"><Icon name="pin" /> Google Maps Location</h4>
+          <div className="rounded-xl border border-border bg-background p-4 sm:p-6">
+            <h4 className="mb-4 flex items-center gap-2 font-semibold text-foreground"><Icon name="pin" /> Google Maps Location</h4>
             <div className="flex gap-4 mb-4">
               <input
                 {...register('fullAddress')}
                 placeholder="Search address or school/college name..."
-                className="flex-1 bg-cric-card border border-cric-border rounded-xl px-4 py-3 text-cric-text"
+                className="w-full min-h-12 rounded-lg border border-input bg-card px-3 py-2 text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring min-w-0 flex-1"
               />
               <button
                 type="button"
                 onClick={handleLocationSearch}
-                className="bg-cric-accent hover:bg-primary/90 text-cric-on-accent font-black text-sm capitalize rounded-xl px-6 py-3 transition-all"
+                className="font-semibold text-sm rounded-lg px-6 py-3 transition-colors inline-flex items-center justify-center gap-2 min-h-11 border border-border bg-card text-foreground hover:bg-accent"
               >
                 Search
               </button>
             </div>
             {(locationData || watch('latitude')) && (
               <div className="mt-4">
-                <div className="h-48 bg-cric-bg rounded-xl overflow-hidden mb-2">
+                <div className="h-48 bg-background rounded-xl overflow-hidden mb-2">
                   <iframe
                     width="100%"
                     height="100%"
@@ -459,7 +453,7 @@ export default function TeamForm({ editMode, currentTeam, onSave, onCancel }) {
                     src={`https://www.google.com/maps?q=${watch('latitude') || locationData?.latitude},${watch('longitude') || locationData?.longitude}&z=15&output=embed`}
                   />
                 </div>
-              <p className="text-sm text-cric-muted">
+              <p className="text-sm text-muted-foreground">
                 Lat: {watch('latitude') || locationData?.latitude}, Lng: {watch('longitude') || locationData?.longitude}
                 </p>
               </div>
@@ -472,29 +466,29 @@ export default function TeamForm({ editMode, currentTeam, onSave, onCancel }) {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="text-sm font-black text-cric-muted block mb-1">City</label>
-              <input {...register('city')} placeholder="City" className="w-full bg-cric-card border border-cric-border rounded-xl px-4 py-3 text-cric-text" />
+              <label className="mb-1 block text-sm font-semibold text-foreground">City</label>
+              <input {...register('city')} placeholder="City" className="w-full min-h-12 rounded-lg border border-input bg-card px-3 py-2 text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" />
             </div>
             <div>
-              <label className="text-sm font-black text-cric-muted block mb-1">Area / Locality</label>
-              <input {...register('area')} placeholder="Area" className="w-full bg-cric-card border border-cric-border rounded-xl px-4 py-3 text-cric-text" />
+              <label className="mb-1 block text-sm font-semibold text-foreground">Area / Locality</label>
+              <input {...register('area')} placeholder="Area" className="w-full min-h-12 rounded-lg border border-input bg-card px-3 py-2 text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" />
             </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="text-sm font-black text-cric-muted block mb-1">Phone</label>
-              <input {...register('phone')} placeholder="Phone" className="w-full bg-cric-card border border-cric-border rounded-xl px-4 py-3 text-cric-text" />
+              <label className="mb-1 block text-sm font-semibold text-foreground">Phone</label>
+              <input {...register('phone')} placeholder="Phone" className="w-full min-h-12 rounded-lg border border-input bg-card px-3 py-2 text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" />
             </div>
             <div>
-              <label className="text-sm font-black text-cric-muted block mb-1">Email</label>
-              <input {...register('email')} type="email" placeholder="Email" className="w-full bg-cric-card border border-cric-border rounded-xl px-4 py-3 text-cric-text" />
+              <label className="mb-1 block text-sm font-semibold text-foreground">Email</label>
+              <input {...register('email')} type="email" placeholder="Email" className="w-full min-h-12 rounded-lg border border-input bg-card px-3 py-2 text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" />
             </div>
           </div>
 
           <div>
-            <label className="text-sm font-black text-cric-muted block mb-1">Website</label>
-            <input {...register('website')} placeholder="Website URL" className="w-full bg-cric-card border border-cric-border rounded-xl px-4 py-3 text-cric-text" />
+            <label className="mb-1 block text-sm font-semibold text-foreground">Website</label>
+            <input {...register('website')} placeholder="Website URL" className="w-full min-h-12 rounded-lg border border-input bg-card px-3 py-2 text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" />
           </div>
         </div>
       )}
@@ -502,11 +496,11 @@ export default function TeamForm({ editMode, currentTeam, onSave, onCancel }) {
       {/* Tab 3: Media & Social */}
       {activeTab === 'media' && (
         <div className="space-y-6">
-          <div className="bg-cric-bg rounded-2xl p-6 border border-cric-border">
-            <h4 className="font-black text-sm capitalize text-cric-text mb-4"><Icon name="image" /> Photo Gallery</h4>
+          <div className="rounded-xl border border-border bg-background p-4 sm:p-6">
+            <h4 className="mb-4 flex items-center gap-2 font-semibold text-foreground"><Icon name="image" /> Photo Gallery</h4>
             <div className="space-y-3">
               {mediaItems.map((item, idx) => (
-                <div key={idx} className="flex flex-col md:flex-row md:items-center gap-3 bg-cric-card rounded-xl p-4 border border-cric-border">
+                <div key={idx} className="flex flex-col md:flex-row md:items-center gap-3 bg-card rounded-xl p-4 border border-border">
                   <div className="flex-1">
                     <PhotoInput
                       value={item.url || ''}
@@ -527,13 +521,13 @@ export default function TeamForm({ editMode, currentTeam, onSave, onCancel }) {
                         setMediaItems(next);
                       }}
                       placeholder="Caption"
-                      className="w-full bg-cric-card border border-cric-border rounded-xl px-4 py-3 text-cric-text"
+                      className="w-full min-h-12 rounded-lg border border-input bg-card px-3 py-2 text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     />
                   </div>
                   <button
                     type="button"
                     onClick={() => setMediaItems(mediaItems.filter((_, i) => i !== idx))}
-                    className="text-destructive hover:text-destructive font-black text-sm capitalize"
+                    className="min-h-11 px-2 text-sm font-semibold text-destructive hover:underline"
                   >
                     Remove
                   </button>
@@ -543,17 +537,17 @@ export default function TeamForm({ editMode, currentTeam, onSave, onCancel }) {
             <button
               type="button"
               onClick={() => setMediaItems([...mediaItems, { url: '', caption: '' }])}
-              className="mt-3 bg-cric-card hover:bg-cric-bg border border-cric-border text-cric-text font-black text-sm capitalize rounded-xl px-4 py-2 transition-all"
+              className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-lg border border-input bg-card px-4 py-2 text-sm font-semibold text-foreground hover:bg-border/60"
             >
-              + Add Photo
+              <Icon name="plus" /> Add photo
             </button>
           </div>
 
-          <div className="bg-cric-bg rounded-2xl p-6 border border-cric-border">
-            <h4 className="font-black text-sm capitalize text-cric-text mb-4"><Icon name="video" /> Videos</h4>
+          <div className="rounded-xl border border-border bg-background p-4 sm:p-6">
+            <h4 className="mb-4 flex items-center gap-2 font-semibold text-foreground"><Icon name="video" /> Videos</h4>
             <div className="space-y-3">
               {videoItems.map((item, idx) => (
-                <div key={idx} className="flex flex-col md:flex-row md:items-center gap-3 bg-cric-card rounded-xl p-4 border border-cric-border">
+                <div key={idx} className="flex flex-col md:flex-row md:items-center gap-3 bg-card rounded-xl p-4 border border-border">
                   <div className="flex-1">
                     <input
                       value={item.url || ''}
@@ -563,7 +557,7 @@ export default function TeamForm({ editMode, currentTeam, onSave, onCancel }) {
                         setVideoItems(next);
                       }}
                       placeholder="Video URL (YouTube / direct)"
-                      className="w-full bg-cric-card border border-cric-border rounded-xl px-4 py-3 text-cric-text"
+                      className="w-full min-h-12 rounded-lg border border-input bg-card px-3 py-2 text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     />
                   </div>
                   <div className="flex-1">
@@ -575,13 +569,13 @@ export default function TeamForm({ editMode, currentTeam, onSave, onCancel }) {
                         setVideoItems(next);
                       }}
                       placeholder="Title"
-                      className="w-full bg-cric-card border border-cric-border rounded-xl px-4 py-3 text-cric-text"
+                      className="w-full min-h-12 rounded-lg border border-input bg-card px-3 py-2 text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     />
                   </div>
                   <button
                     type="button"
                     onClick={() => setVideoItems(videoItems.filter((_, i) => i !== idx))}
-                    className="text-destructive hover:text-destructive font-black text-sm capitalize"
+                    className="min-h-11 px-2 text-sm font-semibold text-destructive hover:underline"
                   >
                     Remove
                   </button>
@@ -591,14 +585,14 @@ export default function TeamForm({ editMode, currentTeam, onSave, onCancel }) {
             <button
               type="button"
               onClick={() => setVideoItems([...videoItems, { url: '', title: '' }])}
-              className="mt-3 bg-cric-card hover:bg-cric-bg border border-cric-border text-cric-text font-black text-sm capitalize rounded-xl px-4 py-2 transition-all"
+              className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-lg border border-input bg-card px-4 py-2 text-sm font-semibold text-foreground hover:bg-border/60"
             >
               + Add Video
             </button>
           </div>
 
-          <div className="bg-cric-bg rounded-2xl p-6 border border-cric-border">
-            <h4 className="font-black text-sm capitalize text-cric-text mb-4"><Icon name="link" /> Social Links</h4>
+          <div className="rounded-xl border border-border bg-background p-4 sm:p-6">
+            <h4 className="mb-4 flex items-center gap-2 font-semibold text-foreground"><Icon name="link" /> Social Links</h4>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {[
                 ['facebook', 'Facebook Profile URL'],
@@ -608,21 +602,21 @@ export default function TeamForm({ editMode, currentTeam, onSave, onCancel }) {
                 ['whatsapp', 'WhatsApp Number / Link'],
               ].map(([key, ph]) => (
                 <div key={key}>
-                  <label className="text-sm font-black capitalize text-cric-muted block mb-1">{key}</label>
+                  <label className="mb-1 block text-sm font-semibold text-foreground">{key}</label>
                   <input
                     value={social[key] || ''}
                     onChange={(e) => setSocial({ ...social, [key]: e.target.value })}
                     placeholder={ph}
-                    className="w-full bg-cric-card border border-cric-border rounded-xl px-4 py-3 text-cric-text"
+                    className="w-full min-h-12 rounded-lg border border-input bg-card px-3 py-2 text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   />
                 </div>
               ))}
             </div>
           </div>
 
-          <div className="bg-cric-bg rounded-2xl p-6 border border-cric-border">
-            <h4 className="font-black text-sm capitalize text-cric-text mb-2"><Icon name="lock" /> Profile Privacy</h4>
-            <p className="text-sm text-cric-muted mb-4">
+          <div className="rounded-xl border border-border bg-background p-4 sm:p-6">
+            <h4 className="mb-2 flex items-center gap-2 font-semibold text-foreground"><Icon name="lock" /> Profile Privacy</h4>
+            <p className="text-sm text-muted-foreground mb-4">
               Choose which sections are visible to the public. Hidden sections only appear for admins.
             </p>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -633,11 +627,11 @@ export default function TeamForm({ editMode, currentTeam, onSave, onCancel }) {
                 ['media', 'Gallery & Videos'],
               ].map(([key, label]) => (
                 <div key={key}>
-                  <label className="text-sm font-black capitalize text-cric-muted block mb-1">{label}</label>
+                  <label className="mb-1 block text-sm font-semibold text-foreground">{label}</label>
                   <select aria-label={label}
                     value={privacy[key]}
                     onChange={(e) => setPrivacy({ ...privacy, [key]: e.target.value })}
-                    className="w-full bg-cric-card border border-cric-border rounded-xl px-4 py-3 text-cric-text"
+                    className="w-full min-h-12 rounded-lg border border-input bg-card px-3 py-2 text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     <option value="public">Public</option>
                     <option value="hidden">Hidden</option>
@@ -652,15 +646,15 @@ export default function TeamForm({ editMode, currentTeam, onSave, onCancel }) {
       {/* Tab 4: Players */}
       {activeTab === 'players' && (
         <div className="space-y-6">
-          <div className="bg-cric-bg rounded-2xl p-6 border border-cric-border">
-            <h4 className="font-black text-sm capitalize text-cric-text mb-4"><Icon name="users" /> Current Squad ({selectedPlayers.length})</h4>
+          <div className="rounded-xl border border-border bg-background p-4 sm:p-6">
+            <h4 className="mb-4 flex items-center gap-2 font-semibold text-foreground"><Icon name="users" /> Current Squad ({selectedPlayers.length})</h4>
 
             {/* Captain / Vice-Captain (Terminal A). Labels on the roster, not a
                 playing restriction; a specific fixture can still set its own. */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
               <div>
-                <label className="text-sm font-black text-cric-muted block mb-1">Captain</label>
-                <select aria-label="Captain" {...register('captain')} className="w-full bg-cric-card border border-cric-border rounded-xl px-4 py-3 text-cric-text">
+                <label className="mb-1 block text-sm font-semibold text-foreground">Captain</label>
+                <select aria-label="Captain" {...register('captain')} className="w-full min-h-12 rounded-lg border border-input bg-card px-3 py-2 text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
                   <option value="">-- None --</option>
                   {playerOptions.map(p => (
                     <option key={p._id} value={p._id}>{p.name}</option>
@@ -668,8 +662,8 @@ export default function TeamForm({ editMode, currentTeam, onSave, onCancel }) {
                 </select>
               </div>
               <div>
-                <label className="text-sm font-black text-cric-muted block mb-1">Vice-Captain</label>
-                <select aria-label="Vice-Captain" {...register('viceCaptain')} className="w-full bg-cric-card border border-cric-border rounded-xl px-4 py-3 text-cric-text">
+                <label className="mb-1 block text-sm font-semibold text-foreground">Vice-Captain</label>
+                <select aria-label="Vice-Captain" {...register('viceCaptain')} className="w-full min-h-12 rounded-lg border border-input bg-card px-3 py-2 text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
                   <option value="">-- None --</option>
                   {playerOptions.map(p => (
                     <option key={p._id} value={p._id}>{p.name}</option>
@@ -680,20 +674,22 @@ export default function TeamForm({ editMode, currentTeam, onSave, onCancel }) {
 
             <div className="space-y-2 max-h-48 overflow-y-auto">
               {selectedPlayers.length === 0 ? (
-                <p className="text-cric-muted text-sm">No players added yet. Select from Free Agents below.</p>
+                <p className="text-muted-foreground text-sm">No players added yet. Select from Free Agents below.</p>
               ) : (
-                selectedPlayers.map(pid => {
-                  const player = freeAgents.find(p => p._id === pid) || { _id: pid, name: pid, role: '' };
+                // Same lookup as the C/VC selects: the populated squad first,
+                // so a squad player shows a name, not an id.
+                playerOptions.map(player => {
+                  const pid = player._id;
                   return (
-                    <div key={pid} className="flex items-center justify-between bg-cric-card rounded-xl px-4 py-3 border border-cric-border">
-                      <div>
-                        <p className="font-bold text-cric-text">{player.name}</p>
-                        <p className="text-sm text-cric-muted">{player.role || 'Player'}</p>
+                    <div key={pid} className="flex min-w-0 items-center justify-between gap-3 rounded-xl border border-border bg-card px-4 py-3">
+                      <div className="min-w-0">
+                        <p className="truncate font-semibold text-foreground">{player.name}</p>
+                        <p className="text-sm text-muted-foreground">{player.role || 'Player'}</p>
                       </div>
                       <button
                         type="button"
                         onClick={() => togglePlayerSelection(pid)}
-                        className="text-destructive hover:text-destructive font-black text-sm capitalize"
+                        className="min-h-11 px-2 text-sm font-semibold text-destructive hover:underline"
                       >
                         Remove
                       </button>
@@ -704,39 +700,39 @@ export default function TeamForm({ editMode, currentTeam, onSave, onCancel }) {
             </div>
           </div>
 
-          <div className="bg-cric-bg rounded-2xl p-6 border border-cric-border">
-            <h4 className="font-black text-sm capitalize text-cric-text mb-4"><Icon name="unlock" /> Free Agents</h4>
+          <div className="rounded-xl border border-border bg-background p-4 sm:p-6">
+            <h4 className="mb-4 flex items-center gap-2 font-semibold text-foreground"><Icon name="unlock" /> Free Agents</h4>
             <input
               type="text"
               placeholder="Search free agents..."
               value={playerSearch}
               onChange={(e) => setPlayerSearch(e.target.value)}
-              className="w-full bg-cric-card border border-cric-border rounded-xl px-4 py-3 mb-4 text-cric-text"
+              className="mb-4 w-full min-h-12 rounded-lg border border-input bg-card px-3 py-2 text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             />
             <div className="space-y-2 max-h-64 overflow-y-auto">
               {filteredFreeAgents.length === 0 ? (
-                <p className="text-cric-muted text-sm">No free agents available.</p>
+                <p className="text-muted-foreground text-sm">No free agents available.</p>
               ) : (
                 filteredFreeAgents.map(player => (
-                  <div
+                  <button
+                    type="button"
                     key={player._id}
-                    className="flex items-center justify-between bg-cric-card rounded-xl px-4 py-3 border border-cric-border hover:border-cric-accent transition-all cursor-pointer"
+                    aria-pressed={selectedPlayers.includes(player._id)}
+                    className="flex min-h-12 w-full items-center justify-between rounded-xl border border-border bg-card px-4 py-3 text-left transition-colors hover:border-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     onClick={() => togglePlayerSelection(player._id)}
                   >
-                    <div>
-                      <p className="font-bold text-cric-text">{player.name}</p>
-                      <p className="text-sm text-cric-muted">{player.role || 'Player'}</p>
-                    </div>
-                    <div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center ${
+                    <span>
+                      <span className="block font-semibold text-foreground">{player.name}</span>
+                      <span className="block text-sm text-muted-foreground">{player.role || 'Player'}</span>
+                    </span>
+                    <span aria-hidden="true" className={`flex size-6 items-center justify-center rounded-full border-2 ${
                       selectedPlayers.includes(player._id)
-                        ? 'bg-success border-success'
+                        ? 'border-success bg-success text-success-foreground'
                         : 'border-border'
                     }`}>
-                      {selectedPlayers.includes(player._id) && (
-                        <span className="text-white text-sm">✓</span>
-                      )}
-                    </div>
-                  </div>
+                      {selectedPlayers.includes(player._id) ? <Icon name="check" /> : null}
+                    </span>
+                  </button>
                 ))
               )}
             </div>
@@ -748,38 +744,32 @@ export default function TeamForm({ editMode, currentTeam, onSave, onCancel }) {
       {activeTab === 'stats' && (
         <div className="space-y-6">
           {editMode && currentTeam ? (
-            <div className="bg-cric-card rounded-2xl p-8 border border-cric-border text-center">
-              <p className="text-cric-muted mb-4">View complete stats and rankings on the Team Detail page.</p>
-              <p className="text-3xl font-black text-cric-text">{selectedPlayers.length}</p>
-              <p className="text-sm text-cric-muted">Players in Squad</p>
+            <div className="rounded-xl border border-border bg-card p-6 text-center">
+              <p className="text-muted-foreground mb-4">View complete stats and rankings on the Team Detail page.</p>
+              <p className="text-3xl font-bold text-foreground">{selectedPlayers.length}</p>
+              <p className="text-sm text-muted-foreground">Players in Squad</p>
             </div>
           ) : (
-            <div className="bg-cric-bg rounded-2xl p-8 border border-cric-border text-center">
-              <p className="text-cric-muted">Save the team first to see stats and rankings.</p>
+            <div className="rounded-xl border border-border bg-background p-6 text-center">
+              <p className="text-muted-foreground">Save the team first to see stats and rankings.</p>
             </div>
           )}
         </div>
       )}
 
-      {/* Submit */}
-      <div className="flex gap-3 pt-4 border-t border-cric-border">
-        <button
-          type="submit"
-          disabled={loading}
-          className="bg-cric-accent hover:bg-primary/90 text-cric-on-accent font-black text-sm capitalize rounded-xl px-8 py-4 transition-all disabled:opacity-50"
-        >
-          {loading ? 'Saving...' : editMode ? 'Update Team' : 'Create Team'}
-        </button>
-        {editMode && (
-          <button
-            type="button"
-            onClick={onCancel}
-            className="bg-cric-bg hover:bg-cric-border text-cric-text font-black text-sm capitalize rounded-xl px-8 py-4 transition-all"
-          >
+      </DetailTabs>
+
+      {/* The Submit bar (template E): sticks to the bottom, main button last. */}
+      <FormActions>
+        {onCancel ? (
+          <Button type="button" variant="outline" onClick={onCancel}>
             Cancel
-          </button>
-        )}
-      </div>
+          </Button>
+        ) : null}
+        <Button type="submit" disabled={loading}>
+          {loading ? 'Saving...' : editMode ? 'Save changes' : 'Create team'}
+        </Button>
+      </FormActions>
     </form>
   );
 }

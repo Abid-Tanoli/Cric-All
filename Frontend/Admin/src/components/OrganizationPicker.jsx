@@ -172,14 +172,14 @@ export default function OrganizationPicker({
           const isDeepest = i === chain.length - 1;
           return (
             <div key={i} className="space-y-1">
-              <label className="text-sm font-black capitalize text-muted-foreground block mb-1">
+              <label className="text-sm font-bold capitalize text-muted-foreground block mb-1">
                 {i === 0 ? "Organization" : `Sub Level ${i}`}
               </label>
               <div className="flex flex-wrap items-center gap-2">
                 <select aria-label={i === 0 ? "Organization" : `Sub Level ${i}`}
                   value={level.selected?._id || ""}
                   onChange={(e) => handleSelect(i, e.target.value)}
-                  className="flex-1 min-w-[180px] p-3 bg-white border border-border rounded-xl font-bold text-foreground"
+                  className="flex-1 min-w-[180px] p-3 bg-card border border-border rounded-xl font-bold text-foreground"
                 >
                   <option value="">
                     {i === 0 ? "-- Select Organization --" : "-- Stop here --"}
@@ -197,7 +197,7 @@ export default function OrganizationPicker({
                       setAddingAt(addingAt === i ? null : i);
                       setAddError("");
                     }}
-                    className="px-3 py-3 text-sm font-black capitalize text-link bg-link/10 border border-link/30 rounded-xl hover:bg-link/10 transition-colors"
+                    className="px-3 py-3 text-sm font-bold capitalize text-link bg-link/10 border border-link/30 rounded-xl hover:bg-link/10 transition-colors"
                   >
                     {leaf ? "+ Add sub-organization" : "+ Add organization"}
                   </button>
@@ -217,7 +217,7 @@ export default function OrganizationPicker({
                     type="button"
                     onClick={submitAdd}
                     disabled={!newOrgName.trim()}
-                    className="px-4 py-3 text-sm font-black capitalize text-link-foreground bg-link hover:bg-link/90 rounded-xl disabled:opacity-40 transition-colors"
+                    className="px-4 py-3 text-sm font-semibold rounded-lg disabled:opacity-40 transition-colors inline-flex items-center justify-center gap-2 min-h-11 border border-border bg-card text-foreground hover:bg-accent"
                   >
                     Add
                   </button>
@@ -231,7 +231,7 @@ export default function OrganizationPicker({
       {addError && <p className="text-sm text-destructive font-bold">{addError}</p>}
 
       {!loading && chain.length > 0 && (
-        <p className="text-sm text-muted-foreground italic">
+        <p className="text-sm text-muted-foreground">
           Chain:{" "}
           {chain.filter((l) => l.selected).map((l) => l.selected.name).join(" → ") ||
             "None"}

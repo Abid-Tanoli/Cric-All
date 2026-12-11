@@ -115,8 +115,8 @@ const BulkImport = () => {
     const columns = activeTab === 'players' ? playerColumns : teamColumns;
 
     return (
-        <div className="min-h-screen bg-muted p-6 lg:p-10">
-            <h1 className="text-4xl lg:text-5xl font-black text-foreground mb-8">Bulk Import</h1>
+        <div className="min-w-0">
+            <h1 className="text-4xl lg:text-5xl font-bold text-foreground mb-8">Bulk Import</h1>
 
             {/* Tabs */}
             <div className="flex border-b border-border mb-6">
@@ -127,9 +127,9 @@ const BulkImport = () => {
                         setResult(null);
                         setError(null);
                     }}
-                    className={`flex-1 py-4 font-black text-sm capitalize ${activeTab === 'players'
-                            ? 'bg-night text-night-foreground rounded-t-xl'
-                            : 'bg-white text-muted-foreground hover:bg-accent'
+                    className={`flex-1 py-4 font-bold text-sm capitalize ${activeTab === 'players'
+                            ? 'bg-link text-link-foreground'
+                            : 'bg-card text-muted-foreground hover:bg-accent'
                         }`}
                 >
                     Import Players
@@ -141,21 +141,21 @@ const BulkImport = () => {
                         setResult(null);
                         setError(null);
                     }}
-                    className={`flex-1 py-4 font-black text-sm capitalize ${activeTab === 'teams'
-                            ? 'bg-night text-night-foreground rounded-t-xl'
-                            : 'bg-white text-muted-foreground hover:bg-accent'
+                    className={`flex-1 py-4 font-bold text-sm capitalize ${activeTab === 'teams'
+                            ? 'bg-link text-link-foreground'
+                            : 'bg-card text-muted-foreground hover:bg-accent'
                         }`}
                 >
                     Import Teams
                 </button>
             </div>
 
-            <div className="bg-white rounded-2xl shadow-xl border border-border p-6">
+            <div className="bg-card rounded-xl border border-border p-6">
                 {/* Download Template */}
                 <div className="mb-6">
                     <button
                         onClick={downloadTemplate}
-                        className="bg-night hover:bg-night/90 text-night-foreground font-black text-sm capitalize rounded-xl px-6 py-3"
+                        className="font-semibold text-sm rounded-lg px-6 py-3 inline-flex items-center justify-center gap-2 min-h-12 bg-primary text-primary-foreground hover:bg-primary/90"
                     >
                         Download {activeTab === 'players' ? 'Players' : 'Teams'} Template
                     </button>
@@ -167,7 +167,7 @@ const BulkImport = () => {
                     <div className="overflow-x-auto">
                         <table className="w-full text-sm">
                             <thead>
-                                <tr className="bg-night text-night-foreground">
+                                <tr className="bg-muted text-foreground">
                                     <th className="px-4 py-3 text-left">Column</th>
                                     <th className="px-4 py-3 text-left">Required</th>
                                     <th className="px-4 py-3 text-left">Description</th>
@@ -175,7 +175,7 @@ const BulkImport = () => {
                             </thead>
                             <tbody>
                                 {columns.map((col, idx) => (
-                                    <tr key={col.name} className={`border-b border-border ${idx % 2 === 0 ? 'bg-muted' : 'bg-white'}`}>
+                                    <tr key={col.name} className={`border-b border-border ${idx % 2 === 0 ? 'bg-muted' : 'bg-card'}`}>
                                         <td className="px-4 py-3 font-bold text-foreground">{col.name}</td>
                                         <td className="px-4 py-3">
                                             {col.required ? (
@@ -197,7 +197,7 @@ const BulkImport = () => {
                     onDragOver={handleDragOver}
                     onDragLeave={handleDragLeave}
                     onDrop={handleDrop}
-                    className={`border-2 border-dashed rounded-2xl p-10 text-center transition-colors ${isDragging
+                    className={`border-2 border-dashed rounded-xl p-10 text-center transition-colors ${isDragging
                             ? 'border-foreground bg-link/10'
                             : 'border-border hover:border-foreground'
                         }`}
@@ -219,7 +219,7 @@ const BulkImport = () => {
                                 Drag & Drop your Excel file here
                             </p>
                             <p className="text-muted-foreground mb-4">or</p>
-                            <label className="bg-night hover:bg-night/90 text-night-foreground font-black text-sm capitalize rounded-xl px-6 py-3 cursor-pointer inline-block">
+                            <label className="font-semibold text-sm rounded-lg px-6 py-3 cursor-pointer inline-flex items-center justify-center gap-2 min-h-12 bg-primary text-primary-foreground hover:bg-primary/90">
                                 Browse Files
                                 <input
                                     type="file"
@@ -238,7 +238,7 @@ const BulkImport = () => {
                     <div className="mt-6">
                         <div className="w-full bg-border rounded-full h-4 overflow-hidden">
                             <div
-                                className="bg-link h-4 transition-all duration-300 rounded-full"
+                                className="bg-link h-4 transition-colors duration-300 rounded-full"
                                 style={{ width: `${uploadProgress}%` }}
                             />
                         </div>
@@ -251,8 +251,8 @@ const BulkImport = () => {
                     <button
                         onClick={handleUpload}
                         disabled={!file || uploading}
-                        className={`w-full font-black text-sm capitalize rounded-xl px-6 py-4 ${file && !uploading
-                                ? 'bg-night hover:bg-night/90 text-night-foreground'
+                        className={`w-full font-bold text-sm capitalize rounded-xl px-6 py-4 ${file && !uploading
+                                ? 'inline-flex items-center justify-center gap-2 min-h-12 bg-primary text-primary-foreground hover:bg-primary/90'
                                 : 'bg-border text-muted-foreground cursor-not-allowed'
                             }`}
                     >

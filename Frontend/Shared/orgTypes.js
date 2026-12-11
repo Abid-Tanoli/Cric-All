@@ -229,7 +229,7 @@ export const VERIFICATION_BADGES = Object.freeze({
   verified: { label: "Verified", className: "border-success/40 bg-success/5 text-success" },
   pending: { label: "Pending review", className: "border-warning/40 bg-warning-soft text-warning" },
   rejected: { label: "Not verified", className: "border-destructive/40 bg-destructive/10 text-destructive" },
-  unverified: { label: "Unverified", className: "border-cric-border bg-cric-bg text-cric-muted" },
+  unverified: { label: "Unverified", className: "border-border bg-background text-muted-foreground" },
 });
 
 export function verificationBadge(status) {

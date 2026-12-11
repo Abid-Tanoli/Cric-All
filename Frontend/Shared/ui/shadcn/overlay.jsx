@@ -38,7 +38,7 @@ function Overlay({ className, ...props }) {
   return (
     <DialogPrimitive.Overlay
       data-slot="dialog-overlay"
-      className={cn('fixed inset-0 z-[115] bg-ui-overlay', className)}
+      className={cn('fixed inset-0 z-[115] bg-overlay', className)}
       {...props}
     />
   )
@@ -47,7 +47,7 @@ function Overlay({ className, ...props }) {
 function CloseButton() {
   return (
     <DialogPrimitive.Close
-      className={`absolute right-2 top-2 inline-flex size-11 items-center justify-center rounded-md text-ui-muted hover:text-ui-text ${focusRing}`}
+      className={`absolute right-2 top-2 inline-flex size-11 items-center justify-center rounded-md text-muted-foreground hover:text-foreground ${focusRing}`}
     >
       <CloseIcon className="size-5" />
       <span className="sr-only">Close</span>
@@ -63,7 +63,7 @@ export function DialogContent({ className, children, showClose = true, ...props 
         data-slot="dialog-content"
         className={cn(
           // Bottom sheet on phones, centred dialog from 640px.
-          'fixed inset-x-0 bottom-0 z-[116] flex max-h-[90dvh] flex-col gap-4 overflow-y-auto rounded-t-2xl border border-ui-divider bg-ui-surface p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] text-ui-text shadow-xl outline-none',
+          'fixed inset-x-0 bottom-0 z-[116] flex max-h-[90dvh] flex-col gap-4 overflow-y-auto rounded-t-2xl border border-border bg-card p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] text-foreground shadow-xl outline-none',
           'sm:inset-x-auto sm:bottom-auto sm:left-1/2 sm:top-1/2 sm:w-full sm:max-w-lg sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-ui',
           className,
         )}
@@ -86,7 +86,7 @@ export function DialogTitle({ className, ...props }) {
   return <DialogPrimitive.Title data-slot="dialog-title" className={cn('font-bold leading-tight', className)} {...props} />
 }
 export function DialogDescription({ className, ...props }) {
-  return <DialogPrimitive.Description data-slot="dialog-description" className={cn('text-ui-muted', className)} {...props} />
+  return <DialogPrimitive.Description data-slot="dialog-description" className={cn('text-muted-foreground', className)} {...props} />
 }
 
 // ---- Sheet (side/bottom panel built on the same Dialog primitive)
@@ -95,7 +95,7 @@ export const SheetTrigger = DialogPrimitive.Trigger
 export const SheetClose = DialogPrimitive.Close
 
 const sheetVariants = cva(
-  'fixed z-[116] flex flex-col gap-4 overflow-y-auto border-ui-divider bg-ui-surface p-5 text-ui-text shadow-xl outline-none',
+  'fixed z-[116] flex flex-col gap-4 overflow-y-auto border-border bg-card p-5 text-foreground shadow-xl outline-none',
   {
     variants: {
       side: {
@@ -141,7 +141,7 @@ export function DropdownMenuContent({ className, sideOffset = 6, ...props }) {
       <MenuPrimitive.Content
         data-slot="dropdown-menu-content"
         sideOffset={sideOffset}
-        className={cn('z-[120] min-w-[10rem] overflow-hidden rounded-ui border border-ui-divider bg-ui-surface p-1 text-ui-text shadow-lg', className)}
+        className={cn('z-[120] min-w-[10rem] overflow-hidden rounded-ui border border-border bg-card p-1 text-foreground shadow-lg', className)}
         {...props}
       />
     </MenuPrimitive.Portal>
@@ -153,8 +153,8 @@ export function DropdownMenuItem({ className, variant = 'default', ...props }) {
     <MenuPrimitive.Item
       data-slot="dropdown-menu-item"
       className={cn(
-        'relative flex min-h-11 cursor-default select-none items-center gap-2 rounded-md px-3 py-2 outline-none data-[disabled]:pointer-events-none data-[highlighted]:bg-ui-divider data-[disabled]:opacity-50',
-        variant === 'destructive' && 'text-ui-danger',
+        'relative flex min-h-11 cursor-default select-none items-center gap-2 rounded-md px-3 py-2 outline-none data-[disabled]:pointer-events-none data-[highlighted]:bg-border data-[disabled]:opacity-50',
+        variant === 'destructive' && 'text-destructive',
         className,
       )}
       {...props}
@@ -162,8 +162,8 @@ export function DropdownMenuItem({ className, variant = 'default', ...props }) {
   )
 }
 export function DropdownMenuLabel({ className, ...props }) {
-  return <MenuPrimitive.Label className={cn('px-3 py-1.5 text-sm font-semibold text-ui-muted', className)} {...props} />
+  return <MenuPrimitive.Label className={cn('px-3 py-1.5 text-sm font-semibold text-muted-foreground', className)} {...props} />
 }
 export function DropdownMenuSeparator({ className, ...props }) {
-  return <MenuPrimitive.Separator className={cn('-mx-1 my-1 h-px bg-ui-divider', className)} {...props} />
+  return <MenuPrimitive.Separator className={cn('-mx-1 my-1 h-px bg-border', className)} {...props} />
 }

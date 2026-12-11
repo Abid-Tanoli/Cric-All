@@ -152,15 +152,15 @@ export default function Register({ onSuccess, onCancel, embedded = false }) {
   };
 
   return (
-    <div className={embedded ? "w-full" : "fixed inset-0 z-[80] flex items-center justify-center bg-cric-text/70 px-4 py-8 backdrop-blur-sm"}>
-      <div className="max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-xl border border-cric-border bg-cric-card shadow-sm">
+    <div className={embedded ? "w-full" : "fixed inset-0 z-[80] flex items-center justify-center bg-foreground/70 px-4 py-8 backdrop-blur-sm"}>
+      <div className="max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-xl border border-border bg-card">
         <div className="bg-night px-6 py-5 text-night-foreground">
           <div className="flex items-start justify-between gap-4">
             <div className="flex items-start gap-3">
               <BrandMark full size={32} chip />
               <div>
                 <p className="text-sm font-bold text-night-muted">Join CricAll</p>
-                <h3 className="mt-1 text-2xl font-black tracking-tight">Choose how you want to join</h3>
+                <h3 className="mt-1 text-2xl font-bold">Choose how you want to join</h3>
                 <p className="mt-2 max-w-2xl text-sm font-semibold text-night-muted">
                   CricAll provides the platform. Create your account with an email address or phone number, verify your email, and manage your cricket from one place.
                 </p>
@@ -170,7 +170,7 @@ export default function Register({ onSuccess, onCancel, embedded = false }) {
               <button
                 type="button"
                 onClick={onCancel}
-                className="rounded-lg bg-white/10 px-3 py-2 text-sm font-black capitalize text-white hover:bg-white/20"
+                className="rounded-lg bg-white/10 px-3 py-2 text-sm font-bold capitalize text-white hover:bg-white/20"
               >
                 Close
               </button>
@@ -180,12 +180,12 @@ export default function Register({ onSuccess, onCancel, embedded = false }) {
 
         <div className="p-6">
           {postSignup ? (
-            <div className="rounded-xl border border-cric-accent/30 bg-cric-bg p-8 text-center">
-              <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-cric-accent/20 text-2xl text-cric-accent">✓</div>
-              <h4 className="text-xl font-black capitalize tracking-tight text-cric-text">Thanks, {postSignup.user.name}!</h4>
+            <div className="rounded-xl border border-link/30 bg-background p-8 text-center">
+              <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-link/20 text-2xl text-link">✓</div>
+              <h4 className="text-xl font-bold capitalize text-foreground">Thanks, {postSignup.user.name}!</h4>
 
               {postSignup.user.email && postSignup.user.emailVerified !== true ? (
-                <div className="mx-auto mt-5 max-w-md rounded-xl border border-cric-accent/30 bg-cric-card p-5 text-left">
+                <div className="mx-auto mt-5 max-w-md rounded-xl border border-link/30 bg-card p-5 text-left">
                   <EmailCodeForm
                     email={postSignup.user.email}
                     onVerified={handleEmailVerified}
@@ -193,14 +193,14 @@ export default function Register({ onSuccess, onCancel, embedded = false }) {
                   />
                 </div>
               ) : (
-                <p className="mx-auto mt-3 max-w-md text-sm font-semibold leading-relaxed text-cric-muted">
+                <p className="mx-auto mt-3 max-w-md text-sm font-semibold leading-relaxed text-muted-foreground">
                   {postSignup.user.email
                     ? 'Your email is verified. You can now manage your cricket.'
                     : 'Your account is ready. Add and verify an email in Account settings to unlock creation features.'}
                 </p>
               )}
 
-              <p className="mx-auto mt-3 max-w-md text-sm font-semibold text-cric-muted">
+              <p className="mx-auto mt-3 max-w-md text-sm font-semibold text-muted-foreground">
                 Phone/SMS verification is not available yet — your phone number is shown as not verified.
               </p>
               <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
@@ -208,7 +208,7 @@ export default function Register({ onSuccess, onCancel, embedded = false }) {
                   type="button"
                   onClick={finishSignup}
                   disabled={Boolean(postSignup.user.email) && postSignup.user.emailVerified !== true}
-                  className="rounded-lg bg-cric-accent px-8 py-3 text-sm font-black capitalize text-cric-on-accent shadow-sm transition hover:bg-primary/90 disabled:opacity-60"
+                  className="rounded-lg bg-link px-8 py-3 text-sm font-bold capitalize text-link-foreground transition hover:bg-primary/90 disabled:opacity-60"
                 >
                   Continue
                 </button>
@@ -216,7 +216,7 @@ export default function Register({ onSuccess, onCancel, embedded = false }) {
                   <button
                     type="button"
                     onClick={onCancel}
-                    className="rounded-lg bg-cric-bg px-8 py-3 text-sm font-black capitalize text-cric-muted transition hover:bg-cric-border"
+                    className="rounded-lg bg-background px-8 py-3 text-sm font-bold capitalize text-muted-foreground transition hover:bg-border"
                   >
                     Close
                   </button>
@@ -236,15 +236,15 @@ export default function Register({ onSuccess, onCancel, embedded = false }) {
                 shape="rectangular"
                 width="100%"
               />
-              <p className="mt-3 text-center text-sm font-bold capitalize text-cric-muted">
+              <p className="mt-3 text-center text-sm font-bold capitalize text-muted-foreground">
                 Quick sign-up with Google verifies your email automatically.
               </p>
               <div className="relative my-6">
                 <div className="absolute inset-0 flex items-center">
-                  <div className="w-full border-t border-cric-border" />
+                  <div className="w-full border-t border-border" />
                 </div>
                 <div className="relative flex justify-center text-sm capitalize">
-                  <span className="bg-cric-card px-4 text-cric-muted font-bold">or sign up with email or phone</span>
+                  <span className="bg-card px-4 text-muted-foreground font-bold">or sign up with email or phone</span>
                 </div>
               </div>
             </div>
@@ -252,15 +252,15 @@ export default function Register({ onSuccess, onCancel, embedded = false }) {
 
           <div className="mb-6">
             {branch ? (
-              <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-cric-border bg-cric-bg px-4 py-3">
-                <p className="text-sm font-black capitalize text-cric-text">
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-background px-4 py-3">
+                <p className="text-sm font-bold capitalize text-foreground">
                   <Icon name={branch.icon} /> {branch.label}
-                  <span className="ml-2 text-sm font-bold text-cric-muted" lang="ur" dir="rtl">{branch.labelUr}</span>
+                  <span className="ml-2 text-sm font-bold text-muted-foreground" lang="ur" dir="rtl">{branch.labelUr}</span>
                 </p>
                 <button
                   type="button"
                   onClick={() => setBranchKey('')}
-                  className="rounded-lg border border-cric-border bg-cric-card px-3 py-2 text-sm font-black capitalize text-cric-muted"
+                  className="rounded-lg border border-border bg-card px-3 py-2 text-sm font-bold capitalize text-muted-foreground"
                 >
                   Change
                 </button>
@@ -271,8 +271,8 @@ export default function Register({ onSuccess, onCancel, embedded = false }) {
           </div>
 
           {branch && branch.key === 'player' ? (
-            <div className="bg-cric-card rounded-xl border border-cric-border p-5">
-              <h4 className="text-sm font-black text-cric-text capitalize mb-4 pb-3 border-b border-cric-border">
+            <div className="bg-card rounded-xl border border-border p-5">
+              <h4 className="text-sm font-bold text-foreground capitalize mb-4 pb-3 border-b border-border">
                 Register as Player
               </h4>
               <PlayerForm
@@ -282,58 +282,58 @@ export default function Register({ onSuccess, onCancel, embedded = false }) {
               />
             </div>
           ) : branch ? (
-            <form onSubmit={submitHandlerForm} className="space-y-5 text-cric-text">
-              <label className="text-sm font-black text-cric-muted">Full Name</label>
+            <form onSubmit={submitHandlerForm} className="space-y-5 text-foreground">
+              <label className="text-sm font-bold text-muted-foreground">Full Name</label>
               <input
                 placeholder="Full name"
                 value={name}
                 onChange={e => setName(e.target.value)}
-                className="w-full rounded-lg border border-cric-border px-3 py-3 text-sm font-semibold text-cric-text bg-cric-card focus:outline-none focus:ring-2 focus:ring-cric-accent/30 focus:border-cric-accent"
+                className="w-full rounded-lg border border-border px-3 py-3 text-sm font-semibold text-foreground bg-card focus:outline-none focus:ring-2 focus:ring-link/30 focus:border-link"
               />
 
               <div className="grid gap-4 md:grid-cols-2">
                 <div>
-                  <label className="block text-sm font-black text-cric-muted mb-2">Email</label>
+                  <label className="block text-sm font-bold text-muted-foreground mb-2">Email</label>
                   <input
                     placeholder="your@email.com"
                     type="email"
                     value={email}
                     onChange={e => setEmail(e.target.value)}
-                    className="w-full rounded-lg border border-cric-border px-3 py-3 text-sm font-semibold text-cric-text bg-cric-card focus:outline-none focus:ring-2 focus:ring-cric-accent/30 focus:border-cric-accent"
+                    className="w-full rounded-lg border border-border px-3 py-3 text-sm font-semibold text-foreground bg-card focus:outline-none focus:ring-2 focus:ring-link/30 focus:border-link"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-black text-cric-muted mb-2">Phone number</label>
+                  <label className="block text-sm font-bold text-muted-foreground mb-2">Phone number</label>
                   <input
                     placeholder="0300 1234567"
                     type="tel"
                     autoComplete="tel"
                     value={phone}
                     onChange={e => setPhone(e.target.value)}
-                    className="w-full rounded-lg border border-cric-border px-3 py-3 text-sm font-semibold text-cric-text bg-cric-card focus:outline-none focus:ring-2 focus:ring-cric-accent/30 focus:border-cric-accent"
+                    className="w-full rounded-lg border border-border px-3 py-3 text-sm font-semibold text-foreground bg-card focus:outline-none focus:ring-2 focus:ring-link/30 focus:border-link"
                   />
                 </div>
               </div>
 
-              <label className="block text-sm font-black text-cric-muted">Password</label>
+              <label className="block text-sm font-bold text-muted-foreground">Password</label>
               <input
                 placeholder="Password (minimum 8 characters)"
                 type="password"
                 value={password}
                 onChange={e => setPassword(e.target.value)}
-                className="w-full rounded-lg border border-cric-border px-3 py-3 text-sm font-semibold text-cric-text bg-cric-card focus:outline-none focus:ring-2 focus:ring-cric-accent/30 focus:border-cric-accent"
+                className="w-full rounded-lg border border-border px-3 py-3 text-sm font-semibold text-foreground bg-card focus:outline-none focus:ring-2 focus:ring-link/30 focus:border-link"
               />
 
-              <div className="rounded-xl border border-cric-border bg-cric-bg p-4">
-                <p className="mb-3 text-sm font-black text-cric-muted">Handler details</p>
+              <div className="rounded-xl border border-border bg-background p-4">
+                <p className="mb-3 text-sm font-bold text-muted-foreground">Handler details</p>
                 <input
                   aria-label="Organization name"
                   placeholder="Organization, school, college, club or league name"
                   value={organizationName}
                   onChange={e => setOrganizationName(e.target.value)}
-                  className="w-full rounded-lg border border-cric-border bg-cric-card px-3 py-3 text-sm font-semibold text-cric-text focus:outline-none focus:ring-2 focus:ring-cric-accent/30 focus:border-cric-accent"
+                  className="w-full rounded-lg border border-border bg-card px-3 py-3 text-sm font-semibold text-foreground focus:outline-none focus:ring-2 focus:ring-link/30 focus:border-link"
                 />
-                <p className="mt-2 text-sm font-semibold text-cric-muted">
+                <p className="mt-2 text-sm font-semibold text-muted-foreground">
                   After you verify your email, you add your club&apos;s details and its first team is created.
                 </p>
                 <div className="mt-4">
@@ -341,20 +341,20 @@ export default function Register({ onSuccess, onCancel, embedded = false }) {
                     placeholder="What will you manage? e.g. school league, club tournament"
                     value={joinIntent}
                     onChange={e => setJoinIntent(e.target.value)}
-                    className="w-full rounded-lg border border-cric-border bg-cric-card px-3 py-3 text-sm font-semibold text-cric-text focus:outline-none focus:ring-2 focus:ring-cric-accent/30 focus:border-cric-accent"
+                    className="w-full rounded-lg border border-border bg-card px-3 py-3 text-sm font-semibold text-foreground focus:outline-none focus:ring-2 focus:ring-link/30 focus:border-link"
                   />
                 </div>
               </div>
 
               {err && <p className="text-destructive text-sm font-bold">{err}</p>}
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <p className="text-sm font-semibold text-cric-muted">
+                <p className="text-sm font-semibold text-muted-foreground">
                   One account per email or phone. Verify your email or phone to unlock all features.
                 </p>
                 <button
                   type="submit"
                   disabled={loading}
-                  className="rounded-lg bg-cric-accent px-6 py-3 text-sm font-black capitalize text-cric-on-accent shadow-sm transition hover:bg-primary/90 disabled:opacity-60"
+                  className="rounded-lg bg-link px-6 py-3 text-sm font-bold capitalize text-link-foreground transition hover:bg-primary/90 disabled:opacity-60"
                 >
                   {loading ? 'Registering...' : 'Create Account'}
                 </button>

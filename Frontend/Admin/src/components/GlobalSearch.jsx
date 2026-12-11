@@ -62,17 +62,18 @@ export default function GlobalSearch() {
     };
 
     return (
-        <div className="relative w-full max-w-2xl mx-auto" ref={dropdownRef}>
+        <div className="relative w-full max-w-2xl" ref={dropdownRef}>
             <div className="relative">
                 <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                    <span className="text-xl"><Icon name="search" /></span>
+                    <span className="text-xl text-muted-foreground"><Icon name="search" /></span>
                 </div>
                 <input
                     type="text"
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
-                    placeholder="Search Events, Schools, Teams or Players..."
-                    className="w-full pl-12 pr-4 py-4 bg-white border border-border rounded-2xl shadow-xl focus:ring-4 focus:ring-ring focus:border-ring outline-none font-bold text-foreground transition-all placeholder:text-muted-foreground"
+                    aria-label="Search matches, teams and players"
+                    placeholder="Search matches, teams, players"
+                    className="min-h-12 w-full rounded-lg border border-input bg-card py-3 pl-12 pr-4 text-base text-foreground outline-none transition-colors placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring"
                     onFocus={() => query.length >= 2 && setIsOpen(true)}
                 />
                 {loading && (
@@ -83,20 +84,20 @@ export default function GlobalSearch() {
             </div>
 
             {isOpen && (results.events.length > 0 || results.teams.length > 0 || results.players.length > 0) && (
-                <div className="absolute w-full mt-2 bg-white rounded-2xl shadow-2xl border border-border overflow-hidden z-[100] max-h-[70vh] overflow-y-auto">
+                <div className="absolute z-[100] mt-2 max-h-[70vh] w-full overflow-hidden overflow-y-auto rounded-xl border border-border bg-popover text-popover-foreground shadow-md">
                     {results.events.length > 0 && (
                         <div>
                             <div className="bg-muted px-4 py-2 border-b border-border">
-                                <span className="text-sm font-black text-muted-foreground">Matches & Events</span>
+                                <span className="text-sm font-semibold text-muted-foreground">Matches and events</span>
                             </div>
                             {results.events.map(ev => (
-                                <div key={ev._id} onClick={() => handleSelect('event', ev)} className="px-4 py-3 hover:bg-link/10 cursor-pointer flex items-center gap-3 transition-colors">
-                                    <div className="w-8 h-8 rounded bg-link/10 flex items-center justify-center text-link text-sm"><Icon name="bat" /></div>
-                                    <div>
-                                        <p className="text-sm font-black text-foreground capitalize tracking-tight">{ev.name}</p>
-                                        <p className="text-sm font-bold text-muted-foreground capitalize">{ev.category} | {ev.organization?.name || 'No Institution'}</p>
-                                    </div>
-                                </div>
+                                <button type="button" key={ev._id} onClick={() => handleSelect('event', ev)} className="flex min-h-12 w-full items-center gap-3 px-4 py-3 text-left transition-colors hover:bg-accent focus-visible:bg-accent focus-visible:outline-none">
+                                    <span aria-hidden="true" className="w-8 h-8 rounded bg-link/10 flex items-center justify-center text-link text-sm shrink-0"><Icon name="bat" /></span>
+                                    <span className="block min-w-0">
+                                        <span className="block font-semibold text-foreground">{ev.name}</span>
+                                        <span className="block text-sm text-muted-foreground">{ev.category} | {ev.organization?.name || 'No institution'}</span>
+                                    </span>
+                                </button>
                             ))}
                         </div>
                     )}
@@ -104,20 +105,20 @@ export default function GlobalSearch() {
                     {results.teams.length > 0 && (
                         <div>
                             <div className="bg-muted px-4 py-2 border-b border-border">
-                                <span className="text-sm font-black text-muted-foreground">Teams & Schools</span>
+                                <span className="text-sm font-semibold text-muted-foreground">Teams and schools</span>
                             </div>
                             {results.teams.map(team => (
-                                <div key={team._id} onClick={() => handleSelect('team', team)} className="px-4 py-3 hover:bg-link/10 cursor-pointer flex items-center gap-3 transition-colors">
+                                <button type="button" key={team._id} onClick={() => handleSelect('team', team)} className="flex min-h-12 w-full items-center gap-3 px-4 py-3 text-left transition-colors hover:bg-accent focus-visible:bg-accent focus-visible:outline-none">
                                     {team.logo ? (
-                                        <img src={team.logo} className="w-8 h-8 rounded object-cover" />
+                                        <img src={team.logo} alt="" className="w-8 h-8 rounded object-cover" />
                                     ) : (
-                                        <div className="w-8 h-8 rounded bg-link/10 flex items-center justify-center text-link text-sm font-black">{team.shortName}</div>
+                                        <span aria-hidden="true" className="w-8 h-8 rounded bg-link/10 flex items-center justify-center text-link text-sm font-bold shrink-0">{team.shortName}</span>
                                     )}
-                                    <div>
-                                        <p className="text-sm font-black text-foreground capitalize tracking-tight">{team.name}</p>
-                                        <p className="text-sm font-bold text-muted-foreground capitalize">{team.category} | {team.organization || 'Independent'}</p>
-                                    </div>
-                                </div>
+                                    <span className="block min-w-0">
+                                        <span className="block font-semibold text-foreground">{team.name}</span>
+                                        <span className="block text-sm text-muted-foreground">{team.category} | {team.organization || 'Independent'}</span>
+                                    </span>
+                                </button>
                             ))}
                         </div>
                     )}
@@ -125,20 +126,20 @@ export default function GlobalSearch() {
                     {results.players.length > 0 && (
                         <div>
                             <div className="bg-muted px-4 py-2 border-b border-border">
-                                <span className="text-sm font-black text-muted-foreground">Players</span>
+                                <span className="text-sm font-semibold text-muted-foreground">Players</span>
                             </div>
                             {results.players.map(player => (
-                                <div key={player._id} onClick={() => handleSelect('player', player)} className="px-4 py-3 hover:bg-link/10 cursor-pointer flex items-center gap-3 transition-colors">
+                                <button type="button" key={player._id} onClick={() => handleSelect('player', player)} className="flex min-h-12 w-full items-center gap-3 px-4 py-3 text-left transition-colors hover:bg-accent focus-visible:bg-accent focus-visible:outline-none">
                                     {player.imageUrl ? (
                                         <SafeImage src={player.imageUrl} alt={player.name} className="w-8 h-8 rounded-full object-cover" />
                                     ) : (
-                                        <div className="w-8 h-8 rounded-full bg-muted flex items-center justify-center text-muted-foreground text-sm font-black">{player.name.substring(0, 2)}</div>
+                                        <span aria-hidden="true" className="w-8 h-8 rounded-full bg-muted flex items-center justify-center text-muted-foreground text-sm font-bold shrink-0">{player.name.substring(0, 2)}</span>
                                     )}
-                                    <div>
-                                        <p className="text-sm font-black text-foreground capitalize tracking-tight">{player.name}</p>
-                                        <p className="text-sm font-bold text-muted-foreground capitalize">{player.playingRole} | {player.team?.name || 'Free Agent'}</p>
-                                    </div>
-                                </div>
+                                    <span className="block min-w-0">
+                                        <span className="block font-semibold text-foreground">{player.name}</span>
+                                        <span className="block text-sm text-muted-foreground">{player.playingRole} | {player.team?.name || 'Free agent'}</span>
+                                    </span>
+                                </button>
                             ))}
                         </div>
                     )}

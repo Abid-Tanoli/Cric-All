@@ -10,7 +10,7 @@ const teamName = (team) => team?.name || team?.shortName || "Team";
 
 function Urdu({ children }) {
   return (
-    <p lang="ur" dir="rtl" className="mt-1 text-sm leading-relaxed text-cric-muted">
+    <p lang="ur" dir="rtl" className="mt-1 text-sm leading-relaxed text-muted-foreground">
       {children}
     </p>
   );
@@ -18,8 +18,8 @@ function Urdu({ children }) {
 
 function Step({ number, title, urdu, children }) {
   return (
-    <section className="border-t border-cric-border pt-4 first:border-t-0 first:pt-0" aria-labelledby={`wizard-step-${number}`}>
-      <h4 id={`wizard-step-${number}`} className="text-base font-bold text-cric-text">
+    <section className="border-t border-border pt-4 first:border-t-0 first:pt-0" aria-labelledby={`wizard-step-${number}`}>
+      <h4 id={`wizard-step-${number}`} className="text-base font-bold text-foreground">
         {number}. {title}
       </h4>
       {urdu ? <Urdu>{urdu}</Urdu> : null}
@@ -143,16 +143,16 @@ export default function FixtureWizard({ orgId, tournamentId, detail, onSaved, on
                   role="radio"
                   aria-checked={selected}
                   onClick={() => pickFormat(f.value)}
-                  className={`min-h-[44px] rounded-xl border p-3 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-cric-accent ${
-                    selected ? "border-cric-accent bg-cric-accent/10" : "border-cric-border bg-cric-card hover:border-cric-accent/60"
+                  className={`min-h-[44px] rounded-xl border p-3 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-link ${
+                    selected ? "border-link bg-link/10" : "border-border bg-card hover:border-link/60"
                   }`}
                 >
-                  <span className="block text-base font-bold text-cric-text">{f.label}</span>
-                  <span className="mt-0.5 block text-sm text-cric-muted">{f.explain}</span>
-                  <span lang="ur" dir="rtl" className="mt-1 block text-sm text-cric-muted">
+                  <span className="block text-base font-bold text-foreground">{f.label}</span>
+                  <span className="mt-0.5 block text-sm text-muted-foreground">{f.explain}</span>
+                  <span lang="ur" dir="rtl" className="mt-1 block text-sm text-muted-foreground">
                     {f.urdu}
                   </span>
-                  <span className="mt-2 block text-sm font-bold text-cric-text">
+                  <span className="mt-2 block text-sm font-bold text-foreground">
                     {picked.length} teams → {est.matches} matches, {est.rounds} rounds
                   </span>
                 </button>
@@ -163,7 +163,7 @@ export default function FixtureWizard({ orgId, tournamentId, detail, onSaved, on
 
         <Step number={2} title={`Teams (${picked.length} of ${teams.length})`} urdu="کھیلنے والی ٹیمیں چنیں۔ اوپر والی ٹیم پہلی سیڈ ہے">
           {teams.length === 0 ? (
-            <p className="text-sm text-cric-muted">Add teams in the Teams tab first.</p>
+            <p className="text-sm text-muted-foreground">Add teams in the Teams tab first.</p>
           ) : (
             <ul className="grid gap-2 sm:grid-cols-2">
               {teams.map((team) => {
@@ -171,10 +171,10 @@ export default function FixtureWizard({ orgId, tournamentId, detail, onSaved, on
                 const seed = picked.indexOf(id);
                 return (
                   <li key={id}>
-                    <label className="flex min-h-[44px] cursor-pointer items-center gap-3 rounded-xl border border-cric-border px-3">
+                    <label className="flex min-h-[44px] cursor-pointer items-center gap-3 rounded-xl border border-border px-3">
                       <input type="checkbox" checked={seed >= 0} onChange={() => toggleTeam(id)} className="h-5 w-5" />
                       <span className="min-w-0 flex-1 truncate text-sm font-semibold">{teamName(team)}</span>
-                      {seed >= 0 ? <span className="text-sm font-bold text-cric-muted">Seed {seed + 1}</span> : null}
+                      {seed >= 0 ? <span className="text-sm font-bold text-muted-foreground">Seed {seed + 1}</span> : null}
                     </label>
                   </li>
                 );
@@ -226,7 +226,7 @@ export default function FixtureWizard({ orgId, tournamentId, detail, onSaved, on
             {format === "group" ? (
               <>
                 {(detail?.groups || []).length ? (
-                  <p className="text-sm text-cric-muted sm:col-span-2">Using the {detail.groups.length} groups set in the Groups tab.</p>
+                  <p className="text-sm text-muted-foreground sm:col-span-2">Using the {detail.groups.length} groups set in the Groups tab.</p>
                 ) : (
                   <div>
                     <Field label="Number of groups">
@@ -271,7 +271,7 @@ export default function FixtureWizard({ orgId, tournamentId, detail, onSaved, on
                 <input type="checkbox" checked={opts.thirdPlace} onChange={(e) => set("thirdPlace", e.target.checked)} className="h-5 w-5" />
                 <span>
                   Third-place match
-                  <span lang="ur" dir="rtl" className="block text-sm font-normal text-cric-muted">
+                  <span lang="ur" dir="rtl" className="block text-sm font-normal text-muted-foreground">
                     تیسری پوزیشن کا میچ
                   </span>
                 </span>
@@ -282,7 +282,7 @@ export default function FixtureWizard({ orgId, tournamentId, detail, onSaved, on
                 <input type="checkbox" checked={opts.reserveDay} onChange={(e) => set("reserveDay", e.target.checked)} className="h-5 w-5" />
                 <span>
                   Reserve day for knockout matches
-                  <span lang="ur" dir="rtl" className="block text-sm font-normal text-cric-muted">
+                  <span lang="ur" dir="rtl" className="block text-sm font-normal text-muted-foreground">
                     بارش کی صورت میں اگلا دن
                   </span>
                 </span>
@@ -310,7 +310,7 @@ export default function FixtureWizard({ orgId, tournamentId, detail, onSaved, on
         </Step>
 
         <Step number={4} title="Check the fixtures" urdu="محفوظ کرنے سے پہلے میچوں کی فہرست دیکھیں">
-          <p className="text-sm font-semibold text-cric-text">
+          <p className="text-sm font-semibold text-foreground">
             {picked.length} teams → {estimate.matches} matches, {estimate.rounds} rounds
           </p>
           <div className="mt-3 flex flex-wrap gap-2">
@@ -325,7 +325,7 @@ export default function FixtureWizard({ orgId, tournamentId, detail, onSaved, on
           {preview ? (
             <div className="mt-4 space-y-3">
               {preview.rulesText?.length ? (
-                <ul className="list-disc space-y-1 pl-5 text-sm text-cric-text">
+                <ul className="list-disc space-y-1 pl-5 text-sm text-foreground">
                   {preview.rulesText.map((line) => (
                     <li key={line}>{line}</li>
                   ))}
@@ -339,20 +339,20 @@ export default function FixtureWizard({ orgId, tournamentId, detail, onSaved, on
                   {preview.warnings.join(" ")}
                 </p>
               ) : null}
-              <p className="text-sm text-cric-muted">
+              <p className="text-sm text-muted-foreground">
                 {created} match{created === 1 ? "" : "es"} will be created now
                 {later ? `; ${later} later, once their teams are known (create them from this tab)` : ""}.
               </p>
-              <ol className="divide-y divide-cric-border rounded-xl border border-cric-border">
+              <ol className="divide-y divide-border rounded-xl border border-border">
                 {preview.matches.map((match) => (
                   <li key={match.matchNumber} className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 px-3 py-2 text-sm">
                     <span className="min-w-0">
-                      <span className="mr-2 font-bold text-cric-muted">
+                      <span className="mr-2 font-bold text-muted-foreground">
                         {match.stageLabel || (match.group ? `${match.group} · R${match.round}` : `R${match.round}`)}
                       </span>
-                      <span className={match.isTbd ? "text-cric-muted" : "font-semibold"}>{slotText(match, byId)}</span>
+                      <span className={match.isTbd ? "text-muted-foreground" : "font-semibold"}>{slotText(match, byId)}</span>
                     </span>
-                    {match.startAt && !match.bye ? <span className="text-sm text-cric-muted">{formatDateTime(match.startAt)}</span> : null}
+                    {match.startAt && !match.bye ? <span className="text-sm text-muted-foreground">{formatDateTime(match.startAt)}</span> : null}
                   </li>
                 ))}
               </ol>

@@ -268,7 +268,7 @@ export default function CricketGround({ onShotSelect, activeZone }) {
 
                 {hoverInfo && (
                     <div className="absolute bottom-1 left-1/2 -translate-x-1/2 pointer-events-none z-10">
-                        <div className="text-sm font-bold px-3 py-1 rounded-full shadow-lg whitespace-nowrap"
+                        <div className="text-sm font-bold px-3 py-1 rounded-full whitespace-nowrap"
                             style={{ background: getZoneStyle(hoverInfo.zone).color, color: getZoneStyle(hoverInfo.zone).text }}>
                             {getZoneStyle(hoverInfo.zone).label}
                             {hoverInfo.nearestPos?.name ? ` · ${hoverInfo.nearestPos.name}` : ""}
@@ -278,7 +278,7 @@ export default function CricketGround({ onShotSelect, activeZone }) {
             </div>
 
             {activeZone ? (
-                <div className="w-full bg-muted rounded-2xl p-3 border border-border space-y-1">
+                <div className="w-full bg-muted rounded-xl p-3 border border-border space-y-1">
                     <div className="flex items-center justify-between">
                         <span className="text-sm font-bold text-muted-foreground">Shot</span>
                         <span className="flex items-center gap-1.5 text-sm font-bold text-foreground">

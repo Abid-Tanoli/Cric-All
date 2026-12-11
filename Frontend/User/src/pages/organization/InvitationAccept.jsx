@@ -72,11 +72,11 @@ export default function InvitationAccept() {
   // Not signed in: the token stays in the URL and is replayed after login.
   if (!storedUser) {
     return (
-      <div className="min-h-screen bg-cric-bg px-4 py-12 text-cric-text">
-        <Card className="gap-0 sm:p-6  mx-auto max-w-lg text-center">
+      <div className="min-h-screen bg-background px-4 py-12 text-foreground">
+        <Card className="gap-0 sm:p-6 mx-auto max-w-lg text-center">
           <p className={eyebrow}>Organization invitation</p>
-          <h1 className="mt-2 text-xl font-black tracking-tight">Sign in to continue</h1>
-          <p className="mt-3 text-sm font-semibold text-cric-muted">
+          <h1 className="mt-2 text-xl font-bold">Sign in to continue</h1>
+          <p className="mt-3 text-sm font-semibold text-muted-foreground">
             You need the CricAll account this invitation was sent to. We will bring you straight back
             here afterwards.
           </p>
@@ -94,28 +94,28 @@ export default function InvitationAccept() {
   }
 
   return (
-    <div className="min-h-screen bg-cric-bg px-4 py-12 text-cric-text">
-      <Card className="gap-0 sm:p-6  mx-auto max-w-lg space-y-4">
+    <div className="min-h-screen bg-background px-4 py-12 text-foreground">
+      <Card className="gap-0 sm:p-6 mx-auto max-w-lg space-y-4">
         <p className={eyebrow}>Organization invitation</p>
 
         {loading ? (
-          <p className="text-sm font-semibold text-cric-muted">Checking this invitation…</p>
+          <p className="text-sm font-semibold text-muted-foreground">Checking this invitation…</p>
         ) : err && !invitation ? (
           <Banner kind="error">{err}</Banner>
         ) : invitation ? (
           <>
             <div>
-              <h1 className="text-xl font-black capitalize tracking-tight">
+              <h1 className="text-xl font-bold capitalize">
                 Join {invitation.organization?.name || "this organization"}?
               </h1>
-              <p className="mt-2 text-sm font-semibold text-cric-muted">
+              <p className="mt-2 text-sm font-semibold text-muted-foreground">
                 {invitation.inviter?.name ? `${invitation.inviter.name} invited you` : "You have been invited"}{" "}
                 as {(invitation.roles || []).map(roleLabel).join(", ")}.
               </p>
             </div>
 
             {invitation.message && (
-              <p className="rounded-xl border border-cric-border bg-cric-bg px-4 py-3 text-sm font-semibold italic text-cric-muted">
+              <p className="rounded-xl border border-border bg-background px-4 py-3 text-sm font-semibold text-muted-foreground">
                 “{invitation.message}”
               </p>
             )}

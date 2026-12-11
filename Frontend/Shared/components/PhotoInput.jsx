@@ -45,7 +45,7 @@ const PhotoInput = ({ value, onChange, label = "Photo", disabled }) => {
 
   return (
     <div>
-      {label && <label className="text-sm font-black capitalize text-muted-foreground block mb-1">{label}</label>}
+      {label && <label className="text-sm font-bold capitalize text-muted-foreground block mb-1">{label}</label>}
       <div className="flex items-center gap-4">
         {value ? (
           <SafeImage
@@ -57,7 +57,7 @@ const PhotoInput = ({ value, onChange, label = "Photo", disabled }) => {
           <div className="w-20 h-20 rounded-xl bg-muted border border-dashed border-border flex items-center justify-center text-2xl text-muted-foreground"><Icon name="camera" /></div>
         )}
         <div className="flex-1">
-          <label className="inline-block px-4 py-2 bg-white border border-border rounded-xl font-bold text-sm capitalize text-muted-foreground cursor-pointer hover:bg-link/10">
+          <label className="inline-block px-4 py-2 bg-card border border-border rounded-xl font-bold text-sm capitalize text-muted-foreground cursor-pointer hover:bg-link/10">
             {uploading ? "Uploading..." : value ? "Change Photo" : "Upload Photo"}
             <input ref={inputRef} type="file" accept="image/*" className="hidden" onChange={handleFile} disabled={disabled || uploading} />
           </label>

@@ -11,6 +11,8 @@ import { useToast } from "../components/Toast";
 import ConfirmModal from "../components/ConfirmModal";
 import LocationSelect from "../../../Shared/components/LocationSelect.jsx";
 import { Icon } from "@shared/ui/icons";
+import { Button } from "@shared/ui/shadcn";
+import { PageHeader } from "@shared/ui/patterns";
 
 const EVENT_TYPES = [
     { value: "single-match", label: "Single Match", icon: "bat", desc: "One standalone match" },
@@ -196,20 +198,21 @@ export default function ManageEvents() {
     const filtered = filterType ? events.filter(e => e.eventType === filterType) : events;
 
     return (
-        <div className="space-y-6 bg-background min-h-screen p-6">
-            {/* Header */}
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-night p-6 rounded-2xl shadow-xl text-night-foreground">
-                <div>
-                    <h2 className="text-2xl font-black tracking-tight">Manage Events</h2>
-                    <p className="text-night-muted text-sm mt-1 font-medium">Single matches, series, tournaments & championships</p>
-                </div>
-                <button
-                    onClick={() => { setShowForm(!showForm); setEditingId(null); setOrgSelection({ id: null, name: "" }); reset(); }}
-                    className="px-5 py-2.5 bg-link hover:bg-link/90 text-link-foreground rounded-xl font-black text-sm capitalize shadow-lg transition-all"
-                >
-                    {showForm ? "✕ Cancel" : "+ Create Event"}
-                </button>
-            </div>
+        <div className="space-y-6">
+            <PageHeader
+                title="Manage events"
+                description="Single matches, series, tournaments and championships."
+                action={
+                    <Button
+                        type="button"
+                        variant={showForm ? "outline" : "default"}
+                        onClick={() => { setShowForm(!showForm); setEditingId(null); setOrgSelection({ id: null, name: "" }); reset(); }}
+                    >
+                        <Icon name={showForm ? "close" : "plus"} />
+                        {showForm ? "Cancel" : "Create event"}
+                    </Button>
+                }
+            />
 
             {/* Event type filter: one slim select (like the User app's FilterBar), not a row of pills. */}
             <div className="flex items-center gap-2">
@@ -230,17 +233,17 @@ export default function ManageEvents() {
 
             {/* Create/Edit Form */}
             {showForm && (
-                <div className="bg-white rounded-2xl shadow-xl overflow-hidden border border-border">
-                    <div className="bg-night px-6 py-4">
-                        <h3 className="text-night-foreground font-black capitalize text-sm">{editingId ? "Edit Event" : "Create New Event"}</h3>
+                <div className="bg-card rounded-xl overflow-hidden border border-border">
+                    <div className="px-6 py-4 bg-card text-card-foreground border-b border-border">
+                        <h3 className="text-foreground font-bold capitalize text-sm">{editingId ? "Edit Event" : "Create New Event"}</h3>
                     </div>
                     <form onSubmit={handleSubmit(onSubmit)} className="p-6 space-y-4">
                         {/* Event Type Selector */}
                         <div>
-                            <label className="text-sm font-black text-muted-foreground block mb-2">Event Type *</label>
+                            <label className="text-sm font-bold text-muted-foreground block mb-2">Event Type *</label>
                             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2 sm:gap-3">
                                 {EVENT_TYPES.map(et => (
-                                    <label key={et.value} className={`p-3 rounded-xl border-2 cursor-pointer transition-all text-center ${selectedType === et.value ? "border-link bg-link/10" : "border-border hover:border-border"}`}>
+                                    <label key={et.value} className={`p-3 rounded-xl border-2 cursor-pointer transition-colors text-center ${selectedType === et.value ? "border-link bg-link/10" : "border-border hover:border-border"}`}>
                                         <input type="radio" value={et.value} {...register("eventType", { required: true })} className="hidden" />
                                         <span className="text-2xl block"><Icon name={et.icon} /></span>
                                         <span className="text-sm font-bold text-foreground block mt-1">{et.label}</span>
@@ -253,28 +256,28 @@ export default function ManageEvents() {
 
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div>
-                                <label className="text-sm font-black text-muted-foreground block mb-1">Event Name *</label>
+                                <label className="text-sm font-bold text-muted-foreground block mb-1">Event Name *</label>
                                 <input {...register("name", { required: true })} placeholder="e.g., Pakistan Super League 2026" className="w-full p-3 bg-muted border border-border rounded-xl font-bold text-foreground" />
                             </div>
                             <div>
-                                <label className="text-sm font-black text-muted-foreground block mb-1">Short Name</label>
+                                <label className="text-sm font-bold text-muted-foreground block mb-1">Short Name</label>
                                 <input {...register("shortName")} placeholder="e.g., PSL 2026" className="w-full p-3 bg-muted border border-border rounded-xl font-bold text-foreground" />
                             </div>
                         </div>
 
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                             <div>
-                                <label className="text-sm font-black text-muted-foreground block mb-1">Format</label>
+                                <label className="text-sm font-bold text-muted-foreground block mb-1">Format</label>
                                 <select aria-label="Format" {...register("format")} className="w-full p-3 bg-muted border border-border rounded-xl font-bold text-foreground">
                                     {["T20", "ODI", "T10", "Test", "6 Overs", "8 Overs", "Tape Ball"].map(f => <option key={f} value={f}>{f}</option>)}
                                 </select>
                             </div>
                             <div>
-                                <label className="text-sm font-black text-muted-foreground block mb-1">Start Date</label>
+                                <label className="text-sm font-bold text-muted-foreground block mb-1">Start Date</label>
                                 <input aria-label="Start Date" type="date" {...register("startDate", { required: true })} className="w-full p-3 bg-muted border border-border rounded-xl font-bold text-foreground" />
                             </div>
                             <div>
-                                <label className="text-sm font-black text-muted-foreground block mb-1">End Date</label>
+                                <label className="text-sm font-bold text-muted-foreground block mb-1">End Date</label>
                                 <input aria-label="End Date" type="date" {...register("endDate", { required: true })} className="w-full p-3 bg-muted border border-border rounded-xl font-bold text-foreground" />
                             </div>
                         </div>
@@ -282,7 +285,7 @@ export default function ManageEvents() {
                         {/* Overs field for Tape Ball */}
                         {selectedFormat === "Tape Ball" && (
                             <div>
-                                <label className="text-sm font-black text-muted-foreground block mb-1">Overs Per Innings *</label>
+                                <label className="text-sm font-bold text-muted-foreground block mb-1">Overs Per Innings *</label>
                                 <input aria-label="Overs Per Innings" type="number" {...register("overs", { min: 1, max: 20 })} min="1" max="20" placeholder="e.g., 6, 8, 10" className="w-full md:w-1/3 p-3 bg-muted border border-border rounded-xl font-bold text-foreground" />
                                 <p className="text-sm text-muted-foreground mt-1">How many overs per innings for Tape Ball matches? (1-20)</p>
                             </div>
@@ -291,7 +294,7 @@ export default function ManageEvents() {
                         {/* Total Matches (for series/tournaments) */}
                         {selectedType && selectedType !== "single-match" && (
                             <div>
-                                <label className="text-sm font-black text-muted-foreground block mb-1">Total Matches in Series *</label>
+                                <label className="text-sm font-bold text-muted-foreground block mb-1">Total Matches in Series *</label>
                                 <input aria-label="Total Matches in Series" type="number" {...register("totalMatches", { min: 1 })} min="1" placeholder="e.g., 5" className="w-full md:w-1/3 p-3 bg-muted border border-border rounded-xl font-bold text-foreground" />
                                 <p className="text-sm text-muted-foreground mt-1">How many matches will be played in this series/tournament?</p>
                             </div>
@@ -300,37 +303,37 @@ export default function ManageEvents() {
                         {/* Total Teams (multi-team formats; the exact count must be selected below) */}
                         {selectedType && selectedType !== "single-match" && (
                             <div>
-                                <label className="text-sm font-black text-muted-foreground block mb-1">Total Teams *</label>
+                                <label className="text-sm font-bold text-muted-foreground block mb-1">Total Teams *</label>
                                 <input aria-label="Total Teams" type="number" {...register("totalTeams", { min: 2, valueAsNumber: true })} min="2" placeholder="e.g., 8" className="w-full md:w-1/3 p-3 bg-muted border border-border rounded-xl font-bold text-foreground" />
                                 <p className="text-sm text-muted-foreground mt-1">Declared target team count. You must select exactly this many teams below.</p>
                             </div>
                         )}
 
                         {/* Deep Categorization Section */}
-                        <div className="bg-link/50 p-6 rounded-2xl border border-link/30 space-y-4">
-                            <h4 className="text-sm font-black text-foreground capitalize flex items-center gap-2">
+                        <div className="bg-link/50 p-6 rounded-xl border border-link/30 space-y-4">
+                            <h4 className="text-sm font-bold text-foreground capitalize flex items-center gap-2">
                                 <span className="text-lg"><Icon name="tag" /></span> Deep Categorization
                             </h4>
                             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                                 <div>
-                                    <label className="text-sm font-black text-muted-foreground block mb-1">Category</label>
-                                    <select aria-label="Category" {...register("category")} className="w-full p-3 bg-white border border-border rounded-xl font-bold text-foreground focus:ring-2 ring-link/20">
+                                    <label className="text-sm font-bold text-muted-foreground block mb-1">Category</label>
+                                    <select aria-label="Category" {...register("category")} className="w-full p-3 bg-card border border-border rounded-xl font-bold text-foreground focus:ring-2 ring-link/20">
                                         {["School", "College", "University", "Organization", "Business", "Industry", "Club", "International", "Other"].map(c => <option key={c} value={c}>{c}</option>)}
                                     </select>
                                 </div>
                                 <div>
-                                    <label className="text-sm font-black text-muted-foreground block mb-1">Sub-Category / Level</label>
-                                    <input {...register("subCategory")} placeholder="e.g., Primary, CS, Engineering" className="w-full p-3 bg-white border border-border rounded-xl font-bold text-foreground" />
+                                    <label className="text-sm font-bold text-muted-foreground block mb-1">Sub-Category / Level</label>
+                                    <input {...register("subCategory")} placeholder="e.g., Primary, CS, Engineering" className="w-full p-3 bg-card border border-border rounded-xl font-bold text-foreground" />
                                 </div>
                                 <div>
-                                    <label className="text-sm font-black text-muted-foreground block mb-1">Age Group</label>
-                                    <select aria-label="Age Group" {...register("ageGroup")} className="w-full p-3 bg-white border border-border rounded-xl font-bold text-foreground">
+                                    <label className="text-sm font-bold text-muted-foreground block mb-1">Age Group</label>
+                                    <select aria-label="Age Group" {...register("ageGroup")} className="w-full p-3 bg-card border border-border rounded-xl font-bold text-foreground">
                                         {["U-10", "U-13", "U-15", "U-17", "U-19", "Open"].map(a => <option key={a} value={a}>{a}</option>)}
                                     </select>
                                 </div>
                             </div>
                             <div>
-                                <label className="text-sm font-black text-muted-foreground block mb-1">Parent Organization / Institution</label>
+                                <label className="text-sm font-bold text-muted-foreground block mb-1">Parent Organization / Institution</label>
                                 <OrganizationPicker
                                     value={orgSelection.id}
                                     valueName={orgSelection.name}
@@ -345,8 +348,8 @@ export default function ManageEvents() {
                         </div>
 
                         {/* Location / Address Section */}
-                        <div className="bg-muted p-6 rounded-2xl border border-border space-y-4">
-                            <h4 className="text-sm font-black text-foreground capitalize flex items-center gap-2">
+                        <div className="bg-muted p-6 rounded-xl border border-border space-y-4">
+                            <h4 className="text-sm font-bold text-foreground capitalize flex items-center gap-2">
                                 <span className="text-lg"><Icon name="pin" /></span> Location Details
                             </h4>
                             <LocationSelect
@@ -368,20 +371,20 @@ export default function ManageEvents() {
                             />
                             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
                                 <div>
-                                    <label className="text-sm font-black text-muted-foreground block mb-1">Town / Area</label>
-                                    <input {...register("address.town")} placeholder="e.g., North Nazimabad" className="w-full p-3 bg-white border border-border rounded-xl font-bold text-foreground" />
+                                    <label className="text-sm font-bold text-muted-foreground block mb-1">Town / Area</label>
+                                    <input {...register("address.town")} placeholder="e.g., North Nazimabad" className="w-full p-3 bg-card border border-border rounded-xl font-bold text-foreground" />
                                 </div>
                                 <div>
-                                    <label className="text-sm font-black text-muted-foreground block mb-1">District</label>
-                                    <input {...register("address.district")} placeholder="e.g., Central" className="w-full p-3 bg-white border border-border rounded-xl font-bold text-foreground" />
+                                    <label className="text-sm font-bold text-muted-foreground block mb-1">District</label>
+                                    <input {...register("address.district")} placeholder="e.g., Central" className="w-full p-3 bg-card border border-border rounded-xl font-bold text-foreground" />
                                 </div>
                                 <div>
-                                    <label className="text-sm font-black text-muted-foreground block mb-1">City</label>
-                                    <input {...register("address.city")} placeholder="e.g., Karachi" className="w-full p-3 bg-white border border-border rounded-xl font-bold text-foreground" />
+                                    <label className="text-sm font-bold text-muted-foreground block mb-1">City</label>
+                                    <input {...register("address.city")} placeholder="e.g., Karachi" className="w-full p-3 bg-card border border-border rounded-xl font-bold text-foreground" />
                                 </div>
                                 <div>
-                                    <label className="text-sm font-black text-muted-foreground block mb-1">Province</label>
-                                    <input {...register("address.province")} placeholder="e.g., Sindh" className="w-full p-3 bg-white border border-border rounded-xl font-bold text-foreground" />
+                                    <label className="text-sm font-bold text-muted-foreground block mb-1">Province</label>
+                                    <input {...register("address.province")} placeholder="e.g., Sindh" className="w-full p-3 bg-card border border-border rounded-xl font-bold text-foreground" />
                                 </div>
                             </div>
                         </div>
@@ -389,10 +392,10 @@ export default function ManageEvents() {
                         {/* Dynamic Placeholders for Series Matches */}
                         {selectedType === "series" && selectedTotalMatches > 0 && (
                             <div className="bg-muted p-4 border border-border rounded-xl space-y-3">
-                                <h4 className="text-sm font-black text-foreground mb-2">Match Schedule Configuration</h4>
+                                <h4 className="text-sm font-bold text-foreground mb-2">Match Schedule Configuration</h4>
                                 <p className="text-sm text-muted-foreground mb-4">Set dates, times, and venues for each match in the series to auto-create them.</p>
                                 {[...Array(parseInt(selectedTotalMatches) || 0)].map((_, i) => (
-                                    <div key={i} className="grid grid-cols-1 md:grid-cols-3 gap-3 p-3 bg-white border border-border rounded-lg shadow-sm focus-within:ring-2 ring-link/20">
+                                    <div key={i} className="grid grid-cols-1 md:grid-cols-3 gap-3 p-3 bg-card border border-border rounded-lg focus-within:ring-2 ring-link/20">
                                         <div>
                                             <label className="text-sm font-bold capitalize text-muted-foreground block mb-1">Match {i + 1} Date</label>
                                             <input aria-label={`Match ${i + 1} Date`} type="date" {...register(`seriesMatches.${i}.date`)} className="w-full p-2 bg-muted border border-border rounded text-sm font-bold text-foreground focus:outline-none" />
@@ -411,7 +414,7 @@ export default function ManageEvents() {
                         )}
 
                         <div>
-                            <label className="text-sm font-black text-muted-foreground block mb-1">Venue</label>
+                            <label className="text-sm font-bold text-muted-foreground block mb-1">Venue</label>
                             <input {...register("venue")} placeholder="e.g., National Stadium, Karachi" className="w-full p-3 bg-muted border border-border rounded-xl font-bold text-foreground" />
                         </div>
 
@@ -419,15 +422,15 @@ export default function ManageEvents() {
                         {selectedType && (
                             <>
                                 <div>
-                                    <label className="text-sm font-black capitalize text-muted-foreground block mb-2">
+                                    <label className="text-sm font-bold capitalize text-muted-foreground block mb-2">
                                         Teams *{" "}
-                                        <span className={`ml-1 px-2 py-0.5 rounded-full text-sm font-black capitalize ${selectedTeams.length === expectedTeams && expectedTeams > 0 ? "bg-success/5 text-success" : "bg-warning-soft text-warning"}`}>
+                                        <span className={`ml-1 px-2 py-0.5 rounded-full text-sm font-bold capitalize ${selectedTeams.length === expectedTeams && expectedTeams > 0 ? "bg-success/5 text-success" : "bg-warning-soft text-warning"}`}>
                                             Selected: {selectedTeams.length} / {selectedType === "single-match" ? 2 : (selectedTotalTeams || 0)} teams
                                         </span>
                                     </label>
                                     <div className="max-h-48 overflow-y-auto border rounded-xl p-3 space-y-2 bg-muted">
                                         {teams.map(team => (
-                                            <label key={team._id} className="flex items-center gap-3 p-2 bg-white rounded-lg border border-border cursor-pointer hover:bg-link/10">
+                                            <label key={team._id} className="flex items-center gap-3 p-2 bg-card rounded-lg border border-border cursor-pointer hover:bg-link/10">
                                                 <input type="checkbox" value={team._id} {...register("teams")} className="w-4 h-4" />
                                                 {team.logo && <img src={team.logo} alt={team.name} className="w-6 h-6 rounded object-cover" />}
                                                 <span className="text-sm font-bold text-foreground">{team.name}</span>
@@ -448,16 +451,16 @@ export default function ManageEvents() {
                         )}
 
                         <div>
-                            <label className="text-sm font-black text-muted-foreground block mb-1">Description</label>
+                            <label className="text-sm font-bold text-muted-foreground block mb-1">Description</label>
                             <textarea {...register("description")} rows={2} placeholder="Brief description of the event" className="w-full p-3 bg-muted border border-border rounded-xl font-bold text-foreground" />
                         </div>
 
                         <div className="flex gap-3 pt-4 border-t items-center">
-                            <button type="submit" disabled={loading || !teamsReady} className="flex-1 bg-night hover:bg-night/90 text-night-foreground py-3 rounded-xl font-black text-sm capitalize shadow-xl disabled:opacity-50 disabled:cursor-not-allowed">
+                            <button type="submit" disabled={loading || !teamsReady} className="flex-1 py-3 rounded-lg font-semibold text-sm disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2 min-h-12 bg-primary text-primary-foreground hover:bg-primary/90">
                                 {loading ? "Saving..." : editingId ? "Update Event" : "Create Event"}
                             </button>
                             {editingId && (
-                                <button type="button" onClick={() => { setEditingId(null); setOrgSelection({ id: null, name: "" }); reset(); }} className="px-6 py-3 bg-muted hover:bg-accent text-muted-foreground rounded-xl font-black text-sm capitalize">
+                                <button type="button" onClick={() => { setEditingId(null); setOrgSelection({ id: null, name: "" }); reset(); }} className="px-6 py-3 bg-muted hover:bg-accent text-muted-foreground rounded-xl font-bold text-sm capitalize">
                                     Cancel
                                 </button>
                             )}
@@ -469,11 +472,11 @@ export default function ManageEvents() {
             {/* Events List */}
             <div className="space-y-4">
                 {loading && events.length === 0 ? (
-                    <div className="flex justify-center py-20"><div className="w-10 h-10 border-4 border-cric-accent border-t-transparent rounded-full animate-spin" /></div>
+                    <div className="flex justify-center py-20"><div className="w-10 h-10 border-4 border-link border-t-transparent rounded-full animate-spin" /></div>
                 ) : filtered.length === 0 ? (
-                    <div className="bg-white rounded-2xl shadow-xl p-16 text-center border border-border">
+                    <div className="bg-card rounded-xl p-16 text-center border border-border">
                         <span className="text-5xl block mb-4"><Icon name="bat" /></span>
-                        <h4 className="text-xl font-black text-foreground">No Events Found</h4>
+                        <h4 className="text-xl font-bold text-foreground">No Events Found</h4>
                         <p className="text-muted-foreground text-sm mt-2">Create your first event to get started</p>
                     </div>
                 ) : (
@@ -482,19 +485,19 @@ export default function ManageEvents() {
                         const squadReady = (ev.eventSquads || []).filter(s => s.players?.length >= 11).length;
                         const totalTeams = ev.teams?.length || 0;
                         return (
-                            <div key={ev._id} className="bg-white rounded-2xl shadow-lg overflow-hidden border border-border hover:shadow-xl transition-all">
+                            <div key={ev._id} className="bg-card rounded-xl overflow-hidden border border-border transition-colors">
                                 <div className="p-5">
                                     <div className="flex items-start justify-between mb-3">
                                         <div className="flex items-center gap-4">
                                             {ev.logo ? (
                                                 <img src={ev.logo} alt={ev.name} className="w-14 h-14 rounded-xl object-cover border-2 border-border" />
                                             ) : (
-                                                <div className="w-14 h-14 rounded-xl bg-night flex items-center justify-center text-white font-black text-xl">
+                                                <div className="w-14 h-14 rounded-xl flex items-center justify-center font-bold text-xl bg-muted text-foreground">
                                                     <Icon name={et?.icon || "bat"} />
                                                 </div>
                                             )}
                                             <div>
-                                                <h4 className="font-black text-lg text-foreground capitalize tracking-tight">{ev.name}</h4>
+                                                <h4 className="font-bold text-lg text-foreground capitalize">{ev.name}</h4>
                                                 <div className="flex items-center gap-3 mt-1">
                                                     <span className="px-2 py-0.5 bg-link/10 text-link rounded-full text-sm font-bold capitalize">{et?.label}</span>
                                                     <span className="px-2 py-0.5 bg-link/10 text-link rounded-full text-sm font-bold capitalize">{ev.format}</span>
@@ -508,11 +511,11 @@ export default function ManageEvents() {
                                     </div>
 
                                     <div className="grid grid-cols-2 md:grid-cols-5 gap-3 text-sm mb-4">
-                                        <div><span className="text-muted-foreground font-bold block">Teams</span><span className="text-foreground font-black">{totalTeams}</span></div>
-                                        <div><span className="text-muted-foreground font-bold block">Matches</span><span className="text-foreground font-black">{ev.totalMatches || 0} planned</span></div>
-                                        <div><span className="text-muted-foreground font-bold block">Created</span><span className="text-foreground font-black">{ev.matches?.length || 0}</span></div>
-                                        <div><span className="text-muted-foreground font-bold block">Start</span><span className="text-foreground font-black">{ev.startDate ? new Date(ev.startDate).toLocaleDateString() : "TBD"}</span></div>
-                                        <div><span className="text-muted-foreground font-bold block">Venue</span><span className="text-foreground font-black truncate">{ev.venue || "TBD"}</span></div>
+                                        <div><span className="text-muted-foreground font-bold block">Teams</span><span className="text-foreground font-bold">{totalTeams}</span></div>
+                                        <div><span className="text-muted-foreground font-bold block">Matches</span><span className="text-foreground font-bold">{ev.totalMatches || 0} planned</span></div>
+                                        <div><span className="text-muted-foreground font-bold block">Created</span><span className="text-foreground font-bold">{ev.matches?.length || 0}</span></div>
+                                        <div><span className="text-muted-foreground font-bold block">Start</span><span className="text-foreground font-bold">{ev.startDate ? new Date(ev.startDate).toLocaleDateString() : "TBD"}</span></div>
+                                        <div><span className="text-muted-foreground font-bold block">Venue</span><span className="text-foreground font-bold truncate">{ev.venue || "TBD"}</span></div>
                                     </div>
 
                                     {/* Squad Warning */}
@@ -528,7 +531,7 @@ export default function ManageEvents() {
 
                                     {/* Action Buttons */}
                                     <div className="flex flex-wrap gap-2">
-                                        <Link to={`/admin/events/${ev._id}`} className="px-3 py-1.5 bg-night hover:bg-night/90 text-night-foreground rounded-lg text-sm font-bold transition-colors">
+                                        <Link to={`/admin/events/${ev._id}`} className="px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors inline-flex items-center justify-center gap-2 min-h-11 border border-border bg-card text-foreground hover:bg-accent">
                                             <Icon name="list" /> View Details
                                         </Link>
                                         {/* Squad buttons for multi-team events */}

@@ -27,14 +27,14 @@ export default function PasswordField({ label, placeholder, error, inputProps, c
   return (
     <div>
       {label && (
-        <label className="block text-sm font-bold capitalize text-cric-muted mb-2">
+        <label className="block text-sm font-bold capitalize text-muted-foreground mb-2">
           {label}
         </label>
       )}
       <div className="relative">
         <input
           type={show ? "text" : "password"}
-          className={`w-full px-4 py-3 pr-12 bg-cric-bg border border-cric-border rounded-xl focus:ring-2 focus:ring-cric-accent outline-none font-bold text-cric-text ${className}`}
+          className={`w-full px-4 py-3 pr-12 bg-background border border-border rounded-xl focus:ring-2 focus:ring-link outline-none font-bold text-foreground ${className}`}
           placeholder={placeholder}
           {...inputProps}
         />
@@ -42,7 +42,7 @@ export default function PasswordField({ label, placeholder, error, inputProps, c
           type="button"
           onClick={() => setShow((s) => !s)}
           aria-label={show ? "Hide password" : "Show password"}
-          className="absolute right-3 top-1/2 -translate-y-1/2 text-cric-muted hover:text-cric-text transition-colors"
+          className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
         >
           <EyeIcon hidden={!show} />
         </button>

@@ -8,8 +8,8 @@ const optionClass = (selected, disabled) =>
   [
     "flex w-full items-start gap-3 rounded-xl border p-3 text-left transition",
     selected
-      ? "border-cric-accent bg-cric-accent/5 ring-2 ring-cric-accent/20"
-      : "border-cric-border bg-cric-bg hover:border-cric-accent/50",
+      ? "border-link bg-link/5 ring-2 ring-link/20"
+      : "border-border bg-background hover:border-link/50",
     disabled ? "opacity-60" : "",
   ].join(" ");
 
@@ -32,8 +32,8 @@ export function OrgTypePicker({ value, onChange, disabled = false }) {
             >
               <span aria-hidden="true" className="text-xl leading-none"><Icon name={type.icon} /></span>
               <span className="min-w-0">
-                <span className="block text-sm font-black text-cric-text">{type.label}</span>
-                <span className="mt-1 block text-sm font-semibold leading-snug text-cric-muted">
+                <span className="block text-sm font-bold text-foreground">{type.label}</span>
+                <span className="mt-1 block text-sm font-semibold leading-snug text-muted-foreground">
                   {type.description}
                 </span>
               </span>
@@ -52,7 +52,7 @@ export function OrgTypeDetails({ orgType, value = {}, onChange, disabled = false
 
   return (
     <div className={cardSubtle}>
-      <p className="text-sm font-black capitalize text-cric-muted">
+      <p className="text-sm font-bold capitalize text-muted-foreground">
         {ORG_TYPES.find((type) => type.value === orgType)?.label} details
       </p>
       <div className="mt-3 grid gap-4 sm:grid-cols-2">

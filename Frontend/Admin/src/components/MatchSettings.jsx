@@ -108,19 +108,19 @@ const MatchSettings = ({ match, onClose, onUpdate }) => {
             onCancel={() => setConfirmModal({ open: false })}
         />
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-            <div className="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-hidden">
+            <div className="bg-card rounded-xl w-full max-w-2xl max-h-[90vh] overflow-hidden">
                 {/* Header */}
-                <div className="bg-night text-white p-6">
+                <div className="p-6 bg-card text-card-foreground border-b border-border">
                     <div className="flex justify-between items-center">
                         <div>
-                            <h2 className="text-2xl font-black tracking-tight">Match Settings</h2>
-                            <p className="text-night-muted text-sm mt-1">
+                            <h2 className="text-2xl font-bold">Match Settings</h2>
+                            <p className="text-muted-foreground text-sm mt-1">
                                 {match.teams?.[0]?.name || 'Team A'} vs {match.teams?.[1]?.name || 'Team B'}
                             </p>
                         </div>
                         <button
                             onClick={onClose}
-                            className="text-white hover:bg-white/20 rounded-lg p-2 transition-colors"
+                            className="text-foreground hover:bg-accent rounded-lg p-2 transition-colors"
                         >
                             ✕
                         </button>
@@ -137,7 +137,7 @@ const MatchSettings = ({ match, onClose, onUpdate }) => {
                         <button
                             key={tab.key}
                             onClick={() => setActiveTab(tab.key)}
-                            className={`flex-1 py-3 text-sm font-black capitalize transition-all ${activeTab === tab.key ? 'bg-night text-night-foreground' : 'text-muted-foreground hover:bg-accent'}`}
+                            className={`flex-1 py-3 text-sm font-bold capitalize transition-colors ${activeTab === tab.key ? 'bg-link text-link-foreground' : 'text-muted-foreground hover:bg-accent'}`}
                         >
                             {tab.label}
                         </button>
@@ -150,10 +150,10 @@ const MatchSettings = ({ match, onClose, onUpdate }) => {
                     {activeTab === 'overs' && (
                         <div className="space-y-6">
                             <div>
-                                <h3 className="text-sm font-black text-foreground mb-3">Adjust Overs</h3>
+                                <h3 className="text-sm font-bold text-foreground mb-3">Adjust Overs</h3>
                                 <div className="bg-muted rounded-xl p-4 mb-4">
                                     <p className="text-sm text-muted-foreground mb-1">Current Overs</p>
-                                    <p className="text-3xl font-black text-foreground">{match.totalOvers || 20}</p>
+                                    <p className="text-3xl font-bold text-foreground">{match.totalOvers || 20}</p>
                                 </div>
                                 <div className="mb-4">
                                     <label className="text-sm font-bold text-muted-foreground mb-2 block">New Overs</label>
@@ -170,14 +170,14 @@ const MatchSettings = ({ match, onClose, onUpdate }) => {
                                     <button
                                         onClick={handleReduceOvers}
                                         disabled={loading || newOvers >= match.totalOvers}
-                                        className="bg-primary hover:bg-primary/90 text-primary-foreground py-3 rounded-xl font-black text-sm capitalize disabled:opacity-50"
+                                        className="bg-primary hover:bg-primary/90 text-primary-foreground py-3 rounded-xl font-bold text-sm capitalize disabled:opacity-50"
                                     >
                                         Reduce Overs
                                     </button>
                                     <button
                                         onClick={handleIncreaseOvers}
                                         disabled={loading || newOvers <= match.totalOvers}
-                                        className="bg-success hover:bg-success/90 text-success-foreground py-3 rounded-xl font-black text-sm capitalize disabled:opacity-50"
+                                        className="bg-success hover:bg-success/90 text-success-foreground py-3 rounded-xl font-bold text-sm capitalize disabled:opacity-50"
                                     >
                                         Increase Overs
                                     </button>
@@ -200,7 +200,7 @@ const MatchSettings = ({ match, onClose, onUpdate }) => {
                         <div className="space-y-6">
                             <div>
                                 <div className="flex items-center justify-between mb-4">
-                                    <h3 className="text-sm font-black text-foreground">Decision Review System</h3>
+                                    <h3 className="text-sm font-bold text-foreground">Decision Review System</h3>
                                     <label className="flex items-center gap-2">
                                         <input
                                             type="checkbox"
@@ -218,7 +218,7 @@ const MatchSettings = ({ match, onClose, onUpdate }) => {
                                             <div key={team._id} className="bg-muted rounded-xl p-4">
                                                 <div className="flex items-center justify-between mb-3">
                                                     <h4 className="font-bold text-sm text-foreground">{team.name}</h4>
-                                                    <span className="text-lg font-black text-link">
+                                                    <span className="text-lg font-bold text-link">
                                                         {drsRemaining[`team${idx + 1}`]} reviews left
                                                     </span>
                                                 </div>
@@ -251,7 +251,7 @@ const MatchSettings = ({ match, onClose, onUpdate }) => {
                     {activeTab === 'superover' && (
                         <div className="space-y-6">
                             <div>
-                                <h3 className="text-sm font-black text-foreground mb-3">Super Over</h3>
+                                <h3 className="text-sm font-bold text-foreground mb-3">Super Over</h3>
                                 <div className="bg-primary/15 border border-warning/40 rounded-xl p-4 mb-4">
                                     <p className="text-sm font-bold text-link mb-2"><Icon name="warning" /> When to Use Super Over</p>
                                     <ul className="text-sm text-link space-y-1">
@@ -276,7 +276,7 @@ const MatchSettings = ({ match, onClose, onUpdate }) => {
                                     <button
                                         onClick={handleSuperOver}
                                         disabled={loading}
-                                        className="w-full bg-night hover:bg-night/90 text-night-foreground py-4 rounded-xl font-black text-sm capitalize disabled:opacity-50"
+                                        className="w-full py-4 rounded-lg font-semibold text-sm disabled:opacity-50 inline-flex items-center justify-center gap-2 min-h-12 bg-primary text-primary-foreground hover:bg-primary/90"
                                     >
                                         Start Super Over
                                     </button>
@@ -300,7 +300,7 @@ const MatchSettings = ({ match, onClose, onUpdate }) => {
                 <div className="border-t border-border p-4 bg-muted">
                     <button
                         onClick={onClose}
-                        className="w-full bg-muted hover:bg-accent text-foreground font-black text-sm capitalize rounded-xl py-3"
+                        className="w-full bg-muted hover:bg-accent text-foreground font-bold text-sm capitalize rounded-xl py-3"
                     >
                         Close
                     </button>

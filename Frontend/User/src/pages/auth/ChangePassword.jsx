@@ -93,10 +93,10 @@ export default function ChangePassword() {
   return (
     <div className="mx-auto w-full max-w-2xl px-4 py-10">
       <p className={eyebrow}>{changingTemporary ? "One last step" : "Your account"}</p>
-      <h1 className="mt-2 text-3xl font-black text-cric-text">
+      <h1 className="mt-2 text-3xl font-bold text-foreground">
         {hasPassword || passwordStateUnknown ? "Change password" : "Set a password"}
       </h1>
-      <p className="mt-2 text-sm font-semibold text-cric-muted">
+      <p className="mt-2 text-sm font-semibold text-muted-foreground">
         {changingTemporary
           ? "You signed in with a temporary password. Choose a new password that only you know."
           : hasPassword
@@ -133,7 +133,7 @@ export default function ChangePassword() {
                   required={hasPassword}
                 />
                 {passwordStateUnknown ? (
-                  <p className="mt-1 text-sm font-semibold text-cric-muted">
+                  <p className="mt-1 text-sm font-semibold text-muted-foreground">
                     Leave blank if you have never set a password.
                   </p>
                 ) : null}
@@ -173,7 +173,7 @@ export default function ChangePassword() {
               />
             </div>
 
-            <label className="flex items-center gap-2 text-sm font-bold text-cric-muted">
+            <label className="flex items-center gap-2 text-sm font-bold text-muted-foreground">
               <input
                 type="checkbox"
                 checked={showPasswords}
@@ -183,7 +183,7 @@ export default function ChangePassword() {
               Show passwords
             </label>
 
-            <p className="text-sm font-semibold text-cric-muted">
+            <p className="text-sm font-semibold text-muted-foreground">
               Use at least 8 characters, including a letter and a number.
             </p>
 

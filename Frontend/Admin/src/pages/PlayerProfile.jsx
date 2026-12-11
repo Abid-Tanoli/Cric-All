@@ -45,10 +45,10 @@ export default function PlayerProfile() {
 
     if (loading) {
         return (
-            <div className="min-h-screen bg-muted p-6 lg:p-10 flex items-center justify-center">
+            <div className="flex min-h-[50vh] items-center justify-center">
                 <div className="text-center">
                     <div className="inline-block animate-spin rounded-full h-12 w-12 border-4 border-link border-t-transparent"></div>
-                    <p className="mt-4 text-sm font-black text-muted-foreground capitalize">
+                    <p className="mt-4 text-sm font-bold text-muted-foreground capitalize">
                         Loading player...
                     </p>
                 </div>
@@ -58,8 +58,8 @@ export default function PlayerProfile() {
 
     if (!player) {
         return (
-            <div className="min-h-screen bg-muted p-6 lg:p-10 flex items-center justify-center">
-                <p className="text-xl font-black text-muted-foreground">Player not found</p>
+            <div className="flex min-h-[50vh] items-center justify-center">
+                <p className="text-xl font-bold text-muted-foreground">Player not found</p>
             </div>
         );
     }
@@ -70,7 +70,7 @@ export default function PlayerProfile() {
     const bowlingStats = player.stats || {};
 
     return (
-        <div className="min-h-screen bg-muted p-6 lg:p-10">
+        <div className="min-w-0">
             {/* Back Button */}
             <button
                 onClick={() => navigate(-1)}
@@ -80,21 +80,21 @@ export default function PlayerProfile() {
             </button>
 
             {/* Header */}
-            <div className={`${bgColor} rounded-2xl shadow-xl p-8 mb-8 border-2`}>
+            <div className={`${bgColor} rounded-xl p-8 mb-8 border-2`}>
                 <div className="flex flex-col md:flex-row items-center gap-6">
                     {player.imageUrl ? (
                         <img
                             src={player.imageUrl}
                             alt={player.name}
-                            className="w-32 h-32 rounded-full object-cover border-4 border-white shadow-lg"
+                            className="w-32 h-32 rounded-full object-cover border-4 border-white"
                         />
                     ) : (
-                        <div className="w-32 h-32 rounded-full bg-white/20 flex items-center justify-center text-5xl shadow-lg">
+                        <div className="w-32 h-32 rounded-full bg-white/20 flex items-center justify-center text-5xl">
                             <Icon name={roleIcon} />
                         </div>
                     )}
                     <div className="text-center md:text-left">
-                        <h1 className="text-4xl font-black text-foreground">{player.name}</h1>
+                        <h1 className="text-4xl font-bold text-foreground">{player.name}</h1>
                         <p className="mt-1 flex items-center justify-center gap-2 text-lg font-bold text-muted-foreground md:justify-start">
                             <span><Icon name={roleIcon} /> {player.playingRole}</span>
                             <BattingPositionBadge value={player.battingPosition} />
@@ -108,31 +108,31 @@ export default function PlayerProfile() {
 
             {/* Info Cards */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-                <div className="bg-white rounded-xl shadow-lg p-4 text-center border border-border">
-                    <p className="text-sm font-black text-muted-foreground">Team</p>
-                    <p className="text-lg font-black text-foreground mt-1">
+                <div className="bg-card rounded-xl p-4 text-center border border-border">
+                    <p className="text-sm font-bold text-muted-foreground">Team</p>
+                    <p className="text-lg font-bold text-foreground mt-1">
                         {player.team?.name || "Unassigned"}
                     </p>
                 </div>
-                <div className="bg-white rounded-xl shadow-lg p-4 text-center border border-border">
-                    <p className="text-sm font-black text-muted-foreground">Campus</p>
-                    <p className="text-lg font-black text-foreground mt-1">{player.Campus || "-"}</p>
+                <div className="bg-card rounded-xl p-4 text-center border border-border">
+                    <p className="text-sm font-bold text-muted-foreground">Campus</p>
+                    <p className="text-lg font-bold text-foreground mt-1">{player.Campus || "-"}</p>
                 </div>
-                <div className="bg-white rounded-xl shadow-lg p-4 text-center border border-border">
-                    <p className="text-sm font-black text-muted-foreground">Matches</p>
-                    <p className="text-lg font-black text-foreground mt-1">{battingStats.matches || 0}</p>
+                <div className="bg-card rounded-xl p-4 text-center border border-border">
+                    <p className="text-sm font-bold text-muted-foreground">Matches</p>
+                    <p className="text-lg font-bold text-foreground mt-1">{battingStats.matches || 0}</p>
                 </div>
-                <div className="bg-white rounded-xl shadow-lg p-4 text-center border border-border">
-                    <p className="text-sm font-black text-muted-foreground">Average</p>
-                    <p className="text-lg font-black text-foreground mt-1">
+                <div className="bg-card rounded-xl p-4 text-center border border-border">
+                    <p className="text-sm font-bold text-muted-foreground">Average</p>
+                    <p className="text-lg font-bold text-foreground mt-1">
                         {(battingStats.average || 0).toFixed(1)}
                     </p>
                 </div>
             </div>
 
             {/* Batting Stats */}
-            <div className="bg-white rounded-2xl shadow-xl border border-border p-6 mb-8">
-                <h2 className="text-xl font-black text-foreground mb-4"><Icon name="bat" /> Batting statistics</h2>
+            <div className="bg-card rounded-xl border border-border p-6 mb-8">
+                <h2 className="text-xl font-bold text-foreground mb-4"><Icon name="bat" /> Batting statistics</h2>
                 <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-4">
                     {[
                         { label: "Runs", value: battingStats.runs || 0 },
@@ -144,7 +144,7 @@ export default function PlayerProfile() {
                         { label: "50s / 100s", value: `${battingStats.fifties || 0} / ${battingStats.hundreds || 0}` },
                     ].map((stat) => (
                         <div key={stat.label} className="text-center p-4 bg-muted rounded-xl">
-                            <p className="text-2xl font-black text-foreground">{stat.value}</p>
+                            <p className="text-2xl font-bold text-foreground">{stat.value}</p>
                             <p className="text-muted-foreground text-sm font-bold capitalize mt-1">{stat.label}</p>
                         </div>
                     ))}
@@ -152,8 +152,8 @@ export default function PlayerProfile() {
             </div>
 
             {/* Bowling Stats */}
-            <div className="bg-white rounded-2xl shadow-xl border border-border p-6 mb-8">
-                <h2 className="text-xl font-black text-foreground mb-4"><Icon name="ball" /> Bowling statistics</h2>
+            <div className="bg-card rounded-xl border border-border p-6 mb-8">
+                <h2 className="text-xl font-bold text-foreground mb-4"><Icon name="ball" /> Bowling statistics</h2>
                 <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-4">
                     {[
                         { label: "Wickets", value: bowlingStats.wickets || 0 },
@@ -165,7 +165,7 @@ export default function PlayerProfile() {
                         { label: "5 Wickets", value: bowlingStats.fiveWickets || 0 },
                     ].map((stat) => (
                         <div key={stat.label} className="text-center p-4 bg-muted rounded-xl">
-                            <p className="text-2xl font-black text-foreground">{stat.value}</p>
+                            <p className="text-2xl font-bold text-foreground">{stat.value}</p>
                             <p className="text-muted-foreground text-sm font-bold capitalize mt-1">{stat.label}</p>
                         </div>
                     ))}
@@ -173,27 +173,27 @@ export default function PlayerProfile() {
             </div>
 
             {/* Playing Profile */}
-            <div className="bg-white rounded-2xl shadow-xl border border-border p-6">
-                <h2 className="text-xl font-black text-foreground mb-4"><Icon name="list" /> Playing profile</h2>
+            <div className="bg-card rounded-xl border border-border p-6">
+                <h2 className="text-xl font-bold text-foreground mb-4"><Icon name="list" /> Playing profile</h2>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                     <div className="flex items-center gap-4 p-4 bg-muted rounded-xl">
                         <span className="text-3xl"><Icon name="bat" /></span>
                         <div>
-                            <p className="text-sm font-black text-muted-foreground">Batting Stance</p>
+                            <p className="text-sm font-bold text-muted-foreground">Batting Stance</p>
                             <p className="font-bold text-foreground">{player.battingStyle}</p>
                         </div>
                     </div>
                     <div className="flex items-center gap-4 p-4 bg-muted rounded-xl">
                         <span className="text-3xl"><Icon name="ball" /></span>
                         <div>
-                            <p className="text-sm font-black text-muted-foreground">Bowling Arm</p>
+                            <p className="text-sm font-bold text-muted-foreground">Bowling Arm</p>
                             <p className="font-bold text-foreground">{player.bowlingStyle}</p>
                         </div>
                     </div>
                     <div className="flex items-center gap-4 p-4 bg-muted rounded-xl">
                         <span className="text-3xl"><Icon name={roleIcon} /></span>
                         <div>
-                            <p className="text-sm font-black text-muted-foreground">Playing Role</p>
+                            <p className="text-sm font-bold text-muted-foreground">Playing Role</p>
                             <p className="font-bold text-foreground">{player.playingRole}</p>
                         </div>
                     </div>

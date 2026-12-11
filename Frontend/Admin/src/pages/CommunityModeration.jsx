@@ -26,7 +26,7 @@ const statusStyles = {
 };
 
 const btn =
-  "px-4 py-2 rounded-lg text-sm font-black capitalize transition-all disabled:opacity-50";
+  "px-4 py-2 rounded-lg text-sm font-bold capitalize transition-colors disabled:opacity-50";
 
 export default function CommunityModeration() {
   const { showToast } = useToast();
@@ -132,14 +132,14 @@ export default function CommunityModeration() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-black tracking-tight text-cric-text">Community Moderation</h1>
-          <p className="mt-1 text-sm font-semibold text-cric-muted">
+          <h1 className="text-xl font-bold text-foreground">Community Moderation</h1>
+          <p className="mt-1 text-sm font-semibold text-muted-foreground">
             Approve new posts, review reported ones, hide or remove content and ban repeat offenders.
           </p>
         </div>
         <button
           onClick={() => navigate("/admin/community/settings")}
-          className="rounded-lg border border-cric-border bg-cric-card px-4 py-2 text-sm font-black capitalize text-cric-muted hover:text-cric-text"
+          className="rounded-lg border border-border bg-card px-4 py-2 text-sm font-bold capitalize text-muted-foreground hover:text-foreground"
         >
           Community settings
         </button>
@@ -150,10 +150,10 @@ export default function CommunityModeration() {
           <button
             key={t.value}
             onClick={() => setStatus(t.value)}
-            className={`rounded-lg border px-4 py-2 text-sm font-black capitalize transition-all ${
+            className={`rounded-lg border px-4 py-2 text-sm font-bold capitalize transition-all ${
               status === t.value
-                ? "border-cric-accent bg-cric-accent text-cric-on-accent"
-                : "border-cric-border bg-cric-card text-cric-muted hover:text-cric-text"
+                ? "border-link bg-link text-link-foreground"
+                : "border-border bg-card text-muted-foreground hover:text-foreground"
             }`}
           >
             {t.label}
@@ -166,11 +166,11 @@ export default function CommunityModeration() {
       )}
 
       {loading && posts.length === 0 ? (
-        <p className="text-sm font-semibold text-cric-muted">Loading...</p>
+        <p className="text-sm font-semibold text-muted-foreground">Loading...</p>
       ) : posts.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-cric-border bg-cric-card p-10 text-center">
-          <p className="text-sm font-black text-cric-text">Nothing in this queue</p>
-          <p className="mt-1 text-sm font-semibold text-cric-muted">
+        <div className="rounded-xl border border-dashed border-border bg-card p-10 text-center">
+          <p className="text-sm font-bold text-foreground">Nothing in this queue</p>
+          <p className="mt-1 text-sm font-semibold text-muted-foreground">
             {status === "pending"
               ? "Posts awaiting approval (approval mode) will appear here."
               : `No ${status} posts right now.`}
@@ -179,30 +179,30 @@ export default function CommunityModeration() {
       ) : (
         <div className="grid gap-4">
           {posts.map((post) => (
-            <article key={post._id} data-testid="queue-post" className="rounded-2xl border border-cric-border bg-cric-card p-5 shadow-sm">
+            <article key={post._id} data-testid="queue-post" className="rounded-xl border border-border bg-card p-5">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className={`rounded-full border px-2.5 py-0.5 text-sm font-black capitalize ${statusStyles[post.status] || statusStyles.pending}`}>
+                    <span className={`rounded-full border px-2.5 py-0.5 text-sm font-bold capitalize ${statusStyles[post.status] || statusStyles.pending}`}>
                       {post.status}
                     </span>
-                    <span className="text-sm font-black capitalize text-cric-muted">{post.kind}</span>
+                    <span className="text-sm font-bold capitalize text-muted-foreground">{post.kind}</span>
                     {post.reportCount > 0 && (
-                      <span className="rounded-full border border-destructive/40 bg-destructive/10 px-2.5 py-0.5 text-sm font-black capitalize text-destructive">
+                      <span className="rounded-full border border-destructive/40 bg-destructive/10 px-2.5 py-0.5 text-sm font-bold capitalize text-destructive">
                         {post.reportCount} report{post.reportCount === 1 ? "" : "s"}
                       </span>
                     )}
                     {isBanned(post) && (
-                      <span className="rounded-full border border-border bg-muted px-2.5 py-0.5 text-sm font-black capitalize text-muted-foreground">
+                      <span className="rounded-full border border-border bg-muted px-2.5 py-0.5 text-sm font-bold capitalize text-muted-foreground">
                         poster banned
                       </span>
                     )}
                   </div>
-                  {post.title ? <h3 className="mt-2 text-sm font-black text-cric-text">{post.title}</h3> : null}
-                  <p className="mt-1 line-clamp-3 whitespace-pre-wrap break-words text-sm font-semibold text-cric-muted">
+                  {post.title ? <h3 className="mt-2 text-sm font-bold text-foreground">{post.title}</h3> : null}
+                  <p className="mt-1 line-clamp-3 whitespace-pre-wrap break-words text-sm font-semibold text-muted-foreground">
                     {post.body || "(no text)"}
                   </p>
-                  <p className="mt-2 text-sm font-bold capitalize text-cric-muted">
+                  <p className="mt-2 text-sm font-bold capitalize text-muted-foreground">
                     {authorName(post)} · {subjectLabel(post)} · {new Date(post.createdAt).toLocaleString()}
                   </p>
                 </div>
@@ -212,13 +212,13 @@ export default function CommunityModeration() {
                       href={post.videoUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-sm font-black capitalize text-cric-accent hover:underline"
+                      className="text-sm font-bold capitalize text-link hover:underline"
                     >
                       Open video <Icon name="external" />
                     </a>
                   ) : null}
                   {Array.isArray(post.media) && post.media.length > 0 ? (
-                    <span className="text-sm font-bold text-cric-muted">{post.media.length} image(s)</span>
+                    <span className="text-sm font-bold text-muted-foreground">{post.media.length} image(s)</span>
                   ) : null}
                 </div>
               </div>
@@ -266,7 +266,7 @@ export default function CommunityModeration() {
                   <button
                     disabled={busyId === post._id}
                     onClick={() => act(post, "restore")}
-                    className={`${btn} border border-cric-border bg-cric-bg text-cric-muted hover:text-cric-text`}
+                    className={`${btn} border border-border bg-background text-muted-foreground hover:text-foreground`}
                   >
                     Restore
                   </button>
@@ -287,7 +287,7 @@ export default function CommunityModeration() {
                       },
                     })
                   }
-                  className={`${btn} border border-border bg-white text-muted-foreground hover:bg-accent`}
+                  className={`${btn} border border-border bg-card text-muted-foreground hover:bg-accent`}
                 >
                   {isBanned(post) ? "Unban poster" : "Ban poster"}
                 </button>
@@ -299,7 +299,7 @@ export default function CommunityModeration() {
 
       {hasMore ? (
         <div className="flex justify-center">
-          <button onClick={() => load()} disabled={loading} className="rounded-lg border border-cric-border bg-cric-card px-6 py-3 text-sm font-black capitalize text-cric-muted hover:text-cric-text disabled:opacity-50">
+          <button onClick={() => load()} disabled={loading} className="rounded-lg border border-border bg-card px-6 py-3 text-sm font-bold capitalize text-muted-foreground hover:text-foreground disabled:opacity-50">
             {loading ? "Loading..." : "Load more"}
           </button>
         </div>

@@ -15,11 +15,11 @@ const parentTypeOf = (type) => TYPES.find((item) => item.value === type)?.parent
 const inputCls =
   "w-full rounded-xl border border-border px-4 py-3 text-sm font-semibold text-foreground focus:outline-none focus:ring-2 focus:ring-ring";
 const btnPrimary =
-  "rounded-xl bg-night px-4 py-2 text-sm font-black capitalize text-night-foreground hover:bg-night/90 disabled:opacity-50";
+  "rounded-lg px-4 py-2 text-sm font-semibold disabled:opacity-50 inline-flex items-center justify-center gap-2 min-h-12 bg-primary text-primary-foreground hover:bg-primary/90";
 const btnGhost =
-  "rounded-xl bg-muted px-4 py-2 text-sm font-black capitalize text-foreground hover:bg-accent disabled:opacity-50";
+  "rounded-xl bg-muted px-4 py-2 text-sm font-bold capitalize text-foreground hover:bg-accent disabled:opacity-50";
 const btnDanger =
-  "rounded-xl bg-destructive px-4 py-2 text-sm font-black capitalize text-destructive-foreground hover:bg-destructive/90 disabled:opacity-50";
+  "rounded-xl bg-destructive px-4 py-2 text-sm font-bold capitalize text-destructive-foreground hover:bg-destructive/90 disabled:opacity-50";
 
 const errorMessage = (error, fallback) => error?.response?.data?.message || error?.message || fallback;
 
@@ -179,11 +179,11 @@ export default function Locations() {
   };
 
   return (
-    <div className="min-h-screen bg-muted p-4 sm:p-6">
+    <div className="min-w-0">
       <div className="mx-auto max-w-6xl space-y-5">
         <header>
-          <p className="text-sm font-black text-muted-foreground">Admin</p>
-          <h1 className="mt-1 text-2xl font-black tracking-tight text-foreground">Locations</h1>
+          <p className="text-sm font-bold text-muted-foreground">Admin</p>
+          <h1 className="mt-1 text-2xl font-bold text-foreground">Locations</h1>
           <p className="mt-1 text-sm font-semibold text-muted-foreground">
             Curated country / province / district / city / town tree and the user suggestion queue.
           </p>
@@ -216,7 +216,7 @@ export default function Locations() {
 
         {tab === "tree" && (
           <>
-            <section className="rounded-2xl bg-white p-4 shadow-sm">
+            <section className="rounded-xl bg-card p-4">
               <div className="grid gap-3 md:grid-cols-4">
                 <label className="text-sm font-bold capitalize text-muted-foreground">
                   Level
@@ -261,8 +261,8 @@ export default function Locations() {
               </div>
             </section>
 
-            <section className="rounded-2xl bg-white p-4 shadow-sm">
-              <h2 className="text-sm font-black text-foreground">Add a location</h2>
+            <section className="rounded-xl bg-card p-4">
+              <h2 className="text-sm font-bold text-foreground">Add a location</h2>
               <form onSubmit={submitAdd} className="mt-3 grid gap-3 md:grid-cols-4">
                 <label className="text-sm font-bold capitalize text-muted-foreground">
                   Level
@@ -314,8 +314,8 @@ export default function Locations() {
               </form>
             </section>
 
-            <section className="rounded-2xl bg-white p-4 shadow-sm">
-              <h2 className="text-sm font-black capitalize text-foreground">
+            <section className="rounded-xl bg-card p-4">
+              <h2 className="text-sm font-bold capitalize text-foreground">
                 {typeLabel(filters.type)}s {loading ? "· loading…" : `· ${rows.length}`}
               </h2>
               {rows.length === 0 && !loading ? (
@@ -324,7 +324,7 @@ export default function Locations() {
                 <div className="mt-3 overflow-x-auto">
                   <table className="w-full min-w-[640px] text-left text-sm">
                     <thead>
-                      <tr className="text-sm font-black capitalize text-muted-foreground">
+                      <tr className="text-sm font-bold capitalize text-muted-foreground">
                         <th className="py-2">Name</th>
                         <th className="py-2">Parent</th>
                         <th className="py-2">Source</th>
@@ -347,14 +347,14 @@ export default function Locations() {
                           <td className="py-2 text-sm text-muted-foreground">{row.source || "—"}</td>
                           <td className="py-2">
                             <span
-                              className={`rounded-full px-2 py-1 text-sm font-black capitalize ${
+                              className={`rounded-full px-2 py-1 text-sm font-bold capitalize ${
                                 row.active ? "bg-success/5 text-success" : "bg-border text-muted-foreground"
                               }`}
                             >
                               {row.active ? "Active" : "Inactive"}
                             </span>
                             {!row.approved && (
-                              <span className="ml-1 rounded-full bg-warning-soft px-2 py-1 text-sm font-black capitalize text-warning">
+                              <span className="ml-1 rounded-full bg-warning-soft px-2 py-1 text-sm font-bold capitalize text-warning">
                                 Unapproved
                               </span>
                             )}
@@ -389,8 +389,8 @@ export default function Locations() {
         )}
 
         {tab === "suggestions" && (
-          <section className="rounded-2xl bg-white p-4 shadow-sm">
-            <h2 className="text-sm font-black capitalize text-foreground">
+          <section className="rounded-xl bg-card p-4">
+            <h2 className="text-sm font-bold capitalize text-foreground">
               Suggested locations {suggestionsLoading ? "· loading…" : `· ${suggestions.length}`}
             </h2>
             <p className="mt-1 text-sm font-semibold text-muted-foreground">
@@ -405,7 +405,7 @@ export default function Locations() {
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div>
                         <p className="font-bold text-foreground">
-                          {row.name} <span className="text-sm font-black capitalize text-muted-foreground">{row.type}</span>
+                          {row.name} <span className="text-sm font-bold capitalize text-muted-foreground">{row.type}</span>
                         </p>
                         <p className="text-sm text-muted-foreground">
                           Parent {row.parent || "—"}
@@ -423,7 +423,7 @@ export default function Locations() {
                       </div>
                     </div>
                     <div className="mt-2 flex flex-wrap items-end gap-2">
-                      <label className="text-sm font-black capitalize text-muted-foreground">
+                      <label className="text-sm font-bold capitalize text-muted-foreground">
                         Merge into (target id)
                         <input
                           aria-label={`Merge ${row.name} into`}

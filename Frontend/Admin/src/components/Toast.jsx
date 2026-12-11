@@ -25,7 +25,7 @@ export function ToastProvider({ children }) {
     success: 'bg-success border-success text-success-foreground',
     error: 'bg-destructive border-destructive text-destructive-foreground',
     warning: 'bg-primary border-warning text-primary-foreground',
-    info: 'bg-night border-input text-night-foreground',
+    info: 'border-border bg-card text-card-foreground',
   };
 
   return (
@@ -35,7 +35,7 @@ export function ToastProvider({ children }) {
         {toasts.map(toast => (
           <div
             key={toast.id}
-            className={`px-4 py-3 rounded-xl border-2 shadow-xl animate-slide-in-right cursor-pointer ${styleMap[toast.type] || styleMap.info}`}
+            className={`px-4 py-3 rounded-xl border-2 shadow-md animate-slide-in-right cursor-pointer ${styleMap[toast.type] || styleMap.info}`}
             onClick={() => removeToast(toast.id)}
           >
             <p className="font-bold text-sm">{toast.message}</p>

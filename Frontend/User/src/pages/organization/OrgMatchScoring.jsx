@@ -27,13 +27,13 @@ const signedInUserId = () => {
 
 function AccessMessage({ title, children, orgId }) {
   return (
-    <div className="min-h-[65vh] bg-cric-bg px-4 py-10 text-cric-text">
-      <div className="mx-auto max-w-xl rounded-2xl border border-cric-border bg-cric-card p-6 text-center shadow-sm sm:p-10">
-        <h1 className="text-2xl font-black">{title}</h1>
-        <p className="mt-3 text-sm font-semibold text-cric-muted">{children}</p>
+    <div className="min-h-[65vh] bg-background px-4 py-10 text-foreground">
+      <div className="mx-auto max-w-xl rounded-xl border border-border bg-card p-6 text-center sm:p-10">
+        <h1 className="text-2xl font-bold">{title}</h1>
+        <p className="mt-3 text-sm font-semibold text-muted-foreground">{children}</p>
         <Link
           to={`/organization?org=${orgId}`}
-          className="mt-6 inline-flex min-h-12 items-center justify-center rounded-xl bg-cric-accent px-6 py-3 text-sm font-black text-cric-on-accent"
+          className="mt-6 inline-flex min-h-12 items-center justify-center rounded-xl bg-link px-6 py-3 text-sm font-bold text-link-foreground"
         >
           Back to organization
         </Link>
@@ -209,7 +209,7 @@ export default function OrgMatchScoring() {
   }), [orgId, orgMatches, matchAllowed, canSetup, navigate]);
 
   if (loading) {
-    return <div className="flex min-h-[65vh] items-center justify-center bg-cric-bg text-sm font-bold text-cric-muted">Checking match access…</div>;
+    return <div className="flex min-h-[65vh] items-center justify-center bg-background text-sm font-bold text-muted-foreground">Checking match access…</div>;
   }
   if (error) {
     return <AccessMessage orgId={orgId} title="Could not open match">{error}</AccessMessage>;
@@ -259,7 +259,7 @@ export default function OrgMatchScoring() {
 
   return (
     <ScoringAdaptersProvider value={adapters}>
-      <div className="min-h-screen max-w-full overflow-x-hidden bg-cric-bg">
+      <div className="min-h-screen max-w-full overflow-x-hidden bg-background">
         <div className="flex flex-wrap justify-end gap-2 px-3 pt-3">
           <Button
             variant="outline"
@@ -278,7 +278,7 @@ export default function OrgMatchScoring() {
         <SharedManageScore matchId={matchId} tabId={tab || "live"} />
         <div className="fixed right-3 top-3 z-[10000] flex max-w-sm flex-col gap-2" aria-live="polite">
           {toasts.map((toast) => (
-            <div key={toast.id} role="status" className={`rounded-xl border px-4 py-3 text-sm font-bold shadow-lg ${toast.type === "error" ? "border-destructive/40 bg-destructive/10 text-destructive" : "border-cric-border bg-cric-card text-cric-text"}`}>
+            <div key={toast.id} role="status" className={`rounded-xl border px-4 py-3 text-sm font-bold ${toast.type === "error" ? "border-destructive/40 bg-destructive/10 text-destructive" : "border-border bg-card text-foreground"}`}>
               {toast.message}
             </div>
           ))}

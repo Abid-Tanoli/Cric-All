@@ -88,7 +88,7 @@ export default function PartnershipBuilder({ batting, ballByBall }) {
                   <span className="text-sm text-muted-foreground w-4">#{idx + 1}</span>
                   <div className="flex-1 h-4 bg-border rounded-full overflow-hidden">
                     <div
-                      className="h-full bg-night rounded-full"
+                      className="h-full rounded-full bg-link"
                       style={{ width: `${(p.runs / (partnerships[0]?.runs || 1)) * 100}%` }}
                     />
                   </div>

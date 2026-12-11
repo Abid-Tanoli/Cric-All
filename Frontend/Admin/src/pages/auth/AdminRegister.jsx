@@ -50,12 +50,12 @@ export default function AdminRegister() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-cric-bg p-6">
+    <div className="min-h-screen flex items-center justify-center bg-background p-6">
       <div className="w-full max-w-md">
-        <div className="bg-cric-card rounded-2xl shadow-xl p-8 border border-cric-border">
+        <div className="bg-card rounded-xl p-8 border border-border">
           <div className="text-center mb-8">
-            <h1 className="text-3xl font-black text-cric-text">Create account</h1>
-            <p className="text-cric-muted mt-2">Join the CricAll Admin Panel</p>
+            <h1 className="text-3xl font-bold text-foreground">Create account</h1>
+            <p className="text-muted-foreground mt-2">Join the CricAll Admin Panel</p>
           </div>
 
           {error && (
@@ -66,13 +66,13 @@ export default function AdminRegister() {
 
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
             <div>
-              <label className="block text-sm font-bold capitalize text-cric-muted mb-2">
+              <label className="block text-sm font-bold capitalize text-muted-foreground mb-2">
                 Full Name
               </label>
               <input
                 {...register("name")}
                 type="text"
-                className="w-full px-4 py-3 bg-cric-bg border border-cric-border rounded-xl focus:ring-2 focus:ring-cric-accent outline-none font-bold text-cric-text"
+                className="w-full px-4 py-3 bg-background border border-border rounded-xl focus:ring-2 focus:ring-link outline-none font-bold text-foreground"
                 placeholder="John Doe"
               />
               {errors.name && (
@@ -81,13 +81,13 @@ export default function AdminRegister() {
             </div>
 
             <div>
-              <label className="block text-sm font-bold capitalize text-cric-muted mb-2">
+              <label className="block text-sm font-bold capitalize text-muted-foreground mb-2">
                 Email Address
               </label>
               <input
                 {...register("email")}
                 type="email"
-                className="w-full px-4 py-3 bg-cric-bg border border-cric-border rounded-xl focus:ring-2 focus:ring-cric-accent outline-none font-bold text-cric-text"
+                className="w-full px-4 py-3 bg-background border border-border rounded-xl focus:ring-2 focus:ring-link outline-none font-bold text-foreground"
                 placeholder="admin@cricall.com"
               />
               {errors.email && (
@@ -111,15 +111,15 @@ export default function AdminRegister() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3 bg-cric-accent hover:bg-primary/90 disabled:opacity-50 text-cric-on-accent font-black text-sm capitalize rounded-xl transition-all shadow-lg"
+              className="w-full py-3 disabled:opacity-50 font-semibold text-sm rounded-lg transition-colors inline-flex items-center justify-center gap-2 min-h-12 bg-primary text-primary-foreground hover:bg-primary/90"
             >
               {loading ? "Creating Account..." : "Create Account"}
             </button>
           </form>
 
-          <p className="mt-6 text-center text-sm text-cric-muted">
+          <p className="mt-6 text-center text-sm text-muted-foreground">
             Already have an account?{" "}
-            <Link to="/admin/login" className="text-cric-accent font-bold hover:underline">
+            <Link to="/admin/login" className="text-link font-bold hover:underline">
               Sign in here
             </Link>
           </p>

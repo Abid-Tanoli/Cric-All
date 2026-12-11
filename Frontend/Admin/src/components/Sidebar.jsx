@@ -137,7 +137,7 @@ export default function Sidebar({ open, onClose }) {
           <BrandMark size={30} chip />
           {/* Spans, not <p>: the app's 360px rule still shrinks every <p> (plan step 4 removes it). */}
           <div className="min-w-0 leading-none">
-            <span className="block font-display text-2xl font-extrabold tracking-tight text-sidebar-foreground">CricAll</span>
+            <span className="block font-display text-2xl font-extrabold text-sidebar-foreground">CricAll</span>
             <span className="mt-0.5 block text-sm font-semibold text-muted-foreground">Admin</span>
           </div>
         </div>

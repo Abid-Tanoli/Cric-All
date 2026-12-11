@@ -45,7 +45,7 @@ const TeamProfile = () => {
 
     if (loading) {
         return (
-            <div className="min-h-screen bg-muted p-6 lg:p-10 flex items-center justify-center">
+            <div className="flex min-h-[50vh] items-center justify-center">
                 <div className="text-center">
                     <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-foreground mx-auto mb-4"></div>
                     <p className="text-muted-foreground font-bold">Loading team profile...</p>
@@ -56,12 +56,12 @@ const TeamProfile = () => {
 
     if (error || !team) {
         return (
-            <div className="min-h-screen bg-muted p-6 lg:p-10 flex items-center justify-center">
+            <div className="flex min-h-[50vh] items-center justify-center">
                 <div className="text-center">
                     <p className="text-destructive font-bold text-xl mb-4">{error || 'Team not found'}</p>
                     <button
                         onClick={() => navigate(-1)}
-                        className="bg-night hover:bg-night/90 text-night-foreground font-black text-sm capitalize rounded-xl px-6 py-3"
+                        className="font-semibold text-sm rounded-lg px-6 py-3 inline-flex items-center justify-center gap-2 min-h-12 bg-primary text-primary-foreground hover:bg-primary/90"
                     >
                         Go Back
                     </button>
@@ -79,7 +79,7 @@ const TeamProfile = () => {
     };
 
     return (
-        <div className="min-h-screen bg-muted p-6 lg:p-10">
+        <div className="min-w-0">
             {/* Header */}
             <div className="mb-8">
                 <button
@@ -88,36 +88,35 @@ const TeamProfile = () => {
                 >
                     &larr; Back
                 </button>
-                <div className="bg-white rounded-2xl shadow-xl border border-border overflow-hidden">
-                    <div className="h-32 bg-night" />
-                    <div className="px-6 pb-6 -mt-16">
+                <div className="bg-card rounded-xl border border-border overflow-hidden">
+                    <div className="p-6">
                         <div className="flex flex-col md:flex-row md:items-end gap-6">
                             {team.logo ? (
                                 <img
                                     src={team.logo}
                                     alt={team.name}
-                                    className="w-32 h-32 rounded-2xl border-4 border-white shadow-lg object-cover bg-white"
+                                    className="w-32 h-32 rounded-xl border border-border object-cover bg-card"
                                 />
                             ) : (
-                                <div className="w-32 h-32 rounded-2xl border-4 border-white shadow-lg bg-night flex items-center justify-center text-night-foreground text-4xl font-black">
+                                <div className="w-32 h-32 rounded-xl border border-border flex items-center justify-center text-4xl font-bold bg-muted text-foreground">
                                     {team.shortName?.toUpperCase() || team.name?.charAt(0)}
                                 </div>
                             )}
                             <div className="flex-1">
-                                <h1 className="text-4xl lg:text-5xl font-black text-foreground">{team.name}</h1>
+                                <h1 className="text-4xl lg:text-5xl font-bold text-foreground">{team.name}</h1>
                                 <p className="text-muted-foreground text-lg">{team.shortName}</p>
                                 {team.owner && <p className="text-muted-foreground">Owner: {team.owner}</p>}
                             </div>
                             <div className="flex gap-2">
                                 <Link
                                     to={`/teams/${id}/edit`}
-                                    className="bg-night hover:bg-night/90 text-night-foreground font-black text-sm capitalize rounded-xl px-6 py-3"
+                                    className="font-semibold text-sm rounded-lg px-6 py-3 inline-flex items-center justify-center gap-2 min-h-12 bg-primary text-primary-foreground hover:bg-primary/90"
                                 >
                                     Edit
                                 </Link>
                                 <button
                                     onClick={() => setShowDeleteConfirm(true)}
-                                    className="bg-destructive hover:bg-destructive/90 text-destructive-foreground font-black text-sm capitalize rounded-xl px-6 py-3"
+                                    className="bg-destructive hover:bg-destructive/90 text-destructive-foreground font-bold text-sm capitalize rounded-xl px-6 py-3"
                                 >
                                     Delete
                                 </button>
@@ -129,30 +128,30 @@ const TeamProfile = () => {
 
             {/* Stats Summary */}
             <div className="grid grid-cols-2 lg:grid-cols-5 gap-4 mb-8">
-                <div className="bg-white rounded-2xl shadow-xl border border-border p-6 text-center">
-                    <p className="text-4xl font-black text-foreground">{players.length}</p>
+                <div className="bg-card rounded-xl border border-border p-6 text-center">
+                    <p className="text-4xl font-bold text-foreground">{players.length}</p>
                     <p className="text-muted-foreground font-bold text-sm mt-1">Total Players</p>
                 </div>
-                <div className="bg-white rounded-2xl shadow-xl border border-border p-6 text-center">
-                    <p className="text-4xl font-black text-link">{playerStats.batsmen}</p>
+                <div className="bg-card rounded-xl border border-border p-6 text-center">
+                    <p className="text-4xl font-bold text-link">{playerStats.batsmen}</p>
                     <p className="text-muted-foreground font-bold text-sm mt-1">Batsmen</p>
                 </div>
-                <div className="bg-white rounded-2xl shadow-xl border border-border p-6 text-center">
-                    <p className="text-4xl font-black text-success">{playerStats.bowlers}</p>
+                <div className="bg-card rounded-xl border border-border p-6 text-center">
+                    <p className="text-4xl font-bold text-success">{playerStats.bowlers}</p>
                     <p className="text-muted-foreground font-bold text-sm mt-1">Bowlers</p>
                 </div>
-                <div className="bg-white rounded-2xl shadow-xl border border-border p-6 text-center">
-                    <p className="text-4xl font-black text-link">{playerStats.allRounders}</p>
+                <div className="bg-card rounded-xl border border-border p-6 text-center">
+                    <p className="text-4xl font-bold text-link">{playerStats.allRounders}</p>
                     <p className="text-muted-foreground font-bold text-sm mt-1">All-Rounders</p>
                 </div>
-                <div className="bg-white rounded-2xl shadow-xl border border-border p-6 text-center">
-                    <p className="text-4xl font-black text-link">{playerStats.wicketKeepers}</p>
+                <div className="bg-card rounded-xl border border-border p-6 text-center">
+                    <p className="text-4xl font-bold text-link">{playerStats.wicketKeepers}</p>
                     <p className="text-muted-foreground font-bold text-sm mt-1">Wicket-Keepers</p>
                 </div>
             </div>
 
             {/* Players List */}
-            <div className="bg-white rounded-2xl shadow-xl border border-border p-6">
+            <div className="bg-card rounded-xl border border-border p-6">
                 <h2 className="text-2xl font-bold text-foreground mb-4">Squad</h2>
                 {players.length === 0 ? (
                     <p className="text-muted-foreground text-center py-8">No players in this team yet.</p>
@@ -160,7 +159,7 @@ const TeamProfile = () => {
                     <div className="overflow-x-auto">
                         <table className="w-full text-sm">
                             <thead>
-                                <tr className="bg-night text-night-foreground">
+                                <tr className="bg-muted text-foreground">
                                     <th className="px-4 py-3 text-left">#</th>
                                     <th className="px-4 py-3 text-left">Player</th>
                                     <th className="px-4 py-3 text-left">Role</th>
@@ -195,7 +194,7 @@ const TeamProfile = () => {
                                         <td className="px-4 py-4 text-center">
                                             <Link
                                                 to={`/players/${player._id}`}
-                                                className="bg-night hover:bg-night/90 text-night-foreground font-black text-sm capitalize rounded-lg px-3 py-2"
+                                                className="font-semibold text-sm rounded-lg px-3 py-2 inline-flex items-center justify-center gap-2 min-h-11 border border-border bg-card text-foreground hover:bg-accent"
                                             >
                                                 View
                                             </Link>
@@ -211,21 +210,21 @@ const TeamProfile = () => {
             {/* Delete Confirmation Modal */}
             {showDeleteConfirm && (
                 <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4">
-                    <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md p-6 text-center">
-                        <h2 className="text-2xl font-black text-foreground mb-4">Delete Team?</h2>
+                    <div className="bg-card rounded-xl w-full max-w-md p-6 text-center">
+                        <h2 className="text-2xl font-bold text-foreground mb-4">Delete Team?</h2>
                         <p className="text-muted-foreground mb-6">
                             Are you sure you want to delete <strong>{team.name}</strong>? This action cannot be undone.
                         </p>
                         <div className="flex gap-3">
                             <button
                                 onClick={handleDelete}
-                                className="bg-destructive hover:bg-destructive/90 text-destructive-foreground font-black text-sm capitalize rounded-xl px-6 py-3 flex-1"
+                                className="bg-destructive hover:bg-destructive/90 text-destructive-foreground font-bold text-sm capitalize rounded-xl px-6 py-3 flex-1"
                             >
                                 Delete
                             </button>
                             <button
                                 onClick={() => setShowDeleteConfirm(false)}
-                                className="bg-muted hover:bg-accent text-foreground font-black text-sm capitalize rounded-xl px-6 py-3 flex-1"
+                                className="bg-muted hover:bg-accent text-foreground font-bold text-sm capitalize rounded-xl px-6 py-3 flex-1"
                             >
                                 Cancel
                             </button>

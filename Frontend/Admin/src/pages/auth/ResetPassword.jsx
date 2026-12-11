@@ -30,12 +30,12 @@ export default function ResetPassword() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-cric-bg p-6">
+    <div className="min-h-screen flex items-center justify-center bg-background p-6">
       <div className="w-full max-w-md">
-        <div className="bg-cric-card rounded-2xl shadow-xl p-6 sm:p-8 border border-cric-border">
+        <div className="bg-card rounded-xl p-6 sm:p-8 border border-border">
           <div className="text-center mb-8">
-            <h1 className="text-3xl font-black text-cric-text">Reset password</h1>
-            <p className="text-cric-muted mt-2">Choose a new password for your account</p>
+            <h1 className="text-3xl font-bold text-foreground">Reset password</h1>
+            <p className="text-muted-foreground mt-2">Choose a new password for your account</p>
           </div>
 
           {error && (
@@ -66,19 +66,19 @@ export default function ResetPassword() {
               }}
             />
 
-            <p className="text-sm text-cric-muted">Use at least 8 characters including a letter and a number.</p>
+            <p className="text-sm text-muted-foreground">Use at least 8 characters including a letter and a number.</p>
 
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3 bg-cric-accent hover:bg-primary/90 disabled:opacity-50 text-cric-on-accent font-black text-sm capitalize rounded-xl transition-all shadow-lg"
+              className="w-full py-3 disabled:opacity-50 font-semibold text-sm rounded-lg transition-colors inline-flex items-center justify-center gap-2 min-h-12 bg-primary text-primary-foreground hover:bg-primary/90"
             >
               {loading ? "Resetting..." : "Reset Password"}
             </button>
           </form>
 
-          <p className="mt-6 text-center text-sm text-cric-muted">
-            <Link to="/admin/login" className="text-cric-accent font-bold hover:underline">
+          <p className="mt-6 text-center text-sm text-muted-foreground">
+            <Link to="/admin/login" className="text-link font-bold hover:underline">
               Back to sign in
             </Link>
           </p>

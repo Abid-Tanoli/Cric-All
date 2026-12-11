@@ -51,7 +51,7 @@ export function TeamPicker({ teams = [], selected = [], onToggle, disabled = fal
   const selectedIds = new Set(uniqueIds(selected));
   if (!teams.length) {
     return (
-      <p className="text-sm font-semibold text-cric-muted">
+      <p className="text-sm font-semibold text-muted-foreground">
         {emptyHint || "No teams are available yet. Create one under Teams first."}
       </p>
     );
@@ -180,7 +180,7 @@ export function TournamentForm({ initial, availableTeams = [], onSave, onCancel 
         <Field label="Venue">
           <Input value={form.venue} onChange={set("venue")} maxLength={200} />
         </Field>
-        <label className="flex items-center gap-3 self-end rounded-lg border border-cric-border bg-cric-bg px-3 py-3">
+        <label className="flex items-center gap-3 self-end rounded-lg border border-border bg-background px-3 py-3">
           <input
             type="checkbox"
             checked={form.twelfthManEnabled}
@@ -188,7 +188,7 @@ export function TournamentForm({ initial, availableTeams = [], onSave, onCancel 
               setForm((prev) => ({ ...prev, twelfthManEnabled: event.target.checked }))
             }
           />
-          <span className="text-sm font-black capitalize text-cric-muted">
+          <span className="text-sm font-bold capitalize text-muted-foreground">
             12th Man for this tournament
           </span>
         </label>
@@ -198,7 +198,7 @@ export function TournamentForm({ initial, availableTeams = [], onSave, onCancel 
         <p className={eyebrow}>
           Teams ({form.teams.length} selected · at least {minTeams} for {form.type.replace("-", " ")})
         </p>
-        <p className="mt-1 text-sm font-semibold text-cric-muted">
+        <p className="mt-1 text-sm font-semibold text-muted-foreground">
           Pick your own teams now. Guest teams can be invited from the tournament screen.
         </p>
         <div className="mt-3">

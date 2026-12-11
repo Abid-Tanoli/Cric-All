@@ -12,8 +12,8 @@ import * as communityApi from "../services/communityApi";
 // rebuild — that is the whole point of this section.
 
 const inputCls =
-  "w-full rounded-lg border border-cric-border bg-cric-bg px-3 py-2.5 text-sm font-semibold text-cric-text focus:outline-none focus:ring-2 focus:ring-cric-accent/30 focus:border-cric-accent disabled:opacity-60";
-const cardCls = "rounded-2xl border border-cric-border bg-cric-card p-6 shadow-sm";
+  "w-full rounded-lg border border-border bg-background px-3 py-2.5 text-sm font-semibold text-foreground focus:outline-none focus:ring-2 focus:ring-link/30 focus:border-link disabled:opacity-60";
+const cardCls = "rounded-xl border border-border bg-card p-6";
 
 function Switch({ checked, onChange, disabled, label }) {
   return (
@@ -24,7 +24,7 @@ function Switch({ checked, onChange, disabled, label }) {
       aria-label={label}
       disabled={disabled}
       onClick={() => onChange(!checked)}
-      className={`relative h-7 w-12 shrink-0 rounded-full transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-cric-accent/40 disabled:cursor-not-allowed disabled:opacity-50 ${
+      className={`relative h-7 w-12 shrink-0 rounded-full transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-link/40 disabled:cursor-not-allowed disabled:opacity-50 ${
         checked ? "bg-success" : "bg-border"
       }`}
     >
@@ -93,14 +93,14 @@ export default function CommunitySettings() {
   };
 
   if (loading) {
-    return <p className="text-sm font-semibold text-cric-muted">Loading settings...</p>;
+    return <p className="text-sm font-semibold text-muted-foreground">Loading settings...</p>;
   }
 
   if (error) {
     return (
       <div className="space-y-4">
         <div className="rounded-xl border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm font-bold text-destructive">{error}</div>
-        <button onClick={load} className="rounded-lg border border-cric-border bg-cric-card px-4 py-2 text-sm font-black capitalize text-cric-muted hover:text-cric-text">
+        <button onClick={load} className="rounded-lg border border-border bg-card px-4 py-2 text-sm font-bold capitalize text-muted-foreground hover:text-foreground">
           Retry
         </button>
       </div>
@@ -113,14 +113,14 @@ export default function CommunitySettings() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-black tracking-tight text-cric-text">Community Settings</h1>
-          <p className="mt-1 text-sm font-semibold text-cric-muted">
+          <h1 className="text-xl font-bold text-foreground">Community Settings</h1>
+          <p className="mt-1 text-sm font-semibold text-muted-foreground">
             Turn the community on or off at runtime and control how posts are moderated.
           </p>
         </div>
         <button
           onClick={() => navigate("/admin/community")}
-          className="rounded-lg border border-cric-border bg-cric-card px-4 py-2 text-sm font-black capitalize text-cric-muted hover:text-cric-text"
+          className="rounded-lg border border-border bg-card px-4 py-2 text-sm font-bold capitalize text-muted-foreground hover:text-foreground"
         >
           Moderation queue
         </button>
@@ -129,14 +129,14 @@ export default function CommunitySettings() {
       <div className={cardCls}>
         <div className="flex items-start justify-between gap-4">
           <div>
-            <h2 className="text-sm font-black text-cric-text">Community enabled</h2>
+            <h2 className="text-sm font-bold text-foreground">Community enabled</h2>
             <p className="mt-1 text-sm text-muted-foreground">
               The master runtime switch. When off, the user app hides the Community link, shows a “coming soon”
               page for the community routes, hides the team/player Posts tabs and refuses every write — with no
               redeploy required.
             </p>
             <div className="mt-2">
-              <span className={`rounded-full px-2.5 py-1 text-sm font-black capitalize ${settings.communityEnabled ? "bg-success/5 text-success" : "bg-muted text-muted-foreground"}`}>
+              <span className={`rounded-full px-2.5 py-1 text-sm font-bold capitalize ${settings.communityEnabled ? "bg-success/5 text-success" : "bg-muted text-muted-foreground"}`}>
                 {settings.communityEnabled ? "Enabled" : "Disabled"}
               </span>
             </div>
@@ -153,7 +153,7 @@ export default function CommunitySettings() {
       </div>
 
       <div className={cardCls}>
-        <h2 className="text-sm font-black text-cric-text">Post mode</h2>
+        <h2 className="text-sm font-bold text-foreground">Post mode</h2>
         <p className="mt-1 text-sm text-muted-foreground">
           Auto publishes posts immediately. Approval holds new posts as “pending” until a moderator approves them.
         </p>
@@ -169,10 +169,10 @@ export default function CommunitySettings() {
               onClick={() => {
                 if (settings.postMode !== opt.value) save({ postMode: opt.value }, `Post mode: ${opt.label}`);
               }}
-              className={`rounded-lg border px-4 py-2.5 text-sm font-black capitalize transition-all disabled:opacity-50 ${
+              className={`rounded-lg border px-4 py-2.5 text-sm font-bold capitalize transition-all disabled:opacity-50 ${
                 settings.postMode === opt.value
-                  ? "border-cric-accent bg-cric-accent text-cric-on-accent"
-                  : "border-cric-border bg-cric-bg text-cric-muted hover:text-cric-text"
+                  ? "border-link bg-link text-link-foreground"
+                  : "border-border bg-background text-muted-foreground hover:text-foreground"
               }`}
             >
               {opt.label}
@@ -182,13 +182,13 @@ export default function CommunitySettings() {
       </div>
 
       <div className={cardCls}>
-        <h2 className="text-sm font-black text-cric-text">Limits</h2>
+        <h2 className="text-sm font-bold text-foreground">Limits</h2>
         <p className="mt-1 text-sm text-muted-foreground">
           Per-user daily post budget and the maximum images a single post may attach (hard cap 6).
         </p>
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           <div>
-            <label className="mb-2 block text-sm font-black capitalize text-cric-muted" htmlFor="daily-limit">
+            <label className="mb-2 block text-sm font-bold capitalize text-muted-foreground" htmlFor="daily-limit">
               Max posts per user per day
             </label>
             <input
@@ -201,7 +201,7 @@ export default function CommunitySettings() {
             />
           </div>
           <div>
-            <label className="mb-2 block text-sm font-black capitalize text-cric-muted" htmlFor="image-limit">
+            <label className="mb-2 block text-sm font-bold capitalize text-muted-foreground" htmlFor="image-limit">
               Max images per post (0–6)
             </label>
             <input
@@ -219,14 +219,14 @@ export default function CommunitySettings() {
           type="button"
           onClick={saveLimits}
           disabled={saving}
-          className="mt-4 rounded-lg bg-cric-accent px-6 py-3 text-sm font-black capitalize text-cric-on-accent transition hover:bg-primary/90 disabled:opacity-60"
+          className="mt-4 rounded-lg px-6 py-3 text-sm font-semibold disabled:opacity-60 transition-colors inline-flex items-center justify-center gap-2 min-h-12 bg-primary text-primary-foreground hover:bg-primary/90"
         >
           {saving ? "Saving..." : "Save limits"}
         </button>
       </div>
 
       <div className={cardCls}>
-        <h2 className="text-sm font-black text-cric-text">Banned posters</h2>
+        <h2 className="text-sm font-bold text-foreground">Banned posters</h2>
         <p className="mt-1 text-sm text-muted-foreground">
           {Array.isArray(settings.bannedPosters) && settings.bannedPosters.length > 0
             ? `${settings.bannedPosters.length} user account(s) are banned from every community write. Unban them from the moderation queue.`

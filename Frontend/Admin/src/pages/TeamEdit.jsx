@@ -5,6 +5,8 @@ import { updateTeam, fetchTeams } from '../store/slices/teamSlice';
 import api from '../services/api';
 import TeamForm from '../components/admin/teams/TeamForm';
 import { useToast } from '../components/Toast';
+import { Button } from '@shared/ui/shadcn';
+import { FormPage } from '@shared/ui/patterns';
 
 export default function TeamEdit() {
   const { id } = useParams();
@@ -50,7 +52,7 @@ export default function TeamEdit() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-muted p-6 lg:p-10 flex items-center justify-center">
+      <div className="flex min-h-[50vh] items-center justify-center">
         <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-foreground" />
       </div>
     );
@@ -58,31 +60,21 @@ export default function TeamEdit() {
 
   if (error || !team) {
     return (
-      <div className="min-h-screen bg-muted p-6 lg:p-10 flex items-center justify-center">
+      <div className="flex min-h-[50vh] items-center justify-center">
         <div className="text-center">
           <p className="text-destructive font-bold text-xl mb-4">{error || 'Team not found'}</p>
-          <button onClick={() => navigate('/admin/teams')} className="bg-night text-night-foreground font-black text-sm capitalize rounded-xl px-6 py-3">
-            Back to Teams
-          </button>
+          <Button variant="outline" onClick={() => navigate('/admin/teams')}>
+            Back to teams
+          </Button>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-muted p-6 lg:p-10">
-      <button
-        onClick={() => navigate(`/admin/teams/${id}`)}
-        className="text-muted-foreground hover:text-foreground font-bold text-sm mb-6 inline-block"
-      >
-        ← Back to Team
-      </button>
-
-      <h1 className="text-3xl lg:text-4xl font-black text-foreground mb-8">
-        Edit: {team.name}
-      </h1>
-
-      <div className="bg-white rounded-2xl shadow-xl border border-border p-6 lg:p-8">
+    <div className="min-w-0">
+      <FormPage title={`Edit ${team.name}`} description="Changes show on the team page once you save.">
+      <div className="rounded-xl border border-border bg-card p-4 sm:p-6">
         <TeamForm
           editMode={true}
           currentTeam={team}
@@ -90,10 +82,11 @@ export default function TeamEdit() {
           onCancel={() => navigate(`/admin/teams/${id}`)}
         />
       </div>
+      </FormPage>
 
       {saving && (
-        <div className="fixed inset-0 bg-black/20 flex items-center justify-center z-50">
-          <div className="bg-white rounded-2xl p-8 shadow-2xl flex items-center gap-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50" role="status" aria-live="polite">
+          <div className="flex items-center gap-4 rounded-xl border border-border bg-card p-6 shadow-lg">
             <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-foreground" />
             <span className="font-bold text-foreground">Saving...</span>
           </div>

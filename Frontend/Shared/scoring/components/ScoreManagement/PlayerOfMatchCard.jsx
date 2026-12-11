@@ -2,9 +2,9 @@ import React, { useEffect, useMemo, useState } from "react";
 import { useScoringAdapters } from "../../ScoringAdapters";
 
 const selectCls =
-  "border border-cric-border rounded-xl px-4 py-3 bg-cric-bg text-cric-text focus:outline-none focus:ring-2 focus:ring-cric-accent w-full font-bold";
+  "border border-border rounded-xl px-4 py-3 bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-link w-full font-bold";
 const btnCls =
-  "bg-cric-accent hover:bg-primary/90 text-cric-on-accent font-black text-sm capitalize rounded-xl px-4 py-2.5 disabled:opacity-50 transition-all";
+  "bg-link hover:bg-primary/90 text-link-foreground font-bold text-sm capitalize rounded-xl px-4 py-2.5 disabled:opacity-50 transition-colors";
 
 /**
  * P4: award the player of the match on a finished fixture.
@@ -58,7 +58,7 @@ export default function PlayerOfMatchCard({ match, onSaved, showToast }) {
 
   return (
     <div className="mt-8 w-full max-w-md mx-auto text-left">
-      <label htmlFor="mom-player" className="block text-sm font-black capitalize text-cric-muted mb-2">
+      <label htmlFor="mom-player" className="block text-sm font-bold capitalize text-muted-foreground mb-2">
         Player of the Match
       </label>
       <select
@@ -76,7 +76,7 @@ export default function PlayerOfMatchCard({ match, onSaved, showToast }) {
         ))}
       </select>
       {candidates.length === 0 && (
-        <p className="mt-2 text-sm font-bold text-cric-muted">
+        <p className="mt-2 text-sm font-bold text-muted-foreground">
           No players are listed in this scorecard yet.
         </p>
       )}

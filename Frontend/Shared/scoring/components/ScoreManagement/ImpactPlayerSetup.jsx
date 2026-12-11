@@ -101,14 +101,14 @@ const ImpactPlayerSetup = ({ match, matchId }) => {
         const candidates = squad.filter((p) => !xiIds.includes(idOf(p)));
 
         return (
-            <div key={teamId} className="rounded-2xl border border-cric-border bg-cric-bg p-4">
+            <div key={teamId} className="rounded-xl border border-border bg-background p-4">
                 <div className="flex items-center justify-between gap-2">
-                    <h4 className="text-sm font-black capitalize text-cric-accent">{team.name}</h4>
+                    <h4 className="text-sm font-bold capitalize text-link">{team.name}</h4>
                     <span
-                        className={`rounded-full px-3 py-1 text-sm font-black capitalize ${
+                        className={`rounded-full px-3 py-1 text-sm font-bold capitalize ${
                             impactEntry
                                 ? 'bg-success/5 text-success'
-                                : 'bg-cric-muted/15 text-cric-muted'
+                                : 'bg-muted-foreground/15 text-muted-foreground'
                         }`}
                     >
                         {impactEntry ? '12th Man used' : '12th Man available'}
@@ -116,20 +116,20 @@ const ImpactPlayerSetup = ({ match, matchId }) => {
                 </div>
 
                 {impactEntry ? (
-                    <p className="mt-3 text-sm font-bold text-cric-text">
+                    <p className="mt-3 text-sm font-bold text-foreground">
                         12th Man {impactEntry.player?.name || 'n/a'} replaced{' '}
                         {impactEntry.replaces?.name || 'n/a'}.
                     </p>
                 ) : (
                     <div className="mt-3 space-y-2">
                         {xiIds.length === 0 ? (
-                            <p className="text-sm text-cric-muted font-semibold">
+                            <p className="text-sm text-muted-foreground font-semibold">
                                 Save the Playing XI first — the 12th Man swaps a nominated player in for one XI player.
                             </p>
                         ) : (
                             <>
                                 <label className="block">
-                                    <span className="text-sm font-black capitalize text-cric-muted">
+                                    <span className="text-sm font-bold capitalize text-muted-foreground">
                                         12th Man
                                     </span>
                                     <select
@@ -143,7 +143,7 @@ const ImpactPlayerSetup = ({ match, matchId }) => {
                                         onChange={(e) =>
                                             setNominee((prev) => ({ ...prev, [teamId]: e.target.value }))
                                         }
-                                        className="mt-1 w-full rounded-xl border border-cric-border bg-cric-card px-3 py-2 text-sm font-bold text-cric-text outline-none focus:border-cric-accent"
+                                        className="mt-1 w-full rounded-xl border border-border bg-card px-3 py-2 text-sm font-bold text-foreground outline-none focus:border-link"
                                     >
                                         {candidates.length === 0 && <option value="">No substitute available</option>}
                                         {candidates.map((p) => (
@@ -158,7 +158,7 @@ const ImpactPlayerSetup = ({ match, matchId }) => {
                                     <button
                                         onClick={() => nominate(teamId)}
                                         disabled={busy}
-                                        className="w-full rounded-xl border border-cric-border px-3 py-2 text-sm font-black capitalize text-cric-text hover:bg-cric-card disabled:opacity-50"
+                                        className="w-full rounded-xl border border-border px-3 py-2 text-sm font-bold capitalize text-foreground hover:bg-card disabled:opacity-50"
                                     >
                                         Nominate 12th Man
                                     </button>
@@ -166,7 +166,7 @@ const ImpactPlayerSetup = ({ match, matchId }) => {
 
                                 {existingTwelfthId && (
                                     <label className="block">
-                                        <span className="text-sm font-black capitalize text-cric-muted">
+                                        <span className="text-sm font-bold capitalize text-muted-foreground">
                                             Replace from Playing XI
                                         </span>
                                         <select
@@ -175,7 +175,7 @@ const ImpactPlayerSetup = ({ match, matchId }) => {
                                             onChange={(e) =>
                                                 setToReplace((prev) => ({ ...prev, [teamId]: e.target.value }))
                                             }
-                                            className="mt-1 w-full rounded-xl border border-cric-border bg-cric-card px-3 py-2 text-sm font-bold text-cric-text outline-none focus:border-cric-accent"
+                                            className="mt-1 w-full rounded-xl border border-border bg-card px-3 py-2 text-sm font-bold text-foreground outline-none focus:border-link"
                                         >
                                             <option value="">Select player...</option>
                                             {xi.map((p) => (
@@ -191,7 +191,7 @@ const ImpactPlayerSetup = ({ match, matchId }) => {
                                     <button
                                         onClick={() => applySuperSub(teamId)}
                                         disabled={busy}
-                                        className="w-full rounded-xl bg-cric-accent px-3 py-2 text-sm font-black capitalize text-cric-on-accent hover:opacity-90 disabled:opacity-50"
+                                        className="w-full rounded-xl bg-link px-3 py-2 text-sm font-bold capitalize text-link-foreground hover:opacity-90 disabled:opacity-50"
                                     >
                                         Apply 12th Man
                                     </button>
@@ -205,20 +205,20 @@ const ImpactPlayerSetup = ({ match, matchId }) => {
     };
 
     return (
-        <div className="mt-6 space-y-3 rounded-2xl border border-cric-border bg-cric-card p-5">
+        <div className="mt-6 space-y-3 rounded-xl border border-border bg-card p-5">
             <div className="flex items-center justify-between gap-2">
                 <div>
-                    <h3 className="text-sm font-black capitalize text-cric-text">
+                    <h3 className="text-sm font-bold capitalize text-foreground">
                         12th Man
                     </h3>
-                    <p className="mt-1 text-sm font-bold text-cric-muted">
+                    <p className="mt-1 text-sm font-bold text-muted-foreground">
                         A team's nominated 12th man may replace one of the playing XI once.
                     </p>
                 </div>
                 <button
                     onClick={loadMatch}
                     disabled={loading || busy}
-                    className="rounded-xl border border-cric-border px-3 py-2 text-sm font-black capitalize text-cric-muted hover:bg-cric-bg disabled:opacity-50"
+                    className="rounded-xl border border-border px-3 py-2 text-sm font-bold capitalize text-muted-foreground hover:bg-background disabled:opacity-50"
                 >
                     Refresh
                 </button>
@@ -231,7 +231,7 @@ const ImpactPlayerSetup = ({ match, matchId }) => {
             )}
 
             {loading ? (
-                <p className="py-4 text-center text-sm font-black capitalize text-cric-muted">
+                <p className="py-4 text-center text-sm font-bold capitalize text-muted-foreground">
                     Loading 12th Man state...
                 </p>
             ) : (

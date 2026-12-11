@@ -30,12 +30,12 @@ export default function ResetPassword() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-cric-bg p-6">
+    <div className="min-h-screen flex items-center justify-center bg-background p-6">
       <div className="w-full max-w-md">
-        <div className="bg-cric-card rounded-2xl shadow-xl p-6 sm:p-8 border border-cric-border">
+        <div className="bg-card rounded-xl p-6 sm:p-8 border border-border">
           <div className="text-center mb-8">
-            <h1 className="text-3xl font-black text-cric-text">Reset password</h1>
-            <p className="text-cric-muted mt-2">Choose a new password for your account</p>
+            <h1 className="text-3xl font-bold text-foreground">Reset password</h1>
+            <p className="text-muted-foreground mt-2">Choose a new password for your account</p>
           </div>
 
           {error && (
@@ -46,7 +46,7 @@ export default function ResetPassword() {
 
           <form onSubmit={onSubmit} className="space-y-5">
             <div>
-              <label className="block text-sm font-bold text-cric-muted mb-2">New Password</label>
+              <label className="block text-sm font-bold text-muted-foreground mb-2">New Password</label>
               <div className="relative">
                 <input
                   type={show ? "text" : "password"}
@@ -54,13 +54,13 @@ export default function ResetPassword() {
                   minLength={8}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full px-4 py-3 pr-12 bg-cric-bg border border-cric-border rounded-xl focus:ring-2 focus:ring-cric-accent outline-none font-bold text-cric-text"
+                  className="w-full px-4 py-3 pr-12 bg-background border border-border rounded-xl focus:ring-2 focus:ring-link outline-none font-bold text-foreground"
                   placeholder="Minimum 8 characters"
                 />
                 <button
                   type="button"
                   onClick={() => setShow(!show)}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-cric-muted hover:text-cric-text text-lg"
+                  className="absolute right-4 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground text-lg"
                   aria-label={show ? "Hide password" : "Show password"}
                 >
                   {show ? <>&#128065;&#65039;</> : <>&#128064;&#65039;</>}
@@ -69,31 +69,31 @@ export default function ResetPassword() {
             </div>
 
             <div>
-              <label className="block text-sm font-bold text-cric-muted mb-2">Confirm New Password</label>
+              <label className="block text-sm font-bold text-muted-foreground mb-2">Confirm New Password</label>
               <input
                 type="password"
                 required
                 minLength={8}
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
-                className="w-full px-4 py-3 bg-cric-bg border border-cric-border rounded-xl focus:ring-2 focus:ring-cric-accent outline-none font-bold text-cric-text"
+                className="w-full px-4 py-3 bg-background border border-border rounded-xl focus:ring-2 focus:ring-link outline-none font-bold text-foreground"
                 placeholder="Re-enter your password"
               />
             </div>
 
-            <p className="text-sm text-cric-muted">Use at least 8 characters including a letter and a number.</p>
+            <p className="text-sm text-muted-foreground">Use at least 8 characters including a letter and a number.</p>
 
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3 bg-cric-accent hover:bg-primary/90 disabled:opacity-50 text-cric-on-accent font-black text-sm capitalize rounded-xl transition-all shadow-lg"
+              className="w-full py-3 bg-link hover:bg-primary/90 disabled:opacity-50 text-link-foreground font-bold text-sm capitalize rounded-xl transition-colors"
             >
               {loading ? "Resetting..." : "Reset Password"}
             </button>
           </form>
 
-          <p className="mt-6 text-center text-sm text-cric-muted">
-            <Link to="/login" className="text-cric-accent font-bold hover:underline">
+          <p className="mt-6 text-center text-sm text-muted-foreground">
+            <Link to="/login" className="text-link font-bold hover:underline">
               Back to sign in
             </Link>
           </p>
