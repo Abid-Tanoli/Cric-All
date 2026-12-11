@@ -53,6 +53,8 @@ export default function OrgMatchScoring() {
   // "host" when the fixture is another club's and the host has not chosen
   // this user as scorer; "club" for a fixture of this club assigned elsewhere.
   const [assignmentBlocked, setAssignmentBlocked] = useState(false);
+  // A match request the other club has not accepted (QA gap 2): its list item.
+  const [unconfirmedRequest, setUnconfirmedRequest] = useState(null);
   const [toasts, setToasts] = useState([]);
   const [overlayCopied, setOverlayCopied] = useState(false);
 
@@ -91,6 +93,7 @@ export default function OrgMatchScoring() {
       setLoading(true);
       setError("");
       setAssignmentBlocked(false);
+      setUnconfirmedRequest(null);
       try {
         const organizationAccess = await getMyOrgAccess(orgId);
         if (!active) return;
@@ -106,6 +109,14 @@ export default function OrgMatchScoring() {
         if (!target) {
           setAccess(organizationAccess);
           setOrgMatches([]);
+          setLoading(false);
+          return;
+        }
+        if (["pending", "declined"].includes(target.request?.status)) {
+          // The server keeps it private and refuses setup and scoring.
+          setAccess(organizationAccess);
+          setOrgMatches(matches);
+          setUnconfirmedRequest(target);
           setLoading(false);
           return;
         }
@@ -218,6 +229,21 @@ export default function OrgMatchScoring() {
     return (
       <AccessMessage orgId={orgId} title="No scoring access">
         You need the organization’s Score Match permission to score this fixture. Ask an organization owner or admin to grant access.
+      </AccessMessage>
+    );
+  }
+  if (unconfirmedRequest) {
+    const declined = unconfirmedRequest.request?.status === "declined";
+    const otherClub = unconfirmedRequest.isAway
+      ? unconfirmedRequest.host?.name || "The host club"
+      : unconfirmedRequest.request?.club?.name || "The other club";
+    return (
+      <AccessMessage orgId={orgId} title={declined ? "Match declined" : "Waiting for the other club"}>
+        {declined
+          ? `${otherClub} declined this match, so it cannot be scored.`
+          : unconfirmedRequest.isAway
+            ? `${otherClub} asked your club for this match. Accept it under Matches, then the host can set it up.`
+            : `${otherClub} has not accepted this match yet. You can set it up and score it once they accept.`}
       </AccessMessage>
     );
   }

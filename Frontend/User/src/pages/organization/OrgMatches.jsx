@@ -11,6 +11,8 @@ import {
   getMatchSquads,
   listOrgMatches,
   listOrgTeamsManaged,
+  respondToMatchRequest,
+  searchOpponentTeams,
   setMatchPlayingXI,
   setMatchScorers,
   setMatchSuperSub,
@@ -102,6 +104,9 @@ const teamName = (team) => team?.name || "Unknown team";
 // form). It is never one of "your teams", but it is offered again as a past
 // opponent.
 export const NEW_OPPONENT = "__new_opponent__";
+// Another club's real team on CricAll: the fixture becomes a request that club
+// must accept before it can be set up or scored (QA gap 2).
+export const OTHER_CLUB = "__other_club__";
 const ownTeamsOf = (teams) => (teams || []).filter((team) => !team.isGuest);
 const guestTeamsOf = (teams) => (teams || []).filter((team) => team.isGuest);
 
@@ -888,8 +893,15 @@ export function ScorerAssignmentPanel({ orgId, match, onClose, onSaved }) {
 export function MatchForm({ orgId, teams, events = [], initial, seriesId, defaults, onDone, onCancel }) {
   const ownTeams = ownTeamsOf(teams);
   const pastOpponents = guestTeamsOf(teams);
-  // A guest opponent only plays standalone matches, never a series fixture.
+  // A guest opponent or another club's team only plays standalone matches,
+  // never a series fixture.
   const allowGuest = !seriesId;
+  const allowOtherClub = !seriesId;
+  const [clubQuery, setClubQuery] = useState("");
+  const [clubResults, setClubResults] = useState([]);
+  const [clubBusy, setClubBusy] = useState(false);
+  const [clubSearched, setClubSearched] = useState(false);
+  const [clubTeam, setClubTeam] = useState(null);
   const [form, setForm] = useState(() => {
     const start = { ...emptyMatch, opponentName: "", ...(defaults || {}), ...(initial || {}) };
     // Most local clubs have one team: pick it, and default the opponent to a
@@ -902,6 +914,26 @@ export function MatchForm({ orgId, teams, events = [], initial, seriesId, defaul
   const [err, setErr] = useState("");
 
   const set = (key) => (event) => setForm((f) => ({ ...f, [key]: event.target.value }));
+  const askingClub = !initial && form.teamB === OTHER_CLUB;
+
+  const searchClubs = async () => {
+    const query = clubQuery.trim();
+    if (query.length < 2) {
+      setErr("Type at least 2 letters of the team or club name");
+      return;
+    }
+    setClubBusy(true);
+    setErr("");
+    try {
+      const res = await searchOpponentTeams(orgId, query);
+      setClubResults(Array.isArray(res?.items) ? res.items : []);
+      setClubSearched(true);
+    } catch (error) {
+      setErr(error.message || "Could not search for teams");
+    } finally {
+      setClubBusy(false);
+    }
+  };
 
   const submit = async (event) => {
     event.preventDefault();
@@ -912,6 +944,10 @@ export function MatchForm({ orgId, teams, events = [], initial, seriesId, defaul
     const guestName = (form.opponentName || "").trim();
     if (!initial && form.teamB === NEW_OPPONENT && guestName.length < 2) {
       setErr("Type the opponent team's name");
+      return;
+    }
+    if (askingClub && !clubTeam) {
+      setErr("Search for the other club's team and pick it");
       return;
     }
     const problem = oversProblem(form);
@@ -937,14 +973,17 @@ export function MatchForm({ orgId, teams, events = [], initial, seriesId, defaul
         const response = await createOrgMatch(orgId, {
           ...(form.teamB === NEW_OPPONENT
             ? { teams: [form.teamA], guestOpponent: { name: guestName } }
-            : { teams: [form.teamA, form.teamB] }),
+            : askingClub
+              ? { teams: [form.teamA, String(clubTeam._id)] }
+              : { teams: [form.teamA, form.teamB] }),
           matchType: form.matchType,
           useAiCommentary: form.useAiCommentary === true,
           ...oversPayload(form),
           ...(seriesId ? { series: seriesId } : {}),
           ...(form.venue.trim() ? { venue: form.venue.trim() } : {}),
           ...(form.startAt ? { startAt: new Date(form.startAt).toISOString() } : {}),
-          ...(form.eventId ? { eventId: form.eventId } : {}),
+          // A request to another club is a standalone match, never filed under an event.
+          ...(form.eventId && !askingClub ? { eventId: form.eventId } : {}),
         });
         // Callers that immediately open the XI picker need the created match.
         onDone(response?.match || null);
@@ -996,6 +1035,7 @@ export function MatchForm({ orgId, teams, events = [], initial, seriesId, defaul
           <Field label="Opponent *">
             <NativeSelect value={form.teamB} onChange={set("teamB")} required aria-label="Opponent">
               <option value="">— Select the opponent —</option>
+              {allowOtherClub ? <option value={OTHER_CLUB}>+ Another club on CricAll (search)</option> : null}
               {allowGuest ? <option value={NEW_OPPONENT}>+ Team not on CricAll (type its name)</option> : null}
               {ownTeams
                 .filter((team) => String(team._id) !== String(form.teamA))
@@ -1015,6 +1055,65 @@ export function MatchForm({ orgId, teams, events = [], initial, seriesId, defaul
               ) : null}
             </NativeSelect>
           </Field>
+          {askingClub ? (
+            <div className="space-y-3 md:col-span-2">
+              <div className="flex flex-wrap items-end gap-2">
+                <div className="min-w-0 flex-1">
+                  <Field label="Find the other club's team *" hint="Search by team or club name.">
+                    <Input
+                      value={clubQuery}
+                      onChange={(event) => setClubQuery(event.target.value)}
+                      onKeyDown={(event) => {
+                        if (event.key === "Enter") {
+                          event.preventDefault();
+                          searchClubs();
+                        }
+                      }}
+                      maxLength={60}
+                      aria-label="Find the other club's team"
+                      placeholder="e.g. Tigers"
+                    />
+                  </Field>
+                </div>
+                <Button type="button" variant="outline" onClick={searchClubs} disabled={clubBusy}>
+                  {clubBusy ? "Searching…" : "Search"}
+                </Button>
+              </div>
+              {clubResults.length ? (
+                <ul className="space-y-2" aria-label="Other clubs' teams">
+                  {clubResults.map((team) => {
+                    const picked = String(clubTeam?._id || "") === String(team._id);
+                    return (
+                      <li key={team._id}>
+                        <Button
+                          variant="outline"
+                          type="button"
+                          aria-pressed={picked}
+                          onClick={() => setClubTeam(team)}
+                          className={`h-auto min-h-12 w-full flex-col items-start justify-center gap-0 whitespace-normal px-3 py-2 text-left ${
+                            picked ? "border-link bg-link/10" : ""
+                          }`}
+                        >
+                          <span className="block font-semibold text-foreground">{team.name}</span>
+                          <span className="block text-sm font-normal text-muted-foreground">{team.club?.name}</span>
+                        </Button>
+                      </li>
+                    );
+                  })}
+                </ul>
+              ) : clubSearched ? (
+                <p className="text-sm text-muted-foreground">
+                  No club team found. Check the name, or pick &ldquo;Team not on CricAll&rdquo; and type it.
+                </p>
+              ) : null}
+              {clubTeam ? (
+                <p className="text-sm text-muted-foreground">
+                  {clubTeam.club?.name || "That club"} will get a match request. Until they accept, the match stays
+                  private and cannot be set up or scored.
+                </p>
+              ) : null}
+            </div>
+          ) : null}
           {form.teamB === NEW_OPPONENT ? (
             <Field label="Opponent team name *" hint="A private guest team with 11 placeholder players is created. Add their real names when you pick the Playing XI.">
               <Input
@@ -1044,16 +1143,18 @@ export function MatchForm({ orgId, teams, events = [], initial, seriesId, defaul
           <Field label="Date and time">
             <Input type="datetime-local" value={form.startAt} onChange={set("startAt")} />
           </Field>
-          <Field label="Event" hint="Optional — puts the fixture inside one of your events.">
-            <NativeSelect value={form.eventId} onChange={set("eventId")}>
-              <option value="">— No event —</option>
-              {events.map((event) => (
-                <option key={event._id} value={event._id}>
-                  {event.name}
-                </option>
-              ))}
-            </NativeSelect>
-          </Field>
+          {askingClub ? null : (
+            <Field label="Event" hint="Optional — puts the fixture inside one of your events.">
+              <NativeSelect value={form.eventId} onChange={set("eventId")}>
+                <option value="">— No event —</option>
+                {events.map((event) => (
+                  <option key={event._id} value={event._id}>
+                    {event.name}
+                  </option>
+                ))}
+              </NativeSelect>
+            </Field>
+          )}
         </div>
       )}
       <label className="flex items-center gap-2 text-sm font-semibold text-muted-foreground">
@@ -1150,6 +1251,26 @@ export default function OrgMatches({ orgId, events = [], canManage = true, canSc
     onChanged?.();
   };
 
+  // The asked club answers a match request from another club (QA gap 2).
+  const respond = async (match, decision) => {
+    setBusyId(match._id);
+    setErr("");
+    try {
+      await respondToMatchRequest(orgId, match._id, decision);
+      setNotice({
+        kind: "success",
+        text: decision === "accept"
+          ? "Match accepted. Set your Playing XI when you are ready."
+          : `Match request declined. ${match.host?.name || "The other club"} will see your answer.`,
+      });
+      refresh();
+    } catch (error) {
+      setErr(error.message || "Could not answer the match request");
+    } finally {
+      setBusyId(null);
+    }
+  };
+
   const abandon = async (match) => {
     setBusyId(match._id);
     setErr("");
@@ -1197,9 +1318,15 @@ export default function OrgMatches({ orgId, events = [], canManage = true, canSc
               orgId={orgId}
               teams={teams}
               events={events}
-              onDone={() => {
+              onDone={(created) => {
                 setCreating(false);
-                setNotice({ kind: "success", text: "Fixture created." });
+                const askedClub = created?.request?.status === "pending" ? created.request.club?.name || "the other club" : "";
+                setNotice({
+                  kind: "success",
+                  text: askedClub
+                    ? `Match request sent to ${askedClub}. Once they accept, you can set up and score the match.`
+                    : "Fixture created.",
+                });
                 refresh();
               }}
               onCancel={() => setCreating(false)}
@@ -1252,7 +1379,13 @@ export default function OrgMatches({ orgId, events = [], canManage = true, canSc
             // An away fixture is another club's: this club may open it, set its
             // own team and, once the host has chosen them, score it.
             const away = Boolean(match.isAway);
-            const showScoring = canScore && (!away || match.assignedToMe);
+            // A request to (or from) another club is set up and scored only
+            // once that club has accepted it.
+            const requestStatus = match.request?.status || "";
+            const waiting = requestStatus === "pending";
+            const declined = requestStatus === "declined";
+            const unconfirmed = waiting || declined;
+            const showScoring = canScore && !unconfirmed && (!away || match.assignedToMe);
             return (
               <div key={match._id} className={cardSubtle}>
                 <div className="flex flex-wrap items-start justify-between gap-3">
@@ -1270,10 +1403,25 @@ export default function OrgMatches({ orgId, events = [], canManage = true, canSc
                       {match.status.replace(/_/g, " ")}
                       {match.hasScore ? " · has a recorded score" : ""}
                     </p>
-                    {away ? (
+                    {away && !waiting ? (
                       <p className="mt-1 text-sm font-semibold text-muted-foreground">
                         Away{match.host?.name ? ` · hosted by ${match.host.name}` : ""}
                         {match.assignedToMe ? " · you are the scorer" : ""}
+                      </p>
+                    ) : null}
+                    {away && waiting ? (
+                      <p className="mt-1 text-sm font-semibold text-foreground">
+                        Match request from {match.host?.name || "another club"}. Accept it to set your Playing XI.
+                      </p>
+                    ) : null}
+                    {!away && waiting ? (
+                      <p className="mt-1 text-sm font-semibold text-muted-foreground">
+                        Waiting for {match.request?.club?.name || "the other club"} to accept
+                      </p>
+                    ) : null}
+                    {!away && declined ? (
+                      <p className="mt-1 text-sm font-semibold text-destructive">
+                        {match.request?.club?.name || "The other club"} declined this match
                       </p>
                     ) : null}
                   </div>
@@ -1285,32 +1433,50 @@ export default function OrgMatches({ orgId, events = [], canManage = true, canSc
                         {match.status === "live" ? "Resume scoring" : "Start scoring"}
                       </Link></Button>
                     ) : null}
-                    <Button variant="outline"
-                      type="button"
-                      onClick={() => copyOverlayLink(match._id)}
-                      title="Copy OBS browser source overlay link"
-                    >
-                      {copiedOverlayId === String(match._id) ? "OBS link copied" : "Copy OBS overlay link"}
-                    </Button>
-                    {canManage && away && (match.ownTeamIds || []).length ? (
+                    {canManage && away && waiting ? (
+                      <>
+                        <Button type="button" onClick={() => respond(match, "accept")} disabled={busyId === match._id}>
+                          Accept
+                        </Button>
+                        <Button variant="outline" type="button" onClick={() => respond(match, "decline")} disabled={busyId === match._id}>
+                          Decline
+                        </Button>
+                      </>
+                    ) : null}
+                    {unconfirmed ? null : (
+                      <Button variant="outline"
+                        type="button"
+                        onClick={() => copyOverlayLink(match._id)}
+                        title="Copy OBS browser source overlay link"
+                      >
+                        {copiedOverlayId === String(match._id) ? "OBS link copied" : "Copy OBS overlay link"}
+                      </Button>
+                    )}
+                    {canManage && away && !unconfirmed && (match.ownTeamIds || []).length ? (
                       <Button variant="outline" type="button" onClick={() => setSetupFor(setupFor?._id === match._id ? null : match)}>
                         Set our XI
                       </Button>
                     ) : null}
                     {canManage && !away ? (
                       <>
-                        <Button variant="outline"
-                          type="button"
-                          onClick={() => setScorerFor(scorerFor?._id === match._id ? null : match)}
-                        >
-                          Scorer
-                        </Button>
-                        <Button variant="outline" type="button" onClick={() => setSetupFor(setupFor?._id === match._id ? null : match)}>
-                          Setup XI
-                        </Button>
-                        <Button variant="outline" type="button" onClick={() => setEditing(editing?._id === match._id ? null : match)}>
-                          Edit
-                        </Button>
+                        {unconfirmed ? null : (
+                          <>
+                            <Button variant="outline"
+                              type="button"
+                              onClick={() => setScorerFor(scorerFor?._id === match._id ? null : match)}
+                            >
+                              Scorer
+                            </Button>
+                            <Button variant="outline" type="button" onClick={() => setSetupFor(setupFor?._id === match._id ? null : match)}>
+                              Setup XI
+                            </Button>
+                          </>
+                        )}
+                        {declined ? null : (
+                          <Button variant="outline" type="button" onClick={() => setEditing(editing?._id === match._id ? null : match)}>
+                            Edit
+                          </Button>
+                        )}
                         {match.status !== "abandoned" ? (
                           <Button variant="outline"
                             type="button"

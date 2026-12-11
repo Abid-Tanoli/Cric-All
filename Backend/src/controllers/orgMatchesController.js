@@ -6,7 +6,12 @@ import Team from "../models/Team.js";
 import Player from "../models/Player.js";
 import Tournament from "../models/Tournament.js";
 import Series from "../models/Series.js";
+import TeamOrganization from "../models/TeamOrganization.js";
+import Membership from "../models/Membership.js";
+import User from "../models/User.js";
 import { recordAudit } from "../utils/audit.js";
+import { sendMailFireAndForget } from "../utils/mailer.js";
+import { publicTeamClause } from "../utils/publicProjection.js";
 import { emitToAll } from "../socket/socket.js";
 import { buildMatchInnings } from "../utils/matchInnings.js";
 
@@ -27,6 +32,9 @@ import { buildMatchInnings } from "../utils/matchInnings.js";
 //   3. every cross-organization reference (the two teams, an event, the squad
 //      players) is verified to belong to *this* organization, so the endpoints
 //      cannot be used to pull another tenant's data into a visible document.
+//      The one exception is a match request (QA gap 2): a standalone fixture
+//      may name another club's public team, and then stays private and cannot
+//      be set up or scored until that club accepts (respondToMatchRequest).
 //
 // Scoring is deliberately out of scope. `status` is restricted to "upcoming" and
 // "abandoned" by the schema, nothing here writes `innings` or `result`, and the
@@ -50,6 +58,101 @@ async function assertTeamsInOrg(orgId, teamIds) {
     throw error;
   }
   return found;
+}
+
+const FRONTEND_URL = process.env.FRONTEND_URL || "http://localhost:5173";
+
+/** How many unanswered requests one club may have waiting at another club. */
+export const MAX_PENDING_REQUESTS_PER_CLUB = 5;
+
+const requestError = (message, code, status = 422) => {
+  const error = new Error(message);
+  error.code = code;
+  error.status = status;
+  return error;
+};
+
+/**
+ * The two teams of a standalone fixture: both this organization's own (as
+ * before), or one own team plus another club's public team, which turns the
+ * fixture into a request to that club. Returns the teams in caller order and,
+ * for a request, the club that must accept it.
+ */
+async function resolveStandaloneTeams(orgId, teamIds) {
+  const own = await Team.find({ _id: { $in: teamIds }, organizationRef: orgId }).select("_id name").lean();
+  if (own.length === teamIds.length) return { teams: own, opponentClub: null };
+  if (teamIds.length !== 2 || own.length !== 1) {
+    throw requestError("Pick one of your own teams and one opponent", "MATCH_TEAM_NOT_IN_ORG");
+  }
+  const otherId = teamIds.find((id) => String(id) !== String(own[0]._id));
+  const other = await Team.findOne({
+    _id: otherId,
+    organizationRef: { $nin: [null, orgId] },
+    isGuest: { $ne: true },
+    ...publicTeamClause(),
+  })
+    .select("_id name organizationRef")
+    .populate("organizationRef", "name isActive")
+    .lean();
+  if (!other?.organizationRef?._id || other.organizationRef.isActive === false) {
+    throw requestError(
+      "That team cannot be asked for a match. Pick another team, or type the name of a team not on CricAll.",
+      "MATCH_OPPONENT_NOT_AVAILABLE",
+    );
+  }
+  const pending = await Match.countDocuments({
+    organizationRef: orgId,
+    "opponentRequest.organization": other.organizationRef._id,
+    "opponentRequest.status": "pending",
+    status: { $ne: "abandoned" },
+  });
+  if (pending >= MAX_PENDING_REQUESTS_PER_CLUB) {
+    throw requestError(
+      `You already have ${pending} match requests waiting for ${other.organizationRef.name}. Wait for them to answer first.`,
+      "MATCH_REQUEST_LIMIT",
+      429,
+    );
+  }
+  return {
+    teams: [own[0], { _id: other._id, name: other.name }],
+    opponentClub: { _id: other.organizationRef._id, name: other.organizationRef.name || "", teamId: other._id, teamName: other.name },
+  };
+}
+
+/** Best effort: tell the other club's owners and admins that a request is waiting. */
+async function notifyMatchRequest({ host, opponentClub, match }) {
+  try {
+    const members = await Membership.find({
+      organization: opponentClub._id,
+      status: "active",
+      roles: { $in: ["owner", "admin"] },
+    })
+      .select("user")
+      .lean();
+    const users = await User.find({ _id: { $in: members.map((m) => m.user) } }).select("email").lean();
+    const when = match.startAt
+      ? ` on ${new Date(match.startAt).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Karachi" })}`
+      : "";
+    const where = match.venue ? ` at ${match.venue}` : "";
+    const link = `${FRONTEND_URL}/organization?org=${opponentClub._id}&tab=matches&s=matches`;
+    for (const user of users) {
+      if (!user.email) continue;
+      sendMailFireAndForget({
+        to: user.email,
+        subject: `Match request from ${host.name}`,
+        text: [
+          `${host.name} would like to play ${opponentClub.teamName}${when}${where} (${match.matchType}).`,
+          "",
+          "Open your club's matches to accept or decline:",
+          link,
+          "",
+          "Until you accept, the match stays private and cannot be set up or scored.",
+        ].join("\n"),
+      });
+    }
+  } catch {
+    // A missed notice never blocks the request: it is listed in the club's matches.
+  }
 }
 
 async function assertEventInOrg(orgId, eventId) {
@@ -209,7 +312,19 @@ function sendError(res, error, fallback) {
 const escapeRegex = (value) => String(value).trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 const MATCH_SUMMARY_FIELDS =
-  "title venue matchType totalOvers maxBowlerOvers ballType status startAt teams event organizationRef series seriesMatchNumber resultText statusText useAiCommentary";
+  "title venue matchType totalOvers maxBowlerOvers ballType status startAt teams event organizationRef series seriesMatchNumber resultText statusText useAiCommentary opponentRequest";
+
+/** The request part of a fixture summary, or null when it was never a request. */
+const requestSummary = (request) => {
+  if (!request?.status) return null;
+  const club = request.organization;
+  return {
+    status: request.status,
+    club: club ? { _id: club._id || club, name: club.name || "" } : null,
+    teamId: request.team ? String(request.team._id || request.team) : null,
+    respondedAt: request.respondedAt || null,
+  };
+};
 
 const matchSummary = (match) => ({
   _id: match._id,
@@ -232,6 +347,7 @@ const matchSummary = (match) => ({
   seriesMatchNumber: match.seriesMatchNumber ?? null,
   useAiCommentary: match.useAiCommentary === true,
   hasScore: (match.innings || []).some((innings) => (innings?.balls || 0) > 0),
+  request: requestSummary(match.opponentRequest),
 });
 
 /** Has anybody scored a ball in this fixture yet? */
@@ -258,7 +374,12 @@ export const listOrgMatches = async (req, res) => {
       $or: [
         { organizationRef: req.org._id },
         ...(ownTeamIds.length
-          ? [{ teams: { $in: ownTeamIds }, organizationRef: { $nin: [null, req.org._id] } }]
+          ? [{
+            teams: { $in: ownTeamIds },
+            organizationRef: { $nin: [null, req.org._id] },
+            // A request this club declined is off its list.
+            "opponentRequest.status": { $ne: "declined" },
+          }]
           : []),
       ],
     }];
@@ -276,13 +397,19 @@ export const listOrgMatches = async (req, res) => {
       .populate("teams", "name shortName logo")
       .populate("event", "name shortName")
       .populate("organizationRef", "name")
+      .populate("opponentRequest.organization", "name")
       .sort({ startAt: -1, createdAt: -1 })
       .limit(safeLimit)
       .lean();
 
     const ownIds = new Set(ownTeamIds.map(String));
     const userId = String(req.user?._id || req.user?.id || "");
-    const items = matches.map((match) => {
+    const items = matches.filter((match) => {
+      // A request the host called off before it was answered is gone for the
+      // club that was asked.
+      const away = String(match.organizationRef?._id || match.organizationRef || "") !== orgId;
+      return !(away && match.opponentRequest?.status === "pending" && match.status === "abandoned");
+    }).map((match) => {
       const host = match.organizationRef;
       const isAway = String(host?._id || host || "") !== orgId;
       return {
@@ -321,10 +448,25 @@ export const createOrgMatch = async (req, res) => {
       guest = await resolveGuestOpponent(req, guestOpponent);
       teams = [String(teams[0]), String(guest.team._id)];
     }
-    // A standalone fixture needs two teams this organization owns; a fixture
-    // filed under one of the org's tournaments may instead use guest teams the
-    // host registered in that tournament.
-    const ownedTeams = await assertFixtureTeams(req.org._id, teams, tournamentId);
+    // A standalone fixture needs two teams this organization owns, or one own
+    // team and another club's team (a request that club must accept). A
+    // fixture filed under one of the org's tournaments may instead use guest
+    // teams the host registered in that tournament; a series keeps own teams.
+    let ownedTeams;
+    let opponentClub = null;
+    if (!guestOpponent && !tournamentId && !series) {
+      const resolved = await resolveStandaloneTeams(req.org._id, teams);
+      ownedTeams = resolved.teams;
+      opponentClub = resolved.opponentClub;
+      if (opponentClub && eventId) {
+        return res.status(422).json({
+          message: "A match against another club is a standalone match; it cannot be filed under an event.",
+          code: "MATCH_REQUEST_STANDALONE_ONLY",
+        });
+      }
+    } else {
+      ownedTeams = await assertFixtureTeams(req.org._id, teams, tournamentId);
+    }
     if (eventId) await assertEventInOrg(req.org._id, eventId);
 
     // A fixture filed under a series is both scoped to the tenant and limited to
@@ -371,6 +513,17 @@ export const createOrgMatch = async (req, res) => {
       organization: req.org.name || "",
       status: "upcoming",
       innings: buildMatchInnings(teams),
+      ...(opponentClub
+        ? {
+          opponentRequest: {
+            organization: opponentClub._id,
+            team: opponentClub.teamId,
+            status: "pending",
+            requestedBy: req.user?._id || null,
+            requestedAt: new Date(),
+          },
+        }
+        : {}),
     });
 
     if (eventId) {
@@ -394,21 +547,139 @@ export const createOrgMatch = async (req, res) => {
         teams: teams.map(String),
         eventId: eventId || null,
         ...(guest ? { guestOpponent: guest.team.name, guestCreated: guest.created } : {}),
+        ...(opponentClub ? { requestTo: String(opponentClub._id) } : {}),
       },
     });
 
-    emitToAll("match:created", { _id: match._id, title: match.title });
-    emitToAll("match:updateList");
+    if (opponentClub) {
+      // A request is private until the other club accepts: no public
+      // broadcast yet, only a notice to that club.
+      await notifyMatchRequest({ host: req.org, opponentClub, match });
+    } else {
+      emitToAll("match:created", { _id: match._id, title: match.title });
+      emitToAll("match:updateList");
+    }
 
     const populated = await Match.findById(match._id)
       .select(MATCH_SUMMARY_FIELDS)
       .populate("teams", "name shortName logo isGuest")
       .populate("event", "name shortName")
+      .populate("opponentRequest.organization", "name")
       .lean();
 
     res.status(201).json({ match: matchSummary(populated) });
   } catch (error) {
     sendError(res, error, "Failed to create the fixture");
+  }
+};
+
+/**
+ * Other clubs' teams this club may ask for a match (QA gap 2): public,
+ * non-guest teams of an active club other than this one, found by team or
+ * club name. Only what the picker shows is returned.
+ */
+export const searchOpponentTeams = async (req, res) => {
+  try {
+    const term = String(req.query?.search || "").trim();
+    if (term.length < 2) return res.status(200).json({ items: [] });
+    const pattern = { $regex: escapeRegex(term), $options: "i" };
+    const clubs = await TeamOrganization.find({ name: pattern, isActive: { $ne: false }, _id: { $ne: req.org._id } })
+      .select("_id")
+      .limit(50)
+      .lean();
+    const teams = await Team.find({
+      $and: [
+        { $or: [{ name: pattern }, { organizationRef: { $in: clubs.map((club) => club._id) } }] },
+        { organizationRef: { $nin: [null, req.org._id] } },
+        { isGuest: { $ne: true } },
+        publicTeamClause(),
+      ],
+    })
+      .select("_id name shortName logo organizationRef")
+      .populate("organizationRef", "name isActive")
+      .sort({ name: 1 })
+      .limit(40)
+      .lean();
+    const items = teams
+      .filter((team) => team.organizationRef?._id && team.organizationRef.isActive !== false)
+      .slice(0, 20)
+      .map((team) => ({
+        _id: team._id,
+        name: team.name,
+        shortName: team.shortName || "",
+        logo: team.logo || "",
+        club: { _id: team.organizationRef._id, name: team.organizationRef.name || "" },
+      }));
+    res.status(200).json({ items });
+  } catch (error) {
+    res.status(500).json({ message: "Could not search for teams" });
+  }
+};
+
+/**
+ * The asked club accepts or declines a match request. Only a member of that
+ * club whose role may create matches answers, and only once. Accepting makes
+ * the fixture public and lets both clubs set it up; declining calls it off.
+ */
+export const respondToMatchRequest = async (req, res) => {
+  try {
+    const accept = req.body.decision === "accept";
+    const match = await Match.findOne({ _id: req.params.matchId, "opponentRequest.organization": req.org._id })
+      .select("title status opponentRequest organizationRef")
+      .lean();
+    if (!match) return matchNotFound(res);
+    if (match.opponentRequest.status !== "pending") {
+      return res.status(409).json({ message: "This match request was already answered.", code: "MATCH_REQUEST_ANSWERED" });
+    }
+    if (match.status === "abandoned") {
+      return res.status(409).json({ message: "The host club called this match off.", code: "MATCH_REQUEST_CALLED_OFF" });
+    }
+
+    const now = new Date();
+    const updated = await Match.findOneAndUpdate(
+      { _id: match._id, "opponentRequest.organization": req.org._id, "opponentRequest.status": "pending" },
+      {
+        $set: {
+          "opponentRequest.status": accept ? "accepted" : "declined",
+          "opponentRequest.respondedBy": req.user?._id || null,
+          "opponentRequest.respondedAt": now,
+          ...(accept ? {} : { status: "abandoned" }),
+        },
+      },
+      { new: true },
+    )
+      .select(MATCH_SUMMARY_FIELDS)
+      .populate("teams", "name shortName logo")
+      .populate("event", "name shortName")
+      .populate("organizationRef", "name")
+      .populate("opponentRequest.organization", "name")
+      .lean();
+    if (!updated) {
+      return res.status(409).json({ message: "This match request was already answered.", code: "MATCH_REQUEST_ANSWERED" });
+    }
+
+    await recordAudit({
+      req,
+      organization: req.org._id,
+      action: accept ? "match.request_accepted" : "match.request_declined",
+      targetType: "match",
+      targetId: match._id,
+      targetLabel: match.title,
+      metadata: { host: String(match.organizationRef) },
+    });
+    if (accept) emitToAll("match:created", { _id: updated._id, title: updated.title });
+    emitToAll("match:updateList");
+
+    const host = updated.organizationRef;
+    res.status(200).json({
+      match: {
+        ...matchSummary(updated),
+        isAway: true,
+        host: host ? { _id: host._id || host, name: host.name || "" } : null,
+      },
+    });
+  } catch (error) {
+    sendError(res, error, "Could not answer the match request");
   }
 };
 
@@ -757,6 +1028,8 @@ export const deleteOrgEvent = async (req, res) => {
 export default {
   listOrgMatches,
   createOrgMatch,
+  searchOpponentTeams,
+  respondToMatchRequest,
   updateOrgMatch,
   deleteOrgMatch,
   setOrgMatchSquads,

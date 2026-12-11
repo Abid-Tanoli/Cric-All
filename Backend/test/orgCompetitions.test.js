@@ -466,13 +466,15 @@ test("a guest team may play once registered in the host tournament, but not befo
   const token = generateToken(w.ownerA);
   const o = `/organizations/${w.orgA._id}`;
 
-  // A standalone fixture in A may not use B's team.
+  // A standalone fixture in A against B's team is only a request until B
+  // accepts it (QA gap 2, see crossClubRequest.test.js).
   const standalone = await call("POST", `${o}/matches`, token, {
     teams: [w.teamA1._id, w.teamB1._id],
     startAt: new Date().toISOString(),
   });
-  assert.strictEqual(standalone.status, 422);
-  assert.strictEqual(standalone.body?.code, "MATCH_TEAM_NOT_IN_ORG");
+  assert.strictEqual(standalone.status, 201, JSON.stringify(standalone.body));
+  assert.strictEqual(standalone.body?.match?.request?.status, "pending");
+  assert.strictEqual(String(standalone.body?.match?.request?.club?._id), String(w.orgB._id));
 
   // Nor may an unregistered guest appear in A's tournament.
   const unregistered = await call("POST", `${o}/matches`, token, {

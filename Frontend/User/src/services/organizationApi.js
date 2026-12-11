@@ -166,6 +166,11 @@ export const listOrgMatches = (orgId, params = {}) =>
   unwrap(api.get(`/organizations/${orgId}/matches`, { params }));
 
 export const createOrgMatch = (orgId, payload) => unwrap(api.post(`/organizations/${orgId}/matches`, payload));
+// QA gap 2: another club's team is asked for a match; that club answers.
+export const searchOpponentTeams = (orgId, search) =>
+  unwrap(api.get(`/organizations/${orgId}/opponent-teams`, { params: { search } }));
+export const respondToMatchRequest = (orgId, matchId, decision) =>
+  unwrap(api.post(`/organizations/${orgId}/matches/${matchId}/respond`, { decision }));
 
 export const updateOrgMatch = (orgId, matchId, payload) =>
   unwrap(api.patch(`/organizations/${orgId}/matches/${matchId}`, payload));

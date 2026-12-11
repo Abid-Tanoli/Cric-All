@@ -209,7 +209,7 @@ export function requireMatchAccess(idParam = "matchId", permission = PERMISSIONS
         return res.status(400).json({ message: "Match id is not valid" });
       }
 
-      const match = await Match.findById(matchId).select("organizationRef assignedScorers teams").lean();
+      const match = await Match.findById(matchId).select("organizationRef assignedScorers teams opponentRequest").lean();
       if (!match) return res.status(404).json({ message: "Match not found" });
 
       // A team-scoped route (the body names one team) lets a visiting club
@@ -222,6 +222,23 @@ export function requireMatchAccess(idParam = "matchId", permission = PERMISSIONS
           message: access.code === "ORG_PERMISSION_DENIED" && roleDeniedMessage ? roleDeniedMessage : access.reason,
           code: access.code || "ORG_PERMISSION_DENIED",
           requiredPermission: access.requiredPermission || permission,
+        });
+      }
+
+      // QA gap 2: a match request is set up and scored only once the other
+      // club has accepted it. Checked after access, so a stranger still gets
+      // the plain refusal and learns nothing about the request.
+      const requestStatus = match.opponentRequest?.status;
+      if (requestStatus === "pending") {
+        return res.status(409).json({
+          message: "The other club has not accepted this match yet. It can be set up and scored once they accept.",
+          code: "MATCH_REQUEST_PENDING",
+        });
+      }
+      if (requestStatus === "declined") {
+        return res.status(409).json({
+          message: "The other club declined this match.",
+          code: "MATCH_REQUEST_DECLINED",
         });
       }
 

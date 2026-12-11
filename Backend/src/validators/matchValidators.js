@@ -92,8 +92,9 @@ export const createOrgMatchSchema = z
     matchType: z.enum(MATCH_TYPES).optional(),
     startAt: z.coerce.date().optional(),
     // Two different teams, or one team plus `guestOpponent` (a side that is not
-    // on CricAll). The controller additionally requires every id to belong to
-    // this organization, which a schema cannot know.
+    // on CricAll). The controller additionally requires the ids to belong to
+    // this organization, or (standalone only) one of them to be another club's
+    // public team, which makes the fixture a request (QA gap 2).
     teams: z
       .array(objectId)
       .min(1, 'Pick your team')
@@ -122,6 +123,11 @@ export const createOrgMatchSchema = z
     message: 'Pick two teams, or your team and the name of an opponent not on CricAll',
     path: ['teams'],
   });
+
+/** The asked club's answer to a match request (QA gap 2). */
+export const respondMatchRequestSchema = z
+  .object({ decision: z.enum(["accept", "decline"]) })
+  .strict();
 
 export const updateOrgMatchSchema = z
   .object({
@@ -235,6 +241,7 @@ export const updateOrgEventSchema = z
 
 export default {
   createOrgMatchSchema,
+  respondMatchRequestSchema,
   updateOrgMatchSchema,
   setOrgMatchSquadsSchema,
   createOrgEventSchema,

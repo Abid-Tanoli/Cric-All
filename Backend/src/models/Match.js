@@ -411,6 +411,20 @@ const matchSchema = new mongoose.Schema(
       type: mongoose.Schema.Types.ObjectId,
       ref: "User"
     }],
+    // QA gap 2 (Abid, 11 Dec 2026): a standalone fixture against another
+    // club's real team is a request until that club accepts. While it is
+    // "pending" (or after it is "declined") the match is private to the two
+    // clubs and cannot be set up or scored. "" means it was never a request:
+    // own teams, guest opponents, tournament fixtures and everything older.
+    opponentRequest: {
+      organization: { type: mongoose.Schema.Types.ObjectId, ref: "TeamOrganization", default: null },
+      team: { type: mongoose.Schema.Types.ObjectId, ref: "Team", default: null },
+      status: { type: String, enum: ["", "pending", "accepted", "declined"], default: "" },
+      requestedBy: { type: mongoose.Schema.Types.ObjectId, ref: "User", default: null },
+      requestedAt: { type: Date, default: null },
+      respondedBy: { type: mongoose.Schema.Types.ObjectId, ref: "User", default: null },
+      respondedAt: { type: Date, default: null },
+    },
     umpires: [{
       name: String,
       role: { type: String, enum: ["field", "third", "reserve"] }
@@ -559,6 +573,8 @@ matchSchema.index({ tournament: 1 });
 // The organization dashboard's main query: this organization's fixtures,
 // soonest first.
 matchSchema.index({ organizationRef: 1, startAt: -1 });
+// A club's incoming match requests (QA gap 2).
+matchSchema.index({ "opponentRequest.organization": 1, "opponentRequest.status": 1 });
 matchSchema.index({ event: 1 });
 matchSchema.index({ series: 1, status: 1, startAt: 1 });
 matchSchema.index({ "innings.oversHistory.overNumber": 1 });

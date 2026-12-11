@@ -701,7 +701,18 @@ export function isDraftMatchDoc(match) {
   return Boolean(match && (match.manualDraft === true || match.isDraft === true));
 }
 
-export const PUBLIC_MATCH_FILTER = Object.freeze({ manualDraft: { $ne: true } });
+// A match request another club has not accepted (or has declined) is private
+// to the two clubs, like a draft (QA gap 2).
+export const UNCONFIRMED_REQUEST_STATUSES = Object.freeze(["pending", "declined"]);
+
+export function isUnconfirmedRequest(match) {
+  return UNCONFIRMED_REQUEST_STATUSES.includes(match?.opponentRequest?.status);
+}
+
+export const PUBLIC_MATCH_FILTER = Object.freeze({
+  manualDraft: { $ne: true },
+  "opponentRequest.status": { $nin: [...UNCONFIRMED_REQUEST_STATUSES] },
+});
 
 export function isReservedTestName(value) {
   if (!value) return false;
@@ -833,6 +844,7 @@ export function stripHiddenTeamRefs(payload, hiddenIdSet) {
 export default {
   isReservedTestName,
   isDraftMatchDoc,
+  isUnconfirmedRequest,
   PUBLIC_MATCH_FILTER,
   reservedNamesRegex,
   reservedNamesMongoClause,
