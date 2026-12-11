@@ -35,15 +35,15 @@ export default function AuthPage({ initialMode = "login" }) {
   };
 
   return (
-    <div className="min-h-screen bg-cric-bg px-4 py-8 text-cric-text">
+    <div className="min-h-screen bg-background px-4 py-8 text-foreground">
       <div className="mx-auto flex w-full max-w-4xl flex-col gap-5">
-        <div className="rounded-2xl border border-cric-border bg-cric-card p-4 shadow-sm">
+        <div className="rounded-xl border border-border bg-card p-4">
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
             <button
               type="button"
               onClick={() => setMode("login")}
-              className={`min-h-[48px] rounded-xl px-4 py-3 text-sm font-black capitalize transition-all ${
-                mode === "login" ? "bg-cric-accent text-cric-on-accent" : "bg-cric-bg text-cric-muted hover:text-cric-text"
+              className={`min-h-[48px] rounded-xl px-4 py-3 text-sm font-bold capitalize transition-all ${
+                mode === "login" ? "bg-link text-link-foreground" : "bg-background text-muted-foreground hover:text-foreground"
               }`}
             >
               Login
@@ -51,8 +51,8 @@ export default function AuthPage({ initialMode = "login" }) {
             <button
               type="button"
               onClick={() => setMode("register")}
-              className={`min-h-[48px] rounded-xl px-4 py-3 text-sm font-black capitalize transition-all ${
-                mode === "register" ? "bg-cric-accent text-cric-on-accent" : "bg-cric-bg text-cric-muted hover:text-cric-text"
+              className={`min-h-[48px] rounded-xl px-4 py-3 text-sm font-bold capitalize transition-all ${
+                mode === "register" ? "bg-link text-link-foreground" : "bg-background text-muted-foreground hover:text-foreground"
               }`}
             >
               Register
@@ -60,7 +60,7 @@ export default function AuthPage({ initialMode = "login" }) {
             <button
               type="button"
               onClick={continueAsGuest}
-              className="min-h-[48px] rounded-xl border border-cric-border bg-cric-card px-4 py-3 text-sm font-black capitalize text-cric-muted transition-all hover:bg-cric-bg hover:text-cric-text"
+              className="min-h-[48px] rounded-xl border border-border bg-card px-4 py-3 text-sm font-bold capitalize text-muted-foreground transition-colors hover:bg-background hover:text-foreground"
             >
               Continue as Guest
             </button>

@@ -12,8 +12,8 @@ const FIXTURE_FORMATS = [
 ];
 
 const inputCls = 'border border-border rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-ring w-full';
-const btnPrimary = 'bg-night hover:bg-night/90 text-night-foreground font-black text-sm capitalize rounded-xl px-4 py-2 disabled:opacity-50';
-const btnGhost = 'bg-muted hover:bg-accent text-foreground font-black text-sm capitalize rounded-xl px-4 py-2';
+const btnPrimary = 'font-semibold text-sm rounded-lg px-4 py-2 disabled:opacity-50 inline-flex items-center justify-center gap-2 min-h-12 bg-primary text-primary-foreground hover:bg-primary/90';
+const btnGhost = 'bg-muted hover:bg-accent text-foreground font-bold text-sm capitalize rounded-xl px-4 py-2';
 
 const emptyForm = {
     name: '',
@@ -575,12 +575,12 @@ export default function TournamentManagement() {
                         <p className="text-muted-foreground">No fixtures match these filters.</p>
                     ) : groupedFixtures.map((grp) => (
                         <div key={`${grp.group}-${grp.round}`}>
-                            <h5 className="font-black text-sm capitalize text-muted-foreground mb-2">
+                            <h5 className="font-bold text-sm capitalize text-muted-foreground mb-2">
                                 {grp.group ? `Group ${grp.group} · ` : ''}Round {grp.round}
                             </h5>
                             <div className="space-y-3">
                                 {grp.matches.map((m) => (
-                                    <div key={m._id} className="bg-white rounded-xl p-4 border border-border">
+                                    <div key={m._id} className="bg-card rounded-xl p-4 border border-border">
                                         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
                                             <div>
                                                 <p className="font-bold text-foreground">
@@ -612,7 +612,7 @@ export default function TournamentManagement() {
             <div className="overflow-x-auto">
                 <table className="w-full text-sm">
                     <thead>
-                        <tr className="bg-night text-night-foreground">
+                        <tr className="bg-muted text-foreground">
                             <th className="px-4 py-3 text-left">Pos</th>
                             <th className="px-4 py-3 text-left">Team</th>
                             <th className="px-4 py-3 text-center">M</th>
@@ -633,7 +633,7 @@ export default function TournamentManagement() {
                                 <td className="px-4 py-3 text-center">{row.lost}</td>
                                 <td className="px-4 py-3 text-center">{row.tied}</td>
                                 <td className="px-4 py-3 text-center">{Number(row.netRunRate || 0).toFixed(3)}</td>
-                                <td className="px-4 py-3 text-center font-black">{row.points}</td>
+                                <td className="px-4 py-3 text-center font-bold">{row.points}</td>
                             </tr>
                         ))}
                     </tbody>
@@ -736,7 +736,7 @@ export default function TournamentManagement() {
 
             <div className="border-t border-border pt-5 mt-2 space-y-4">
                 <div>
-                    <h3 className="text-sm font-black text-foreground">Official awards</h3>
+                    <h3 className="text-sm font-bold text-foreground">Official awards</h3>
                     <p className="text-sm text-muted-foreground mt-1">
                         Organiser-confirmed honours. Empty picks are suggested from the tournament stats, but the final choice is
                         yours and is labelled &ldquo;Official&rdquo; on the public page. They never change points or ranking order
@@ -922,10 +922,10 @@ export default function TournamentManagement() {
     );
 
     return (
-        <div className="min-h-screen bg-muted p-6 lg:p-10">
-            <h1 className="text-4xl lg:text-5xl font-black text-foreground mb-8">Tournament Management</h1>
+        <div className="min-w-0">
+            <h1 className="text-4xl lg:text-5xl font-bold text-foreground mb-8">Tournament Management</h1>
 
-            <div className="bg-white rounded-2xl shadow-xl border border-border p-6 mb-8">
+            <div className="bg-card rounded-xl border border-border p-6 mb-8">
                 <h2 className="text-2xl font-bold text-foreground mb-4">{editId ? 'Edit Tournament' : 'Create New Tournament'}</h2>
                 <form onSubmit={submitForm} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
                     <input className={inputCls} placeholder="Tournament Name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required />
@@ -963,7 +963,7 @@ export default function TournamentManagement() {
                                         type="button"
                                         key={t._id}
                                         onClick={() => toggleTeam(t._id)}
-                                        className={`px-3 py-1 rounded-lg text-sm font-bold border ${active ? 'bg-night text-night-foreground border-night' : 'bg-card text-muted-foreground border-border'}`}
+                                        className={`px-3 py-1 rounded-lg text-sm font-bold border ${active ? 'bg-link text-link-foreground border-link' : 'bg-card text-muted-foreground border-border'}`}
                                     >
                                         {teamName(t)}
                                     </button>
@@ -974,7 +974,7 @@ export default function TournamentManagement() {
                 </form>
             </div>
 
-            <div className="bg-white rounded-2xl shadow-xl border border-border p-6 mb-8">
+            <div className="bg-card rounded-xl border border-border p-6 mb-8">
                 <h2 className="text-2xl font-bold text-foreground mb-4">Tournaments</h2>
                 {loading ? (
                     <p className="text-muted-foreground">Loading...</p>
@@ -1002,7 +1002,7 @@ export default function TournamentManagement() {
             </div>
 
             {selectedId && detail && (
-                <div className="bg-white rounded-2xl shadow-xl border border-border p-6">
+                <div className="bg-card rounded-xl border border-border p-6">
                     <div className="flex items-center justify-between mb-4">
                         <h2 className="text-2xl font-bold text-foreground">{detail.name}</h2>
                         <button className={btnGhost} onClick={() => setSelectedId(null)}>Close</button>
@@ -1012,7 +1012,7 @@ export default function TournamentManagement() {
                             <button
                                 key={name}
                                 onClick={() => setTab(name)}
-                                className={`px-6 py-3 font-bold text-sm capitalize ${tab === name ? 'bg-night text-night-foreground' : 'text-muted-foreground hover:bg-accent'}`}
+                                className={`px-6 py-3 font-bold text-sm capitalize ${tab === name ? 'bg-link text-link-foreground' : 'text-muted-foreground hover:bg-accent'}`}
                             >
                                 {{ fixtures: 'Fixtures', points: 'Points Table', groups: 'Groups', awards: 'Awards' }[name]}
                             </button>

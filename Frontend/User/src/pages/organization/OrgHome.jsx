@@ -71,17 +71,17 @@ export default function OrgHome({ org, access, onStartMatch, onOpen }) {
 
       <Card as="section" title="Live and next">
         {loading ? (
-          <p className="text-base text-cric-muted">Loading your matches…</p>
+          <p className="text-base text-muted-foreground">Loading your matches…</p>
         ) : error ? (
           <p role="alert" className="text-base font-semibold text-destructive">
             {error}
           </p>
         ) : matches.length === 0 ? (
-          <p className="text-base text-cric-muted">
+          <p className="text-base text-muted-foreground">
             No live or upcoming matches.{canCreate ? " Tap Start a match to add one." : ""}
           </p>
         ) : (
-          <ul className="divide-y divide-cric-border">
+          <ul className="divide-y divide-border">
             {matches.map((match) => {
               const live = IN_PLAY.has(match.status);
               const [a, b] = match.teams || [];
@@ -93,7 +93,7 @@ export default function OrgHome({ org, access, onStartMatch, onOpen }) {
                     </p>
                     <span
                       className={`shrink-0 rounded-full px-3 py-1 text-sm font-bold ${
-                        live ? "bg-success text-success-foreground" : "bg-cric-bg text-cric-muted"
+                        live ? "bg-success text-success-foreground" : "bg-background text-muted-foreground"
                       }`}
                     >
                       {live ? "Live" : match.startAt ? formatDate(match.startAt) : "Date not set"}

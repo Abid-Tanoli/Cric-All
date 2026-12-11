@@ -87,12 +87,12 @@ const ChangePlayerModal = ({ event, team, currentSquad, onClose, onSuccess }) =>
 
     return (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-            <div className="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-hidden">
+            <div className="bg-card rounded-xl w-full max-w-2xl max-h-[90vh] overflow-hidden">
                 {/* Header */}
                 <div className="bg-primary text-primary-foreground p-6">
                     <div className="flex justify-between items-center">
                         <div>
-                            <h2 className="text-2xl font-black tracking-tight">Change Player</h2>
+                            <h2 className="text-2xl font-bold">Change Player</h2>
                             <p className="text-primary-foreground/80 text-sm mt-1">{team.name} - {event.name}</p>
                         </div>
                         <button
@@ -112,14 +112,14 @@ const ChangePlayerModal = ({ event, team, currentSquad, onClose, onSuccess }) =>
                         <div className="grid grid-cols-2 gap-3">
                             <button
                                 onClick={() => setChangeType('replace')}
-                                className={`p-4 rounded-xl border-2 transition-all text-left ${changeType === 'replace' ? 'border-link bg-link/10' : 'border-border hover:border-border'}`}
+                                className={`p-4 rounded-xl border-2 transition-colors text-left ${changeType === 'replace' ? 'border-link bg-link/10' : 'border-border hover:border-border'}`}
                             >
                                 <p className="font-bold text-foreground"><Icon name="swap" /> Replace Player</p>
                                 <p className="text-sm text-muted-foreground mt-1">Swap one player with another</p>
                             </button>
                             <button
                                 onClick={() => setChangeType('injury')}
-                                className={`p-4 rounded-xl border-2 transition-all text-left ${changeType === 'injury' ? 'border-destructive bg-destructive/10' : 'border-border hover:border-border'}`}
+                                className={`p-4 rounded-xl border-2 transition-colors text-left ${changeType === 'injury' ? 'border-destructive bg-destructive/10' : 'border-border hover:border-border'}`}
                             >
                                 <p className="font-bold text-foreground"><Icon name="hospital" /> Injury Report</p>
                                 <p className="text-sm text-muted-foreground mt-1">Player injured, may return</p>
@@ -190,7 +190,7 @@ const ChangePlayerModal = ({ event, team, currentSquad, onClose, onSuccess }) =>
                                 <div className="bg-destructive/10 border border-destructive/40 rounded-xl p-4">
                                     <p className="text-sm font-bold text-destructive mb-2">Player leaving</p>
                                     <div className="flex items-center gap-3">
-                                        <div className="w-12 h-12 rounded-full bg-destructive/20 flex items-center justify-center text-xl font-black text-destructive">
+                                        <div className="w-12 h-12 rounded-full bg-destructive/20 flex items-center justify-center text-xl font-bold text-destructive">
                                             {playerOutData.name.charAt(0)}
                                         </div>
                                         <div>
@@ -205,7 +205,7 @@ const ChangePlayerModal = ({ event, team, currentSquad, onClose, onSuccess }) =>
                                 <div className="bg-success/10 border border-success/40 rounded-xl p-4">
                                     <p className="text-sm font-bold text-success mb-2">Player joining</p>
                                     <div className="flex items-center gap-3">
-                                        <div className="w-12 h-12 rounded-full bg-success/20 flex items-center justify-center text-xl font-black text-success">
+                                        <div className="w-12 h-12 rounded-full bg-success/20 flex items-center justify-center text-xl font-bold text-success">
                                             {playerInData.name.charAt(0)}
                                         </div>
                                         <div>
@@ -226,7 +226,7 @@ const ChangePlayerModal = ({ event, team, currentSquad, onClose, onSuccess }) =>
                                         <button
                                             key={r}
                                             onClick={() => setReason(r)}
-                                            className={`py-2 px-3 rounded-lg text-sm font-bold transition-all text-left ${reason === r ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground hover:bg-primary/15'}`}
+                                            className={`py-2 px-3 rounded-lg text-sm font-bold transition-colors text-left ${reason === r ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground hover:bg-primary/15'}`}
                                         >
                                             {r === 'Injury' && <Icon name="hospital" className="mr-1" />}
                                             {r === 'Illness' && <Icon name="thermometer" className="mr-1" />}
@@ -253,13 +253,13 @@ const ChangePlayerModal = ({ event, team, currentSquad, onClose, onSuccess }) =>
                     <button
                         onClick={handleSave}
                         disabled={saving}
-                        className="flex-1 bg-primary hover:bg-primary/90 text-primary-foreground font-black text-sm capitalize rounded-xl py-3 transition-all disabled:opacity-50"
+                        className="flex-1 bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-sm capitalize rounded-xl py-3 transition-colors disabled:opacity-50"
                     >
                         {saving ? 'Saving...' : 'Confirm Change'}
                     </button>
                     <button
                         onClick={onClose}
-                        className="px-6 bg-muted hover:bg-accent text-muted-foreground font-black text-sm capitalize rounded-xl py-3 transition-all"
+                        className="px-6 bg-muted hover:bg-accent text-muted-foreground font-bold text-sm capitalize rounded-xl py-3 transition-colors"
                     >
                         Cancel
                     </button>

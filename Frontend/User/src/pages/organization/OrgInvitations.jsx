@@ -101,7 +101,7 @@ export default function OrgInvitations({ orgId, access }) {
     return (
       <Card className="gap-0 sm:p-6">
         <h2 className={sectionTitle}>Invitations</h2>
-        <p className="mt-2 text-sm font-semibold text-cric-muted">
+        <p className="mt-2 text-sm font-semibold text-muted-foreground">
           Your roles on this organization do not include inviting people. Ask an owner or admin.
         </p>
       </Card>
@@ -112,7 +112,7 @@ export default function OrgInvitations({ orgId, access }) {
     <div className="space-y-4">
       <form onSubmit={send} className={card}>
         <h2 className={sectionTitle}>Invite somebody</h2>
-        <p className="mt-1 text-sm font-semibold text-cric-muted">
+        <p className="mt-1 text-sm font-semibold text-muted-foreground">
           Give an email address, a phone number, or both. They receive a single-use link, join with
           the roles you pick, and the invitation expires in 14 days. Ownership is never granted by
           invitation.
@@ -198,10 +198,10 @@ export default function OrgInvitations({ orgId, access }) {
 
         <div className="mt-4 space-y-2">
           {loading ? (
-            <p className="text-sm font-semibold text-cric-muted">Loading invitations…</p>
+            <p className="text-sm font-semibold text-muted-foreground">Loading invitations…</p>
           ) : items.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-cric-border bg-cric-bg p-6 text-center">
-              <p className="text-sm font-bold text-cric-text">No {status} invitations</p>
+            <div className="rounded-xl border border-dashed border-border bg-background p-6 text-center">
+              <p className="text-sm font-bold text-foreground">No {status} invitations</p>
             </div>
           ) : (
             items.map((inv) => {
@@ -210,31 +210,31 @@ export default function OrgInvitations({ orgId, access }) {
                 <div key={inv._id} className={cardSubtle}>
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div className="min-w-0">
-                      <p className="truncate text-sm font-black text-cric-text">{addressOf(inv)}</p>
-                      <p className="truncate text-sm font-bold capitalize text-cric-muted">
+                      <p className="truncate text-sm font-bold text-foreground">{addressOf(inv)}</p>
+                      <p className="truncate text-sm font-bold capitalize text-muted-foreground">
                         {inv.channel === "phone" ? "by SMS" : "by email"} ·{" "}
                         {(inv.roles || []).map(roleLabel).join(", ")} · invited {formatDate(inv.createdAt)}
                         {inv.inviter?.name ? ` by ${inv.inviter.name}` : ""}
                       </p>
                       {inv.message ? (
-                        <p className="mt-1 text-sm font-semibold italic text-cric-muted">“{inv.message}”</p>
+                        <p className="mt-1 text-sm font-semibold text-muted-foreground">“{inv.message}”</p>
                       ) : null}
                       {inv.status === "pending" && remaining !== null && (
-                        <p className="mt-1 text-sm font-bold capitalize text-cric-muted">
+                        <p className="mt-1 text-sm font-bold capitalize text-muted-foreground">
                           {remaining <= 0 ? "Expires today" : `Expires in ${remaining} day${remaining === 1 ? "" : "s"}`}
                         </p>
                       )}
                     </div>
                     <div className="flex items-center gap-2">
                       <span
-                        className={`rounded-full border px-3 py-1 text-sm font-black capitalize ${
+                        className={`rounded-full border px-3 py-1 text-sm font-bold capitalize ${
                           invitationStatusStyles[inv.status] || invitationStatusStyles.pending
                         }`}
                       >
                         {inv.status}
                       </span>
                       {inv.status === "pending" && (
-                        <Button variant="outline" size="sm" type="button" onClick={() => revoke(inv)} disabled={busy} className="text-ui-danger hover:text-ui-danger">
+                        <Button variant="outline" size="sm" type="button" onClick={() => revoke(inv)} disabled={busy} className="text-destructive hover:text-destructive">
                           Revoke
                         </Button>
                       )}

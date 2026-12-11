@@ -158,16 +158,16 @@ const CommentaryBox = React.memo(function CommentaryBox({ matchId, formattedHist
   }, [commentaryFeed]);
 
   return (
-    <div className="rounded-3xl border border-cric-border bg-black/5 dark:bg-white/5 p-5 space-y-4">
+    <div className="rounded-xl border border-border bg-black/5 dark:bg-white/5 p-5 space-y-4">
       <div className="flex items-center justify-between">
-        <h4 className="flex items-center gap-1.5 text-sm font-black text-muted-foreground">
+        <h4 className="flex items-center gap-1.5 text-sm font-bold text-muted-foreground">
           <Icon name="mic" aria-hidden="true" /> Commentary
         </h4>
       </div>
 
       <div ref={scrollRef} className="space-y-3 max-h-[400px] overflow-y-auto no-scrollbar">
         {commentaryFeed.length === 0 ? (
-          <div className="text-center py-8 text-cric-muted text-sm font-black capitalize">
+          <div className="text-center py-8 text-muted-foreground text-sm font-bold capitalize">
             Waiting for first ball...
           </div>
         ) : (
@@ -176,21 +176,21 @@ const CommentaryBox = React.memo(function CommentaryBox({ matchId, formattedHist
             const overLabel = `${number(item.overNumber)}.${item.displayBallNumber || item.ballNumber || 1}`;
             const commentaryText = item.vividCommentary || item.commentary;
             return (
-              <div key={item.id || idx} className="p-4 rounded-2xl bg-black/10 dark:bg-white/5 border border-cric-border/30 space-y-2">
+              <div key={item.id || idx} className="p-4 rounded-xl bg-black/10 dark:bg-white/5 border border-border/30 space-y-2">
                 <div className="flex items-center justify-between gap-3">
-                  <div className="text-sm font-black text-cric-text capitalize tracking-tight">
+                  <div className="text-sm font-bold text-foreground capitalize">
                     {item.bowlerName} to {item.batsmanName}
                   </div>
                   {item.overNumber != null && (
-                    <span className="text-sm font-black text-cric-muted whitespace-nowrap">Over {overLabel}</span>
+                    <span className="text-sm font-bold text-muted-foreground whitespace-nowrap">Over {overLabel}</span>
                   )}
                 </div>
 
                 {commentaryText ? (
-                  <p className="text-sm text-cric-text/80 leading-relaxed">
+                  <p className="text-sm text-foreground/80 leading-relaxed">
                     {commentaryText}
                     {item.isAi && (
-                      <span className="ml-2 inline-flex items-center px-1.5 py-0.5 rounded text-sm font-black bg-muted text-link capitalize border border-link/30">
+                      <span className="ml-2 inline-flex items-center px-1.5 py-0.5 rounded text-sm font-bold bg-muted text-link capitalize border border-link/30">
                         AI
                       </span>
                     )}
@@ -198,7 +198,7 @@ const CommentaryBox = React.memo(function CommentaryBox({ matchId, formattedHist
                 ) : (
                   <div className="flex items-center gap-2">
                     <span className={`inline-block w-1.5 h-1.5 rounded-full ${badge.color}`} />
-                    <span className="text-sm text-cric-muted">
+                    <span className="text-sm text-muted-foreground">
                       {badge.label} {item.runs > 0 && `- ${item.runs} run${item.runs > 1 ? 's' : ''}`}
                     </span>
                   </div>
@@ -230,11 +230,11 @@ const CommentaryBox = React.memo(function CommentaryBox({ matchId, formattedHist
                 )}
 
                 <div className="flex items-center gap-2">
-                  <span className={`inline-block px-3 py-1 rounded-full text-sm font-black ${badge.color}`}>
+                  <span className={`inline-block px-3 py-1 rounded-full text-sm font-bold ${badge.color}`}>
                     {badge.label}
                   </span>
                   {item.fielderName && (
-                    <span className="text-sm text-cric-muted">
+                    <span className="text-sm text-muted-foreground">
                       {item.fielderName}{item.fieldedByPosition ? ` at ${item.fieldedByPosition}` : ''}
                     </span>
                   )}

@@ -16,7 +16,7 @@ const ballTone = (ball) => {
   if (ball?.runs === 6 && !ball?.isWide && !ball?.isNoBall) return 'bg-ball-six text-ball-six-foreground';
   if (ball?.runs === 4 && !ball?.isWide && !ball?.isNoBall) return 'bg-link text-link-foreground';
   if (ball?.isWide || ball?.isNoBall || ball?.isBye || ball?.isLegBye) return 'bg-primary text-primary-foreground';
-  return 'bg-black/10 text-cric-text dark:bg-white/10';
+  return 'bg-black/10 text-foreground dark:bg-white/10';
 };
 
 const nameOf = (players, id) => (players || []).find((player) => String(player._id || player) === String(id))?.name || '—';
@@ -46,61 +46,61 @@ export default function ScoringScoreHeader({
   const bowlerOvers = formatOvers(activeBowlerStats?.balls ?? Math.round((activeBowlerStats?.overs || 0) * 6));
 
   return (
-    <div className="rounded-2xl border border-cric-border bg-cric-card p-3 shadow-sm">
+    <div className="rounded-xl border border-border bg-card p-3">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-sm font-black text-cric-muted">Live score</p>
-          <p className="mt-0.5 truncate text-sm font-black text-cric-text">
+          <p className="text-sm font-bold text-muted-foreground">Live score</p>
+          <p className="mt-0.5 truncate text-sm font-bold text-foreground">
             {curInn?.team?.name || 'Batting side'}
           </p>
           {isInnings2 && target > 0 && (
-            <p className="mt-0.5 text-sm font-bold text-cric-accent">
+            <p className="mt-0.5 text-sm font-bold text-link">
               Need {Math.max(0, target - (curInn?.runs || 0))} from {Math.max(0, (Number(totalOvers) || 0) * 6 - (curInn?.balls || 0))} balls
             </p>
           )}
         </div>
         <div className="shrink-0 text-right">
-          <div className="text-2xl font-black italic leading-none tabular-nums text-cric-text">
+          <div className="text-2xl font-bold leading-none tabular-nums text-foreground">
             {curInn?.runs || 0}/{curInn?.wickets || 0}
           </div>
-          <div className="mt-1 text-sm font-black capitalize text-cric-muted">
+          <div className="mt-1 text-sm font-bold capitalize text-muted-foreground">
             {formatOvers(curInn?.balls)} ov
           </div>
         </div>
       </div>
 
       <div className="mt-3 grid grid-cols-2 gap-2 text-sm">
-        <div className="min-w-0 rounded-lg bg-cric-bg px-2 py-1.5">
-          <p className="font-black text-cric-text">
-            <span className="text-cric-accent">•</span> {striker}
+        <div className="min-w-0 rounded-lg bg-background px-2 py-1.5">
+          <p className="font-bold text-foreground">
+            <span className="text-link">•</span> {striker}
           </p>
-          <p className="font-bold tabular-nums text-cric-muted">
+          <p className="font-bold tabular-nums text-muted-foreground">
             {strikerStats?.runs || 0} ({strikerStats?.balls || 0})
           </p>
         </div>
-        <div className="min-w-0 rounded-lg bg-cric-bg px-2 py-1.5">
-          <p className="truncate font-black text-cric-text">{nonStriker}</p>
-          <p className="font-bold tabular-nums text-cric-muted">
+        <div className="min-w-0 rounded-lg bg-background px-2 py-1.5">
+          <p className="truncate font-bold text-foreground">{nonStriker}</p>
+          <p className="font-bold tabular-nums text-muted-foreground">
             {nonStrikerStats?.runs || 0} ({nonStrikerStats?.balls || 0})
           </p>
         </div>
-        <div className="col-span-2 flex items-center justify-between gap-2 rounded-lg bg-cric-bg px-2 py-1.5">
-          <p className="truncate font-black text-cric-text">{bowler}</p>
-          <p className="shrink-0 font-bold tabular-nums text-cric-muted">
+        <div className="col-span-2 flex items-center justify-between gap-2 rounded-lg bg-background px-2 py-1.5">
+          <p className="truncate font-bold text-foreground">{bowler}</p>
+          <p className="shrink-0 font-bold tabular-nums text-muted-foreground">
             {bowlerOvers}-{activeBowlerStats?.maidens || 0}-{activeBowlerStats?.runs || 0}-{activeBowlerStats?.wickets || 0}
           </p>
         </div>
       </div>
 
       <div className="mt-3 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-        <span className="shrink-0 text-sm font-black capitalize text-cric-muted">
+        <span className="shrink-0 text-sm font-bold capitalize text-muted-foreground">
           This over
         </span>
-        {chips.length === 0 && <span className="text-sm font-semibold text-cric-muted">—</span>}
+        {chips.length === 0 && <span className="text-sm font-semibold text-muted-foreground">—</span>}
         {chips.map((ball, index) => (
           <span
             key={ball._id || `${index}-${ball.ballNumber}`}
-            className={`flex h-7 min-w-7 shrink-0 items-center justify-center rounded-md px-1 text-sm font-black ${ballTone(ball)}`}
+            className={`flex h-7 min-w-7 shrink-0 items-center justify-center rounded-md px-1 text-sm font-bold ${ballTone(ball)}`}
           >
             {ballLabel(ball)}
           </span>
@@ -111,7 +111,7 @@ export default function ScoringScoreHeader({
         <button
           type="button"
           onClick={onOpenBowler}
-          className="score-touch-btn mt-3 w-full rounded-xl border border-warning/40 bg-warning/10 px-3 py-2 text-sm font-black capitalize text-warning hover:bg-warning/20"
+          className="score-touch-btn mt-3 w-full rounded-xl border border-warning/40 bg-warning/10 px-3 py-2 text-sm font-bold capitalize text-warning hover:bg-warning/20"
         >
           Over complete — select next bowler
         </button>

@@ -178,7 +178,7 @@ export default function OrgTeams({ orgId, access, onChanged }) {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className={sectionTitle}>Teams</h2>
-            <p className="mt-1 text-sm font-semibold text-cric-muted">
+            <p className="mt-1 text-sm font-semibold text-muted-foreground">
               Teams created here belong to this organization only. {TEAM_NAME_HINT}
             </p>
           </div>
@@ -188,7 +188,7 @@ export default function OrgTeams({ orgId, access, onChanged }) {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search teams"
-                className="w-48 rounded-lg border border-cric-border bg-cric-bg px-3 py-2 text-sm font-semibold text-cric-text focus:outline-none focus:border-cric-accent"
+                className="w-48 rounded-lg border border-border bg-background px-3 py-2 text-sm font-semibold text-foreground focus:outline-none focus:border-link"
               />
               <Button
                 type="button"
@@ -207,7 +207,7 @@ export default function OrgTeams({ orgId, access, onChanged }) {
         {notice ? <div className="mt-4"><Banner kind="success">{notice}</Banner></div> : null}
 
         {creating && (
-          <div className="mt-5 border-t border-cric-border pt-5">
+          <div className="mt-5 border-t border-border pt-5">
             <TeamForm
               orgId={orgId}
               categories={categories}
@@ -224,13 +224,13 @@ export default function OrgTeams({ orgId, access, onChanged }) {
 
         <div className="mt-5 space-y-3">
           {loading ? (
-            <p className="text-sm font-semibold text-cric-muted">Loading teams…</p>
+            <p className="text-sm font-semibold text-muted-foreground">Loading teams…</p>
           ) : teams.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-cric-border bg-cric-bg p-6 text-center">
-              <p className="text-sm font-bold text-cric-text">
+            <div className="rounded-xl border border-dashed border-border bg-background p-6 text-center">
+              <p className="text-sm font-bold text-foreground">
                 {search.trim() ? "No teams match your search" : "No teams yet"}
               </p>
-              <p className="mt-1 text-sm font-semibold text-cric-muted">
+              <p className="mt-1 text-sm font-semibold text-muted-foreground">
                 {canManageTeams
                   ? "Create the first team for this organization above."
                   : "Your roles do not include creating teams."}
@@ -264,22 +264,22 @@ export default function OrgTeams({ orgId, access, onChanged }) {
                   <>
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div className="min-w-0">
-                        <p className="truncate text-sm font-black text-cric-text">{team.name}</p>
-                        <p className="truncate text-sm font-bold capitalize text-cric-muted">
+                        <p className="truncate text-sm font-bold text-foreground">{team.name}</p>
+                        <p className="truncate text-sm font-bold capitalize text-muted-foreground">
                           {team.shortName ? `${team.shortName} · ` : ""}
                           {teamRoleLabel(team.teamRole)} · {team.category || "Uncategorised"} · {team.ageGroup || "Open"}
                           {team.isActive === false ? " · inactive" : ""}
                         </p>
                         {team.homeGround ? (
-                          <p className="mt-1 text-sm font-bold capitalize text-cric-muted">
+                          <p className="mt-1 text-sm font-bold capitalize text-muted-foreground">
                             {team.homeGround}
                           </p>
                         ) : null}
-                        <p className="mt-1 text-sm font-bold capitalize text-cric-muted">
+                        <p className="mt-1 text-sm font-bold capitalize text-muted-foreground">
                           {Array.isArray(team.players) ? team.players.length : 0} player(s) · created{" "}
                           {formatDate(team.createdAt)}
                         </p>
-                        <p className="mt-1 text-sm font-black capitalize">
+                        <p className="mt-1 text-sm font-bold capitalize">
                           {team.isPublic === false ? (
                             <span className="text-warning">Hidden from public</span>
                           ) : (
@@ -290,7 +290,7 @@ export default function OrgTeams({ orgId, access, onChanged }) {
                       <div className="flex flex-wrap items-center gap-2">
                         <Link
                           to={`/teams/${team._id}`}
-                          className="rounded-lg border border-cric-border bg-cric-bg px-3 py-2 text-sm font-black capitalize text-cric-muted hover:text-cric-text"
+                          className="rounded-lg border border-border bg-background px-3 py-2 text-sm font-bold capitalize text-muted-foreground hover:text-foreground"
                         >
                           View
                         </Link>

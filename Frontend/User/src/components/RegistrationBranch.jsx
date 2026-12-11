@@ -9,11 +9,11 @@ import { Icon } from "@shared/ui/icons";
  */
 export default function RegistrationBranch({ onSelect, selectedKey = "", compact = false }) {
   return (
-    <section aria-label="Choose what you are registering" className={compact ? "" : "rounded-2xl border border-cric-border bg-cric-card p-4"}>
-      <p className="text-sm font-black capitalize text-cric-muted">
+    <section aria-label="Choose what you are registering" className={compact ? "" : "rounded-xl border border-border bg-card p-4"}>
+      <p className="font-semibold text-foreground">
         Choose what you are registering
       </p>
-      <p className="mt-1 text-sm font-semibold text-cric-muted" lang="ur" dir="rtl">
+      <p className="mt-1 text-sm text-muted-foreground" lang="ur" dir="rtl">
         آپ کیا رجسٹر کر رہے ہیں؟
       </p>
       <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
@@ -25,19 +25,19 @@ export default function RegistrationBranch({ onSelect, selectedKey = "", compact
               type="button"
               onClick={() => onSelect(branch)}
               aria-pressed={selected}
-              className={`flex min-h-[112px] flex-col items-start justify-between gap-2 rounded-2xl border p-4 text-left transition-all sm:min-h-[132px] ${
+              className={`flex min-h-[112px] flex-col items-start justify-between gap-2 rounded-xl border p-4 text-left text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:min-h-[132px] ${
                 selected
-                  ? "border-cric-accent bg-cric-accent/10 text-cric-text shadow-sm"
-                  : "border-cric-border bg-cric-bg text-cric-text hover:border-cric-accent/50 hover:shadow-sm"
+                  ? "border-link bg-link/10"
+                  : "border-border bg-background hover:border-link/50 hover:bg-accent"
               }`}
             >
-              <span className="text-2xl" aria-hidden="true"><Icon name={branch.icon} /></span>
+              <span className="text-2xl text-link" aria-hidden="true"><Icon name={branch.icon} /></span>
               <span className="min-w-0">
-                <span className="block text-sm font-black capitalize leading-tight">{branch.label}</span>
-                <span className="mt-1 block text-sm font-bold text-cric-muted" lang="ur" dir="rtl">
+                <span className="block font-semibold leading-tight">{branch.label}</span>
+                <span className="mt-1 block text-sm text-muted-foreground" lang="ur" dir="rtl">
                   {branch.labelUr}
                 </span>
-                <span className="mt-1 hidden text-sm font-semibold leading-snug text-cric-muted sm:block">
+                <span className="mt-1 hidden text-sm leading-snug text-muted-foreground sm:block">
                   {branch.description}
                 </span>
               </span>

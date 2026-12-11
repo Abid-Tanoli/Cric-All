@@ -41,14 +41,14 @@ export default function OrgIssueReports({ orgId }) {
   return (
     <section className={card}>
       <h2 className={sectionTitle}>My reports</h2>
-      <p className="mt-1 text-sm font-semibold text-cric-muted">
+      <p className="mt-1 text-sm font-semibold text-muted-foreground">
         Review report status and replies from the platform administrators.
       </p>
       {error ? <div className="mt-4"><Banner kind="error">{error}</Banner></div> : null}
       {loading ? (
-        <p className="mt-4 text-sm font-semibold text-cric-muted">Loading reports…</p>
+        <p className="mt-4 text-sm font-semibold text-muted-foreground">Loading reports…</p>
       ) : items.length === 0 ? (
-        <div className="mt-4 rounded-xl border border-dashed border-cric-border p-6 text-center">
+        <div className="mt-4 rounded-xl border border-dashed border-border p-6 text-center">
           <p className="text-sm font-bold">No reports yet</p>
         </div>
       ) : (
@@ -57,20 +57,20 @@ export default function OrgIssueReports({ orgId }) {
             <article key={report._id} className={cardSubtle}>
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <h3 className="break-words text-sm font-black">{report.subject}</h3>
-                  <p className="mt-1 text-sm font-black capitalize text-cric-muted">
+                  <h3 className="break-words text-sm font-bold">{report.subject}</h3>
+                  <p className="mt-1 text-sm font-bold capitalize text-muted-foreground">
                     {report.type.replace("_", " ")} · {new Date(report.createdAt).toLocaleDateString()}
                     {report.targetType ? ` · ${report.targetType}` : ""}
                   </p>
                 </div>
-                <span className={`rounded-full border px-3 py-1 text-sm font-black capitalize ${statusStyles[report.status] || ""}`}>
+                <span className={`rounded-full border px-3 py-1 text-sm font-bold capitalize ${statusStyles[report.status] || ""}`}>
                   {formatStatus(report.status)}
                 </span>
               </div>
-              <p className="mt-3 whitespace-pre-wrap break-words text-sm font-semibold text-cric-muted">{report.description}</p>
+              <p className="mt-3 whitespace-pre-wrap break-words text-sm font-semibold text-muted-foreground">{report.description}</p>
               {report.adminReply ? (
-                <div className="mt-3 rounded-lg border border-cric-border bg-cric-bg p-3">
-                  <p className="text-sm font-black text-cric-accent">Admin reply</p>
+                <div className="mt-3 rounded-lg border border-border bg-background p-3">
+                  <p className="text-sm font-bold text-link">Admin reply</p>
                   <p className="mt-1 whitespace-pre-wrap break-words text-sm font-semibold">{report.adminReply}</p>
                 </div>
               ) : null}

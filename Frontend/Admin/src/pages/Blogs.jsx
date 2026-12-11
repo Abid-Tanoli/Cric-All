@@ -120,12 +120,12 @@ const Blogs = () => {
     };
 
     return (
-        <div className="min-h-screen bg-muted p-6 lg:p-10">
+        <div className="min-w-0">
             <div className="flex justify-between items-center mb-8">
-                <h1 className="text-4xl lg:text-5xl font-black text-foreground">Blog Management</h1>
+                <h1 className="text-4xl lg:text-5xl font-bold text-foreground">Blog Management</h1>
                 <button
                     onClick={openCreateModal}
-                    className="bg-night hover:bg-night/90 text-night-foreground font-black text-sm capitalize rounded-xl px-6 py-3"
+                    className="font-semibold text-sm rounded-lg px-6 py-3 inline-flex items-center justify-center gap-2 min-h-12 bg-primary text-primary-foreground hover:bg-primary/90"
                 >
                     Create Blog
                 </button>
@@ -139,7 +139,7 @@ const Blogs = () => {
                     {blogs.map((blog) => (
                         <div
                             key={blog._id}
-                            className="bg-white rounded-2xl shadow-xl border border-border overflow-hidden hover:shadow-2xl transition-shadow"
+                            className="bg-card rounded-xl border border-border overflow-hidden transition-shadow"
                         >
                             {blog.imageUrl && (
                                 <div className="h-40 bg-border overflow-hidden">
@@ -148,7 +148,7 @@ const Blogs = () => {
                             )}
                             <div className="p-4">
                                 <div className="flex items-center gap-2 mb-2">
-                                    <span className="bg-night text-night-foreground text-sm font-black capitalize px-2 py-1 rounded-lg">
+                                    <span className="text-sm font-semibold px-2 py-1 rounded-lg bg-muted text-foreground">
                                         {blog.category}
                                     </span>
                                     {blog.isLive && (
@@ -171,13 +171,13 @@ const Blogs = () => {
                                 <div className="flex gap-2">
                                     <button
                                         onClick={() => openEditModal(blog)}
-                                        className="bg-night hover:bg-night/90 text-night-foreground font-black text-sm capitalize rounded-xl px-4 py-2 flex-1"
+                                        className="font-semibold text-sm rounded-lg px-4 py-2 flex-1 inline-flex items-center justify-center gap-2 min-h-11 border border-border bg-card text-foreground hover:bg-accent"
                                     >
                                         Edit
                                     </button>
                                     <button
                                         onClick={() => setShowDeleteConfirm(blog._id)}
-                                        className="bg-destructive hover:bg-destructive/90 text-destructive-foreground font-black text-sm capitalize rounded-xl px-4 py-2"
+                                        className="bg-destructive hover:bg-destructive/90 text-destructive-foreground font-bold text-sm capitalize rounded-xl px-4 py-2"
                                     >
                                         Delete
                                     </button>
@@ -191,8 +191,8 @@ const Blogs = () => {
             {/* Create/Edit Modal */}
             {showModal && (
                 <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4">
-                    <div className="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-hidden">
-                        <div className="bg-night text-night-foreground p-4 flex justify-between items-center">
+                    <div className="bg-card rounded-xl w-full max-w-2xl max-h-[90vh] overflow-hidden">
+                        <div className="p-4 flex justify-between items-center bg-card text-card-foreground border-b border-border">
                             <h2 className="text-xl font-bold">{editMode ? 'Edit Blog' : 'Create Blog'}</h2>
                             <button
                                 onClick={() => setShowModal(false)}
@@ -276,14 +276,14 @@ const Blogs = () => {
                             <div className="flex gap-2">
                                 <button
                                     type="submit"
-                                    className="bg-night hover:bg-night/90 text-night-foreground font-black text-sm capitalize rounded-xl px-6 py-3 flex-1"
+                                    className="font-semibold text-sm rounded-lg px-6 py-3 flex-1 inline-flex items-center justify-center gap-2 min-h-12 bg-primary text-primary-foreground hover:bg-primary/90"
                                 >
                                     {editMode ? 'Update Blog' : 'Create Blog'}
                                 </button>
                                 <button
                                     type="button"
                                     onClick={() => setShowModal(false)}
-                                    className="bg-muted hover:bg-accent text-foreground font-black text-sm capitalize rounded-xl px-6 py-3"
+                                    className="bg-muted hover:bg-accent text-foreground font-bold text-sm capitalize rounded-xl px-6 py-3"
                                 >
                                     Cancel
                                 </button>
@@ -296,21 +296,21 @@ const Blogs = () => {
             {/* Delete Confirmation Modal */}
             {showDeleteConfirm && (
                 <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4">
-                    <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md p-6 text-center">
-                        <h2 className="text-2xl font-black text-foreground mb-4">Delete Blog?</h2>
+                    <div className="bg-card rounded-xl w-full max-w-md p-6 text-center">
+                        <h2 className="text-2xl font-bold text-foreground mb-4">Delete Blog?</h2>
                         <p className="text-muted-foreground mb-6">
                             Are you sure you want to delete this blog? This action cannot be undone.
                         </p>
                         <div className="flex gap-3">
                             <button
                                 onClick={() => handleDelete(showDeleteConfirm)}
-                                className="bg-destructive hover:bg-destructive/90 text-destructive-foreground font-black text-sm capitalize rounded-xl px-6 py-3 flex-1"
+                                className="bg-destructive hover:bg-destructive/90 text-destructive-foreground font-bold text-sm capitalize rounded-xl px-6 py-3 flex-1"
                             >
                                 Delete
                             </button>
                             <button
                                 onClick={() => setShowDeleteConfirm(null)}
-                                className="bg-muted hover:bg-accent text-foreground font-black text-sm capitalize rounded-xl px-6 py-3 flex-1"
+                                className="bg-muted hover:bg-accent text-foreground font-bold text-sm capitalize rounded-xl px-6 py-3 flex-1"
                             >
                                 Cancel
                             </button>

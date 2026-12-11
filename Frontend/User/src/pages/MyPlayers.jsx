@@ -125,18 +125,18 @@ function PlayerFormFields({ form, setForm }) {
 function PlayerRow({ player, onEdit, onDelete, busyId }) {
   const busy = busyId === player._id;
   return (
-    <div className="flex flex-wrap items-start justify-between gap-3 rounded-xl border border-cric-border bg-cric-bg p-4">
+    <div className="flex flex-wrap items-start justify-between gap-3 rounded-xl border border-border bg-background p-4">
       <div className="min-w-0">
         <div className="flex flex-wrap items-center gap-2">
-          <p className="truncate text-sm font-black capitalize text-cric-text">{player.name}</p>
+          <p className="truncate text-sm font-bold capitalize text-foreground">{player.name}</p>
           <BattingPositionBadge value={player.battingPosition} />
         </div>
-        <p className="mt-1 text-sm font-semibold text-cric-muted">
+        <p className="mt-1 text-sm font-semibold text-muted-foreground">
           {[player.playingRole, player.battingStyle, player.category, player.ageGroup]
             .filter(Boolean)
             .join(" · ") || "No role set yet"}
         </p>
-        <p className="mt-1 text-sm font-bold capitalize text-cric-muted">
+        <p className="mt-1 text-sm font-bold capitalize text-muted-foreground">
           {player.team?.name ? `Plays for ${player.team.name}` : "Free agent — not in a squad yet"}
         </p>
       </div>
@@ -267,16 +267,16 @@ export default function MyPlayers() {
   };
 
   return (
-    <div className="min-h-screen bg-cric-bg px-4 py-8 text-cric-text">
+    <div className="min-h-screen bg-background px-4 py-8 text-foreground">
       <div className="mx-auto max-w-4xl space-y-4">
         <div className={card}>
           <p className={eyebrow}>Player profiles</p>
-          <h1 className="mt-1 text-2xl font-black tracking-tight">My players</h1>
-          <p className="mt-2 text-sm font-semibold text-cric-muted">
+          <h1 className="mt-1 text-2xl font-bold">My players</h1>
+          <p className="mt-2 text-sm font-semibold text-muted-foreground">
             A profile you create here belongs to you: you can edit or delete it at any time. Career
             statistics are not editable here — they are produced by scoring real matches. To put a
             player into a squad, ask a manager of that team, or manage the team yourself under{" "}
-            <Link to="/organization" className="font-black text-cric-accent underline">
+            <Link to="/organization" className="font-bold text-link underline">
               My Organizations
             </Link>
             .
@@ -293,7 +293,7 @@ export default function MyPlayers() {
         {notice ? <Banner kind={notice.kind}>{notice.text}</Banner> : null}
 
         <div className={card}>
-          <h2 className="text-sm font-black capitalize">
+          <h2 className="text-sm font-bold capitalize">
             {editingId ? "Edit player" : "Add a player"}
           </h2>
           <form onSubmit={submit} className="mt-4 space-y-4">
@@ -312,11 +312,11 @@ export default function MyPlayers() {
         </div>
 
         <div className={card}>
-          <h2 className="text-sm font-black">Your profiles</h2>
+          <h2 className="text-sm font-bold">Your profiles</h2>
           {loading ? (
-            <p className="mt-4 text-sm font-semibold text-cric-muted">Loading…</p>
+            <p className="mt-4 text-sm font-semibold text-muted-foreground">Loading…</p>
           ) : players.length === 0 ? (
-            <p className="mt-4 text-sm font-semibold text-cric-muted">
+            <p className="mt-4 text-sm font-semibold text-muted-foreground">
               You have not created a player profile yet. Anything you add here stays a free agent
               until a team manager signs it up to a squad.
             </p>
@@ -337,10 +337,10 @@ export default function MyPlayers() {
       </div>
 
       {confirming ? (
-        <div className="fixed inset-0 z-[80] flex items-center justify-center bg-cric-text/70 px-4 backdrop-blur-sm">
-          <div className="w-full max-w-md rounded-2xl border border-cric-border bg-cric-card p-6 shadow-sm">
-            <h2 className="text-sm font-black capitalize">Delete {confirming.name}?</h2>
-            <p className="mt-2 text-sm font-semibold text-cric-muted">
+        <div className="fixed inset-0 z-[80] flex items-center justify-center bg-foreground/70 px-4 backdrop-blur-sm">
+          <div className="w-full max-w-md rounded-xl border border-border bg-card p-6">
+            <h2 className="text-sm font-bold capitalize">Delete {confirming.name}?</h2>
+            <p className="mt-2 text-sm font-semibold text-muted-foreground">
               This removes the profile for good, along with its place in any squad. Matches that
               already record this player keep their scorecard.
             </p>

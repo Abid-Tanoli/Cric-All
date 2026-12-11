@@ -14,10 +14,10 @@ import {
 const errMsg = (error, fallback) => error?.response?.data?.message || error?.message || fallback;
 
 const inputCls =
-  "w-full rounded-lg border border-cric-border bg-cric-bg px-3 py-3 text-sm font-semibold text-cric-text focus:outline-none focus:ring-2 focus:ring-cric-accent/30 focus:border-cric-accent";
-const labelCls = "block text-sm font-black capitalize text-cric-muted mb-2";
+  "w-full rounded-lg border border-border bg-background px-3 py-3 text-sm font-semibold text-foreground focus:outline-none focus:ring-2 focus:ring-link/30 focus:border-link";
+const labelCls = "block text-sm font-bold capitalize text-muted-foreground mb-2";
 const btnCls =
-  "rounded-lg bg-cric-accent px-5 py-2.5 text-sm font-black capitalize text-cric-on-accent transition hover:bg-primary/90 disabled:opacity-60";
+  "rounded-lg px-5 py-2.5 text-sm font-semibold disabled:opacity-60 transition-colors inline-flex items-center justify-center gap-2 min-h-12 bg-primary text-primary-foreground hover:bg-primary/90";
 
 export default function Organizations() {
   const [orgs, setOrgs] = useState([]);
@@ -243,8 +243,8 @@ export default function Organizations() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-black text-cric-text">Organizations</h1>
-          <p className="text-sm text-cric-muted mt-1">
+          <h1 className="text-2xl font-bold text-foreground">Organizations</h1>
+          <p className="text-sm text-muted-foreground mt-1">
             Supervisory view — organizations self-manage from the user site; you can override anything here.
           </p>
         </div>
@@ -297,9 +297,9 @@ export default function Organizations() {
           { label: "Ownerless on this page", value: ownerless },
           { label: "Inactive on this page", value: inactive },
         ].map((s) => (
-          <div key={s.label} className="rounded-xl border border-cric-border bg-cric-card p-4">
-            <p className="text-sm font-black capitalize text-cric-muted">{s.label}</p>
-            <p className="mt-1 text-2xl font-black text-cric-text">{s.value}</p>
+          <div key={s.label} className="rounded-xl border border-border bg-card p-4">
+            <p className="text-sm font-bold capitalize text-muted-foreground">{s.label}</p>
+            <p className="mt-1 text-2xl font-bold text-foreground">{s.value}</p>
           </div>
         ))}
       </div>
@@ -307,10 +307,10 @@ export default function Organizations() {
       {err && <div className="rounded-xl border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm font-bold text-destructive">{err}</div>}
       {notice && <div className="rounded-xl border border-success/40 bg-success/5 px-4 py-3 text-sm font-bold text-success">{notice}</div>}
 
-      <div className="rounded-2xl border border-cric-border bg-cric-card shadow-sm overflow-x-auto">
+      <div className="rounded-xl border border-border bg-card overflow-x-auto">
         <table className="min-w-full text-sm">
           <thead>
-            <tr className="border-b border-cric-border text-sm font-black capitalize text-cric-muted">
+            <tr className="border-b border-border text-sm font-bold capitalize text-muted-foreground">
               <th className="text-left px-4 py-3">Organization</th>
               <th className="text-left px-4 py-3">Category</th>
               <th className="text-left px-4 py-3">Type</th>
@@ -325,31 +325,31 @@ export default function Organizations() {
           </thead>
           <tbody>
             {loading ? (
-              <tr><td colSpan={10} className="px-4 py-6 text-center text-cric-muted font-semibold">Loading...</td></tr>
+              <tr><td colSpan={10} className="px-4 py-6 text-center text-muted-foreground font-semibold">Loading...</td></tr>
             ) : filtered.length === 0 ? (
-              <tr><td colSpan={10} className="px-4 py-6 text-center text-cric-muted font-semibold">No organizations found.</td></tr>
+              <tr><td colSpan={10} className="px-4 py-6 text-center text-muted-foreground font-semibold">No organizations found.</td></tr>
             ) : (
               filtered.map((org) => (
-                <tr key={org._id} className="border-b border-cric-border/60 last:border-0 hover:bg-cric-bg/50">
+                <tr key={org._id} className="border-b border-border/60 last:border-0 hover:bg-background/50">
                   <td className="px-4 py-3">
-                    <p className="font-black text-cric-text">{org.name}</p>
-                    {org.shortName && <p className="text-sm font-bold capitalize text-cric-muted">{org.shortName}</p>}
+                    <p className="font-bold text-foreground">{org.name}</p>
+                    {org.shortName && <p className="text-sm font-bold capitalize text-muted-foreground">{org.shortName}</p>}
                   </td>
-                  <td className="px-4 py-3 text-cric-muted font-semibold">{org.category?.name || "—"}</td>
-                  <td className="px-4 py-3 text-cric-muted font-semibold">{orgTypeLabel(org)}</td>
+                  <td className="px-4 py-3 text-muted-foreground font-semibold">{org.category?.name || "—"}</td>
+                  <td className="px-4 py-3 text-muted-foreground font-semibold">{orgTypeLabel(org)}</td>
                   <td className="px-4 py-3">
                     {org.owner ? (
-                      <span className="font-semibold text-cric-text">{org.owner.name}</span>
+                      <span className="font-semibold text-foreground">{org.owner.name}</span>
                     ) : (
-                      <span className="text-sm font-black text-warning">Platform-managed</span>
+                      <span className="text-sm font-bold text-warning">Platform-managed</span>
                     )}
                   </td>
-                  <td className="px-4 py-3 text-right font-semibold text-cric-muted">{org.branchCount ?? 0}</td>
-                  <td className="px-4 py-3 text-right font-semibold text-cric-muted">{org.totalPlayers ?? 0}</td>
-                  <td className="px-4 py-3 text-right font-semibold text-cric-muted">{org.memberCount ?? 0}</td>
+                  <td className="px-4 py-3 text-right font-semibold text-muted-foreground">{org.branchCount ?? 0}</td>
+                  <td className="px-4 py-3 text-right font-semibold text-muted-foreground">{org.totalPlayers ?? 0}</td>
+                  <td className="px-4 py-3 text-right font-semibold text-muted-foreground">{org.memberCount ?? 0}</td>
                   <td className="px-4 py-3 text-center">
                     <span
-                      className={`rounded-full border px-3 py-1 text-sm font-black capitalize ${
+                      className={`rounded-full border px-3 py-1 text-sm font-bold capitalize ${
                         org.isActive === false
                           ? "border-destructive/40 bg-destructive/10 text-destructive"
                           : "border-success/40 bg-success/5 text-success"
@@ -359,7 +359,7 @@ export default function Organizations() {
                     </span>
                   </td>
                   <td className="px-4 py-3 text-center">
-                    <span className={`rounded-full border px-3 py-1 text-sm font-black capitalize ${verificationBadge(org.verificationStatus).className}`}>
+                    <span className={`rounded-full border px-3 py-1 text-sm font-bold capitalize ${verificationBadge(org.verificationStatus).className}`}>
                       {verificationBadge(org.verificationStatus).label}
                     </span>
                   </td>
@@ -369,13 +369,13 @@ export default function Organizations() {
                         <>
                           <button
                             onClick={() => openReview(org, "approve")}
-                            className="rounded-lg border border-success/40 px-3 py-1.5 text-sm font-black capitalize text-success hover:bg-success/5"
+                            className="rounded-lg border border-success/40 px-3 py-1.5 text-sm font-bold capitalize text-success hover:bg-success/5"
                           >
                             Approve
                           </button>
                           <button
                             onClick={() => openReview(org, "reject")}
-                            className="rounded-lg border border-destructive/40 px-3 py-1.5 text-sm font-black capitalize text-destructive hover:bg-destructive/10"
+                            className="rounded-lg border border-destructive/40 px-3 py-1.5 text-sm font-bold capitalize text-destructive hover:bg-destructive/10"
                           >
                             Reject
                           </button>
@@ -384,32 +384,32 @@ export default function Organizations() {
                       {["verified", "rejected"].includes(org.verificationStatus) ? (
                         <button
                           onClick={() => openReview(org, "reset")}
-                          className="rounded-lg border border-cric-border px-3 py-1.5 text-sm font-black capitalize text-cric-muted hover:text-cric-text"
+                          className="rounded-lg border border-border px-3 py-1.5 text-sm font-bold capitalize text-muted-foreground hover:text-foreground"
                         >
                           Reset
                         </button>
                       ) : null}
                       <button
                         onClick={() => openHandover(org)}
-                        className="rounded-lg border border-cric-accent px-3 py-1.5 text-sm font-black capitalize text-cric-accent hover:bg-cric-accent/10"
+                        className="rounded-lg border border-link px-3 py-1.5 text-sm font-bold capitalize text-link hover:bg-link/10"
                       >
                         {org.owner ? "Transfer" : "Hand over"}
                       </button>
                       <button
                         onClick={() => openEdit(org)}
-                        className="rounded-lg border border-cric-border px-3 py-1.5 text-sm font-black capitalize text-cric-muted hover:text-cric-text"
+                        className="rounded-lg border border-border px-3 py-1.5 text-sm font-bold capitalize text-muted-foreground hover:text-foreground"
                       >
                         Edit
                       </button>
                       <button
                         onClick={() => toggleActive(org)}
-                        className="rounded-lg border border-cric-border px-3 py-1.5 text-sm font-black capitalize text-cric-muted hover:text-cric-text"
+                        className="rounded-lg border border-border px-3 py-1.5 text-sm font-bold capitalize text-muted-foreground hover:text-foreground"
                       >
                         {org.isActive === false ? "Activate" : "Deactivate"}
                       </button>
                       <button
                         onClick={() => setDeleting(org)}
-                        className="rounded-lg border border-destructive/40 px-3 py-1.5 text-sm font-black capitalize text-destructive hover:bg-destructive/10"
+                        className="rounded-lg border border-destructive/40 px-3 py-1.5 text-sm font-bold capitalize text-destructive hover:bg-destructive/10"
                       >
                         Delete
                       </button>
@@ -424,7 +424,7 @@ export default function Organizations() {
 
       {totalPages > 1 && (
         <div className="flex items-center justify-between gap-3">
-          <p className="text-sm font-black capitalize text-cric-muted">
+          <p className="text-sm font-bold capitalize text-muted-foreground">
             Page {page} of {totalPages} · {total} organizations
           </p>
           <div className="flex gap-2">
@@ -432,7 +432,7 @@ export default function Organizations() {
               type="button"
               onClick={() => setPage((p) => Math.max(p - 1, 1))}
               disabled={loading || page <= 1}
-              className="rounded-lg border border-cric-border px-4 py-2 text-sm font-black capitalize text-cric-muted disabled:opacity-40"
+              className="rounded-lg border border-border px-4 py-2 text-sm font-bold capitalize text-muted-foreground disabled:opacity-40"
             >
               Previous
             </button>
@@ -440,7 +440,7 @@ export default function Organizations() {
               type="button"
               onClick={() => setPage((p) => Math.min(p + 1, totalPages))}
               disabled={loading || page >= totalPages}
-              className="rounded-lg border border-cric-border px-4 py-2 text-sm font-black capitalize text-cric-muted disabled:opacity-40"
+              className="rounded-lg border border-border px-4 py-2 text-sm font-bold capitalize text-muted-foreground disabled:opacity-40"
             >
               Next
             </button>
@@ -451,14 +451,14 @@ export default function Organizations() {
       {/* Handover modal */}
       {handover && handoverForm && (
         <div className="fixed inset-0 z-[9998] flex items-center justify-center bg-black/60 backdrop-blur-sm">
-          <div className="bg-cric-card rounded-2xl border border-cric-border shadow-2xl max-w-lg w-full mx-4 p-6 space-y-4 max-h-[90vh] overflow-y-auto">
+          <div className="bg-card rounded-xl border border-border max-w-lg w-full mx-4 p-6 space-y-4 max-h-[90vh] overflow-y-auto">
             {!handoverResult ? (
               <form onSubmit={reviewHandover} className="space-y-4">
                 <div>
-                  <h3 className="text-lg font-black text-cric-text">
+                  <h3 className="text-lg font-bold text-foreground">
                     {handover.owner ? "Transfer" : "Hand over"} “{handover.name}”
                   </h3>
-                  <p className="text-sm text-cric-muted mt-1">
+                  <p className="text-sm text-muted-foreground mt-1">
                     {handover.owner
                       ? `Current owner: ${handover.owner.name}. Their manage rights will be removed after the handover.`
                       : "This organization is platform-managed. The person below becomes its owner."}
@@ -504,11 +504,11 @@ export default function Organizations() {
                     />
                   </div>
                 </div>
-                <p className="text-sm font-semibold text-cric-muted">
+                <p className="text-sm font-semibold text-muted-foreground">
                   Give at least one. The owner can sign in with either the email address or the phone number.
                 </p>
 
-                <label className="flex items-start gap-2 text-sm font-bold text-cric-muted">
+                <label className="flex items-start gap-2 text-sm font-bold text-muted-foreground">
                   <input
                     type="checkbox"
                     checked={handoverForm.resetExistingPassword}
@@ -530,7 +530,7 @@ export default function Organizations() {
                   <button
                     type="button"
                     onClick={closeHandover}
-                    className="rounded-lg border border-cric-border px-5 py-2.5 text-sm font-black capitalize text-cric-muted"
+                    className="rounded-lg border border-border px-5 py-2.5 text-sm font-bold capitalize text-muted-foreground"
                   >
                     Cancel
                   </button>
@@ -550,8 +550,8 @@ export default function Organizations() {
             ) : (
               <div className="space-y-4">
                 <div>
-                  <h3 className="text-lg font-black text-cric-text">Handover complete</h3>
-                  <p className="text-sm text-cric-muted mt-1">
+                  <h3 className="text-lg font-bold text-foreground">Handover complete</h3>
+                  <p className="text-sm text-muted-foreground mt-1">
                     “{handoverResult.organization.name}” now belongs to {handoverResult.owner.name}.
                     {handoverResult.accountCreated
                       ? " A new account was created."
@@ -559,16 +559,16 @@ export default function Organizations() {
                   </p>
                 </div>
 
-                <div className="rounded-xl border border-cric-border bg-cric-bg p-4 space-y-3">
+                <div className="rounded-xl border border-border bg-background p-4 space-y-3">
                   <div>
                     <p className={labelCls}>Login email</p>
-                    <p className="text-sm font-black text-cric-text break-all">
+                    <p className="text-sm font-bold text-foreground break-all">
                       {handoverResult.loginIdentifiers.email || "—"}
                     </p>
                   </div>
                   <div>
                     <p className={labelCls}>Login phone</p>
-                    <p className="text-sm font-black text-cric-text">
+                    <p className="text-sm font-bold text-foreground">
                       {handoverResult.loginIdentifiers.phone || "—"}
                     </p>
                   </div>
@@ -576,13 +576,13 @@ export default function Organizations() {
                     <div>
                       <p className={labelCls}>Temporary password</p>
                       <div className="flex flex-wrap items-center gap-2">
-                        <code className="rounded-lg border border-cric-border bg-cric-card px-3 py-2 text-sm font-black text-cric-text">
+                        <code className="rounded-lg border border-border bg-card px-3 py-2 text-sm font-bold text-foreground">
                           {handoverResult.temporaryPassword}
                         </code>
                         <button
                           type="button"
                           onClick={() => copyValue(handoverResult.temporaryPassword, "Temporary password")}
-                          className="rounded-lg border border-cric-border px-3 py-2 text-sm font-black capitalize text-cric-muted hover:text-cric-text"
+                          className="rounded-lg border border-border px-3 py-2 text-sm font-bold capitalize text-muted-foreground hover:text-foreground"
                         >
                           Copy
                         </button>
@@ -592,7 +592,7 @@ export default function Organizations() {
                       </p>
                     </div>
                   ) : (
-                    <p className="text-sm font-semibold text-cric-muted">
+                    <p className="text-sm font-semibold text-muted-foreground">
                       {handoverResult.mustChangePassword
                         ? "Their existing password was left unchanged, but they will be asked to change it on their next sign-in."
                         : "This person already had a password, so it was left unchanged. They can sign in with their existing password."}
@@ -631,10 +631,10 @@ export default function Organizations() {
       {/* Edit modal */}
       {editing && form && (
         <div className="fixed inset-0 z-[9997] flex items-center justify-center bg-black/60 backdrop-blur-sm">
-          <form onSubmit={save} className="bg-cric-card rounded-2xl border border-cric-border shadow-2xl max-w-lg w-full mx-4 p-6 space-y-4 max-h-[90vh] overflow-y-auto">
+          <form onSubmit={save} className="bg-card rounded-xl border border-border max-w-lg w-full mx-4 p-6 space-y-4 max-h-[90vh] overflow-y-auto">
             <div>
-              <h3 className="text-lg font-black text-cric-text">Edit Organization</h3>
-              <p className="text-sm text-cric-muted">Full supervisory control — every field is editable here.</p>
+              <h3 className="text-lg font-bold text-foreground">Edit Organization</h3>
+              <p className="text-sm text-muted-foreground">Full supervisory control — every field is editable here.</p>
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
@@ -674,7 +674,7 @@ export default function Organizations() {
               </select>
             </div>
             {fieldsForOrgType(form.orgType).length > 0 ? (
-              <div className="rounded-xl border border-cric-border bg-cric-bg p-3 sm:col-span-2">
+              <div className="rounded-xl border border-border bg-background p-3 sm:col-span-2">
                 <p className={labelCls}>{orgTypeLabel(form.orgType)} details</p>
                 <div className="grid gap-3 sm:grid-cols-2">
                   {fieldsForOrgType(form.orgType).map((field) => (
@@ -714,7 +714,7 @@ export default function Organizations() {
               <label className={labelCls}>Website</label>
               <input value={form.website} onChange={(e) => setForm((f) => ({ ...f, website: e.target.value }))} placeholder="https://..." className={inputCls} />
             </div>
-            <label className="flex items-center gap-2 text-sm font-bold text-cric-muted">
+            <label className="flex items-center gap-2 text-sm font-bold text-muted-foreground">
               <input
                 type="checkbox"
                 checked={form.isActive}
@@ -727,7 +727,7 @@ export default function Organizations() {
               <button
                 type="button"
                 onClick={() => { setEditing(null); setForm(null); }}
-                className="rounded-lg border border-cric-border px-5 py-2.5 text-sm font-black capitalize text-cric-muted"
+                className="rounded-lg border border-border px-5 py-2.5 text-sm font-bold capitalize text-muted-foreground"
               >
                 Cancel
               </button>
@@ -741,11 +741,11 @@ export default function Organizations() {
 
       {reviewing ? (
         <div className="fixed inset-0 z-[9998] flex items-center justify-center bg-black/60 backdrop-blur-sm">
-          <div className="mx-4 w-full max-w-md rounded-2xl border border-cric-border bg-cric-card p-6 shadow-2xl">
-            <h3 className="text-lg font-black text-cric-text">
+          <div className="mx-4 w-full max-w-md rounded-xl border border-border bg-card p-6">
+            <h3 className="text-lg font-bold text-foreground">
               {reviewing.decision === "approve" ? "Approve" : reviewing.decision === "reject" ? "Reject" : "Reset"} verification
             </h3>
-            <p className="mt-1 text-sm font-semibold text-cric-muted">{reviewing.org.name}</p>
+            <p className="mt-1 text-sm font-semibold text-muted-foreground">{reviewing.org.name}</p>
             <label className={`mt-4 ${labelCls}`}>Note (optional, stored in the audit log)</label>
             <textarea aria-label="Note (optional, stored in the audit log)"
               value={reviewNote}
@@ -758,7 +758,7 @@ export default function Organizations() {
               <button
                 type="button"
                 onClick={() => setReviewing(null)}
-                className="rounded-lg border border-cric-border px-5 py-2.5 text-sm font-black capitalize text-cric-muted"
+                className="rounded-lg border border-border px-5 py-2.5 text-sm font-bold capitalize text-muted-foreground"
               >
                 Cancel
               </button>

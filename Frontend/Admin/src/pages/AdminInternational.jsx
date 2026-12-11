@@ -43,15 +43,15 @@ export default function AdminInternational() {
   ];
 
   return (
-    <div className="p-6 lg:p-10">
+    <div className="min-w-0">
       <div className="flex items-center justify-between mb-8">
         <div>
-          <h1 className="text-3xl lg:text-4xl font-black text-foreground"><Icon name="globe" /> International Cricket</h1>
+          <h1 className="text-3xl lg:text-4xl font-bold text-foreground"><Icon name="globe" /> International Cricket</h1>
           <p className="text-sm text-muted-foreground mt-1">Live scores, series, highlights & news from external API</p>
         </div>
         <button
           onClick={fetchData}
-          className="bg-night hover:bg-night/90 text-night-foreground text-sm font-black capitalize px-5 py-2.5 rounded-xl transition-all"
+          className="text-sm font-semibold px-5 py-2.5 rounded-lg transition-colors inline-flex items-center justify-center gap-2 min-h-12 bg-primary text-primary-foreground hover:bg-primary/90"
         >
           Refresh
         </button>
@@ -62,10 +62,10 @@ export default function AdminInternational() {
           <button
             key={tab.id}
             onClick={() => setActiveTab(tab.id)}
-            className={`px-5 py-2.5 rounded-xl text-sm font-black capitalize whitespace-nowrap transition-all ${
+            className={`px-5 py-2.5 rounded-xl text-sm font-bold capitalize whitespace-nowrap transition-all ${
               activeTab === tab.id
-                ? 'bg-night text-night-foreground shadow-lg'
-                : 'bg-white text-muted-foreground hover:text-foreground border border-border'
+                ? 'bg-link text-link-foreground'
+                : 'bg-card text-muted-foreground hover:text-foreground border border-border'
             }`}
           >
             {tab.label}
@@ -89,18 +89,18 @@ export default function AdminInternational() {
                 </div>
               ) : (
                 liveMatches.map(match => (
-                  <div key={match.id} className="bg-white rounded-2xl shadow border border-border p-5">
+                  <div key={match.id} className="bg-card rounded-xl border border-border p-5">
                     <div className="flex items-center justify-between mb-3">
-                      <span className="bg-destructive text-destructive-foreground text-sm font-black capitalize px-3 py-1 rounded-full animate-pulse">
+                      <span className="bg-destructive text-destructive-foreground text-sm font-bold capitalize px-3 py-1 rounded-full animate-pulse">
                         <Icon name="live" /> LIVE
                       </span>
                       <span className="text-sm text-muted-foreground font-bold">{match.matchType}</span>
                     </div>
-                    <h3 className="text-base font-black text-foreground mb-3">{match.name}</h3>
+                    <h3 className="text-base font-bold text-foreground mb-3">{match.name}</h3>
                     {match.score?.map((inn, i) => (
                       <div key={i} className="flex justify-between py-1 border-b border-border last:border-0">
                         <span className="text-sm font-bold text-muted-foreground">{inn.inning?.split(' Inning')[0]}</span>
-                        <span className="text-sm font-black text-foreground">{inn.r}/{inn.w} ({inn.o})</span>
+                        <span className="text-sm font-bold text-foreground">{inn.r}/{inn.w} ({inn.o})</span>
                       </div>
                     ))}
                     <p className="text-sm text-muted-foreground mt-3">{match.status}</p>
@@ -119,8 +119,8 @@ export default function AdminInternational() {
                 </div>
               ) : (
                 series.slice(0, 12).map(s => (
-                  <div key={s.id} className="bg-white rounded-2xl shadow border border-border p-5">
-                    <h3 className="text-base font-black text-foreground">{s.name}</h3>
+                  <div key={s.id} className="bg-card rounded-xl border border-border p-5">
+                    <h3 className="text-base font-bold text-foreground">{s.name}</h3>
                     <p className="text-sm text-muted-foreground mt-2">
                       {s.startDate ? new Date(s.startDate).toLocaleDateString() : ''} — {s.endDate ? new Date(s.endDate).toLocaleDateString() : ''}
                     </p>
@@ -145,7 +145,7 @@ export default function AdminInternational() {
                     href={video.watchUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="bg-white rounded-2xl shadow border border-border overflow-hidden hover:shadow-lg transition-all group"
+                    className="bg-card rounded-xl border border-border overflow-hidden transition-colors group"
                   >
                     <div className="relative">
                       <img src={video.thumbnail} alt={video.title} className="w-full h-40 object-cover" />
@@ -177,7 +177,7 @@ export default function AdminInternational() {
                     href={article.link}
                     target="_blank"
                     rel="noreferrer"
-                    className="block bg-white rounded-2xl shadow border border-border overflow-hidden hover:shadow-lg transition-all group"
+                    className="block bg-card rounded-xl border border-border overflow-hidden transition-colors group"
                   >
                     <div className="flex gap-4 p-5">
                       {article.image && (
@@ -185,7 +185,7 @@ export default function AdminInternational() {
                       )}
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-2 mb-1">
-                          <span className="text-sm font-black capitalize text-link">{article.source}</span>
+                          <span className="text-sm font-bold capitalize text-link">{article.source}</span>
                           <span className="text-sm text-muted-foreground">{article.pubDate ? new Date(article.pubDate).toLocaleDateString() : ''}</span>
                         </div>
                         <h4 className="text-sm font-bold text-foreground group-hover:text-link transition-colors line-clamp-2">{article.title}</h4>

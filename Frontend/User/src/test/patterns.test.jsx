@@ -14,6 +14,8 @@ import {
   EmptyState,
   ErrorState,
   ResponsiveFilters,
+  FormPage,
+  FormSection,
   initialsOf,
 } from "@shared/ui/patterns";
 
@@ -238,5 +240,54 @@ describe("initialsOf", () => {
     expect(initialsOf("Baldia Zalmi")).toBe("BZ");
     expect(initialsOf("sky")).toBe("S");
     expect(initialsOf("")).toBe("?");
+  });
+});
+
+describe("FormPage (template E, D4)", () => {
+  it("is one column at most 640px with the title as h1, and the body is a form", () => {
+    const onSubmit = vi.fn((event) => event.preventDefault());
+    const { container } = render(
+      <FormPage
+        title="Create a team"
+        description="You become its owner."
+        onSubmit={onSubmit}
+        actions={<><button type="button">Cancel</button><button type="submit">Create team</button></>}
+      >
+        <FormSection id="details" title="Details" description="The name players see.">
+          <label htmlFor="team-name">Team name</label>
+          <input id="team-name" />
+        </FormSection>
+      </FormPage>,
+    );
+    const page = container.querySelector('[data-slot="form-page"]');
+    expect(page).toHaveClass("max-w-[40rem]", "mx-auto");
+    expect(screen.getByRole("heading", { level: 1, name: "Create a team" })).toBeInTheDocument();
+    expect(screen.getByText("You become its owner.")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Create team" }));
+    expect(onSubmit).toHaveBeenCalledTimes(1);
+  });
+
+  it("a section is a bordered card named by its heading, never a shadow", () => {
+    render(
+      <FormSection id="contact" title="Contact">
+        <input aria-label="Phone" />
+      </FormSection>,
+    );
+    const section = screen.getByRole("region", { name: "Contact" });
+    expect(section).toHaveClass("border", "border-border", "bg-card");
+    expect(section.className).not.toMatch(/shadow/);
+  });
+
+  it("the Submit bar sticks above the phone's bottom bar, main button last", () => {
+    const { container } = render(
+      <FormPage title="Settings" actions={<><button type="button">Cancel</button><button type="submit">Save</button></>}>
+        <p>Fields</p>
+      </FormPage>,
+    );
+    const bar = container.querySelector('[data-slot="form-actions"]');
+    expect(bar).toHaveClass("sticky", "bottom-[var(--cric-bottom-nav,0px)]");
+    const buttons = within(bar).getAllByRole("button");
+    expect(buttons.at(-1)).toHaveTextContent("Save");
+    expect(container.querySelector("form")).toBeNull();
   });
 });

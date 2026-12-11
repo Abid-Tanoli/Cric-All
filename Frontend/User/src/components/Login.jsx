@@ -40,18 +40,18 @@ export default function Login({ onSuccess, onCancel, embedded = false }) {
   };
 
   return (
-    <div className={embedded ? "w-full" : "fixed inset-0 z-[80] flex items-center justify-center bg-cric-text/70 px-4 backdrop-blur-sm"}>
-      <div className="w-full max-w-md bg-cric-card rounded-xl border border-cric-border shadow-xl p-6">
+    <div className={embedded ? "w-full" : "fixed inset-0 z-[80] flex items-center justify-center bg-foreground/70 px-4 backdrop-blur-sm"}>
+      <div className="w-full max-w-md bg-card rounded-xl border border-border p-6">
         <div className="flex items-center justify-between mb-6">
           <div className="flex items-center gap-2">
             <BrandMark size={28} chip />
-            <h3 className="text-xl font-black text-cric-text tracking-tight">Login</h3>
+            <h3 className="text-xl font-bold text-foreground">Login</h3>
           </div>
           {onCancel && (
             <button
               type="button"
               onClick={onCancel}
-              className="rounded-lg bg-cric-bg px-3 py-2 text-sm font-black capitalize text-cric-muted hover:bg-cric-border"
+              className="rounded-lg bg-background px-3 py-2 text-sm font-bold capitalize text-muted-foreground hover:bg-border"
             >
               Close
             </button>
@@ -76,10 +76,10 @@ export default function Login({ onSuccess, onCancel, embedded = false }) {
 
             <div className="relative mb-6">
               <div className="absolute inset-0 flex items-center">
-                <div className="w-full border-t border-cric-border" />
+                <div className="w-full border-t border-border" />
               </div>
               <div className="relative flex justify-center text-sm capitalize">
-                <span className="bg-cric-card px-4 text-cric-muted font-bold">or continue with your account</span>
+                <span className="bg-card px-4 text-muted-foreground font-bold">or continue with your account</span>
               </div>
             </div>
           </>
@@ -87,31 +87,31 @@ export default function Login({ onSuccess, onCancel, embedded = false }) {
 
         <form onSubmit={submit} className="space-y-4">
           <div>
-            <label className="block text-sm font-black text-cric-muted mb-2">Email or phone number</label>
+            <label className="block text-sm font-bold text-muted-foreground mb-2">Email or phone number</label>
             <input
               placeholder="your@email.com or 0300 1234567"
               type="text"
               autoComplete="username"
               value={identifier}
               onChange={e => setIdentifier(e.target.value)}
-              className="w-full p-3 bg-cric-bg border border-cric-border rounded-xl focus:ring-2 focus:ring-cric-accent outline-none font-bold text-cric-text transition-all"
+              className="w-full p-3 bg-background border border-border rounded-xl focus:ring-2 focus:ring-link outline-none font-bold text-foreground transition-colors"
             />
           </div>
           <div>
-            <label className="block text-sm font-black text-cric-muted mb-2">Password</label>
+            <label className="block text-sm font-bold text-muted-foreground mb-2">Password</label>
             <input
               placeholder="Enter your password"
               type="password"
               value={password}
               onChange={e => setPassword(e.target.value)}
-              className="w-full p-3 bg-cric-bg border border-cric-border rounded-xl focus:ring-2 focus:ring-cric-accent outline-none font-bold text-cric-text transition-all"
+              className="w-full p-3 bg-background border border-border rounded-xl focus:ring-2 focus:ring-link outline-none font-bold text-foreground transition-colors"
             />
           </div>
           <div className="flex justify-between items-center gap-3 pt-2">
             <button
               type="submit"
               disabled={loading}
-              className="flex-1 py-3 bg-cric-accent hover:bg-primary/90 disabled:opacity-50 text-cric-on-accent font-black text-sm capitalize rounded-xl transition-all shadow-lg"
+              className="flex-1 py-3 bg-link hover:bg-primary/90 disabled:opacity-50 text-link-foreground font-bold text-sm capitalize rounded-xl transition-colors"
             >
               {loading ? 'Logging in...' : 'Login'}
             </button>
@@ -119,14 +119,14 @@ export default function Login({ onSuccess, onCancel, embedded = false }) {
               <button
                 type="button"
                 onClick={onCancel}
-                className="px-4 py-3 bg-cric-bg hover:bg-cric-border text-cric-text font-black text-sm capitalize rounded-xl transition-all"
+                className="px-4 py-3 bg-background hover:bg-border text-foreground font-bold text-sm capitalize rounded-xl transition-colors"
               >
                 Cancel
               </button>
             )}
           </div>
           <div className="pt-1 text-center">
-            <Link to="/forgot-password" className="text-sm font-bold text-cric-accent hover:underline">
+            <Link to="/forgot-password" className="text-sm font-bold text-link hover:underline">
               Forgot password?
             </Link>
           </div>

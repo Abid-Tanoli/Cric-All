@@ -64,7 +64,7 @@ const outcomeLine = (detail) => {
 function SeriesScore({ score }) {
   const rows = score?.teams || [];
   if (!rows.length) {
-    return <p className="mt-3 text-sm font-semibold text-cric-muted">No teams entered yet.</p>;
+    return <p className="mt-3 text-sm font-semibold text-muted-foreground">No teams entered yet.</p>;
   }
   return (
     <div className="mt-4 space-y-3">
@@ -72,17 +72,17 @@ function SeriesScore({ score }) {
         {rows.map((row, index) => (
           <div key={idOf(row.team) || index} className={cardSubtle}>
             <div className="flex items-start justify-between gap-3">
-              <p className="min-w-0 truncate text-sm font-black text-cric-text">{teamName(row.team)}</p>
-              <p className="text-2xl font-black leading-none text-cric-text">{row.wins}</p>
+              <p className="min-w-0 truncate text-sm font-bold text-foreground">{teamName(row.team)}</p>
+              <p className="text-2xl font-bold leading-none text-foreground">{row.wins}</p>
             </div>
-            <p className="mt-1 text-sm font-bold capitalize text-cric-muted">
+            <p className="mt-1 text-sm font-bold capitalize text-muted-foreground">
               {row.wins === 1 ? "win" : "wins"} · {row.played} played · {row.ties} tie
               {row.ties === 1 ? "" : "s"} · {row.noResult} no result
             </p>
           </div>
         ))}
       </div>
-      <p className="text-sm font-bold capitalize text-cric-muted">
+      <p className="text-sm font-bold capitalize text-muted-foreground">
         {score.completed} completed · {score.ties} tie{score.ties === 1 ? "" : "s"} · {score.noResult} no
         result
       </p>
@@ -101,14 +101,14 @@ function SeriesMatchCard({ orgId, match, index, canFixture, canScore, completed,
             <p className={eyebrow}>{label}</p>
             <span className={chip}>{matchStatus(match.status)}</span>
           </div>
-          <p className="mt-1 text-sm font-black text-cric-text">
+          <p className="mt-1 text-sm font-bold text-foreground">
             {teamName(match.teams?.[0])} v {teamName(match.teams?.[1])}
           </p>
-          <p className="mt-1 text-sm font-bold capitalize text-cric-muted">
+          <p className="mt-1 text-sm font-bold capitalize text-muted-foreground">
             {match.startAt ? formatDateTime(match.startAt) : "Date TBD"}
             {match.venue ? ` · ${match.venue}` : ""}
           </p>
-          {result ? <p className="mt-2 text-sm font-semibold text-cric-muted">{result}</p> : null}
+          {result ? <p className="mt-2 text-sm font-semibold text-muted-foreground">{result}</p> : null}
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <Button asChild variant="outline"><Link to={`/match/${match._id}`}>
@@ -275,7 +275,7 @@ export default function OrgSeriesDetail() {
   if (loading && !detail) {
     return (
       <Card className="gap-0 sm:p-6">
-        <p className="text-sm font-semibold text-cric-muted">Loading series…</p>
+        <p className="text-sm font-semibold text-muted-foreground">Loading series…</p>
       </Card>
     );
   }
@@ -298,7 +298,7 @@ export default function OrgSeriesDetail() {
           <div className="min-w-0">
             <Link
               to={`/organization?org=${orgId}`}
-              className="text-sm font-black capitalize text-cric-muted hover:text-cric-text"
+              className="text-sm font-bold capitalize text-muted-foreground hover:text-foreground"
             >
               ← Organization
             </Link>
@@ -306,16 +306,16 @@ export default function OrgSeriesDetail() {
               <p className={eyebrow}>Series</p>
               <span className={chip}>{seriesStatus(detail.status)}</span>
             </div>
-            <h1 className="mt-1 text-2xl font-black text-cric-text">{detail.name}</h1>
-            <p className="mt-1 text-sm font-semibold text-cric-muted">
+            <h1 className="mt-1 text-2xl font-bold text-foreground">{detail.name}</h1>
+            <p className="mt-1 text-sm font-semibold text-muted-foreground">
               {detail.matchType || "—"} · {detail.matches?.length || 0} match
               {(detail.matches?.length || 0) === 1 ? "" : "es"}
               {detail.venue ? ` · ${detail.venue}` : ""}
             </p>
-            <p className="mt-1 text-sm font-black capitalize text-cric-muted">
+            <p className="mt-1 text-sm font-bold capitalize text-muted-foreground">
               {formatDate(detail.startDate)} – {formatDate(detail.endDate)}
             </p>
-            <p className="mt-2 text-sm font-black text-cric-text">{outcomeLine(detail)}</p>
+            <p className="mt-2 text-sm font-bold text-foreground">{outcomeLine(detail)}</p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
             {canManage && !completed ? (
@@ -354,9 +354,9 @@ export default function OrgSeriesDetail() {
         </div>
 
         {creating && canFixture && !completed ? (
-          <div className="mt-4 border-t border-cric-border pt-4">
+          <div className="mt-4 border-t border-border pt-4">
             <p className={eyebrow}>New fixture in this series</p>
-            <p className="mb-3 mt-1 text-sm font-semibold text-cric-muted">
+            <p className="mb-3 mt-1 text-sm font-semibold text-muted-foreground">
               Pick two teams from the series. The XI is chosen from each club&apos;s whole roster after
               the fixture is created.
             </p>
@@ -375,10 +375,10 @@ export default function OrgSeriesDetail() {
               onCancel={() => setCreating(false)}
             />
 
-            <div className="mt-5 border-t border-cric-border pt-4">
+            <div className="mt-5 border-t border-border pt-4">
               <p className={eyebrow}>Or link an existing unlinked match</p>
               {candidates.length === 0 ? (
-                <p className="mt-2 text-sm font-semibold text-cric-muted">
+                <p className="mt-2 text-sm font-semibold text-muted-foreground">
                   No unlinked matches between these two teams.
                 </p>
               ) : (
@@ -423,7 +423,7 @@ export default function OrgSeriesDetail() {
               />
             ))
           ) : (
-            <p className="text-sm font-semibold text-cric-muted">
+            <p className="text-sm font-semibold text-muted-foreground">
               No matches yet.
               {canFixture && !completed ? " Add the first fixture above." : ""}
             </p>

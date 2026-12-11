@@ -52,7 +52,7 @@ export default function Account() {
   return (
     <div className="mx-auto w-full max-w-3xl px-4 py-10">
       <p className={eyebrow}>Your account</p>
-      <h1 className="mt-2 text-3xl font-black text-cric-text">Account</h1>
+      <h1 className="mt-2 text-3xl font-bold text-foreground">Account</h1>
 
       {err ? (
         <div className="mt-6">
@@ -61,18 +61,18 @@ export default function Account() {
       ) : null}
 
       <div className={`${card} mt-6`}>
-        <h2 className="text-sm font-black">Verification</h2>
-        <dl className="mt-4 space-y-3 text-sm font-semibold text-cric-muted">
+        <h2 className="text-sm font-bold">Verification</h2>
+        <dl className="mt-4 space-y-3 text-sm font-semibold text-muted-foreground">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <dt>
-              Email <span className="text-cric-text">{user.email || "(none)"}</span>
+              Email <span className="text-foreground">{user.email || "(none)"}</span>
             </dt>
             <dd>
               <span
                 className={
                   emailVerified
-                    ? "rounded-full bg-success/15 px-3 py-1 text-sm font-black capitalize text-success"
-                    : "rounded-full bg-cric-accent/15 px-3 py-1 text-sm font-black capitalize text-cric-accent"
+                    ? "rounded-full bg-success/15 px-3 py-1 text-sm font-bold capitalize text-success"
+                    : "rounded-full bg-link/15 px-3 py-1 text-sm font-bold capitalize text-link"
                 }
               >
                 {emailVerified ? "Verified" : "Not verified"}
@@ -81,16 +81,16 @@ export default function Account() {
           </div>
           <div className="flex flex-wrap items-center justify-between gap-3">
             <dt>
-              Phone <span className="text-cric-text">{user.phone || "(none)"}</span>
+              Phone <span className="text-foreground">{user.phone || "(none)"}</span>
             </dt>
             <dd>
-              <span className="rounded-full bg-cric-border/50 px-3 py-1 text-sm font-black capitalize text-cric-muted">
+              <span className="rounded-full bg-border/50 px-3 py-1 text-sm font-bold capitalize text-muted-foreground">
                 Not verified
               </span>
             </dd>
           </div>
         </dl>
-        <p className="mt-3 text-sm font-semibold text-cric-muted">
+        <p className="mt-3 text-sm font-semibold text-muted-foreground">
           Phone/SMS verification is not available yet. Email verification is required to create
           organizations, teams, players and tournaments.
         </p>
@@ -104,8 +104,8 @@ export default function Account() {
       </div>
 
       <div className={`${card} mt-6`}>
-        <h2 className="text-sm font-black">Password</h2>
-        <p className="mt-2 text-sm font-semibold text-cric-muted">
+        <h2 className="text-sm font-bold">Password</h2>
+        <p className="mt-2 text-sm font-semibold text-muted-foreground">
           Change the password you use to sign in. If you signed in with a temporary password, change
           it here so only you know it. Changing it signs out your other devices.
         </p>
@@ -117,14 +117,14 @@ export default function Account() {
       </div>
 
       <div className={`${card} mt-6`}>
-        <h2 className="text-sm font-black">Delete this account</h2>
-        <p className="mt-2 text-sm font-semibold text-cric-muted">
+        <h2 className="text-sm font-bold">Delete this account</h2>
+        <p className="mt-2 text-sm font-semibold text-muted-foreground">
           This removes your account for good: your memberships, your pending invitations and your
           handler requests go with it. Player profiles, teams and events you created stay on the
           platform, because other people&apos;s scorecards depend on them — only your name is dropped
           from them. Audit history is kept.
         </p>
-        <p className="mt-2 text-sm font-semibold text-cric-muted">
+        <p className="mt-2 text-sm font-semibold text-muted-foreground">
           If you are the only owner of an organization, promote another member to owner first.
         </p>
         <div className="mt-5">
@@ -135,10 +135,10 @@ export default function Account() {
       </div>
 
       {confirming ? (
-        <div className="fixed inset-0 z-[80] flex items-center justify-center bg-cric-text/70 px-4 backdrop-blur-sm">
-          <div className="w-full max-w-md rounded-2xl border border-cric-border bg-cric-card p-6 shadow-sm">
-            <h2 className="text-sm font-black">Delete your account?</h2>
-            <p className="mt-2 text-sm font-semibold text-cric-muted">
+        <div className="fixed inset-0 z-[80] flex items-center justify-center bg-foreground/70 px-4 backdrop-blur-sm">
+          <div className="w-full max-w-md rounded-xl border border-border bg-card p-6">
+            <h2 className="text-sm font-bold">Delete your account?</h2>
+            <p className="mt-2 text-sm font-semibold text-muted-foreground">
               You will be signed out and will have to register again from scratch. This cannot be
               undone.
             </p>

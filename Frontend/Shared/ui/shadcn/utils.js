@@ -8,4 +8,4 @@ export function cn(...inputs) {
 
 /** Focus ring used by every interactive primitive (keyboard only). */
 export const focusRing =
-  'outline-none focus-visible:ring-2 focus-visible:ring-ui-focus focus-visible:ring-offset-2 focus-visible:ring-offset-ui-bg'
+  'outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background'

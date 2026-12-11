@@ -68,10 +68,10 @@ export default function ManageAdmins() {
 
   if (!isSuperAdmin) {
     return (
-      <div className="min-h-screen bg-muted p-6 lg:p-10 flex items-center justify-center">
+      <div className="flex min-h-[50vh] items-center justify-center">
         <div className="text-center">
           <p className="text-4xl mb-3"><Icon name="lock" /></p>
-          <h1 className="text-xl font-black text-foreground">Super Admin Access Required</h1>
+          <h1 className="text-xl font-bold text-foreground">Super Admin Access Required</h1>
           <p className="text-muted-foreground mt-2 font-medium">
             Only a super admin can manage admins.
           </p>
@@ -81,9 +81,9 @@ export default function ManageAdmins() {
   }
 
   return (
-    <div className="min-h-screen bg-muted p-6 lg:p-10">
+    <div className="min-w-0">
       <div className="mb-10">
-        <h1 className="text-4xl font-black text-foreground tracking-tight">Manage admins</h1>
+        <h1 className="text-4xl font-bold text-foreground">Manage admins</h1>
         <p className="text-muted-foreground mt-2 font-medium">
           Super admin only. Create and remove admin accounts.
         </p>
@@ -92,7 +92,7 @@ export default function ManageAdmins() {
       <div className="grid grid-cols-1 lg:grid-cols-[1fr_380px] gap-6">
 
         {/* Admin list */}
-        <div className="bg-white rounded-2xl shadow-sm border border-border p-6">
+        <div className="bg-card rounded-xl border border-border p-6">
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-lg font-bold text-foreground">Admins</h2>
             <button
@@ -133,7 +133,7 @@ export default function ManageAdmins() {
                         <td className="py-3 pr-4 font-bold text-foreground">
                           {admin.name}
                           {isSelf && (
-                            <span className="ml-2 text-sm font-black capitalize text-link bg-link/10 rounded px-1.5 py-0.5">
+                            <span className="ml-2 text-sm font-bold capitalize text-link bg-link/10 rounded px-1.5 py-0.5">
                               You
                             </span>
                           )}
@@ -141,7 +141,7 @@ export default function ManageAdmins() {
                         <td className="py-3 pr-4 text-muted-foreground">{admin.email}</td>
                         <td className="py-3 pr-4">
                           <span
-                            className={`text-sm font-black capitalize rounded px-2 py-0.5 ${
+                            className={`text-sm font-bold capitalize rounded px-2 py-0.5 ${
                               admin.role === "superadmin"
                                 ? "bg-link/10 text-link"
                                 : "bg-muted text-muted-foreground"
@@ -160,7 +160,7 @@ export default function ManageAdmins() {
                             onClick={() => handleRemoveAdmin(admin._id, admin.name)}
                             disabled={isSelf || removingId === admin._id}
                             title={isSelf ? "You cannot remove yourself" : "Remove admin"}
-                            className="px-3 py-1.5 bg-destructive/10 text-destructive text-sm font-bold rounded-lg hover:bg-destructive/90 hover:text-destructive-foreground disabled:opacity-40 disabled:cursor-not-allowed transition-all"
+                            className="px-3 py-1.5 bg-destructive/10 text-destructive text-sm font-bold rounded-lg hover:bg-destructive/90 hover:text-destructive-foreground disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
                           >
                             {removingId === admin._id ? "..." : "Remove"}
                           </button>
@@ -175,7 +175,7 @@ export default function ManageAdmins() {
         </div>
 
         {/* Add Admin form */}
-        <div className="bg-white rounded-2xl shadow-sm border border-border p-6 h-fit lg:sticky lg:top-6">
+        <div className="bg-card rounded-xl border border-border p-6 h-fit lg:sticky lg:top-6">
           <h2 className="text-lg font-bold text-foreground mb-4">Add Admin</h2>
           <form onSubmit={handleAddAdmin} className="space-y-4">
             <div>
@@ -220,7 +220,7 @@ export default function ManageAdmins() {
             <button
               type="submit"
               disabled={submitting}
-              className="w-full px-6 py-2.5 bg-link text-link-foreground font-bold rounded-xl hover:bg-link/90 disabled:opacity-40 disabled:cursor-not-allowed transition-all"
+              className="w-full px-6 py-2.5 font-semibold rounded-lg disabled:opacity-40 disabled:cursor-not-allowed transition-colors inline-flex items-center justify-center gap-2 min-h-12 bg-primary text-primary-foreground hover:bg-primary/90"
             >
               {submitting ? "Creating..." : "Add Admin"}
             </button>

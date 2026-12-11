@@ -24,22 +24,22 @@ export default React.memo(function FielderSelector({ players, selectedPlayer, on
   }, [api]);
 
   return (
-    <div className="space-y-4 p-5 rounded-3xl border border-cric-border bg-black/5 dark:bg-white/5">
-      <h4 className="text-sm font-black capitalize text-muted-foreground">
+    <div className="space-y-4 p-5 rounded-xl border border-border bg-black/5 dark:bg-white/5">
+      <h4 className="text-sm font-bold capitalize text-muted-foreground">
         FIELDER SELECTION
       </h4>
-      <p className="text-sm text-cric-muted">
+      <p className="text-sm text-muted-foreground">
         Select which fielder fielded the ball
       </p>
 
       <div className="space-y-2">
-        <label className="text-sm font-black capitalize text-muted-foreground pl-2">
+        <label className="text-sm font-bold capitalize text-muted-foreground pl-2">
           Fielder
         </label>
         <select aria-label="Fielder"
           value={selectedPlayer || ""}
           onChange={e => onPlayerChange(e.target.value)}
-          className="w-full bg-black/5 dark:bg-white/5 border border-cric-border rounded-2xl p-4 text-cric-text font-bold outline-none appearance-none cursor-pointer hover:bg-black/10 transition-all"
+          className="w-full bg-black/5 dark:bg-white/5 border border-border rounded-xl p-4 text-foreground font-bold outline-none appearance-none cursor-pointer hover:bg-black/10 transition-colors"
         >
           <option value="">Select Fielder ▼</option>
           {players.map(p => (
@@ -49,11 +49,11 @@ export default React.memo(function FielderSelector({ players, selectedPlayer, on
       </div>
 
       <div className="space-y-2">
-        <label className="text-sm font-black capitalize text-muted-foreground pl-2">
+        <label className="text-sm font-bold capitalize text-muted-foreground pl-2">
           Fielding Position
         </label>
         {loading ? (
-          <div className="w-full bg-black/5 dark:bg-white/5 border border-cric-border rounded-2xl p-4 text-cric-muted font-bold">
+          <div className="w-full bg-black/5 dark:bg-white/5 border border-border rounded-xl p-4 text-muted-foreground font-bold">
             Loading positions...
           </div>
         ) : error ? (
@@ -62,7 +62,7 @@ export default React.memo(function FielderSelector({ players, selectedPlayer, on
           <select aria-label="Fielding position"
             value={selectedPosition || ""}
             onChange={e => onPositionChange(e.target.value)}
-            className="w-full bg-black/5 dark:bg-white/5 border border-cric-border rounded-2xl p-4 text-cric-text font-bold outline-none appearance-none cursor-pointer hover:bg-black/10 transition-all"
+            className="w-full bg-black/5 dark:bg-white/5 border border-border rounded-xl p-4 text-foreground font-bold outline-none appearance-none cursor-pointer hover:bg-black/10 transition-colors"
           >
             <option value="">Select Position ▼</option>
             {positions.map(p => (

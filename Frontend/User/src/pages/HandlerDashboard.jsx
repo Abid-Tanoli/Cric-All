@@ -92,24 +92,24 @@ export default function HandlerDashboard() {
   };
 
   return (
-    <div className="min-h-screen bg-cric-bg px-4 py-8 text-cric-text">
+    <div className="min-h-screen bg-background px-4 py-8 text-foreground">
       <div className="mx-auto max-w-5xl space-y-6">
-        <div className="bg-cric-card rounded-2xl border border-cric-border p-6 shadow-sm">
+        <div className="bg-card rounded-xl border border-border p-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <p className="text-sm font-black text-cric-muted">My Dashboard</p>
-              <h1 className="mt-1 text-2xl font-black capitalize tracking-tight">
+              <p className="text-sm font-bold text-muted-foreground">My Dashboard</p>
+              <h1 className="mt-1 text-2xl font-bold capitalize">
                 {storedUser.accountType === "organization_admin" ? "Organization Admin" : "Cricket Handler"}
               </h1>
             </div>
             <button
               onClick={() => setShowForm(v => !v)}
-              className="rounded-lg bg-cric-accent px-6 py-3 text-sm font-black capitalize text-cric-on-accent shadow-sm transition hover:bg-primary/90"
+              className="rounded-lg bg-link px-6 py-3 text-sm font-bold capitalize text-link-foreground transition hover:bg-primary/90"
             >
               {showForm ? "Cancel Request" : "+ Request Team / Tournament"}
             </button>
           </div>
-          <p className="mt-3 text-sm font-semibold leading-relaxed text-cric-muted">
+          <p className="mt-3 text-sm font-semibold leading-relaxed text-muted-foreground">
             Teams and tournaments linked to your account appear here. New teams/tournaments are reviewed
             and set up by the CricAll admin team before they go live.
           </p>
@@ -118,20 +118,20 @@ export default function HandlerDashboard() {
         {err && <div className="rounded-xl border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm font-bold text-destructive">{err}</div>}
 
         {showForm && (
-          <form onSubmit={submitRequest} className="rounded-2xl border border-cric-border bg-cric-card p-6 shadow-sm space-y-4">
-            <h2 className="text-sm font-black capitalize text-cric-text">Request a new {typeLabel(type)}</h2>
+          <form onSubmit={submitRequest} className="rounded-xl border border-border bg-card p-6 space-y-4">
+            <h2 className="text-sm font-bold capitalize text-foreground">Request a new {typeLabel(type)}</h2>
 
             <div className="grid gap-4 md:grid-cols-2">
               <div>
-                <label className="block text-sm font-black text-cric-muted mb-2">Request Type</label>
+                <label className="block text-sm font-bold text-muted-foreground mb-2">Request Type</label>
                 <div className="grid grid-cols-2 gap-2">
                   {["team", "tournament"].map(t => (
                     <button
                       key={t}
                       type="button"
                       onClick={() => setType(t)}
-                      className={`rounded-lg border px-4 py-2 text-sm font-black capitalize transition-all ${
-                        type === t ? "border-cric-accent bg-cric-accent text-cric-on-accent" : "border-cric-border bg-cric-bg text-cric-muted hover:text-cric-text"
+                      className={`rounded-lg border px-4 py-2 text-sm font-bold capitalize transition-all ${
+                        type === t ? "border-link bg-link text-link-foreground" : "border-border bg-background text-muted-foreground hover:text-foreground"
                       }`}
                     >
                       {typeLabel(t)}
@@ -140,11 +140,11 @@ export default function HandlerDashboard() {
                 </div>
               </div>
               <div>
-                <label className="block text-sm font-black text-cric-muted mb-2">Category</label>
+                <label className="block text-sm font-bold text-muted-foreground mb-2">Category</label>
                 <select aria-label="Category"
                   value={category}
                   onChange={e => setCategory(e.target.value)}
-                  className="w-full rounded-lg border border-cric-border bg-cric-bg px-3 py-3 text-sm font-bold text-cric-text focus:outline-none focus:ring-2 focus:ring-cric-accent/30 focus:border-cric-accent"
+                  className="w-full rounded-lg border border-border bg-background px-3 py-3 text-sm font-bold text-foreground focus:outline-none focus:ring-2 focus:ring-link/30 focus:border-link"
                 >
                   {CATEGORIES.map(c => <option key={c} value={c}>{c}</option>)}
                 </select>
@@ -153,53 +153,53 @@ export default function HandlerDashboard() {
 
             <div className="grid gap-4 md:grid-cols-2">
               <div>
-                <label className="block text-sm font-black capitalize text-cric-muted mb-2">{typeLabel(type)} Name *</label>
+                <label className="block text-sm font-bold capitalize text-muted-foreground mb-2">{typeLabel(type)} Name *</label>
                 <input
                   value={name}
                   onChange={e => setName(e.target.value)}
                   placeholder={type === "team" ? "e.g. Shaheen XI, Gulberg Cricket Club" : "e.g. City School League 2026"}
-                  className="w-full rounded-lg border border-cric-border bg-cric-bg px-3 py-3 text-sm font-semibold text-cric-text focus:outline-none focus:ring-2 focus:ring-cric-accent/30 focus:border-cric-accent"
+                  className="w-full rounded-lg border border-border bg-background px-3 py-3 text-sm font-semibold text-foreground focus:outline-none focus:ring-2 focus:ring-link/30 focus:border-link"
                 />
               </div>
               <div>
-                <label className="block text-sm font-black text-cric-muted mb-2">Short Name (optional)</label>
+                <label className="block text-sm font-bold text-muted-foreground mb-2">Short Name (optional)</label>
                 <input
                   value={shortName}
                   onChange={e => setShortName(e.target.value)}
                   placeholder="e.g. SHA, CSL"
-                  className="w-full rounded-lg border border-cric-border bg-cric-bg px-3 py-3 text-sm font-semibold text-cric-text focus:outline-none focus:ring-2 focus:ring-cric-accent/30 focus:border-cric-accent"
+                  className="w-full rounded-lg border border-border bg-background px-3 py-3 text-sm font-semibold text-foreground focus:outline-none focus:ring-2 focus:ring-link/30 focus:border-link"
                 />
               </div>
             </div>
 
             <div className="grid gap-4 md:grid-cols-2">
               <div>
-                <label className="block text-sm font-black text-cric-muted mb-2">Organization / Institution / Club</label>
+                <label className="block text-sm font-bold text-muted-foreground mb-2">Organization / Institution / Club</label>
                 <input
                   value={organization}
                   onChange={e => setOrganization(e.target.value)}
                   placeholder="e.g. Government College University"
-                  className="w-full rounded-lg border border-cric-border bg-cric-bg px-3 py-3 text-sm font-semibold text-cric-text focus:outline-none focus:ring-2 focus:ring-cric-accent/30 focus:border-cric-accent"
+                  className="w-full rounded-lg border border-border bg-background px-3 py-3 text-sm font-semibold text-foreground focus:outline-none focus:ring-2 focus:ring-link/30 focus:border-link"
                 />
               </div>
               {type === "tournament" ? (
                 <div className="grid grid-cols-2 gap-2">
                   <div>
-                    <label className="block text-sm font-black text-cric-muted mb-2">Event Type</label>
+                    <label className="block text-sm font-bold text-muted-foreground mb-2">Event Type</label>
                     <select aria-label="Event Type"
                       value={eventType}
                       onChange={e => setEventType(e.target.value)}
-                      className="w-full rounded-lg border border-cric-border bg-cric-bg px-3 py-3 text-sm font-bold text-cric-text focus:outline-none focus:ring-2 focus:ring-cric-accent/30 focus:border-cric-accent"
+                      className="w-full rounded-lg border border-border bg-background px-3 py-3 text-sm font-bold text-foreground focus:outline-none focus:ring-2 focus:ring-link/30 focus:border-link"
                     >
                       {EVENT_TYPES.map(et => <option key={et} value={et}>{et.replace(/-/g, " ").toUpperCase()}</option>)}
                     </select>
                   </div>
                   <div>
-                    <label className="block text-sm font-black text-cric-muted mb-2">Format</label>
+                    <label className="block text-sm font-bold text-muted-foreground mb-2">Format</label>
                     <select aria-label="Format"
                       value={format}
                       onChange={e => setFormat(e.target.value)}
-                      className="w-full rounded-lg border border-cric-border bg-cric-bg px-3 py-3 text-sm font-bold text-cric-text focus:outline-none focus:ring-2 focus:ring-cric-accent/30 focus:border-cric-accent"
+                      className="w-full rounded-lg border border-border bg-background px-3 py-3 text-sm font-bold text-foreground focus:outline-none focus:ring-2 focus:ring-link/30 focus:border-link"
                     >
                       {FORMATS.map(f => <option key={f} value={f}>{f}</option>)}
                     </select>
@@ -209,24 +209,24 @@ export default function HandlerDashboard() {
             </div>
 
             <div>
-              <label className="block text-sm font-black text-cric-muted mb-2">Notes for the admin team</label>
+              <label className="block text-sm font-bold text-muted-foreground mb-2">Notes for the admin team</label>
               <textarea
                 value={description}
                 onChange={e => setDescription(e.target.value)}
                 rows={3}
                 placeholder="Tell us a bit about what you want to manage — teams, squads, league size, etc."
-                className="w-full rounded-lg border border-cric-border bg-cric-bg px-3 py-3 text-sm font-semibold text-cric-text focus:outline-none focus:ring-2 focus:ring-cric-accent/30 focus:border-cric-accent"
+                className="w-full rounded-lg border border-border bg-background px-3 py-3 text-sm font-semibold text-foreground focus:outline-none focus:ring-2 focus:ring-link/30 focus:border-link"
               />
             </div>
 
             <div className="flex items-center justify-between gap-3">
-              <p className="text-sm font-semibold text-cric-muted">
+              <p className="text-sm font-semibold text-muted-foreground">
                 Submitting a request doesn't create anything live — an admin approves it first.
               </p>
               <button
                 type="submit"
                 disabled={submitting || !name.trim()}
-                className="rounded-lg bg-cric-accent px-6 py-3 text-sm font-black capitalize text-cric-on-accent shadow-sm transition hover:bg-primary/90 disabled:opacity-60"
+                className="rounded-lg bg-link px-6 py-3 text-sm font-bold capitalize text-link-foreground transition hover:bg-primary/90 disabled:opacity-60"
               >
                 {submitting ? "Submitting..." : "Submit Request"}
               </button>
@@ -235,14 +235,14 @@ export default function HandlerDashboard() {
         )}
 
         {/* My Teams & Events */}
-        <section className="rounded-2xl border border-cric-border bg-cric-card p-6 shadow-sm">
-          <h2 className="text-sm font-black text-cric-text mb-4">My Teams &amp; Events</h2>
+        <section className="rounded-xl border border-border bg-card p-6">
+          <h2 className="text-sm font-bold text-foreground mb-4">My Teams &amp; Events</h2>
           {loading ? (
-            <p className="text-sm font-semibold text-cric-muted">Loading...</p>
+            <p className="text-sm font-semibold text-muted-foreground">Loading...</p>
           ) : resources.teams.length === 0 && resources.events.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-cric-border bg-cric-bg p-6 text-center">
-              <p className="text-sm font-bold text-cric-text">Nothing linked to your account yet</p>
-              <p className="mt-1 text-sm font-semibold text-cric-muted">
+            <div className="rounded-xl border border-dashed border-border bg-background p-6 text-center">
+              <p className="text-sm font-bold text-foreground">Nothing linked to your account yet</p>
+              <p className="mt-1 text-sm font-semibold text-muted-foreground">
                 Once an admin approves your request, your teams and tournaments will show up here.
               </p>
             </div>
@@ -252,15 +252,15 @@ export default function HandlerDashboard() {
                 <div
                   key={team._id}
                   onClick={() => navigate(`/teams/${team._id}`)}
-                  className="cursor-pointer rounded-xl border border-cric-border bg-cric-bg p-4 transition-all hover:border-cric-accent/40 hover:shadow-sm"
+                  className="cursor-pointer rounded-xl border border-border bg-background p-4 transition-colors hover:border-link/40"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-lg bg-cric-card text-lg font-black text-cric-muted">
+                    <div className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-lg bg-card text-lg font-bold text-muted-foreground">
                       {team.logo ? <img src={team.logo} alt="" className="h-full w-full object-cover" /> : team.name?.charAt(0)}
                     </div>
                     <div className="min-w-0">
-                      <p className="truncate text-sm font-black text-cric-text">{team.name}</p>
-                      <p className="text-sm font-bold capitalize text-cric-muted">
+                      <p className="truncate text-sm font-bold text-foreground">{team.name}</p>
+                      <p className="text-sm font-bold capitalize text-muted-foreground">
                         Team · {team.category || "Other"}{team.isActive === false ? " · Inactive" : ""}
                       </p>
                     </div>
@@ -271,17 +271,17 @@ export default function HandlerDashboard() {
                 <div
                   key={event._id}
                   onClick={() => navigate(`/series/${event.slug || event._id}`)}
-                  className="cursor-pointer rounded-xl border border-cric-border bg-cric-bg p-4 transition-all hover:border-cric-accent/40 hover:shadow-sm"
+                  className="cursor-pointer rounded-xl border border-border bg-background p-4 transition-colors hover:border-link/40"
                 >
                   <div className="flex items-center justify-between gap-3">
                     <div className="min-w-0">
-                      <p className="truncate text-sm font-black text-cric-text">{event.name}</p>
-                      <p className="text-sm font-bold capitalize text-cric-muted">
+                      <p className="truncate text-sm font-bold text-foreground">{event.name}</p>
+                      <p className="text-sm font-bold capitalize text-muted-foreground">
                         {event.eventType?.replace(/-/g, " ") || "Event"} · {event.format || "T20"} · {event.status || "upcoming"}
                       </p>
                     </div>
                     {event.startDate && (
-                      <span className="shrink-0 text-sm font-bold text-cric-muted">
+                      <span className="shrink-0 text-sm font-bold text-muted-foreground">
                         {new Date(event.startDate).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" })}
                       </span>
                     )}
@@ -293,28 +293,28 @@ export default function HandlerDashboard() {
         </section>
 
         {/* My Requests */}
-        <section className="rounded-2xl border border-cric-border bg-cric-card p-6 shadow-sm">
-          <h2 className="text-sm font-black text-cric-text mb-4">My Requests</h2>
+        <section className="rounded-xl border border-border bg-card p-6">
+          <h2 className="text-sm font-bold text-foreground mb-4">My Requests</h2>
           {loading ? (
-            <p className="text-sm font-semibold text-cric-muted">Loading...</p>
+            <p className="text-sm font-semibold text-muted-foreground">Loading...</p>
           ) : requests.length === 0 ? (
-            <p className="text-sm font-semibold text-cric-muted">No requests yet — use the button above to request a team or tournament.</p>
+            <p className="text-sm font-semibold text-muted-foreground">No requests yet — use the button above to request a team or tournament.</p>
           ) : (
             <ul className="space-y-3">
               {requests.map(r => (
-                <li key={r._id} className="rounded-xl border border-cric-border bg-cric-bg p-4">
+                <li key={r._id} className="rounded-xl border border-border bg-background p-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
-                      <p className="text-sm font-black text-cric-text">{r.details?.name}</p>
-                      <p className="text-sm font-bold capitalize text-cric-muted">
+                      <p className="text-sm font-bold text-foreground">{r.details?.name}</p>
+                      <p className="text-sm font-bold capitalize text-muted-foreground">
                         {typeLabel(r.type)} · submitted {new Date(r.createdAt).toLocaleDateString()}
                       </p>
                     </div>
-                    <span className={`rounded-full border px-3 py-1 text-sm font-black capitalize ${statusStyles[r.status] || statusStyles.pending}`}>
+                    <span className={`rounded-full border px-3 py-1 text-sm font-bold capitalize ${statusStyles[r.status] || statusStyles.pending}`}>
                       {r.status}
                     </span>
                   </div>
-                  {r.adminNote && <p className="mt-2 text-sm font-semibold text-cric-muted">Note: {r.adminNote}</p>}
+                  {r.adminNote && <p className="mt-2 text-sm font-semibold text-muted-foreground">Note: {r.adminNote}</p>}
                 </li>
               ))}
             </ul>

@@ -3,6 +3,8 @@ import { useParams, useNavigate, Link } from 'react-router-dom';
 import api from '../../../services/api';
 import BattingPositionBadge from '@shared/components/BattingPositionBadge';
 import { Icon } from "@shared/ui/icons";
+import { Button, NativeSelect } from "@shared/ui/shadcn";
+import { DetailTabs, EntityHeader } from "@shared/ui/patterns";
 
 export default function TeamDetail() {
   const { id } = useParams();
@@ -73,7 +75,7 @@ export default function TeamDetail() {
     return (
       <div className="text-center py-20">
         <p className="text-destructive font-bold text-xl">Team not found</p>
-        <button onClick={() => navigate('/admin/teams')} className="mt-4 bg-night text-night-foreground px-6 py-3 rounded-xl font-black text-sm capitalize">
+        <button onClick={() => navigate('/admin/teams')} className="mt-4 px-6 py-3 rounded-lg font-semibold text-sm inline-flex items-center justify-center gap-2 min-h-12 bg-primary text-primary-foreground hover:bg-primary/90">
           Go Back
         </button>
       </div>
@@ -101,137 +103,93 @@ export default function TeamDetail() {
   ];
 
   return (
-    <div className="min-h-screen bg-muted p-6 lg:p-10">
-      {/* Header Card */}
-      <div className="bg-white rounded-2xl shadow-xl border border-border overflow-hidden mb-8">
-        <div className="h-32 bg-night relative">
-          <button
-            onClick={() => navigate('/admin/teams')}
-            className="absolute top-4 left-4 text-white/80 hover:text-white font-bold text-sm"
-          >
-            ← Back to Teams
-          </button>
-        </div>
-        <div className="px-6 pb-6 -mt-16">
-          <div className="flex flex-col md:flex-row md:items-end gap-6">
-            {team.logo ? (
-              <img src={team.logo} alt={team.name} className="w-32 h-32 rounded-2xl border-4 border-white shadow-lg object-cover bg-white" />
-            ) : (
-              <div className="w-32 h-32 rounded-2xl border-4 border-white shadow-lg bg-night flex items-center justify-center text-night-foreground text-4xl font-black">
-                {team.shortName?.toUpperCase() || team.name?.charAt(0)}
-              </div>
-            )}
-            <div className="flex-1">
-              <h1 className="text-3xl lg:text-4xl font-black text-foreground">{team.name}</h1>
-              <div className="flex flex-wrap gap-2 mt-2">
-                <span className="px-3 py-1 bg-link/10 text-link rounded-full text-sm font-bold">
-                  {team.category || 'Uncategorized'}
-                </span>
-                {team.organization && (
-                  <span className="px-3 py-1 bg-link/10 text-link rounded-full text-sm font-bold">
-                    {team.organization}
-                  </span>
-                )}
-                {team.branchName && (
-                  <span className="px-3 py-1 bg-success/5 text-success rounded-full text-sm font-bold">
-                    {team.branchName}
-                  </span>
-                )}
-              </div>
-              {team.address?.city && (
-                <p className="text-muted-foreground text-sm mt-1">{team.address.city}{team.address.country ? `, ${team.address.country}` : ''}</p>
-              )}
-            </div>
-            <div className="flex gap-2">
-              <Link
-                to={`/admin/teams/${id}/edit`}
-                className="bg-night hover:bg-night/90 text-night-foreground font-black text-sm capitalize rounded-xl px-6 py-3"
-              >
-                Edit
-              </Link>
-              <button
-                onClick={() => setShowDeleteConfirm(true)}
-                className="bg-destructive hover:bg-destructive/90 text-destructive-foreground font-black text-sm capitalize rounded-xl px-6 py-3"
-              >
-                Delete
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
+    <div className="min-w-0">
+      {/* Light header card (D2 EntityHeader); Layout already shows Back. */}
+      <EntityHeader
+        className="mb-8"
+        name={team.name}
+        logo={team.logo}
+        meta={[
+          team.category || 'Uncategorized',
+          team.organization,
+          team.branchName,
+          team.address?.city
+            ? { label: `${team.address.city}${team.address.country ? `, ${team.address.country}` : ''}`, icon: 'pin' }
+            : null,
+        ].filter(Boolean)}
+        actions={
+          <>
+            <Button asChild>
+              <Link to={`/admin/teams/${id}/edit`}>Edit team</Link>
+            </Button>
+            <Button type="button" variant="outline" className="text-destructive" onClick={() => setShowDeleteConfirm(true)}>
+              Delete
+            </Button>
+          </>
+        }
+      />
 
       {/* Stats Bar */}
       <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4 mb-8">
-        <div className="bg-white rounded-2xl shadow-sm border border-border p-4 text-center">
-          <p className="text-2xl font-black text-foreground">{players.length}</p>
+        <div className="bg-card rounded-xl border border-border p-4 text-center">
+          <p className="text-2xl font-bold text-foreground">{players.length}</p>
           <p className="text-sm font-bold text-muted-foreground">Players</p>
         </div>
         {ranking && (
           <>
-            <div className="bg-white rounded-2xl shadow-sm border border-border p-4 text-center">
-              <p className="text-2xl font-black text-success">{ranking.matchesPlayed || 0}</p>
+            <div className="bg-card rounded-xl border border-border p-4 text-center">
+              <p className="text-2xl font-bold text-success">{ranking.matchesPlayed || 0}</p>
               <p className="text-sm font-bold text-muted-foreground">Played</p>
             </div>
-            <div className="bg-white rounded-2xl shadow-sm border border-border p-4 text-center">
-              <p className="text-2xl font-black text-link">{ranking.matchesWon || 0}</p>
+            <div className="bg-card rounded-xl border border-border p-4 text-center">
+              <p className="text-2xl font-bold text-link">{ranking.matchesWon || 0}</p>
               <p className="text-sm font-bold text-muted-foreground">Won</p>
             </div>
-            <div className="bg-white rounded-2xl shadow-sm border border-border p-4 text-center">
-              <p className="text-2xl font-black text-warning">{ranking.points || 0}</p>
+            <div className="bg-card rounded-xl border border-border p-4 text-center">
+              <p className="text-2xl font-bold text-warning">{ranking.points || 0}</p>
               <p className="text-sm font-bold text-muted-foreground">Points</p>
             </div>
-            <div className="bg-white rounded-2xl shadow-sm border border-border p-4 text-center">
-              <p className="text-2xl font-black text-link">{ranking.overallRank ? `#${ranking.overallRank}` : '-'}</p>
+            <div className="bg-card rounded-xl border border-border p-4 text-center">
+              <p className="text-2xl font-bold text-link">{ranking.overallRank ? `#${ranking.overallRank}` : '-'}</p>
               <p className="text-sm font-bold text-muted-foreground">Overall Rank</p>
             </div>
-            <div className="bg-white rounded-2xl shadow-sm border border-border p-4 text-center">
-              <p className="text-2xl font-black text-link">{ranking.categoryRank ? `#${ranking.categoryRank}` : '-'}</p>
+            <div className="bg-card rounded-xl border border-border p-4 text-center">
+              <p className="text-2xl font-bold text-link">{ranking.categoryRank ? `#${ranking.categoryRank}` : '-'}</p>
               <p className="text-sm font-bold text-muted-foreground">Category Rank</p>
             </div>
           </>
         )}
       </div>
 
-      {/* Tabs */}
-      <div className="flex border-b border-border mb-6 gap-1 overflow-x-auto">
-        {tabs.map(tab => (
-          <button
-            key={tab.key}
-            onClick={() => setActiveTab(tab.key)}
-            className={`flex items-center gap-2 px-6 py-3 font-bold text-sm capitalize whitespace-nowrap transition-all ${
-              activeTab === tab.key
-                ? 'bg-night text-night-foreground rounded-t-xl'
-                : 'text-muted-foreground hover:text-foreground'
-            }`}
-          >
-            <Icon name={tab.icon} /> {tab.label}
-          </button>
-        ))}
-      </div>
+      {/* Underline tabs (D3 DetailTabs): the panels below are its content. */}
+      <DetailTabs
+        label="Team sections"
+        phoneCount={2}
+        sticky={false}
+        value={activeTab}
+        onValueChange={setActiveTab}
+        tabs={tabs.map((tab) => ({ value: tab.key, label: tab.label }))}
+      >
 
       {/* Tab: Players */}
       {activeTab === 'players' && (
         <div className="space-y-6">
-          <div className="bg-white rounded-2xl shadow-sm border border-border p-6">
-            <div className="flex justify-between items-center mb-4">
-              <h2 className="text-xl font-bold text-foreground">Squad ({players.length})</h2>
-              <div className="flex gap-2">
-                <select aria-label="Player to add"
+          <div className="bg-card rounded-xl border border-border p-4 sm:p-6">
+            <div className="flex flex-wrap justify-between items-center gap-3 mb-4">
+              <h2 className="font-display text-title-card font-semibold text-foreground">Squad ({players.length})</h2>
+              <div className="flex w-full gap-2 sm:w-auto">
+                <NativeSelect className="min-w-0 flex-1" aria-label="Player to add"
                   value={assignPlayerId}
                   onChange={(e) => setAssignPlayerId(e.target.value)}
-                  className="border border-border rounded-xl px-4 py-2 text-sm"
                 >
-                  <option value="">Select player...</option>
+                  <option value="">Choose a player</option>
                   {freeAgents.map(p => (
                     <option key={p._id} value={p._id}>{p.name}</option>
                   ))}
-                </select>
-                <button
-                  onClick={assignPlayer}
-                  className="bg-success hover:bg-success/90 text-success-foreground font-black text-sm capitalize rounded-xl px-4 py-2"
-                >
-                  + Add
-                </button>
+                </NativeSelect>
+                <Button type="button" variant="outline" onClick={assignPlayer}>
+                  <Icon name="plus" /> Add
+                </Button>
               </div>
             </div>
 
@@ -239,9 +197,9 @@ export default function TeamDetail() {
               <p className="text-muted-foreground text-center py-8">No players in squad yet.</p>
             ) : (
               <div className="overflow-x-auto">
-                <table className="w-full text-sm">
+                <table className="w-full min-w-[36rem] text-sm">
                   <thead>
-                    <tr className="bg-night text-night-foreground">
+                    <tr className="bg-muted text-foreground">
                       <th className="px-4 py-3 text-left">#</th>
                       <th className="px-4 py-3 text-left">Player</th>
                       <th className="px-4 py-3 text-left">Role</th>
@@ -293,8 +251,8 @@ export default function TeamDetail() {
 
           {/* Free Agents Section */}
           {freeAgents.length > 0 && (
-            <div className="bg-warning-soft rounded-2xl border border-warning/40 p-6">
-              <h3 className="font-black text-sm capitalize text-warning mb-3">
+            <div className="bg-warning-soft rounded-xl border border-warning/40 p-6">
+              <h3 className="font-bold text-sm capitalize text-warning mb-3">
                 <Icon name="unlock" /> Free Agents Available ({freeAgents.length})
               </h3>
               <div className="flex flex-wrap gap-2">
@@ -305,7 +263,7 @@ export default function TeamDetail() {
                       setAssignPlayerId(p._id);
                       setTimeout(assignPlayer, 100);
                     }}
-                    className="bg-white hover:bg-warning-soft border border-warning/40 rounded-xl px-4 py-2 text-sm font-bold text-muted-foreground transition-all"
+                    className="bg-card hover:bg-warning-soft border border-warning/40 rounded-xl px-4 py-2 text-sm font-bold text-muted-foreground transition-colors"
                   >
                     + {p.name}
                   </button>
@@ -321,7 +279,7 @@ export default function TeamDetail() {
 
       {/* Tab: Matches */}
       {activeTab === 'matches' && (
-        <div className="bg-white rounded-2xl shadow-sm border border-border p-6">
+        <div className="bg-card rounded-xl border border-border p-6">
           <h2 className="text-xl font-bold text-foreground mb-4">Recent Matches</h2>
           {(!recentMatches || recentMatches.length === 0) ? (
             <p className="text-muted-foreground text-center py-8">No matches recorded yet.</p>
@@ -347,28 +305,28 @@ export default function TeamDetail() {
 
       {/* Tab: Rankings */}
       {activeTab === 'rankings' && (
-        <div className="bg-white rounded-2xl shadow-sm border border-border p-6">
+        <div className="bg-card rounded-xl border border-border p-6">
           <h2 className="text-xl font-bold text-foreground mb-4">Team Rankings & Stats</h2>
           {ranking ? (
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
               <div className="bg-muted rounded-xl p-4 text-center">
-                <p className="text-3xl font-black text-foreground">{ranking.matchesPlayed || 0}</p>
+                <p className="text-3xl font-bold text-foreground">{ranking.matchesPlayed || 0}</p>
                 <p className="text-sm font-bold text-muted-foreground">Played</p>
               </div>
               <div className="bg-success/10 rounded-xl p-4 text-center">
-                <p className="text-3xl font-black text-success">{ranking.matchesWon || 0}</p>
+                <p className="text-3xl font-bold text-success">{ranking.matchesWon || 0}</p>
                 <p className="text-sm font-bold text-muted-foreground">Won</p>
               </div>
               <div className="bg-destructive/10 rounded-xl p-4 text-center">
-                <p className="text-3xl font-black text-destructive">{ranking.matchesLost || 0}</p>
+                <p className="text-3xl font-bold text-destructive">{ranking.matchesLost || 0}</p>
                 <p className="text-sm font-bold text-muted-foreground">Lost</p>
               </div>
               <div className="bg-warning-soft rounded-xl p-4 text-center">
-                <p className="text-3xl font-black text-warning">{ranking.points || 0}</p>
+                <p className="text-3xl font-bold text-warning">{ranking.points || 0}</p>
                 <p className="text-sm font-bold text-muted-foreground">Points</p>
               </div>
               <div className="bg-link/10 rounded-xl p-4 text-center">
-                <p className="text-3xl font-black text-link">{ranking.rating ? ranking.rating.toFixed(2) : '0'}</p>
+                <p className="text-3xl font-bold text-link">{ranking.rating ? ranking.rating.toFixed(2) : '0'}</p>
                 <p className="text-sm font-bold text-muted-foreground">Rating</p>
               </div>
             </div>
@@ -380,7 +338,7 @@ export default function TeamDetail() {
 
       {/* Tab: Location */}
       {activeTab === 'location' && (
-        <div className="bg-white rounded-2xl shadow-sm border border-border p-6">
+        <div className="bg-card rounded-xl border border-border p-6">
           <h2 className="text-xl font-bold text-foreground mb-4"><Icon name="pin" /> Location</h2>
           {team.latitude && team.longitude ? (
             <div>
@@ -416,7 +374,7 @@ export default function TeamDetail() {
                   href={team.googleMapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-block mt-4 bg-link hover:bg-link/90 text-link-foreground font-black text-sm capitalize rounded-xl px-6 py-3"
+                  className="mt-4 font-semibold text-sm rounded-lg px-6 py-3 transition-colors inline-flex items-center justify-center gap-2 min-h-11 border border-border bg-card text-foreground hover:bg-accent"
                 >
                   Open in Google Maps <Icon name="external" />
                 </a>
@@ -430,7 +388,7 @@ export default function TeamDetail() {
 
       {/* Tab: Branches */}
       {activeTab === 'branches' && (
-        <div className="bg-white rounded-2xl shadow-sm border border-border p-6">
+        <div className="bg-card rounded-xl border border-border p-6">
           <h2 className="text-xl font-bold text-foreground mb-4">
             <Icon name="branch" /> {team.organization || 'Organization'} Branches
           </h2>
@@ -440,7 +398,7 @@ export default function TeamDetail() {
                 <Link
                   key={branch._id}
                   to={`/admin/teams/${branch._id}`}
-                  className="bg-muted hover:bg-link/10 border border-border rounded-xl p-4 transition-all"
+                  className="bg-muted hover:bg-link/10 border border-border rounded-xl p-4 transition-colors"
                 >
                   <p className="font-bold text-foreground">{branch.name}</p>
                   <p className="text-sm text-muted-foreground">{branch.branchName}{branch.city ? `, ${branch.city}` : ''}</p>
@@ -453,22 +411,23 @@ export default function TeamDetail() {
           )}
         </div>
       )}
+      </DetailTabs>
 
       {/* Delete Confirmation */}
       {showDeleteConfirm && (
         <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md p-6 text-center">
-            <h2 className="text-2xl font-black text-foreground mb-4">Delete Team?</h2>
+          <div role="dialog" aria-modal="true" aria-labelledby="delete-team-title" className="bg-card rounded-xl border border-border shadow-lg w-full max-w-md p-6 text-center">
+            <h2 id="delete-team-title" className="font-display text-title-card font-semibold text-foreground mb-4">Delete this team?</h2>
             <p className="text-muted-foreground mb-6">
               Are you sure you want to delete <strong>{team.name}</strong>? All player assignments will be removed.
             </p>
             <div className="flex gap-3">
-              <button onClick={handleDelete} className="bg-destructive hover:bg-destructive/90 text-destructive-foreground font-black text-sm capitalize rounded-xl px-6 py-3 flex-1">
-                Delete
-              </button>
-              <button onClick={() => setShowDeleteConfirm(false)} className="bg-muted hover:bg-accent text-foreground font-black text-sm capitalize rounded-xl px-6 py-3 flex-1">
+              <Button type="button" variant="outline" className="flex-1" onClick={() => setShowDeleteConfirm(false)}>
                 Cancel
-              </button>
+              </Button>
+              <Button type="button" variant="destructive" className="flex-1" onClick={handleDelete}>
+                Delete
+              </Button>
             </div>
           </div>
         </div>

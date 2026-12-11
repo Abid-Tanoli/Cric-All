@@ -18,8 +18,10 @@ import {
 } from "../../../../Shared/orgTypes.js";
 import { OrgTypeDetails, OrgTypePicker } from "./OrgTypeFields";
 import { fieldError, orgFormErrors } from "./orgFormErrors";
-import { Banner, Field, eyebrow } from "./orgStyles";
-import { Button, Card, Input, NativeSelect, Textarea } from "@shared/ui/shadcn";
+import { Banner, Field } from "./orgStyles";
+import { Button, Input, NativeSelect, Textarea } from "@shared/ui/shadcn";
+import { FormPage, FormSection } from "@shared/ui/patterns";
+import { Icon } from "@shared/ui/icons";
 
 const emptyForm = {
   name: "",
@@ -203,63 +205,69 @@ export default function CreateOrganization() {
 
   if (!orgTypeFromUrl) {
     return (
-      <div className="min-h-screen bg-cric-bg px-4 py-8 text-cric-text">
-        <div className="mx-auto max-w-3xl">
+      <div className="page-container pb-8 text-foreground">
+        <FormPage
+          title="Create an organization"
+          description="Pick what you are registering. You can add teams and players next."
+        >
           <RegistrationBranch onSelect={chooseBranch} />
-        </div>
+        </FormPage>
       </div>
     );
   }
 
   if (created) {
     const orgId = created.organization._id;
+    // "What next" card after a save (§6 owner flow): one main step, two others.
     return (
-      <div className="min-h-screen bg-cric-bg px-4 py-8 text-cric-text">
-        <div className="mx-auto max-w-2xl space-y-4">
-          <Card className="gap-0 sm:p-6">
-            <p className={eyebrow}>Done</p>
-            <h1 className="mt-1 text-2xl font-black tracking-tight">Organization created</h1>
-            <p className="mt-2 text-sm font-semibold text-cric-muted">
-              <span className="font-black text-cric-text">{created.organization.name}</span> is ready. You are its owner.
+      <div className="page-container pb-8 text-foreground">
+        <FormPage
+          title="Organization created"
+          description={
+            <>
+              <span className="font-semibold text-foreground">{created.organization.name}</span> is ready. You are its owner.
+            </>
+          }
+          actions={
+            <>
+              <Button asChild variant="outline"><Link to={`/organization?org=${orgId}`}>
+                Go to organization
+              </Link></Button>
+              <Button variant="outline"
+                type="button"
+                onClick={() => navigate(`/organization?org=${orgId}&tab=teams`)}
+              >
+                Add another team
+              </Button>
+              <Button
+                type="button"
+                onClick={() => navigate(`/organization?org=${orgId}&tab=players`)}
+              >
+                Add players
+              </Button>
+            </>
+          }
+        >
+          {created.team ? (
+            <p className="rounded-xl border border-success/40 bg-success/5 p-3 font-semibold text-success">
+              First team “{created.team.name}” ({teamRoleLabel(created.team.teamRole)}) is ready.
             </p>
-            {created.team ? (
-              <p className="mt-3 rounded-xl border border-success/40 bg-success/5 p-3 text-sm font-bold text-success">
-                First team “{created.team.name}” ({teamRoleLabel(created.team.teamRole)}) is ready.
+          ) : (
+            <div className="rounded-xl border border-warning/40 bg-warning-soft p-3 text-warning-soft-foreground">
+              <p className="font-semibold">
+                {created.failure || "Default team was not created"}
               </p>
-            ) : (
-              <div className="mt-3 rounded-xl border border-warning/40 bg-warning-soft p-3">
-                <p className="text-sm font-black text-warning">
-                  {created.failure || "Default team was not created"}
-                </p>
-                <Button size="sm" className="mt-3"
-                  type="button"
-                  onClick={retryTeam}
-                  disabled={retryBusy}
-                >
-                  {retryBusy ? "Creating…" : "Create team now"}
-                </Button>
-                {retryError ? <p className="mt-2 text-sm font-bold text-destructive">{retryError}</p> : null}
-              </div>
-            )}
-          </Card>
-          <div className="flex flex-wrap gap-3">
-            <Button
-              type="button"
-              onClick={() => navigate(`/organization?org=${orgId}&tab=players`)}
-            >
-              Add players
-            </Button>
-            <Button variant="outline"
-              type="button"
-              onClick={() => navigate(`/organization?org=${orgId}&tab=teams`)}
-            >
-              Add another team
-            </Button>
-            <Button asChild variant="outline"><Link to={`/organization?org=${orgId}`}>
-              Go to organization
-            </Link></Button>
-          </div>
-        </div>
+              <Button variant="outline" size="sm" className="mt-3"
+                type="button"
+                onClick={retryTeam}
+                disabled={retryBusy}
+              >
+                {retryBusy ? "Creating…" : "Create team now"}
+              </Button>
+              {retryError ? <p className="mt-2 text-sm font-semibold text-destructive">{retryError}</p> : null}
+            </div>
+          )}
+        </FormPage>
       </div>
     );
   }
@@ -272,19 +280,26 @@ export default function CreateOrganization() {
   const socialLinksError = fieldError(fieldErrors, "socialLinks");
 
   return (
-    <div className="min-h-screen bg-cric-bg px-4 py-8 text-cric-text">
-      <form onSubmit={submit} className="mx-auto max-w-3xl space-y-4">
-        <Card className="gap-0 sm:p-6">
-          <p className={eyebrow}>Self-service</p>
-          <h1 className="mt-1 text-2xl font-black tracking-tight">Create an organization</h1>
-          <p className="mt-2 text-sm font-semibold text-cric-muted">
-            No admin approval needed — you become its owner and can invite members and create teams
-            straight away.
-          </p>
+    <div className="page-container pb-8 text-foreground">
+      <FormPage
+        title="Create an organization"
+        description="No admin approval needed: you become its owner and can invite members and create teams straight away."
+        onSubmit={submit}
+        actions={
+          <>
+            <Button asChild variant="outline"><Link to="/organization">
+              Cancel
+            </Link></Button>
+            <Button type="submit" disabled={busy || form.name.trim().length < 2}>
+              {busy ? "Creating…" : "Create organization"}
+            </Button>
+          </>
+        }
+      >
+        {err ? <Banner kind="error">{err}</Banner> : null}
 
-          {err ? <div className="mt-4"><Banner kind="error">{err}</Banner></div> : null}
-
-          <div className="mt-5 grid gap-4 md:grid-cols-2">
+        <FormSection id="org-details" title="Details">
+          <div className="grid gap-4 sm:grid-cols-[1fr_10rem]">
             <Field label="Name *" error={fieldError(fieldErrors, "name")}>
               <Input
                 value={form.name}
@@ -300,29 +315,27 @@ export default function CreateOrganization() {
             </Field>
           </div>
 
-          <div className="mt-4 rounded-xl border border-cric-border bg-cric-bg p-4">
-            <p className="text-sm font-black capitalize text-cric-text">
+          <div className="rounded-xl border border-border bg-background p-4">
+            <p className="font-semibold text-foreground">
               A first team will be created automatically
             </p>
-            <p className="mt-1 text-sm font-semibold text-cric-muted">
+            <p className="mt-1 text-sm text-muted-foreground">
               “{form.name.trim() || "Your organization"}” · 1st XI · your account becomes its manager.
             </p>
-            <label className="mt-3 flex items-start gap-3 text-sm font-semibold text-cric-text">
+            <label className="mt-3 flex items-start gap-3 text-sm font-semibold text-foreground">
               <input
                 type="checkbox"
                 checked={form.createDefaultTeam}
                 onChange={(event) => setForm((f) => ({ ...f, createDefaultTeam: event.target.checked }))}
-                className="mt-0.5 h-4 w-4 accent-cric-accent"
+                className="mt-0.5 h-4 w-4 accent-link"
               />
               <span>Create the first team automatically (recommended)</span>
             </label>
           </div>
 
-          <div className="mt-5">
-            <OrgTypePicker value={form.orgType} onChange={chooseType} />
-          </div>
+          <OrgTypePicker value={form.orgType} onChange={chooseType} />
 
-          <div className="mt-4">
+          <div>
             <OrgTypeDetails orgType={form.orgType} value={form.typeDetails} onChange={setDetail} />
             {typeDetailsError ? (
               <p role="alert" className="mt-1 text-sm font-bold text-destructive">
@@ -332,23 +345,23 @@ export default function CreateOrganization() {
           </div>
 
           {form.orgType === "registered_club" ? (
-            <label className="mt-4 flex items-start gap-3 rounded-xl border border-cric-border bg-cric-bg p-3 text-sm font-semibold text-cric-text">
+            <label className="flex items-start gap-3 rounded-xl border border-border bg-background p-3 text-sm font-semibold text-foreground">
               <input
                 type="checkbox"
                 checked={form.requestVerification}
                 onChange={(event) => setForm((f) => ({ ...f, requestVerification: event.target.checked }))}
-                className="mt-1 h-4 w-4 accent-cric-accent"
+                className="mt-1 h-4 w-4 accent-link"
               />
               <span>
                 Request verification after saving
-                <span className="mt-1 block text-sm font-semibold text-cric-muted">
+                <span className="mt-1 block text-sm font-normal text-muted-foreground">
                   A platform admin reviews the registration number. Nothing is shown publicly except the badge.
                 </span>
               </span>
             </label>
           ) : null}
 
-          <div className="mt-4 grid gap-4 md:grid-cols-2">
+          <div className="grid gap-4">
             <Field label="Website" error={fieldError(fieldErrors, "website")}>
               <Input value={form.website} onChange={setTop("website")} placeholder="https://…" />
             </Field>
@@ -364,7 +377,7 @@ export default function CreateOrganization() {
             </Field>
           </div>
 
-          <div className="mt-4">
+          <div>
             <Field label="About" error={fieldError(fieldErrors, "description")}>
               <Textarea
                 value={form.description}
@@ -375,11 +388,10 @@ export default function CreateOrganization() {
               />
             </Field>
           </div>
-        </Card>
+        </FormSection>
 
-        <Card className="gap-0 sm:p-6">
-          <h2 className="text-sm font-black text-cric-text">Location &amp; contact</h2>
-          <div className="mt-4">
+        <FormSection id="org-location" title="Location and contact">
+          <div>
             <LocationSelect
               compact
               value={form.locationRefs}
@@ -391,7 +403,7 @@ export default function CreateOrganization() {
               }
             />
           </div>
-          <div className="mt-4 grid gap-4 md:grid-cols-2">
+          <div className="grid gap-4 sm:grid-cols-2">
             <Field label="Area / neighbourhood (optional)" error={fieldError(fieldErrors, "location.area")}>
               <Input value={form.location.area} onChange={setNested("location", "area")} />
             </Field>
@@ -399,7 +411,7 @@ export default function CreateOrganization() {
               <Input value={form.contact.phone} onChange={setNested("contact", "phone")} />
             </Field>
           </div>
-          <div className="mt-4">
+          <div>
             <Field label="Public contact email" error={fieldError(fieldErrors, "contact.email")}>
               <Input
                 type="email"
@@ -408,14 +420,12 @@ export default function CreateOrganization() {
               />
             </Field>
           </div>
-        </Card>
+        </FormSection>
 
-        <Card className="gap-0 sm:p-6">
-          <h2 className="text-sm font-black text-cric-text">Social links</h2>
-          <p className="mt-1 text-sm font-semibold text-cric-muted">Optional. You can add more later.</p>
-          <div className="mt-4 space-y-3">
+        <FormSection id="org-social" title="Social links" description="Optional. You can add more later.">
+          <div className="space-y-3">
             {form.socialLinks.map(([key, value], index) => (
-              <div key={index} className="grid gap-3 md:grid-cols-[200px_1fr_auto] md:items-center">
+              <div key={index} className="grid gap-3 sm:grid-cols-[9rem_1fr_auto] sm:items-center">
                 <Input
                   value={key}
                   onChange={(e) => setSocial(index, 0, e.target.value)}
@@ -427,7 +437,7 @@ export default function CreateOrganization() {
                   onChange={(e) => setSocial(index, 1, e.target.value)}
                   placeholder="https://instagram.com/yourclub"
                 />
-                <Button variant="outline" size="sm" className="text-ui-danger hover:text-ui-danger"
+                <Button variant="outline" size="sm" className="text-destructive hover:text-destructive"
                   type="button"
                   onClick={() => setForm((f) => ({ ...f, socialLinks: f.socialLinks.filter((_, i) => i !== index) }))}
                 >
@@ -437,27 +447,18 @@ export default function CreateOrganization() {
             ))}
           </div>
           {socialLinksError ? (
-            <p role="alert" className="mt-1 text-sm font-bold text-destructive">
+            <p role="alert" className="text-sm font-semibold text-destructive">
               {socialLinksError}
             </p>
           ) : null}
-          <Button variant="outline" size="sm" className="mt-4"
+          <Button variant="outline" size="sm" className="self-start"
             type="button"
             onClick={() => setForm((f) => ({ ...f, socialLinks: [...f.socialLinks, ["", ""]] }))}
           >
-            + Add another link
+            <Icon name="plus" /> Add another link
           </Button>
-        </Card>
-
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <Button asChild variant="outline"><Link to="/organization">
-            Cancel
-          </Link></Button>
-          <Button type="submit" disabled={busy || form.name.trim().length < 2}>
-            {busy ? "Creating…" : "Create organization"}
-          </Button>
-        </div>
-      </form>
+        </FormSection>
+      </FormPage>
     </div>
   );
 }

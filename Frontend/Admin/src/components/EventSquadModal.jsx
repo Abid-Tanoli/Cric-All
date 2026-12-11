@@ -23,7 +23,7 @@ const reasonBadge = (reason) => {
     slate:  'bg-muted text-muted-foreground',
   };
   return (
-    <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-sm font-black capitalize ${colors[r.color]}`}>
+    <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-sm font-bold capitalize ${colors[r.color]}`}>
       <Icon name={r.icon} /> {r.label}
     </span>
   );
@@ -177,26 +177,26 @@ export default function EventSquadModal({ event, team, onClose, onSuccess }) {
 
   return (
     <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4">
-      <div className="bg-white rounded-2xl shadow-2xl w-full max-w-4xl max-h-[92vh] overflow-hidden flex flex-col">
+      <div className="bg-card rounded-xl w-full max-w-4xl max-h-[92vh] overflow-hidden flex flex-col">
 
         {/* Header */}
-        <div className="bg-night text-white p-5 flex-shrink-0">
+        <div className="p-5 flex-shrink-0 bg-card text-card-foreground border-b border-border">
           <div className="flex justify-between items-start">
             <div>
-              <h2 className="text-2xl font-black tracking-tight">Event Squad</h2>
-              <p className="text-night-muted text-sm mt-0.5">
+              <h2 className="text-2xl font-bold">Event Squad</h2>
+              <p className="text-muted-foreground text-sm mt-0.5">
                 {team.name} · {event.name}
               </p>
             </div>
             <div className="flex items-center gap-3">
               {squadExists && (
-                <span className="flex items-center gap-1.5 bg-white/10 border border-white/20 text-night-foreground text-sm font-black px-3 py-1.5 rounded-lg capitalize">
+                <span className="flex items-center gap-1.5 bg-muted border border-border text-foreground text-sm font-bold px-3 py-1.5 rounded-lg capitalize">
                   ✓ Squad Set
                 </span>
               )}
               <button
                 onClick={onClose}
-                className="text-white hover:bg-white/20 rounded-lg p-2 transition-colors"
+                className="text-foreground hover:bg-accent rounded-lg p-2 transition-colors"
               >
                 ✕
               </button>
@@ -212,10 +212,10 @@ export default function EventSquadModal({ event, team, onClose, onSuccess }) {
               <button
                 key={tab.key}
                 onClick={() => setActiveTab(tab.key)}
-                className={`px-4 py-2 rounded-lg text-sm font-black capitalize transition-all ${
+                className={`px-4 py-2 rounded-lg text-sm font-bold capitalize transition-all ${
                   activeTab === tab.key
-                    ? 'bg-white text-foreground'
-                    : 'text-night-muted hover:bg-white/10'
+                    ? 'bg-card text-foreground'
+                    : 'text-muted-foreground hover:bg-accent'
                 }`}
               >
                 {tab.label}
@@ -236,13 +236,13 @@ export default function EventSquadModal({ event, team, onClose, onSuccess }) {
             <div className="bg-link/10 border-b border-link/30 p-4 flex-shrink-0">
               <div className="grid grid-cols-4 gap-3 text-center">
                 <div>
-                  <p className="text-sm font-black text-muted-foreground">Players</p>
-                  <p className={`text-2xl font-black ${badgeColor}`}>{badgeCount}</p>
+                  <p className="text-sm font-bold text-muted-foreground">Players</p>
+                  <p className={`text-2xl font-bold ${badgeColor}`}>{badgeCount}</p>
                   <p className="text-sm text-muted-foreground">11–20</p>
                 </div>
                 <div>
-                  <p className="text-sm font-black text-muted-foreground">Captain</p>
-                  <p className={`text-xl font-black ${captain ? 'text-success' : 'text-destructive'}`}>
+                  <p className="text-sm font-bold text-muted-foreground">Captain</p>
+                  <p className={`text-xl font-bold ${captain ? 'text-success' : 'text-destructive'}`}>
                     {captain ? '✓' : '✗'}
                   </p>
                   <p className="text-sm text-muted-foreground truncate">
@@ -250,8 +250,8 @@ export default function EventSquadModal({ event, team, onClose, onSuccess }) {
                   </p>
                 </div>
                 <div>
-                  <p className="text-sm font-black text-muted-foreground">V.Captain</p>
-                  <p className={`text-xl font-black ${viceCaptain ? 'text-success' : 'text-destructive'}`}>
+                  <p className="text-sm font-bold text-muted-foreground">V.Captain</p>
+                  <p className={`text-xl font-bold ${viceCaptain ? 'text-success' : 'text-destructive'}`}>
                     {viceCaptain ? '✓' : '✗'}
                   </p>
                   <p className="text-sm text-muted-foreground truncate">
@@ -259,8 +259,8 @@ export default function EventSquadModal({ event, team, onClose, onSuccess }) {
                   </p>
                 </div>
                 <div>
-                  <p className="text-sm font-black text-muted-foreground">Keepers</p>
-                  <p className={`text-2xl font-black ${wicketKeepers.length > 0 ? 'text-success' : 'text-destructive'}`}>
+                  <p className="text-sm font-bold text-muted-foreground">Keepers</p>
+                  <p className={`text-2xl font-bold ${wicketKeepers.length > 0 ? 'text-success' : 'text-destructive'}`}>
                     {wicketKeepers.length}
                   </p>
                   <p className="text-sm text-muted-foreground">Min 1</p>
@@ -307,7 +307,7 @@ export default function EventSquadModal({ event, team, onClose, onSuccess }) {
                           className={`p-4 rounded-xl border-2 transition-all ${
                             isSelected
                               ? 'border-success bg-success/10'
-                              : 'border-border hover:border-border bg-white'
+                              : 'border-border hover:border-border bg-card'
                           }`}
                         >
                           <div className="flex items-center justify-between">
@@ -321,9 +321,9 @@ export default function EventSquadModal({ event, team, onClose, onSuccess }) {
                               <div className="min-w-0">
                                 <div className="flex items-center gap-1.5 flex-wrap">
                                   <h3 className="font-bold text-foreground text-sm">{player.name}</h3>
-                                  {isCap && <span className="bg-link text-link-foreground text-sm font-black px-1.5 py-0.5 rounded">C</span>}
-                                  {isVC && <span className="bg-link text-link-foreground text-sm font-black px-1.5 py-0.5 rounded">VC</span>}
-                                  {isWK && <span className="bg-primary text-primary-foreground text-sm font-black px-1.5 py-0.5 rounded">WK</span>}
+                                  {isCap && <span className="bg-link text-link-foreground text-sm font-bold px-1.5 py-0.5 rounded">C</span>}
+                                  {isVC && <span className="bg-link text-link-foreground text-sm font-bold px-1.5 py-0.5 rounded">VC</span>}
+                                  {isWK && <span className="bg-primary text-primary-foreground text-sm font-bold px-1.5 py-0.5 rounded">WK</span>}
                                 </div>
                                 <p className="mt-0.5 flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
                                   <span>{player.playingRole || player.role || 'Player'}</span>
@@ -336,7 +336,7 @@ export default function EventSquadModal({ event, team, onClose, onSuccess }) {
                               <div className="flex gap-1 flex-shrink-0 ml-2">
                                 <button
                                   onClick={() => setCaptain(isCap ? '' : player._id)}
-                                  className={`px-2.5 py-1 rounded text-sm font-black capitalize transition-all ${
+                                  className={`px-2.5 py-1 rounded text-sm font-bold capitalize transition-all ${
                                     isCap ? 'bg-link text-link-foreground' : 'bg-muted text-muted-foreground hover:bg-link/10'
                                   }`}
                                 >
@@ -344,7 +344,7 @@ export default function EventSquadModal({ event, team, onClose, onSuccess }) {
                                 </button>
                                 <button
                                   onClick={() => setViceCaptain(isVC ? '' : player._id)}
-                                  className={`px-2.5 py-1 rounded text-sm font-black capitalize transition-all ${
+                                  className={`px-2.5 py-1 rounded text-sm font-bold capitalize transition-all ${
                                     isVC ? 'bg-link text-link-foreground' : 'bg-muted text-muted-foreground hover:bg-link/10'
                                   }`}
                                 >
@@ -352,7 +352,7 @@ export default function EventSquadModal({ event, team, onClose, onSuccess }) {
                                 </button>
                                 <button
                                   onClick={() => toggleWicketKeeper(player._id)}
-                                  className={`px-2.5 py-1 rounded text-sm font-black capitalize transition-all ${
+                                  className={`px-2.5 py-1 rounded text-sm font-bold capitalize transition-all ${
                                     isWK ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground hover:bg-primary/15'
                                   }`}
                                 >
@@ -373,13 +373,13 @@ export default function EventSquadModal({ event, team, onClose, onSuccess }) {
               <button
                 onClick={handleSaveSquad}
                 disabled={saving}
-                className="flex-1 bg-night hover:bg-night/90 text-night-foreground font-black text-sm capitalize rounded-xl py-3 transition-all disabled:opacity-50"
+                className="flex-1 font-semibold text-sm rounded-lg py-3 transition-colors disabled:opacity-50 inline-flex items-center justify-center gap-2 min-h-12 bg-primary text-primary-foreground hover:bg-primary/90"
               >
                 {saving ? 'Saving…' : squadExists ? '✓ Update Event Squad' : 'Save Event Squad'}
               </button>
               <button
                 onClick={onClose}
-                className="px-6 bg-muted hover:bg-accent text-foreground font-black text-sm capitalize rounded-xl py-3 transition-all"
+                className="px-6 bg-muted hover:bg-accent text-foreground font-bold text-sm capitalize rounded-xl py-3 transition-colors"
               >
                 Close
               </button>
@@ -393,15 +393,15 @@ export default function EventSquadModal({ event, team, onClose, onSuccess }) {
             <div className="overflow-y-auto flex-1 p-5 space-y-6">
 
               {/* Change Player Form */}
-              <div className="bg-white border border-border rounded-2xl p-5 shadow-sm">
-                <h3 className="text-sm font-black text-foreground capitalize mb-4">
+              <div className="bg-card border border-border rounded-xl p-5">
+                <h3 className="text-sm font-bold text-foreground capitalize mb-4">
                   <Icon name="swap" /> Replace a Player
                 </h3>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                   {/* Player OUT */}
                   <div>
-                    <label className="block text-sm font-black text-muted-foreground capitalize mb-2">
+                    <label className="block text-sm font-bold text-muted-foreground capitalize mb-2">
                       Player Going OUT (from squad)
                     </label>
                     <select aria-label="Player Going OUT (from squad)"
@@ -420,7 +420,7 @@ export default function EventSquadModal({ event, team, onClose, onSuccess }) {
 
                   {/* Player IN */}
                   <div>
-                    <label className="block text-sm font-black text-muted-foreground capitalize mb-2">
+                    <label className="block text-sm font-bold text-muted-foreground capitalize mb-2">
                       Replacement Player (coming IN)
                     </label>
                     <input
@@ -453,7 +453,7 @@ export default function EventSquadModal({ event, team, onClose, onSuccess }) {
 
                 {/* Reason */}
                 <div className="mb-4">
-                  <label className="block text-sm font-black text-muted-foreground capitalize mb-2">
+                  <label className="block text-sm font-bold text-muted-foreground capitalize mb-2">
                     Reason for Change
                   </label>
                   <div className="flex flex-wrap gap-2">
@@ -461,10 +461,10 @@ export default function EventSquadModal({ event, team, onClose, onSuccess }) {
                       <button
                         key={r.value}
                         onClick={() => setChangeReason(r.value)}
-                        className={`px-4 py-2 rounded-xl text-sm font-black capitalize border-2 transition-all ${
+                        className={`px-4 py-2 rounded-xl text-sm font-bold capitalize border-2 transition-all ${
                           changeReason === r.value
-                            ? 'border-night bg-night text-night-foreground'
-                            : 'border-border bg-white text-muted-foreground hover:border-input'
+                            ? 'bg-link text-link-foreground border-link'
+                            : 'border-border bg-card text-muted-foreground hover:border-input'
                         }`}
                       >
                         <Icon name={r.icon} /> {r.label}
@@ -475,7 +475,7 @@ export default function EventSquadModal({ event, team, onClose, onSuccess }) {
 
                 {/* Notes */}
                 <div className="mb-4">
-                  <label className="block text-sm font-black text-muted-foreground capitalize mb-2">
+                  <label className="block text-sm font-bold text-muted-foreground capitalize mb-2">
                     Additional Notes (optional)
                   </label>
                   <textarea
@@ -492,11 +492,11 @@ export default function EventSquadModal({ event, team, onClose, onSuccess }) {
                   <div className="p-4 bg-warning-soft border border-warning/40 rounded-xl mb-4 flex items-center gap-3">
                     <span className="text-lg"><Icon name="warning" /></span>
                     <div className="text-sm">
-                      <span className="font-black text-destructive">
+                      <span className="font-bold text-destructive">
                         {teamPlayers.find(p => p._id === outPlayer)?.name}
                       </span>
                       <span className="text-muted-foreground mx-2">→ replaced by →</span>
-                      <span className="font-black text-success">
+                      <span className="font-bold text-success">
                         {teamPlayers.find(p => p._id === inPlayer)?.name}
                       </span>
                       <span className="ml-2">{reasonBadge(changeReason)}</span>
@@ -507,7 +507,7 @@ export default function EventSquadModal({ event, team, onClose, onSuccess }) {
                 <button
                   onClick={handleChangePlayer}
                   disabled={changeSaving || !outPlayer || !inPlayer}
-                  className="w-full bg-primary hover:bg-primary/90 disabled:bg-border disabled:cursor-not-allowed text-primary-foreground font-black text-sm capitalize rounded-xl py-3 transition-all"
+                  className="w-full bg-primary hover:bg-primary/90 disabled:bg-border disabled:cursor-not-allowed text-primary-foreground font-bold text-sm capitalize rounded-xl py-3 transition-colors"
                 >
                   {changeSaving ? 'Processing…' : 'Confirm Player Change'}
                 </button>
@@ -516,7 +516,7 @@ export default function EventSquadModal({ event, team, onClose, onSuccess }) {
               {/* Change History */}
               {changeHistory.length > 0 && (
                 <div>
-                  <h3 className="text-sm font-black text-muted-foreground capitalize mb-3">
+                  <h3 className="text-sm font-bold text-muted-foreground capitalize mb-3">
                     <Icon name="list" /> Change History ({changeHistory.length})
                   </h3>
                   <div className="space-y-3">
@@ -527,18 +527,18 @@ export default function EventSquadModal({ event, team, onClose, onSuccess }) {
                         ? new Date(change.changedAt).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })
                         : '';
                       return (
-                        <div key={idx} className="bg-white border border-border rounded-xl p-4 shadow-sm">
+                        <div key={idx} className="bg-card border border-border rounded-xl p-4">
                           <div className="flex items-start justify-between gap-2 mb-2">
                             <div className="flex items-center gap-2 flex-wrap">
-                              <span className="font-black text-destructive text-sm">{outName}</span>
+                              <span className="font-bold text-destructive text-sm">{outName}</span>
                               <span className="text-muted-foreground">→</span>
-                              <span className="font-black text-success text-sm">{inName}</span>
+                              <span className="font-bold text-success text-sm">{inName}</span>
                               {reasonBadge(change.reason)}
                             </div>
                             <span className="text-sm text-muted-foreground font-bold flex-shrink-0">{dateStr}</span>
                           </div>
                           {change.notes && (
-                            <p className="text-sm text-muted-foreground italic">"{change.notes}"</p>
+                            <p className="text-sm text-muted-foreground">"{change.notes}"</p>
                           )}
                         </div>
                       );
@@ -560,7 +560,7 @@ export default function EventSquadModal({ event, team, onClose, onSuccess }) {
             <div className="border-t border-border p-4 bg-muted flex-shrink-0">
               <button
                 onClick={onClose}
-                className="w-full bg-muted hover:bg-accent text-foreground font-black text-sm capitalize rounded-xl py-3 transition-all"
+                className="w-full bg-muted hover:bg-accent text-foreground font-bold text-sm capitalize rounded-xl py-3 transition-colors"
               >
                 Close
               </button>

@@ -27,13 +27,13 @@ function CompetitionCard({ orgId, competition, kind, canManage, onOpen, onEdit }
     <div className={cardSubtle}>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="truncate text-sm font-black capitalize">{competition.name}</p>
-          <p className="mt-1 text-sm font-semibold text-cric-muted">
+          <p className="truncate text-sm font-bold capitalize">{competition.name}</p>
+          <p className="mt-1 text-sm font-semibold text-muted-foreground">
             {label} · {competition.format || competition.matchType || "—"} ·{" "}
             {teamCount(competition)} team{teamCount(competition) === 1 ? "" : "s"}
             {competition.venue ? ` · ${competition.venue}` : ""}
           </p>
-          <p className="mt-1 text-sm font-black capitalize text-cric-muted">
+          <p className="mt-1 text-sm font-bold capitalize text-muted-foreground">
             {formatDate(competition.startDate)} – {formatDate(competition.endDate)} ·{" "}
             {competition.status || "upcoming"}
           </p>
@@ -152,7 +152,7 @@ export default function OrgCompetitions({ orgId, access, onChanged }) {
           <div>
             <p className={eyebrow}>Competitions</p>
             <h2 className={sectionTitle}>Tournaments &amp; series</h2>
-            <p className="mt-1 text-sm font-semibold text-cric-muted">
+            <p className="mt-1 text-sm font-semibold text-muted-foreground">
               Tournaments and series your organization owns. Owners and managers can enter teams,
               build fixtures, keep squads, points and awards.
             </p>
@@ -186,7 +186,7 @@ export default function OrgCompetitions({ orgId, access, onChanged }) {
         </div>
 
         {creating === "tournament" && canManage ? (
-          <div className="mt-4 border-t border-cric-border pt-4">
+          <div className="mt-4 border-t border-border pt-4">
             <TournamentForm
               availableTeams={teams}
               onSave={createTournament}
@@ -196,7 +196,7 @@ export default function OrgCompetitions({ orgId, access, onChanged }) {
         ) : null}
 
         {creating === "series" && canManage ? (
-          <div className="mt-4 border-t border-cric-border pt-4">
+          <div className="mt-4 border-t border-border pt-4">
             <SeriesForm
               availableTeams={teams}
               onSave={createSeries}
@@ -206,7 +206,7 @@ export default function OrgCompetitions({ orgId, access, onChanged }) {
         ) : null}
 
         {editingSeries && canManage ? (
-          <div className="mt-4 border-t border-cric-border pt-4">
+          <div className="mt-4 border-t border-border pt-4">
             <SeriesForm
               initial={editingSeries}
               availableTeams={teams}
@@ -222,7 +222,7 @@ export default function OrgCompetitions({ orgId, access, onChanged }) {
 
       {loading ? (
         <Card className="gap-0 sm:p-6">
-          <p className="text-sm font-semibold text-cric-muted">Loading competitions…</p>
+          <p className="text-sm font-semibold text-muted-foreground">Loading competitions…</p>
         </Card>
       ) : (
         <>
@@ -245,7 +245,7 @@ export default function OrgCompetitions({ orgId, access, onChanged }) {
               ) : null}
             </div>
             {tournaments.length === 0 ? (
-              <p className="mt-3 text-sm font-semibold text-cric-muted">
+              <p className="mt-3 text-sm font-semibold text-muted-foreground">
                 No tournaments yet.
                 {canManage ? " Create one above to start entering teams and fixtures." : ""}
               </p>
@@ -285,7 +285,7 @@ export default function OrgCompetitions({ orgId, access, onChanged }) {
               ) : null}
             </div>
             {series.length === 0 ? (
-              <p className="mt-3 text-sm font-semibold text-cric-muted">
+              <p className="mt-3 text-sm font-semibold text-muted-foreground">
                 No series yet.
                 {canManage ? " Create one above and pick the teams taking part." : ""}
               </p>

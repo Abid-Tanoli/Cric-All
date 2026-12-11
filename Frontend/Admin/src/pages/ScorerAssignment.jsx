@@ -8,7 +8,7 @@ import { useToast } from "../components/Toast";
 // source of truth: an empty selection clears the restriction and restores the
 // org-wide `score_match` rule.
 const inputClass =
-  "w-full rounded-lg border border-cric-border bg-cric-bg px-3 py-2 text-sm text-cric-text focus:outline-none focus:ring-2 focus:ring-cric-accent";
+  "w-full rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-link";
 
 const statusLabel = (match) => {
   const teamNames = (match.teams || [])
@@ -138,11 +138,11 @@ export default function ScorerAssignment() {
   const candidates = members.filter((member) => member.user);
 
   return (
-    <div className="p-4 sm:p-6">
-      <h1 className="text-xl font-black font-raj text-cric-text">
+    <div className="min-w-0">
+      <h1 className="text-xl font-bold font-raj text-foreground">
         Scorer assignment
       </h1>
-      <p className="mt-1 max-w-2xl text-sm text-cric-muted">
+      <p className="mt-1 max-w-2xl text-sm text-muted-foreground">
         Pick a fixture, then tick the scorer who will run it. Leave everyone
         unticked to fall back to the club-wide scoring rule. The assigned scorer
         can open only this match&apos;s scoring screen; club owners and platform
@@ -150,8 +150,8 @@ export default function ScorerAssignment() {
       </p>
 
       <div className="mt-5 grid gap-5 lg:grid-cols-2">
-        <section className="rounded-xl border border-cric-border bg-cric-card p-4">
-          <label className="text-sm font-bold text-cric-muted" htmlFor="scorer-match">
+        <section className="rounded-xl border border-border bg-card p-4">
+          <label className="text-sm font-bold text-muted-foreground" htmlFor="scorer-match">
             Fixture
           </label>
           <select
@@ -173,7 +173,7 @@ export default function ScorerAssignment() {
           </select>
 
           {match && (
-            <p className="mt-3 text-sm text-cric-muted">
+            <p className="mt-3 text-sm text-muted-foreground">
               Currently assigned:{" "}
               {selected.length
                 ? selected
@@ -189,18 +189,18 @@ export default function ScorerAssignment() {
           )}
         </section>
 
-        <section className="rounded-xl border border-cric-border bg-cric-card p-4">
-          <h2 className="text-sm font-bold text-cric-muted">Club scorers</h2>
+        <section className="rounded-xl border border-border bg-card p-4">
+          <h2 className="text-sm font-bold text-muted-foreground">Club scorers</h2>
           {!match && (
-            <p className="mt-2 text-sm text-cric-muted">
+            <p className="mt-2 text-sm text-muted-foreground">
               Select a fixture to list its club&apos;s members.
             </p>
           )}
           {match && loadingMembers && (
-            <p className="mt-2 text-sm text-cric-muted">Loading members…</p>
+            <p className="mt-2 text-sm text-muted-foreground">Loading members…</p>
           )}
           {match && !loadingMembers && candidates.length === 0 && (
-            <p className="mt-2 text-sm text-cric-muted">
+            <p className="mt-2 text-sm text-muted-foreground">
               No members found for this fixture&apos;s organization.
             </p>
           )}
@@ -210,7 +210,7 @@ export default function ScorerAssignment() {
                 const userId = String(member.user._id);
                 return (
                   <li key={member._id || userId}>
-                    <label className="flex items-center gap-2 text-sm text-cric-text">
+                    <label className="flex items-center gap-2 text-sm text-foreground">
                       <input
                         type="checkbox"
                         aria-label={`assign ${member.user.name}`}
@@ -219,12 +219,12 @@ export default function ScorerAssignment() {
                       />
                       <span>
                         {member.user.name}
-                        <span className="text-cric-muted">
+                        <span className="text-muted-foreground">
                           {" "}
                           ({member.user.email})
                         </span>
                         {member.roles?.length ? (
-                          <span className="text-cric-muted">
+                          <span className="text-muted-foreground">
                             {" "}
                             — {member.roles.join(", ")}
                           </span>
@@ -239,7 +239,7 @@ export default function ScorerAssignment() {
 
           <button
             type="button"
-            className="mt-4 rounded-lg bg-cric-accent px-4 py-2 text-sm font-bold text-cric-on-accent disabled:opacity-50"
+            className="mt-4 rounded-lg px-4 py-2 text-sm font-semibold disabled:opacity-50 transition-colors inline-flex items-center justify-center gap-2 min-h-12 bg-primary text-primary-foreground hover:bg-primary/90"
             onClick={save}
             disabled={!match || saving}
           >

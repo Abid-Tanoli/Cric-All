@@ -2,7 +2,7 @@ import React from 'react'
 import { Label as LabelPrimitive, Select as SelectPrimitive } from 'radix-ui'
 import { cn, focusRing } from './utils'
 
-const fieldBase = `w-full min-w-0 rounded-ui border border-ui-border bg-ui-surface px-3 text-ui-text placeholder:text-ui-muted disabled:cursor-not-allowed disabled:bg-ui-disabled disabled:text-ui-on-disabled aria-invalid:border-ui-danger ${focusRing}`
+const fieldBase = `w-full min-w-0 rounded-ui border border-input bg-card px-3 text-foreground placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:bg-disabled disabled:text-disabled-foreground aria-invalid:border-destructive ${focusRing}`
 
 export const Input = React.forwardRef(function Input({ className, type = 'text', ...props }, ref) {
   return <input ref={ref} type={type} data-slot="input" className={cn(fieldBase, 'min-h-11 py-2', className)} {...props} />
@@ -37,7 +37,7 @@ export function Label({ className, ...props }) {
   return (
     <LabelPrimitive.Root
       data-slot="label"
-      className={cn('flex items-center gap-2 font-semibold text-ui-text peer-disabled:opacity-60', className)}
+      className={cn('flex items-center gap-2 font-semibold text-foreground peer-disabled:opacity-60', className)}
       {...props}
     />
   )
@@ -45,7 +45,7 @@ export function Label({ className, ...props }) {
 
 /** Short Urdu helper line under a form field (English UI, Urdu helper only). */
 export function UrduHint({ className, ...props }) {
-  return <p lang="ur" dir="rtl" className={cn('text-sm leading-relaxed text-ui-muted', className)} {...props} />
+  return <p lang="ur" dir="rtl" className={cn('text-sm leading-relaxed text-muted-foreground', className)} {...props} />
 }
 
 const Chevron = (props) => (
@@ -68,7 +68,7 @@ export const SelectTrigger = React.forwardRef(function SelectTrigger({ className
     <SelectPrimitive.Trigger
       ref={ref}
       data-slot="select-trigger"
-      className={cn(fieldBase, 'flex min-h-11 items-center justify-between gap-2 py-2 data-[placeholder]:text-ui-muted', className)}
+      className={cn(fieldBase, 'flex min-h-11 items-center justify-between gap-2 py-2 data-[placeholder]:text-muted-foreground', className)}
       {...props}
     >
       {children}
@@ -86,7 +86,7 @@ export function SelectContent({ className, children, position = 'popper', ...pro
         data-slot="select-content"
         position={position}
         className={cn(
-          'relative z-[120] max-h-[min(24rem,var(--radix-select-content-available-height))] min-w-[8rem] overflow-y-auto rounded-ui border border-ui-divider bg-ui-surface text-ui-text shadow-lg',
+          'relative z-[120] max-h-[min(24rem,var(--radix-select-content-available-height))] min-w-[8rem] overflow-y-auto rounded-ui border border-border bg-card text-foreground shadow-lg',
           position === 'popper' && 'w-[var(--radix-select-trigger-width)] translate-y-1',
           className,
         )}
@@ -103,7 +103,7 @@ export function SelectItem({ className, children, ...props }) {
     <SelectPrimitive.Item
       data-slot="select-item"
       className={cn(
-        'relative flex min-h-11 w-full cursor-default select-none items-center rounded-md py-2 pl-3 pr-8 outline-none data-[disabled]:pointer-events-none data-[highlighted]:bg-ui-divider data-[disabled]:opacity-50',
+        'relative flex min-h-11 w-full cursor-default select-none items-center rounded-md py-2 pl-3 pr-8 outline-none data-[disabled]:pointer-events-none data-[highlighted]:bg-border data-[disabled]:opacity-50',
         className,
       )}
       {...props}

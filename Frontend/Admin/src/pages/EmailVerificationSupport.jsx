@@ -64,12 +64,12 @@ export default function EmailVerificationSupport() {
   };
 
   return (
-    <div className="min-h-screen bg-cric-bg p-6 lg:p-10">
+    <div className="min-w-0">
       <div className="mb-8">
-        <h1 className="text-3xl font-black capitalize text-cric-text">
+        <h1 className="text-3xl font-bold capitalize text-foreground">
           Email verification support
         </h1>
-        <p className="mt-2 text-sm text-cric-muted">
+        <p className="mt-2 text-sm text-muted-foreground">
           {total} user account{total === 1 ? "" : "s"}. Marking an email verified manually is
           recorded in the audit log. Phone numbers are never verified by this app.
         </p>
@@ -98,7 +98,7 @@ export default function EmailVerificationSupport() {
               setTerm(search);
             }
           }}
-          className="min-w-64 flex-1 rounded-xl border border-cric-border bg-cric-card px-4 py-3 text-sm text-cric-text"
+          className="min-w-64 flex-1 rounded-xl border border-border bg-card px-4 py-3 text-sm text-foreground"
         />
         <button
           type="button"
@@ -106,7 +106,7 @@ export default function EmailVerificationSupport() {
             setPage(1);
             setTerm(search);
           }}
-          className="rounded-xl bg-cric-accent px-4 py-3 text-sm font-black capitalize text-cric-on-accent"
+          className="rounded-lg px-4 py-3 text-sm font-semibold transition-colors inline-flex items-center justify-center gap-2 min-h-11 border border-border bg-card text-foreground hover:bg-accent"
         >
           Search
         </button>
@@ -117,7 +117,7 @@ export default function EmailVerificationSupport() {
             setFilter(event.target.value);
             setPage(1);
           }}
-          className="rounded-xl border border-cric-border bg-cric-card px-4 py-3 text-sm text-cric-text"
+          className="rounded-xl border border-border bg-card px-4 py-3 text-sm text-foreground"
         >
           <option value="">All users</option>
           <option value="false">Unverified</option>
@@ -125,10 +125,10 @@ export default function EmailVerificationSupport() {
         </select>
       </div>
 
-      <div className="overflow-x-auto rounded-2xl border border-cric-border bg-cric-card">
+      <div className="overflow-x-auto rounded-xl border border-border bg-card">
         <table className="min-w-full text-sm">
           <thead>
-            <tr className="text-sm font-black capitalize text-cric-muted">
+            <tr className="text-sm font-bold capitalize text-muted-foreground">
               <th className="p-3 text-left">User</th>
               <th className="p-3 text-left">Email</th>
               <th className="p-3 text-left">Email verified</th>
@@ -138,25 +138,25 @@ export default function EmailVerificationSupport() {
           </thead>
           <tbody>
             {users.map((user) => (
-              <tr key={user._id} className="border-t border-cric-border">
-                <td className="p-3 font-bold text-cric-text">{user.name || "—"}</td>
-                <td className="p-3 text-cric-muted">{user.email || "—"}</td>
+              <tr key={user._id} className="border-t border-border">
+                <td className="p-3 font-bold text-foreground">{user.name || "—"}</td>
+                <td className="p-3 text-muted-foreground">{user.email || "—"}</td>
                 <td className="p-3">
                   <span
                     data-testid={`email-verified-${user._id}`}
-                    className={`rounded-full px-3 py-1 text-sm font-black capitalize ${
+                    className={`rounded-full px-3 py-1 text-sm font-bold capitalize ${
                       user.emailVerified
                         ? "bg-success/15 text-success"
-                        : "bg-cric-accent/15 text-cric-accent"
+                        : "bg-link/15 text-link"
                     }`}
                   >
                     {user.emailVerified ? "Verified" : "Not verified"}
                   </span>
                 </td>
-                <td className="p-3 text-cric-muted">Not verified</td>
+                <td className="p-3 text-muted-foreground">Not verified</td>
                 <td className="p-3">
                   {user.emailVerified ? (
-                    <span className="text-sm text-cric-muted">—</span>
+                    <span className="text-sm text-muted-foreground">—</span>
                   ) : (
                     <button
                       type="button"
@@ -165,7 +165,7 @@ export default function EmailVerificationSupport() {
                         setNoteFor(user._id);
                         setNote("");
                       }}
-                      className="rounded-lg bg-cric-accent px-3 py-2 text-sm font-black capitalize text-cric-on-accent disabled:opacity-50"
+                      className="rounded-lg px-3 py-2 text-sm font-semibold disabled:opacity-50 transition-colors inline-flex items-center justify-center gap-2 min-h-11 border border-border bg-card text-foreground hover:bg-accent"
                     >
                       Mark verified
                     </button>
@@ -178,20 +178,20 @@ export default function EmailVerificationSupport() {
                         onChange={(event) => setNote(event.target.value)}
                         maxLength={500}
                         placeholder="Why? (audited)"
-                        className="rounded-lg border border-cric-border bg-cric-bg px-3 py-2 text-sm text-cric-text"
+                        className="rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground"
                       />
                       <button
                         type="button"
                         disabled={busy}
                         onClick={() => markVerified(user)}
-                        className="rounded-lg bg-cric-text px-3 py-2 text-sm font-black capitalize text-cric-bg disabled:opacity-50"
+                        className="rounded-lg bg-foreground px-3 py-2 text-sm font-bold capitalize text-background disabled:opacity-50"
                       >
                         Confirm
                       </button>
                       <button
                         type="button"
                         onClick={() => setNoteFor(null)}
-                        className="text-sm font-black capitalize text-cric-muted underline"
+                        className="text-sm font-bold capitalize text-muted-foreground underline"
                       >
                         Cancel
                       </button>
@@ -202,7 +202,7 @@ export default function EmailVerificationSupport() {
             ))}
             {!users.length && !busy && (
               <tr>
-                <td colSpan={5} className="p-6 text-center text-sm text-cric-muted">
+                <td colSpan={5} className="p-6 text-center text-sm text-muted-foreground">
                   No users found.
                 </td>
               </tr>
@@ -212,7 +212,7 @@ export default function EmailVerificationSupport() {
       </div>
 
       {pages > 1 && (
-        <div className="mt-4 flex items-center justify-center gap-4 text-sm font-black text-cric-muted">
+        <div className="mt-4 flex items-center justify-center gap-4 text-sm font-bold text-muted-foreground">
           <button type="button" disabled={page <= 1 || busy} onClick={() => setPage(page - 1)}>
             Previous
           </button>

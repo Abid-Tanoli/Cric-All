@@ -95,9 +95,9 @@ export default function EmailCodeForm({ email: initialEmail = '', onVerified, co
   if (verified) {
     return (
       <div className="text-center" data-testid="email-code-verified">
-        <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-cric-accent/20 text-2xl text-cric-accent">✓</div>
-        <p className="font-bold text-cric-text">{message}</p>
-        <p className="mt-2 text-sm text-cric-muted">
+        <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-link/20 text-2xl text-link">✓</div>
+        <p className="font-bold text-foreground">{message}</p>
+        <p className="mt-2 text-sm text-muted-foreground">
           You can now create organizations, teams, players and tournaments.
         </p>
       </div>
@@ -106,12 +106,12 @@ export default function EmailCodeForm({ email: initialEmail = '', onVerified, co
 
   return (
     <div className={compact ? '' : 'text-left'} data-testid="email-code-form">
-      <p className="text-sm font-black capitalize text-cric-muted">
+      <p className="text-sm font-bold capitalize text-muted-foreground">
         Verify your email <span lang="ur" dir="rtl">اپنا ای میل تصدیق کریں</span>
       </p>
-      <p className="mt-2 text-sm font-semibold leading-relaxed text-cric-muted">
+      <p className="mt-2 text-sm font-semibold leading-relaxed text-muted-foreground">
         Enter the 6-digit code we sent to{' '}
-        <span className="font-black text-cric-accent">{email || 'your email address'}</span>.{' '}
+        <span className="font-bold text-link">{email || 'your email address'}</span>.{' '}
         <span lang="ur" dir="rtl">ہم نے آپ کے ای میل پر 6 ہندسوں کا کوڈ بھیجا ہے۔</span>
       </p>
 
@@ -125,7 +125,7 @@ export default function EmailCodeForm({ email: initialEmail = '', onVerified, co
           aria-label="6-digit verification code"
           value={code}
           onChange={(event) => setCode(event.target.value.replace(/\D/g, ''))}
-          className="w-full rounded-lg border border-cric-border bg-cric-bg px-3 py-3 text-center text-lg font-black tracking-[0.4em] text-cric-text focus:outline-none focus:ring-2 focus:ring-cric-accent/30 focus:border-cric-accent"
+          className="w-full rounded-lg border border-border bg-background px-3 py-3 text-center text-lg font-bold text-foreground focus:outline-none focus:ring-2 focus:ring-link/30 focus:border-link"
         />
         {error && <p role="alert" className="text-sm font-bold text-destructive">{error}</p>}
         {message && <p className="text-sm font-bold text-success">{message}</p>}
@@ -133,7 +133,7 @@ export default function EmailCodeForm({ email: initialEmail = '', onVerified, co
           <button
             type="submit"
             disabled={busy || !/^\d{6}$/.test(code)}
-            className="rounded-lg bg-cric-accent px-6 py-3 text-sm font-black capitalize text-cric-on-accent shadow-sm transition hover:bg-primary/90 disabled:opacity-60"
+            className="rounded-lg bg-link px-6 py-3 text-sm font-bold capitalize text-link-foreground transition hover:bg-primary/90 disabled:opacity-60"
           >
             {busy ? 'Verifying...' : 'Verify email'}
           </button>
@@ -141,7 +141,7 @@ export default function EmailCodeForm({ email: initialEmail = '', onVerified, co
             type="button"
             onClick={resend}
             disabled={busy || resendIn > 0 || !email}
-            className="rounded-lg bg-cric-bg px-6 py-3 text-sm font-black capitalize text-cric-muted transition hover:bg-cric-border disabled:opacity-60"
+            className="rounded-lg bg-background px-6 py-3 text-sm font-bold capitalize text-muted-foreground transition hover:bg-border disabled:opacity-60"
           >
             {resendIn > 0 ? `Resend in ${resendIn}s` : 'Resend code'}
           </button>
@@ -149,7 +149,7 @@ export default function EmailCodeForm({ email: initialEmail = '', onVerified, co
             type="button"
             onClick={() => setChanging((value) => !value)}
             disabled={busy}
-            className="text-sm font-black capitalize text-cric-accent underline disabled:opacity-60"
+            className="text-sm font-bold capitalize text-link underline disabled:opacity-60"
           >
             Change email
           </button>
@@ -157,8 +157,8 @@ export default function EmailCodeForm({ email: initialEmail = '', onVerified, co
       </form>
 
       {changing && (
-        <form onSubmit={submitNewEmail} className="mt-4 rounded-lg border border-cric-border bg-cric-card p-4">
-          <label htmlFor="new-email" className="block text-sm font-black capitalize text-cric-muted">
+        <form onSubmit={submitNewEmail} className="mt-4 rounded-lg border border-border bg-card p-4">
+          <label htmlFor="new-email" className="block text-sm font-bold capitalize text-muted-foreground">
             New email address
           </label>
           <input
@@ -167,16 +167,16 @@ export default function EmailCodeForm({ email: initialEmail = '', onVerified, co
             value={newEmail}
             onChange={(event) => setNewEmail(event.target.value)}
             placeholder="you@example.com"
-            className="mt-2 w-full rounded-lg border border-cric-border bg-cric-bg px-3 py-2 text-sm font-semibold text-cric-text"
+            className="mt-2 w-full rounded-lg border border-border bg-background px-3 py-2 text-sm font-semibold text-foreground"
           />
           <button
             type="submit"
             disabled={busy || !newEmail.trim()}
-            className="mt-3 rounded-lg bg-cric-accent px-5 py-2 text-sm font-black capitalize text-cric-on-accent disabled:opacity-60"
+            className="mt-3 rounded-lg bg-link px-5 py-2 text-sm font-bold capitalize text-link-foreground disabled:opacity-60"
           >
             Send new code
           </button>
-          <p className="mt-2 text-sm text-cric-muted">
+          <p className="mt-2 text-sm text-muted-foreground">
             Changing your address invalidates the old code and unlocks nothing until the new one is verified.
           </p>
         </form>

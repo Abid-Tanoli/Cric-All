@@ -12,19 +12,19 @@
 import { Children, cloneElement, isValidElement, useId } from "react";
 import { Input, Label, NativeSelect, Textarea, buttonVariants, cn } from "@shared/ui/shadcn";
 
-export const card = "rounded-ui border border-ui-divider bg-ui-surface p-4 text-ui-text shadow-sm sm:p-6";
-export const cardSubtle = "rounded-ui border border-ui-divider bg-ui-bg p-4";
+export const card = "rounded-ui border border-border bg-card p-4 text-foreground sm:p-6";
+export const cardSubtle = "rounded-ui border border-border bg-background p-4";
 /** Card classes for a kit <Card> that replaces a `card` block (keeps the old spacing). */
 export const cardKit = "gap-0 sm:p-6";
 
 // Field look for a plain element that cannot be a kit control.
 export const input =
-  "w-full min-w-0 min-h-11 rounded-ui border border-ui-border bg-ui-surface px-3 py-2 text-ui-text placeholder:text-ui-muted outline-none focus-visible:ring-2 focus-visible:ring-ui-focus focus-visible:ring-offset-2 focus-visible:ring-offset-ui-bg disabled:cursor-not-allowed disabled:bg-ui-disabled disabled:text-ui-on-disabled";
+  "w-full min-w-0 min-h-11 rounded-ui border border-input bg-card px-3 py-2 text-foreground placeholder:text-muted-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:bg-disabled disabled:text-disabled-foreground";
 
-export const label = "flex items-center gap-2 font-semibold text-ui-text mb-1.5";
+export const label = "flex items-center gap-2 font-semibold text-foreground mb-1.5";
 
 /** Extra classes for a kit Button that replaces a danger button. */
-export const dangerText = "text-ui-danger hover:text-ui-danger";
+export const dangerText = "text-destructive hover:text-destructive";
 
 // Button classes for pages that still render a plain <button> (Account, My
 // players, Community...): the kit Button look, allowed to wrap on a phone.
@@ -33,22 +33,22 @@ export const secondaryButton = cn(buttonVariants({ variant: "outline" }), "white
 export const dangerButton = cn(buttonVariants({ variant: "outline", size: "sm" }), "whitespace-normal text-center", dangerText);
 
 export const chip =
-  "rounded-full border border-ui-divider bg-ui-bg px-3 py-1 text-sm font-bold capitalize text-ui-muted";
+  "rounded-full border border-border bg-background px-3 py-1 text-sm font-bold capitalize text-muted-foreground";
 
-export const alertError = "rounded-ui border border-ui-danger/30 bg-ui-danger/10 px-4 py-3 text-sm font-semibold text-ui-danger";
+export const alertError = "rounded-ui border border-destructive/30 bg-destructive/10 px-4 py-3 text-sm font-semibold text-destructive";
 export const alertSuccess =
-  "rounded-ui border border-ui-success/30 bg-ui-success/10 px-4 py-3 text-sm font-semibold text-ui-success";
-export const alertInfo = "rounded-ui border border-ui-divider bg-ui-bg px-4 py-3 text-sm font-semibold text-ui-muted";
+  "rounded-ui border border-success/30 bg-success/10 px-4 py-3 text-sm font-semibold text-success";
+export const alertInfo = "rounded-ui border border-border bg-background px-4 py-3 text-sm font-semibold text-muted-foreground";
 
-export const sectionTitle = "text-base font-bold capitalize text-ui-text";
-export const eyebrow = "text-sm font-semibold capitalize text-ui-muted";
+export const sectionTitle = "text-base font-bold capitalize text-foreground";
+export const eyebrow = "text-sm font-semibold capitalize text-muted-foreground";
 
 export function Stat({ label: text, value, hint }) {
   return (
     <div className={cardSubtle}>
       <p className={eyebrow}>{text}</p>
-      <div className="mt-1 text-2xl font-black tabular-nums text-ui-text">{value}</div>
-      {hint ? <p className="mt-1 text-sm font-semibold capitalize text-ui-muted">{hint}</p> : null}
+      <div className="mt-1 text-2xl font-bold tabular-nums text-foreground">{value}</div>
+      {hint ? <p className="mt-1 text-sm font-semibold capitalize text-muted-foreground">{hint}</p> : null}
     </div>
   );
 }
@@ -99,12 +99,12 @@ export function Field({ label: text, children, hint, error }) {
           "aria-invalid": error ? true : single.props["aria-invalid"],
         })}
         {hint ? (
-          <p id={`${controlId}-hint`} className="mt-1 text-sm text-ui-muted">
+          <p id={`${controlId}-hint`} className="mt-1 text-sm text-muted-foreground">
             {hint}
           </p>
         ) : null}
         {error ? (
-          <p id={`${controlId}-error`} role="alert" className="mt-1 text-sm font-semibold text-ui-danger">
+          <p id={`${controlId}-error`} role="alert" className="mt-1 text-sm font-semibold text-destructive">
             {error}
           </p>
         ) : null}
@@ -127,12 +127,12 @@ export function Field({ label: text, children, hint, error }) {
       </span>
       {children}
       {hint ? (
-        <p id={`${generatedId}-hint`} className="mt-1 text-sm text-ui-muted">
+        <p id={`${generatedId}-hint`} className="mt-1 text-sm text-muted-foreground">
           {hint}
         </p>
       ) : null}
       {error ? (
-        <p id={`${generatedId}-error`} role="alert" className="mt-1 text-sm font-semibold text-ui-danger">
+        <p id={`${generatedId}-error`} role="alert" className="mt-1 text-sm font-semibold text-destructive">
           {error}
         </p>
       ) : null}

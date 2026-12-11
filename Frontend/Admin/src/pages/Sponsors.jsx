@@ -21,11 +21,11 @@ const BLANK_FORM = {
 const inputCls =
   "border border-border rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-ring w-full";
 const btnPrimary =
-  "bg-night hover:bg-night/90 text-night-foreground font-black text-sm capitalize rounded-xl px-4 py-2 disabled:opacity-50";
+  "font-semibold text-sm rounded-lg px-4 py-2 disabled:opacity-50 inline-flex items-center justify-center gap-2 min-h-12 bg-primary text-primary-foreground hover:bg-primary/90";
 const btnGhost =
-  "bg-muted hover:bg-accent text-foreground font-black text-sm capitalize rounded-xl px-4 py-2 disabled:opacity-50";
+  "bg-muted hover:bg-accent text-foreground font-bold text-sm capitalize rounded-xl px-4 py-2 disabled:opacity-50";
 const btnDanger =
-  "bg-destructive hover:bg-destructive/90 text-destructive-foreground font-black text-sm capitalize rounded-xl px-4 py-2 disabled:opacity-50";
+  "bg-destructive hover:bg-destructive/90 text-destructive-foreground font-bold text-sm capitalize rounded-xl px-4 py-2 disabled:opacity-50";
 
 const API_ORIGIN = API_BASE_URL.replace(/\/api\/?$/, "");
 const assetUrl = (url) => {
@@ -248,7 +248,7 @@ export default function Sponsors() {
 
   if (status === "loading" && sponsors.length === 0) {
     return (
-      <div className="min-h-screen bg-muted p-6 lg:p-10">
+      <div className="min-w-0">
         <p className="text-muted-foreground">Loading sponsors…</p>
       </div>
     );
@@ -256,11 +256,11 @@ export default function Sponsors() {
 
   if (status === "error") {
     return (
-      <div className="min-h-screen bg-muted p-6 lg:p-10">
+      <div className="min-w-0">
         <Link to="/admin/tournaments" className="text-sm font-bold text-foreground hover:underline">
           ← Back to tournaments
         </Link>
-        <div className="mt-6 bg-white rounded-2xl shadow-xl border border-border p-6">
+        <div className="mt-6 bg-card rounded-xl border border-border p-6">
           <p className="text-destructive font-bold">{error}</p>
           <button type="button" className={`${btnGhost} mt-4`} onClick={() => loadSponsors(filterId)}>
             Retry
@@ -271,11 +271,11 @@ export default function Sponsors() {
   }
 
   return (
-    <div className="min-h-screen bg-muted p-6 lg:p-10">
+    <div className="min-w-0">
       <Link to="/admin/tournaments" className="text-sm font-bold text-foreground hover:underline">
         ← Back to tournaments
       </Link>
-      <h1 className="text-3xl lg:text-4xl font-black text-foreground mt-2 mb-1" data-testid="sponsors-title">
+      <h1 className="text-3xl lg:text-4xl font-bold text-foreground mt-2 mb-1" data-testid="sponsors-title">
         Local sponsors
       </h1>
       <p className="text-sm text-muted-foreground mb-6">
@@ -283,7 +283,7 @@ export default function Sponsors() {
         are managed separately.
       </p>
 
-      <div className="bg-white rounded-2xl shadow-xl border border-border p-6 mb-6">
+      <div className="bg-card rounded-xl border border-border p-6 mb-6">
         <div className="flex flex-wrap items-end gap-4">
           <div className="min-w-[240px] flex-1">
             <Field label="Tournament filter">
@@ -312,7 +312,7 @@ export default function Sponsors() {
         </p>
       </div>
 
-      <form onSubmit={saveSponsor} className="bg-white rounded-2xl shadow-xl border border-border p-6 mb-6 max-w-4xl">
+      <form onSubmit={saveSponsor} className="bg-card rounded-xl border border-border p-6 mb-6 max-w-4xl">
         <h2 className="text-xl font-bold text-foreground mb-4">
           {editingId ? "Edit sponsor" : "Add a sponsor"}
         </h2>
@@ -423,7 +423,7 @@ export default function Sponsors() {
           <img
             src={assetUrl(form.logoUrl)}
             alt="Sponsor logo preview"
-            className="mt-4 h-20 w-20 rounded-xl border border-border bg-white object-contain"
+            className="mt-4 h-20 w-20 rounded-xl border border-border bg-card object-contain"
           />
         ) : null}
         <label className="flex items-center gap-2 mt-4 text-sm font-bold text-muted-foreground">
@@ -446,7 +446,7 @@ export default function Sponsors() {
         </div>
       </form>
 
-      <div className="bg-white rounded-2xl shadow-xl border border-border p-6" data-testid="sponsor-list">
+      <div className="bg-card rounded-xl border border-border p-6" data-testid="sponsor-list">
         <h2 className="text-xl font-bold text-foreground mb-4">Sponsors ({sponsors.length})</h2>
         {sponsors.length === 0 ? (
           <p className="text-sm text-muted-foreground">No sponsors match this filter.</p>
@@ -455,7 +455,7 @@ export default function Sponsors() {
             {sponsors.map((sponsor, index) => (
               <div key={idOf(sponsor)} className="border border-border rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-3 min-w-0">
-                  <span className="h-12 w-12 shrink-0 overflow-hidden rounded-lg border border-border bg-white">
+                  <span className="h-12 w-12 shrink-0 overflow-hidden rounded-lg border border-border bg-card">
                     <img
                       src={assetUrl(sponsor.logoUrl)}
                       alt={`${sponsor.name} logo`}

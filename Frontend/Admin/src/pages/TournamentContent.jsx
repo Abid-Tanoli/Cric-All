@@ -37,11 +37,11 @@ const VISIBILITY_FIELDS = [
 const inputCls =
   'border border-border rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-ring w-full';
 const btnPrimary =
-  'bg-night hover:bg-night/90 text-night-foreground font-black text-sm capitalize rounded-xl px-4 py-2 disabled:opacity-50';
+  'font-semibold text-sm rounded-lg px-4 py-2 disabled:opacity-50 inline-flex items-center justify-center gap-2 min-h-12 bg-primary text-primary-foreground hover:bg-primary/90';
 const btnGhost =
-  'bg-muted hover:bg-accent text-foreground font-black text-sm capitalize rounded-xl px-4 py-2';
+  'bg-muted hover:bg-accent text-foreground font-bold text-sm capitalize rounded-xl px-4 py-2';
 const btnDanger =
-  'bg-destructive hover:bg-destructive/90 text-destructive-foreground font-black text-sm capitalize rounded-xl px-4 py-2';
+  'bg-destructive hover:bg-destructive/90 text-destructive-foreground font-bold text-sm capitalize rounded-xl px-4 py-2';
 
 const API_ORIGIN = API_BASE_URL.replace(/\/api$/, '');
 
@@ -302,7 +302,7 @@ export default function TournamentContent() {
 
   if (status === 'loading') {
     return (
-      <div className="min-h-screen bg-muted p-6 lg:p-10">
+      <div className="min-w-0">
         <p className="text-muted-foreground">Loading content…</p>
       </div>
     );
@@ -310,11 +310,11 @@ export default function TournamentContent() {
 
   if (status === 'error') {
     return (
-      <div className="min-h-screen bg-muted p-6 lg:p-10">
+      <div className="min-w-0">
         <Link to="/admin/tournaments" className="text-sm font-bold text-foreground hover:underline">
           ← Back to tournaments
         </Link>
-        <div className="mt-6 bg-white rounded-2xl shadow-xl border border-border p-6">
+        <div className="mt-6 bg-card rounded-xl border border-border p-6">
           <p className="text-destructive font-bold">{error}</p>
           <button type="button" className={`${btnGhost} mt-4`} onClick={load}>
             Retry
@@ -325,11 +325,11 @@ export default function TournamentContent() {
   }
 
   return (
-    <div className="min-h-screen bg-muted p-6 lg:p-10">
+    <div className="min-w-0">
       <Link to="/admin/tournaments" className="text-sm font-bold text-foreground hover:underline">
         ← Back to tournaments
       </Link>
-      <h1 className="text-3xl lg:text-4xl font-black text-foreground mt-2 mb-1" data-testid="content-title">
+      <h1 className="text-3xl lg:text-4xl font-bold text-foreground mt-2 mb-1" data-testid="content-title">
         {tournament?.name || 'Tournament'} — Content
       </h1>
       <p className="text-sm text-muted-foreground mb-6">
@@ -344,8 +344,8 @@ export default function TournamentContent() {
             role="tab"
             aria-selected={tab === entry.key}
             onClick={() => setTab(entry.key)}
-            className={`px-6 py-3 font-black text-sm capitalize ${
-              tab === entry.key ? 'bg-night text-night-foreground rounded-t-xl' : 'text-muted-foreground hover:bg-accent'
+            className={`px-6 py-3 font-bold text-sm capitalize ${
+              tab === entry.key ? 'bg-link text-link-foreground' : 'text-muted-foreground hover:bg-accent'
             }`}
           >
             {entry.label}
@@ -354,7 +354,7 @@ export default function TournamentContent() {
       </div>
 
       {tab === 'overview' && (
-        <form onSubmit={saveOverview} className="bg-white rounded-2xl shadow-xl border border-border p-6 space-y-4 max-w-3xl">
+        <form onSubmit={saveOverview} className="bg-card rounded-xl border border-border p-6 space-y-4 max-w-3xl">
           <Field label="Banner image URL">
             <input
               aria-label="Banner image URL"
@@ -412,7 +412,7 @@ export default function TournamentContent() {
 
       {tab === 'photos' && (
         <div className="space-y-6">
-          <form onSubmit={uploadPhoto} className="bg-white rounded-2xl shadow-xl border border-border p-6 space-y-4 max-w-3xl">
+          <form onSubmit={uploadPhoto} className="bg-card rounded-xl border border-border p-6 space-y-4 max-w-3xl">
             <h2 className="text-xl font-bold text-foreground">Add a photo</h2>
             <Field label="Image file">
               <input
@@ -441,11 +441,11 @@ export default function TournamentContent() {
           ) : (
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               {photos.map((photo) => (
-                <div key={photo._id} className="bg-white rounded-xl border border-border overflow-hidden" data-testid="photo-card">
+                <div key={photo._id} className="bg-card rounded-xl border border-border overflow-hidden" data-testid="photo-card">
                   <img src={assetUrl(photo.url)} alt={photo.caption || 'Tournament photo'} className="w-full h-32 object-cover" />
                   <div className="p-3 space-y-2">
                     <p className="text-sm font-bold text-muted-foreground truncate">{photo.caption || 'Untitled'}</p>
-                    <span className={`inline-block text-sm font-black capitalize ${photo.published ? 'text-success' : 'text-warning'}`}>
+                    <span className={`inline-block text-sm font-bold capitalize ${photo.published ? 'text-success' : 'text-warning'}`}>
                       {photo.published ? 'Published' : 'Draft'}
                     </span>
                     <div className="flex flex-wrap gap-1">
@@ -469,7 +469,7 @@ export default function TournamentContent() {
 
       {tab === 'videos' && (
         <div className="space-y-6">
-          <form onSubmit={addVideo} className="bg-white rounded-2xl shadow-xl border border-border p-6 space-y-4 max-w-3xl">
+          <form onSubmit={addVideo} className="bg-card rounded-xl border border-border p-6 space-y-4 max-w-3xl">
             <h2 className="text-xl font-bold text-foreground">Add a video</h2>
             <p className="text-sm text-muted-foreground">YouTube or Facebook links only. Only the link is stored — the server never downloads remote media.</p>
             <Field label="Video URL">
@@ -499,10 +499,10 @@ export default function TournamentContent() {
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {videos.map((video) => (
-                <div key={video._id} className="bg-white rounded-xl border border-border p-4" data-testid="video-card">
+                <div key={video._id} className="bg-card rounded-xl border border-border p-4" data-testid="video-card">
                   <p className="font-bold text-foreground truncate">{video.caption || 'Untitled video'}</p>
                   <p className="text-sm text-muted-foreground truncate">{video.provider} · {video.videoId}</p>
-                  <span className={`inline-block mt-1 text-sm font-black capitalize ${video.published ? 'text-success' : 'text-warning'}`}>
+                  <span className={`inline-block mt-1 text-sm font-bold capitalize ${video.published ? 'text-success' : 'text-warning'}`}>
                     {video.published ? 'Published' : 'Draft'}
                   </span>
                   <div className="flex flex-wrap gap-1 mt-3">
@@ -530,7 +530,7 @@ export default function TournamentContent() {
           </div>
 
           {articleForm && (
-            <form onSubmit={saveArticle} className="bg-white rounded-2xl shadow-xl border border-border p-6 space-y-4 max-w-3xl">
+            <form onSubmit={saveArticle} className="bg-card rounded-xl border border-border p-6 space-y-4 max-w-3xl">
               <h3 className="text-lg font-bold text-foreground">{articleForm._id ? 'Edit article' : 'New article'}</h3>
               <Field label="Title">
                 <input
@@ -600,11 +600,11 @@ export default function TournamentContent() {
           ) : (
             <div className="space-y-3">
               {articles.map((article) => (
-                <div key={article._id} className="bg-white rounded-xl border border-border p-4 flex flex-col md:flex-row md:items-center justify-between gap-3" data-testid="article-row">
+                <div key={article._id} className="bg-card rounded-xl border border-border p-4 flex flex-col md:flex-row md:items-center justify-between gap-3" data-testid="article-row">
                   <div className="min-w-0">
                     <p className="font-bold text-foreground truncate">{article.title}</p>
                     <p className="text-sm text-muted-foreground">/{article.slug}</p>
-                    <span className={`inline-block mt-1 text-sm font-black capitalize ${article.published ? 'text-success' : 'text-warning'}`}>
+                    <span className={`inline-block mt-1 text-sm font-bold capitalize ${article.published ? 'text-success' : 'text-warning'}`}>
                       {article.published ? 'Published' : 'Draft'}
                     </span>
                   </div>
@@ -624,7 +624,7 @@ export default function TournamentContent() {
       )}
 
       {tab === 'settings' && (
-        <form onSubmit={saveSettings} className="bg-white rounded-2xl shadow-xl border border-border p-6 space-y-6 max-w-3xl">
+        <form onSubmit={saveSettings} className="bg-card rounded-xl border border-border p-6 space-y-6 max-w-3xl">
           <div>
             <h2 className="text-xl font-bold text-foreground mb-1">Tab visibility</h2>
             <p className="text-sm text-muted-foreground mb-3">

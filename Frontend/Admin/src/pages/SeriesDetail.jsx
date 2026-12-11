@@ -30,9 +30,9 @@ export default function SeriesDetail() {
   }, [id, token]);
 
   if (loading && !seriesData) {
-    return <div className="min-h-screen bg-background flex items-center justify-center text-foreground"><div className="animate-spin rounded-full h-16 w-16 border-t-4 border-success"></div></div>;
+    return <div className="flex min-h-[50vh] items-center justify-center text-foreground"><div className="animate-spin rounded-full h-16 w-16 border-t-4 border-success"></div></div>;
   }
-  if (error || !seriesData) return <div className="min-h-screen bg-background flex items-center justify-center text-destructive">{error || 'Series not found'}</div>;
+  if (error || !seriesData) return <div className="flex min-h-[50vh] items-center justify-center text-destructive">{error || 'Series not found'}</div>;
 
   const matches = seriesData.matches || [];
   const teams = seriesData.teams || [];
@@ -104,7 +104,7 @@ export default function SeriesDetail() {
         .custom-scrollbar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
       `}</style>
 
-      <div className="min-h-screen bg-background text-foreground font-sans">
+      <div className="text-foreground">
         <div className="sticky top-0 z-50 bg-background border-b border-border shadow-md">
           <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
             <div className="flex items-center gap-6">
@@ -146,7 +146,7 @@ export default function SeriesDetail() {
           </div>
 
           {activeTab === 'points' && (
-            <div className="bg-card rounded-xl border border-border shadow-lg overflow-hidden">
+            <div className="bg-card rounded-xl border border-border overflow-hidden">
               <div className="bg-background px-6 py-4 border-b border-border">
                 <h3 className="font-bold text-lg text-foreground">Points Table</h3>
               </div>
@@ -251,7 +251,7 @@ export default function SeriesDetail() {
                           )}
                         </div>
                         {match.status !== 'completed' && (
-                          <Link to={`/admin/live/${match._id}`} className="text-sm font-bold bg-link text-link-foreground px-3 py-1.5 rounded hover:bg-link/90 transition">
+                          <Link to={`/admin/live/${match._id}`} className="text-sm font-semibold px-3 py-1.5 rounded-lg transition-colors inline-flex items-center justify-center gap-2 min-h-11 border border-border bg-card text-foreground hover:bg-accent">
                             {match.status === 'live' ? 'Watch Live' : 'Manage'}
                           </Link>
                         )}

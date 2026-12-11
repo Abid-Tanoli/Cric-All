@@ -85,8 +85,8 @@ export default function HandlerRequests() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-black tracking-tight text-cric-text">Handler Requests</h1>
-          <p className="mt-1 text-sm font-semibold text-cric-muted">
+          <h1 className="text-xl font-bold text-foreground">Handler Requests</h1>
+          <p className="mt-1 text-sm font-semibold text-muted-foreground">
             Cricket Handler / Organization Admin requests to create teams and tournaments.
           </p>
         </div>
@@ -95,10 +95,10 @@ export default function HandlerRequests() {
             <button
               key={f.value}
               onClick={() => setFilter(f.value)}
-              className={`rounded-lg border px-4 py-2 text-sm font-black capitalize transition-all ${
+              className={`rounded-lg border px-4 py-2 text-sm font-bold capitalize transition-all ${
                 filter === f.value
-                  ? "border-cric-accent bg-cric-accent text-cric-on-accent"
-                  : "border-cric-border bg-cric-card text-cric-muted hover:text-cric-text"
+                  ? "border-link bg-link text-link-foreground"
+                  : "border-border bg-card text-muted-foreground hover:text-foreground"
               }`}
             >
               {f.label}
@@ -111,48 +111,48 @@ export default function HandlerRequests() {
       {error && <div className="rounded-xl border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm font-bold text-destructive">{error}</div>}
 
       {loading ? (
-        <p className="text-sm font-semibold text-cric-muted">Loading...</p>
+        <p className="text-sm font-semibold text-muted-foreground">Loading...</p>
       ) : requests.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-cric-border bg-cric-card p-10 text-center">
-          <p className="text-sm font-black text-cric-text">No requests found</p>
-          <p className="mt-1 text-sm font-semibold text-cric-muted">Requests from handlers and org admins will appear here.</p>
+        <div className="rounded-xl border border-dashed border-border bg-card p-10 text-center">
+          <p className="text-sm font-bold text-foreground">No requests found</p>
+          <p className="mt-1 text-sm font-semibold text-muted-foreground">Requests from handlers and org admins will appear here.</p>
         </div>
       ) : (
         <div className="grid gap-4">
           {requests.map((r) => (
-            <div key={r._id} className="rounded-2xl border border-cric-border bg-cric-card p-5 shadow-sm">
+            <div key={r._id} className="rounded-xl border border-border bg-card p-5">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <h3 className="text-sm font-black text-cric-text">{r.details?.name || "Unnamed"}</h3>
-                    <span className={`rounded-full border px-2.5 py-0.5 text-sm font-black capitalize ${statusStyles[r.status] || statusStyles.pending}`}>
+                    <h3 className="text-sm font-bold text-foreground">{r.details?.name || "Unnamed"}</h3>
+                    <span className={`rounded-full border px-2.5 py-0.5 text-sm font-bold capitalize ${statusStyles[r.status] || statusStyles.pending}`}>
                       {r.status}
                     </span>
                   </div>
-                  <p className="mt-1 text-sm font-bold capitalize text-cric-muted">
+                  <p className="mt-1 text-sm font-bold capitalize text-muted-foreground">
                     {typeLabel(r.type)} · {r.details?.category || "Other"}
                     {r.details?.eventType ? ` · ${r.details.eventType.replace(/-/g, " ")}` : ""}
                     {r.details?.format ? ` · ${r.details.format}` : ""}
                   </p>
                 </div>
-                <div className="text-right text-sm font-bold text-cric-muted">
+                <div className="text-right text-sm font-bold text-muted-foreground">
                   <p>{new Date(r.createdAt).toLocaleString()}</p>
                   {r.decidedAt && <p>Decided {new Date(r.decidedAt).toLocaleString()}</p>}
                 </div>
               </div>
 
               <div className="mt-3 grid gap-3 md:grid-cols-2">
-                <div className="rounded-xl border border-cric-border bg-cric-bg p-3">
-                  <p className="text-sm font-black text-cric-muted">Requester</p>
-                  <p className="mt-1 text-sm font-black text-cric-text">{r.user?.name || "Unknown"}</p>
-                  <p className="text-sm font-semibold text-cric-muted">
+                <div className="rounded-xl border border-border bg-background p-3">
+                  <p className="text-sm font-bold text-muted-foreground">Requester</p>
+                  <p className="mt-1 text-sm font-bold text-foreground">{r.user?.name || "Unknown"}</p>
+                  <p className="text-sm font-semibold text-muted-foreground">
                     {r.user?.email}
                     {r.user?.organizationName ? ` · ${r.user.organizationName}` : ""}
                   </p>
                 </div>
-                <div className="rounded-xl border border-cric-border bg-cric-bg p-3">
-                  <p className="text-sm font-black text-cric-muted">Details</p>
-                  <p className="mt-1 text-sm font-semibold text-cric-muted">
+                <div className="rounded-xl border border-border bg-background p-3">
+                  <p className="text-sm font-bold text-muted-foreground">Details</p>
+                  <p className="mt-1 text-sm font-semibold text-muted-foreground">
                     {r.details?.description || "No notes provided."}
                     {r.details?.organization ? ` Organization: ${r.details.organization}` : ""}
                   </p>
@@ -160,14 +160,14 @@ export default function HandlerRequests() {
               </div>
 
               {r.adminNote && (
-                <p className="mt-3 text-sm font-semibold text-cric-muted">
-                  <span className="font-black">Admin note:</span> {r.adminNote}
+                <p className="mt-3 text-sm font-semibold text-muted-foreground">
+                  <span className="font-bold">Admin note:</span> {r.adminNote}
                 </p>
               )}
 
               {r.status === "approved" && r.resourceId && (
-                <p className="mt-2 text-sm font-bold text-cric-text">
-                  Created {r.resourceType}: <span className="text-cric-accent">{String(r.resourceId)}</span>
+                <p className="mt-2 text-sm font-bold text-foreground">
+                  Created {r.resourceType}: <span className="text-link">{String(r.resourceId)}</span>
                 </p>
               )}
 
@@ -175,13 +175,13 @@ export default function HandlerRequests() {
                 <div className="mt-4 flex flex-wrap gap-2">
                   <button
                     onClick={() => openApprove(r)}
-                    className="px-4 py-2 rounded-lg bg-success hover:bg-success/90 text-success-foreground text-sm font-black capitalize transition-all"
+                    className="px-4 py-2 rounded-lg bg-success hover:bg-success/90 text-success-foreground text-sm font-bold capitalize transition-colors"
                   >
                     Approve &amp; Create
                   </button>
                   <button
                     onClick={() => openReject(r)}
-                    className="px-4 py-2 rounded-lg bg-destructive/10 border border-destructive/40 text-destructive hover:bg-destructive/10 text-sm font-black capitalize transition-all"
+                    className="px-4 py-2 rounded-lg bg-destructive/10 border border-destructive/40 text-destructive hover:bg-destructive/10 text-sm font-bold capitalize transition-colors"
                   >
                     Reject
                   </button>

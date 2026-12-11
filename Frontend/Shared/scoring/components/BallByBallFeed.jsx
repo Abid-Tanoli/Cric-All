@@ -20,12 +20,12 @@ function BallBadge({ ball, small = false }) {
         : isWicket
             ? "bg-destructive text-destructive-foreground"
             : isSix ? "bg-ball-six text-ball-six-foreground"
-                : isFour ? "bg-cric-accent text-cric-on-accent shadow-cric-accent/40"
+                : isFour ? "bg-link text-link-foreground shadow-cric-accent/40"
                     : (isWide || isNoBall || isLegBye || isBye) ? "bg-primary text-primary-foreground"
                         : "bg-white/10 text-muted-foreground shadow-white/5";
 
     return (
-        <div className={`${base} ${color} rounded-lg flex items-center justify-center font-black shrink-0 shadow`}>
+        <div className={`${base} ${color} rounded-lg flex items-center justify-center font-bold shrink-0`}>
             {notation}
         </div>
     );
@@ -55,7 +55,7 @@ function BallHeader({ ball, overNum, ballNum, onEdit }) {
             {onEdit && (
                 <button
                     onClick={() => onEdit(ball)}
-                    className="opacity-0 group-hover:opacity-100 text-sm font-black text-muted-foreground hover:text-link border border-white/5 hover:border-link/50 px-3 py-1 rounded-full capitalize transition-all shrink-0"
+                    className="opacity-0 group-hover:opacity-100 text-sm font-bold text-muted-foreground hover:text-link border border-white/5 hover:border-link/50 px-3 py-1 rounded-full capitalize transition-colors shrink-0"
                 >
                     Edit
                 </button>
@@ -75,10 +75,10 @@ function OverBlock({ over, balls, onEdit, showReadMore, onReadMore, allPlayers, 
     return (
         <div className="border-l-2 border-white/5 pl-4">
             {/* Over Header Summary */}
-            <div className="bg-black/30 rounded-2xl p-4 mb-3 border border-white/5">
+            <div className="bg-black/30 rounded-xl p-4 mb-3 border border-white/5">
                 <div className="flex justify-between items-start flex-wrap gap-2">
                     <div>
-                        <span className="text-link font-black text-base">Over {over.overNumber + 1}</span>
+                        <span className="text-link font-bold text-base">Over {over.overNumber + 1}</span>
                         <span className="text-muted-foreground text-sm ml-3">
                             {overRuns} run{overRuns !== 1 ? "s" : ""}
                             {overWickets > 0 && <span className="text-destructive"> | {overWickets} wkt{overWickets !== 1 ? "s" : ""}</span>}
@@ -89,7 +89,7 @@ function OverBlock({ over, balls, onEdit, showReadMore, onReadMore, allPlayers, 
                     </div>
                 </div>
                 {over.summary && (
-                    <p className="text-muted-foreground text-sm italic mt-2 leading-relaxed border-t border-white/5 pt-2">
+                    <p className="text-muted-foreground text-sm mt-2 leading-relaxed border-t border-white/5 pt-2">
                         {over.summary}
                     </p>
                 )}
@@ -104,7 +104,7 @@ function OverBlock({ over, balls, onEdit, showReadMore, onReadMore, allPlayers, 
             {/* Ball-by-ball (newest to oldest) */}
             <div className="space-y-3">
                 {sortedBalls.map((ball, idx) => (
-                    <div key={idx} className={`p-3 rounded-xl transition-all ${ball.isWicket ? "bg-destructive/20 border border-destructive/10" : "hover:bg-white/2"}`}>
+                    <div key={idx} className={`p-3 rounded-xl transition-colors ${ball.isWicket ? "bg-destructive/20 border border-destructive/10" : "hover:bg-white/2"}`}>
                         <BallHeader
                             ball={ball}
                             overNum={over.overNumber}
@@ -113,19 +113,19 @@ function OverBlock({ over, balls, onEdit, showReadMore, onReadMore, allPlayers, 
                         />
                         {ball.wicketCancelled && (
                             <div className="ml-12 mt-2 flex gap-2">
-                                <span className="inline-flex items-center px-2 py-0.5 rounded text-sm font-black bg-destructive/10 text-destructive">Wicket cancelled</span>
+                                <span className="inline-flex items-center px-2 py-0.5 rounded text-sm font-bold bg-destructive/10 text-destructive">Wicket cancelled</span>
                             </div>
                         )}
                         {ball.freeHitNext && (
                             <div className="ml-12 mt-1 flex gap-2">
-                                <span className="inline-flex items-center px-2 py-0.5 rounded text-sm font-black bg-link/10 text-link">Free Hit next</span>
+                                <span className="inline-flex items-center px-2 py-0.5 rounded text-sm font-bold bg-link/10 text-link">Free Hit next</span>
                             </div>
                         )}
                         {/* AI off: the plain line above is the whole commentary,
                             built by the shared helper. AI on: stored vivid text. */}
                         {!basicCommentary && (ball.vividCommentary || ball.commentary) && (
                             <div className="ml-12 mt-2">
-                                <p className="text-sm text-muted-foreground italic leading-relaxed">
+                                <p className="text-sm text-muted-foreground leading-relaxed">
                                     {ball.vividCommentary || ball.commentary}
                                 </p>
                             </div>
@@ -137,7 +137,7 @@ function OverBlock({ over, balls, onEdit, showReadMore, onReadMore, allPlayers, 
             {showReadMore && (
                 <button
                     onClick={onReadMore}
-                    className="mt-3 text-sm font-black text-link capitalize hover:underline"
+                    className="mt-3 text-sm font-bold text-link capitalize hover:underline"
                 >
                     Read full commentary →
                 </button>
@@ -183,12 +183,12 @@ function EditBallModal({ ball, overNum, ballNum, displayBallNum, onSave, onClose
 
     return (
         <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 overflow-y-auto">
-            <div className="bg-card text-card-foreground rounded-[2.5rem] border border-border p-8 w-full max-w-lg shadow-2xl my-auto">
+            <div className="bg-card text-card-foreground rounded-[2.5rem] border border-border p-8 w-full max-w-lg my-auto">
                 <div className="flex justify-between items-center mb-6">
-                    <h3 className="text-2xl font-black font-raj italic capitalize text-foreground">
+                    <h3 className="text-2xl font-bold font-raj capitalize text-foreground">
                         Edit Ball {overNum}.{displayBallNum || ballNum}
                     </h3>
-                    <button onClick={onClose} className="w-10 h-10 rounded-full bg-muted flex items-center justify-center hover:bg-destructive hover:text-destructive-foreground transition-all">
+                    <button onClick={onClose} className="w-10 h-10 rounded-full bg-muted flex items-center justify-center hover:bg-destructive hover:text-destructive-foreground transition-colors">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3"><path d="M18 6L6 18M6 6l12 12" /></svg>
                     </button>
                 </div>
@@ -197,13 +197,13 @@ function EditBallModal({ ball, overNum, ballNum, displayBallNum, onSave, onClose
                     {/* Runs & Extras */}
                     <div className="grid grid-cols-2 gap-4">
                         <div>
-                            <label className="text-sm font-black text-muted-foreground mb-2 block">Runs</label>
+                            <label className="text-sm font-bold text-muted-foreground mb-2 block">Runs</label>
                             <select aria-label="Runs" value={runs} onChange={e => setRuns(Number(e.target.value))} className="w-full bg-background border border-input rounded-xl p-3 text-foreground font-bold outline-none">
                                 {[0, 1, 2, 3, 4, 5, 6].map(r => <option key={r} value={r} className="bg-card">{r}</option>)}
                             </select>
                         </div>
                         <div>
-                            <label className="text-sm font-black text-muted-foreground mb-2 block">Extra</label>
+                            <label className="text-sm font-bold text-muted-foreground mb-2 block">Extra</label>
                             <select aria-label="Extra" value={extra} onChange={e => setExtra(e.target.value)} className="w-full bg-background border border-input rounded-xl p-3 text-foreground font-bold outline-none capitalize">
                                 {["", "WIDE", "NO BALL", "BYE", "LEG BYE"].map(e => <option key={e} value={e} className="bg-card">{{ WIDE: "Wide", "NO BALL": "No ball", BYE: "Bye", "LEG BYE": "Leg bye" }[e] || "None"}</option>)}
                             </select>
@@ -212,7 +212,7 @@ function EditBallModal({ ball, overNum, ballNum, displayBallNum, onSave, onClose
 
                     {/* Wicket */}
                     <div>
-                        <label className="text-sm font-black text-muted-foreground mb-2 block">Wicket</label>
+                        <label className="text-sm font-bold text-muted-foreground mb-2 block">Wicket</label>
                         <select aria-label="Wicket" value={wicket} onChange={e => setWicket(e.target.value)} className="w-full bg-background border border-input rounded-xl p-3 text-foreground font-bold outline-none capitalize">
                             {["", "bowled", "caught", "lbw", "run out", "stumped", "hit wicket"].map(w => <option key={w} value={w} className="bg-card">{w || "No Wicket"}</option>)}
                         </select>
@@ -220,31 +220,31 @@ function EditBallModal({ ball, overNum, ballNum, displayBallNum, onSave, onClose
 
                     {/* Commentary Fields */}
                     <div>
-                        <label className="text-sm font-black text-muted-foreground mb-2 block">Broadcast Line (Main)</label>
+                        <label className="text-sm font-bold text-muted-foreground mb-2 block">Broadcast Line (Main)</label>
                         <textarea
                             value={commentary}
                             onChange={e => setCommentary(e.target.value)}
                             rows={2}
                             placeholder="Bowler to Batsman, Result..."
-                            className="w-full bg-background border border-input rounded-xl p-4 text-foreground text-sm outline-none focus:border-ring transition-all resize-none"
+                            className="w-full bg-background border border-input rounded-xl p-4 text-foreground text-sm outline-none focus:border-ring transition-colors resize-none"
                         />
                     </div>
 
                     <div>
-                        <label className="text-sm font-black text-muted-foreground mb-2 block">Technical Analysis (Next line)</label>
+                        <label className="text-sm font-bold text-muted-foreground mb-2 block">Technical Analysis (Next line)</label>
                         <textarea
                             value={vividCommentary}
                             onChange={e => setVividCommentary(e.target.value)}
                             rows={3}
                             placeholder="Detailed technical description here..."
-                            className="w-full bg-background border border-input rounded-xl p-4 text-foreground text-sm outline-none focus:border-ring transition-all resize-none"
+                            className="w-full bg-background border border-input rounded-xl p-4 text-foreground text-sm outline-none focus:border-ring transition-colors resize-none"
                         />
                     </div>
 
                     <button
                         onClick={handleSave}
                         disabled={saving}
-                        className="w-full py-5 rounded-2xl bg-primary text-primary-foreground font-black font-raj text-xl italic capitalize shadow-xl hover:scale-105 transition-all disabled:opacity-50"
+                        className="w-full py-5 rounded-xl bg-primary text-primary-foreground font-bold font-raj text-xl capitalize transition-colors disabled:opacity-50"
                     >
                         {saving ? "Saving..." : "Update Ball & Commentary"}
                     </button>
@@ -268,7 +268,7 @@ const BallByBallFeed = React.memo(function BallByBallFeed({ history = [], overs 
 
     if (!history || history.length === 0) {
         return (
-            <div className="text-center py-12 text-muted-foreground italic text-sm">
+            <div className="text-center py-12 text-muted-foreground text-sm">
                 Waiting for the first ball...
             </div>
         );

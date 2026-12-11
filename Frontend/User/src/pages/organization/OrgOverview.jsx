@@ -87,27 +87,27 @@ export default function OrgOverview({ org, access, onGoToTab }) {
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="min-w-0">
             <h2 className={sectionTitle}>{org.name}</h2>
-            <p className="mt-1 text-sm font-semibold text-cric-muted">
+            <p className="mt-1 text-sm font-semibold text-muted-foreground">
               {org.shortName ? `${org.shortName} · ` : ""}
               <Icon name={orgTypeIcon(org)} /> {orgTypeLabel(org)}
               {org.slug ? ` · /${org.slug}` : ""}
             </p>
             {org.description ? (
-              <p className="mt-3 max-w-2xl text-sm font-semibold leading-relaxed text-cric-muted">
+              <p className="mt-3 max-w-2xl text-sm font-semibold leading-relaxed text-muted-foreground">
                 {org.description}
               </p>
             ) : null}
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <span
-              className={`rounded-full border px-3 py-1 text-sm font-black capitalize ${
+              className={`rounded-full border px-3 py-1 text-sm font-bold capitalize ${
                 verificationBadge(org.verificationStatus).className
               }`}
             >
               {verificationBadge(org.verificationStatus).label}
             </span>
             {org.isActive === false && (
-              <span className="rounded-full border border-destructive/40 bg-destructive/10 px-3 py-1 text-sm font-black capitalize text-destructive">
+              <span className="rounded-full border border-destructive/40 bg-destructive/10 px-3 py-1 text-sm font-bold capitalize text-destructive">
                 Deactivated by platform
               </span>
             )}
@@ -132,13 +132,13 @@ export default function OrgOverview({ org, access, onGoToTab }) {
         )}
         <div className="mt-4 flex flex-wrap gap-2">
           {(access?.roles || []).length === 0 ? (
-            <p className="text-sm font-semibold text-cric-muted">No organization role.</p>
+            <p className="text-sm font-semibold text-muted-foreground">No organization role.</p>
           ) : (
             access.roles.map((role) => (
               <span
                 key={role}
                 title={ORG_ROLE_DESCRIPTIONS[role]}
-                className="rounded-full border border-cric-accent bg-cric-accent/10 px-3 py-1 text-sm font-black capitalize text-cric-accent"
+                className="rounded-full border border-link bg-link/10 px-3 py-1 text-sm font-bold capitalize text-link"
               >
                 {roleLabel(role)}
               </span>
@@ -152,10 +152,10 @@ export default function OrgOverview({ org, access, onGoToTab }) {
             return (
               <div
                 key={permission}
-                className={`flex items-center gap-2 rounded-lg border px-3 py-2 text-sm font-black capitalize ${
+                className={`flex items-center gap-2 rounded-lg border px-3 py-2 text-sm font-bold capitalize ${
                   granted
                     ? "border-success/40 bg-success/5 text-success"
-                    : "border-cric-border bg-cric-bg text-cric-muted opacity-60"
+                    : "border-border bg-background text-muted-foreground opacity-60"
                 }`}
               >
                 <span aria-hidden="true">{granted ? "✓" : "—"}</span>
@@ -176,10 +176,10 @@ export default function OrgOverview({ org, access, onGoToTab }) {
         <button
           type="button"
           onClick={() => onGoToTab("teams")}
-          className="w-full rounded-2xl border border-cric-border bg-cric-card p-6 text-left shadow-sm transition hover:border-cric-accent/40"
+          className="w-full rounded-xl border border-border bg-card p-6 text-left transition hover:border-link/40"
         >
           <p className={eyebrow}>Teams</p>
-          <p className="mt-1 text-sm font-black text-cric-text">
+          <p className="mt-1 text-sm font-bold text-foreground">
             Manage the teams that belong to this organization →
           </p>
         </button>
@@ -188,22 +188,22 @@ export default function OrgOverview({ org, access, onGoToTab }) {
       {canSeeAudit && (
         <Card className="gap-0 sm:p-6">
           <h2 className={sectionTitle}>Recent activity</h2>
-          <p className="mt-1 text-sm font-semibold text-cric-muted">
+          <p className="mt-1 text-sm font-semibold text-muted-foreground">
             Every membership, role and invitation change is recorded.
           </p>
           {audit.length === 0 ? (
-            <p className="mt-4 text-sm font-semibold text-cric-muted">Nothing recorded yet.</p>
+            <p className="mt-4 text-sm font-semibold text-muted-foreground">Nothing recorded yet.</p>
           ) : (
             <ul className="mt-4 space-y-2">
               {audit.map((entry) => (
                 <li key={entry._id} className={cardSubtle}>
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <p className="text-sm font-black text-cric-text">
+                    <p className="text-sm font-bold text-foreground">
                       {AUDIT_ACTIONS[entry.action] || entry.action}
                     </p>
                     <p className={eyebrow}>{formatDateTime(entry.createdAt)}</p>
                   </div>
-                  <p className="mt-1 text-sm font-bold capitalize text-cric-muted">
+                  <p className="mt-1 text-sm font-bold capitalize text-muted-foreground">
                     by {entry.actorLabel || entry.actorType || "system"}
                     {entry.targetLabel ? ` · ${entry.targetLabel}` : ""}
                   </p>

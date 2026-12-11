@@ -104,11 +104,11 @@ const TossManager = ({ match, onClose, onSuccess }) => {
 
     return (
         <div className="fixed inset-0 bg-black/60 backdrop-blur-md flex items-center justify-center z-50 p-4">
-            <div className="bg-white rounded-2xl shadow-2xl w-full max-w-lg p-6">
+            <div className="bg-card rounded-xl w-full max-w-lg p-6">
                 {/* Header */}
                 <div className="flex justify-between items-center mb-6">
                     <div>
-                        <h2 className="text-2xl font-black text-foreground">Toss Manager</h2>
+                        <h2 className="text-2xl font-bold text-foreground">Toss Manager</h2>
                         <p className="text-sm text-muted-foreground mt-1">
                             {match.teams?.[0]?.name || 'Team A'} vs {match.teams?.[1]?.name || 'Team B'}
                         </p>
@@ -168,7 +168,7 @@ const TossManager = ({ match, onClose, onSuccess }) => {
                             <button
                                 key={team._id}
                                 onClick={() => setTossWinner(team._id)}
-                                className={`py-3 rounded-xl font-bold text-sm transition-all ${tossWinner === team._id ? 'bg-night text-night-foreground' : 'bg-muted text-muted-foreground hover:bg-accent'}`}
+                                className={`py-3 rounded-xl font-bold text-sm transition-colors ${tossWinner === team._id ? 'bg-link text-link-foreground' : 'bg-muted text-muted-foreground hover:bg-accent'}`}
                             >
                                 {team.name}
                             </button>
@@ -182,13 +182,13 @@ const TossManager = ({ match, onClose, onSuccess }) => {
                     <div className="grid grid-cols-2 gap-3">
                         <button
                             onClick={() => setTossDecision('bat')}
-                            className={`py-3 rounded-xl font-bold text-sm transition-all ${tossDecision === 'bat' ? 'bg-link text-link-foreground' : 'bg-muted text-muted-foreground hover:bg-link/10'}`}
+                            className={`py-3 rounded-xl font-bold text-sm transition-colors ${tossDecision === 'bat' ? 'bg-link text-link-foreground' : 'bg-muted text-muted-foreground hover:bg-link/10'}`}
                         >
                             <Icon name="bat" /> Bat
                         </button>
                         <button
                             onClick={() => setTossDecision('bowl')}
-                            className={`py-3 rounded-xl font-bold text-sm transition-all ${tossDecision === 'bowl' ? 'bg-success text-success-foreground' : 'bg-muted text-muted-foreground hover:bg-success/10'}`}
+                            className={`py-3 rounded-xl font-bold text-sm transition-colors ${tossDecision === 'bowl' ? 'bg-success text-success-foreground' : 'bg-muted text-muted-foreground hover:bg-success/10'}`}
                         >
                             <Icon name="ball" /> Bowl
                         </button>
@@ -204,7 +204,7 @@ const TossManager = ({ match, onClose, onSuccess }) => {
                                 <button
                                     key={reason}
                                     onClick={() => setInterruptReason(reason)}
-                                    className={`py-2 rounded-lg text-sm font-bold transition-all ${interruptReason === reason ? 'bg-destructive text-destructive-foreground' : 'bg-white text-muted-foreground hover:bg-destructive/10 border border-destructive/40'}`}
+                                    className={`py-2 rounded-lg text-sm font-bold transition-colors ${interruptReason === reason ? 'bg-destructive text-destructive-foreground' : 'bg-card text-muted-foreground hover:bg-destructive/10 border border-destructive/40'}`}
                                 >
                                     {reason}
                                 </button>
@@ -213,7 +213,7 @@ const TossManager = ({ match, onClose, onSuccess }) => {
                         <button
                             onClick={handleInterrupt}
                             disabled={!interruptReason || saving}
-                            className="w-full bg-destructive hover:bg-destructive/90 text-destructive-foreground py-2 rounded-xl font-black text-sm capitalize disabled:opacity-50"
+                            className="w-full bg-destructive hover:bg-destructive/90 text-destructive-foreground py-2 rounded-xl font-bold text-sm capitalize disabled:opacity-50"
                         >
                             Record Interrupt
                         </button>
@@ -226,14 +226,14 @@ const TossManager = ({ match, onClose, onSuccess }) => {
                         <button
                             onClick={handleToss}
                             disabled={saving || !tossWinner || !tossDecision}
-                            className="flex-1 bg-night hover:bg-night/90 text-night-foreground py-3 rounded-xl font-black text-sm capitalize disabled:opacity-50"
+                            className="flex-1 py-3 rounded-lg font-semibold text-sm disabled:opacity-50 inline-flex items-center justify-center gap-2 min-h-12 bg-primary text-primary-foreground hover:bg-primary/90"
                         >
                             {saving ? 'Recording...' : 'Record Toss'}
                         </button>
                     )}
                     <button
                         onClick={onClose}
-                        className="px-6 bg-muted hover:bg-accent text-foreground font-black text-sm capitalize rounded-xl py-3"
+                        className="px-6 bg-muted hover:bg-accent text-foreground font-bold text-sm capitalize rounded-xl py-3"
                     >
                         {tossCompleted ? 'Close' : 'Cancel'}
                     </button>

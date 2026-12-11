@@ -83,7 +83,7 @@ const ageGroups = ["U-10", "U-13", "U-15", "U-17", "U-19", "Open"];
 function FormField({ label, children }) {
   return (
     <div>
-      <label className="block text-sm font-black capitalize text-cric-muted mb-2">
+      <label className="block text-sm font-bold capitalize text-muted-foreground mb-2">
         {label}
       </label>
       {children}
@@ -96,7 +96,7 @@ function Select({ register, name, children, error, ...props }) {
     <>
       <select
         {...register(name)}
-        className="w-full p-3 bg-cric-bg border border-cric-border rounded-xl focus:ring-2 focus:ring-cric-accent outline-none font-bold text-cric-text transition-all"
+        className="w-full p-3 bg-background border border-border rounded-xl focus:ring-2 focus:ring-link outline-none font-bold text-foreground transition-colors"
         {...props}
       >
         {children}
@@ -112,7 +112,7 @@ function Input({ register, name, type = "text", placeholder, error, ...props }) 
       <input
         {...register(name)}
         type={type}
-        className="w-full p-3 bg-cric-bg border border-cric-border rounded-xl focus:ring-2 focus:ring-cric-accent outline-none font-bold text-cric-text transition-all"
+        className="w-full p-3 bg-background border border-border rounded-xl focus:ring-2 focus:ring-link outline-none font-bold text-foreground transition-colors"
         placeholder={placeholder}
         {...props}
       />
@@ -230,22 +230,22 @@ export default function PlayerForm({
         </>
       )}
 
-      <div className="bg-cric-bg p-4 rounded-xl border border-cric-border space-y-3">
-        <label className="block text-sm font-black capitalize text-cric-text mb-1">
+      <div className="bg-background p-4 rounded-xl border border-border space-y-3">
+        <label className="block text-sm font-bold capitalize text-foreground mb-1">
           Categorization
         </label>
-        <select aria-label="Category" {...register("category")} className="w-full p-2 bg-cric-card border border-cric-border rounded-lg text-sm font-bold text-cric-text">
+        <select aria-label="Category" {...register("category")} className="w-full p-2 bg-card border border-border rounded-lg text-sm font-bold text-foreground">
           {categories.map(c => <option key={c} value={c}>{c}</option>)}
         </select>
         <Input register={register} name="subCategory" placeholder="Sub-Category (e.g. CS, Eng)" />
-        <select aria-label="Age group" {...register("ageGroup")} className="w-full p-2 bg-cric-card border border-cric-border rounded-lg text-sm font-bold text-cric-text">
+        <select aria-label="Age group" {...register("ageGroup")} className="w-full p-2 bg-card border border-border rounded-lg text-sm font-bold text-foreground">
           {ageGroups.map(a => <option key={a} value={a}>{a}</option>)}
         </select>
         <Input register={register} name="organization" placeholder="Institution Name" />
       </div>
 
-      <div className="bg-cric-bg p-4 rounded-xl border border-cric-border space-y-2">
-        <label className="block text-sm font-black capitalize text-cric-muted mb-1">
+      <div className="bg-background p-4 rounded-xl border border-border space-y-2">
+        <label className="block text-sm font-bold capitalize text-muted-foreground mb-1">
           Location
         </label>
         <LocationSelect
@@ -268,7 +268,7 @@ export default function PlayerForm({
       <button
         type="submit"
         disabled={loading}
-        className="w-full py-4 bg-cric-accent hover:bg-cric-accent/90 text-cric-on-accent font-black text-sm capitalize rounded-xl transition-all shadow-xl active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed"
+        className="w-full py-4 bg-link hover:bg-link/90 text-link-foreground font-bold text-sm capitalize rounded-xl transition-colors active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed"
       >
         {loading ? "Submitting..." : buttonText}
       </button>
@@ -277,7 +277,7 @@ export default function PlayerForm({
         <button
           type="button"
           onClick={onCancel}
-          className="w-full py-4 bg-cric-bg hover:bg-cric-border text-cric-text font-black text-sm capitalize rounded-xl transition-all"
+          className="w-full py-4 bg-background hover:bg-border text-foreground font-bold text-sm capitalize rounded-xl transition-colors"
         >
           Cancel
         </button>

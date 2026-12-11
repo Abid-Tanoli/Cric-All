@@ -43,16 +43,16 @@ const SuperOverSetupModal = ({ isOpen, onStart, selectedMatch, battingTeam, bowl
     };
 
     return (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-night/90 backdrop-blur-xl animate-fadeIn overflow-y-auto">
-            <div className="bg-card rounded-[3rem] p-10 max-w-4xl w-full shadow-2xl border border-white/10 my-8">
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 animate-fadeIn overflow-y-auto bg-black/50">
+            <div className="bg-card rounded-[3rem] p-10 max-w-4xl w-full border border-white/10 my-8">
                 <div className="flex justify-between items-start mb-8">
                     <div>
-                        <h2 className="text-4xl font-black text-foreground capitalize tracking-tighter">Super Over {superOverNumber} Setup</h2>
+                        <h2 className="text-4xl font-bold text-foreground capitalize">Super Over {superOverNumber} Setup</h2>
                         <p className="text-muted-foreground font-bold mt-2 capitalize text-sm">
                             {battingTeam?.name} vs {bowlingTeam?.name}
                         </p>
                     </div>
-                    <div className="bg-primary text-primary-foreground px-4 py-2 rounded-full font-black text-sm capitalize">
+                    <div className="bg-primary text-primary-foreground px-4 py-2 rounded-full font-bold text-sm capitalize">
                         {battingTeam?.shortName} Batting First
                     </div>
                 </div>
@@ -61,7 +61,7 @@ const SuperOverSetupModal = ({ isOpen, onStart, selectedMatch, battingTeam, bowl
                     {/* Batsmen Selection */}
                     <div className="space-y-6">
                         <div className="flex justify-between items-end">
-                            <h3 className="text-sm font-black text-muted-foreground capitalize">Select 3 Batsmen ({battingTeam?.shortName})</h3>
+                            <h3 className="text-sm font-bold text-muted-foreground capitalize">Select 3 Batsmen ({battingTeam?.shortName})</h3>
                             <span className="text-sm font-bold text-link">{selectedBatsmen.length}/3 Selected</span>
                         </div>
                         <div className="grid grid-cols-1 gap-2 max-h-[400px] overflow-y-auto pr-2 custom-scrollbar">
@@ -69,9 +69,9 @@ const SuperOverSetupModal = ({ isOpen, onStart, selectedMatch, battingTeam, bowl
                                 <button
                                     key={player._id}
                                     onClick={() => toggleBatsman(player._id)}
-                                    className={`flex items-center justify-between p-4 rounded-2xl border-2 transition-all ${
+                                    className={`flex items-center justify-between p-4 rounded-xl border-2 transition-all ${
                                         selectedBatsmen.includes(player._id)
-                                            ? 'bg-link border-link text-link-foreground shadow-lg'
+                                            ? 'bg-link border-link text-link-foreground'
                                             : 'bg-muted border-transparent text-muted-foreground hover:border-border'
                                     }`}
                                 >
@@ -88,7 +88,7 @@ const SuperOverSetupModal = ({ isOpen, onStart, selectedMatch, battingTeam, bowl
 
                     {/* Bowler Selection */}
                     <div className="space-y-6">
-                        <h3 className="text-sm font-black text-muted-foreground capitalize">Select 1 Bowler ({bowlingTeam?.shortName})</h3>
+                        <h3 className="text-sm font-bold text-muted-foreground capitalize">Select 1 Bowler ({bowlingTeam?.shortName})</h3>
                         <div className="grid grid-cols-1 gap-2 max-h-[400px] overflow-y-auto pr-2 custom-scrollbar">
                             {bowlingXI.map(player => {
                                 const isDisabled = prevBowlers.includes(String(player._id));
@@ -97,9 +97,9 @@ const SuperOverSetupModal = ({ isOpen, onStart, selectedMatch, battingTeam, bowl
                                         key={player._id}
                                         disabled={isDisabled}
                                         onClick={() => setSelectedBowler(player._id)}
-                                        className={`flex items-center justify-between p-4 rounded-2xl border-2 transition-all ${
+                                        className={`flex items-center justify-between p-4 rounded-xl border-2 transition-all ${
                                             selectedBowler === player._id
-                                                ? 'bg-link border-link text-link-foreground shadow-lg'
+                                                ? 'bg-link border-link text-link-foreground'
                                                 : isDisabled
                                                 ? 'bg-muted border-transparent text-muted-foreground cursor-not-allowed'
                                                 : 'bg-muted border-transparent text-muted-foreground hover:border-border'
@@ -107,7 +107,7 @@ const SuperOverSetupModal = ({ isOpen, onStart, selectedMatch, battingTeam, bowl
                                     >
                                         <div className="flex flex-col items-start">
                                             <span className="font-bold">{player.name}</span>
-                                            {isDisabled && <span className="text-sm font-black text-destructive mt-0.5">Cannot bowl consecutive SO</span>}
+                                            {isDisabled && <span className="text-sm font-bold text-destructive mt-0.5">Cannot bowl consecutive SO</span>}
                                         </div>
                                         {selectedBowler === player._id && (
                                             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
@@ -124,7 +124,7 @@ const SuperOverSetupModal = ({ isOpen, onStart, selectedMatch, battingTeam, bowl
                 <div className="flex gap-4 mt-12 pt-8 border-t border-border">
                     <button
                         onClick={handleStart}
-                        className="flex-1 bg-link hover:bg-link/90 text-link-foreground p-6 rounded-3xl font-black capitalize transition-all shadow-xl flex items-center justify-center gap-3"
+                        className="flex-1 bg-link hover:bg-link/90 text-link-foreground p-6 rounded-xl font-bold capitalize transition-colors flex items-center justify-center gap-3"
                     >
                         <Icon name="zap" /> Start Super Over
                     </button>

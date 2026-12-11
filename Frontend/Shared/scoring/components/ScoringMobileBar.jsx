@@ -25,15 +25,15 @@ export default React.memo(function ScoringMobileBar({ view = "score", onViewChan
 
   return (
     // Sideways phone: one row (title, theme, views) so the short screen keeps room for the pad.
-    <div className="sticky top-0 z-50 mb-3 border-b border-cric-border bg-cric-card shadow-md phone-landscape:mb-2 phone-landscape:flex phone-landscape:items-center">
+    <div className="sticky top-0 z-50 mb-3 border-b border-border bg-card shadow-md phone-landscape:mb-2 phone-landscape:flex phone-landscape:items-center">
       <div className="flex items-center justify-between gap-2 px-2 pt-2 phone-landscape:shrink-0 phone-landscape:pt-0">
-        <p className="px-1 text-sm font-black capitalize text-cric-muted">
+        <p className="px-1 text-sm font-bold capitalize text-muted-foreground">
           Scoring
         </p>
         <button
           type="button"
           onClick={() => setIsDark(!isDark)}
-          className="score-touch-btn flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-cric-border bg-cric-bg text-cric-muted hover:text-cric-accent"
+          className="score-touch-btn flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-border bg-background text-muted-foreground hover:text-link"
           title={isDark ? "Switch to Light Mode" : "Switch to Dark Mode"}
           aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
         >
@@ -48,17 +48,17 @@ export default React.memo(function ScoringMobileBar({ view = "score", onViewChan
           )}
         </button>
       </div>
-      <div className="grid grid-cols-3 gap-1 border-t border-cric-border p-1.5 phone-landscape:flex-1 phone-landscape:border-t-0">
+      <div className="grid grid-cols-3 gap-1 border-t border-border p-1.5 phone-landscape:flex-1 phone-landscape:border-t-0">
         {VIEWS.map((item) => (
           <button
             key={item.id}
             type="button"
             onClick={() => onViewChange?.(item.id)}
             aria-pressed={view === item.id}
-            className={`score-touch-btn rounded-lg py-2.5 text-sm font-black capitalize transition-all ${
+            className={`score-touch-btn rounded-lg py-2.5 text-sm font-bold capitalize transition-all ${
               view === item.id
-                ? "bg-cric-accent text-cric-on-accent shadow-sm"
-                : "text-cric-muted hover:bg-cric-bg hover:text-cric-text"
+                ? "bg-link text-link-foreground"
+                : "text-muted-foreground hover:bg-background hover:text-foreground"
             }`}
           >
             {item.label}

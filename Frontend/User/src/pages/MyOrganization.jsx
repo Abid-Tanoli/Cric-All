@@ -61,7 +61,7 @@ function InboxRow({ invitation, onDone }) {
   // 03-UI-UX.md §4: this is the first thing a club handed over by invitation
   // sees, on a phone, so it gets readable text and two full-size buttons.
   return (
-    <div className="rounded-2xl border border-warning/40 bg-warning-soft p-4 text-warning">
+    <div className="rounded-xl border border-warning/40 bg-warning-soft p-4 text-warning">
       <p className="text-base">
         <strong>{invitation.inviter?.name || "Somebody"}</strong> invited you to join{" "}
         <strong>{invitation.organization?.name}</strong> as{" "}
@@ -71,7 +71,7 @@ function InboxRow({ invitation, onDone }) {
         {invitation.addressedTo ? `Sent to ${invitation.addressedTo}${invitation.channel === "phone" ? " by SMS" : ""} · ` : ""}
         Expires {formatDate(invitation.expiresAt)}
       </p>
-      {invitation.message ? <p className="mt-2 text-base italic">“{invitation.message}”</p> : null}
+      {invitation.message ? <p className="mt-2 text-base">“{invitation.message}”</p> : null}
       <div className="mt-3 grid grid-cols-2 gap-3">
         <button
           type="button"
@@ -274,16 +274,16 @@ export default function MyOrganization() {
   if (isFeatureEnabled("simpleUi")) {
     const badge = active ? verificationBadge(active.verificationStatus) : null;
     return (
-      <div className="min-h-screen bg-cric-bg px-4 py-6 text-cric-text">
+      <div className="min-h-screen bg-background px-4 py-6 text-foreground">
         <div className="mx-auto max-w-3xl space-y-4 lg:max-w-5xl">
           {inboxRows}
           {err ? <Banner kind="error">{err}</Banner> : null}
           {loading ? (
-            <p className="text-base text-cric-muted">Loading your club…</p>
+            <p className="text-base text-muted-foreground">Loading your club…</p>
           ) : orgs.length === 0 ? (
-            <div className="space-y-3 rounded-2xl border border-cric-border bg-cric-card p-6 text-center">
+            <div className="space-y-3 rounded-xl border border-border bg-card p-6 text-center">
               <h1 className="text-2xl font-bold">My club</h1>
-              <p className="text-base text-cric-muted">
+              <p className="text-base text-muted-foreground">
                 You are not in a club yet. Create your club, or open the invitation a club sent you.
               </p>
               <Link to="/organization/new" className="ui-button ui-button--primary ui-button--block">
@@ -292,16 +292,16 @@ export default function MyOrganization() {
             </div>
           ) : (
             <>
-              <div className="rounded-2xl border border-cric-border bg-cric-card p-4">
+              <div className="rounded-xl border border-border bg-card p-4">
                 {orgs.length > 1 ? (
                   <>
                     <h1 className="sr-only">My club</h1>
                     <label className="block">
-                      <span className="block text-sm font-semibold text-cric-muted">Club</span>
+                      <span className="block text-sm font-semibold text-muted-foreground">Club</span>
                       <select
                         value={active?._id || ""}
                         onChange={(event) => setActiveId(event.target.value)}
-                        className="mt-1 h-14 w-full rounded-xl border border-cric-border bg-cric-bg px-3 text-lg font-bold text-cric-text"
+                        className="mt-1 h-14 w-full rounded-xl border border-border bg-background px-3 text-lg font-bold text-foreground"
                       >
                         {orgs.map((org) => (
                           <option key={org._id} value={org._id}>
@@ -315,7 +315,7 @@ export default function MyOrganization() {
                   <h1 className="text-2xl font-bold">{active?.name}</h1>
                 )}
                 {active ? (
-                  <p className="mt-2 text-base text-cric-muted">
+                  <p className="mt-2 text-base text-muted-foreground">
                     {orgTypeLabel(active)}
                     {badge?.label ? ` · ${badge.label}` : ""}
                     {active.isPublic === false ? " · Private club page" : " · Public club page"}
@@ -326,7 +326,7 @@ export default function MyOrganization() {
                 // Wait for this club's permissions: rendering with none first and
                 // then swapping in the real sections made buttons jump under a tap.
                 accessLoading || !access ? (
-                  err ? null : <p className="text-base text-cric-muted">Loading…</p>
+                  err ? null : <p className="text-base text-muted-foreground">Loading…</p>
                 ) : (
                   <SimpleOrgDashboard
                     org={active}
@@ -353,13 +353,13 @@ export default function MyOrganization() {
   }
 
   return (
-    <div className="min-h-screen bg-cric-bg px-4 py-8 text-cric-text">
+    <div className="min-h-screen bg-background px-4 py-8 text-foreground">
       <div className="mx-auto max-w-5xl space-y-4">
         <div className={card}>
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="min-w-0">
               <p className={eyebrow}>Organization dashboard</p>
-              <h1 className="mt-1 text-2xl font-black tracking-tight">My organizations</h1>
+              <h1 className="mt-1 text-2xl font-bold">My organizations</h1>
             </div>
             <Link to="/organization/new" className={primaryButton}>
               + New organization
@@ -370,7 +370,7 @@ export default function MyOrganization() {
               </Link>
             ) : null}
             {active ? (
-              <span className="self-center rounded-full border border-cric-border bg-cric-bg px-3 py-1 text-sm font-black capitalize text-cric-muted">
+              <span className="self-center rounded-full border border-border bg-background px-3 py-1 text-sm font-bold capitalize text-muted-foreground">
                 {active.isPublic === false ? "Club page: private" : "Club page: public"}
               </span>
             ) : null}
@@ -399,12 +399,12 @@ export default function MyOrganization() {
 
         {loading ? (
           <div className={card}>
-            <p className="text-sm font-semibold text-cric-muted">Loading your organizations…</p>
+            <p className="text-sm font-semibold text-muted-foreground">Loading your organizations…</p>
           </div>
         ) : orgs.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-cric-border bg-cric-card p-10 text-center shadow-sm">
-            <p className="text-sm font-black text-cric-text">You do not belong to any organization yet</p>
-            <p className="mt-2 text-sm font-semibold text-cric-muted">
+          <div className="rounded-xl border border-dashed border-border bg-card p-10 text-center">
+            <p className="text-sm font-bold text-foreground">You do not belong to any organization yet</p>
+            <p className="mt-2 text-sm font-semibold text-muted-foreground">
               Create one and become its owner instantly, or wait for an invitation from somebody who
               already runs one.
             </p>
@@ -428,10 +428,10 @@ export default function MyOrganization() {
                     key={org._id}
                     type="button"
                     onClick={() => setActiveId(org._id)}
-                    className={`rounded-lg border px-4 py-2 text-sm font-black capitalize transition-all ${
+                    className={`rounded-lg border px-4 py-2 text-sm font-bold capitalize transition-all ${
                       active?._id === org._id
-                        ? "border-cric-accent bg-cric-accent text-cric-on-accent"
-                        : "border-cric-border bg-cric-bg text-cric-muted hover:text-cric-text"
+                        ? "border-link bg-link text-link-foreground"
+                        : "border-border bg-background text-muted-foreground hover:text-foreground"
                     }`}
                   >
                     {org.name}
@@ -443,16 +443,16 @@ export default function MyOrganization() {
 
             {active && (
               <>
-                <div className="flex flex-wrap gap-2 border-b border-cric-border pb-2">
+                <div className="flex flex-wrap gap-2 border-b border-border pb-2">
                   {visibleTabs.map((entry) => (
                     <button
                       key={entry.id}
                       type="button"
                       onClick={() => selectTab(entry.id)}
-                      className={`rounded-lg px-4 py-2 text-sm font-black capitalize transition-all ${
+                      className={`rounded-lg px-4 py-2 text-sm font-bold capitalize transition-all ${
                         activeTab === entry.id
-                          ? "bg-cric-accent text-cric-on-accent"
-                          : "border border-cric-border bg-cric-bg text-cric-muted hover:text-cric-text"
+                          ? "bg-link text-link-foreground"
+                          : "border border-border bg-background text-muted-foreground hover:text-foreground"
                       }`}
                     >
                       {entry.label}
@@ -462,7 +462,7 @@ export default function MyOrganization() {
 
                 {accessLoading && !access ? (
                   <div className={card}>
-                    <p className="text-sm font-semibold text-cric-muted">Loading…</p>
+                    <p className="text-sm font-semibold text-muted-foreground">Loading…</p>
                   </div>
                 ) : (
                   <>

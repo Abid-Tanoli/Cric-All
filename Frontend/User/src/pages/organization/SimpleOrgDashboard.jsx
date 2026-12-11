@@ -48,7 +48,7 @@ function SubTabs({ label, items, value, onChange }) {
             className={`min-h-[48px] shrink-0 rounded-xl border px-4 text-base font-semibold ${
               active
                 ? "border-transparent bg-[var(--ui-primary)] text-[var(--ui-on-primary)]"
-                : "border-cric-border bg-cric-card text-cric-text"
+                : "border-border bg-card text-foreground"
             }`}
           >
             {item.label}
@@ -100,7 +100,7 @@ export default function SimpleOrgDashboard({
 
   return (
     <div className="space-y-4">
-      <nav aria-label="Club sections" className="grid gap-1 rounded-2xl border border-cric-border bg-cric-card p-1" style={{ gridTemplateColumns: `repeat(${sections.length}, minmax(0, 1fr))` }}>
+      <nav aria-label="Club sections" className="grid gap-1 rounded-xl border border-border bg-card p-1" style={{ gridTemplateColumns: `repeat(${sections.length}, minmax(0, 1fr))` }}>
         {sections.map((entry) => {
           const active = entry.id === section;
           return (
@@ -110,7 +110,7 @@ export default function SimpleOrgDashboard({
               aria-current={active ? "page" : undefined}
               onClick={() => go(entry.id)}
               className={`min-h-[48px] rounded-xl px-2 text-base font-semibold ${
-                active ? "bg-[var(--ui-primary)] text-[var(--ui-on-primary)]" : "text-cric-text"
+                active ? "bg-[var(--ui-primary)] text-[var(--ui-on-primary)]" : "text-foreground"
               }`}
             >
               {entry.label}
@@ -146,7 +146,7 @@ export default function SimpleOrgDashboard({
 
       {section === "more" && !moreItem && (
         <div className="space-y-3">
-          <ul className="divide-y divide-cric-border overflow-hidden rounded-2xl border border-cric-border bg-cric-card">
+          <ul className="divide-y divide-border overflow-hidden rounded-xl border border-border bg-card">
             {moreItems.map((entry) => (
               <li key={entry.id}>
                 <button
@@ -155,10 +155,10 @@ export default function SimpleOrgDashboard({
                   className="flex min-h-[64px] w-full items-center justify-between gap-3 px-4 py-3 text-left"
                 >
                   <span>
-                    <span className="block text-base font-bold text-cric-text">{entry.label}</span>
-                    <span className="block text-sm text-cric-muted">{entry.hint}</span>
+                    <span className="block text-base font-bold text-foreground">{entry.label}</span>
+                    <span className="block text-sm text-muted-foreground">{entry.hint}</span>
                   </span>
-                  <span aria-hidden="true" className="text-xl text-cric-muted">›</span>
+                  <span aria-hidden="true" className="text-xl text-muted-foreground">›</span>
                 </button>
               </li>
             ))}

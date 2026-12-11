@@ -179,7 +179,7 @@ export default React.memo(function PitchMap({
     return (
         <div className="flex w-full min-w-0 flex-col items-center gap-1.5">
             <div className="flex items-baseline gap-2 px-0.5">
-                <h4 className="text-sm font-black text-link m-0">Pitch Map</h4>
+                <h4 className="text-sm font-bold text-link m-0">Pitch Map</h4>
                 <span className="truncate text-sm font-bold capitalize text-muted-foreground">{bowlerName && batsmanName ? `${bowlerName} to ${batsmanName}` : "Bowling Length Map"}</span>
             </div>
 
@@ -300,7 +300,7 @@ export default React.memo(function PitchMap({
             </div>
 
             {hoverPos && (
-                <div className="text-center text-sm font-black capitalize text-link px-3 py-1 bg-black/30 rounded-full self-center border border-link/20">
+                <div className="text-center text-sm font-bold capitalize text-link px-3 py-1 bg-black/30 rounded-full self-center border border-link/20">
                     {hoverLengthLabel} | {hoverLineLabel}
                 </div>
             )}
@@ -315,17 +315,17 @@ export default React.memo(function PitchMap({
                 ].map(item => (
                     <div key={item.label} className="flex items-center gap-1">
                         <span className="w-4 h-4 rounded-full border-[1.5px] shrink-0" style={{ background: item.color, borderColor: item.border }} />
-                        <span className="text-sm font-black capitalize text-muted-foreground">{item.label}</span>
+                        <span className="text-sm font-bold capitalize text-muted-foreground">{item.label}</span>
                     </div>
                 ))}
             </div>
 
             {(selectedLine || selectedLength || selectedShot) && (
-                <div className="bg-black/15 border border-white/5 rounded-2xl px-3 py-2">
+                <div className="bg-black/15 border border-white/5 rounded-xl px-3 py-2">
                     <div className="flex flex-wrap gap-1.5 items-center">
-                        {selectedLine && <span className="text-sm font-black capitalize px-2.5 py-[3px] rounded-full bg-link/10 text-link border border-link/30">{LINE_ZONES.find(z => z.id === selectedLine)?.label}</span>}
-                        {selectedLength && <span className="text-sm font-black capitalize px-2.5 py-[3px] rounded-full bg-success/5 text-success border border-success/30">{LENGTH_ZONES.find(z => z.id === selectedLength)?.label}</span>}
-                        {selectedShot && <span className="text-sm font-black capitalize px-2.5 py-[3px] rounded-full bg-primary/15 text-link border border-link/20">{shotLabel(selectedShot)}</span>}
+                        {selectedLine && <span className="text-sm font-bold capitalize px-2.5 py-[3px] rounded-full bg-link/10 text-link border border-link/30">{LINE_ZONES.find(z => z.id === selectedLine)?.label}</span>}
+                        {selectedLength && <span className="text-sm font-bold capitalize px-2.5 py-[3px] rounded-full bg-success/5 text-success border border-success/30">{LENGTH_ZONES.find(z => z.id === selectedLength)?.label}</span>}
+                        {selectedShot && <span className="text-sm font-bold capitalize px-2.5 py-[3px] rounded-full bg-primary/15 text-link border border-link/20">{shotLabel(selectedShot)}</span>}
                     </div>
                 </div>
             )}

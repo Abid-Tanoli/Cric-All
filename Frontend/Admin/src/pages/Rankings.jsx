@@ -44,15 +44,15 @@ export default function Rankings() {
   };
 
   return (
-    <div className="min-h-screen bg-muted p-6 lg:p-10">
+    <div className="min-w-0">
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-8">
         <div>
-          <h1 className="text-4xl lg:text-5xl font-black text-foreground">Rankings</h1>
+          <h1 className="text-4xl lg:text-5xl font-bold text-foreground">Rankings</h1>
           <p className="text-muted-foreground font-bold text-sm mt-1">Team & Player Leaderboards</p>
         </div>
         <button
           onClick={fetchRankings}
-          className="bg-night hover:bg-night/90 text-night-foreground font-black text-sm capitalize rounded-xl px-6 py-3"
+          className="font-semibold text-sm rounded-lg px-6 py-3 inline-flex items-center justify-center gap-2 min-h-12 bg-primary text-primary-foreground hover:bg-primary/90"
         >
           ↻ Refresh
         </button>
@@ -64,10 +64,10 @@ export default function Rankings() {
           <button
             key={tab.key}
             onClick={() => setActiveTab(tab.key)}
-            className={`px-6 py-3 rounded-xl font-black text-sm capitalize transition-all ${
+            className={`px-6 py-3 rounded-xl font-bold text-sm capitalize transition-all ${
               activeTab === tab.key
-                ? 'bg-night text-night-foreground shadow-lg'
-                : 'bg-white text-muted-foreground hover:bg-accent border border-border'
+                ? 'bg-link text-link-foreground'
+                : 'bg-card text-muted-foreground hover:bg-accent border border-border'
             }`}
           >
             {tab.label}
@@ -90,10 +90,10 @@ export default function Rankings() {
           <p className="text-muted-foreground text-sm mt-2">Complete matches to generate rankings.</p>
         </div>
       ) : (
-            <div className="bg-white rounded-2xl shadow-xl border border-border overflow-hidden overflow-x-auto no-scrollbar">
+            <div className="bg-card rounded-xl border border-border overflow-hidden overflow-x-auto no-scrollbar">
                   {/* Header Row */}
-                  <div className="bg-night px-3 sm:px-6 py-3 sm:py-4 min-w-[500px] sm:min-w-0">
-                    <div className="grid grid-cols-12 gap-1 sm:gap-4 text-night-foreground text-sm sm:text-sm font-black capitalize">
+                  <div className="px-3 sm:px-6 py-3 sm:py-4 min-w-[500px] sm:min-w-0 bg-card text-card-foreground border-b border-border">
+                    <div className="grid grid-cols-12 gap-1 sm:gap-4 text-foreground text-sm sm:text-sm font-bold capitalize">
                       <span className="col-span-2 sm:col-span-1">Rank</span>
                       <span className="col-span-5 sm:col-span-4">Name</span>
                       {activeTab === 'overall' && (
@@ -125,10 +125,10 @@ export default function Rankings() {
                       return (
                         <div
                           key={item._id || idx}
-                          className="grid grid-cols-12 gap-1 sm:gap-4 px-3 sm:px-6 py-3 sm:py-4 hover:bg-accent transition-all items-center"
+                          className="grid grid-cols-12 gap-1 sm:gap-4 px-3 sm:px-6 py-3 sm:py-4 hover:bg-accent transition-colors items-center"
                         >
                         <div className="col-span-2 sm:col-span-1">
-                          <span className="text-base sm:text-xl font-black text-muted-foreground">{getRankBadge(rank)}</span>
+                          <span className="text-base sm:text-xl font-bold text-muted-foreground">{getRankBadge(rank)}</span>
                         </div>
                         <div className="col-span-5 sm:col-span-4 flex items-center gap-2 sm:gap-3 min-w-0">
                           {isTeam && item.team?.logo && (
