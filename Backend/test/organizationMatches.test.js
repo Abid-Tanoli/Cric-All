@@ -132,20 +132,40 @@ test("a fixture cannot be smuggled into another organization", async () => {
   );
 });
 
-test("a team from another organization is rejected", async () => {
+test("another organization's private team is refused", async () => {
   const owner = await makeUser();
   const org = await makeOrg(owner, "Org One");
   const mine = await makeOrgTeam(org, "Mine");
 
   const otherOwner = await makeUser();
   const otherOrg = await makeOrg(otherOwner, "Org Two");
-  const theirs = await makeOrgTeam(otherOrg, "Theirs");
+  const theirs = await makeOrgTeam(otherOrg, "Theirs"); // isPublic: false
 
   const res = mockRes();
   await createOrgMatch(reqFor(owner, org, parsed(createOrgMatchSchema, { teams: [id(mine), id(theirs)] })), res);
   assert.strictEqual(res.statusCode, 422, JSON.stringify(res.body));
-  assert.strictEqual(res.body.code, "MATCH_TEAM_NOT_IN_ORG");
+  assert.strictEqual(res.body.code, "MATCH_OPPONENT_NOT_AVAILABLE");
   assert.strictEqual(await Match.countDocuments({}), 0, "nothing was written");
+});
+
+test("another organization's public team makes the fixture a request to that club (QA gap 2)", async () => {
+  const owner = await makeUser();
+  const org = await makeOrg(owner, "Org One");
+  const mine = await makeOrgTeam(org, "Mine");
+
+  const otherOwner = await makeUser();
+  const otherOrg = await makeOrg(otherOwner, "Org Two");
+  const theirs = await Team.create({ name: "Theirs Public", organizationRef: otherOrg._id, organization: otherOrg.name });
+
+  const res = mockRes();
+  await createOrgMatch(reqFor(owner, org, parsed(createOrgMatchSchema, { teams: [id(mine), id(theirs)] })), res);
+  assert.strictEqual(res.statusCode, 201, JSON.stringify(res.body));
+  assert.strictEqual(res.body.match.request.status, "pending");
+  assert.strictEqual(String(res.body.match.request.club._id), String(otherOrg._id));
+  const stored = await Match.findById(res.body.match._id).lean();
+  assert.strictEqual(String(stored.organizationRef), String(org._id), "the asking club hosts it");
+  assert.strictEqual(String(stored.opponentRequest.team), id(theirs));
+  assert.strictEqual(stored.opponentRequest.status, "pending");
 });
 
 test("a fixture that is not this organization's is a 404, and cannot be edited or deleted", async () => {

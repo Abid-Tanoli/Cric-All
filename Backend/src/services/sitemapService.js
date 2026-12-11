@@ -5,6 +5,7 @@ import Tournament from "../models/Tournament.js";
 import {
   hiddenTeamIds,
   matchHiddenTeamIds,
+  PUBLIC_MATCH_FILTER,
   publicTeamClause,
   reservedNamesMongoClause,
 } from "../utils/publicProjection.js";
@@ -70,7 +71,7 @@ async function loadEntries() {
       .limit(LIMIT_PER_KIND)
       .lean(),
     Match.find({
-      manualDraft: { $ne: true },
+      ...PUBLIC_MATCH_FILTER,
       status: { $in: SCORED_MATCH_STATUSES },
       $and: [reservedNamesMongoClause("title"), ...(matchHidden.length ? [{ teams: { $nin: matchHidden } }] : [])],
     })

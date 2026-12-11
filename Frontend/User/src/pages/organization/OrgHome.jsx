@@ -21,6 +21,10 @@ export function matchesToShow(items = []) {
   return [...live, ...upcoming].slice(0, SHOWN);
 }
 
+// A match request another club has not accepted cannot be scored (QA gap 2).
+const UNCONFIRMED = new Set(["pending", "declined"]);
+const requestOf = (match) => match?.request?.status || "";
+
 export default function OrgHome({ org, access, onStartMatch, onOpen }) {
   const permissions = access?.permissions || [];
   const canCreate = can(permissions, PERMISSIONS.CREATE_MATCH);
@@ -99,12 +103,22 @@ export default function OrgHome({ org, access, onStartMatch, onOpen }) {
                       {live ? "Live" : match.startAt ? formatDate(match.startAt) : "Date not set"}
                     </span>
                   </div>
-                  {match.isAway ? (
+                  {match.isAway && requestOf(match) !== "pending" ? (
                     <p className="text-sm font-semibold text-muted-foreground">
                       Away{match.host?.name ? ` · hosted by ${match.host.name}` : ""}
                     </p>
                   ) : null}
-                  {canScore && (!match.isAway || match.assignedToMe) ? (
+                  {match.isAway && requestOf(match) === "pending" ? (
+                    <p className="text-sm font-semibold text-foreground">
+                      Match request from {match.host?.name || "another club"}. Answer it under Matches.
+                    </p>
+                  ) : null}
+                  {!match.isAway && requestOf(match) === "pending" ? (
+                    <p className="text-sm font-semibold text-muted-foreground">
+                      Waiting for {match.request?.club?.name || "the other club"} to accept
+                    </p>
+                  ) : null}
+                  {canScore && !UNCONFIRMED.has(requestOf(match)) && (!match.isAway || match.assignedToMe) ? (
                     <Link
                       to={`/organization/${org._id}/matches/${match._id}/score/live`}
                       className={`ui-button ui-button--block ${live ? "ui-button--primary" : "ui-button--secondary"}`}

@@ -31,6 +31,7 @@ import {
 import {
   createOrgMatchSchema,
   createOrgEventSchema,
+  respondMatchRequestSchema,
   setOrgMatchSquadsSchema,
   updateOrgEventSchema,
   updateOrgMatchSchema,
@@ -69,6 +70,8 @@ import {
   deleteOrgMatch,
   listOrgEvents,
   listOrgMatches,
+  respondToMatchRequest,
+  searchOpponentTeams,
   setOrgMatchSquads,
   setOrgMatchTwelfthMan,
   updateOrgEvent,
@@ -362,6 +365,9 @@ router.get('/:id/issues/:issueId', ...manage, validateObjectId('id'), validateOb
 
 router.get('/:id/matches', ...matchRead, listOrgMatches);
 router.post('/:id/matches', ...orgScoped, requireOrgPermission(PERMISSIONS.CREATE_MATCH), validate(createOrgMatchSchema), createOrgMatch);
+// QA gap 2: a club asks another club's team for a match; that club answers.
+router.get('/:id/opponent-teams', ...orgScoped, requireOrgPermission(PERMISSIONS.CREATE_MATCH), searchOpponentTeams);
+router.post('/:id/matches/:matchId/respond', ...matchWrite, validate(respondMatchRequestSchema), respondToMatchRequest);
 router.patch('/:id/matches/:matchId', ...matchWrite, validate(updateOrgMatchSchema), updateOrgMatch);
 router.delete('/:id/matches/:matchId', ...matchDelete, deleteOrgMatch);
 router.put('/:id/matches/:matchId/squads', ...matchWrite, validate(setOrgMatchSquadsSchema), setOrgMatchSquads);

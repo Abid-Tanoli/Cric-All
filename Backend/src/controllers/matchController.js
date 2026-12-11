@@ -14,6 +14,7 @@ import {
   matchHiddenTeamIds,
   reservedNamesMongoClause,
   isDraftMatchDoc,
+  isUnconfirmedRequest,
   PUBLIC_MATCH_FILTER,
 } from "../utils/publicProjection.js";
 import { PERMISSIONS, roleHasPermission } from "../permissions/orgPermissions.js";
@@ -31,9 +32,11 @@ import { matchAgeGroupClause, parseAgeGroupFilter } from "../services/ageGroupFi
 const normalStatus = (status = "upcoming") => (status === "innings-break" ? "innings_break" : status);
 
 // The public match routes are token-optional; only a platform admin may read a
-// manual draft before it is published.
+// manual draft before it is published, or a match request another club has
+// not accepted (the two clubs see it through their own fixture lists).
 const canSeeDrafts = (req) => req?.principalType === "admin";
-const isPrivateDraft = (req, match) => isDraftMatchDoc(match) && !canSeeDrafts(req);
+const isPrivateDraft = (req, match) =>
+  (isDraftMatchDoc(match) || isUnconfirmedRequest(match)) && !canSeeDrafts(req);
 const legalMatchStatuses = [
   "upcoming",
   "toss_done",
@@ -319,7 +322,7 @@ export const getMatches = async (req, res) => {
     const seriesFilter = req.query.series || req.query.seriesId;
     if (seriesFilter) query.series = seriesFilter;
     if (req.query.tournament) query.tournament = req.query.tournament;
-    if (!canSeeDrafts(req)) query.manualDraft = { $ne: true };
+    if (!canSeeDrafts(req)) Object.assign(query, PUBLIC_MATCH_FILTER);
 
     // Fix B: the public match feed omits matches that involve a hidden team or
     // a fixture. Org-scoped reads (`GET /organizations/:id/matches`) live in
