@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { useParams, Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
+import { useParams, Link, useSearchParams } from 'react-router-dom';
 import { api } from '../services/api';
 import SafeImage from '../../../Shared/components/SafeImage.jsx';
 import ShareMenu from '../community/ShareMenu';
@@ -35,11 +35,6 @@ export default function TeamProfile() {
     const requested = searchParams.get('tab');
     return TAB_KEYS.includes(requested) ? requested : 'about';
   });
-  const navigate = useNavigate();
-  const location = useLocation();
-  // Back steps through the app's history (the club page, a match...); a page
-  // opened fresh from a shared link goes to the team list instead.
-  const hasHistory = Boolean(location.key) && location.key !== 'default';
   // The squad actions are shown only when the organization's own access
   // endpoint says this account may manage players. The server re-checks every
   // write, so this is a display decision, not the authorization.
@@ -201,20 +196,8 @@ export default function TeamProfile() {
       <div className="bg-cric-accent text-white py-12 relative overflow-hidden" style={{backgroundColor: primaryColor}}>
         <div className="absolute top-0 right-0 w-96 h-96 bg-white/5 rounded-full -mr-48 -mt-48 blur-3xl" />
         <div className="max-w-7xl mx-auto px-4 relative">
-          <div className="flex items-center justify-between mb-4">
-            {hasHistory ? (
-              <button
-                type="button"
-                onClick={() => navigate(-1)}
-                className="inline-flex min-h-11 items-center text-blue-300 hover:text-white text-base font-bold"
-              >
-                ← Back
-              </button>
-            ) : (
-              <Link to="/teams" className="inline-flex min-h-11 items-center text-blue-300 hover:text-white text-base font-bold">
-                ← Back to Teams
-              </Link>
-            )}
+          {/* Back is the shared arrow under the header (PageBackBar). */}
+          <div className="flex items-center justify-end mb-4">
             <ShareMenu kind="team" id={id} title={`${team.name} on CricAll`} />
           </div>
 

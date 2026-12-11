@@ -4,7 +4,6 @@ import { api } from "../services/api";
 import { setMetaAttribute } from "../hooks/usePageMeta";
 import SafeImage from "../../../Shared/components/SafeImage.jsx";
 import NotFound from "./NotFound";
-import BackBar from "../components/BackBar";
 import { locationLine } from "../../../Shared/utils/locationDisplay.js";
 import { orgTypeIcon, orgTypeLabel, verificationBadge } from "../../../Shared/orgTypes.js";
 import {
@@ -115,7 +114,6 @@ export default function ClubProfile() {
   if (!club?.organization) {
     return (
       <div className="min-h-screen bg-cric-bg">
-        <BackBar />
         <div className="flex items-center justify-center px-4 py-24">
           <div role="alert" className="text-center">
             <p className="text-sm font-semibold text-cric-text">Could not load this club.</p>
@@ -165,8 +163,6 @@ export default function ClubProfile() {
 
   return (
     <div className="min-h-screen bg-cric-bg font-sans text-cric-text">
-      <BackBar />
-
       {/* Cover + identity. Mobile first: a shorter cover and a stacked header. */}
       <header className="relative">
         <div className="h-32 w-full overflow-hidden bg-gradient-to-br from-[#031d44] to-[#003087] sm:h-48 md:h-60">

@@ -11,6 +11,7 @@ import PostCard from "../../community/PostCard";
 import { useCommunityConfig } from "../../community/CommunityConfigContext";
 import { isReservedName } from "../../community/communityConfig";
 import { getTeamPosts } from "../../services/communityApi";
+import { useCloseOnBack } from "@shared/navigation/backNavigation";
 
 export function Section({ id, title, action, children }) {
   return (
@@ -175,6 +176,8 @@ const PHOTO_PREVIEW = 9;
 
 function PhotoViewer({ photos, index, onClose, onMove }) {
   const photo = photos[index];
+  // The phone's Back button closes the photo instead of leaving the club page.
+  useCloseOnBack(true, onClose);
   useEffect(() => {
     const onKey = (event) => {
       if (event.key === "Escape") onClose();

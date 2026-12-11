@@ -308,15 +308,10 @@ describe("Team page links from the club page", () => {
     expect(await screen.findByText("#27")).toBeInTheDocument();
   });
 
-  it("Back returns to the club page; opened directly it goes to the team list", async () => {
-    const { unmount } = renderTeam(team([squadPlayer]), ["/club/crescent", "/teams/team-1"]);
-    await screen.findByText("Crescent XI");
-    fireEvent.click(screen.getByRole("button", { name: "← Back" }));
-    expect(await screen.findByText("Club page")).toBeInTheDocument();
-    unmount();
-
+  it("has no back link of its own: the shared Back arrow under the header is used", async () => {
     renderTeam(team([squadPlayer]));
     await screen.findByText("Crescent XI");
-    expect(screen.getByRole("link", { name: "← Back to Teams" })).toHaveAttribute("href", "/teams");
+    expect(screen.queryByRole("link", { name: /Back to Teams/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Back/ })).not.toBeInTheDocument();
   });
 });

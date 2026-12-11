@@ -2,7 +2,7 @@
 // and has its own Back button (the installed app has no browser back button).
 import React from "react";
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { MemoryRouter, Routes, Route } from "react-router-dom";
 import ClubProfile from "../pages/ClubProfile";
 import { api } from "../services/api";
@@ -201,22 +201,22 @@ describe("public club page sections", () => {
   });
 });
 
-describe("Back button", () => {
-  it("returns to the page the visitor came from", async () => {
-    mockApi();
-    renderClub({ entries: ["/organization", "/club/baldia-club"] });
-
-    await screen.findByRole("region", { name: "Squad" });
-    fireEvent.click(screen.getByRole("button", { name: "Back" }));
-    await waitFor(() => expect(screen.getByText("My club page")).toBeInTheDocument());
-  });
-
-  it("goes home when the club page was opened directly", async () => {
+describe("photo viewer and the phone's Back button", () => {
+  it("Back closes the open photo instead of leaving the club page", async () => {
     mockApi();
     renderClub();
+    const photos = await screen.findByRole("region", { name: "Photos (2)" });
 
-    await screen.findByRole("region", { name: "Squad" });
-    fireEvent.click(screen.getByRole("button", { name: "Back" }));
-    await waitFor(() => expect(screen.getByText("Home page")).toBeInTheDocument());
+    vi.useFakeTimers();
+    try {
+      fireEvent.click(within(photos).getByRole("button", { name: "Open photo: Net practice" }));
+      expect(screen.getByRole("dialog", { name: "Photo" })).toBeInTheDocument();
+      act(() => vi.runAllTimers());
+      act(() => window.dispatchEvent(new PopStateEvent("popstate")));
+      expect(screen.queryByRole("dialog", { name: "Photo" })).not.toBeInTheDocument();
+      expect(screen.getByRole("region", { name: "Squad" })).toBeInTheDocument();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });
