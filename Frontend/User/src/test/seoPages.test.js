@@ -263,24 +263,31 @@ describe("index.html head", () => {
   it("has the Organization and WebSite JSON-LD blocks with public facts only", () => {
     const blocks = [...indexHtml.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
     expect(blocks).toHaveLength(2);
+    // Ahrefs flagged the old block (name, url and logo only) as incomplete.
     expect(JSON.parse(blocks[0][1])).toEqual({
       "@context": "https://schema.org",
       "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
       name: "CricAll",
       url: SITE_URL,
-      logo: `${SITE_URL}/icons/icon-512.png`,
+      logo: { "@type": "ImageObject", url: `${SITE_URL}/icons/icon-512.png`, width: 512, height: 512 },
+      description:
+        "CricAll is a cricket website for live scores, scorecards and local club tournaments across Pakistan, where clubs and organizers record their own matches.",
+      areaServed: { "@type": "Country", name: "Pakistan" },
     });
     // No SearchAction: the site has no search page for it to point at.
     expect(JSON.parse(blocks[1][1])).toEqual({
       "@context": "https://schema.org",
       "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
       name: "CricAll",
       url: `${SITE_URL}/`,
       inLanguage: "en",
-      publisher: { "@type": "Organization", name: "CricAll", url: SITE_URL },
+      // The full Organization above, not a second, partial one.
+      publisher: { "@id": `${SITE_URL}/#organization` },
     });
     // The logo is the 512px app icon that `npm run brand` writes to public/icons/.
-    expect(read("../Shared/branding/build-brand.mjs")).toContain("file: 'icon-512.png'");
+    expect(read("../Shared/branding/build-brand.mjs")).toContain("{ file: 'icon-512.png', size: 512,");
   });
 
   it("links every sitemap page from the static crawler fallback and the noscript block", () => {
