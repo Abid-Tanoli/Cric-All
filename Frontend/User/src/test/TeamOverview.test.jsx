@@ -239,13 +239,6 @@ describe("Team page overview — live, upcoming, recent, performers", () => {
     ).toBe(true);
   });
 
-  it("uses the team name in the page title once it has loaded", async () => {
-    renderTeam(fullProfile);
-
-    await screen.findByText("Top performers");
-    await waitFor(() => expect(document.title).toBe("Crescent XI | CricAll"));
-  });
-
   it("shows empty states instead of blank gaps, and hides Live now when nothing is live", async () => {
     renderTeam(emptyProfile);
 

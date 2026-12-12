@@ -22,6 +22,7 @@ import { listMyOrganizations } from "./services/organizationApi";
 import { getStoredUser, logout as clearStoredUser } from "./pages/auth/auth";
 import { isFeatureEnabled } from "./config/features";
 import usePageMeta, { metaKeyForPath } from "./hooks/usePageMeta";
+import useEntityMeta from "./hooks/useEntityMeta";
 
 const Home = lazy(() => import("./pages/Home").then(m => ({ default: m.Home })));
 const Match = lazy(() => import("./pages/Match"));
@@ -175,7 +176,8 @@ function RouteAds() {
 
 function RouteMeta() {
   const { pathname } = useLocation();
-  usePageMeta(metaKeyForPath(pathname));
+  usePageMeta(metaKeyForPath(pathname), pathname);
+  useEntityMeta(pathname);
   return null;
 }
 

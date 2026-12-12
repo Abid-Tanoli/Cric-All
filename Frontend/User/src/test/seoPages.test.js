@@ -16,6 +16,8 @@ import {
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
 const indexHtml = read("index.html");
+// From Ahrefs: project Cricall > Settings > Ownership verification > HTML tag.
+const AHREFS_TOKEN = "7e9025c56c1c67a9e2f8a02a8b367a82095bc34488eac8947803ae83b50ad0ef";
 const routes = sitemapRoutes(read("public/sitemap.xml"));
 
 const metaContent = (html, attr, name) =>
@@ -239,18 +241,59 @@ describe("index.html head", () => {
     expect(metaContent(indexHtml, "property", "og:image")).toBe(`${SITE_URL}/social-share.png`);
   });
 
-  it("has one Organization JSON-LD block with public facts only", () => {
+  // The backend swaps these exact tags for a detail page's own (design D5,
+  // Backend/src/services/seoPageService.js renderShell). A tag written another
+  // way would silently keep the home text in WhatsApp and Facebook previews.
+  it("keeps the tag shapes the server rewrites for match, team, club, tournament and player pages", () => {
+    expect(indexHtml).toMatch(/<title>[^<]*<\/title>/);
+    for (const [attr, name] of [
+      ["name", "description"],
+      ["property", "og:type"],
+      ["property", "og:title"],
+      ["property", "og:description"],
+      ["property", "og:image"],
+      ["name", "twitter:title"],
+      ["name", "twitter:description"],
+      ["name", "twitter:image"],
+    ]) {
+      expect(indexHtml, name).toMatch(new RegExp(`<meta ${attr}="${name}" content="[^"]*"\\s*/?>`));
+    }
+    expect(indexHtml).toMatch(/<div id="seo-fallback"[^>]*>\s*<h2>[^<]*<\/h2>\s*<p>[^<]*<\/p>/);
+    expect(indexHtml).toContain('id="root"');
+  });
+
+  it("has the Organization and WebSite JSON-LD blocks with public facts only", () => {
     const blocks = [...indexHtml.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
-    expect(blocks).toHaveLength(1);
+    expect(blocks).toHaveLength(2);
+    // Ahrefs flagged the old block (name, url and logo only) as incomplete.
     expect(JSON.parse(blocks[0][1])).toEqual({
       "@context": "https://schema.org",
       "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
       name: "CricAll",
       url: SITE_URL,
-      logo: `${SITE_URL}/icons/icon-512.png`,
+      logo: { "@type": "ImageObject", url: `${SITE_URL}/icons/icon-512.png`, width: 512, height: 512 },
+      description:
+        "CricAll is a cricket website for live scores, scorecards and local club tournaments across Pakistan, where clubs and organizers record their own matches.",
+      areaServed: { "@type": "Country", name: "Pakistan" },
+    });
+    // No SearchAction: the site has no search page for it to point at.
+    expect(JSON.parse(blocks[1][1])).toEqual({
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      name: "CricAll",
+      url: `${SITE_URL}/`,
+      inLanguage: "en",
+      // The full Organization above, not a second, partial one.
+      publisher: { "@id": `${SITE_URL}/#organization` },
     });
     // The logo is the 512px app icon that `npm run brand` writes to public/icons/.
-    expect(read("../Shared/branding/build-brand.mjs")).toContain("file: 'icon-512.png'");
+    expect(read("../Shared/branding/build-brand.mjs")).toContain("{ file: 'icon-512.png', size: 512,");
+  });
+
+  it("has the Ahrefs site-verification tag (Ahrefs: Settings > Ownership verification > HTML tag)", () => {
+    expect(indexHtml).toContain(`<meta name="ahrefs-site-verification" content="${AHREFS_TOKEN}" />`);
   });
 
   it("links every sitemap page from the static crawler fallback and the noscript block", () => {
