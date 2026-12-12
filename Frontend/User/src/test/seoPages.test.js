@@ -16,6 +16,8 @@ import {
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
 const indexHtml = read("index.html");
+// From Ahrefs: project Cricall > Settings > Ownership verification > HTML tag.
+const AHREFS_TOKEN = "7e9025c56c1c67a9e2f8a02a8b367a82095bc34488eac8947803ae83b50ad0ef";
 const routes = sitemapRoutes(read("public/sitemap.xml"));
 
 const metaContent = (html, attr, name) =>
@@ -288,6 +290,10 @@ describe("index.html head", () => {
     });
     // The logo is the 512px app icon that `npm run brand` writes to public/icons/.
     expect(read("../Shared/branding/build-brand.mjs")).toContain("{ file: 'icon-512.png', size: 512,");
+  });
+
+  it("has the Ahrefs site-verification tag (Ahrefs: Settings > Ownership verification > HTML tag)", () => {
+    expect(indexHtml).toContain(`<meta name="ahrefs-site-verification" content="${AHREFS_TOKEN}" />`);
   });
 
   it("links every sitemap page from the static crawler fallback and the noscript block", () => {

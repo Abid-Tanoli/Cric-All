@@ -68,6 +68,11 @@ describe("production build: static HTML per sitemap route", () => {
     expect(appParts(builtPage(NOINDEX_SHELL_FILE))).toEqual(home);
   });
 
+  it("keeps the Ahrefs site-verification tag on the built home page", () => {
+    // Ahrefs checks the home page's <head> for this tag to verify ownership.
+    expect(builtPage("index.html")).toMatch(/<head>[\s\S]*<meta name="ahrefs-site-verification" content="[0-9a-f]{64}"\s*\/?>[\s\S]*<\/head>/);
+  });
+
   it("writes an app shell with no canonical or og:url for every other route", () => {
     const html = builtPage(APP_SHELL_FILE);
     expect(html).not.toContain('rel="canonical"');
