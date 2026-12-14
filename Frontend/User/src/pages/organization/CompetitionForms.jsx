@@ -17,6 +17,7 @@ import {
 } from "../../lib/orgCompetitions";
 import { Banner, Field, cardSubtle, eyebrow } from "./orgStyles";
 import { Button, Input, NativeSelect, Textarea } from "@shared/ui/shadcn";
+import ClubTeamSearch from "./ClubTeamSearch";
 
 const emptyTournament = {
   name: "",
@@ -77,7 +78,12 @@ export function TeamPicker({ teams = [], selected = [], onToggle, disabled = fal
   );
 }
 
-export function TournamentForm({ initial, availableTeams = [], onSave, onCancel }) {
+/**
+ * `pendingInvites` (edit only): other clubs' teams invited and not yet
+ * answered. They count toward the minimum, like the server counts them.
+ * `orgId` turns on inviting other clubs' teams while creating (QA gap 6).
+ */
+export function TournamentForm({ orgId, initial, availableTeams = [], pendingInvites = [], onSave, onCancel }) {
   const [form, setForm] = useState(() => ({
     ...emptyTournament,
     ...(initial
@@ -96,6 +102,7 @@ export function TournamentForm({ initial, availableTeams = [], onSave, onCancel 
         }
       : {}),
   }));
+  const [invites, setInvites] = useState([]);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
 
@@ -109,9 +116,16 @@ export function TournamentForm({ initial, availableTeams = [], onSave, onCancel 
         : [...prev.teams, teamId],
     }));
 
+  const canInvite = Boolean(orgId) && !initial;
+  const inviteIds = invites.map((team) => idOf(team));
+  const waitingIds = pendingInvites.map((invite) => idOf(invite.team));
+  const addInvite = (team) =>
+    setInvites((prev) => (prev.some((entry) => idOf(entry) === idOf(team)) ? prev : [...prev, team]));
+  const dropInvite = (teamId) => setInvites((prev) => prev.filter((entry) => idOf(entry) !== teamId));
+
   const submit = async (event) => {
     event.preventDefault();
-    const validation = validateTournamentForm(form);
+    const validation = validateTournamentForm({ ...form, teams: [...form.teams, ...inviteIds, ...waitingIds] });
     if (!validation.ok) {
       setErr(validation.message);
       return;
@@ -119,7 +133,8 @@ export function TournamentForm({ initial, availableTeams = [], onSave, onCancel 
     setBusy(true);
     setErr("");
     try {
-      await onSave(buildTournamentPayload(form));
+      const payload = buildTournamentPayload(form);
+      await onSave({ ...payload, teams: uniqueIds([...payload.teams, ...inviteIds]) });
     } catch (error) {
       setErr(competitionErrorMessage(error, "Could not save the tournament."));
     } finally {
@@ -196,20 +211,66 @@ export function TournamentForm({ initial, availableTeams = [], onSave, onCancel 
 
       <div className={cardSubtle}>
         <p className={eyebrow}>
-          Teams ({form.teams.length} selected · at least {minTeams} for {form.type.replace("-", " ")})
+          Teams ({form.teams.length} selected
+          {inviteIds.length + waitingIds.length ? ` · ${inviteIds.length + waitingIds.length} invited` : ""} · at least{" "}
+          {minTeams} for {form.type.replace("-", " ")})
         </p>
         <p className="mt-1 text-sm font-semibold text-muted-foreground">
-          Pick your own teams now. Guest teams can be invited from the tournament screen.
+          {canInvite
+            ? "Pick your own teams. Teams from other clubs are invited below."
+            : "Your own teams. Teams from other clubs are invited from the tournament's Teams tab."}
         </p>
         <div className="mt-3">
           <TeamPicker
             teams={availableTeams}
             selected={form.teams}
             onToggle={toggleTeam}
-            emptyHint="No teams yet. Create one under Teams, or add a guest team from the tournament screen."
+            emptyHint="No teams yet. Create one under Teams, or invite another club's team."
           />
         </div>
+        {pendingInvites.length ? (
+          <p className="mt-3 text-sm text-muted-foreground">
+            Waiting to accept:{" "}
+            {pendingInvites.map((invite) => `${invite.team?.name} (${invite.club?.name})`).join(", ")}
+          </p>
+        ) : null}
       </div>
+
+      {canInvite ? (
+        <div className={cardSubtle}>
+          <p className={eyebrow}>Teams from other clubs</p>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Each club gets an invite. Their team joins the tournament once they accept; build fixtures with it after
+            that.
+          </p>
+          <div className="mt-3">
+            <ClubTeamSearch orgId={orgId} excludeIds={[...inviteIds, ...form.teams]} onPick={addInvite} />
+          </div>
+          {invites.length ? (
+            <ul className="mt-3 space-y-2" aria-label="Teams to invite">
+              {invites.map((team) => (
+                <li
+                  key={idOf(team)}
+                  className="flex min-h-12 items-center justify-between gap-3 rounded-lg border border-border bg-card px-3 py-2"
+                >
+                  <div className="min-w-0">
+                    <p className="font-semibold text-foreground">{team.name}</p>
+                    <p className="text-sm text-muted-foreground">Invite goes to {team.club?.name || "their club"}</p>
+                  </div>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={() => dropInvite(idOf(team))}
+                    aria-label={`Remove ${team.name}`}
+                  >
+                    Remove
+                  </Button>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+        </div>
+      ) : null}
 
       <div className="flex flex-wrap gap-2">
         <Button type="submit" disabled={busy}>

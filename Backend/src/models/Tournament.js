@@ -1,6 +1,27 @@
 import mongoose from "mongoose";
 import { locationRefFields, locationRefIndexes } from "./locationRefs.js";
 
+// QA gap 6 (Abid, 14 Dec 2026): another club's team only joins a club's
+// tournament once that club accepts. Until then the team is an invite here and
+// is NOT in `teams`, so fixtures, groups, the points table and every public
+// page leave it out.
+const teamInviteSchema = new mongoose.Schema(
+  {
+    team: { type: mongoose.Schema.Types.ObjectId, ref: "Team", required: true },
+    organization: { type: mongoose.Schema.Types.ObjectId, ref: "TeamOrganization", required: true },
+    status: {
+      type: String,
+      enum: ["pending", "accepted", "declined", "withdrawn"],
+      default: "pending",
+    },
+    requestedBy: { type: mongoose.Schema.Types.ObjectId, ref: "User", default: null },
+    requestedAt: { type: Date, default: Date.now },
+    respondedBy: { type: mongoose.Schema.Types.ObjectId, ref: "User", default: null },
+    respondedAt: { type: Date, default: null },
+  },
+  { _id: false },
+);
+
 const tournamentSchema = new mongoose.Schema(
   {
     name: {
@@ -30,6 +51,9 @@ const tournamentSchema = new mongoose.Schema(
       type: mongoose.Schema.Types.ObjectId,
       ref: "Team"
     }],
+    // Never part of a read unless asked for (`+teamInvites`): only the host club
+    // and the invited club may see who was invited.
+    teamInvites: { type: [teamInviteSchema], default: [], select: false },
     matches: [{
       type: mongoose.Schema.Types.ObjectId,
       ref: "Match"
@@ -246,6 +270,7 @@ const tournamentSchema = new mongoose.Schema(
 
 tournamentSchema.index({ status: 1, startDate: -1 });
 tournamentSchema.index({ teams: 1 });
+tournamentSchema.index({ "teamInvites.organization": 1, "teamInvites.status": 1 });
 // The organization dashboard's tournament list: this tenant's competitions,
 // soonest first.
 tournamentSchema.index({ organizationRef: 1, startDate: -1 });

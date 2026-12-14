@@ -119,10 +119,12 @@ const uniqueTeamIds = (teams = []) => {
 /**
  * Backend-enforced team-count rule: knockout >= 2, league >= 3,
  * group-stage/mixed >= 4. Returns an error string, or null when valid.
- * Exported for unit tests.
+ * `pendingCount` is the other clubs' teams invited but not yet answered (QA
+ * gap 6, club route only): they count toward the minimum, because the host has
+ * planned them in. Exported for unit tests.
  */
-export const validateTournamentTeamCount = (type, teams, originalCount) => {
-  const count = uniqueTeamIds(teams).length;
+export const validateTournamentTeamCount = (type, teams, originalCount, pendingCount = 0) => {
+  const count = uniqueTeamIds(teams).length + (Number(pendingCount) || 0);
   const known = MIN_TEAMS_BY_TYPE[type];
   const min = known != null ? known : 2;
   if (originalCount != null && Array.isArray(teams) && originalCount !== teams.length) {
@@ -144,7 +146,7 @@ const parsePointsConfig = (body = {}) => {
   return { win: pick("win"), tie: pick("tie"), noResult: pick("noResult") };
 };
 
-const pointsRow = (teamId) => ({
+export const pointsRow = (teamId) => ({
   team: teamId,
   matchesPlayed: 0,
   won: 0,
@@ -453,6 +455,7 @@ export const createTournament = async (req, res) => {
       tournamentType,
       teams,
       Array.isArray(teams) ? teams.length : undefined,
+      req.pendingTeamCount,
     );
     if (countError) {
       return res.status(400).json({ message: countError });
@@ -478,6 +481,9 @@ export const createTournament = async (req, res) => {
       pointsConfig: parsePointsConfig(req.body),
       rules: { twelfthManEnabled: req.body?.rules?.twelfthManEnabled === true },
       pointsTable: teamIds.map(pointsRow),
+      // QA gap 6: other clubs' teams wait here until their club accepts. Only
+      // the club route sets this; the Admin route has no invites.
+      teamInvites: Array.isArray(req.teamInvites) ? req.teamInvites : [],
       status: status || "upcoming",
       // `createdByAdmin` is an Admin-collection ref, so an org-created
       // tournament (a User principal) leaves it null and is owned through
@@ -542,6 +548,7 @@ export const updateTournament = async (req, res) => {
         type || tournament.type,
         teams,
         Array.isArray(teams) ? teams.length : undefined,
+        req.pendingTeamCount,
       );
       if (countError) return res.status(400).json({ message: countError });
 
@@ -558,6 +565,8 @@ export const updateTournament = async (req, res) => {
       tournament.pointsTable = teamIds.map((id) => existingRows.get(String(id)) || pointsRow(id));
       tournament.teams = teamIds;
     }
+    // QA gap 6: the club route hands over the whole invite list when it changed.
+    if (Array.isArray(req.teamInvites)) tournament.teamInvites = req.teamInvites;
 
     if (name !== undefined) tournament.name = String(name).trim();
     if (shortName !== undefined) tournament.shortName = shortName;

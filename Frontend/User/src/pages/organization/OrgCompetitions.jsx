@@ -9,6 +9,8 @@ import {
   listOrgSeries,
   listOrgTeamsManaged,
   listOrgTournaments,
+  listTournamentInvites,
+  respondToTournamentInvite,
   updateOrgSeries,
 } from "../../services/organizationApi";
 import { SeriesForm, TournamentForm } from "./CompetitionForms";
@@ -20,6 +22,77 @@ const itemsOf = (response) =>
   Array.isArray(response) ? response : Array.isArray(response?.items) ? response.items : [];
 
 const teamCount = (competition) => (competition.teams || []).length;
+
+const clubNames = (invited = []) => [...new Set(invited.map((entry) => entry.club?.name).filter(Boolean))].join(", ");
+
+/**
+ * QA gap 6: another club invited one of this club's teams to its tournament.
+ * Waiting invites are answered here; accepted ones show where the club plays.
+ */
+function TournamentInvites({ invites, canManage, busyKey, onAnswer }) {
+  const waiting = invites.filter((invite) => invite.status === "pending");
+  const playing = invites.filter((invite) => invite.status === "accepted");
+  if (!waiting.length && !playing.length) return null;
+  return (
+    <Card className="gap-0 sm:p-6">
+      <p className={eyebrow}>Other clubs</p>
+      <h3 className={`${sectionTitle} mt-1`}>Tournament invites</h3>
+      {waiting.length ? (
+        <ul className="mt-3 space-y-2" aria-label="Invites waiting for your answer">
+          {waiting.map((invite) => {
+            const key = `${invite.tournament._id}:${invite.team._id}`;
+            return (
+              <li key={key} className={`${cardSubtle} flex flex-wrap items-center justify-between gap-3`}>
+                <div className="min-w-0">
+                  <p className="font-semibold text-foreground">{invite.tournament.name}</p>
+                  <p className="text-sm text-muted-foreground">
+                    {invite.host?.name} invited {invite.team?.name}
+                    {invite.tournament.startDate ? ` · ${formatDate(invite.tournament.startDate)}` : ""}
+                    {invite.tournament.venue ? ` · ${invite.tournament.venue}` : ""}
+                  </p>
+                </div>
+                {canManage ? (
+                  <div className="flex flex-wrap gap-2">
+                    <Button type="button" onClick={() => onAnswer(invite, "accept")} disabled={busyKey === key}>
+                      Accept
+                    </Button>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      onClick={() => onAnswer(invite, "decline")}
+                      disabled={busyKey === key}
+                    >
+                      Decline
+                    </Button>
+                  </div>
+                ) : (
+                  <p className="text-sm text-muted-foreground">An owner or admin of your club answers this.</p>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      ) : null}
+      {playing.length ? (
+        <>
+          <p className="mt-4 text-sm font-semibold text-foreground">Your teams play in</p>
+          <ul className="mt-2 space-y-2">
+            {playing.map((invite) => (
+              <li key={`${invite.tournament._id}:${invite.team._id}`} className={cardSubtle}>
+                <Link to={`/series/${invite.tournament._id}`} className="font-semibold text-link hover:underline">
+                  {invite.tournament.name}
+                </Link>
+                <p className="text-sm text-muted-foreground">
+                  {invite.team?.name} · hosted by {invite.host?.name}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </>
+      ) : null}
+    </Card>
+  );
+}
 
 function CompetitionCard({ orgId, competition, kind, canManage, onOpen, onEdit }) {
   const label = kind === "tournament" ? "Tournament" : "Series";
@@ -72,6 +145,8 @@ export default function OrgCompetitions({ orgId, access, onChanged }) {
   const [tournaments, setTournaments] = useState([]);
   const [series, setSeries] = useState([]);
   const [teams, setTeams] = useState([]);
+  const [invites, setInvites] = useState([]);
+  const [answering, setAnswering] = useState("");
   const [loading, setLoading] = useState(true);
   const [err, setErr] = useState("");
   const [notice, setNotice] = useState(null);
@@ -86,13 +161,15 @@ export default function OrgCompetitions({ orgId, access, onChanged }) {
     setLoading(true);
     setErr("");
     try {
-      const [tournamentResponse, seriesResponse, teamResponse] = await Promise.all([
+      const [tournamentResponse, seriesResponse, teamResponse, inviteResponse] = await Promise.all([
         listOrgTournaments(orgId),
         listOrgSeries(orgId),
         listOrgTeamsManaged(orgId).catch(() => []),
+        listTournamentInvites(orgId).catch(() => []),
       ]);
       setTournaments(itemsOf(tournamentResponse));
       setSeries(itemsOf(seriesResponse));
+      setInvites(itemsOf(inviteResponse));
       // Guest sides only play standalone matches.
       setTeams(itemsOf(teamResponse).filter((team) => !team.isGuest));
     } catch (error) {
@@ -112,10 +189,38 @@ export default function OrgCompetitions({ orgId, access, onChanged }) {
   };
 
   const createTournament = async (payload) => {
-    await createOrgTournament(orgId, payload);
+    const created = await createOrgTournament(orgId, payload);
     setCreating(null);
-    setNotice({ kind: "success", text: "Tournament created." });
+    const invited = clubNames(created?.invited);
+    setNotice({
+      kind: "success",
+      text: invited
+        ? `Tournament created. Invites sent to ${invited}; their teams join once they accept.`
+        : "Tournament created.",
+    });
     refresh();
+  };
+
+  const answerInvite = async (invite, decision) => {
+    const key = `${invite.tournament._id}:${invite.team._id}`;
+    setAnswering(key);
+    setErr("");
+    try {
+      await respondToTournamentInvite(orgId, invite.tournament._id, invite.team._id, decision);
+      setNotice({
+        kind: "success",
+        text:
+          decision === "accept"
+            ? `${invite.team.name} is in ${invite.tournament.name}. ${invite.host?.name || "The host"} sets the fixtures.`
+            : `Invite declined. ${invite.host?.name || "The host"} will see your answer.`,
+      });
+      refresh();
+    } catch (error) {
+      setErr(competitionErrorMessage(error, "Could not answer the invite."));
+      refresh();
+    } finally {
+      setAnswering("");
+    }
   };
 
   const createSeries = async (payload) => {
@@ -188,6 +293,7 @@ export default function OrgCompetitions({ orgId, access, onChanged }) {
         {creating === "tournament" && canManage ? (
           <div className="mt-4 border-t border-border pt-4">
             <TournamentForm
+              orgId={orgId}
               availableTeams={teams}
               onSave={createTournament}
               onCancel={() => setCreating(null)}
@@ -226,6 +332,7 @@ export default function OrgCompetitions({ orgId, access, onChanged }) {
         </Card>
       ) : (
         <>
+          <TournamentInvites invites={invites} canManage={canManage} busyKey={answering} onAnswer={answerInvite} />
           <Card className="gap-0 sm:p-6">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>

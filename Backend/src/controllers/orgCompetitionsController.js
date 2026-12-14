@@ -1,9 +1,18 @@
+import mongoose from "mongoose";
 import Tournament from "../models/Tournament.js";
 import Series from "../models/Series.js";
 import Match from "../models/Match.js";
+import Team from "../models/Team.js";
+import TeamOrganization from "../models/TeamOrganization.js";
 import * as tournaments from "./TournamentController.js";
 import * as seriesController from "./seriesController.js";
 import { emitToAll } from "../socket/socket.js";
+import { recordAudit } from "../utils/audit.js";
+import {
+  mergeInvites,
+  notifyTournamentInvites,
+  planTournamentTeams,
+} from "../services/tournamentInvites.js";
 
 // Phase 2 (org-owned competitions).
 //
@@ -37,27 +46,328 @@ export const listOrgTournaments = async (req, res) => {
   }
 };
 
-export const createOrgTournament = (req, res) => tournaments.createTournament(req, res);
+// ---------------------------------------------------------------------------
+// Teams and invites (QA gap 6, Abid 14 Dec 2026)
+//
+// The host's own teams join a tournament at once. Another club's team is
+// invited instead and joins only when that club's owner or admin accepts; until
+// then it is not in `teams`, so fixtures, groups, points and public pages leave
+// it out. The reused handlers get the split through `req.body.teams` (teams
+// that join), `req.pendingTeamCount` (invites that count toward the minimum)
+// and `req.teamInvites` (the invite list to store, set only when it changed).
+// ---------------------------------------------------------------------------
+// (`idOf` is declared with the series helpers below.)
+const currentTeamIds = (tournament) => (tournament.teams || []).map(idOf);
+
+const sendPlanError = (res, error, fallback) => {
+  if (error?.code && error?.status) {
+    return res.status(error.status).json({ message: error.message, code: error.code });
+  }
+  return res.status(500).json({ message: fallback });
+};
+
+const duplicateTeams = (teams) =>
+  Array.isArray(teams) && new Set(teams.map(idOf)).size !== teams.length;
+
+/** Runs `after` once the reused handler has answered with success. */
+const onSuccess = (res, after) => {
+  const send = res.json.bind(res);
+  res.json = (body) => {
+    if (res.statusCode < 300) {
+      try {
+        const extra = after(body);
+        if (extra) return send({ ...body, ...extra });
+      } catch {
+        // The change is saved; a failed extra never turns it into an error.
+      }
+    }
+    return send(body);
+  };
+};
+
+const loadInvites = async (tournamentId) => {
+  const doc = await Tournament.findById(tournamentId).select("+teamInvites").lean();
+  return doc?.teamInvites || [];
+};
+
+const copyInvite = (invite) => ({ ...(invite.toObject ? invite.toObject() : invite) });
+
+/** Close the accepted invites of teams that are leaving the tournament. */
+const closeLeavingInvites = (rows, leavingIds) =>
+  rows.map((invite) =>
+    invite.status === "accepted" && leavingIds.has(idOf(invite.team)) ? { ...invite, status: "withdrawn" } : invite,
+  );
+
+const invitedSummary = (invites) =>
+  invites.map((invite) => ({
+    team: { _id: invite.team, name: invite.teamName },
+    club: { _id: invite.organization, name: invite.clubName },
+  }));
+
+/**
+ * Plan the team list a club route was handed, and point the reused handler at
+ * the result. Returns the new invites, or null when the request was answered.
+ */
+async function applyTeamPlan(req, res, requestedIds, existingInvites = []) {
+  try {
+    const plan = await planTournamentTeams({
+      orgId: req.org._id,
+      requestedIds,
+      currentTeamIds: req.tournament ? currentTeamIds(req.tournament) : [],
+      invites: existingInvites,
+    });
+    req.body = { ...req.body, teams: plan.joinIds };
+    req.pendingTeamCount = plan.pendingCount;
+
+    const joining = new Set(plan.joinIds);
+    const leaving = new Set(
+      (req.tournament ? currentTeamIds(req.tournament) : []).filter((id) => !joining.has(id)),
+    );
+    const closes = existingInvites.some((invite) => invite.status === "accepted" && leaving.has(idOf(invite.team)));
+    if (plan.newInvites.length || closes) {
+      const rows = plan.newInvites.length
+        ? mergeInvites(existingInvites, plan.newInvites, req.user?._id || null)
+        : existingInvites.map(copyInvite);
+      req.teamInvites = closeLeavingInvites(rows, leaving);
+    }
+    return plan.newInvites;
+  } catch (error) {
+    sendPlanError(res, error, "Could not check the tournament's teams");
+    return null;
+  }
+}
+
+const tellInvitedClubs = (req, res, invites) =>
+  onSuccess(res, (body) => {
+    if (!invites.length) return null;
+    const saved = body?.tournament || {};
+    notifyTournamentInvites({ host: req.org, tournament: saved, invites });
+    return { invited: invitedSummary(invites) };
+  });
+
+export const createOrgTournament = async (req, res) => {
+  if (duplicateTeams(req.body?.teams)) {
+    return res.status(400).json({ message: "Duplicate teams are not allowed in a tournament" });
+  }
+  const invites = await applyTeamPlan(req, res, req.body?.teams);
+  if (!invites) return undefined;
+  tellInvitedClubs(req, res, invites);
+  return tournaments.createTournament(req, res);
+};
+
 export const getOrgTournament = (req, res) => tournaments.getTournament(req, res);
-export const updateOrgTournament = (req, res) => tournaments.updateTournament(req, res);
+
+export const updateOrgTournament = async (req, res) => {
+  if (req.body?.teams === undefined) return tournaments.updateTournament(req, res);
+  if (duplicateTeams(req.body.teams)) {
+    return res.status(400).json({ message: "Duplicate teams are not allowed in a tournament" });
+  }
+  const invites = await applyTeamPlan(req, res, req.body.teams, await loadInvites(req.tournament._id));
+  if (!invites) return undefined;
+  tellInvitedClubs(req, res, invites);
+  return tournaments.updateTournament(req, res);
+};
+
 export const deleteOrgTournament = (req, res) => tournaments.deleteTournament(req, res);
 
 // Team add/remove reuse updateTournament's validation and points-table rebuild
 // by handing it the resulting team list.
-const currentTeamIds = (tournament) =>
-  (tournament.teams || []).map((team) => String(team?._id || team));
-
-export const addOrgTournamentTeams = (req, res) => {
+export const addOrgTournamentTeams = async (req, res) => {
   const incoming = Array.isArray(req.body?.teamIds) ? req.body.teamIds.map(String) : [];
   const next = [...new Set([...currentTeamIds(req.tournament), ...incoming])];
   req.body = { teams: next };
+  const invites = await applyTeamPlan(req, res, next, await loadInvites(req.tournament._id));
+  if (!invites) return undefined;
+  tellInvitedClubs(req, res, invites);
   return tournaments.updateTournament(req, res);
 };
 
-export const removeOrgTournamentTeam = (req, res) => {
-  const next = currentTeamIds(req.tournament).filter((id) => id !== String(req.params.teamId));
-  req.body = { teams: next };
+/**
+ * Remove a team. For a team still waiting on its club this withdraws the
+ * invite; for an entered team it takes the team out (and closes the invite it
+ * came in on, so that club no longer lists the tournament).
+ */
+export const removeOrgTournamentTeam = async (req, res) => {
+  const teamId = String(req.params.teamId);
+  const invites = await loadInvites(req.tournament._id);
+  const entered = currentTeamIds(req.tournament).includes(teamId);
+  const invite = invites.find((entry) => idOf(entry.team) === teamId);
+
+  if (!entered) {
+    if (invite?.status !== "pending") return res.status(404).json({ message: "That team is not in this tournament" });
+    await Tournament.updateOne(
+      { _id: req.tournament._id, teamInvites: { $elemMatch: { team: invite.team, status: "pending" } } },
+      { $set: { "teamInvites.$.status": "withdrawn", "teamInvites.$.respondedAt": new Date() } },
+    );
+    recordAudit({
+      req,
+      organization: req.org._id,
+      action: "tournament.invite_withdrawn",
+      targetType: "tournament",
+      targetId: req.tournament._id,
+      targetLabel: req.tournament.name,
+      metadata: { team: teamId, club: idOf(invite.organization) },
+    });
+    return res.status(200).json({ withdrawn: true, message: "Invite withdrawn" });
+  }
+
+  req.body = { teams: currentTeamIds(req.tournament).filter((id) => id !== teamId) };
+  req.pendingTeamCount = invites.filter((entry) => entry.status === "pending").length;
+  if (invite?.status === "accepted") {
+    req.teamInvites = closeLeavingInvites(invites.map(copyInvite), new Set([teamId]));
+  }
   return tournaments.updateTournament(req, res);
+};
+
+/** The host's view of who it invited to one tournament, with their answers. */
+export const listOrgTournamentInvites = async (req, res) => {
+  try {
+    const invites = (await loadInvites(req.tournament._id)).filter((invite) => invite.status !== "withdrawn");
+    const [teams, clubs] = await Promise.all([
+      Team.find({ _id: { $in: invites.map((invite) => invite.team) } }).select("name shortName logo").lean(),
+      TeamOrganization.find({ _id: { $in: invites.map((invite) => invite.organization) } }).select("name").lean(),
+    ]);
+    const teamById = new Map(teams.map((team) => [idOf(team), team]));
+    const clubById = new Map(clubs.map((club) => [idOf(club), club]));
+    const items = invites.map((invite) => ({
+      team: { _id: invite.team, name: teamById.get(idOf(invite.team))?.name || "Team", shortName: teamById.get(idOf(invite.team))?.shortName || "" },
+      club: { _id: invite.organization, name: clubById.get(idOf(invite.organization))?.name || "Club" },
+      status: invite.status,
+      requestedAt: invite.requestedAt,
+      respondedAt: invite.respondedAt,
+    }));
+    res.status(200).json({ items });
+  } catch (error) {
+    res.status(500).json({ message: "Could not load the tournament's invites" });
+  }
+};
+
+const TOURNAMENT_INVITE_FIELDS = "+teamInvites name shortName type format status startDate endDate venue organizationRef";
+
+/**
+ * Invites this club has received: the ones waiting for an answer, and the
+ * tournaments its teams accepted, so the club can see where it is playing.
+ */
+export const listReceivedTournamentInvites = async (req, res) => {
+  try {
+    const orgId = idOf(req.org._id);
+    const docs = await Tournament.find({ "teamInvites.organization": req.org._id })
+      .select(TOURNAMENT_INVITE_FIELDS)
+      .populate("organizationRef", "name")
+      .sort({ startDate: -1 })
+      .lean();
+    const rows = [];
+    for (const doc of docs) {
+      for (const invite of doc.teamInvites || []) {
+        if (idOf(invite.organization) !== orgId) continue;
+        if (invite.status === "accepted" || (invite.status === "pending" && doc.status !== "completed")) {
+          rows.push({ doc, invite });
+        }
+      }
+    }
+    const teams = await Team.find({ _id: { $in: rows.map((row) => row.invite.team) } }).select("name shortName").lean();
+    const teamById = new Map(teams.map((team) => [idOf(team), team]));
+    const items = rows.map(({ doc, invite }) => ({
+      tournament: {
+        _id: doc._id,
+        name: doc.name,
+        shortName: doc.shortName || "",
+        type: doc.type,
+        format: doc.format,
+        status: doc.status,
+        startDate: doc.startDate,
+        endDate: doc.endDate,
+        venue: doc.venue || "",
+      },
+      host: { _id: doc.organizationRef?._id || doc.organizationRef, name: doc.organizationRef?.name || "" },
+      team: { _id: invite.team, name: teamById.get(idOf(invite.team))?.name || "Team" },
+      status: invite.status,
+      requestedAt: invite.requestedAt,
+      respondedAt: invite.respondedAt,
+    }));
+    items.sort((a, b) => (a.status === "pending" ? 0 : 1) - (b.status === "pending" ? 0 : 1));
+    res.status(200).json({ items });
+  } catch (error) {
+    res.status(500).json({ message: "Could not load your tournament invites" });
+  }
+};
+
+/**
+ * The invited club accepts or declines. Only an owner or admin of that club
+ * answers, once. Accepting enters the team (and its points-table row);
+ * declining leaves the tournament as it was, and the host sees the answer.
+ */
+export const respondToTournamentInvite = async (req, res) => {
+  try {
+    const accept = req.body.decision === "accept";
+    const teamId = new mongoose.Types.ObjectId(String(req.body.teamId));
+    const doc = await Tournament.findOne({
+      _id: req.params.tournamentId,
+      teamInvites: { $elemMatch: { organization: req.org._id, team: teamId } },
+    })
+      .select("+teamInvites name status organizationRef")
+      .lean();
+    if (!doc) return res.status(404).json({ message: "Invite not found" });
+    const invite = doc.teamInvites.find(
+      (entry) => idOf(entry.organization) === idOf(req.org._id) && idOf(entry.team) === idOf(teamId),
+    );
+    if (invite.status === "withdrawn") {
+      return res.status(409).json({ message: "The host club withdrew this invite.", code: "TOURNAMENT_INVITE_WITHDRAWN" });
+    }
+    if (invite.status !== "pending") {
+      return res.status(409).json({ message: "This invite was already answered.", code: "TOURNAMENT_INVITE_ANSWERED" });
+    }
+    if (accept && doc.status === "completed") {
+      return res.status(409).json({ message: "This tournament has finished.", code: "TOURNAMENT_INVITE_CLOSED" });
+    }
+
+    const updated = await Tournament.findOneAndUpdate(
+      {
+        _id: doc._id,
+        teamInvites: { $elemMatch: { organization: req.org._id, team: teamId, status: "pending" } },
+      },
+      {
+        $set: {
+          "teamInvites.$.status": accept ? "accepted" : "declined",
+          "teamInvites.$.respondedBy": req.user?._id || null,
+          "teamInvites.$.respondedAt": new Date(),
+        },
+        ...(accept ? { $addToSet: { teams: teamId } } : {}),
+      },
+      { new: true },
+    )
+      .select("_id name")
+      .lean();
+    if (!updated) {
+      return res.status(409).json({ message: "This invite was already answered.", code: "TOURNAMENT_INVITE_ANSWERED" });
+    }
+    if (accept) {
+      await Tournament.updateOne(
+        { _id: doc._id, "pointsTable.team": { $ne: teamId } },
+        { $push: { pointsTable: tournaments.pointsRow(teamId) } },
+      );
+    }
+
+    await recordAudit({
+      req,
+      organization: req.org._id,
+      action: accept ? "tournament.invite_accepted" : "tournament.invite_declined",
+      targetType: "tournament",
+      targetId: doc._id,
+      targetLabel: doc.name,
+      metadata: { host: idOf(doc.organizationRef), team: idOf(teamId) },
+    });
+
+    res.status(200).json({
+      invite: {
+        tournament: { _id: doc._id, name: doc.name },
+        team: { _id: teamId },
+        status: accept ? "accepted" : "declined",
+      },
+    });
+  } catch (error) {
+    res.status(500).json({ message: "Could not answer the invite" });
+  }
 };
 
 export const getOrgTournamentPointsTable = (req, res) =>
@@ -276,7 +586,41 @@ export const listOrgSeries = async (req, res) => {
   }
 };
 
-export const createOrgSeries = (req, res) => seriesController.createSeries(req, res);
+/**
+ * QA gap 6: a series is played between this club's own teams. Before, any team
+ * id was taken, so a club could put another club's team in a series and then
+ * schedule fixtures against it without asking; another club is now asked
+ * through a match request (gap 2). Teams already in a series stay.
+ */
+async function allowSeriesTeams(req, res, existing = []) {
+  const teams = req.body?.teams;
+  if (teams === undefined) return true;
+  const keep = new Set((existing || []).map(idOf));
+  const fresh = [...new Set((Array.isArray(teams) ? teams : []).map(idOf))].filter((id) => id && !keep.has(id));
+  if (!fresh.length) return true;
+  if (fresh.some((id) => !mongoose.Types.ObjectId.isValid(id))) {
+    res.status(400).json({ message: "One or more teams do not exist", code: "SERIES_TEAM_NOT_FOUND" });
+    return false;
+  }
+  const own = await Team.countDocuments({ _id: { $in: fresh }, organizationRef: req.org._id });
+  if (own !== fresh.length) {
+    res.status(422).json({
+      message: "A series is played between your own teams. To play another club, send them a match request under Matches.",
+      code: "SERIES_TEAM_NOT_IN_ORG",
+    });
+    return false;
+  }
+  return true;
+}
+
+export const createOrgSeries = async (req, res) => {
+  try {
+    if (!(await allowSeriesTeams(req, res))) return undefined;
+  } catch {
+    return res.status(500).json({ message: "Could not check the series' teams" });
+  }
+  return seriesController.createSeries(req, res);
+};
 
 // The detail read carries the linked fixtures and the score computed from their
 // results. It replaces the public series payload on the org route: an owner sees
@@ -290,12 +634,17 @@ export const getOrgSeries = async (req, res) => {
   }
 };
 
-export const updateOrgSeries = (req, res) => {
+export const updateOrgSeries = async (req, res) => {
   // `winner` is an outcome, not an editable field. It is set by the complete
   // action from the linked results, so a body can never award a series.
   if (req.body && Object.prototype.hasOwnProperty.call(req.body, "winner")) {
     const { winner, ...rest } = req.body;
     req.body = rest;
+  }
+  try {
+    if (!(await allowSeriesTeams(req, res, req.series?.teams))) return undefined;
+  } catch {
+    return res.status(500).json({ message: "Could not check the series' teams" });
   }
   return seriesController.updateSeries(req, res);
 };
@@ -428,6 +777,9 @@ export default {
   deleteOrgTournament,
   addOrgTournamentTeams,
   removeOrgTournamentTeam,
+  listOrgTournamentInvites,
+  listReceivedTournamentInvites,
+  respondToTournamentInvite,
   getOrgTournamentPointsTable,
   getOrgTournamentFixtures,
   recomputeOrgTournamentPoints,

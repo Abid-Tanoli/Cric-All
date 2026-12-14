@@ -129,6 +129,11 @@ export const respondMatchRequestSchema = z
   .object({ decision: z.enum(["accept", "decline"]) })
   .strict();
 
+/** The invited club's answer for one of its teams in a tournament (QA gap 6). */
+export const respondTournamentInviteSchema = z
+  .object({ teamId: objectId, decision: z.enum(["accept", "decline"]) })
+  .strict();
+
 export const updateOrgMatchSchema = z
   .object({
     title: z.string().trim().max(200).optional(),
@@ -242,6 +247,7 @@ export const updateOrgEventSchema = z
 export default {
   createOrgMatchSchema,
   respondMatchRequestSchema,
+  respondTournamentInviteSchema,
   updateOrgMatchSchema,
   setOrgMatchSquadsSchema,
   createOrgEventSchema,
