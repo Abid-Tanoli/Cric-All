@@ -1,5 +1,7 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { Fragment, useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
+import { ListAd } from "../components/ads/AdSlot";
+import { LIST_AD_SPACING, listAdPositions } from "../components/ads/placements";
 import { api } from "../services/api";
 import LoadingWithTimeout from "../components/LoadingWithTimeout";
 import LocationFilters, { locationQueryFromSearchParams } from "../components/LocationFilters";
@@ -230,6 +232,8 @@ export default function Rankings() {
 function Leaderboard({ columns, rows }) {
   // Phone: narrow number columns and no avatar, so names have room at 360px.
   const grid = "grid grid-cols-[2.25rem_minmax(0,1fr)_3.75rem_3.25rem] items-center gap-2 sm:grid-cols-[3.5rem_minmax(0,1fr)_7rem_6rem] sm:gap-3";
+  // Z1 (§7): after the 6th row, then about every 1,500px.
+  const adPositions = listAdPositions(rows.length, LIST_AD_SPACING.rows);
   return (
     <div className="overflow-hidden rounded-xl border border-border bg-card">
       <div className={cn(grid, "border-b border-border bg-muted px-3 py-2 text-sm font-semibold text-muted-foreground sm:px-4")} aria-hidden="true">
@@ -239,38 +243,41 @@ function Leaderboard({ columns, rows }) {
         <span className="text-right">{columns[2]}</span>
       </div>
       <ol className="divide-y divide-border">
-        {rows.map((row) => (
-          <li key={row.key}>
-            <Link
-              to={row.to}
-              className={cn(grid, "min-h-14 px-3 py-3 outline-none sm:px-4 transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring")}
-            >
-              <span
-                className={cn(
-                  "flex size-9 items-center justify-center rounded-lg font-display font-bold tabular-nums",
-                  row.rank <= 3 ? "bg-muted text-foreground" : "text-muted-foreground",
-                )}
+        {rows.map((row, index) => (
+          <Fragment key={row.key}>
+            {adPositions.includes(index) ? <ListAd as="li" ordinal={adPositions.indexOf(index)} className="px-3 sm:px-4" /> : null}
+            <li>
+              <Link
+                to={row.to}
+                className={cn(grid, "min-h-14 px-3 py-3 outline-none sm:px-4 transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring")}
               >
-                <span className="sr-only">Rank </span>
-                {row.rank}
-              </span>
-              <span className="flex min-w-0 items-center gap-3">
-                <EntityAvatar src={row.logo} name={row.name} size="sm" className="hidden sm:inline-flex" />
-                <span className="min-w-0">
-                  <span className="block truncate font-semibold text-foreground">{row.name}</span>
-                  <span className="block truncate text-sm text-muted-foreground">{row.sub}</span>
+                <span
+                  className={cn(
+                    "flex size-9 items-center justify-center rounded-lg font-display font-bold tabular-nums",
+                    row.rank <= 3 ? "bg-muted text-foreground" : "text-muted-foreground",
+                  )}
+                >
+                  <span className="sr-only">Rank </span>
+                  {row.rank}
                 </span>
-              </span>
-              <span className="text-right font-display font-bold tabular-nums text-foreground">
-                <span className="sr-only">{columns[1]} </span>
-                {row.values[0]}
-              </span>
-              <span className="text-right tabular-nums text-muted-foreground">
-                <span className="sr-only">{columns[2]} </span>
-                {row.values[1]}
-              </span>
-            </Link>
-          </li>
+                <span className="flex min-w-0 items-center gap-3">
+                  <EntityAvatar src={row.logo} name={row.name} size="sm" className="hidden sm:inline-flex" />
+                  <span className="min-w-0">
+                    <span className="block truncate font-semibold text-foreground">{row.name}</span>
+                    <span className="block truncate text-sm text-muted-foreground">{row.sub}</span>
+                  </span>
+                </span>
+                <span className="text-right font-display font-bold tabular-nums text-foreground">
+                  <span className="sr-only">{columns[1]} </span>
+                  {row.values[0]}
+                </span>
+                <span className="text-right tabular-nums text-muted-foreground">
+                  <span className="sr-only">{columns[2]} </span>
+                  {row.values[1]}
+                </span>
+              </Link>
+            </li>
+          </Fragment>
         ))}
       </ol>
     </div>

@@ -12,6 +12,7 @@ import {
   formatDecimal,
 } from "../components/TeamOverviewCards";
 import { Button } from "@shared/ui/shadcn";
+import AdSlot from "../components/ads/AdSlot";
 import {
   DetailLayout,
   DetailTabs,
@@ -209,9 +210,12 @@ export default function ClubProfile() {
         <StatTile label="Results" value={recentResults.length} />
       </StatGrid>
 
+      {/* Z2 (§7): after the stat tiles; Z4 in the rail from 1280px. */}
+      <AdSlot />
+
       <DetailTabs label="Club sections" tabs={tabs} value={openTab} onValueChange={setActiveTab}>
         {openTab === "overview" && (
-          <DetailLayout rail={performersRail} railLabel="Top performers">
+          <DetailLayout rail={performersRail} railAd={<AdSlot zone="rail" />} railLabel="Top performers">
             <ClubMatches id="club-live" title="Live now" matches={liveMatches} live />
             <ClubMatches id="club-upcoming" title="Upcoming matches" matches={upcomingMatches} empty="No upcoming matches yet." />
             <ClubMatches id="club-recent" title="Recent results" matches={recentResults} result empty="No completed matches yet." />

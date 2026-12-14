@@ -165,13 +165,16 @@ function AppHeader() {
   );
 }
 
-// Pages that need an ad between sections/under the scorecard mount their own
-// AdSlot. Everything else gets one conservative, below-content route-level unit.
+// Public pages place their own units (Z1-Z5, components/ads/placements.js).
+// Owner pages get one unit at the end of the page, drawn here.
 function RouteAds() {
   const { pathname } = useLocation();
-  const placement = getPlacement(pathname, "route");
-  if (!placement) return null;
-  return <AdSlot slot={placement.slot} />;
+  if (!getPlacement(pathname, "route")) return null;
+  return (
+    <div className="page-container">
+      <AdSlot zone="route" />
+    </div>
+  );
 }
 
 function RouteMeta() {

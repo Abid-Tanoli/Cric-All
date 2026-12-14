@@ -20,6 +20,7 @@ import {
   StatTile,
 } from "@shared/ui/patterns";
 import { Icon, hasIcon } from "@shared/ui/icons";
+import AdSlot from "../components/ads/AdSlot";
 
 const formatBalls = (balls) => `${Math.floor((balls || 0) / 6)}.${(balls || 0) % 6}`;
 
@@ -228,9 +229,12 @@ export default function PlayerProfile() {
         </p>
       )}
 
+      {/* Z2 (§7): after the stat tiles; Z4 in the rail from 1280px. */}
+      <AdSlot />
+
       <DetailTabs label="Player sections" tabs={tabs} value={activeTab} onValueChange={setActiveTab}>
         {activeTab === "overview" && (
-          <DetailLayout rail={detailsRail} railLabel="Player details">
+          <DetailLayout rail={detailsRail} railAd={<AdSlot zone="rail" />} railLabel="Player details">
             {player.bio && (
               <Panel title="About">
                 <p className="max-w-prose text-foreground">{player.bio}</p>

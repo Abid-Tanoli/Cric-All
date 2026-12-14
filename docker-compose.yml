@@ -61,6 +61,7 @@ services:
         VITE_ADSENSE_SLOT_MATCH: ${VITE_ADSENSE_SLOT_MATCH:-}
         VITE_ADSENSE_SLOT_TEAM: ${VITE_ADSENSE_SLOT_TEAM:-}
         VITE_ADSENSE_SLOT_LIST: ${VITE_ADSENSE_SLOT_LIST:-}
+        VITE_ADSENSE_SLOT_RAIL: ${VITE_ADSENSE_SLOT_RAIL:-}
         VITE_ADSENSE_TEST: ${VITE_ADSENSE_TEST:-false}
         # Public contact address for the User /contact page. Empty shows the
         # in-app "Report an issue" fallback instead of a broken mailto link.

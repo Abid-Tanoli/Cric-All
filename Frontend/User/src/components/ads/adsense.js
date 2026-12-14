@@ -2,17 +2,18 @@
  * Minimal Google AdSense loader.
  *
  * Nothing is loaded unless VITE_ADS_ENABLED === 'true' and a valid client id is
- * configured. The script is injected lazily (after window load, during idle
- * time) so it never blocks first paint, and it is injected only once per page.
+ * configured. AdSlot asks for the script only when its first unit comes near
+ * the screen, and then after window load, during idle time, so it never blocks
+ * the first paint. It is injected once per page.
  */
 const SCRIPT_ID = 'cricall-adsense-loader'
 const SCRIPT_SRC = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js'
 
 let loadPromise = null
 let loadFailed = false
-// Hard guard on top of the React guard: one push per DOM slot, even if the
-// component is re-rendered or React StrictMode runs effects twice.
-const pushedSlots = new Set()
+// One push per <ins> element, even if React StrictMode runs effects twice. A
+// new page mounts new elements, so each page view asks for its own ads.
+let pushedSlots = new WeakSet()
 
 export function getClientId() {
   return (import.meta.env.VITE_ADSENSE_CLIENT || '').trim()
@@ -23,6 +24,15 @@ export function isAdsEnabled() {
     import.meta.env.VITE_ADS_ENABLED === 'true' &&
     /^ca-pub-\d+$/.test(getClientId())
   )
+}
+
+/**
+ * Local layout check (VITE_ADS_PREVIEW=true): every allowed unit draws its
+ * reserved box with the zone and size, and no Google script is loaded. Real ads
+ * win when both are on.
+ */
+export function isAdPreview() {
+  return import.meta.env.VITE_ADS_PREVIEW === 'true' && !isAdsEnabled()
 }
 
 export function isAdTestMode() {
@@ -75,12 +85,13 @@ function injectScript(resolve) {
 }
 
 /**
- * Push the AdSense fill request once for a given slot instance.
- * @returns {boolean} false when this slot was already pushed.
+ * Ask AdSense to fill one <ins> element, once.
+ * @param {Element} ins
+ * @returns {boolean} false when this element was already pushed.
  */
-export function pushSlot(key) {
-  if (pushedSlots.has(key)) return false
-  pushedSlots.add(key)
+export function pushSlot(ins) {
+  if (!ins || pushedSlots.has(ins)) return false
+  pushedSlots.add(ins)
   try {
     ;(window.adsbygoogle = window.adsbygoogle || []).push({})
     return true
@@ -92,7 +103,7 @@ export function pushSlot(key) {
 
 /** Test helper: forget loader/push state between cases. */
 export function resetAdsenseForTests() {
-  pushedSlots.clear()
+  pushedSlots = new WeakSet()
   loadPromise = null
   loadFailed = false
   document.getElementById(SCRIPT_ID)?.remove()

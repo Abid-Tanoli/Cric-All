@@ -1,5 +1,7 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { Fragment, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
+import { ListAd } from "../components/ads/AdSlot";
+import { LIST_AD_SPACING, listAdPositions } from "../components/ads/placements";
 import PlayerCard, { playerRoleOf } from "../components/PlayerCard";
 import { api } from "../services/api";
 import LocationFilters, { locationQueryFromSearchParams } from "../components/LocationFilters";
@@ -94,6 +96,7 @@ export default function Players() {
   const filteredPlayers = players.filter(p =>
     p.name?.toLowerCase().includes(search.toLowerCase()) && matchesRole(p, filterRole)
   );
+  const adPositions = listAdPositions(filteredPlayers.length, LIST_AD_SPACING.cards);
 
   const ownFilters = (filterTeam ? 1 : 0) + (filterRole ? 1 : 0);
   const filterCount = useFilterCount(URL_FILTER_KEYS, ownFilters);
@@ -137,10 +140,16 @@ export default function Players() {
         <LoadingWithTimeout label="Loading players..." />
       ) : filteredPlayers.length ? (
         <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {filteredPlayers.map((player) => (
-            <li key={player._id} className="flex">
-              <PlayerCard player={player} />
-            </li>
+          {filteredPlayers.map((player, index) => (
+            <Fragment key={player._id}>
+              {/* Z1 (§7): a full-width unit after whole rows of cards. */}
+              {adPositions.includes(index) ? (
+                <ListAd as="li" ordinal={adPositions.indexOf(index)} className="col-span-full" />
+              ) : null}
+              <li className="flex">
+                <PlayerCard player={player} />
+              </li>
+            </Fragment>
           ))}
         </ul>
       ) : (

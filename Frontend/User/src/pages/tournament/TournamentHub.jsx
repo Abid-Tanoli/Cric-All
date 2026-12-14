@@ -18,6 +18,7 @@ import PhotosTab from "./tabs/PhotosTab";
 import VideosTab from "./tabs/VideosTab";
 import ArticlesTab from "./tabs/ArticlesTab";
 import ArticleDetail from "./tabs/ArticleDetail";
+import AdSlot from "../../components/ads/AdSlot";
 
 // The legacy page is kept verbatim. If `/series/:id` turns out to be a Series,
 // Event or Match rather than a Tournament, the hub hands the URL straight to it
@@ -150,6 +151,7 @@ export default function TournamentHub() {
   ) : (
     <DetailLayout
       rail={showSidebar ? <TournamentSidebar standings={standings} bracket={bracket} stats={stats} /> : null}
+      railAd={<AdSlot zone="rail" />}
       railLabel="Table and leaders"
     >
       {TabComponent ? <TabComponent {...params} /> : null}

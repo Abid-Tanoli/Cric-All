@@ -1,4 +1,6 @@
-import React, { useCallback, useEffect, useMemo, useState } from "react";
+import React, { Fragment, useCallback, useEffect, useMemo, useState } from "react";
+import { ListAd } from "../components/ads/AdSlot";
+import { LIST_AD_SPACING, listAdPositions } from "../components/ads/placements";
 import { Link, useSearchParams } from "react-router-dom";
 import { api } from "../services/api";
 import SeriesCard from "../components/cricapi/SeriesCard";
@@ -172,6 +174,7 @@ export default function SeriesList() {
     (!filter || event.eventType === filter) &&
     (!statusFilter || event.status === statusFilter)
   ));
+  const adPositions = listAdPositions(localEvents.length, LIST_AD_SPACING.cards);
 
   // Reuse the shared award builder so the same `winner`/`runnerUp` rule the
   // tournament page uses decides whether a completed card names a champion.
@@ -284,37 +287,43 @@ export default function SeriesList() {
           <ErrorState title="Tournaments did not load" description={localError} onRetry={loadData} />
         ) : localEvents.length ? (
           <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {localEvents.map((event) => {
+            {localEvents.map((event, index) => {
               const status = STATUS_BADGE[event.status] || STATUS_BADGE.upcoming;
               const champion = championByEvent.get(String(event._id));
               return (
-                <li key={event._id} className="flex">
-                  <EntityCard
-                    as={Link}
-                    to={`/series/${event.slug || event._id}`}
-                    className="w-full"
-                    title={event.name}
-                    subtitle={typeLabel(event.eventType || "event")}
-                    logo={event.logo}
-                    badge={
-                      <Badge data-testid={`local-status-${event._id}`} variant={status.variant}>
-                        {status.label}
-                      </Badge>
-                    }
-                    meta={[
-                      { label: `${event.teams?.length || 0} teams`, icon: "users" },
-                      { label: `${event.matches?.length || 0} matches`, icon: "bat" },
-                      ...(event.startDate ? [{ label: formatStart(event.startDate), icon: "calendar" }] : []),
-                    ]}
-                  >
-                    {champion ? (
-                      <p data-testid={`local-champion-${event._id}`} className="flex min-w-0 items-center gap-1.5 text-muted-foreground">
-                        <Icon name="trophy" />
-                        <span className="truncate">Champions: <span className="font-semibold text-foreground">{champion}</span></span>
-                      </p>
-                    ) : null}
-                  </EntityCard>
-                </li>
+                <Fragment key={event._id}>
+                  {/* Z1 (§7): a full-width unit after whole rows of cards. */}
+                  {adPositions.includes(index) ? (
+                    <ListAd as="li" ordinal={adPositions.indexOf(index)} className="col-span-full" />
+                  ) : null}
+                  <li className="flex">
+                    <EntityCard
+                      as={Link}
+                      to={`/series/${event.slug || event._id}`}
+                      className="w-full"
+                      title={event.name}
+                      subtitle={typeLabel(event.eventType || "event")}
+                      logo={event.logo}
+                      badge={
+                        <Badge data-testid={`local-status-${event._id}`} variant={status.variant}>
+                          {status.label}
+                        </Badge>
+                      }
+                      meta={[
+                        { label: `${event.teams?.length || 0} teams`, icon: "users" },
+                        { label: `${event.matches?.length || 0} matches`, icon: "bat" },
+                        ...(event.startDate ? [{ label: formatStart(event.startDate), icon: "calendar" }] : []),
+                      ]}
+                    >
+                      {champion ? (
+                        <p data-testid={`local-champion-${event._id}`} className="flex min-w-0 items-center gap-1.5 text-muted-foreground">
+                          <Icon name="trophy" />
+                          <span className="truncate">Champions: <span className="font-semibold text-foreground">{champion}</span></span>
+                        </p>
+                      ) : null}
+                    </EntityCard>
+                  </li>
+                </Fragment>
               );
             })}
           </ul>
