@@ -32,6 +32,7 @@ import {
   createOrgMatchSchema,
   createOrgEventSchema,
   respondMatchRequestSchema,
+  respondTournamentInviteSchema,
   setOrgMatchSquadsSchema,
   updateOrgEventSchema,
   updateOrgMatchSchema,
@@ -93,6 +94,9 @@ import {
   getOrgTournamentPointsTable,
   getOrgTournamentSquad,
   linkOrgSeriesMatch,
+  listOrgTournamentInvites,
+  listReceivedTournamentInvites,
+  respondToTournamentInvite,
   listOrgSeries,
   listOrgTournaments,
   previewOrgTournamentFixtures,
@@ -420,9 +424,22 @@ router.get('/:id/tournaments/:tournamentId', ...tournamentRead, getOrgTournament
 router.put('/:id/tournaments/:tournamentId', ...tournamentWrite, updateOrgTournament);
 router.delete('/:id/tournaments/:tournamentId', ...tournamentDelete, deleteOrgTournament);
 
-// Teams entered in a tournament. Guest teams from another organization are
-// registered here by the host, so this is a competition-level edit.
+// Teams entered in a tournament. The host's own teams join at once; another
+// club's team is invited and joins when that club accepts (QA gap 6).
 router.post('/:id/tournaments/:tournamentId/teams', ...tournamentWrite, addOrgTournamentTeams);
+router.get('/:id/tournaments/:tournamentId/invites', ...tournamentRead, listOrgTournamentInvites);
+
+// Invites this club received for its teams, and its answer. Answering enters
+// the club's team in somebody else's tournament, so it needs the same
+// permission as running a competition (owner/admin).
+router.get('/:id/tournament-invites', ...competitionRead, listReceivedTournamentInvites);
+router.post(
+  '/:id/tournament-invites/:tournamentId/respond',
+  ...competitionWrite,
+  validateObjectId('tournamentId'),
+  validate(respondTournamentInviteSchema),
+  respondToTournamentInvite
+);
 router.delete(
   '/:id/tournaments/:tournamentId/teams/:teamId',
   ...tournamentWrite,

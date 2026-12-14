@@ -16,10 +16,10 @@ import {
   deleteOrgSponsor,
   getOrgTournament,
   getOrgTournamentFixtures,
+  getOrgTournamentInvites,
   getOrgTournamentSquad,
   getTeamRoster,
   listOrgSponsors,
-  listPublicTeams,
   recomputeOrgTournamentPoints,
   removeOrgTournamentTeam,
   reorderOrgSponsors,
@@ -32,6 +32,7 @@ import {
   uploadOrgSponsorLogo,
 } from "../../services/organizationApi";
 import { TeamPicker, TournamentForm } from "./CompetitionForms";
+import ClubTeamSearch from "./ClubTeamSearch";
 import FixtureWizard from "./FixtureWizard";
 import { seriesStateFromFixtures } from "../../lib/fixtureWizard";
 import { MatchSetup } from "./OrgMatches";
@@ -58,6 +59,7 @@ export default function OrgTournamentDetail({ orgId, tournamentId, access, ownTe
   const [detail, setDetail] = useState(null);
   const [fixtures, setFixtures] = useState([]);
   const [squads, setSquads] = useState([]);
+  const [invites, setInvites] = useState([]);
   const [loading, setLoading] = useState(true);
   const [err, setErr] = useState("");
   const [notice, setNotice] = useState(null);
@@ -80,14 +82,16 @@ export default function OrgTournamentDetail({ orgId, tournamentId, access, ownTe
     setLoading(true);
     setErr("");
     try {
-      const [nextDetail, nextFixtures, nextSquads] = await Promise.all([
+      const [nextDetail, nextFixtures, nextSquads, nextInvites] = await Promise.all([
         getOrgTournament(orgId, tournamentId),
         getOrgTournamentFixtures(orgId, tournamentId),
         getOrgTournamentSquad(orgId, tournamentId),
+        getOrgTournamentInvites(orgId, tournamentId).catch(() => []),
       ]);
       setDetail(nextDetail);
       setFixtures(asArray(nextFixtures));
       setSquads(asArray(nextSquads));
+      setInvites(asArray(nextInvites));
     } catch (error) {
       setErr(competitionErrorMessage(error, "Could not load the tournament."));
     } finally {
@@ -176,6 +180,7 @@ export default function OrgTournamentDetail({ orgId, tournamentId, access, ownTe
           detail={detail}
           canManage={canManage}
           availableTeams={availableTeams}
+          pendingInvites={invites.filter((invite) => invite.status === "pending")}
           onSaved={(message) => {
             setNotice({ kind: "success", text: message });
             refresh();
@@ -189,6 +194,7 @@ export default function OrgTournamentDetail({ orgId, tournamentId, access, ownTe
           orgId={orgId}
           tournamentId={tournamentId}
           detail={detail}
+          invites={invites}
           ownTeams={ownTeams}
           canManage={canManage}
           onSaved={(message) => {
@@ -288,7 +294,7 @@ export default function OrgTournamentDetail({ orgId, tournamentId, access, ownTe
   );
 }
 
-function OverviewTab({ orgId, detail, canManage, availableTeams, onSaved, onError }) {
+function OverviewTab({ orgId, detail, canManage, availableTeams, pendingInvites = [], onSaved, onError }) {
   const [editing, setEditing] = useState(false);
   const [busy, setBusy] = useState(false);
   const [content, setContent] = useState(() => ({
@@ -380,6 +386,7 @@ function OverviewTab({ orgId, detail, canManage, availableTeams, onSaved, onErro
             <TournamentForm
               initial={detail}
               availableTeams={availableTeams}
+              pendingInvites={pendingInvites}
               onSave={async (payload) => {
                 await updateOrgTournament(orgId, detail._id, payload);
                 setEditing(false);
@@ -491,37 +498,25 @@ function OverviewTab({ orgId, detail, canManage, availableTeams, onSaved, onErro
   );
 }
 
-function TeamsTab({ orgId, tournamentId, detail, ownTeams, canManage, onSaved, onError }) {
-  const [guestQuery, setGuestQuery] = useState("");
-  const [guestResults, setGuestResults] = useState([]);
-  const [guestBusy, setGuestBusy] = useState(false);
+export function TeamsTab({ orgId, tournamentId, detail, invites = [], ownTeams, canManage, onSaved, onError }) {
   const [busy, setBusy] = useState(false);
 
   const selectedIds = uniqueIds(detail.teams || []);
-
-  const searchGuest = async (event) => {
-    event.preventDefault();
-    const query = guestQuery.trim();
-    if (!query) return;
-    setGuestBusy(true);
-    onError("");
-    try {
-      const results = asArray(await listPublicTeams({ search: query, limit: 20 }));
-      setGuestResults(results.filter((team) => !selectedIds.includes(idOf(team))));
-    } catch (error) {
-      onError(competitionErrorMessage(error, "Could not search for teams."));
-    } finally {
-      setGuestBusy(false);
-    }
-  };
+  const waiting = invites.filter((invite) => invite.status === "pending");
+  const declined = invites.filter((invite) => invite.status === "declined");
+  const invitedIds = waiting.map((invite) => idOf(invite.team));
 
   const addTeam = async (teamId) => {
     setBusy(true);
     onError("");
     try {
-      await addOrgTournamentTeams(orgId, tournamentId, [teamId]);
-      setGuestResults((prev) => prev.filter((team) => idOf(team) !== teamId));
-      onSaved("Team added to the tournament.");
+      const response = await addOrgTournamentTeams(orgId, tournamentId, [teamId]);
+      const invited = response?.invited || [];
+      onSaved(
+        invited.length
+          ? `Invite sent to ${invited[0].club?.name || "that club"}. ${invited[0].team?.name || "Their team"} joins once they accept.`
+          : "Team added to the tournament."
+      );
     } catch (error) {
       onError(competitionErrorMessage(error, "Could not add that team."));
     } finally {
@@ -538,6 +533,20 @@ function TeamsTab({ orgId, tournamentId, detail, ownTeams, canManage, onSaved, o
       onSaved("Team removed from the tournament.");
     } catch (error) {
       onError(competitionErrorMessage(error, "Could not remove that team."));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const withdraw = async (invite) => {
+    if (!window.confirm(`Withdraw the invite to ${invite.team?.name}?`)) return;
+    setBusy(true);
+    onError("");
+    try {
+      await removeOrgTournamentTeam(orgId, tournamentId, idOf(invite.team));
+      onSaved(`Invite to ${invite.team?.name} withdrawn.`);
+    } catch (error) {
+      onError(competitionErrorMessage(error, "Could not withdraw the invite."));
     } finally {
       setBusy(false);
     }
@@ -564,6 +573,45 @@ function TeamsTab({ orgId, tournamentId, detail, ownTeams, canManage, onSaved, o
             ))}
           </div>
         )}
+        {waiting.length || declined.length ? (
+          <>
+            <p className="mt-4 text-sm font-semibold text-foreground">Invited from other clubs</p>
+            <ul className="mt-2 space-y-2" aria-label="Invited teams">
+              {waiting.map((invite) => (
+                <li
+                  key={idOf(invite.team)}
+                  className={`${cardSubtle} flex flex-wrap items-center justify-between gap-2`}
+                >
+                  <div className="min-w-0">
+                    <p className="text-sm font-bold">{invite.team?.name}</p>
+                    <p className="text-sm text-muted-foreground">Waiting for {invite.club?.name} to accept</p>
+                  </div>
+                  {canManage ? (
+                    <Button variant="outline" type="button" onClick={() => withdraw(invite)} disabled={busy}>
+                      Withdraw
+                    </Button>
+                  ) : null}
+                </li>
+              ))}
+              {declined.map((invite) => (
+                <li
+                  key={idOf(invite.team)}
+                  className={`${cardSubtle} flex flex-wrap items-center justify-between gap-2`}
+                >
+                  <div className="min-w-0">
+                    <p className="text-sm font-bold">{invite.team?.name}</p>
+                    <p className="text-sm text-destructive">{invite.club?.name} declined</p>
+                  </div>
+                  {canManage ? (
+                    <Button variant="outline" type="button" onClick={() => addTeam(idOf(invite.team))} disabled={busy}>
+                      Ask again
+                    </Button>
+                  ) : null}
+                </li>
+              ))}
+            </ul>
+          </>
+        ) : null}
       </Card>
 
       {canManage ? (
@@ -580,34 +628,18 @@ function TeamsTab({ orgId, tournamentId, detail, ownTeams, canManage, onSaved, o
             />
           </div>
 
-          <h3 className={`${sectionTitle} mt-6`}>Invited guest teams</h3>
-          <p className="mt-1 text-sm font-semibold text-muted-foreground">
-            Search the public team catalogue and enter another club&apos;s side as a guest.
+          <h3 className={`${sectionTitle} mt-6`}>Teams from other clubs</h3>
+          <p className="mt-1 text-sm text-muted-foreground">
+            The other club gets an invite. Their team joins the tournament once they accept.
           </p>
-          <form onSubmit={searchGuest} className="mt-3 flex flex-wrap gap-2">
-            <Input
-              value={guestQuery}
-              onChange={(event) => setGuestQuery(event.target.value)}
-              placeholder="Search teams…"
-              className="max-w-sm"
+          <div className="mt-3">
+            <ClubTeamSearch
+              orgId={orgId}
+              excludeIds={[...selectedIds, ...invitedIds]}
+              onPick={(team) => addTeam(idOf(team))}
+              busy={busy}
             />
-            <Button variant="outline" type="submit" disabled={guestBusy}>
-              {guestBusy ? "Searching…" : "Search"}
-            </Button>
-          </form>
-          {guestResults.length ? (
-            <div className="mt-3">
-              <TeamPicker
-                teams={guestResults.filter((team) => !selectedIds.includes(idOf(team)))}
-                selected={[]}
-                onToggle={addTeam}
-                disabled={busy}
-              />
-            </div>
-          ) : null}
-          <p className="mt-3 text-sm font-bold capitalize text-muted-foreground">
-            Guest teams keep their own roster; the host organization runs the competition.
-          </p>
+          </div>
         </Card>
       ) : null}
     </div>

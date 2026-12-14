@@ -255,6 +255,17 @@ export const addOrgTournamentTeams = (orgId, tournamentId, teamIds) =>
 export const removeOrgTournamentTeam = (orgId, tournamentId, teamId) =>
   unwrap(api.delete(`/organizations/${orgId}/tournaments/${tournamentId}/teams/${teamId}`));
 
+// QA gap 6: another club's team is invited to a tournament and joins when that
+// club accepts. The host lists whom it invited; the invited club lists and
+// answers the invites it received.
+export const getOrgTournamentInvites = (orgId, tournamentId) =>
+  unwrap(api.get(`/organizations/${orgId}/tournaments/${tournamentId}/invites`));
+
+export const listTournamentInvites = (orgId) => unwrap(api.get(`/organizations/${orgId}/tournament-invites`));
+
+export const respondToTournamentInvite = (orgId, tournamentId, teamId, decision) =>
+  unwrap(api.post(`/organizations/${orgId}/tournament-invites/${tournamentId}/respond`, { teamId, decision }));
+
 export const setOrgTournamentGroups = (orgId, tournamentId, groups) =>
   unwrap(api.put(`/organizations/${orgId}/tournaments/${tournamentId}/groups`, { groups }));
 

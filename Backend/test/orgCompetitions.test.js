@@ -461,7 +461,7 @@ test("the guest organization cannot edit the host's tournament or its match", as
 // ---------------------------------------------------------------------------
 // Guest teams
 // ---------------------------------------------------------------------------
-test("a guest team may play once registered in the host tournament, but not before", async () => {
+test("another club's team plays in the host tournament only after that club accepts the invite", async () => {
   const w = await makeWorld();
   const token = generateToken(w.ownerA);
   const o = `/organizations/${w.orgA._id}`;
@@ -485,9 +485,27 @@ test("a guest team may play once registered in the host tournament, but not befo
   assert.strictEqual(unregistered.status, 422);
   assert.strictEqual(unregistered.body?.code, "TOURNAMENT_TEAM_NOT_REGISTERED");
 
-  // Register B's team in A's tournament, then it is a legitimate participant.
+  // Adding B's team to A's tournament only invites it (QA gap 6, see
+  // tournamentInvites.test.js): it is not entered yet, so no fixture.
   const added = await call("POST", `${o}/tournaments/${w.tournamentA._id}/teams`, token, { teamIds: [w.teamB1._id] });
   assert.strictEqual(added.status, 200, JSON.stringify(added.body));
+  assert.deepStrictEqual(added.body.invited?.map((entry) => String(entry.team._id)), [String(w.teamB1._id)]);
+  const waiting = await call("POST", `${o}/matches`, token, {
+    teams: [w.teamA1._id, w.teamB1._id],
+    tournamentId: w.tournamentA._id,
+    startAt: new Date().toISOString(),
+  });
+  assert.strictEqual(waiting.status, 422);
+  assert.strictEqual(waiting.body?.code, "TOURNAMENT_TEAM_NOT_REGISTERED");
+
+  // B's owner accepts; now the team is a legitimate participant.
+  const accepted = await call(
+    "POST",
+    `/organizations/${w.orgB._id}/tournament-invites/${w.tournamentA._id}/respond`,
+    generateToken(w.ownerB),
+    { teamId: String(w.teamB1._id), decision: "accept" },
+  );
+  assert.strictEqual(accepted.status, 200, JSON.stringify(accepted.body));
 
   const fixture = await call("POST", `${o}/matches`, token, {
     teams: [w.teamA1._id, w.teamB1._id],
