@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { api } from "../services/api";
 import FormTracker from "../components/FormTracker";
+import DetailPageSkeleton from "../components/DetailPageSkeleton";
 import SafeImage from "../../../Shared/components/SafeImage.jsx";
 import { featureFlags } from "../config/features";
 import { useCommunityConfig } from "../community/CommunityConfigContext";
@@ -94,13 +95,7 @@ export default function PlayerProfile() {
     setLoading(false);
   };
 
-  if (loading) {
-    return (
-      <div className="page-container py-16 text-center text-muted-foreground" role="status">
-        Loading profile...
-      </div>
-    );
-  }
+  if (loading) return <DetailPageSkeleton label="Loading profile..." />;
 
   if (!player) {
     return (
