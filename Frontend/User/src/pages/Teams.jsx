@@ -1,5 +1,7 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { Fragment, useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
+import { ListAd } from "../components/ads/AdSlot";
+import { LIST_AD_SPACING, planOrdinal, sectionAdPlan } from "../components/ads/placements";
 import { api } from "../services/api";
 import LoadingWithTimeout from "../components/LoadingWithTimeout";
 import LocationFilters, { locationQueryFromSearchParams } from "../components/LocationFilters";
@@ -109,6 +111,9 @@ export default function Teams() {
     }
   });
 
+  const teamGroups = Object.entries(groupedTeams);
+  const adPlan = sectionAdPlan(teamGroups.map(([, catTeams]) => catTeams.length), LIST_AD_SPACING.cards);
+
   const filterCount = useFilterCount(URL_FILTER_KEYS, activeCategory !== "all" ? 1 : 0);
 
   return (
@@ -152,23 +157,33 @@ export default function Teams() {
           description="Check back later for new teams."
         />
       ) : (
-        Object.entries(groupedTeams).map(([category, catTeams]) => {
+        teamGroups.map(([category, catTeams], section) => {
           const headingId = `teams-${category.toLowerCase()}`;
+          const adBefore = (index) => planOrdinal(adPlan, section, index);
           return (
-            <section key={category} aria-labelledby={headingId} className="space-y-4">
-              <SectionHeader
-                id={headingId}
-                title={PLURAL[category] || category}
-                count={`${catTeams.length} team${catTeams.length > 1 ? "s" : ""}`}
-              />
-              <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                {catTeams.map((team) => (
-                  <li key={team._id} className="flex">
-                    <TeamCard team={team} />
-                  </li>
-                ))}
-              </ul>
-            </section>
+            <Fragment key={category}>
+              {/* Z1 (§7): between categories, or after whole rows of cards. */}
+              {adBefore(0) >= 0 ? <ListAd ordinal={adBefore(0)} /> : null}
+              <section aria-labelledby={headingId} className="space-y-4">
+                <SectionHeader
+                  id={headingId}
+                  title={PLURAL[category] || category}
+                  count={`${catTeams.length} team${catTeams.length > 1 ? "s" : ""}`}
+                />
+                <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                  {catTeams.map((team, index) => (
+                    <Fragment key={team._id}>
+                      {index > 0 && adBefore(index) >= 0 ? (
+                        <ListAd as="li" ordinal={adBefore(index)} className="col-span-full" />
+                      ) : null}
+                      <li className="flex">
+                        <TeamCard team={team} />
+                      </li>
+                    </Fragment>
+                  ))}
+                </ul>
+              </section>
+            </Fragment>
           );
         })
       )}

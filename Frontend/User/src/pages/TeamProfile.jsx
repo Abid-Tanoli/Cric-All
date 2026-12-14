@@ -18,6 +18,7 @@ import {
   formatDecimal,
 } from '../components/TeamOverviewCards';
 import { Button } from '@shared/ui/shadcn';
+import AdSlot from '../components/ads/AdSlot';
 import {
   DetailLayout,
   DetailTabs,
@@ -349,9 +350,12 @@ export default function TeamProfile() {
 
       <FormGuide form={ranking?.form} />
 
+      {/* Z2 (§7): after the stat tiles; Z4 in the rail from 1280px. */}
+      <AdSlot />
+
       <DetailTabs label="Team sections" tabs={tabs} value={activeTab} onValueChange={setActiveTab}>
         {activeTab === 'about' && (
-          <DetailLayout rail={performersRail} railLabel="Top performers">
+          <DetailLayout rail={performersRail} railAd={<AdSlot zone="rail" />} railLabel="Top performers">
             {liveMatches.length > 0 && (
               <section aria-labelledby="team-live-heading" className="space-y-3">
                 <SectionHeader id="team-live-heading" title="Live now" />

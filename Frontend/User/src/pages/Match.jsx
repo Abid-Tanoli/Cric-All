@@ -339,8 +339,14 @@ const Match = () => {
         <MatchActions match={match} />
       </nav>
       <ToastNotifications events={events} />
-      {/* Z3 (§7): under the open tab's content, never above the score. */}
-      <EnhancedMatchTabs matchId={matchId} match={match} afterContent={<AdSlot />} />
+      {/* Z3 (§7): under the open tab's content, never above the score, below
+          1280px. From 1280 the one unit sits in the right rail instead (Z4). */}
+      <EnhancedMatchTabs
+        matchId={matchId}
+        match={match}
+        afterContent={<AdSlot className="xl:hidden" />}
+        railAd={<AdSlot zone="rail" />}
+      />
       <div className="page-container">
         <SponsorStrip sponsors={sponsors} compact />
       </div>

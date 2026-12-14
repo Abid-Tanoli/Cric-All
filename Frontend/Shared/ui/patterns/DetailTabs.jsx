@@ -178,16 +178,24 @@ export function DetailTabs({
 /**
  * The body of a detail page under its tabs: the content, and from 1280px a
  * 300px rail on the right (sticky under the header). Below 1280 the rail
- * drops under the content, so nothing in it is lost on a phone. The rail is
- * where the desktop ad unit (Z4) goes in D6.
+ * drops under the content, so nothing in it is lost on a phone.
+ *
+ * `railAd` is the desktop ad unit (Z4, an AdSlot in the rail zone) under the
+ * rail. When it is drawn (it carries the `ad-rail` class), the rail runs the
+ * full height of the content and only the ad stays in view, so a tall rail is
+ * never cut off at the bottom of the screen. With ads off nothing changes.
  */
-export function DetailLayout({ rail, railLabel, children, className }) {
+export function DetailLayout({ rail, railAd, railLabel, children, className }) {
   if (!rail) return <div className={cn('min-w-0 space-y-6', className)}>{children}</div>
   return (
     <div className={cn('grid gap-6 xl:grid-cols-[minmax(0,1fr)_300px] xl:items-start', className)}>
       <div className="min-w-0 space-y-6">{children}</div>
-      <aside aria-label={railLabel} className="min-w-0 space-y-6 xl:sticky xl:top-[calc(var(--app-header-h,0px)+4rem)]">
+      <aside
+        aria-label={railLabel}
+        className="min-w-0 space-y-6 [--ad-rail-offset:4rem] xl:sticky xl:top-[calc(var(--app-header-h,0px)+4rem)] xl:has-[.ad-rail]:static xl:has-[.ad-rail]:self-stretch"
+      >
         {rail}
+        {railAd}
       </aside>
     </div>
   )

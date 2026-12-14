@@ -1,4 +1,4 @@
-﻿import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   PRIMARY_TABS, MORE_TABS, idOf, sameId, longTeamName,
   number, formatOvers, collectPlayers, currentInningsOf, getTeamById,
@@ -71,7 +71,7 @@ const moreLabelClass = (index) =>
 const TAB_CLASS =
   "rounded-none border-b-2 border-transparent px-2 sm:px-3 hover:text-foreground data-[state=active]:border-link data-[state=active]:bg-transparent data-[state=active]:text-link data-[state=active]:shadow-none";
 
-const EnhancedMatchTabs = ({ match, matchId, afterContent = null }) => {
+const EnhancedMatchTabs = ({ match, matchId, afterContent = null, railAd = null }) => {
   // A manually entered (paper) match has no ball-by-ball timeline, so the
   // live/commentary/overs tabs are hidden and the page opens on the scorecard.
   const isManual = match?.source === "manual";
@@ -268,9 +268,10 @@ const EnhancedMatchTabs = ({ match, matchId, afterContent = null }) => {
               />
               </div>
             </section>
-            <aside className="space-y-3 sm:space-y-4 min-w-0">
+            <aside className="space-y-3 sm:space-y-4 min-w-0 [--ad-rail-offset:6rem]">
               <div className="match-card"><MiniInfo match={match} /></div>
               <div className="match-card"><ScoreBreakdown match={match} /></div>
+              {railAd}
             </aside>
           </div>
         )}
@@ -324,9 +325,11 @@ const EnhancedMatchTabs = ({ match, matchId, afterContent = null }) => {
         {effectiveTab === "wagon" && <WagonWheelTab match={match} players={players} />}
           </div>
           {/* Desktop only: keeps the match context beside long tables. */}
-          <aside className="hidden min-w-0 space-y-4 xl:block" aria-label="Match details">
+          <aside className="hidden min-w-0 space-y-4 xl:block [--ad-rail-offset:6rem]" aria-label="Match details">
             <div className="match-card"><MiniInfo match={match} /></div>
             <div className="match-card"><ScoreBreakdown match={match} /></div>
+            {/* Z4 (1280+): the rail is as tall as the tab, so the ad stays in view. */}
+            {railAd}
           </aside>
           </div>
         )}

@@ -1,5 +1,7 @@
-import React from "react";
+import React, { Fragment } from "react";
 import { Link } from "react-router-dom";
+import { ListAd } from "../../components/ads/AdSlot";
+import { LIST_AD_SPACING, planOrdinal, sectionAdPlan } from "../../components/ads/placements";
 import { isFinished, matchRowStatus, matchRowTeams } from "../../utils/matchRow";
 import LevelFilter from "../../components/LevelFilter";
 import AgeFilter from "../../components/AgeFilter";
@@ -112,6 +114,8 @@ export default function SimpleMatches({ activeTab, onTabChange, live, results, u
     results,
   }[activeTab] || [];
   const groups = groupByTournament(rows);
+  // Z1 (§7): between tournament cards, after about 6 rows, then every ~1,500px.
+  const adPlan = sectionAdPlan(groups.map((group) => group.matches.length), LIST_AD_SPACING.groups);
 
   return (
     <div className="page-container space-y-4 pb-8">
@@ -134,9 +138,15 @@ export default function SimpleMatches({ activeTab, onTabChange, live, results, u
         {/* One card per tournament; two columns from 1024px so wide screens are used. */}
         {groups.length > 0 ? (
           <div className="grid gap-4 lg:grid-cols-2 lg:items-start">
-            {groups.map((group, index) => (
-              <TournamentGroup key={group.key || "other"} group={group} index={index} />
-            ))}
+            {groups.map((group, index) => {
+              const ad = planOrdinal(adPlan, index, 0);
+              return (
+                <Fragment key={group.key || "other"}>
+                  {ad >= 0 ? <ListAd ordinal={ad} className="lg:col-span-2" /> : null}
+                  <TournamentGroup group={group} index={index} />
+                </Fragment>
+              );
+            })}
           </div>
         ) : null}
 

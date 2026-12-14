@@ -204,6 +204,8 @@ export default function SimpleHome({ matches = [], loading = false, tournaments 
   // on a desktop. One unit either way, never two.
   const desktop = useMediaQuery("(min-width: 1024px)", false);
   const firstLoad = loading && matches.length === 0;
+  // No unit on a Home without scores (AdSense: no ads without content).
+  const showAd = live.length + results.length > 0;
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -258,7 +260,7 @@ export default function SimpleHome({ matches = [], loading = false, tournaments 
             ) : null}
 
             {/* Ads stay below the scores and away from scoring (AdSlot decides). */}
-            {!desktop ? <AdSlot /> : null}
+            {showAd && !desktop ? <AdSlot /> : null}
 
             {next.length > 0 ? (
               <Section id="home-next" title="Coming up" action={<MoreLink to="/live">All matches</MoreLink>}>
@@ -311,7 +313,7 @@ export default function SimpleHome({ matches = [], loading = false, tournaments 
 
             <CommunityPreview />
 
-            {desktop ? <AdSlot /> : null}
+            {showAd && desktop ? <AdSlot size="box" /> : null}
           </aside>
         </div>
 

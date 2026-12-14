@@ -5,6 +5,7 @@ import TournamentAwardsShowcase from "../../../components/TournamentAwardsShowca
 import TournamentChampionCard from "../../../components/TournamentChampionCard";
 import { teamShortName } from "../../../utils/teamDisplay";
 import { StatGrid, StatTile } from "@shared/ui/patterns";
+import AdSlot from "../../../components/ads/AdSlot";
 
 function MiniMatchLink({ match }) {
   return (
@@ -53,6 +54,9 @@ export default function HomeTab({ tournament, content, matches = [], stats = {},
         <StatTile label="Wickets" value={totalWickets} />
         <StatTile label="Sixes" value={sixes} hint={`${fours} fours`} />
       </StatGrid>
+
+      {/* Z2 (§7): after the stat tiles, on the tournament's Home tab. */}
+      <AdSlot />
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div className="bg-card rounded-xl p-6 border border-border">

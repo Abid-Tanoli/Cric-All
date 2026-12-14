@@ -38,6 +38,8 @@ function adsenseVerificationMeta(clientId) {
 
 // Default-off builds contain no AdSense code at all: every AdSlot import is
 // resolved to a null component, so no ad script URL is present in dist/assets.
+// VITE_ADS_PREVIEW=true (local layout check) keeps the real AdSlot; it draws
+// the boxes and never loads the script.
 function adsenseDisabledBuild(enabled) {
   if (enabled) return null
   return {
@@ -57,7 +59,7 @@ export default defineConfig(({ mode }) => {
     plugins: [
       brandHtmlPlugin('user'),
       adsenseVerificationMeta(env.VITE_ADSENSE_CLIENT),
-      adsenseDisabledBuild(env.VITE_ADS_ENABLED === 'true'),
+      adsenseDisabledBuild(env.VITE_ADS_ENABLED === 'true' || env.VITE_ADS_PREVIEW === 'true'),
       // Cookieless site analytics in production builds; VITE_AHREFS_ANALYTICS_KEY=off removes it.
       ahrefsAnalytics(env.VITE_AHREFS_ANALYTICS_KEY),
       react(),
