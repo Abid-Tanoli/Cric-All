@@ -67,6 +67,23 @@ describe("player profile stats and identity", () => {
     });
   });
 
+  it("keeps the page at least one screen tall while the profile loads", () => {
+    // A short loading state let the footer show above the fold, then jump away
+    // when the profile arrived (CLS 0.62 on a 375x812 phone).
+    api.get.mockImplementation(() => new Promise(() => {}));
+    render(
+      <MemoryRouter initialEntries={["/players/player-1"]}>
+        <Routes>
+          <Route path="/players/:playerId" element={<PlayerProfile />} />
+        </Routes>
+      </MemoryRouter>,
+    );
+
+    const status = screen.getByRole("status");
+    expect(status).toHaveTextContent("Loading profile...");
+    expect(status).toHaveClass("min-h-screen");
+  });
+
   it("renders derived career figures and keeps role and batting-position badges", async () => {
     render(
       <MemoryRouter initialEntries={["/players/player-1"]}>

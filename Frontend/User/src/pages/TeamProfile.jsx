@@ -8,6 +8,7 @@ import BattingPositionBadge from '@shared/components/BattingPositionBadge';
 import { locationLine } from '../../../Shared/utils/locationDisplay.js';
 import { orgTypeIcon, orgTypeLabel, teamRoleLabel } from '../../../Shared/orgTypes.js';
 import SquadManager from '../components/SquadManager';
+import DetailPageSkeleton from '../components/DetailPageSkeleton';
 import { getMyOrgAccess, removeOrgTeamPlayers } from '../services/organizationApi';
 import { PERMISSIONS, can } from '../lib/orgUi';
 import { useStoredUser } from './auth/auth';
@@ -171,13 +172,7 @@ export default function TeamProfile() {
     ...(communityEnabled ? [{ value: 'posts', label: 'Posts' }] : []),
   ];
 
-  if (loading) {
-    return (
-      <div className="page-container py-16 text-center text-muted-foreground" role="status">
-        Loading team...
-      </div>
-    );
-  }
+  if (loading) return <DetailPageSkeleton label="Loading team..." />;
 
   if (!profile) {
     return (

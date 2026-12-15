@@ -178,6 +178,23 @@ afterEach(() => {
 });
 
 describe("Team page overview — live, upcoming, recent, performers", () => {
+  it("keeps the page at least one screen tall while the team loads", () => {
+    // A one-line loading state let the footer show above the fold and jump
+    // away when the team arrived (CLS 1.12 at 375x812 on a slow connection).
+    api.get.mockImplementation(() => new Promise(() => {}));
+    render(
+      <MemoryRouter initialEntries={[`/teams/${TEAM_ID}`]}>
+        <Routes>
+          <Route path="/teams/:id" element={<TeamProfile />} />
+        </Routes>
+      </MemoryRouter>,
+    );
+
+    const status = screen.getByRole("status");
+    expect(status).toHaveTextContent("Loading team...");
+    expect(status).toHaveClass("min-h-screen");
+  });
+
   it("shows the live fixture, upcoming fixtures and recent results on the first visible tab", async () => {
     renderTeam(fullProfile);
 
