@@ -76,7 +76,7 @@ Tri-series ki tareekh par tarteeb: [07-TRI-SERIES.md](07-TRI-SERIES.md) §3.
 | ID | Kaam | Branch | Mukammal jab | Size | Depend |
 |---|---|---|---|---|---|
 | T5.1 | Match/tournament share card + WhatsApp (R12) | `feat/share-match` | Crawler test | M | T0.9 |
-| T5.2 | Sitemap, meta, JSON-LD. Per-route meta, canonical aur Organization JSON-LD **MERGED** PR #110, noindex #111, `/news` meta #113, dynamic sitemap #114, **deploy 30 Nov** | `feat/seo-public` | Sirf public records | M | — |
+| T5.2 | Sitemap, meta, JSON-LD. Per-route meta, canonical aur Organization JSON-LD **MERGED** PR #110, noindex #111, `/news` meta #113, dynamic sitemap #114, **deploy 30 Nov**. Server meta (WhatsApp/Facebook preview) aur JSON-LD types: design D5 **MERGED** PR #152, deploy aur nginx (runbook §11) baqi. Player pages sitemap mein hon ya nahi: faisla baqi | `feat/seo-public` | Sirf public records | M | — |
 | T5.3 | Madad `?`, audio, WhatsApp help (R13, R17) | `feat/help` | Har MUST screen par | M | F4 |
 | T5.4 | Scorer QR/link (R18) | `feat/scorer-invite` | 2 tap mein scorer lage | M | — |
 | T5.5 | Phone login (R16) | `feat/phone-login` | Code aaye, had lage | M | F3 |
@@ -95,6 +95,7 @@ Tri-series ki tareekh par tarteeb: [07-TRI-SERIES.md](07-TRI-SERIES.md) §3.
 
 ### M7 Kamai (baad mein)
 Sponsor org/overlay + report · Pro flags · AdSense sirf public (scoring aur minors par nahi) · payment demand sabit hone par.
+AdSense ki jagah design D6 (#154) mein ban gayi, ads band hain. D6 player pages par bhi ad rakhta hai; school ke khilari minors ho sakte hain, is liye ads on karne se pehle faisla: player pages par ads rahein ya hatein ([HANDOFF](HANDOFF.md) Prompt 6).
 
 ### M8 Local browse (Cricinfo se seekh, [10-LOCAL-BROWSE.md](10-LOCAL-BROWSE.md))
 | ID | Kaam | Mukammal jab | Size | Depend |
@@ -185,3 +186,7 @@ Merge ke baad halat `TAYYAR → MERGED`; deploy aur jaanch ke baad row COMPLETED
 7 Dec: **deploy** (VPS `0781567` → `47dbbbe`, `user-frontend` aur `admin-frontend` naye bane, dono par build `20261207.1353`): #136–#138 live. Brand refresh (route B, "Tape Ball"), #137: naye rang aur fonts (Tape Yellow sirf fill, Night Ink text ke saath; Boundary Blue links; Atkinson Hyperlegible Next, Barlow Semi Condensed), emojis ki jagah ek icon set, har screen par ek navigation (phone par 5 tabs, tablet rail, desktop header), 14px se chhota text nahi, CricAll logo naye rangon mein, har page shared rangon par, aur axe/Lighthouse ki jaanch ke fixes (axe 1,073 → 3, accessibility 96–100). #138: `docs/brand` (research, brief, plan, user test kit). Backend, `.env` ya migration nahi. Baqi: phone par jaanch (HANDOFF §4) aur 5 users / dhoop wala test ([06-USER-TEST-KIT.md](../brand/06-USER-TEST-KIT.md)).
 
 8 Dec: **deploy** (VPS `47dbbbe` → `225036a`, sirf `user-frontend` naya bana, build `20261208.1010`): #139–#140 live. #140: Home ke live card par jis team ne abhi batting nahi ki, us ke aage "Yet to bat", 0/0 nahi; Home aur Matches ek hi check (`startedInnings()`, `utils/matchHelpers.js`) istemal karte hain. 20 Nov se "live" atka hua match (Baldia Zalmi v Khan Associates) deploy se pehle band ho gaya.
+
+8-11 Dec: design plan [07-DESIGN-ARCHITECTURE.md](../brand/07-DESIGN-ARCHITECTURE.md) (#142, 23 purani files ki safai ke saath) aur us ke marhale D0 #143, D1 #145, D2 #147, D3 #149, D4 #150 MERGED. 8 Dec ki har org type wali QA ke gaps: #144 (sign-up par ek hi club), #146 (scoring innings ki tarteeb mein), #148 (club vs club fixture visiting club ko), #151 (doosre CricAll club ki team se match ki request) MERGED. Koi deploy nahi.
+
+12-15 Dec: D5 #152 (har public link ka apna title, description aur tasveer; T5.2 ka hissa), D6 #154 aur #155 (ads ki jagah har screen ke liye, ads band), #153 (tournament mein doosre club ki team sirf us ke accept par), #156 (player, team, club page load par nahi hilte), #157 (ek team wala club tournament bana sake) MERGED, CI hara, master `e58b866`. #158 (scoring ke chhote bugs) khula. VPS band, is liye **deploy baqi** (rollback point `225036a`); deploy ke saath nginx ka ek baar ka kaam (runbook §11). Design plan ke §10 paimane (ratchet 0, Lighthouse, axe, 5 users) aur D4 ka baaqi: [HANDOFF](HANDOFF.md) Prompt 7 aur 8.
