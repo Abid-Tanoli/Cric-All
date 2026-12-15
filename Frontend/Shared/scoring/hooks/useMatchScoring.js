@@ -81,6 +81,14 @@ export default function useMatchScoring({ matchId, tabId }) {
     const [selectedRuns, setSelectedRuns] = useState(0);
     const [selectedExtra, setSelectedExtra] = useState(null);
     const [selectedWicket, setSelectedWicket] = useState('');
+    // A tap made while a ball is saving is for the next ball. The reset after
+    // the save used to wipe it, so the next Submit sent a Dot (QA 8 Dec 2026).
+    // The pad's setters count taps; the reset clears only what was not tapped
+    // again since the ball was sent (tapping 4 again counts as a new choice).
+    const ballTapsRef = useRef({ runs: 0, extra: 0, wicket: 0 });
+    const tapRuns = useCallback((value) => { ballTapsRef.current.runs += 1; setSelectedRuns(value); }, []);
+    const tapExtra = useCallback((value) => { ballTapsRef.current.extra += 1; setSelectedExtra(value); }, []);
+    const tapWicket = useCallback((value) => { ballTapsRef.current.wicket += 1; setSelectedWicket(value); }, []);
     const [manualCommentary, setManualCommentary] = useState('');
     const [fieldPos, setFieldPos] = useState('');
     const [isWicketDropdownOpen, setIsWicketDropdownOpen] = useState(false);
@@ -552,6 +560,14 @@ export default function useMatchScoring({ matchId, tabId }) {
             ballData.wicketType, ballData.dismissedPlayerId ?? null, ballData.nextBatsmanId ?? null,
         ]));
 
+        // What this ball was sent with, to tell later taps (the next ball) apart.
+        const tapsAtSend = { ...ballTapsRef.current };
+        const sentDetails = {
+            fieldPos, manualCommentary, activeGroundZone, pitchMapLine, pitchMapLength, pitchMapShot,
+            pitchMapClickPos, ballMovement, ballOutcome, fieldedById, fieldedByPosition,
+        };
+        const keepIfChanged = (sent, empty) => (current) => (current === sent ? empty : current);
+
         try {
             const res = await axios.post(`${API_BASE_URL}/matches/${selectedMatch._id}/score`, { ...ballData, clientBallId }, {
                 headers: { Authorization: `Bearer ${token}` }
@@ -561,26 +577,30 @@ export default function useMatchScoring({ matchId, tabId }) {
 
             setToast(res.data.duplicate ? "Ball already recorded" : res.data.isOverComplete ? "Over Completed!" : "Ball Submitted");
             setSelectedMatch(res.data.match);
-            setSelectedRuns(0);
-            setSelectedExtra(null);
-            setSelectedWicket('');
-            setFieldPos('');
-            setManualCommentary('');
-            setActiveGroundZone(null);
-            setPitchMapLine('');
-            setPitchMapLength('');
-            setPitchMapShot('');
-            setPitchMapClickPos(null);
-            setBallMovement('none');
-            setBallOutcome('played');
-            setFieldedById('');
-            setFieldedByPosition('');
+            const tapsNow = ballTapsRef.current;
+            const wicketTappedSince = tapsNow.wicket !== tapsAtSend.wicket;
+            if (tapsNow.runs === tapsAtSend.runs) setSelectedRuns(0);
+            if (tapsNow.extra === tapsAtSend.extra) setSelectedExtra(null);
+            if (!wicketTappedSince) setSelectedWicket('');
+            setFieldPos(keepIfChanged(sentDetails.fieldPos, ''));
+            setManualCommentary(keepIfChanged(sentDetails.manualCommentary, ''));
+            setActiveGroundZone(keepIfChanged(sentDetails.activeGroundZone, null));
+            setPitchMapLine(keepIfChanged(sentDetails.pitchMapLine, ''));
+            setPitchMapLength(keepIfChanged(sentDetails.pitchMapLength, ''));
+            setPitchMapShot(keepIfChanged(sentDetails.pitchMapShot, ''));
+            setPitchMapClickPos(keepIfChanged(sentDetails.pitchMapClickPos, null));
+            setBallMovement(keepIfChanged(sentDetails.ballMovement, 'none'));
+            setBallOutcome(keepIfChanged(sentDetails.ballOutcome, 'played'));
+            setFieldedById(keepIfChanged(sentDetails.fieldedById, ''));
+            setFieldedByPosition(keepIfChanged(sentDetails.fieldedByPosition, ''));
 
             if (res.data.shouldEndInnings) {
                 setToast("Innings should be ended!");
             }
 
-            if (selectedWicket) {
+            // The wicket details belong to this ball unless the scorer has
+            // already picked the next ball's wicket while it was saving.
+            if (selectedWicket && !wicketTappedSince) {
                 setSetupState(s => ({
                     ...s,
                     wicketDismissal: '',
@@ -1090,11 +1110,11 @@ export default function useMatchScoring({ matchId, tabId }) {
         activeTab,
         setActiveTab,
         selectedRuns,
-        setSelectedRuns,
+        setSelectedRuns: tapRuns,
         selectedExtra,
-        setSelectedExtra,
+        setSelectedExtra: tapExtra,
         selectedWicket,
-        setSelectedWicket,
+        setSelectedWicket: tapWicket,
         manualCommentary,
         setManualCommentary,
         fieldPos,

@@ -65,9 +65,11 @@ export function computeBallAccounting(ball = {}) {
       legByes: isLegBye ? extraRuns : 0,
       penalties: isPenalty ? penaltyRuns : 0,
     },
+    // A no-ball is a ball the striker faced (Law 34), though it is not one of
+    // the over's six; only a wide never reaches the striker (QA 8 Dec 2026).
     batting: {
       runs: batsmanRuns,
-      balls: isLegal ? 1 : 0,
+      balls: isWide ? 0 : 1,
       dotBalls: isLegal && batsmanRuns === 0 && !isWicket ? 1 : 0,
       fours: isFour ? 1 : 0,
       sixes: isSix ? 1 : 0,

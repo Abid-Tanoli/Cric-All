@@ -95,7 +95,7 @@ export function ballChipTone(ball = {}) {
 }
 
 // "runOut", "run_out" and "run out" all mean the same thing.
-const normalizeWicketType = (value) =>
+export const normalizeWicketType = (value) =>
   String(value || "")
     .replace(/([a-z])([A-Z])/g, "$1 $2")
     .toLowerCase()
@@ -130,6 +130,8 @@ export function howOutText(ball = {}) {
   if (type === "bowled") return bowler ? `b ${bowler}` : "bowled";
   if (type === "lbw") return bowler ? `lbw b ${bowler}` : "lbw";
   if (type === "caught") {
+    // The bowler took the catch: scorebooks write "c & b Bowler".
+    if (fielder && bowler && fielder === bowler) return `c & b ${bowler}`;
     const caught = fielder ? `c ${fielder}` : "c";
     return bowler ? `${caught} b ${bowler}` : caught;
   }

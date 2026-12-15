@@ -2000,8 +2000,9 @@ export const editBall = async (req, res) => {
     else if (oldBall.isLegBye) innings.extras.legByes = Math.max(0, (innings.extras.legByes || 0) - (oldBall.runs || 0));
     const oldBatId = (oldBall.batsmanOnStrike?._id || oldBall.batsmanOnStrike)?.toString();
     const oldBowlId = (oldBall.bowler?._id || oldBall.bowler)?.toString();
+    // A no-ball is a ball the striker faced; a wide is not (QA 8 Dec 2026).
     const oldBatStats = innings.batting.find(b => (b.player?._id || b.player)?.toString() === oldBatId);
-    if (oldBatStats && !oldBall.isWide) { if (!oldBall.isNoBall) oldBatStats.balls = Math.max(0, (oldBatStats.balls || 0) - 1); oldBatStats.runs = Math.max(0, (oldBatStats.runs || 0) - oldBatsmanRuns); if (oldBatsmanRuns === 4) oldBatStats.fours = Math.max(0, (oldBatStats.fours || 0) - 1); if (oldBatsmanRuns === 6) oldBatStats.sixes = Math.max(0, (oldBatStats.sixes || 0) - 1); }
+    if (oldBatStats && !oldBall.isWide) { oldBatStats.balls = Math.max(0, (oldBatStats.balls || 0) - 1); oldBatStats.runs = Math.max(0, (oldBatStats.runs || 0) - oldBatsmanRuns); if (oldBatsmanRuns === 4) oldBatStats.fours = Math.max(0, (oldBatStats.fours || 0) - 1); if (oldBatsmanRuns === 6) oldBatStats.sixes = Math.max(0, (oldBatStats.sixes || 0) - 1); }
     const oldBowlStats = innings.bowling.find(b => (b.player?._id || b.player)?.toString() === oldBowlId);
     if (oldBowlStats) { oldBowlStats.runs = Math.max(0, (oldBowlStats.runs || 0) - oldBatsmanRuns - oldExtraRuns); if (oldBall.isWide) oldBowlStats.wides = Math.max(0, (oldBowlStats.wides || 0) - 1); if (oldBall.isNoBall) oldBowlStats.noBalls = Math.max(0, (oldBowlStats.noBalls || 0) - 1); if (!oldBall.isWide && !oldBall.isNoBall) oldBowlStats.balls = Math.max(0, (oldBowlStats.balls || 0) - 1); }
     if (oldBall.isWicket) { innings.wickets = Math.max(0, innings.wickets - 1); over.wickets = Math.max(0, (over.wickets || 0) - 1); if (oldBowlStats) oldBowlStats.wickets = Math.max(0, (oldBowlStats.wickets || 0) - 1); }
@@ -2015,7 +2016,7 @@ export const editBall = async (req, res) => {
     else if (isBye) innings.extras.byes = (innings.extras.byes || 0) + runs;
     else if (isLegBye) innings.extras.legByes = (innings.extras.legByes || 0) + runs;
     innings.extras.total = (innings.extras.wides || 0) + (innings.extras.noBalls || 0) + (innings.extras.byes || 0) + (innings.extras.legByes || 0);
-    if (oldBatStats && !isWide) { if (!isNoBall) oldBatStats.balls += 1; oldBatStats.runs += newBatsmanRuns; if (newBatsmanRuns === 4) oldBatStats.fours = (oldBatStats.fours || 0) + 1; if (newBatsmanRuns === 6) oldBatStats.sixes = (oldBatStats.sixes || 0) + 1; oldBatStats.strikeRate = oldBatStats.balls > 0 ? ((oldBatStats.runs / oldBatStats.balls) * 100).toFixed(2) : 0; }
+    if (oldBatStats && !isWide) { oldBatStats.balls += 1; oldBatStats.runs += newBatsmanRuns; if (newBatsmanRuns === 4) oldBatStats.fours = (oldBatStats.fours || 0) + 1; if (newBatsmanRuns === 6) oldBatStats.sixes = (oldBatStats.sixes || 0) + 1; oldBatStats.strikeRate = oldBatStats.balls > 0 ? ((oldBatStats.runs / oldBatStats.balls) * 100).toFixed(2) : 0; }
     if (oldBowlStats) { oldBowlStats.runs += newBatsmanRuns + newExtraRuns; if (isWide) oldBowlStats.wides = (oldBowlStats.wides || 0) + 1; if (isNoBall) oldBowlStats.noBalls = (oldBowlStats.noBalls || 0) + 1; if (!isWide && !isNoBall) oldBowlStats.balls = (oldBowlStats.balls || 0) + 1; oldBowlStats.overs = Math.floor(oldBowlStats.balls / 6); const bOv = oldBowlStats.overs + (oldBowlStats.balls % 6) / 6; oldBowlStats.economy = bOv > 0 ? (oldBowlStats.runs / bOv).toFixed(2) : 0; }
     if (isWicket) { innings.wickets += 1; over.wickets = (over.wickets || 0) + 1; if (oldBowlStats) oldBowlStats.wickets = (oldBowlStats.wickets || 0) + 1; }
     let newNotation = '';

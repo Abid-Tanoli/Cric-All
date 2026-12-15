@@ -208,15 +208,20 @@ function resultSentence(match, teamName) {
   return `${winner} won${margin ? ` by ${margin}` : ""}`;
 }
 
-function oversText(overs) {
-  const value = Number(overs);
+// A scored innings keeps whole overs in `overs` and every legal ball in
+// `balls`, so 1.4 overs must come from the balls, or it reads "1 ov" (QA
+// 8 Dec 2026). An imported innings may have only `overs` (17.3).
+function oversText(inn) {
+  const balls = Number(inn?.balls);
+  if (Number.isInteger(balls) && balls > 0) return ` (${Math.floor(balls / 6)}.${balls % 6} ov)`;
+  const value = Number(inn?.overs);
   return Number.isFinite(value) && value > 0 ? ` (${Number.isInteger(value) ? value : value.toFixed(1)} ov)` : "";
 }
 
 async function matchMeta(id, path) {
   const match = await Match.findById(id)
     .select(
-      "title status startAt venue matchType teams innings.team innings.runs innings.wickets innings.overs result resultText tournament manualDraft isDraft opponentRequest address",
+      "title status startAt venue matchType teams innings.team innings.runs innings.wickets innings.overs innings.balls result resultText tournament manualDraft isDraft opponentRequest address",
     )
     .populate("teams", "name isPublic isGuest")
     .populate("tournament", "name")
@@ -239,8 +244,8 @@ async function matchMeta(id, path) {
   let summary;
   if (LIVE_STATUSES.has(match.status)) {
     const scores = (match.innings || [])
-      .filter((inn) => inn && ((inn.runs || 0) > 0 || (inn.wickets || 0) > 0 || Number(inn.overs) > 0))
-      .map((inn) => `${teamName(inn.team) || "Batting side"} ${inn.runs || 0}/${inn.wickets || 0}${oversText(inn.overs)}`);
+      .filter((inn) => inn && ((inn.runs || 0) > 0 || (inn.wickets || 0) > 0 || Number(inn.overs) > 0 || Number(inn.balls) > 0))
+      .map((inn) => `${teamName(inn.team) || "Batting side"} ${inn.runs || 0}/${inn.wickets || 0}${oversText(inn)}`);
     summary = `Live: ${name}${where ? ` at ${where}` : ""}.${scores.length ? ` ${scores.join(", ")}.` : ""} Follow it ball by ball on CricAll.`;
   } else if (DONE_STATUSES.has(match.status)) {
     const result = resultSentence(match, teamName);

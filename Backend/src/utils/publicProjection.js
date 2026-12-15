@@ -275,7 +275,7 @@ export const MATCH_CARD_FIELDS = Object.freeze([
 ]);
 
 export const MATCH_CARD_SELECT =
-  "title status startAt venue matchType totalOvers teams innings.team innings.runs innings.wickets innings.overs result resultText";
+  "title status startAt venue matchType totalOvers teams innings.team innings.runs innings.wickets innings.overs innings.balls result resultText";
 
 // ---------------------------------------------------------------------------
 // Viewer context

@@ -110,7 +110,9 @@ export const retireBatsmanSchema = z.object({
 
 export const editBallSchema = z.object({
   inningsIndex: z.number().int().min(0),
-  overNumber: z.number().int().min(1),
+  // Overs are stored from 0 (the first over is 0), so min(1) refused every
+  // edit of a ball in the first over.
+  overNumber: z.number().int().min(0),
   ballNumber: z.number().int().min(1),
   runs: z.number().int().min(0).max(6).optional().default(0),
   isWide: z.boolean().optional().default(false),

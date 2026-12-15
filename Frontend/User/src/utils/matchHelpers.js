@@ -1,3 +1,5 @@
+import { howOutText, normalizeWicketType } from "../../../Shared/scoring/utils/plainCommentary.js";
+
 export const PRIMARY_TABS = [
   { id: "live", label: "Live" },
   { id: "scorecard", label: "Scorecard" },
@@ -307,13 +309,37 @@ export const overRunsAndWickets = (over) => {
   return { runs, wickets };
 };
 
-export const dismissalParts = (dismissal) => {
-  if (!dismissal) return { how: "", who: "" };
-  if (typeof dismissal === "string") return { how: dismissal, who: "" };
-  return {
-    how: dismissal.dismissalType || dismissal.type || "",
-    who: dismissal.fielder || dismissal.bowler || dismissal.dismissedBy || "",
+// Dismissals the bowler is credited with, so the Bowler column names them.
+const BOWLER_DISMISSALS = new Set(["bowled", "caught", "caught and bowled", "lbw", "stumped", "hit wicket"]);
+
+/**
+ * The How Out and Bowler cells of a batting row. QA (8 Dec 2026) found only
+ * the bare type ("caught") with no fielder or bowler: this gives the scorebook
+ * line ("c Fielder b Bowler", "run out (Fielder)") and the bowler's name.
+ * A manual scorecard's own words (`dismissalText`) win; a batter still in
+ * says "not out". Names come from the row itself or from the match's players.
+ */
+export const dismissalParts = (dismissal, players = []) => {
+  if (!dismissal) return { how: "", bowler: "" };
+  if (typeof dismissal === "string") return { how: dismissal, bowler: "" };
+  const nameOf = (player) => {
+    if (!player) return "";
+    const name = playerName(player, players);
+    return name === "Unknown" ? "" : name;
   };
+  const type = normalizeWicketType(dismissal.dismissalType || dismissal.wicketType || dismissal.type);
+  const bowlerName = nameOf(dismissal.dismissedBy || dismissal.bowler);
+  const bowler = BOWLER_DISMISSALS.has(type) ? bowlerName : "";
+  if (dismissal.dismissalText) return { how: dismissal.dismissalText, bowler };
+  if (dismissal.isRetiredHurt) return { how: "retired hurt", bowler: "" };
+  if (dismissal.isRetired && !type) return { how: "retired out", bowler: "" };
+  if (!dismissal.isOut && !type) return { how: "not out", bowler: "" };
+  const how = howOutText({
+    wicketType: type === "caught and bowled" ? "caught" : type,
+    bowlerName,
+    fielderName: type === "caught and bowled" ? bowlerName : nameOf(dismissal.fielder),
+  });
+  return { how, bowler };
 };
 
 export const ordinal = (n) => {
