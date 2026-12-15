@@ -137,6 +137,18 @@ async function applyTeamPlan(req, res, requestedIds, existingInvites = []) {
   }
 }
 
+/**
+ * QA gap 3 (Abid, 15 Dec 2026): a club tournament may start with fewer teams
+ * than its type needs (even just its own one) and fill up. Until it has
+ * fixtures the minimum is not checked on team changes; fixtures need it. Once
+ * fixtures exist, team changes keep the minimum again.
+ */
+const relaxTeamMinimum = async (req) => {
+  const hasFixtures = Boolean(req.tournament && (await Match.exists({ tournament: req.tournament._id })));
+  req.teamMinimumAtFixtures = !hasFixtures;
+  if (hasFixtures) req.teamMinimumReason = "fixtures";
+};
+
 const tellInvitedClubs = (req, res, invites) =>
   onSuccess(res, (body) => {
     if (!invites.length) return null;
@@ -151,6 +163,7 @@ export const createOrgTournament = async (req, res) => {
   }
   const invites = await applyTeamPlan(req, res, req.body?.teams);
   if (!invites) return undefined;
+  await relaxTeamMinimum(req);
   tellInvitedClubs(req, res, invites);
   return tournaments.createTournament(req, res);
 };
@@ -164,6 +177,7 @@ export const updateOrgTournament = async (req, res) => {
   }
   const invites = await applyTeamPlan(req, res, req.body.teams, await loadInvites(req.tournament._id));
   if (!invites) return undefined;
+  await relaxTeamMinimum(req);
   tellInvitedClubs(req, res, invites);
   return tournaments.updateTournament(req, res);
 };
@@ -178,6 +192,7 @@ export const addOrgTournamentTeams = async (req, res) => {
   req.body = { teams: next };
   const invites = await applyTeamPlan(req, res, next, await loadInvites(req.tournament._id));
   if (!invites) return undefined;
+  await relaxTeamMinimum(req);
   tellInvitedClubs(req, res, invites);
   return tournaments.updateTournament(req, res);
 };
@@ -213,6 +228,7 @@ export const removeOrgTournamentTeam = async (req, res) => {
 
   req.body = { teams: currentTeamIds(req.tournament).filter((id) => id !== teamId) };
   req.pendingTeamCount = invites.filter((entry) => entry.status === "pending").length;
+  await relaxTeamMinimum(req);
   if (invite?.status === "accepted") {
     req.teamInvites = closeLeavingInvites(invites.map(copyInvite), new Set([teamId]));
   }
