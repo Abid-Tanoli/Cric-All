@@ -124,6 +124,17 @@ beforeEach(() => {
 });
 
 describe("ClubProfile", () => {
+  it("keeps the page at least one screen tall while the club loads", () => {
+    // A one-line loading state let the footer show above the fold and jump
+    // away when the club arrived (CLS 1.12 at 375x812 on a slow connection).
+    api.get.mockImplementation(() => new Promise(() => {}));
+    renderClub();
+
+    const status = screen.getByRole("status");
+    expect(status).toHaveTextContent("Loading club...");
+    expect(status).toHaveClass("min-h-screen");
+  });
+
   it("renders the club header, about, social links and verified badge", async () => {
     api.get.mockResolvedValue({ data: CLUB });
     renderClub();

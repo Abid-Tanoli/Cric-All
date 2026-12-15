@@ -3,6 +3,7 @@ import { Link, useParams, useSearchParams } from "react-router-dom";
 import { api } from "../services/api";
 import SafeImage from "../../../Shared/components/SafeImage.jsx";
 import NotFound from "./NotFound";
+import DetailPageSkeleton from "../components/DetailPageSkeleton";
 import { locationLine } from "../../../Shared/utils/locationDisplay.js";
 import { orgTypeIcon, orgTypeLabel, teamRoleLabel } from "../../../Shared/orgTypes.js";
 import {
@@ -110,13 +111,7 @@ export default function ClubProfile() {
   // The title, description, canonical and share tags come from RouteMeta
   // (useEntityMeta), the same texts the server writes for a fresh visit.
 
-  if (loading) {
-    return (
-      <div className="page-container py-16 text-center text-muted-foreground" role="status">
-        Loading club...
-      </div>
-    );
-  }
+  if (loading) return <DetailPageSkeleton label="Loading club..." />;
 
   if (missing) return <NotFound />;
 
