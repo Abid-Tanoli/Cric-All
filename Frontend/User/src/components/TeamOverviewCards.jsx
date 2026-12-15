@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import SafeImage from '../../../Shared/components/SafeImage.jsx';
 import { Badge } from '@shared/ui/shadcn';
 import { EntityAvatar } from '@shared/ui/patterns';
+import { formatOvers } from '../utils/matchHelpers';
 
 // PR 7 built these two cards for the team page; PR 8's club page needs the same
 // fixture and performer rendering, so they live here and both pages import them.
@@ -36,7 +37,11 @@ export function formatDecimal(value) {
 const hasStarted = (entry) =>
   Number(entry.runs) > 0 || Number(entry.wickets) > 0 || Number(entry.balls) > 0 || Number(entry.overs) > 0;
 
-/** "154/6 (20)" for one team's innings in a match, or "" when it did not bat. */
+/**
+ * "154/6 (20.0)" for one team's innings in a match, or "" when it did not bat.
+ * `innings.overs` holds whole overs only, so 1.4 overs showed as "(1)" (QA
+ * 8 Dec 2026): the overs come from the ball count, like the other match rows.
+ */
 function scoreLineFor(match, teamId) {
   if (!teamId) return '';
   const innings = (match.innings || []).filter(
@@ -45,7 +50,8 @@ function scoreLineFor(match, teamId) {
   if (innings.length === 0) return '';
   return innings
     .map((entry) => {
-      const overs = entry.overs ? ` (${entry.overs})` : '';
+      const oversText = Number(entry.balls) > 0 ? formatOvers(entry.balls) : entry.overs ? String(entry.overs) : '';
+      const overs = oversText ? ` (${oversText})` : '';
       return `${entry.runs ?? 0}/${entry.wickets ?? 0}${overs}`;
     })
     .join(' & ');

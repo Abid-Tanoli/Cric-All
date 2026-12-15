@@ -161,8 +161,10 @@ before(async () => {
   doc.live = await match({
     status: "live",
     innings: [
+      // An imported innings keeps only `overs`; a scored one keeps whole
+      // overs plus every legal ball, so 10 balls is 1.4 overs, not "1 ov".
       { team: doc.teamA._id, runs: 142, wickets: 6, overs: 17.3 },
-      { team: doc.teamB._id, runs: 0, wickets: 0, overs: 0 },
+      { team: doc.teamB._id, runs: 12, wickets: 1, overs: 1, balls: 10 },
     ],
   });
   doc.upcoming = await match({ status: "upcoming", tournament: undefined, matchType: "T20" });
@@ -238,7 +240,7 @@ test("a live match shows the score so far; an upcoming one says when and where",
   assert.equal(live.title, "Baldia Zalmi vs Orangi Warriors – Live score | CricAll");
   assert.equal(
     live.description,
-    "Live: Baldia Zalmi vs Orangi Warriors at Tahirabad Ground. Baldia Zalmi 142/6 (17.3 ov). Follow it ball by ball on CricAll.",
+    "Live: Baldia Zalmi vs Orangi Warriors at Tahirabad Ground. Baldia Zalmi 142/6 (17.3 ov), Orangi Warriors 12/1 (1.4 ov). Follow it ball by ball on CricAll.",
   );
 
   const upcoming = await pageMetaForPath(`/match/${doc.upcoming._id}`);

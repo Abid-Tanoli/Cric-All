@@ -362,10 +362,14 @@ class ScoringEngine {
       fielder: br.fielder, batsmanRuns: br.batsmanRuns
     });
     if (!innings.fallOfWickets) innings.fallOfWickets = [];
+    // This runs before the delivery is added to innings.balls, so a wicket on
+    // a legal ball counts that ball: out on the 3rd ball of the 2nd over is
+    // 1.3, not 1.2 (QA 8 Dec 2026). A wide or no-ball is not one of the six.
+    const ballsAtWicket = (innings.balls || 0) + (computeBallAccounting(br).isLegal ? 1 : 0);
     innings.fallOfWickets.push({
       wicket: innings.wickets, runs: innings.runs, player: br.dismissedPlayer,
       wicketType: br.wicketType, fielder: br.fielder,
-      overs: `${Math.floor(innings.balls / 6)}.${innings.balls % 6}`
+      overs: `${Math.floor(ballsAtWicket / 6)}.${ballsAtWicket % 6}`
     });
     if (!innings.partnerships) innings.partnerships = [];
     const cp = innings.partnerships[innings.partnerships.length - 1];
@@ -694,7 +698,7 @@ class ScoringEngine {
     const bat = innings.batting?.find(b => String(b.player?._id || b.player) === sid);
     if (bat) {
       bat.runs = Math.max(0, bat.runs - (lastBall.batsmanRuns || 0));
-      if (!lastBall.isWide && !lastBall.isNoBall) bat.ballsFaced = Math.max(0, bat.ballsFaced - 1);
+      bat.ballsFaced = Math.max(0, bat.ballsFaced - computeBallAccounting(lastBall).batting.balls);
       if (lastBall.isFour) bat.fours = Math.max(0, bat.fours - 1);
       if (lastBall.isSix) bat.sixes = Math.max(0, bat.sixes - 1);
       if (lastBall.isWicket) { bat.isOut = false; bat.dismissalType = null; }
