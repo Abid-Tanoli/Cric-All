@@ -8,6 +8,7 @@ import {
   uniqueIds,
   validateSeriesForm,
   validateTournamentForm,
+  fixtureTeamGap,
 } from "../lib/orgCompetitions";
 
 // ---------------------------------------------------------------------------
@@ -46,21 +47,20 @@ describe("orgCompetitions validation", () => {
     expect(result.errors.endDate).toMatch(/cannot be before/i);
   });
 
-  it("enforces the server's minimum team count per type", () => {
+  it("knows each type's minimum, which fixtures need but a new tournament does not (QA gap 3)", () => {
     expect(minTeamsForType("league")).toBe(3);
     expect(minTeamsForType("knockout")).toBe(2);
     expect(minTeamsForType("group-stage")).toBe(4);
     expect(minTeamsForType("mixed")).toBe(4);
 
-    const league = validateTournamentForm({ ...validTournament, teams: teams.slice(0, 2) });
-    expect(league.errors.teams).toMatch(/league needs at least 3 teams/i);
+    // A club with one team can start its league and fill it up later.
+    expect(validateTournamentForm({ ...validTournament, teams: teams.slice(0, 1) }).ok).toBe(true);
+    expect(validateTournamentForm({ ...validTournament, type: "group-stage", teams: [] }).ok).toBe(true);
 
-    const knockout = validateTournamentForm({
-      ...validTournament,
-      type: "knockout",
-      teams: teams.slice(0, 2),
-    });
-    expect(knockout.ok).toBe(true);
+    expect(fixtureTeamGap("league", 1)).toEqual({ min: 3, have: 1, missing: 2 });
+    expect(fixtureTeamGap("group-stage", 3)).toEqual({ min: 4, have: 3, missing: 1 });
+    expect(fixtureTeamGap("knockout", 2)).toBeNull();
+    expect(fixtureTeamGap("league", 5)).toBeNull();
   });
 
   it("validates series names and date ordering", () => {

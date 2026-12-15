@@ -49,7 +49,7 @@ beforeEach(() => {
 const fill = (label, value) => fireEvent.change(screen.getByLabelText(label), { target: { value } });
 
 describe("new tournament: teams from other clubs", () => {
-  it("invites another club's team, counts it toward the minimum and sends it with the own teams", async () => {
+  it("invites another club's team and sends it with the own teams", async () => {
     searchOpponentTeams.mockResolvedValue({ items: [tigers] });
     const onSave = vi.fn().mockResolvedValue(undefined);
     render(<TournamentForm orgId="org-lions" availableTeams={[lions]} onSave={onSave} onCancel={vi.fn()} />);
@@ -69,14 +69,9 @@ describe("new tournament: teams from other clubs", () => {
     expect(screen.queryByRole("button", { name: "Invite Tigers XI" })).toBeNull();
     expect(screen.getByText("Every team found is already picked.")).toBeInTheDocument();
 
-    // A league needs three: one own team and one invite are two.
-    await act(async () => {
-      fireEvent.click(screen.getByRole("button", { name: "Create tournament" }));
-    });
-    expect(screen.getByText(/needs at least 3 teams \(2 selected\)/)).toBeInTheDocument();
-    expect(onSave).not.toHaveBeenCalled();
-
-    fireEvent.change(screen.getByDisplayValue("league"), { target: { value: "knockout" } });
+    // A league plays with three, yet it may start with one own team and one
+    // invite and fill up later (QA gap 3).
+    expect(screen.getByText("You can add teams later. Fixtures need at least 3 teams for a league.")).toBeInTheDocument();
     await act(async () => {
       fireEvent.click(screen.getByRole("button", { name: "Create tournament" }));
     });

@@ -5,6 +5,7 @@ import Event from "../models/Event.js";
 import Team from "../models/Team.js";
 import Player from "../models/Player.js";
 import Tournament from "../models/Tournament.js";
+import { fixtureTeamShortfall } from "./TournamentController.js";
 import Series from "../models/Series.js";
 import TeamOrganization from "../models/TeamOrganization.js";
 import Membership from "../models/Membership.js";
@@ -175,11 +176,19 @@ async function assertEventInOrg(orgId, eventId) {
  */
 async function assertTeamsRegisteredInTournament(orgId, tournamentId, teamIds) {
   const tournament = await Tournament.findOne({ _id: tournamentId, organizationRef: orgId })
-    .select("teams")
+    .select("teams type")
     .lean();
   if (!tournament) {
     const error = new Error("That tournament does not belong to this organization");
     error.code = "TOURNAMENT_NOT_IN_ORG";
+    error.status = 422;
+    throw error;
+  }
+  // QA gap 3: a tournament fixture needs the type's minimum of entered teams.
+  const shortfall = fixtureTeamShortfall(tournament);
+  if (shortfall) {
+    const error = new Error(shortfall.message);
+    error.code = shortfall.code;
     error.status = 422;
     throw error;
   }

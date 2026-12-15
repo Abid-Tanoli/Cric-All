@@ -51,6 +51,17 @@ export const MIN_TEAMS_BY_TYPE = Object.freeze({
 
 export const minTeamsForType = (type) => MIN_TEAMS_BY_TYPE[type] ?? 2;
 
+/**
+ * QA gap 3 (Abid, 15 Dec 2026): a club tournament may start with fewer teams
+ * and fill up; fixtures need the type's minimum of entered teams (invites
+ * still waiting do not play). Null when there are enough.
+ */
+export function fixtureTeamGap(type, enteredCount) {
+  const min = minTeamsForType(type);
+  const have = Number(enteredCount) || 0;
+  return have < min ? { min, have, missing: min - have } : null;
+}
+
 export const idOf = (value) => String(value?._id || value || "");
 
 export const uniqueIds = (values = []) =>
@@ -96,12 +107,8 @@ export function validateTournamentForm(form = {}) {
     }
   }
 
-  const type = trimmed(form.type) || "league";
-  const teamCount = uniqueIds(form.teams || []).length;
-  const min = minTeamsForType(type);
-  if (teamCount < min) {
-    errors.teams = `A ${type.replace("-", " ")} needs at least ${min} teams (${teamCount} selected).`;
-  }
+  // QA gap 3: no team minimum here. A tournament may start with fewer teams
+  // than its type needs; the Fixtures tab waits until it has them.
 
   if (trimmed(form.format) === "Custom") {
     const overs = Number(form.totalOvers);

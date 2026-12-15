@@ -125,7 +125,7 @@ export function TournamentForm({ orgId, initial, availableTeams = [], pendingInv
 
   const submit = async (event) => {
     event.preventDefault();
-    const validation = validateTournamentForm({ ...form, teams: [...form.teams, ...inviteIds, ...waitingIds] });
+    const validation = validateTournamentForm(form);
     if (!validation.ok) {
       setErr(validation.message);
       return;
@@ -212,13 +212,15 @@ export function TournamentForm({ orgId, initial, availableTeams = [], pendingInv
       <div className={cardSubtle}>
         <p className={eyebrow}>
           Teams ({form.teams.length} selected
-          {inviteIds.length + waitingIds.length ? ` · ${inviteIds.length + waitingIds.length} invited` : ""} · at least{" "}
-          {minTeams} for {form.type.replace("-", " ")})
+          {inviteIds.length + waitingIds.length ? ` · ${inviteIds.length + waitingIds.length} invited` : ""})
         </p>
         <p className="mt-1 text-sm font-semibold text-muted-foreground">
           {canInvite
             ? "Pick your own teams. Teams from other clubs are invited below."
             : "Your own teams. Teams from other clubs are invited from the tournament's Teams tab."}
+        </p>
+        <p className="mt-1 text-sm text-muted-foreground">
+          You can add teams later. Fixtures need at least {minTeams} teams for a {form.type.replace("-", " ")}.
         </p>
         <div className="mt-3">
           <TeamPicker
