@@ -234,9 +234,13 @@ test("another club's team is only invited: it waits outside the tournament and o
   assert.deepEqual(await received(host), []);
 
   // A player of the invited club may read but not answer; the host cannot fix
-  // a match against the waiting team.
+  // a match against the waiting team (even once it has enough teams of its
+  // own for fixtures, QA gap 3).
   const byPlayer = await answer(visit, cupId, visit.team, "accept", visitPlayer.token);
   assert.equal(byPlayer.status, 403);
+  const second = await Team.create({ name: "Lions Second XI", organizationRef: host.org._id });
+  const entered = await call("POST", `${orgPath(host)}/tournaments/${cupId}/teams`, host.token, { teamIds: [String(second._id)] });
+  assert.equal(entered.status, 200, JSON.stringify(entered.body));
   const fixture = await call("POST", `${orgPath(host)}/matches`, host.token, {
     teams: [String(host.team._id), String(visit.team._id)],
     tournamentId: cupId,
@@ -374,8 +378,11 @@ test("only public teams of active clubs can be invited, at most a few at a time,
   const hidden = await Team.create({ name: "Tigers Hidden XI", organizationRef: visit.org._id, isPublic: false });
   const guest = await Team.create({ name: "Tigers Guest Copy", organizationRef: visit.org._id, isGuest: true, isPublic: false });
   const clubless = await Team.create({ name: "Mohalla Kings" });
+  // Abid, 15 Dec 2026: a tournament takes CricAll teams only, so not even the
+  // host's own guest side (an opponent typed by name) is entered.
+  const ownGuest = await Team.create({ name: "Lyari Mohalla XI", organizationRef: host.org._id, isGuest: true, isPublic: false });
 
-  for (const team of [hidden, guest, clubless, closed.team]) {
+  for (const team of [hidden, guest, clubless, closed.team, ownGuest]) {
     const res = await createCup(host, [host.team, team]);
     assert.equal(res.status, 422, `${team.name}: ${JSON.stringify(res.body)}`);
     assert.equal(res.body.code, "TOURNAMENT_TEAM_NOT_AVAILABLE");
@@ -385,10 +392,6 @@ test("only public teams of active clubs can be invited, at most a few at a time,
   const twice = await createCup(host, [host.team, host.team]);
   assert.equal(twice.status, 400);
 
-  // A league needs three: one own team and one invite are not enough.
-  const short = await createCup(host, [host.team, visit.team], { type: "league" });
-  assert.equal(short.status, 400);
-  assert.match(short.body.message, /at least 3 teams/);
   assert.equal(await Tournament.countDocuments({}), 0, "a refused tournament is not saved");
   assert.equal(mails.length, 0, "nobody is told about a refused tournament");
 

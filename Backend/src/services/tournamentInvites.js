@@ -62,7 +62,9 @@ async function pendingInvitesByClub(hostId, clubIds) {
  *
  * - Teams already entered stay entered (older tournaments may hold another
  *   club's team from before this rule; they are left alone).
- * - The host's own teams join at once.
+ * - The host's own teams join at once. Its guest sides (opponents typed by
+ *   name, not on CricAll) do not: a tournament takes CricAll teams only
+ *   (Abid, 15 Dec 2026).
  * - Another club's public, non-guest team of an active club becomes an invite.
  * - Anything else (a private or guest team of another club, a team with no
  *   club, an inactive club) is refused.
@@ -84,12 +86,19 @@ export async function planTournamentTeams({ orgId, requestedIds, currentTeamIds 
   }
 
   const found = fresh.length
-    ? await Team.find({ _id: { $in: fresh } }).select("_id name organizationRef").lean()
+    ? await Team.find({ _id: { $in: fresh } }).select("_id name organizationRef isGuest").lean()
     : [];
   if (found.length !== fresh.length) {
     throw inviteError("One or more teams do not exist", "TOURNAMENT_TEAM_NOT_FOUND", 400);
   }
 
+  const ownGuest = found.find((team) => idOf(team.organizationRef) === idOf(orgId) && team.isGuest);
+  if (ownGuest) {
+    throw inviteError(
+      `${ownGuest.name} is a guest side, not a CricAll team. A tournament takes CricAll teams only: your own teams, or another club's team by invite.`,
+      "TOURNAMENT_TEAM_NOT_AVAILABLE",
+    );
+  }
   const own = found.filter((team) => idOf(team.organizationRef) === idOf(orgId)).map((team) => idOf(team));
   const otherIds = found.filter((team) => idOf(team.organizationRef) !== idOf(orgId)).map((team) => team._id);
 

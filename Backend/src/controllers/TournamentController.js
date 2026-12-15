@@ -116,24 +116,57 @@ const uniqueTeamIds = (teams = []) => {
   return out;
 };
 
+/** Fewest teams a tournament of this type plays with. */
+export const minTeamsForType = (type) => MIN_TEAMS_BY_TYPE[type] ?? 2;
+
+const typeLabel = (type) => String(type || "tournament").replace("-", " ");
+
 /**
  * Backend-enforced team-count rule: knockout >= 2, league >= 3,
  * group-stage/mixed >= 4. Returns an error string, or null when valid.
  * `pendingCount` is the other clubs' teams invited but not yet answered (QA
  * gap 6, club route only): they count toward the minimum, because the host has
- * planned them in. Exported for unit tests.
+ * planned them in. `minimum: false` checks duplicates only: a club tournament
+ * may start with fewer teams and fill up, the minimum then applies to fixtures
+ * (QA gap 3). `reason: "fixtures"` says why a club tournament keeps it again.
+ * Exported for unit tests.
  */
-export const validateTournamentTeamCount = (type, teams, originalCount, pendingCount = 0) => {
+export const validateTournamentTeamCount = (
+  type,
+  teams,
+  originalCount,
+  pendingCount = 0,
+  { minimum = true, reason = "" } = {},
+) => {
   const count = uniqueTeamIds(teams).length + (Number(pendingCount) || 0);
-  const known = MIN_TEAMS_BY_TYPE[type];
-  const min = known != null ? known : 2;
+  const min = minTeamsForType(type);
   if (originalCount != null && Array.isArray(teams) && originalCount !== teams.length) {
     return "Duplicate teams are not allowed in a tournament";
   }
-  if (count < min) {
+  if (minimum && count < min) {
+    if (reason === "fixtures") {
+      return `This ${typeLabel(type)} has fixtures, so it keeps at least ${min} teams. This change would leave ${count}.`;
+    }
     return `A ${type || "tournament"} needs at least ${min} teams (got ${count})`;
   }
   return null;
+};
+
+/**
+ * QA gap 3 (Abid, 15 Dec 2026): fixtures need the type's minimum of entered
+ * teams. Invites still waiting do not count here: they cannot play yet.
+ * Returns null when there are enough, otherwise the 422 body to send.
+ */
+export const fixtureTeamShortfall = (tournament, action = "fixtures can be made") => {
+  const min = minTeamsForType(tournament?.type);
+  const have = uniqueTeamIds(tournament?.teams).length;
+  if (have >= min) return null;
+  return {
+    message: `A ${typeLabel(tournament?.type)} needs at least ${min} teams before ${action}. It has ${have}.`,
+    code: "TOURNAMENT_NEEDS_TEAMS",
+    min,
+    have,
+  };
 };
 
 const parsePointsConfig = (body = {}) => {
@@ -456,6 +489,7 @@ export const createTournament = async (req, res) => {
       teams,
       Array.isArray(teams) ? teams.length : undefined,
       req.pendingTeamCount,
+      { minimum: !req.teamMinimumAtFixtures, reason: req.teamMinimumReason },
     );
     if (countError) {
       return res.status(400).json({ message: countError });
@@ -541,6 +575,15 @@ export const updateTournament = async (req, res) => {
     const overs = touchesOvers ? resolveTournamentOvers(req.body, tournament) : null;
     if (overs?.error) return res.status(400).json({ message: overs.error });
 
+    // QA gap 3: a tournament goes live only with its minimum of entered teams.
+    if (status === "live" && tournament.status !== "live") {
+      const shortfall = fixtureTeamShortfall(
+        { type: type || tournament.type, teams: teams !== undefined ? teams : tournament.teams },
+        "it goes live",
+      );
+      if (shortfall) return res.status(400).json(shortfall);
+    }
+
     // Team edits must still satisfy the count / existence rules.
     if (teams !== undefined) {
       const teamIds = uniqueTeamIds(teams);
@@ -549,6 +592,7 @@ export const updateTournament = async (req, res) => {
         teams,
         Array.isArray(teams) ? teams.length : undefined,
         req.pendingTeamCount,
+        { minimum: !req.teamMinimumAtFixtures, reason: req.teamMinimumReason },
       );
       if (countError) return res.status(400).json({ message: countError });
 
@@ -1236,6 +1280,9 @@ export const setTournamentOfficialAwards = async (req, res) => {
 export const createTournamentMatch = async (req, res) => {
   try {
     const { tournamentId } = req.params;
+    const owner = await Tournament.findById(tournamentId).select("type teams").lean();
+    const shortfall = owner && fixtureTeamShortfall(owner);
+    if (shortfall) return res.status(422).json(shortfall);
     const { match, matchNumber } = await createTournamentFixture({
       ...(req.body || {}),
       tournamentId,
@@ -1338,6 +1385,8 @@ export const previewTournamentFixtures = async (req, res) => {
     const { id } = req.params;
     const tournament = await Tournament.findById(id).populate("teams", "name shortName logo");
     if (!tournament) return res.status(404).json({ message: "Tournament not found" });
+    const shortfall = fixtureTeamShortfall(tournament);
+    if (shortfall) return res.status(422).json(shortfall);
 
     const plan = planTournamentFixtures(tournament, fixtureOptionsFrom(req.body));
 
@@ -1355,6 +1404,8 @@ export const applyTournamentFixtures = async (req, res) => {
     const { id } = req.params;
     const tournament = await Tournament.findById(id);
     if (!tournament) return res.status(404).json({ message: "Tournament not found" });
+    const shortfall = fixtureTeamShortfall(tournament);
+    if (shortfall) return res.status(422).json(shortfall);
 
     const plan = planTournamentFixtures(tournament, fixtureOptionsFrom(req.body));
 

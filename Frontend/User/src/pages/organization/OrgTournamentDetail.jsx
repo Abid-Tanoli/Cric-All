@@ -4,6 +4,7 @@ import SponsorStrip from "../../components/SponsorStrip";
 import {
   FIXTURE_STAGES,
   competitionErrorMessage,
+  fixtureTeamGap,
   groupFixtures,
   idOf,
   uniqueIds,
@@ -225,6 +226,7 @@ export default function OrgTournamentDetail({ orgId, tournamentId, access, ownTe
           tournamentId={tournamentId}
           detail={detail}
           fixtures={fixtures}
+          waitingCount={invites.filter((invite) => invite.status === "pending").length}
           canManage={canManage}
           canFixture={canFixture}
           onSaved={(message) => {
@@ -783,7 +785,40 @@ function CreateFinal({ orgId, tournamentId, detail, fixtures, onSaved, onError }
   );
 }
 
-export function FixturesTab({ orgId, tournamentId, detail, fixtures, canManage, canFixture, onSaved, onError }) {
+/**
+ * QA gap 3: a tournament may start with fewer teams than its type needs.
+ * Fixtures wait until enough teams are entered; this says how many are missing.
+ */
+function FixturesNeedTeams({ gap, type, waitingCount }) {
+  return (
+    <Card role="status" className="gap-0 sm:p-6">
+      <p className={eyebrow}>Fixtures</p>
+      <h3 className={`${sectionTitle} mt-1`}>
+        Add {gap.missing} more team{gap.missing === 1 ? "" : "s"} first
+      </h3>
+      <p className="mt-1 text-sm text-muted-foreground">
+        A {String(type || "tournament").replace("-", " ")} needs at least {gap.min} teams before fixtures. It has{" "}
+        {gap.have}
+        {waitingCount
+          ? `, and ${waitingCount} invite${waitingCount === 1 ? " is" : "s are"} waiting for an answer`
+          : ""}
+        . Add your own teams or invite other clubs on the Teams tab.
+      </p>
+    </Card>
+  );
+}
+
+export function FixturesTab({
+  orgId,
+  tournamentId,
+  detail,
+  fixtures,
+  waitingCount = 0,
+  canManage,
+  canFixture,
+  onSaved,
+  onError,
+}) {
   const [busy, setBusy] = useState(false);
   const [setupFor, setSetupFor] = useState(null);
   const [manual, setManual] = useState({
@@ -831,6 +866,7 @@ export function FixturesTab({ orgId, tournamentId, detail, fixtures, canManage, 
   };
 
   const seriesTeamName = (id) => teamName((detail?.teams || []).find((t) => idOf(t) === id));
+  const gap = fixtureTeamGap(detail?.type, (detail?.teams || []).length);
 
   return (
     <div className="space-y-4">
@@ -849,7 +885,8 @@ export function FixturesTab({ orgId, tournamentId, detail, fixtures, canManage, 
           </p>
         </Card>
       ) : null}
-      {canFixture ? (
+      {canFixture && gap ? <FixturesNeedTeams gap={gap} type={detail?.type} waitingCount={waitingCount} /> : null}
+      {canFixture && !gap ? (
         <>
           <FixtureWizard orgId={orgId} tournamentId={tournamentId} detail={detail} onSaved={onSaved} onError={onError} />
 
