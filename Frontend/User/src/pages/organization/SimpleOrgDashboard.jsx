@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
+import { Button } from "@shared/ui/shadcn";
 import { PERMISSIONS, can } from "../../lib/orgUi";
 import IssueReportButton from "../../components/IssueReportButton";
 import OrgHome from "./OrgHome";
@@ -165,14 +166,14 @@ export default function SimpleOrgDashboard({
           </ul>
           <div className="grid gap-3">
             {org.slug && org.isPublic !== false ? (
-              <Link to={`/club/${org.slug}`} className="ui-button ui-button--secondary ui-button--block">
-                <span className="ui-button__label">View public club page</span>
-              </Link>
+              <Button asChild variant="outline" size="lg" className="w-full">
+                <Link to={`/club/${org.slug}`}>View public club page</Link>
+              </Button>
             ) : null}
-            {canScore ? <IssueReportButton orgId={org._id} /> : null}
-            <Link to="/organization/new" className="ui-button ui-button--secondary ui-button--block">
-              <span className="ui-button__label">Create another club</span>
-            </Link>
+            {canScore ? <IssueReportButton orgId={org._id} size="lg" className="w-full" /> : null}
+            <Button asChild variant="outline" size="lg" className="w-full">
+              <Link to="/organization/new">Create another club</Link>
+            </Button>
           </div>
         </div>
       )}

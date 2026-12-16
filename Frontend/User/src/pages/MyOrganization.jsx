@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { Link, Navigate, useSearchParams } from "react-router-dom";
+import { Button } from "@shared/ui/shadcn";
 import {
   getMyOrgAccess,
   acceptInvitationById,
@@ -73,8 +74,9 @@ function InboxRow({ invitation, onDone }) {
       </p>
       {invitation.message ? <p className="mt-2 text-base">“{invitation.message}”</p> : null}
       <div className="mt-3 grid grid-cols-2 gap-3">
-        <button
-          type="button"
+        <Button
+          size="lg"
+          className="w-full"
           onClick={() =>
             act(async () => {
               const res = await acceptInvitationById(invitation._id);
@@ -85,18 +87,18 @@ function InboxRow({ invitation, onDone }) {
             })
           }
           disabled={busy}
-          className="ui-button ui-button--primary"
         >
-          <span className="ui-button__label">Accept</span>
-        </button>
-        <button
-          type="button"
+          Accept
+        </Button>
+        <Button
+          variant="outline"
+          size="lg"
+          className="w-full"
           onClick={() => act(() => rejectInvitationById(invitation._id))}
           disabled={busy}
-          className="ui-button ui-button--secondary"
         >
-          <span className="ui-button__label">Decline</span>
-        </button>
+          Decline
+        </Button>
       </div>
       {error ? (
         <p role="alert" className="mt-2 text-base font-semibold text-destructive">
@@ -286,9 +288,9 @@ export default function MyOrganization() {
               <p className="text-base text-muted-foreground">
                 You are not in a club yet. Create your club, or open the invitation a club sent you.
               </p>
-              <Link to="/organization/new" className="ui-button ui-button--primary ui-button--block">
-                <span className="ui-button__label">Create my club</span>
-              </Link>
+              <Button asChild size="lg" className="w-full">
+                <Link to="/organization/new">Create my club</Link>
+              </Button>
             </div>
           ) : (
             <>
