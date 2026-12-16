@@ -7,6 +7,7 @@ import Team from "../src/models/Team.js";
 import validate from "../src/middleware/validate.js";
 import { updateScoreSchema, revertLastBallSchema, editBallSchema } from "../src/validators/scoreValidators.js";
 import { updateScore, revertLastBall, editBall } from "../src/controllers/scoreController.js";
+import { getMatchPartnershipsSummary } from "../src/controllers/matchController.js";
 import { ScoringEngine } from "../src/services/scoring/ScoringEngine.js";
 import { __setAiCommentaryEnabledForTests } from "../src/services/aiCommentary.js";
 
@@ -301,4 +302,24 @@ test("editing a ball keeps the saved stands in step with the balls", async () =>
   ]);
   assert.equal(sum(innings.partnerships, "runs"), innings.runs);
   assert.equal(sum(innings.partnerships, "balls"), innings.balls);
+});
+
+
+test("the partnerships summary marks no stand current between a wicket and the next pair's first ball", async () => {
+  const match = await newMatch();
+  const summary = async () => {
+    const res = mockRes();
+    await getMatchPartnershipsSummary(mockReq({ params: { id: String(match._id) } }), res);
+    assert.equal(res.statusCode, 200, JSON.stringify(res.body));
+    return res.body.innings[0].partnerships.map((p) => [p.runs, p.balls, p.isCurrent]);
+  };
+
+  await score(match._id, { runs: 2 });
+  assert.deepEqual(await summary(), [[2, 1, true]], "the opening stand is current while it is open");
+
+  await score(match._id, { isWicket: true, wicketType: "bowled", nextBatsmanId: String(ids.bat3) });
+  assert.deepEqual(await summary(), [[2, 2, false]], "the stand the wicket ended is not current");
+
+  await score(match._id, { runs: 1, batsmanOnStrikeId: String(ids.bat3) });
+  assert.deepEqual(await summary(), [[2, 2, false], [1, 1, true]]);
 });

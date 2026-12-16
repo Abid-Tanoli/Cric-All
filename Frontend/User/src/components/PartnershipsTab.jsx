@@ -61,7 +61,7 @@ export default function PartnershipsTab({ match, innings, players }) {
             >
               <div className="flex items-center justify-between mb-1.5 sm:mb-2 gap-2">
                 <span className="text-sm sm:text-sm font-bold capitalize text-muted-foreground">
-                  {p.wicketNumber || p.wicket}{ordinal(number(p.wicketNumber || p.wicket || i + 1))} Wicket Partnership
+                  {ordinal(number(p.wicketNumber || p.wicket || i + 1))} Wicket Partnership
                   {(isActive || p.isCurrent) && <span className="ml-1.5 sm:ml-2 text-success text-sm sm:text-sm">(Current)</span>}
                 </span>
                 {p.runs > 0 && (

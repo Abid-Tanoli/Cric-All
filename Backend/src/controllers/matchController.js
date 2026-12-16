@@ -1138,7 +1138,9 @@ export const getMatchPartnershipsSummary = async (req, res) => {
         ],
         batsman1: partnership.batsman1,
         batsman2: partnership.batsman2,
-        isCurrent: index === toNumber(match.currentInnings) && idx === (inn.partnerships || []).length - 1 && normalStatus(match.status) === "live",
+        // A stand that a wicket ended is not current, even while the next
+        // pair has not faced a ball and it is still the last one.
+        isCurrent: index === toNumber(match.currentInnings) && idx === (inn.partnerships || []).length - 1 && !partnership.endedAt && normalStatus(match.status) === "live",
         percentOfScore: inn.runs ? Number(((toNumber(partnership.runs) / toNumber(inn.runs)) * 100).toFixed(1)) : 0
       };
     });
