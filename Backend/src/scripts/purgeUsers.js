@@ -95,7 +95,7 @@ const MATCH_PLAYER_PATHS = [
   "innings.currentBowler", "innings.twelfthManBowlBlock.player",
   "innings.replacedBowlerBlock.player", "innings.fallOfWickets.player",
   "innings.fallOfWickets.fielder", "innings.partnerships.batsman1",
-  "innings.partnerships.batsman2", "innings.oversHistory.bowler",
+  "innings.partnerships.batsman2", "innings.partnerships.endedBy", "innings.oversHistory.bowler",
   "innings.oversHistory.balls.batsmanOnStrike", "innings.oversHistory.balls.bowler",
   "innings.oversHistory.balls.dismissedPlayer", "innings.oversHistory.balls.fielder",
   "playingXI.players", "squad15.players", "squad15.captain", "squad15.viceCaptain",
