@@ -259,7 +259,7 @@ export const createPlayer = async (req, res) => {
   }
 };
 
-/** Profiles this account created â€” the self-service list on the User site. */
+/** Profiles this account created — the self-service list on the User site. */
 export const getMyPlayers = async (req, res) => {
   try {
     const players = await Player.find({ createdBy: req.user._id })
@@ -571,7 +571,7 @@ export const getHeadToHead = async (req, res) => {
       dismissals,
       dismissalTypes: [...new Set(dismissalTypes)],
       strikeRate: ballsFaced > 0 ? ((runsScored / ballsFaced) * 100).toFixed(1) : "0.0",
-      average: dismissals > 0 ? (runsScored / dismissals).toFixed(2) : "â€”",
+      average: dismissals > 0 ? (runsScored / dismissals).toFixed(2) : "—",
       matchesPlayed: matches.length,
     });
   } catch (err) {
