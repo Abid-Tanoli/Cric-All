@@ -961,17 +961,35 @@ function organizationsForViewer(orgs, viewer) {
     : sanitizeOrganizationsPublic(orgs, { canViewPrivate: false });
 }
 
+const OBJECT_ID_PATTERN = /^[a-f\d]{24}$/i;
+const MAX_CATEGORY_LENGTH = 100;
+
 export const getRootOrganizations = async (req, res) => {
   try {
     const { category } = req.query;
+    // `?category=` (empty) means no filter. Anything else must be one string
+    // that names a TeamCategory by id, slug or name. An unknown value used to
+    // reach Mongo as an _id and come back as a 500 CastError (the Admin team
+    // form sent "undefined"); it is the caller's mistake, so it is a 400 now,
+    // and it no longer falls back to listing every root organization.
+    if (category !== undefined && typeof category !== "string") {
+      return res.status(400).json({ message: "Give one category", code: "INVALID_CATEGORY" });
+    }
+    const wanted = (category || "").trim();
+    if (wanted.length > MAX_CATEGORY_LENGTH) {
+      return res.status(400).json({ message: "Category is too long", code: "INVALID_CATEGORY" });
+    }
     const viewer = await resolveViewerContext(req);
     const query = { parent: null, isActive: true };
     if (!viewer.isPlatformAdmin) Object.assign(query, reservedNamesMongoClause("name"));
-    if (category) {
-      const catDoc = await TeamCategory.findOne({
-        $or: [{ _id: category }, { slug: String(category).toLowerCase() }, { name: category }]
-      });
-      if (catDoc) query.category = catDoc._id;
+    if (wanted) {
+      const match = [{ slug: wanted.toLowerCase() }, { name: wanted }];
+      if (OBJECT_ID_PATTERN.test(wanted)) match.unshift({ _id: wanted });
+      const catDoc = await TeamCategory.findOne({ $or: match });
+      if (!catDoc) {
+        return res.status(400).json({ message: "Unknown category", code: "UNKNOWN_CATEGORY" });
+      }
+      query.category = catDoc._id;
     }
 
     const orgs = await TeamOrganization.find(query).sort({ name: 1 });
