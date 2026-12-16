@@ -3,6 +3,7 @@ import { getTabIdFromRoute, FIELD_POSITIONS, WICKET_TYPES } from '../components/
 import { useScoringAdapters } from '../ScoringAdapters';
 import { createScoringApi } from '../createScoringApi';
 import { isNextBowlerRequired } from '../utils/nextBowler';
+import { currentPartnershipOf } from '../utils/partnership';
 
 const isIllegalDelivery = (ball) => !!(ball?.isWide || ball?.isNoBall);
 
@@ -300,12 +301,9 @@ export default function useMatchScoring({ matchId, tabId }) {
     const nonStrikerStats = useMemo(() => curInn?.batting?.find(b => String(b.player?._id || b.player) === String(nonStrikerId)), [curInn, nonStrikerId]);
     const activeBowlerStats = useMemo(() => curInn?.bowling?.find(b => String(b.player?._id || b.player) === String(bowlerId)), [curInn, bowlerId]);
 
-    const currentPartnership = useMemo(() => {
-        if (!curInn || !curInn.partnerships || curInn.partnerships.length === 0) return { runs: 0, balls: 0 };
-        const lastP = curInn.partnerships[curInn.partnerships.length - 1];
-        if (lastP && lastP.wicket === undefined) return lastP;
-        return { runs: 0, balls: 0 };
-    }, [curInn]);
+    // The engine marks a stand that a wicket ended with endedAt (it never sets
+    // `wicket`, which this used to check, so the ended stand showed on).
+    const currentPartnership = useMemo(() => currentPartnershipOf(curInn) || { runs: 0, balls: 0 }, [curInn]);
 
     const formattedHistory = useMemo(() => {
         if (!selectedMatch || !curInn || !curInn.oversHistory) return [];
