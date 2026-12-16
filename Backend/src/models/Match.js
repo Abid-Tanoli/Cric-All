@@ -129,7 +129,13 @@ const partnershipSchema = new mongoose.Schema({
   batsman2: { type: mongoose.Schema.Types.ObjectId, ref: "Player" },
   runs: { type: Number, default: 0 },
   balls: { type: Number, default: 0 },
-  wicket: { type: Number }
+  wicket: { type: Number },
+  // Kept by the scoring engine: the wicket this stand is for, and the wicket
+  // that ended it. Without them saved, a stand ended by a wicket read back as
+  // still open, and the next pair's balls went into it.
+  startedAt: { type: Number },
+  endedAt: { type: Number, default: null },
+  endedBy: { type: mongoose.Schema.Types.ObjectId, ref: "Player", default: null }
 });
 
 const inningsSchema = new mongoose.Schema({

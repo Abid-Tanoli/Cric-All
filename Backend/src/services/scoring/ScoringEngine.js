@@ -1,4 +1,5 @@
 import { computeBallAccounting, NON_BOWLER_DISMISSALS } from './ballAccounting.js';
+import { addBallToPartnerships, rebuildPartnerships } from './partnerships.js';
 import { buildMatchResult, buildNoResultResult } from '../../utils/resultHelpers.js';
 
 const FORMATS = {
@@ -123,6 +124,9 @@ class ScoringEngine {
     this._applyRuns(innings, ballRecord, ballType, delivery);
     this._applyExtras(innings, ballRecord, ballType);
     innings.runs = (innings.runs || 0) + computeBallAccounting(ballRecord).totalRuns;
+    // Before the wicket is applied: the wicket ball belongs to the stand it
+    // ends, and that stand's wicket number is the one this ball takes.
+    this._updatePartnership(innings, ballRecord);
     this._applyWicket(innings, ballRecord, ballType, isValidDismissal);
     this._updateBattingStats(innings, ballRecord);
     this._updateBowlingStats(innings, ballRecord, ballType);
@@ -157,7 +161,6 @@ class ScoringEngine {
       this._applyEndOfOverStrikeRotation(innings, ballRecord);
     }
 
-    this._updatePartnership(innings, ballRecord);
     this._updatePowerplay(innings);
     this._updateRunRate(innings);
     this._checkTarget(innings, inningsIndex);
@@ -371,9 +374,6 @@ class ScoringEngine {
       wicketType: br.wicketType, fielder: br.fielder,
       overs: `${Math.floor(ballsAtWicket / 6)}.${ballsAtWicket % 6}`
     });
-    if (!innings.partnerships) innings.partnerships = [];
-    const cp = innings.partnerships[innings.partnerships.length - 1];
-    if (cp) { cp.endedAt = innings.wickets; cp.endedBy = br.dismissedPlayer; }
 
     if (CROSSING_DISMISSALS.has(br.wicketType) && br.didCross === true) {
       this._swapNextStrike(br);
@@ -539,16 +539,10 @@ class ScoringEngine {
   // PARTNERSHIP
   // ══════════════════════════════════════════════════════════════════════════════
 
+  // Runs before _applyWicket, so innings.wickets is the count before this ball.
   _updatePartnership(innings, br) {
     if (!innings.partnerships) innings.partnerships = [];
-    let p = innings.partnerships[innings.partnerships.length - 1];
-    if (!p || p.endedAt) {
-      p = { runs: 0, balls: 0, batsman1: br.batsmanOnStrike, batsman2: br.batsmanNonStrike, startedAt: innings.wickets + 1, endedAt: null, endedBy: null };
-      innings.partnerships.push(p);
-    }
-    const acc = computeBallAccounting(br);
-    p.runs += acc.totalRuns;
-    if (acc.isLegal) p.balls += 1;
+    addBallToPartnerships(innings.partnerships, br, innings.wickets || 0);
   }
 
   // ══════════════════════════════════════════════════════════════════════════════
@@ -708,6 +702,9 @@ class ScoringEngine {
     this._updateOverStats(lastOver);
     innings.isFreeHit = false;
     if (lastBall.isWicket && innings.fallOfWickets?.length) innings.fallOfWickets.pop();
+    // Replay the stands from the balls left, so a wicket's stand reopens and
+    // a stand whose only ball this was goes.
+    innings.partnerships = rebuildPartnerships(innings.oversHistory);
     this.events.push({ type: 'ballReverted' });
     return { ball: lastBall, innings, match: this.match };
   }
