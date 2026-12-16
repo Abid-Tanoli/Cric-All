@@ -1,0 +1,304 @@
+import test, { before, after } from "node:test";
+import assert from "node:assert/strict";
+import { startTestDb, stopTestDb, mockReq, mockRes } from "./helpers/testDb.js";
+import Match from "../src/models/Match.js";
+import Player from "../src/models/Player.js";
+import Team from "../src/models/Team.js";
+import validate from "../src/middleware/validate.js";
+import { updateScoreSchema, revertLastBallSchema, editBallSchema } from "../src/validators/scoreValidators.js";
+import { updateScore, revertLastBall, editBall } from "../src/controllers/scoreController.js";
+import { ScoringEngine } from "../src/services/scoring/ScoringEngine.js";
+import { __setAiCommentaryEnabledForTests } from "../src/services/aiCommentary.js";
+
+// QA 8 Dec 2026: after a wicket, the partnership was recorded under the wrong
+// pair. The wicket closed the stand first, then the partnership step saw it
+// closed and opened a new one for the wicket ball's own batters (one of them
+// the batter just out). The closed stand lost its last ball, and the next
+// pair's runs went into the stand of the batter who was out.
+//
+// The rule now: the wicket ball counts in the stand it ends, and the next
+// pair's stand opens on the next delivery they face.
+
+const engineInnings = (team) => ({
+  team,
+  runs: 0,
+  wickets: 0,
+  balls: 0,
+  status: "upcoming",
+  extras: { wides: 0, noBalls: 0, byes: 0, legByes: 0, penalty: 0, total: 0 },
+  oversHistory: [],
+  batting: [],
+  bowling: [],
+  fielding: [],
+  partnerships: [],
+  fallOfWickets: [],
+});
+
+const newEngine = () =>
+  new ScoringEngine({
+    matchType: "T20",
+    status: "scheduled",
+    currentInnings: 0,
+    innings: [engineInnings({ _id: "team-1" }), engineInnings({ _id: "team-2" })],
+  });
+
+const ball = (overrides = {}) => ({
+  inningsIndex: 0,
+  batsmanOnStrike: "batter-1",
+  batsmanNonStrike: "batter-2",
+  bowler: "bowler-1",
+  runs: 0,
+  ...overrides,
+});
+
+const stand = (p) => ({
+  batsman1: p.batsman1 == null ? null : String(p.batsman1),
+  batsman2: p.batsman2 == null ? null : String(p.batsman2),
+  runs: p.runs,
+  balls: p.balls,
+  startedAt: p.startedAt,
+  endedAt: p.endedAt ?? null,
+  endedBy: p.endedBy == null ? null : String(p.endedBy),
+});
+
+const sum = (rows, key) => rows.reduce((total, row) => total + (row[key] || 0), 0);
+
+test("engine: the wicket ball counts in the stand it ends; the next pair starts on their first ball", () => {
+  const engine = newEngine();
+  engine.processDelivery(ball({ runs: 0 }));
+  engine.processDelivery(ball({ isWicket: true, wicketType: "caught", dismissedPlayer: "batter-1", fielder: "fielder-1" }));
+
+  let innings = engine.match.innings[0];
+  assert.deepEqual(innings.partnerships.map(stand), [
+    { batsman1: "batter-1", batsman2: "batter-2", runs: 0, balls: 2, startedAt: 1, endedAt: 1, endedBy: "batter-1" },
+  ], "one stand, ended by the wicket, holding both balls; no stand for the batter who is out");
+
+  engine.processDelivery(ball({ batsmanOnStrike: "batter-3", runs: 1 }));
+  innings = engine.match.innings[0];
+  assert.deepEqual(innings.partnerships.map(stand), [
+    { batsman1: "batter-1", batsman2: "batter-2", runs: 0, balls: 2, startedAt: 1, endedAt: 1, endedBy: "batter-1" },
+    { batsman1: "batter-3", batsman2: "batter-2", runs: 1, balls: 1, startedAt: 2, endedAt: null, endedBy: null },
+  ]);
+});
+
+test("engine: runs and extras on a wicket ball stay with the stand it ends", () => {
+  const engine = newEngine();
+  engine.processDelivery(ball({ runs: 2 }));
+  // One run completed, then the non-striker run out going for the second.
+  engine.processDelivery(ball({ runs: 1, isWicket: true, wicketType: "runOut", dismissedPlayer: "batter-2", fielder: "fielder-1" }));
+  // The new batter is stumped off a wide: the wide's run is the stand's, the
+  // ball is not one of the six.
+  engine.processDelivery(ball({ batsmanOnStrike: "batter-3", batsmanNonStrike: "batter-1", isWide: true, isWicket: true, wicketType: "stumped", dismissedPlayer: "batter-3" }));
+
+  const innings = engine.match.innings[0];
+  assert.deepEqual(innings.partnerships.map(stand), [
+    { batsman1: "batter-1", batsman2: "batter-2", runs: 3, balls: 2, startedAt: 1, endedAt: 1, endedBy: "batter-2" },
+    { batsman1: "batter-3", batsman2: "batter-1", runs: 1, balls: 0, startedAt: 2, endedAt: 2, endedBy: "batter-3" },
+  ]);
+  assert.equal(sum(innings.partnerships, "runs"), innings.runs);
+  assert.equal(sum(innings.partnerships, "balls"), innings.balls);
+});
+
+test("engine: a wicket on the first ball of the innings is a stand of its own", () => {
+  const engine = newEngine();
+  engine.processDelivery(ball({ isWicket: true, wicketType: "bowled", dismissedPlayer: "batter-1" }));
+  assert.deepEqual(engine.match.innings[0].partnerships.map(stand), [
+    { batsman1: "batter-1", batsman2: "batter-2", runs: 0, balls: 1, startedAt: 1, endedAt: 1, endedBy: "batter-1" },
+  ]);
+});
+
+test("engine: undo takes the ball back out of its stand and reopens a stand the wicket ended", () => {
+  const engine = newEngine();
+  engine.processDelivery(ball({ runs: 4 }));
+  engine.processDelivery(ball({ isWicket: true, wicketType: "bowled", dismissedPlayer: "batter-1" }));
+  engine.processDelivery(ball({ batsmanOnStrike: "batter-3", runs: 1 }));
+
+  // Undo the new pair's only ball: their stand goes, the ended one stays ended.
+  engine.processDelivery(ball({ revertBall: true }));
+  let innings = engine.match.innings[0];
+  assert.deepEqual(innings.partnerships.map(stand), [
+    { batsman1: "batter-1", batsman2: "batter-2", runs: 4, balls: 2, startedAt: 1, endedAt: 1, endedBy: "batter-1" },
+  ]);
+
+  // Undo the wicket: the stand is open again, without the wicket ball.
+  engine.processDelivery(ball({ revertBall: true }));
+  innings = engine.match.innings[0];
+  assert.deepEqual(innings.partnerships.map(stand), [
+    { batsman1: "batter-1", batsman2: "batter-2", runs: 4, balls: 1, startedAt: 1, endedAt: null, endedBy: null },
+  ]);
+
+  // Scoring on carries the same stand.
+  engine.processDelivery(ball({ runs: 2 }));
+  innings = engine.match.innings[0];
+  assert.deepEqual(innings.partnerships.map(stand), [
+    { batsman1: "batter-1", batsman2: "batter-2", runs: 6, balls: 2, startedAt: 1, endedAt: null, endedBy: null },
+  ]);
+});
+
+// ---------------------------------------------------------------------------
+// Through the route's validator and controller, saved to the database
+// ---------------------------------------------------------------------------
+
+let mongod;
+const ids = {};
+
+before(async () => {
+  mongod = await startTestDb();
+  __setAiCommentaryEnabledForTests(false);
+  const [teamA, teamB] = await Team.create([{ name: "Partnership A" }, { name: "Partnership B" }]);
+  ids.teamA = teamA._id;
+  ids.teamB = teamB._id;
+  const names = ["bat1", "bat2", "bat3", "bowl1"];
+  const players = await Player.create(names.map((name) => ({ name })));
+  names.forEach((name, i) => {
+    ids[name] = players[i]._id;
+  });
+});
+
+after(async () => {
+  await stopTestDb(mongod);
+});
+
+const inningsDoc = (teamId, overrides = {}) => ({
+  team: teamId,
+  runs: 0,
+  wickets: 0,
+  balls: 0,
+  overs: 0,
+  status: "upcoming",
+  extras: { wides: 0, noBalls: 0, byes: 0, legByes: 0, penalties: 0, total: 0 },
+  oversHistory: [],
+  batting: [],
+  bowling: [],
+  partnerships: [],
+  fallOfWickets: [],
+  ...overrides,
+});
+
+const newMatch = () =>
+  Match.create({
+    title: `partnership-${Date.now()}-${Math.random()}`,
+    matchType: "T20",
+    teams: [ids.teamA, ids.teamB],
+    totalOvers: 20,
+    status: "live",
+    currentInnings: 0,
+    innings: [
+      inningsDoc(ids.teamA, {
+        status: "live",
+        currentBatsman1: ids.bat1,
+        currentBatsman2: ids.bat2,
+        onStrikeBatsman: ids.bat1,
+        currentBowler: ids.bowl1,
+      }),
+      inningsDoc(ids.teamB),
+    ],
+  });
+
+function run(schema, handler, fields) {
+  const req = mockReq(fields);
+  const res = mockRes();
+  let passed = false;
+  validate(schema)(req, res, () => {
+    passed = true;
+  });
+  assert.ok(passed, `validator rejected the request: ${JSON.stringify(res.body)}`);
+  return handler(req, res).then(() => res);
+}
+
+const score = async (matchId, body = {}) => {
+  const res = await run(updateScoreSchema, updateScore, {
+    params: { matchId: String(matchId) },
+    body: {
+      inningsIndex: 0,
+      runs: 0,
+      batsmanOnStrikeId: String(ids.bat1),
+      batsmanNonStrikeId: String(ids.bat2),
+      bowlerId: String(ids.bowl1),
+      ...body,
+    },
+  });
+  assert.equal(res.statusCode, 200, JSON.stringify(res.body));
+  return res;
+};
+
+const undo = async (matchId) => {
+  const res = await run(revertLastBallSchema, revertLastBall, {
+    params: { matchId: String(matchId) },
+    body: { inningsIndex: 0 },
+  });
+  assert.equal(res.statusCode, 200, JSON.stringify(res.body));
+  return res;
+};
+
+const stored = async (matchId) => (await Match.findById(matchId).lean()).innings[0];
+
+test("a saved wicket keeps the ended stand closed, and the next pair's stand opens on their first ball", async () => {
+  const match = await newMatch();
+  await score(match._id, { runs: 0 });
+  await score(match._id, { isWicket: true, wicketType: "caught", nextBatsmanId: String(ids.bat3) });
+
+  let innings = await stored(match._id);
+  assert.deepEqual(innings.partnerships.map(stand), [
+    { batsman1: String(ids.bat1), batsman2: String(ids.bat2), runs: 0, balls: 2, startedAt: 1, endedAt: 1, endedBy: String(ids.bat1) },
+  ], "the ended stand is saved as ended, with the wicket ball in it");
+
+  await score(match._id, { runs: 1, batsmanOnStrikeId: String(ids.bat3) });
+  innings = await stored(match._id);
+  assert.deepEqual(innings.partnerships.map(stand), [
+    { batsman1: String(ids.bat1), batsman2: String(ids.bat2), runs: 0, balls: 2, startedAt: 1, endedAt: 1, endedBy: String(ids.bat1) },
+    { batsman1: String(ids.bat3), batsman2: String(ids.bat2), runs: 1, balls: 1, startedAt: 2, endedAt: null, endedBy: null },
+  ]);
+
+  // Undo the new pair's ball, then the wicket: back to one open stand.
+  await undo(match._id);
+  innings = await stored(match._id);
+  assert.deepEqual(innings.partnerships.map(stand), [
+    { batsman1: String(ids.bat1), batsman2: String(ids.bat2), runs: 0, balls: 2, startedAt: 1, endedAt: 1, endedBy: String(ids.bat1) },
+  ]);
+
+  await undo(match._id);
+  innings = await stored(match._id);
+  assert.deepEqual(innings.partnerships.map(stand), [
+    { batsman1: String(ids.bat1), batsman2: String(ids.bat2), runs: 0, balls: 1, startedAt: 1, endedAt: null, endedBy: null },
+  ]);
+
+  await score(match._id, { runs: 3 });
+  innings = await stored(match._id);
+  assert.deepEqual(innings.partnerships.map(stand), [
+    { batsman1: String(ids.bat1), batsman2: String(ids.bat2), runs: 3, balls: 2, startedAt: 1, endedAt: null, endedBy: null },
+  ]);
+});
+
+test("editing a ball keeps the saved stands in step with the balls", async () => {
+  const match = await newMatch();
+  await score(match._id, { runs: 0 });
+  await score(match._id, { runs: 0 });
+  await score(match._id, { runs: 0 });
+
+  let innings = await stored(match._id);
+  const over = innings.oversHistory[0];
+  const edit = async (ballNumber, body) => {
+    const res = await run(editBallSchema, editBall, {
+      params: { matchId: String(match._id) },
+      body: { inningsIndex: 0, overNumber: over.overNumber, ballNumber, ...body },
+    });
+    assert.equal(res.statusCode, 200, JSON.stringify(res.body));
+  };
+
+  await edit(over.balls[0].ballNumber, { runs: 4 });
+  innings = await stored(match._id);
+  assert.equal(innings.partnerships.length, 1);
+  assert.equal(innings.partnerships[0].runs, 4, "the edited runs reach the stand");
+  assert.equal(innings.partnerships[0].balls, 3);
+
+  // Turning the 2nd ball into a wicket ends the stand there.
+  await edit(over.balls[1].ballNumber, { runs: 0, isWicket: true, wicketType: "bowled" });
+  innings = await stored(match._id);
+  assert.deepEqual(innings.partnerships.map((p) => [p.runs, p.balls, p.startedAt, p.endedAt ?? null]), [
+    [4, 2, 1, 1],
+    [0, 1, 2, null],
+  ]);
+  assert.equal(sum(innings.partnerships, "runs"), innings.runs);
+  assert.equal(sum(innings.partnerships, "balls"), innings.balls);
+});

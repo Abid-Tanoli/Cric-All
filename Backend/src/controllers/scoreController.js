@@ -19,6 +19,7 @@ import { computeChaseState } from "../utils/resultHelpers.js";
 import { getBowlerQuota, getBowlerBalls, isOverInProgress, currentOverNumber, previousCompletedOver, overBowlerMatches } from "../services/scoring/bowlerRules.js";
 import { ensureMatchInnings } from "../utils/matchInnings.js";
 import { computeBallAccounting } from "../services/scoring/ballAccounting.js";
+import { rebuildPartnerships } from "../services/scoring/partnerships.js";
 import { inningsOrderProblem, laterInningsProblem } from "../services/scoring/inningsOrder.js";
 
 // Match-level AI commentary is opt-in. Documents saved before the field existed
@@ -1439,21 +1440,10 @@ export const revertLastBall = async (req, res) => {
     if (acc.isLegal) innings.balls = Math.max(0, (innings.balls || 0) - 1);
     innings.overs = Math.floor((innings.balls || 0) / 6);
 
-    // 9. Partnerships (the engine's innings-level array). A wicket creates a
-    // fresh partnership for the next pair, so drop it and reopen the previous
-    // one; any other ball just rolls the active partnership back.
-    if (Array.isArray(innings.partnerships) && innings.partnerships.length) {
-      if (ball.isWicket) {
-        innings.partnerships.pop();
-      } else {
-        const p = innings.partnerships[innings.partnerships.length - 1];
-        p.runs = Math.max(0, (p.runs || 0) - acc.totalRuns);
-        if (acc.isLegal) p.balls = Math.max(0, (p.balls || 0) - 1);
-        if ((p.runs || 0) === 0 && (p.balls || 0) === 0 && innings.partnerships.length > 1) {
-          innings.partnerships.pop();
-        }
-      }
-    }
+    // 9. Partnerships (the engine's innings-level array), replayed from the
+    // balls left with the engine's own rule: a wicket's stand reopens, and a
+    // stand whose only ball this was goes.
+    innings.partnerships = rebuildPartnerships(innings.oversHistory);
 
     // 10. Free-hit state is whatever the previous delivery left behind. The
     // persisted `freeHitNext` flag captures that after the previous ball (a
@@ -2035,6 +2025,9 @@ export const editBall = async (req, res) => {
       isLegBye,
       isWicket,
       wicketType: isWicket ? wicketType : '',
+      // The edited ball's own extras, so anything that replays the balls (the
+      // partnerships below, a later undo) reads this delivery, not the old one.
+      extraRuns: newExtraRuns,
       notation: newNotation,
       commentary: manualSummary !== undefined ? manualSummary : oldBall.commentary,
       vividCommentary: manualVivid !== undefined ? manualVivid : oldBall.vividCommentary,
@@ -2050,6 +2043,9 @@ export const editBall = async (req, res) => {
     let totalLegal = 0;
     innings.oversHistory.forEach(ov => { (ov.balls || []).forEach(b => { if (!b.isWide && !b.isNoBall) totalLegal++; }); });
     innings.balls = totalLegal; innings.overs = Math.floor(totalLegal / 6);
+    // The edit can change a stand's runs or balls, or move where a wicket
+    // ends one: replay the stands from the edited balls.
+    innings.partnerships = rebuildPartnerships(innings.oversHistory);
     const totOvFloat = innings.overs + (innings.balls % 6) / 6;
     innings.runRate = totOvFloat > 0 ? (innings.runs / totOvFloat).toFixed(2) : 0;
     await match.save({ validateModifiedOnly: true });
