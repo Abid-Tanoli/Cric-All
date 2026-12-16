@@ -172,6 +172,8 @@ Har PR: tests, build, 360/768/1280 light + dark screenshots, `03-UI-UX.md` §9, 
 
 D5 baaqi marhalon se alag files chhoota hai, is liye D1 ke saath chal sakta hai.
 
+**Halat (15 Dec 2026):** D0 se D6 tak sab merge (#143, #145, #147, #149, #150, #152, #154), saath mein #156 (detail pages load par nahi hilte). Koi deploy nahi: VPS band hai. §10 ke paimane abhi poore nahi. Ratchet: shadow 189, bigRadius 133, `font-black` 606, italic 30, gradient 2, Night band 44, purane colour naam 1,799, page ke hath bane buttons 253. Lighthouse aur axe deploy ke baad live par naapne hain. 5 users ka test baaqi hai. Agla kaam [HANDOFF](../product/HANDOFF.md) Prompt 7 (D4 ka baaqi) aur Prompt 8 (ratchet neeche); ads on karna Prompt 6.
+
 ## 10. Kaise pata chalega ke theek ho gaya
 
 - Ratchet: cards par shadow 0, `rounded-2xl/3xl` 0, `font-black` 0, `italic` 0, gradient 0, `pages/` mein apna `<button>` 0.
