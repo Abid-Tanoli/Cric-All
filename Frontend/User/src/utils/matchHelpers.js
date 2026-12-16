@@ -142,6 +142,34 @@ export const getPlayingXI = (match, teamId) => {
   return entry?.players || [];
 };
 
+// An innings that is over: its own status says so, or the whole match ended.
+const FINISHED_INNINGS = new Set(["completed", "innings-break", "innings_break"]);
+const FINISHED_MATCH = new Set(["completed", "abandoned"]);
+export const inningsFinished = (match, innings) =>
+  FINISHED_INNINGS.has(innings?.status) || FINISHED_MATCH.has(match?.status);
+
+/**
+ * An innings' batting rows: every batter with a stored row, then the batters
+ * at the crease who have no row yet. A batter gets a row only when a ball is
+ * scored to them, so the non-striker who has not faced and a new batter were
+ * missing from the scorecard, listed under "Did not bat", and missing from the
+ * Live tab (QA 15 Dec 2026). At the crease they are "not out 0 (0)", the way a
+ * scorebook writes them.
+ */
+export const battingRowsWithCrease = (innings) => {
+  const rows = [...(innings?.batting || [])];
+  const listed = new Set(rows.map((row) => idOf(row.player)));
+  [innings?.onStrikeBatsman, innings?.currentBatsman1, innings?.currentBatsman2]
+    .filter(Boolean)
+    .forEach((player) => {
+      const id = idOf(player);
+      if (!id || listed.has(id)) return;
+      listed.add(id);
+      rows.push({ player, runs: 0, balls: 0, fours: 0, sixes: 0, isOut: false });
+    });
+  return rows;
+};
+
 export const currentInningsOf = (match) => {
   if (!match?.innings) return null;
   const idx = match.currentInnings;

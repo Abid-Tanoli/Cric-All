@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   PRIMARY_TABS, MORE_TABS, idOf, sameId, longTeamName,
   number, formatOvers, collectPlayers, currentInningsOf, getTeamById,
-  getTarget, getRrr, getCrr, getResultLine
+  getTarget, getRrr, getCrr, getResultLine, battingRowsWithCrease
 } from "../utils/matchHelpers";
 import { matchBandLabel, matchRowStatus } from "../utils/matchRow";
 
@@ -122,7 +122,10 @@ const EnhancedMatchTabs = ({ match, matchId, afterContent = null, railAd = null 
   if (!match) return null;
 
   const strikerId = idOf(currentInnings?.onStrikeBatsman || currentInnings?.currentBatsman1);
-  const batterRows = currentInnings?.batting || [];
+  // Batters at the crease who have not faced a ball have no stored row yet;
+  // without them the Live tab said "Batters will appear after scoring starts"
+  // or showed one batter (QA 15 Dec 2026).
+  const batterRows = battingRowsWithCrease(currentInnings);
   const striker = batterRows.find((row) => sameId(row.player, strikerId));
   const partner = batterRows.find(
     (row) =>

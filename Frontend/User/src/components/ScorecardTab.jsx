@@ -1,12 +1,15 @@
-import { number, idOf, longTeamName, playerName, getTeamById, getPlayingXI, formatOvers, formatBowlerOvers, strikeRate, getCrr, economyRate, dismissalParts } from "../utils/matchHelpers";
+import { number, idOf, longTeamName, playerName, getTeamById, getPlayingXI, formatOvers, formatBowlerOvers, strikeRate, getCrr, economyRate, dismissalParts, battingRowsWithCrease, inningsFinished } from "../utils/matchHelpers";
 import InfoBlock from "./InfoBlock";
 import { Callout, Segmented } from "@shared/ui/patterns";
 
 export default function ScorecardTab({ match, innings, selectedInnings, setSelectedInnings, battingTeam, players }) {
   const extras = innings?.extras || {};
   const totalExtras = number(extras.total) || number(extras.wides) + number(extras.noBalls) + number(extras.byes) + number(extras.legByes) + number(extras.penalties);
-  const battingIds = new Set((innings?.batting || []).map((row) => idOf(row.player)));
+  const battingRows = battingRowsWithCrease(innings);
+  const battingIds = new Set(battingRows.map((row) => idOf(row.player)));
   const dnb = getPlayingXI(match, innings?.team).filter((player) => !battingIds.has(idOf(player)));
+  // While the innings is on, the rest of the XI is still to come.
+  const dnbTitle = inningsFinished(match, innings) ? "Did not bat" : "Yet to bat";
   // P4: the player of the match is set after the game, by a scorer or an
   // admin. It is shown on every innings of the scorecard, not just the second.
   const mom = match?.manOfMatch;
@@ -49,7 +52,7 @@ export default function ScorecardTab({ match, innings, selectedInnings, setSelec
               </tr>
             </thead>
             <tbody className="divide-y divide-border">
-              {(innings?.batting || []).map((row) => {
+              {battingRows.map((row) => {
                 const dismissal = dismissalParts(row, players);
                 return (
                   <tr key={idOf(row.player)} className={!row.isOut ? "border-l-4 border-l-success" : ""}>
@@ -105,7 +108,7 @@ export default function ScorecardTab({ match, innings, selectedInnings, setSelec
         )}
       </div>
 
-      <InfoBlock title="Did not bat">
+      <InfoBlock title={dnbTitle}>
         {dnb.length ? dnb.map((player) => playerName(player, players)).join(", ") : "All listed batters have appeared"}
       </InfoBlock>
 
