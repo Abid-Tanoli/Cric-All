@@ -1,9 +1,9 @@
 # Handoff: agli baar kisi bhi PC se kya karna hai
 
-Tareekh: 15 Dec 2026 (Tuesday). Office PC se likha. Ghar ke PC par Claude ke paas office PC ki memory nahi hogi, is liye sab yahan hai. Har naye handoff par yeh file badal di jaye.
+Tareekh: 15 Dec 2026 (Tuesday), 16 Dec ko #158, #160 aur #161 ke merge tak update. Office PC se likha. Ghar ke PC par Claude ke paas office PC ki memory nahi hogi, is liye sab yahan hai. Har naye handoff par yeh file badal di jaye.
 
 ## 1. Halat
-- **Master: `e58b866`** (#156). Design plan ke saare marhale (D0-D6) merge ho chuke. 8 Dec ke baad yeh sab merge hua, **koi deploy nahi hua** (VPS band hai):
+- **Master: `ce60039`** (#161). Design plan ke saare marhale (D0-D6) merge ho chuke. 8 Dec ke baad yeh sab merge hua, **koi deploy nahi hua** (VPS band hai):
   - #142: design plan (`docs/brand/07-DESIGN-ARCHITECTURE.md`) aur 23 purani files ki safai.
   - Design: D0 #143 (shared patterns, ratchet test), D1 #145 (list pages), D2 #147 (team, club, player, tournament pages), D3 #149 (match page, Home), D4 #150 (Admin aur forms, template E), D5 #152 (har public link ka apna title, description aur tasveer), D6 #154 (ads ki jagah, ads band), #155 (D6 ki CHANGELOG line ka link).
   - #156: player, team aur club page load hote waqt nahi hilte (CLS 0).
@@ -13,7 +13,10 @@ Tareekh: 15 Dec 2026 (Tuesday). Office PC se likha. Ghar ke PC par Claude ke paa
   - #151: doosre CricAll club ki asli team se match ki request; us club ka owner/admin accept ya decline karta hai.
   - #153: tournament mein doosre club ki team sirf us club ke accept karne par aati hai (invite, phir accept).
   - #157: ek team wala club bhi tournament bana sakta hai; kam se kam teams ki shart fixtures banate waqt lagti hai.
-- **Khula PR: #158** (`fix/scoring-small-bugs`): scoring ke chhote bugs (tez tap par Dot, no-ball ball faced, FoW over, "c Fielder b Bowler", card par 1.4 overs, pehle over ki ball edit). Merge aap ki marzi se.
+  - #158: scoring ke chhote bugs (tez tap par Dot, no-ball ball faced, FoW over, "c Fielder b Bowler", card par 1.4 overs, pehle over ki ball edit).
+  - #160: crease par khade batters jinhon ne abhi ball nahi kheli, scorecard aur Live tab par "not out 0 (0)" dikhte hain, "Did not bat" mein nahi.
+  - #161: wicket ke baad partnership sahi jori ke neeche; wicket wali ball usi stand mein ginti hai jo woh khatam karti hai.
+- **Khule code PR (16 Dec):** #162 (player ke head-to-head average mein ghalat nishan), aur D4 ke baaqi kaam ke PR (pehla `fix/org-members-adding-text`, "Adding…" text).
 - **Kaam chal raha hai:** D4 ka baaqi (Prompt 7), office PC par alag Claude session mein.
 - **VPS par abhi `225036a`** (8 Dec, build `20261208.1010`). Yahi agle deploy ka **rollback point** hai.
 - Agla deploy teeno services ka hai: `backend`, `user-frontend`, `admin-frontend`. Koi migration nahi. `.env` mein kuch zaroori nahi: naye naam `SEO_SHELL_URL` aur `VITE_ADSENSE_SLOT_RAIL` khali chhorein, aur `VITE_ADS_ENABLED` `false` hi rahe. Deploy ke baad nginx ka ek baar ka kaam: [vps-deploy-runbook.md](../vps-deploy-runbook.md) §11 (D5 link previews).
@@ -25,7 +28,7 @@ git checkout master
 ```bash
 git pull origin master
 ```
-`git log --oneline -1` mein `e58b866` (ya naya) aana chahiye. Local test ke liye `Backend`, `Frontend/User` aur `Frontend/Admin` teeno mein `npm ci` karein (D0-D6 ke baad naye packages hain).
+`git log --oneline -1` mein `ce60039` (ya naya) aana chahiye. Local test ke liye `Backend`, `Frontend/User` aur `Frontend/Admin` teeno mein `npm ci` karein (D0-D6 ke baad naye packages hain).
 
 - Backend tests: `npm test`, ya ek file `npm run test:one -- test/<file>`. Yeh `isolateTestEnv` lagate hain, is liye `Backend/.env` ka asli database kabhi istemal nahi hota. Bare `node --test` na chalayein. MongoMemoryServer wale tests ko alag mongod nahi chahiye; baaqi ko chalta API + MongoDB chahiye (`.github/workflows/ci.yml` jaisa, `npm run start:test`).
 - Frontend: `npm test` (vitest), `npm run build`, `npm run lint`.
@@ -35,14 +38,14 @@ git pull origin master
 Repo root ki untracked files `player-name-cleanup*.csv` (agar is PC par hon) na commit karein na delete. Un mein khilariyon ke naam hain.
 
 ## 3. Aage ka plan
-1. **VPS on hone par deploy:** **Prompt 2**. Kabhi Sunday ya match ke din nahi. Pehle #158 merge karna ho to deploy se pehle kar lein, taake ek hi deploy mein jaye.
+1. **VPS on hone par deploy:** **Prompt 2**. Kabhi Sunday ya match ke din nahi.
 2. Deploy ke baad phone par jaanch: §5.
 3. Server band rehne tak code: **Prompt 7** (D4 ka baaqi, chal raha hai), phir **Prompt 8** (design ratchet neeche).
 4. AdSense approve ho jaye aur aap faisla kar lein: **Prompt 6** (ads on).
 
 Har nayi Claude chat mein pehle **Prompt 0** paste karein, phir kaam wala prompt.
 
-**Ho chuke prompts** (11 Dec handoff se): Prompt 3 tournament consent (#153), Prompt 4 ek team wala tournament (#157), Prompt 5 scoring bugs (#158, khula), Prompt 6 ads ki jagah D6 (#154).
+**Ho chuke prompts** (11 Dec handoff se): Prompt 3 tournament consent (#153), Prompt 4 ek team wala tournament (#157), Prompt 5 scoring bugs (#158), Prompt 6 ads ki jagah D6 (#154).
 
 ## 4. Prompts
 
@@ -78,13 +81,13 @@ Reply "Tayyar" when you have read HANDOFF.md, then wait for the task.
 ```
 Help me deploy master to the VPS and switch on link previews (design D5). Today must not be a Sunday or a match day.
 
-Facts: the VPS checkout (~/cric-all, deploy user abid, compose profile local-mongo, host ports backend 5050, user 3300, admin 3301) is at 225036a, live build 20261208.1010. Since then #142 to #157 are merged (design D0-D6, sign-up fix #144, innings guard #146, opponent club access #148, cross-club match request #151, tournament consent #153, detail page loading fix #156, one-team tournament #157), and #158 (scoring bugs) if I merged it. All three services changed: backend, user-frontend, admin-frontend. No migration. No .env change is needed: leave SEO_SHELL_URL and VITE_ADSENSE_SLOT_RAIL blank and keep VITE_ADS_ENABLED=false.
+Facts: the VPS checkout (~/cric-all, deploy user abid, compose profile local-mongo, host ports backend 5050, user 3300, admin 3301) is at 225036a, live build 20261208.1010. Since then #142 to #161 are merged (design D0-D6, sign-up fix #144, innings guard #146, opponent club access #148, cross-club match request #151, tournament consent #153, detail page loading fix #156, one-team tournament #157, small scoring bugs #158, batters at the crease #160, partnership after a wicket #161), plus anything merged after 16 Dec: check git log 225036a..origin/master. All three services changed: backend, user-frontend, admin-frontend. No migration. No .env change is needed: leave SEO_SHELL_URL and VITE_ADSENSE_SLOT_RAIL blank and keep VITE_ADS_ENABLED=false.
 
 1. Check that CI is green on the newest master commit (public API: https://api.github.com/repos/Abid-Tanoli/Cric-All/commits/master/check-runs). Stop if not.
 2. Walk me through "Routine deploy" in docs/vps-deploy-runbook.md, one command at a time. I run each one and paste you the output. Do not continue without the "Backup written" line. Note the rollback commit (should be 225036a). The rebuild step is: docker compose --profile local-mongo up -d --build backend user-frontend admin-frontend
 3. Check: https://api.cricall.online/api/health has dbConnected true; the build stamp on cricall.online and admin.cricall.online is new; docker compose logs backend has no errors.
 4. Then section 11 of the runbook (nginx, one time): back up the nginx file first, add the two location blocks, nginx -t, reload only if the test passes. Check with curl that a team page title is "<Team> – Cricket Team | CricAll" and the home page title is unchanged. Tell me how to test one match link in the Facebook Sharing Debugger.
-5. Live check of the new work (use a browser if you have one, otherwise give me a short list to check on my phone): sign-up as a club makes one club only; club vs club match request, accept and decline; tournament invite to another club's team, accept and decline; a one-team club starts a tournament; the visiting club sets its own XI; list, detail, match, Home and Admin pages at 360, 768 and 1280 in light and dark; no ad boxes anywhere (ads are off); no page error in the console.
+5. Live check of the new work (use a browser if you have one, otherwise give me a short list to check on my phone): sign-up as a club makes one club only; club vs club match request, accept and decline; tournament invite to another club's team, accept and decline; a one-team club starts a tournament; the visiting club sets its own XI; in a test match a no-ball adds a ball faced, a catch reads "c Fielder b Bowler", both batters show from the first ball, and after a wicket the partnerships list the right pairs; list, detail, match, Home and Admin pages at 360, 768 and 1280 in light and dark; no ad boxes anywhere (ads are off); no page error in the console.
 6. If anything is broken: the rollback in the runbook (git checkout 225036a, rebuild the same services), and undo the nginx block from its backup.
 7. After a good deploy, make branch docs/deploy-<date> from origin/master: move the CHANGELOG [Unreleased] lines into a new "## <date>" section, update docs/product/HANDOFF.md section 1 (VPS commit, build stamp, new rollback point) and the "Live jaanch baqi" rows in docs/product/05-IMPLEMENTATION-PLAN.md. Ask before pushing, then give me the PR link, title and body.
 ```
@@ -150,7 +153,8 @@ Ask me before deleting the legacy files: Frontend/User/src/pages/Series.jsx (the
 - Purana `Series.jsx`, `simpleUi` flag ke peeche purana `Home.jsx`, aur `ToastNotifications` ka Night band: hatane se pehle poochhna.
 
 ## 7. Branches aur office PC ki safai
-**GitHub par (15 Dec):** `master`; khule kaam: `fix/scoring-small-bugs` (#158), yeh handoff `docs/handoff-15-dec`, aur D4 ke baaqi kaam ki branches. Merge ho chuki branches 15 Dec ko hata di gayin (design D5/D6 aur sab `fix/*` jo merge hue).
+**GitHub par (16 Dec):** `master`; yeh handoff `docs/handoff-15-dec`, aur D4 ke baaqi kaam ki branches. 15 Dec tak merge ho chuki branches hata di gayin (design D5/D6 aur sab `fix/*` jo merge hue).
+- Merge ho chuki, hatani hain (poochh kar): `fix/scoring-small-bugs` (#158), `fix/scorecard-batters-at-crease` (#160), `fix/partnership-after-wicket` (#161).
 - `docs/handoff-11-dec`: is handoff ne us ki jagah le li; yeh PR merge hone ke baad hata di jaye (poochh kar).
 
 **Rakhein (sirf reference):**
@@ -158,7 +162,7 @@ Ask me before deleting the legacy files: Frontend/User/src/pages/Series.jsx (the
 - `feat/club-page-squad-media` aur `backup/club-page-wip` (`0ece069`): purana club page; D2 (#147) ne is ki jagah le li. `backup/club-page-wip` mein office worktree ki 6 bina-commit files bhi hain. Dono baad mein hataye ja sakte hain (poochh kar).
 
 **Office PC par (poochh kar):**
-- Worktrees `.worktrees/club-page` (bina-commit files ab `backup/club-page-wip` mein), `.worktrees/design-system` (chhor di gayi, push nahi hui), `.worktrees/handoff-11-dec`, aur merge ke baad `.worktrees/handoff-15-dec` aur `.worktrees/scoring-small-bugs`. Hatane se pehle andar ke `node_modules` junctions nikalein.
+- Worktrees `.worktrees/club-page` (bina-commit files ab `backup/club-page-wip` mein), `.worktrees/design-system` (chhor di gayi, push nahi hui), `.worktrees/handoff-11-dec`, `.worktrees/scorecard-crease` (#160 merge ho chuka), aur yeh PR merge hone ke baad `.worktrees/handoff-15-dec`. Hatane se pehle andar ke `node_modules` junctions nikalein.
 - Teen purane git stash (Oct-Nov, un ki jagah naya kaam aa chuka).
 - Main checkout ka local `master` purana hai (`e1e6be8`): `git pull origin master` se aage karein.
 - Main checkout mein untracked `.claude/launch.json` (sirf local preview ki settings).
