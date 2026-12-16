@@ -98,11 +98,32 @@ export default function TeamForm({ editMode, currentTeam, onSave, onCancel }) {
   }, [editMode, currentTeam, setValue, categories]);
 
   const loadRootOrgs = async (categoryId) => {
+    if (!categoryId) {
+      setOrgChain([]);
+      return;
+    }
     try {
-      const res = await api.get(`/organizations/roots?category=${categoryId}`);
+      const res = await api.get('/organizations/roots', { params: { category: categoryId } });
       const roots = Array.isArray(res.data) ? res.data : [];
       setOrgChain(roots.length > 0 ? [{ level: 0, orgs: roots, selected: null }] : []);
     } catch (e) { console.error(e); }
+  };
+
+  // The choices for the first level when editing: the other main organizations
+  // of the same category. A main organization without a category has nothing to
+  // list beside it, so it is shown alone; asking for roots without a category
+  // used to send `?category=undefined`, which the API answered with a 500.
+  const rootOptionsFor = async (root) => {
+    const category = root.category?._id || root.category;
+    if (!category) return [root];
+    try {
+      const res = await api.get('/organizations/roots', { params: { category } });
+      const roots = Array.isArray(res.data) ? res.data : [];
+      return roots.some(r => r._id === root._id) ? roots : [root, ...roots];
+    } catch (e) {
+      console.error(e);
+      return [root];
+    }
   };
 
   const loadOrgChainForEdit = async (orgId) => {
@@ -114,8 +135,7 @@ export default function TeamForm({ editMode, currentTeam, onSave, onCancel }) {
       const newChain = [];
       for (let i = 0; i < chain.length; i++) {
         if (i === 0) {
-          const rootRes = await api.get(`/organizations/roots?category=${chain[i].category?._id || chain[i].category}`);
-          const roots = Array.isArray(rootRes.data) ? rootRes.data : [];
+          const roots = await rootOptionsFor(chain[i]);
           const selected = roots.find(r => r._id === chain[i]._id) || chain[i];
           newChain.push({ level: 0, orgs: roots, selected });
         } else {
