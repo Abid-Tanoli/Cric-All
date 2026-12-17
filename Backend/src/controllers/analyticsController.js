@@ -7,12 +7,47 @@ import Review from "../models/Review.js";
 import MatchOfficial from "../models/MatchOfficial.js";
 import { getIO, emitBallUpdate, emitMatchStatusChange, emitWicketAlert, emitMilestoneAlert, emitInningsComplete, emitDRSUpdate, emitUmpireSignal } from "../socket/socket.js";
 import { runPostMatchPipeline } from "../services/postMatch.js";
+import { isPrivateDraft } from "./matchController.js";
+
+// The stands of one innings, in the shape these routes have always sent (the
+// Partnership collection's fields). They come from the match's own stands,
+// which scoring, undo and edit keep right (#161). The per-ball Partnership
+// collection dropped the wicket ball and each stand's first ball, so it is
+// read only for an old match that has no stands of its own.
+const STAND_FIELDS = "manualDraft isDraft opponentRequest.status innings.partnerships";
+
+async function inningsStands(req) {
+  const { id, inning } = req.params;
+  const inningNo = parseInt(inning, 10);
+  const match = await Match.findById(id).select(STAND_FIELDS).lean();
+  if (match && isPrivateDraft(req, match)) return { hidden: true };
+  const stands = match?.innings?.[inningNo - 1]?.partnerships || [];
+  if (!stands.length) {
+    const stored = await Partnership.find({ matchId: id, inning: inningNo }).sort({ wicketNumber: 1 }).lean();
+    return { stands: stored };
+  }
+  return {
+    stands: stands.map((p, idx) => ({
+      _id: p._id,
+      matchId: match._id,
+      inning: inningNo,
+      // The same wicket number the Partnerships tab shows.
+      wicketNumber: p.wicket || p.endedAt || p.startedAt || idx + 1,
+      batsman1Id: p.batsman1 ?? null,
+      batsman2Id: p.batsman2 ?? null,
+      runs: p.runs || 0,
+      balls: p.balls || 0,
+      // Only the last stand can be open; a wicket closes it (endedAt).
+      isActive: idx === stands.length - 1 && !p.endedAt,
+    })),
+  };
+}
 
 export async function getMatchPartnerships(req, res) {
   try {
-    const { id, inning } = req.params;
-    const partnerships = await Partnership.find({ matchId: id, inning: parseInt(inning) }).sort({ wicketNumber: 1 });
-    res.json(partnerships);
+    const { hidden, stands } = await inningsStands(req);
+    if (hidden) return res.status(404).json({ message: "Match not found" });
+    res.json(stands);
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
@@ -20,9 +55,9 @@ export async function getMatchPartnerships(req, res) {
 
 export async function getActivePartnership(req, res) {
   try {
-    const { id, inning } = req.params;
-    const partnership = await Partnership.findOne({ matchId: id, inning: parseInt(inning), isActive: true });
-    res.json(partnership || {});
+    const { hidden, stands } = await inningsStands(req);
+    if (hidden) return res.status(404).json({ message: "Match not found" });
+    res.json(stands.find((p) => p.isActive) || {});
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
