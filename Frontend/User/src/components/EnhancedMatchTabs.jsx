@@ -140,6 +140,12 @@ const EnhancedMatchTabs = ({ match, matchId, afterContent = null, railAd = null 
   ) || (partner && !sameId(partner.player, strikerId) ? partner : null);
   const bowler = (currentInnings?.bowling || []).find((row) => sameId(row.player, currentInnings?.currentBowler));
   const recentOvers = currentInnings?.oversHistory || [];
+  // Who is batting now, so the newest over's "At the crease" can name a new
+  // batter before he faces a ball.
+  const crease = {
+    onStrike: currentInnings?.onStrikeBatsman,
+    batters: [currentInnings?.currentBatsman1, currentInnings?.currentBatsman2],
+  };
   // Between a wicket and the new pair's first ball no stand is in progress.
   const currentPartnership = currentPartnershipOf(currentInnings) || { runs: 0, balls: 0 };
 
@@ -266,6 +272,7 @@ const EnhancedMatchTabs = ({ match, matchId, afterContent = null, railAd = null 
               <CommentaryPreview
                 overs={recentOvers}
                 players={players}
+                crease={crease}
                 useAiCommentary={match?.useAiCommentary === true}
                 target={number(currentInnings?.target)}
                 totalOvers={match?.totalOvers}
@@ -299,6 +306,7 @@ const EnhancedMatchTabs = ({ match, matchId, afterContent = null, railAd = null 
           <CommentaryTab
             overs={recentOvers}
             players={players}
+            crease={crease}
             useAiCommentary={match?.useAiCommentary === true}
             target={number(currentInnings?.target)}
             totalOvers={match?.totalOvers}

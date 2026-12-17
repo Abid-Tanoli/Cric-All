@@ -15,13 +15,14 @@ const eventKey = (over, event, index) =>
 export default function CommentaryPreview({
   overs = [],
   players = [],
+  crease = null,
   onSwitchTab,
   useAiCommentary = false,
   visibleOvers = 3,
   target = 0,
   totalOvers = 0,
 }) {
-  const feed = buildPlainOverFeed(overs, { players, target, totalOvers });
+  const feed = buildPlainOverFeed(overs, { players, target, totalOvers, crease });
   const stripOvers = feed.slice(0, 2);
   const listOvers = feed.slice(0, visibleOvers);
 
