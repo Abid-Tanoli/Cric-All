@@ -6,11 +6,23 @@
 // manager of that team adds them to a squad, and until then the profile is a
 // free agent, which is a perfectly normal thing to be.
 
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Link, Navigate } from "react-router-dom";
 import { createMyPlayer, deleteMyPlayer, listMyPlayers, updateMyPlayer } from "../services/playerApi";
 import { useStoredUser } from "./auth/auth";
-import { Banner, card, dangerButton, eyebrow, primaryButton, secondaryButton, Field, input } from "./organization/orgStyles";
+import { Banner, Field } from "./organization/orgStyles";
+import {
+  Button,
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  Input,
+  NativeSelect,
+} from "@shared/ui/shadcn";
+import { FormActions, FormPage, FormSection } from "@shared/ui/patterns";
 import { PLAYING_ROLES, BATTING_POSITION_OPTIONS, BATTING_STYLES, BOWLING_STYLES, PLAYER_CATEGORIES, AGE_GROUPS } from "../lib/playerFields";
 import BattingPositionBadge from "@shared/components/BattingPositionBadge";
 import { featureFlags } from "../config/features";
@@ -66,56 +78,56 @@ function toPayload(form) {
 function PlayerFormFields({ form, setForm }) {
   const set = (key) => (event) => setForm((prev) => ({ ...prev, [key]: event.target.value }));
   const select = (key, options, placeholder) => (
-    <select value={form[key] || ""} onChange={set(key)} className={input}>
+    <NativeSelect value={form[key] || ""} onChange={set(key)}>
       <option value="">{placeholder}</option>
       {options.map((option) => (
         <option key={option} value={option}>
           {option}
         </option>
       ))}
-    </select>
+    </NativeSelect>
   );
 
   return (
     <div className="space-y-4">
       <Field label="Full name">
-        <input value={form.name} onChange={set("name")} className={input} placeholder="As it should appear on a scorecard" />
+        <Input value={form.name} onChange={set("name")} placeholder="As it should appear on a scorecard" />
       </Field>
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-2">
         <Field label="Playing role">{select("playingRole", PLAYING_ROLES, "Select role")}</Field>
         <Field label="Batting position">
-          <select value={form.battingPosition || ""} onChange={set("battingPosition")} className={input}>
+          <NativeSelect value={form.battingPosition || ""} onChange={set("battingPosition")}>
             <option value="">Not set</option>
             {BATTING_POSITION_OPTIONS.map(({ value, label }) => (
               <option key={value} value={value}>{label}</option>
             ))}
-          </select>
+          </NativeSelect>
         </Field>
         <Field label="Batting style">{select("battingStyle", BATTING_STYLES, "Select style")}</Field>
         <Field label="Bowling style">{select("bowlingStyle", BOWLING_STYLES, "Select style")}</Field>
       </div>
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-2">
         <Field label="Category">{select("category", PLAYER_CATEGORIES, "Not set")}</Field>
         <Field label="Age group">{select("ageGroup", AGE_GROUPS, "Not set")}</Field>
-        <Field label="Institution or club">
-          <input value={form.organization} onChange={set("organization")} className={input} placeholder="Optional" />
-        </Field>
       </div>
-      <Field label="Photo URL" hint="An http(s) link to a photo, or leave it empty.">
-        <input value={form.imageUrl} onChange={set("imageUrl")} className={input} placeholder="https://…" />
+      <Field label="Institution or club">
+        <Input value={form.organization} onChange={set("organization")} placeholder="Optional" />
       </Field>
-      <div className="grid gap-4 sm:grid-cols-4">
+      <Field label="Photo URL" hint="An http(s) link to a photo, or leave it empty.">
+        <Input value={form.imageUrl} onChange={set("imageUrl")} placeholder="https://…" />
+      </Field>
+      <div className="grid gap-4 sm:grid-cols-2">
         <Field label="Town">
-          <input value={form.town} onChange={set("town")} className={input} />
+          <Input value={form.town} onChange={set("town")} />
         </Field>
         <Field label="District">
-          <input value={form.district} onChange={set("district")} className={input} />
+          <Input value={form.district} onChange={set("district")} />
         </Field>
         <Field label="City">
-          <input value={form.city} onChange={set("city")} className={input} />
+          <Input value={form.city} onChange={set("city")} />
         </Field>
         <Field label="Province">
-          <input value={form.province} onChange={set("province")} className={input} />
+          <Input value={form.province} onChange={set("province")} />
         </Field>
       </div>
     </div>
@@ -125,30 +137,36 @@ function PlayerFormFields({ form, setForm }) {
 function PlayerRow({ player, onEdit, onDelete, busyId }) {
   const busy = busyId === player._id;
   return (
-    <div className="flex flex-wrap items-start justify-between gap-3 rounded-xl border border-border bg-background p-4">
+    <li className="flex flex-wrap items-start justify-between gap-3 py-3 first:pt-0 last:pb-0">
       <div className="min-w-0">
         <div className="flex flex-wrap items-center gap-2">
-          <p className="truncate text-sm font-bold capitalize text-foreground">{player.name}</p>
+          <p className="truncate font-semibold capitalize text-foreground">{player.name}</p>
           <BattingPositionBadge value={player.battingPosition} />
         </div>
-        <p className="mt-1 text-sm font-semibold text-muted-foreground">
+        <p className="mt-1 text-sm text-muted-foreground">
           {[player.playingRole, player.battingStyle, player.category, player.ageGroup]
             .filter(Boolean)
             .join(" · ") || "No role set yet"}
         </p>
-        <p className="mt-1 text-sm font-bold capitalize text-muted-foreground">
+        <p className="mt-1 text-sm text-muted-foreground">
           {player.team?.name ? `Plays for ${player.team.name}` : "Free agent — not in a squad yet"}
         </p>
       </div>
       <div className="flex gap-2">
-        <button type="button" onClick={() => onEdit(player)} className={secondaryButton}>
+        <Button variant="outline" size="sm" onClick={() => onEdit(player)}>
           Edit
-        </button>
-        <button type="button" onClick={() => onDelete(player)} disabled={busy} className={dangerButton}>
+        </Button>
+        <Button
+          variant="outline"
+          size="sm"
+          onClick={() => onDelete(player)}
+          disabled={busy}
+          className="text-destructive hover:text-destructive"
+        >
           {busy ? "Deleting…" : "Delete"}
-        </button>
+        </Button>
       </div>
-    </div>
+    </li>
   );
 }
 
@@ -163,6 +181,7 @@ export default function MyPlayers() {
   const [confirming, setConfirming] = useState(null);
   const [notice, setNotice] = useState(null);
   const [err, setErr] = useState("");
+  const formRef = useRef(null);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -228,6 +247,9 @@ export default function MyPlayers() {
   };
 
   const startEdit = (player) => {
+    // The form sits above the list: bring it into view, or on a phone the tap
+    // on Edit seems to do nothing.
+    formRef.current?.scrollIntoView?.({ block: "start" });
     setEditingId(player._id);
     setNotice(null);
     setErr("");
@@ -266,23 +288,26 @@ export default function MyPlayers() {
     }
   };
 
+  // Template E (D4 leftover): the add / edit form with its Save bar, then the
+  // list. The Save bar sticks only while the form is on screen, because it is
+  // part of the form; the list below has its own Edit and Delete per row.
+  const deleting = Boolean(confirming) && busyId === confirming._id;
   return (
-    <div className="min-h-screen bg-background px-4 py-8 text-foreground">
-      <div className="mx-auto max-w-4xl space-y-4">
-        <div className={card}>
-          <p className={eyebrow}>Player profiles</p>
-          <h1 className="mt-1 text-2xl font-bold">My players</h1>
-          <p className="mt-2 text-sm font-semibold text-muted-foreground">
+    <div className="page-container pb-8 text-foreground">
+      <FormPage
+        title="My players"
+        description={
+          <>
             A profile you create here belongs to you: you can edit or delete it at any time. Career
             statistics are not editable here — they are produced by scoring real matches. To put a
             player into a squad, ask a manager of that team, or manage the team yourself under{" "}
-            <Link to="/organization" className="font-bold text-link underline">
-              My Organizations
+            <Link to="/organization" className="font-semibold text-link underline underline-offset-4">
+              My club
             </Link>
             .
-          </p>
-        </div>
-
+          </>
+        }
+      >
         {unverified ? (
           <Banner kind="error">
             Confirm your email address before creating a player profile — a profile is a public claim
@@ -292,36 +317,36 @@ export default function MyPlayers() {
         {err ? <Banner kind="error">{err}</Banner> : null}
         {notice ? <Banner kind={notice.kind}>{notice.text}</Banner> : null}
 
-        <div className={card}>
-          <h2 className="text-sm font-bold capitalize">
-            {editingId ? "Edit player" : "Add a player"}
-          </h2>
-          <form onSubmit={submit} className="mt-4 space-y-4">
+        <form
+          ref={formRef}
+          onSubmit={submit}
+          className="flex min-w-0 scroll-mt-[calc(var(--app-header-h,0px)+1rem)] flex-col gap-6"
+        >
+          <FormSection id="my-player-form" title={editingId ? "Edit player" : "Add a player"}>
             <PlayerFormFields form={form} setForm={setForm} />
-            <div className="flex flex-wrap gap-3">
-              <button type="submit" disabled={saving || unverified} className={primaryButton}>
-                {saving ? "Saving…" : editingId ? "Save changes" : "Create profile"}
-              </button>
-              {editingId ? (
-                <button type="button" onClick={reset} className={secondaryButton}>
-                  Cancel
-                </button>
-              ) : null}
-            </div>
-          </form>
-        </div>
+          </FormSection>
+          <FormActions>
+            {editingId ? (
+              <Button variant="outline" onClick={reset}>
+                Cancel
+              </Button>
+            ) : null}
+            <Button type="submit" disabled={saving || unverified}>
+              {saving ? "Saving…" : editingId ? "Save changes" : "Create profile"}
+            </Button>
+          </FormActions>
+        </form>
 
-        <div className={card}>
-          <h2 className="text-sm font-bold">Your profiles</h2>
+        <FormSection id="my-player-list" title="Your profiles">
           {loading ? (
-            <p className="mt-4 text-sm font-semibold text-muted-foreground">Loading…</p>
+            <p className="text-muted-foreground">Loading…</p>
           ) : players.length === 0 ? (
-            <p className="mt-4 text-sm font-semibold text-muted-foreground">
+            <p className="text-muted-foreground">
               You have not created a player profile yet. Anything you add here stays a free agent
               until a team manager signs it up to a squad.
             </p>
           ) : (
-            <div className="mt-4 space-y-3">
+            <ul className="divide-y divide-border">
               {players.map((player) => (
                 <PlayerRow
                   key={player._id}
@@ -331,30 +356,35 @@ export default function MyPlayers() {
                   onDelete={(p) => setConfirming(p)}
                 />
               ))}
-            </div>
+            </ul>
           )}
-        </div>
-      </div>
+        </FormSection>
+      </FormPage>
 
-      {confirming ? (
-        <div className="fixed inset-0 z-[80] flex items-center justify-center bg-foreground/70 px-4 backdrop-blur-sm">
-          <div className="w-full max-w-md rounded-xl border border-border bg-card p-6">
-            <h2 className="text-sm font-bold capitalize">Delete {confirming.name}?</h2>
-            <p className="mt-2 text-sm font-semibold text-muted-foreground">
+      <Dialog
+        open={Boolean(confirming)}
+        onOpenChange={(open) => {
+          if (!open && !deleting) setConfirming(null);
+        }}
+      >
+        <DialogContent showClose={false}>
+          <DialogHeader>
+            <DialogTitle className="text-title-card">Delete {confirming?.name}?</DialogTitle>
+            <DialogDescription>
               This removes the profile for good, along with its place in any squad. Matches that
               already record this player keep their scorecard.
-            </p>
-            <div className="mt-5 flex gap-3">
-              <button type="button" onClick={() => doDelete(confirming)} className={dangerButton}>
-                Delete permanently
-              </button>
-              <button type="button" onClick={() => setConfirming(null)} className={secondaryButton}>
-                Keep it
-              </button>
-            </div>
-          </div>
-        </div>
-      ) : null}
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setConfirming(null)} disabled={deleting}>
+              Keep it
+            </Button>
+            <Button variant="destructive" onClick={() => doDelete(confirming)} disabled={deleting}>
+              {deleting ? "Deleting…" : "Delete permanently"}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

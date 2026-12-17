@@ -44,9 +44,10 @@ export function FormPage({
 
 /**
  * A titled group of fields inside a form ("Club details", "Contact"). A card
- * with a border, never a shadow.
+ * with a border, never a shadow. The title is an h2; pass `titleAs="h3"` when
+ * the FormPage title is itself an h2 (a form inside a screen that has its h1).
  */
-export function FormSection({ title, description, children, className, id }) {
+export function FormSection({ title, description, children, className, id, titleAs: Heading = 'h2' }) {
   const headingId = id ? `${id}-title` : undefined
   return (
     <section
@@ -56,9 +57,9 @@ export function FormSection({ title, description, children, className, id }) {
     >
       {title ? (
         <div>
-          <h2 id={headingId} className="font-display text-title-card font-semibold text-foreground">
+          <Heading id={headingId} className="font-display text-title-card font-semibold text-foreground">
             {title}
-          </h2>
+          </Heading>
           {description ? <p className="mt-0.5 text-muted-foreground">{description}</p> : null}
         </div>
       ) : null}

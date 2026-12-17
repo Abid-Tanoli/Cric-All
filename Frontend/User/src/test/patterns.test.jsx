@@ -278,6 +278,20 @@ describe("FormPage (template E, D4)", () => {
     expect(section.className).not.toMatch(/shadow/);
   });
 
+  it("inside a screen that already has an h1, the title and sections step down a level", () => {
+    render(
+      <FormPage title="Organization settings" titleAs="h2">
+        <FormSection id="contact" title="Contact" titleAs="h3">
+          <input aria-label="Phone" />
+        </FormSection>
+      </FormPage>,
+    );
+    expect(screen.queryByRole("heading", { level: 1 })).toBeNull();
+    expect(screen.getByRole("heading", { level: 2, name: "Organization settings" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 3, name: "Contact" })).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "Contact" })).toBeInTheDocument();
+  });
+
   it("the Submit bar sticks above the phone's bottom bar, main button last", () => {
     const { container } = render(
       <FormPage title="Settings" actions={<><button type="button">Cancel</button><button type="submit">Save</button></>}>
