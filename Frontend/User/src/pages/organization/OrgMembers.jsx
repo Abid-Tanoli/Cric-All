@@ -208,7 +208,7 @@ export default function OrgMembers({ orgId, access, currentUserId, onChanged }) 
           <div>
             <h2 className={sectionTitle}>Members</h2>
             <p className="mt-1 text-sm font-semibold text-muted-foreground">
-              {data.total} active member{data.total === 1 ? "" : "s"} Â· a person can hold several roles
+              {data.total} active member{data.total === 1 ? "" : "s"} · a person can hold several roles
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
@@ -244,7 +244,7 @@ export default function OrgMembers({ orgId, access, currentUserId, onChanged }) 
 
         <div className="mt-5 space-y-3">
           {loading ? (
-            <p className="text-sm font-semibold text-muted-foreground">Loading membersâ€¦</p>
+            <p className="text-sm font-semibold text-muted-foreground">Loading members…</p>
           ) : data.items.length === 0 ? (
             <div className="rounded-xl border border-dashed border-border bg-background p-6 text-center">
               <p className="text-sm font-bold text-foreground">No members match</p>
@@ -420,7 +420,7 @@ export default function OrgMembers({ orgId, access, currentUserId, onChanged }) 
               </div>
             </Field>
             <Button type="submit" disabled={busy || !inviteAddress.trim() || inviteRoles.length === 0}>
-              {busy ? "Addingâ€¦" : "Add member"}
+              {busy ? "Adding…" : "Add member"}
             </Button>
           </div>
 
