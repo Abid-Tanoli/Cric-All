@@ -70,7 +70,7 @@ export default function MissingPlayerRoles() {
 
   const setRole = (id, role) => setRoles((prev) => ({ ...prev, [id]: role }));
 
-  const useSuggestion = (player) => {
+  const applySuggestion = (player) => {
     if (player.suggestedRole) setRole(player._id, player.suggestedRole);
   };
 
@@ -254,7 +254,7 @@ export default function MissingPlayerRoles() {
                     <button
                       type="button"
                       aria-label={`Use suggestion for ${player.name}`}
-                      onClick={() => useSuggestion(player)}
+                      onClick={() => applySuggestion(player)}
                       className="rounded-lg border border-border px-2 py-2 text-sm font-bold text-link"
                     >
                       Use {player.suggestedRole}

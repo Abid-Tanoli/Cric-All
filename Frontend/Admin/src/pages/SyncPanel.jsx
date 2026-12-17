@@ -162,12 +162,6 @@ export default function SyncPanel() {
     }
   };
 
-  const parseSlugId = (url) => {
-    const match = url.match(/\/series\/([\w-]+)-(\d+)/);
-    if (match) return match;
-    return null;
-  };
-
   return (
     <div className="min-w-0">
       <div className="mb-10">

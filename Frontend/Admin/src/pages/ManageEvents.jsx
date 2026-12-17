@@ -1,11 +1,10 @@
 import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useForm } from "react-hook-form";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { fetchTeams } from "../store/slices/teamSlice";
 import api from "../services/api";
 import EventSquadSelection from "../components/EventSquadSelection";
-import ChangePlayerModal from "../components/ChangePlayerModal";
 import OrganizationPicker from "../components/OrganizationPicker";
 import { useToast } from "../components/Toast";
 import ConfirmModal from "../components/ConfirmModal";
@@ -26,7 +25,6 @@ const EVENT_TYPES = [
 
 export default function ManageEvents() {
     const dispatch = useDispatch();
-    const navigate = useNavigate();
     const { teams } = useSelector((state) => state.teams);
     const [events, setEvents] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -55,10 +53,6 @@ export default function ManageEvents() {
     const [eventSquadTeam, setEventSquadTeam] = useState(null);
 
     // Change Player Modal State
-    const [showChangePlayerModal, setShowChangePlayerModal] = useState(false);
-    const [changePlayerEvent, setChangePlayerEvent] = useState(null);
-    const [changePlayerTeam, setChangePlayerTeam] = useState(null);
-    const [changePlayerSquad, setChangePlayerSquad] = useState(null);
     const { showToast } = useToast();
     const [confirmModal, setConfirmModal] = useState({ open: false, title: '', message: '', onConfirm: null, variant: 'danger' });
 
@@ -78,13 +72,6 @@ export default function ManageEvents() {
         setEventSquadEvent(eventObj);
         setEventSquadTeam(team);
         setShowEventSquadModal(true);
-    };
-
-    const openChangePlayerModal = (eventObj, team, squad) => {
-        setChangePlayerEvent(eventObj);
-        setChangePlayerTeam(team);
-        setChangePlayerSquad(squad);
-        setShowChangePlayerModal(true);
     };
 
     const onSubmit = async (data) => {
@@ -189,10 +176,6 @@ export default function ManageEvents() {
         } catch (err) {
             showToast(err.response?.data?.message || err.message || 'Failed to update featured status', 'error');
         }
-    };
-
-    const openSquadForm = async (ev, teamId) => {
-        navigate(`/admin/events/${ev._id}/squad/${teamId}`);
     };
 
     const filtered = filterType ? events.filter(e => e.eventType === filterType) : events;
@@ -570,16 +553,6 @@ export default function ManageEvents() {
                 />
             )}
 
-            {/* Change Player Modal */}
-            {showChangePlayerModal && changePlayerEvent && changePlayerTeam && changePlayerSquad && (
-                <ChangePlayerModal
-                    event={changePlayerEvent}
-                    team={changePlayerTeam}
-                    currentSquad={changePlayerSquad}
-                    onClose={() => setShowChangePlayerModal(false)}
-                    onSuccess={loadEvents}
-                />
-            )}
             <ConfirmModal
                 open={confirmModal.open}
                 title={confirmModal.title}

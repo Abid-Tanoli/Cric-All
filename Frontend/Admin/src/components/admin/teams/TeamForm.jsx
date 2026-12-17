@@ -12,9 +12,8 @@ const CATEGORIES = ["School", "College", "University", "Organization", "Business
 const AGE_GROUPS = ["U-10", "U-13", "U-15", "U-17", "U-19", "Open"];
 
 export default function TeamForm({ editMode, currentTeam, onSave, onCancel }) {
-  const { register, handleSubmit, reset, setValue, watch } = useForm();
+  const { register, handleSubmit, setValue, watch } = useForm();
   const [activeTab, setActiveTab] = useState('basic');
-  const [organizations, setOrganizations] = useState([]);
   const [categories, setCategories] = useState([]);
   const [freeAgents, setFreeAgents] = useState([]);
   const [selectedPlayers, setSelectedPlayers] = useState([]);
@@ -34,7 +33,6 @@ export default function TeamForm({ editMode, currentTeam, onSave, onCancel }) {
   const selectedCategory = watch('category');
 
   useEffect(() => {
-    fetchOrganizations();
     fetchCategories();
     fetchFreeAgents();
   }, []);
@@ -169,13 +167,6 @@ export default function TeamForm({ editMode, currentTeam, onSave, onCancel }) {
     }
 
     setOrgChain(newChain);
-  };
-
-  const fetchOrganizations = async () => {
-    try {
-      const res = await api.get('/organizations');
-      setOrganizations(Array.isArray(res.data) ? res.data : []);
-    } catch (e) { console.error(e); }
   };
 
   const fetchCategories = async () => {

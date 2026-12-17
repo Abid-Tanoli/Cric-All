@@ -116,14 +116,6 @@ export default function ManagePlayers() {
     );
   };
 
-  const handleSelectAll = () => {
-    if (selectedPlayers.length === players.length) {
-      setSelectedPlayers([]);
-    } else {
-      setSelectedPlayers(players.map((p) => p._id));
-    }
-  };
-
   const handleBulkDelete = () => {
     if (selectedPlayers.length === 0) {
       showToast("Please select players to delete", 'warning');
