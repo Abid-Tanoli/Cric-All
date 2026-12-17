@@ -191,9 +191,12 @@ describe("buildPlainOverFeed", () => {
     expect(feed[1].chips).toEqual(["1", "\u2022", "\u2022", "\u2022", "\u2022", "\u2022"]);
   });
 
-  it("numbers deliveries by over and ball", () => {
+  it("numbers deliveries the way the score reads: overs bowled, then the ball", () => {
+    // The second over's balls are 1.1, 1.2, ...; a wide keeps the number of
+    // the ball still to come (QA 16 Dec 2026: these read 2.1, 2.2, 2.3).
     const feed = buildPlainOverFeed(overs);
-    expect(feed[0].balls.map((entry) => entry.label)).toEqual(["2.1", "2.2", "2.3"]);
+    expect(feed[0].balls.map((entry) => entry.label)).toEqual(["1.1", "1.2", "1.3"]);
+    expect(feed[1].balls.map((entry) => entry.label)).toEqual(["0.1", "0.2", "0.3", "0.4", "0.5", "0.6"]);
   });
 
   it("builds the end of over summary with the bowler line", () => {

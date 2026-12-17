@@ -235,9 +235,12 @@ const bowlerKeyOf = (over, balls) =>
   );
 
 // Both batters at the crease when the over ended: whoever faced the last ball
-// is the striker. A batter dismissed off that last ball is not at the crease,
-// so he is left out instead of inventing his replacement.
-const creaseBatters = (deliveries, batterTotals) => {
+// is the striker. A batter dismissed off that last ball is not at the crease;
+// his replacement is shown only when it is known, never guessed: from a later
+// delivery, or, for the newest over, from the innings' own crease (QA 16 Dec
+// 2026: the live band listed one batter while two were at the crease).
+// incoming = { id, onStrike } or null.
+const creaseBatters = (deliveries, batterTotals, playerNames, incoming = null) => {
   const last = deliveries[deliveries.length - 1];
   if (!last) return [];
   const dismissedId = last.dismissalId || "";
@@ -250,11 +253,24 @@ const creaseBatters = (deliveries, batterTotals) => {
     rows.push({ id: nonStrikerId, onStrike: false });
   }
 
+  if (
+    dismissedId &&
+    incoming?.id &&
+    incoming.id !== dismissedId &&
+    rows.length < 2 &&
+    !rows.some((row) => row.id === incoming.id)
+  ) {
+    // The new batter walks in at the end of the batter he replaces.
+    const onStrike = incoming.onStrike ?? dismissedId === strikerId;
+    if (onStrike) rows.forEach((row) => { row.onStrike = false; });
+    rows[onStrike ? "unshift" : "push"]({ id: incoming.id, onStrike });
+  }
+
   return rows.map((row) => {
     const totals = batterTotals.get(row.id);
     return {
       id: row.id,
-      name: totals?.name || "",
+      name: totals?.name || playerNames.get(row.id) || "",
       runs: totals?.runs || 0,
       balls: totals?.balls || 0,
       onStrike: row.onStrike,
@@ -273,15 +289,35 @@ const incomingBatterAfter = (flat, index, appeared) => {
   return "";
 };
 
+// The batter who replaces one dismissed off an over's last ball: the next
+// batter to appear on a later delivery or, for the newest over, the innings'
+// crease batter who is neither the survivor nor the one out.
+const incomingAtOverEnd = (deliveries, crease) => {
+  const last = deliveries[deliveries.length - 1];
+  if (!last?.wicket || !last.dismissalId) return null;
+  if (last.incomingId) return { id: last.incomingId };
+  if (!crease) return null;
+  const onCrease = [last.ball.batsmanOnStrike, last.ball.batsmanNonStrike].map(playerIdOf);
+  const id = (crease.batters || [])
+    .map(playerIdOf)
+    .find((candidate) => candidate && candidate !== last.dismissalId && !onCrease.includes(candidate));
+  if (!id) return null;
+  const strikerId = playerIdOf(crease.onStrike);
+  return { id, onStrike: strikerId ? strikerId === id : undefined };
+};
+
 // One pass over the innings builds every over: chips, per-ball plain sentence
-// ("Over 14.3"), the end-of-over card (score, chase, both batters, both
+// (labelled "13.3": 13 overs and 3 balls, the 3rd ball of the 14th over, as the
+// score, fall of wickets and every scorecard write it), the end-of-over card (score, chase, both batters, both
 // bowlers) and the new-bowler / new-batter event rows. Output is newest first.
 //
 // options.players     roster used to name ids that carry no name string
 // options.target      chase target (0 when there is no chase)
 // options.totalOvers  innings length, used for "need X from Y balls"
+// options.crease      the innings' batters at the crease now:
+//                     { onStrike, batters: [id, id] } (ids or players)
 export function buildPlainOverFeed(overs = [], options = {}) {
-  const { players = [], target = 0, totalOvers = 0 } = options || {};
+  const { players = [], target = 0, totalOvers = 0, crease = null } = options || {};
 
   const playerNames = new Map();
   (players || []).forEach((player) => {
@@ -324,7 +360,7 @@ export function buildPlainOverFeed(overs = [], options = {}) {
   let flatIndex = 0;
   const feed = [];
 
-  sortedOvers.forEach((over) => {
+  sortedOvers.forEach((over, overIndex) => {
     const overNo = overNumberOf(over);
     const balls = orderedBalls(over.balls || []);
     const bowlerKey = bowlerKeyOf(over, balls);
@@ -385,7 +421,10 @@ export function buildPlainOverFeed(overs = [], options = {}) {
       const display = legalBalls + (legal ? 0 : 1);
       const delivery = {
         ball,
-        label: `${overNo}.${display}`,
+        // Overs bowled before this one, then the ball: the first over's
+        // second ball is 0.2, the way the score and fall of wickets read
+        // (it said 1.2 before, QA 16 Dec 2026).
+        label: `${overNo - 1}.${display}`,
         chip: ballChipText(ball),
         tone: ballChipTone(ball),
         text: ballSentence(ball, { bowlerName }),
@@ -409,6 +448,7 @@ export function buildPlainOverFeed(overs = [], options = {}) {
 
       if (wicket) {
         const incoming = incomingBatterAfter(flat, flatIndex, appeared);
+        delivery.incomingId = incoming;
         const incomingName = incoming ? batterTotals.get(incoming)?.name || "" : "";
         const text = newBatterText(incomingName, positionOf.get(incoming) || 0);
         if (text) events.push({ kind: "batter", label: "New batter", text });
@@ -472,7 +512,12 @@ export function buildPlainOverFeed(overs = [], options = {}) {
       scoreText: `${score.runs}/${score.wickets}`,
       chase,
       chaseText,
-      batters: creaseBatters(deliveries, batterTotals),
+      batters: creaseBatters(
+        deliveries,
+        batterTotals,
+        playerNames,
+        incomingAtOverEnd(deliveries, overIndex === sortedOvers.length - 1 ? crease : null)
+      ),
       bowlers,
       events,
     });

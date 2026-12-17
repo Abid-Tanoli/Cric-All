@@ -252,3 +252,91 @@ describe("shorthand helpers", () => {
     expect(newBatterText("Shan")).toBe("Shan comes in next");
   });
 });
+
+// QA 16 Dec 2026: after a wicket the newest over's band listed one batter
+// while two were at the crease; the new batter showed only after facing.
+describe("the new batter at the crease after a wicket", () => {
+  const players = [
+    { _id: "p1", name: "Adil" },
+    { _id: "p2", name: "Babar" },
+    { _id: "p3", name: "Faheem" },
+  ];
+  // p1 faces a dot, then is caught off the over's last ball so far.
+  const wicketOver = (overNumber = 0) =>
+    over(overNumber, "b", "Shan", [
+      { ...ball(), ballNumber: 1, batsmanOnStrike: "p1", batsmanNonStrike: "p2" },
+      {
+        ...ball({ isWicket: true, wicketType: "caught" }),
+        ballNumber: 2,
+        batsmanOnStrike: "p1",
+        batsmanNonStrike: "p2",
+        dismissedPlayer: "p1",
+      },
+    ]);
+
+  it("names the innings' new batter in the newest over, at the striker's end", () => {
+    const feed = buildPlainOverFeed([wicketOver()], {
+      players,
+      crease: { onStrike: "p3", batters: ["p3", "p2"] },
+    });
+    expect(feed[0].batters).toEqual([
+      { id: "p3", name: "Faheem", runs: 0, balls: 0, onStrike: true },
+      { id: "p2", name: "Babar", runs: 0, balls: 0, onStrike: false },
+    ]);
+  });
+
+  it("still lists only the survivor when the innings does not say who came in", () => {
+    const feed = buildPlainOverFeed([wicketOver()], { players });
+    expect(feed[0].batters.map((row) => row.name)).toEqual(["Babar"]);
+  });
+
+  it("never lists the batter who is out, even if the crease still names him", () => {
+    const feed = buildPlainOverFeed([wicketOver()], {
+      players,
+      crease: { onStrike: "p1", batters: ["p1", "p2"] },
+    });
+    expect(feed[0].batters.map((row) => row.name)).toEqual(["Babar"]);
+  });
+
+  it("uses the next over's deliveries for an older over that ended with a wicket", () => {
+    // p1 plays five dots and is caught off the sixth ball; p3 comes in and
+    // first shows up as the non-striker in the next over.
+    const dots = [1, 2, 3, 4, 5].map((ballNumber) => ({ ...ball(), ballNumber, batsmanOnStrike: "p1", batsmanNonStrike: "p2" }));
+    const caught = {
+      ...ball({ isWicket: true, wicketType: "caught" }),
+      ballNumber: 6,
+      batsmanOnStrike: "p1",
+      batsmanNonStrike: "p2",
+      dismissedPlayer: "p1",
+    };
+    const ended = over(0, "b", "Shan", [...dots, caught]);
+    const next = over(1, "c", "Imad", [
+      { ...ball({ runs: 1, batsmanRuns: 1 }), ballNumber: 1, batsmanOnStrike: "p2", batsmanNonStrike: "p3" },
+    ]);
+    // The innings' crease is for the newest over only; it must not decide
+    // who came in during an older one.
+    const feed = buildPlainOverFeed([ended, next], { players, crease: { onStrike: "p2", batters: ["p2", "p9"] } });
+    const older = feed.find((entry) => entry.overNumber === 1);
+    expect(older.batters.map((row) => [row.name, row.runs, row.balls])).toEqual([
+      ["Faheem", 0, 0],
+      ["Babar", 0, 0],
+    ]);
+  });
+
+  it("puts the new batter at the non-striker's end after a non-striker run out", () => {
+    const runOut = over(0, "b", "Shan", [
+      {
+        ...ball({ isWicket: true, wicketType: "run out", batsmanName: "Adil" }),
+        ballNumber: 1,
+        batsmanOnStrike: "p1",
+        batsmanNonStrike: "p2",
+        dismissedPlayer: "p2",
+      },
+    ]);
+    const feed = buildPlainOverFeed([runOut], { players, crease: { onStrike: "p1", batters: ["p1", "p3"] } });
+    expect(feed[0].batters.map((row) => [row.name, row.onStrike])).toEqual([
+      ["Adil", true],
+      ["Faheem", false],
+    ]);
+  });
+});

@@ -13,6 +13,7 @@ const eventKey = (over, event, index) =>
 export default function CommentaryTab({
   overs,
   players = [],
+  crease = null,
   visibleOvers,
   onLoadMore,
   useAiCommentary = false,
@@ -37,11 +38,11 @@ export default function CommentaryTab({
   const visible = filteredOvers;
   const feedByOver = useMemo(() => {
     const map = new Map();
-    buildPlainOverFeed(overs, { players, target, totalOvers }).forEach((entry) =>
+    buildPlainOverFeed(overs, { players, target, totalOvers, crease }).forEach((entry) =>
       map.set(entry.overNumber, entry)
     );
     return map;
-  }, [overs, players, target, totalOvers]);
+  }, [overs, players, target, totalOvers, crease]);
 
   return (
     <section className="space-y-3 sm:space-y-4">
