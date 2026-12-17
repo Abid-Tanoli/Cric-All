@@ -87,10 +87,14 @@ describe("Simple club dashboard", () => {
     expect(within(sectionNav()).getAllByRole("button").map((b) => b.textContent)).toEqual(["Home", "Matches", "Teams", "More"]);
     expect(screen.getByText(/Local club · Unverified · Public club page/)).toBeInTheDocument();
 
-    expect(await screen.findByRole("button", { name: "Start a match" })).toBeInTheDocument();
+    expect(await screen.findByRole("button", { name: "Start a match" })).toHaveAttribute("data-slot", "button");
     const live = await screen.findByRole("link", { name: "Continue scoring" });
     expect(live).toHaveAttribute("href", "/organization/org1/matches/m-live/score/live");
     expect(screen.getByRole("link", { name: "Start scoring" })).toHaveAttribute("href", "/organization/org1/matches/m-up/score/live");
+    // Kit Button and Card only: the old .ui-button / .ui-card classes are gone.
+    expect(live).toHaveAttribute("data-slot", "button");
+    expect(screen.getByRole("region", { name: "Live and next" })).toHaveAttribute("data-slot", "card");
+    expect(document.querySelector(".ui-button, .ui-card")).toBeNull();
     // Live first, completed matches left out.
     const rows = screen.getAllByRole("listitem").map((li) => li.textContent);
     expect(rows[0]).toMatch(/EAG v HAW/);
@@ -129,6 +133,9 @@ describe("Simple club dashboard", () => {
     }
     expect(screen.getByRole("link", { name: "View public club page" })).toHaveAttribute("href", "/club/eagle-eleven");
     expect(screen.getByRole("link", { name: "Create another club" })).toHaveAttribute("href", "/organization/new");
+    expect(screen.getByRole("link", { name: "View public club page" })).toHaveAttribute("data-slot", "button");
+    expect(screen.getByRole("link", { name: "Create another club" })).toHaveAttribute("data-slot", "button");
+    expect(document.querySelector(".ui-button, .ui-card")).toBeNull();
 
     fireEvent.click(screen.getByRole("button", { name: /^People/ }));
     expect(await screen.findByTestId("org-members")).toBeInTheDocument();
@@ -176,7 +183,9 @@ describe("Simple club dashboard", () => {
     acceptInvitationById.mockReset().mockResolvedValue({ ok: true });
     renderPage();
     expect(await screen.findByText(/invited you to join/)).toHaveTextContent("Abid invited you to join Baldia Zalmi as Owner.");
-    expect(screen.getByRole("button", { name: "Decline" })).toHaveClass("ui-button");
+    expect(screen.getByRole("button", { name: "Decline" })).toHaveAttribute("data-slot", "button");
+    expect(screen.getByRole("button", { name: "Accept" })).toHaveAttribute("data-slot", "button");
+    expect(document.querySelector(".ui-button")).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "Accept" }));
     await waitFor(() => expect(acceptInvitationById).toHaveBeenCalledWith("inv1"));
     await waitFor(() => expect(screen.queryByText(/invited you to join/)).not.toBeInTheDocument());

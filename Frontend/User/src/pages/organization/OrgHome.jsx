@@ -1,7 +1,6 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useId, useState } from "react";
 import { Link } from "react-router-dom";
-import BigButton from "@shared/ui/BigButton.jsx";
-import Card from "@shared/ui/Card.jsx";
+import { Button, Card, CardTitle, cn } from "@shared/ui/shadcn";
 import { listOrgMatches } from "../../services/organizationApi";
 import { PERMISSIONS, can, formatDate } from "../../lib/orgUi";
 
@@ -34,6 +33,7 @@ export default function OrgHome({ org, access, onStartMatch, onOpen }) {
   const [matches, setMatches] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const listTitleId = useId();
 
   useEffect(() => {
     let cancelled = false;
@@ -57,23 +57,31 @@ export default function OrgHome({ org, access, onStartMatch, onOpen }) {
   return (
     <div className="space-y-4">
       {canCreate ? (
-        <BigButton block onClick={onStartMatch}>
+        <Button size="lg" className="w-full" onClick={onStartMatch}>
           Start a match
-        </BigButton>
+        </Button>
       ) : null}
 
       <div className="grid grid-cols-2 gap-3">
         {canTeams ? (
-          <BigButton variant="secondary" block onClick={() => onOpen("teams")}>
+          <Button variant="outline" size="lg" className="w-full" onClick={() => onOpen("teams")}>
             Teams
-          </BigButton>
+          </Button>
         ) : null}
-        <BigButton variant="secondary" block onClick={() => onOpen("tournaments")} className={canTeams ? "" : "col-span-2"}>
+        <Button
+          variant="outline"
+          size="lg"
+          className={cn("w-full", !canTeams && "col-span-2")}
+          onClick={() => onOpen("tournaments")}
+        >
           Tournaments
-        </BigButton>
+        </Button>
       </div>
 
-      <Card as="section" title="Live and next">
+      <Card role="region" aria-labelledby={listTitleId}>
+        <CardTitle as="h2" id={listTitleId} className="font-display text-title-card">
+          Live and next
+        </CardTitle>
         {loading ? (
           <p className="text-base text-muted-foreground">Loading your matches…</p>
         ) : error ? (
@@ -119,12 +127,11 @@ export default function OrgHome({ org, access, onStartMatch, onOpen }) {
                     </p>
                   ) : null}
                   {canScore && !UNCONFIRMED.has(requestOf(match)) && (!match.isAway || match.assignedToMe) ? (
-                    <Link
-                      to={`/organization/${org._id}/matches/${match._id}/score/live`}
-                      className={`ui-button ui-button--block ${live ? "ui-button--primary" : "ui-button--secondary"}`}
-                    >
-                      <span className="ui-button__label">{live ? "Continue scoring" : "Start scoring"}</span>
-                    </Link>
+                    <Button asChild size="lg" variant={live ? "default" : "outline"} className="w-full">
+                      <Link to={`/organization/${org._id}/matches/${match._id}/score/live`}>
+                        {live ? "Continue scoring" : "Start scoring"}
+                      </Link>
+                    </Button>
                   ) : null}
                 </li>
               );
