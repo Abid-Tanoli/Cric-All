@@ -17,8 +17,10 @@ import {
 import { OrgTypeDetails, OrgTypePicker } from "./OrgTypeFields";
 import { fieldError, orgFormErrors } from "./orgFormErrors";
 import { PERMISSIONS, can } from "../../lib/orgUi";
-import { Banner, Field, cardSubtle, eyebrow, sectionTitle } from "./orgStyles";
-import { Button, Card, Input, NativeSelect, Textarea } from "@shared/ui/shadcn";
+import { Banner, Field, cardSubtle } from "./orgStyles";
+import { Button, Input, NativeSelect, Textarea } from "@shared/ui/shadcn";
+import { FormPage, FormSection } from "@shared/ui/patterns";
+import { Icon } from "@shared/ui/icons";
 
 const SOCIAL_PRESETS = ["facebook", "instagram", "x", "youtube", "linkedin", "tiktok", "whatsapp", "telegram"];
 
@@ -217,20 +219,32 @@ export default function OrgSettings({ org, access, onSaved }) {
   const typeDetailsError = fieldError(fieldErrors, "typeDetails");
   const socialLinksError = fieldError(fieldErrors, "socialLinks");
 
+  // Template E (D4 leftover): one column, a section per group, Save in the
+  // sticky bar. This screen sits inside the club page, which already has the
+  // h1 (the club name), so the title is an h2 and the sections are h3.
   return (
-    <form onSubmit={save} className="space-y-4">
-      <Card className="gap-0 sm:p-6">
-        <h2 className={sectionTitle}>Organization settings</h2>
-        <p className="mt-1 text-sm font-semibold text-muted-foreground">
-          {editable
-            ? "Changes take effect immediately and are recorded in the activity log."
-            : "Your roles do not allow changing these details."}
-        </p>
+    <FormPage
+      titleAs="h2"
+      title="Organization settings"
+      description={
+        editable
+          ? "Changes take effect immediately and are recorded in the activity log."
+          : "Your roles do not allow changing these details."
+      }
+      onSubmit={save}
+      actions={
+        editable ? (
+          <Button type="submit" disabled={busy || form.name.trim().length < 2}>
+            {busy ? "Saving…" : "Save changes"}
+          </Button>
+        ) : null
+      }
+    >
+      {err ? <Banner kind="error">{err}</Banner> : null}
+      {notice ? <Banner kind="success">{notice}</Banner> : null}
 
-        {err ? <div className="mt-4"><Banner kind="error">{err}</Banner></div> : null}
-        {notice ? <div className="mt-4"><Banner kind="success">{notice}</Banner></div> : null}
-
-        <fieldset disabled={!editable || busy} className="mt-5 space-y-4">
+      <FormSection id="org-settings-details" title="Details" titleAs="h3">
+        <fieldset disabled={!editable || busy} className="min-w-0 space-y-4">
           <div className="grid gap-4 md:grid-cols-2">
             <Field label="Name *" error={fieldError(fieldErrors, "name")}>
               <Input value={form.name} onChange={setTop("name")} required minLength={2} maxLength={150} />
@@ -280,11 +294,10 @@ export default function OrgSettings({ org, access, onSaved }) {
             </Field>
           </div>
         </fieldset>
-      </Card>
+      </FormSection>
 
-      <Card className="gap-0 sm:p-6">
-        <h2 className={sectionTitle}>Location &amp; contact</h2>
-        <fieldset disabled={!editable || busy} className="mt-4 space-y-4">
+      <FormSection id="org-settings-location" title="Location and contact" titleAs="h3">
+        <fieldset disabled={!editable || busy} className="min-w-0 space-y-4">
           <LocationSelect
             compact
             value={form.locationRefs}
@@ -312,52 +325,45 @@ export default function OrgSettings({ org, access, onSaved }) {
             <Input type="email" value={form.contact.email} onChange={setNested("contact", "email")} />
           </Field>
 
-          <div className="grid gap-4 md:grid-cols-3">
+          <div className="grid gap-4 sm:grid-cols-3">
             <Field label="Location visibility" error={fieldError(fieldErrors, "privacy.location")}>{privacySelect("location")}</Field>
             <Field label="Contact visibility" error={fieldError(fieldErrors, "privacy.contactInfo")}>{privacySelect("contactInfo")}</Field>
             <Field label="Social links visibility" error={fieldError(fieldErrors, "privacy.socialLinks")}>{privacySelect("socialLinks")}</Field>
           </div>
         </fieldset>
-      </Card>
+      </FormSection>
 
-      <Card className="gap-0 sm:p-6">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h2 className={sectionTitle}>Social links</h2>
-            <p className="mt-1 text-sm font-semibold text-muted-foreground">
-              {can(permissions, PERMISSIONS.MANAGE_SOCIAL_LINKS) || editable
-                ? "Add any network — the list is not limited to the presets."
-                : "Only owners and admins can change these."}
-            </p>
-          </div>
-          <Button variant="outline" size="sm"
-            type="button"
-            onClick={addSocial}
-            disabled={!editable || busy}
-          >
-            + Add link
-          </Button>
-        </div>
-
-        <fieldset disabled={!editable || busy} className="mt-4 space-y-3">
+      <FormSection
+        id="org-settings-social"
+        title="Social links"
+        titleAs="h3"
+        description={
+          can(permissions, PERMISSIONS.MANAGE_SOCIAL_LINKS) || editable
+            ? "Add any network — the list is not limited to the presets."
+            : "Only owners and admins can change these."
+        }
+      >
+        <fieldset disabled={!editable || busy} className="min-w-0 space-y-3">
           {socialEntries.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-border bg-background p-5 text-center text-sm font-semibold text-muted-foreground">
+            <p className="rounded-xl border border-dashed border-border bg-background p-5 text-center text-muted-foreground">
               No social links yet.
-            </div>
+            </p>
           ) : (
             socialEntries.map(([key, value], index) => (
-              <div key={index} className={`${cardSubtle} grid gap-3 md:grid-cols-[200px_1fr_auto] md:items-center`}>
+              <div key={index} className={`${cardSubtle} grid gap-3 sm:grid-cols-[160px_1fr_auto] sm:items-center`}>
                 <Input
                   value={key}
                   onChange={(e) => updateSocial(index, 0, e.target.value)}
                   placeholder="instagram"
                   list="social-presets"
                   maxLength={30}
+                  aria-label={`Network ${index + 1}`}
                 />
                 <Input
                   value={value}
                   onChange={(e) => updateSocial(index, 1, e.target.value)}
                   placeholder="https://instagram.com/yourclub"
+                  aria-label={`Link ${index + 1}`}
                 />
                 <Button variant="outline" size="sm" type="button" onClick={() => removeSocial(index)} className="text-destructive hover:text-destructive">
                   Remove
@@ -370,57 +376,61 @@ export default function OrgSettings({ org, access, onSaved }) {
               {socialLinksError}
             </p>
           ) : null}
+          <Button variant="outline" type="button" onClick={addSocial} className="self-start">
+            <Icon name="plus" /> Add link
+          </Button>
         </fieldset>
         <datalist id="social-presets">
           {SOCIAL_PRESETS.map((preset) => (
             <option key={preset} value={preset} />
           ))}
         </datalist>
-      </Card>
+      </FormSection>
 
-      <Card className="gap-0 sm:p-6">
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div className="min-w-0">
-            <h2 className={sectionTitle}>Public club page</h2>
-            <p className="mt-1 text-sm font-semibold text-muted-foreground">
-              {org?.slug ? (
-                <>
-                  Lives at{" "}
-                  <Link to={`/club/${org.slug}`} className="font-bold text-link hover:underline">
-                    /club/{org.slug}
-                  </Link>
-                  . Private details (registration number, contact, members) are never shown.
-                </>
-              ) : (
-                "A public address is assigned automatically."
-              )}
-            </p>
-          </div>
-          <label className="flex items-center gap-2 text-sm font-bold text-foreground">
-            <input
-              type="checkbox"
-              checked={form.isPublic}
-              onChange={togglePublicPage}
-              disabled={!editable || busy}
-              className="h-4 w-4"
-            />
-            Show the club page publicly
-          </label>
-        </div>
-      </Card>
+      <FormSection
+        id="org-settings-public"
+        title="Public club page"
+        titleAs="h3"
+        description={
+          org?.slug ? (
+            <>
+              Lives at{" "}
+              <Link to={`/club/${org.slug}`} className="font-semibold text-link underline underline-offset-4">
+                /club/{org.slug}
+              </Link>
+              . Private details (registration number, contact, members) are never shown.
+            </>
+          ) : (
+            "A public address is assigned automatically."
+          )
+        }
+      >
+        <label className="flex min-h-11 items-center gap-3 font-semibold text-foreground">
+          <input
+            type="checkbox"
+            checked={form.isPublic}
+            onChange={togglePublicPage}
+            disabled={!editable || busy}
+            className="size-5 shrink-0"
+          />
+          Show the club page publicly
+        </label>
+      </FormSection>
 
       {editable && (
-        <Card className="gap-0 sm:p-6">
+        <FormSection
+          id="org-settings-verification"
+          title="Verification"
+          titleAs="h3"
+          description="Verification is handled by the CricAll platform team, not by members."
+        >
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h2 className={sectionTitle}>Verification</h2>
-              <p className="mt-1 text-sm font-semibold text-muted-foreground">
-                Current status:{" "}
-                <span className={`rounded-full border px-2 py-0.5 text-sm font-bold capitalize ${verificationBadge(org?.verificationStatus).className}`}>
-                  {verificationBadge(org?.verificationStatus).label}
-                </span>
-              </p>
-            </div>
+            <p className="text-muted-foreground">
+              Current status:{" "}
+              <span className={`rounded-full border px-2 py-0.5 text-sm font-bold capitalize ${verificationBadge(org?.verificationStatus).className}`}>
+                {verificationBadge(org?.verificationStatus).label}
+              </span>
+            </p>
             {orgTypeMeta(form.orgType).verificationEligible &&
             !["pending", "verified"].includes(String(org?.verificationStatus || "unverified")) ? (
               <Button variant="outline" type="button" onClick={requestVerification} disabled={busy}>
@@ -428,18 +438,17 @@ export default function OrgSettings({ org, access, onSaved }) {
               </Button>
             ) : null}
           </div>
-        </Card>
+        </FormSection>
       )}
 
       {editable && (
-        <Card className="gap-0 sm:p-6">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h2 className={sectionTitle}>Danger zone</h2>
-              <p className="mt-1 text-sm font-semibold text-muted-foreground">
-                Organization deletion is handled by the platform administrator. Send a request with your reason.
-              </p>
-            </div>
+        <FormSection
+          id="org-settings-danger"
+          title="Danger zone"
+          titleAs="h3"
+          description="Organization deletion is handled by the platform administrator. Send a request with your reason."
+        >
+          <div>
             <RequestDeletionButton
               orgId={org._id}
               targetType="other"
@@ -448,20 +457,8 @@ export default function OrgSettings({ org, access, onSaved }) {
               label="Request organization deletion"
             />
           </div>
-        </Card>
+        </FormSection>
       )}
-
-      {editable && (
-        <div className="flex justify-end">
-          <Button type="submit" disabled={busy || form.name.trim().length < 2}>
-            {busy ? "Saving…" : "Save changes"}
-          </Button>
-        </div>
-      )}
-
-      <p className={`text-right ${eyebrow}`}>
-        Verification is handled by the CricAll platform team, not by members.
-      </p>
-    </form>
+    </FormPage>
   );
 }

@@ -2,19 +2,23 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { deleteAccount } from "../services/authApi";
 import { getStoredUser, logout } from "./auth/auth";
+import { Banner } from "./organization/orgStyles";
 import {
-  Banner,
-  alertError,
-  card,
-  dangerButton,
-  eyebrow,
-  secondaryButton,
-} from "./organization/orgStyles";
+  Badge,
+  Button,
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@shared/ui/shadcn";
+import { FormPage, FormSection } from "@shared/ui/patterns";
 
 // Deleting the account itself is the destructive action this page exists for,
-// so the dialog is a fixed overlay rather than an inline confirm. It mirrors the
-// wording and button order of the My Players delete dialog, so the two destructive
-// flows in the product read the same way.
+// so it asks in a kit Dialog rather than an inline confirm. It uses the same
+// wording and button order as the My players delete dialog, so the two
+// destructive flows in the product read the same way.
 export default function Account() {
   const navigate = useNavigate();
   const [confirming, setConfirming] = useState(false);
@@ -49,121 +53,102 @@ export default function Account() {
     }
   };
 
+  // Template E (D4 leftover): an owner screen with one section per topic. It
+  // has no Save bar, because nothing here is a form: each section is one action.
   return (
-    <div className="mx-auto w-full max-w-3xl px-4 py-10">
-      <p className={eyebrow}>Your account</p>
-      <h1 className="mt-2 text-3xl font-bold text-foreground">Account</h1>
+    <div className="page-container pb-8 text-foreground">
+      <FormPage title="Account" description="How you sign in, and deleting the account.">
+        {err ? <Banner kind="error">{err}</Banner> : null}
 
-      {err ? (
-        <div className="mt-6">
-          <Banner kind="error">{err}</Banner>
-        </div>
-      ) : null}
+        <FormSection
+          id="account-verification"
+          title="Verification"
+          description="Email verification is required to create organizations, teams, players and tournaments. Phone/SMS verification is not available yet."
+        >
+          <dl className="space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <dt className="min-w-0 text-muted-foreground">
+                Email <span className="break-all font-semibold text-foreground">{user.email || "(none)"}</span>
+              </dt>
+              <dd>
+                <Badge variant={emailVerified ? "success" : "warning"}>
+                  {emailVerified ? "Verified" : "Not verified"}
+                </Badge>
+              </dd>
+            </div>
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <dt className="min-w-0 text-muted-foreground">
+                Phone <span className="font-semibold text-foreground">{user.phone || "(none)"}</span>
+              </dt>
+              <dd>
+                <Badge variant="neutral">Not verified</Badge>
+              </dd>
+            </div>
+          </dl>
+          {!emailVerified && (
+            <div>
+              <Button asChild variant="outline">
+                <Link to={`/verify-email${user.email ? `?email=${encodeURIComponent(user.email)}` : ''}`}>
+                  Verify email
+                </Link>
+              </Button>
+            </div>
+          )}
+        </FormSection>
 
-      <div className={`${card} mt-6`}>
-        <h2 className="text-sm font-bold">Verification</h2>
-        <dl className="mt-4 space-y-3 text-sm font-semibold text-muted-foreground">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <dt>
-              Email <span className="text-foreground">{user.email || "(none)"}</span>
-            </dt>
-            <dd>
-              <span
-                className={
-                  emailVerified
-                    ? "rounded-full bg-success/15 px-3 py-1 text-sm font-bold capitalize text-success"
-                    : "rounded-full bg-link/15 px-3 py-1 text-sm font-bold capitalize text-link"
-                }
-              >
-                {emailVerified ? "Verified" : "Not verified"}
-              </span>
-            </dd>
+        <FormSection
+          id="account-password"
+          title="Password"
+          description="Change the password you use to sign in. If you signed in with a temporary password, change it here so only you know it. Changing it signs out your other devices."
+        >
+          <div>
+            <Button asChild variant="outline">
+              <Link to="/change-password?next=/account">Change password</Link>
+            </Button>
           </div>
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <dt>
-              Phone <span className="text-foreground">{user.phone || "(none)"}</span>
-            </dt>
-            <dd>
-              <span className="rounded-full bg-border/50 px-3 py-1 text-sm font-bold capitalize text-muted-foreground">
-                Not verified
-              </span>
-            </dd>
+        </FormSection>
+
+        <FormSection
+          id="account-delete"
+          title="Delete this account"
+          description="This removes your account for good: your memberships, your pending invitations and your handler requests go with it. Player profiles, teams and events you created stay on the platform, because other people's scorecards depend on them — only your name is dropped from them. Audit history is kept."
+        >
+          <p className="text-muted-foreground">
+            If you are the only owner of an organization, promote another member to owner first.
+          </p>
+          <div>
+            <Button variant="destructive" onClick={() => setConfirming(true)}>
+              Delete my account
+            </Button>
           </div>
-        </dl>
-        <p className="mt-3 text-sm font-semibold text-muted-foreground">
-          Phone/SMS verification is not available yet. Email verification is required to create
-          organizations, teams, players and tournaments.
-        </p>
-        {!emailVerified && (
-          <div className="mt-5">
-            <Link to={`/verify-email${user.email ? `?email=${encodeURIComponent(user.email)}` : ''}`} className={secondaryButton}>
-              Verify email
-            </Link>
-          </div>
-        )}
-      </div>
+        </FormSection>
+      </FormPage>
 
-      <div className={`${card} mt-6`}>
-        <h2 className="text-sm font-bold">Password</h2>
-        <p className="mt-2 text-sm font-semibold text-muted-foreground">
-          Change the password you use to sign in. If you signed in with a temporary password, change
-          it here so only you know it. Changing it signs out your other devices.
-        </p>
-        <div className="mt-5">
-          <Link to="/change-password?next=/account" className={secondaryButton}>
-            Change password
-          </Link>
-        </div>
-      </div>
-
-      <div className={`${card} mt-6`}>
-        <h2 className="text-sm font-bold">Delete this account</h2>
-        <p className="mt-2 text-sm font-semibold text-muted-foreground">
-          This removes your account for good: your memberships, your pending invitations and your
-          handler requests go with it. Player profiles, teams and events you created stay on the
-          platform, because other people&apos;s scorecards depend on them — only your name is dropped
-          from them. Audit history is kept.
-        </p>
-        <p className="mt-2 text-sm font-semibold text-muted-foreground">
-          If you are the only owner of an organization, promote another member to owner first.
-        </p>
-        <div className="mt-5">
-          <button type="button" onClick={() => setConfirming(true)} className={dangerButton}>
-            Delete my account
-          </button>
-        </div>
-      </div>
-
-      {confirming ? (
-        <div className="fixed inset-0 z-[80] flex items-center justify-center bg-foreground/70 px-4 backdrop-blur-sm">
-          <div className="w-full max-w-md rounded-xl border border-border bg-card p-6">
-            <h2 className="text-sm font-bold">Delete your account?</h2>
-            <p className="mt-2 text-sm font-semibold text-muted-foreground">
+      <Dialog
+        open={confirming}
+        onOpenChange={(open) => {
+          if (!open && !busy) setConfirming(false);
+        }}
+      >
+        <DialogContent showClose={false}>
+          <DialogHeader>
+            <DialogTitle className="text-title-card">Delete your account?</DialogTitle>
+            <DialogDescription>
               You will be signed out and will have to register again from scratch. This cannot be
               undone.
-            </p>
-            {err ? <p className={`${alertError} mt-3`}>{err}</p> : null}
-            <div className="mt-5 flex gap-3">
-              <button
-                type="button"
-                onClick={doDelete}
-                disabled={busy}
-                className={dangerButton}
-              >
-                {busy ? "Deleting…" : "Delete permanently"}
-              </button>
-              <button
-                type="button"
-                onClick={() => setConfirming(false)}
-                disabled={busy}
-                className={secondaryButton}
-              >
-                Keep it
-              </button>
-            </div>
-          </div>
-        </div>
-      ) : null}
+            </DialogDescription>
+          </DialogHeader>
+          {err ? <Banner kind="error">{err}</Banner> : null}
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setConfirming(false)} disabled={busy}>
+              Keep it
+            </Button>
+            <Button variant="destructive" onClick={doDelete} disabled={busy}>
+              {busy ? "Deleting…" : "Delete permanently"}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
