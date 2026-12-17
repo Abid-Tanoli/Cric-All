@@ -1,11 +1,12 @@
 import { number, idOf, playerName, sameId, teamName, getTeamById, overRunsAndWickets, formatBowlerOvers, economyRate, currentInningsOf } from "../utils/matchHelpers";
 import MetricSmall from "./MetricSmall";
 import MiniWagonWheel from "./MiniWagonWheel";
+import { currentPartnershipOf } from "@shared/scoring/utils/partnership";
 
 export default function ScoreBreakdown({ match }) {
   const innings = match?.innings || [];
   const current = currentInningsOf(match);
-  const currentPartnership = (current?.partnerships || [])[(current?.partnerships || []).length - 1];
+  const currentPartnership = currentPartnershipOf(current);
   const currentBatters = [current?.currentBatsman1, current?.currentBatsman2]
     .map((player) => (current?.batting || []).find((row) => sameId(row.player, player)))
     .filter(Boolean);

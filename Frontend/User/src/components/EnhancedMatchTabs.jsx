@@ -5,6 +5,7 @@ import {
   getTarget, getRrr, getCrr, getResultLine, battingRowsWithCrease
 } from "../utils/matchHelpers";
 import { matchBandLabel, matchRowStatus } from "../utils/matchRow";
+import { currentPartnershipOf } from "@shared/scoring/utils/partnership";
 
 import SummaryTab from "./SummaryTab";
 import ScoreSummary from "./ScoreSummary";
@@ -139,7 +140,8 @@ const EnhancedMatchTabs = ({ match, matchId, afterContent = null, railAd = null 
   ) || (partner && !sameId(partner.player, strikerId) ? partner : null);
   const bowler = (currentInnings?.bowling || []).find((row) => sameId(row.player, currentInnings?.currentBowler));
   const recentOvers = currentInnings?.oversHistory || [];
-  const currentPartnership = (currentInnings?.partnerships || [])[(currentInnings?.partnerships || []).length - 1] || { runs: 0, balls: 0 };
+  // Between a wicket and the new pair's first ball no stand is in progress.
+  const currentPartnership = currentPartnershipOf(currentInnings) || { runs: 0, balls: 0 };
 
   return (
     <div className="min-h-screen bg-background text-foreground overflow-x-clip">
