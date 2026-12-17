@@ -1977,38 +1977,27 @@ export const editBall = async (req, res) => {
     const ballIdx = over.balls.findIndex(b => b.ballNumber === ballNumber);
     if (ballIdx === -1) return res.status(404).json({ message: 'Ball not found' });
     const oldBall = over.balls[ballIdx];
-    const oldBatsmanRuns = oldBall.runs || 0;
-    let oldExtraRuns = 0;
-    if (oldBall.isWide) oldExtraRuns = 1 + (oldBall.runs || 0);
-    else if (oldBall.isNoBall) oldExtraRuns = 1;
-    else if (oldBall.isBye || oldBall.isLegBye) oldExtraRuns = oldBall.runs || 0;
-    innings.runs = Math.max(0, innings.runs - oldBatsmanRuns - oldExtraRuns);
-    over.runsScored = Math.max(0, (over.runsScored || 0) - oldBatsmanRuns - oldExtraRuns);
-    if (oldBall.isWide) innings.extras.wides = Math.max(0, (innings.extras.wides || 0) - (1 + (oldBall.runs || 0)));
-    else if (oldBall.isNoBall) innings.extras.noBalls = Math.max(0, (innings.extras.noBalls || 0) - 1);
-    else if (oldBall.isBye) innings.extras.byes = Math.max(0, (innings.extras.byes || 0) - (oldBall.runs || 0));
-    else if (oldBall.isLegBye) innings.extras.legByes = Math.max(0, (innings.extras.legByes || 0) - (oldBall.runs || 0));
-    const oldBatId = (oldBall.batsmanOnStrike?._id || oldBall.batsmanOnStrike)?.toString();
-    const oldBowlId = (oldBall.bowler?._id || oldBall.bowler)?.toString();
-    // A no-ball is a ball the striker faced; a wide is not (QA 8 Dec 2026).
-    const oldBatStats = innings.batting.find(b => (b.player?._id || b.player)?.toString() === oldBatId);
-    if (oldBatStats && !oldBall.isWide) { oldBatStats.balls = Math.max(0, (oldBatStats.balls || 0) - 1); oldBatStats.runs = Math.max(0, (oldBatStats.runs || 0) - oldBatsmanRuns); if (oldBatsmanRuns === 4) oldBatStats.fours = Math.max(0, (oldBatStats.fours || 0) - 1); if (oldBatsmanRuns === 6) oldBatStats.sixes = Math.max(0, (oldBatStats.sixes || 0) - 1); }
-    const oldBowlStats = innings.bowling.find(b => (b.player?._id || b.player)?.toString() === oldBowlId);
-    if (oldBowlStats) { oldBowlStats.runs = Math.max(0, (oldBowlStats.runs || 0) - oldBatsmanRuns - oldExtraRuns); if (oldBall.isWide) oldBowlStats.wides = Math.max(0, (oldBowlStats.wides || 0) - 1); if (oldBall.isNoBall) oldBowlStats.noBalls = Math.max(0, (oldBowlStats.noBalls || 0) - 1); if (!oldBall.isWide && !oldBall.isNoBall) oldBowlStats.balls = Math.max(0, (oldBowlStats.balls || 0) - 1); }
-    if (oldBall.isWicket) { innings.wickets = Math.max(0, innings.wickets - 1); over.wickets = Math.max(0, (over.wickets || 0) - 1); if (oldBowlStats) oldBowlStats.wickets = Math.max(0, (oldBowlStats.wickets || 0) - 1); }
-    const newBatsmanRuns = (isBye || isLegBye) ? 0 : runs;
-    let newExtraRuns = 0;
-    if (isWide) newExtraRuns = 1 + runs; else if (isNoBall) newExtraRuns = 1; else if (isBye || isLegBye) newExtraRuns = runs;
-    innings.runs += newBatsmanRuns + newExtraRuns;
-    over.runsScored += newBatsmanRuns + newExtraRuns;
-    if (isWide) innings.extras.wides = (innings.extras.wides || 0) + 1 + runs;
-    else if (isNoBall) innings.extras.noBalls = (innings.extras.noBalls || 0) + 1;
-    else if (isBye) innings.extras.byes = (innings.extras.byes || 0) + runs;
-    else if (isLegBye) innings.extras.legByes = (innings.extras.legByes || 0) + runs;
-    innings.extras.total = (innings.extras.wides || 0) + (innings.extras.noBalls || 0) + (innings.extras.byes || 0) + (innings.extras.legByes || 0);
-    if (oldBatStats && !isWide) { oldBatStats.balls += 1; oldBatStats.runs += newBatsmanRuns; if (newBatsmanRuns === 4) oldBatStats.fours = (oldBatStats.fours || 0) + 1; if (newBatsmanRuns === 6) oldBatStats.sixes = (oldBatStats.sixes || 0) + 1; oldBatStats.strikeRate = oldBatStats.balls > 0 ? ((oldBatStats.runs / oldBatStats.balls) * 100).toFixed(2) : 0; }
-    if (oldBowlStats) { oldBowlStats.runs += newBatsmanRuns + newExtraRuns; if (isWide) oldBowlStats.wides = (oldBowlStats.wides || 0) + 1; if (isNoBall) oldBowlStats.noBalls = (oldBowlStats.noBalls || 0) + 1; if (!isWide && !isNoBall) oldBowlStats.balls = (oldBowlStats.balls || 0) + 1; oldBowlStats.overs = Math.floor(oldBowlStats.balls / 6); const bOv = oldBowlStats.overs + (oldBowlStats.balls % 6) / 6; oldBowlStats.economy = bOv > 0 ? (oldBowlStats.runs / bOv).toFixed(2) : 0; }
-    if (isWicket) { innings.wickets += 1; over.wickets = (over.wickets || 0) + 1; if (oldBowlStats) oldBowlStats.wickets = (oldBowlStats.wickets || 0) + 1; }
+    // An edit fixes a ball's runs, its extra or how a batter was out. Adding
+    // or taking away a wicket also changes who is out, the fall of wickets and
+    // who is at the crease, which only Undo and a fresh ball keep right
+    // (Abid, 17 Dec 2026).
+    if (!!isWicket !== !!oldBall.isWicket) {
+      return res.status(409).json({
+        code: "EDIT_WICKET_USE_UNDO",
+        message: oldBall.isWicket
+          ? "To take this wicket away, undo back to this ball and score it again."
+          : "To add a wicket, undo back to this ball and score it again.",
+      });
+    }
+    // Saved the way scoring saves it ("run out" becomes "runOut"), so the
+    // bowler's credit and the scorecard read it the same way.
+    const oldWicketType = normalizeWicketType(oldBall.wicketType || "");
+    wicketType = isWicket ? normalizeWicketType(wicketType || oldBall.wicketType || "") : "";
+
+    // The ball as scoring stores it: runs off the bat in `runs`, the extra's
+    // own runs in `extraRuns` (a wide's 1 included).
+    const newBatsmanRuns = (isWide || isBye || isLegBye) ? 0 : runs;
+    const newExtraRuns = isWide ? 1 + runs : isNoBall ? 1 : (isBye || isLegBye) ? runs : 0;
     let newNotation = '';
     if (isWicket) newNotation = 'W';
     else if (isWide) newNotation = `${1 + runs}w`;
@@ -2016,7 +2005,7 @@ export const editBall = async (req, res) => {
     else if (isBye) newNotation = `${runs}b`;
     else if (isLegBye) newNotation = `${runs}lb`;
     else newNotation = runs === 0 ? '•' : runs.toString();
-    over.balls[ballIdx] = {
+    const newBall = {
       ...((oldBall.toObject) ? oldBall.toObject() : oldBall),
       runs: newBatsmanRuns,
       isWide,
@@ -2024,15 +2013,84 @@ export const editBall = async (req, res) => {
       isBye,
       isLegBye,
       isWicket,
-      wicketType: isWicket ? wicketType : '',
+      wicketType,
       // The edited ball's own extras, so anything that replays the balls (the
       // partnerships below, a later undo) reads this delivery, not the old one.
       extraRuns: newExtraRuns,
+      extraType: isWide ? "wide" : isNoBall ? "no_ball" : isBye ? "bye" : isLegBye ? "leg_bye" : "",
       notation: newNotation,
       commentary: manualSummary !== undefined ? manualSummary : oldBall.commentary,
       vividCommentary: manualVivid !== undefined ? manualVivid : oldBall.vividCommentary,
       editedAt: new Date()
     };
+
+    // What a ball changes has one definition, the one scoring and Undo use:
+    // take the old ball's effect off and put the new ball's on. Working it
+    // out from `runs` alone left a bye's runs in the total, charged byes to
+    // the bowler, counted a wide's runs twice and never moved dot balls.
+    const oldAcc = computeBallAccounting(oldBall);
+    const newAcc = computeBallAccounting({ ...newBall, batsmanRuns: newBatsmanRuns });
+    const shift = (value, key, from, to) => Math.max(0, (value || 0) - (from[key] || 0) + (to[key] || 0));
+    const runsDelta = newAcc.totalRuns - oldAcc.totalRuns;
+    const legalDelta = (newAcc.isLegal ? 1 : 0) - (oldAcc.isLegal ? 1 : 0);
+    innings.runs = Math.max(0, (innings.runs || 0) + runsDelta);
+    over.runsScored = Math.max(0, (over.runsScored || 0) + runsDelta);
+    for (const key of ["wides", "noBalls", "byes", "legByes"]) {
+      innings.extras[key] = shift(innings.extras[key], key, oldAcc.extras, newAcc.extras);
+    }
+    innings.extras.total = (innings.extras.wides || 0) + (innings.extras.noBalls || 0) + (innings.extras.byes || 0) + (innings.extras.legByes || 0);
+
+    const oldBatId = (oldBall.batsmanOnStrike?._id || oldBall.batsmanOnStrike)?.toString();
+    const oldBowlId = (oldBall.bowler?._id || oldBall.bowler)?.toString();
+    const batStats = innings.batting.find(b => (b.player?._id || b.player)?.toString() === oldBatId);
+    if (batStats) {
+      for (const key of ["runs", "balls", "fours", "sixes", "dotBalls"]) {
+        batStats[key] = shift(batStats[key], key, oldAcc.batting, newAcc.batting);
+      }
+      batStats.strikeRate = batStats.balls > 0 ? ((batStats.runs / batStats.balls) * 100).toFixed(2) : 0;
+    }
+    const bowlStats = innings.bowling.find(b => (b.player?._id || b.player)?.toString() === oldBowlId);
+    if (bowlStats) {
+      for (const key of ["runs", "balls", "wides", "noBalls", "dotBalls", "wickets"]) {
+        bowlStats[key] = shift(bowlStats[key], key, oldAcc.bowling, newAcc.bowling);
+      }
+      bowlStats.overs = Math.floor(bowlStats.balls / 6);
+      const bOv = bowlStats.overs + (bowlStats.balls % 6) / 6;
+      bowlStats.economy = bOv > 0 ? (bowlStats.runs / bOv).toFixed(2) : 0;
+    }
+
+    // A new way out for the same batter: their card and the fall of wicket
+    // say how. (Scoring saves the striker as the dismissed batter when the
+    // scorer names none, and so does this.)
+    const outIdOf = (b) => String(b.dismissedPlayer?._id || b.dismissedPlayer || b.batsmanOnStrike?._id || b.batsmanOnStrike || "");
+    const fowPlayerOf = (f) => String(f.player?._id || f.player || "");
+    if (isWicket && wicketType !== oldWicketType) {
+      const outId = outIdOf(oldBall);
+      const outBat = innings.batting.find(b => (b.player?._id || b.player)?.toString() === outId);
+      if (outBat) outBat.dismissalType = wicketType;
+      const fow = (innings.fallOfWickets || []).find(f => fowPlayerOf(f) === outId);
+      if (fow) fow.wicketType = wicketType;
+    }
+
+    // Every wicket from this ball on fell at a score, and on a ball of the
+    // over, that the edit has moved.
+    if (runsDelta || legalDelta) {
+      const overIdx = innings.oversHistory.indexOf(over);
+      const fallen = new Set();
+      innings.oversHistory.forEach((ov, oi) => (ov.balls || []).forEach((b, bi) => {
+        if (b.isWicket && (oi > overIdx || (oi === overIdx && bi >= ballIdx))) fallen.add(outIdOf(b));
+      }));
+      for (const fow of innings.fallOfWickets || []) {
+        if (!fallen.has(fowPlayerOf(fow))) continue;
+        if (fow.runs != null) fow.runs = Math.max(0, fow.runs + runsDelta);
+        if (legalDelta && fow.overs != null) {
+          const ballsAt = Math.max(0, Math.floor(fow.overs) * 6 + Math.round((fow.overs % 1) * 10) + legalDelta);
+          fow.overs = Number(`${Math.floor(ballsAt / 6)}.${ballsAt % 6}`);
+        }
+      }
+    }
+
+    over.balls[ballIdx] = newBall;
     innings.oversHistory.forEach(ov => {
       let legalBalls = 0;
       (ov.balls || []).forEach(b => {

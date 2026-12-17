@@ -276,8 +276,8 @@ test("a saved wicket keeps the ended stand closed, and the next pair's stand ope
 test("editing a ball keeps the saved stands in step with the balls", async () => {
   const match = await newMatch();
   await score(match._id, { runs: 0 });
-  await score(match._id, { runs: 0 });
-  await score(match._id, { runs: 0 });
+  await score(match._id, { isWicket: true, wicketType: "bowled", nextBatsmanId: String(ids.bat3) });
+  await score(match._id, { runs: 0, batsmanOnStrikeId: String(ids.bat3) });
 
   let innings = await stored(match._id);
   const over = innings.oversHistory[0];
@@ -289,19 +289,21 @@ test("editing a ball keeps the saved stands in step with the balls", async () =>
     assert.equal(res.statusCode, 200, JSON.stringify(res.body));
   };
 
+  // An edit cannot add or take away a wicket (Undo does that); it changes
+  // runs and extras on either side of one.
   await edit(over.balls[0].ballNumber, { runs: 4 });
-  innings = await stored(match._id);
-  assert.equal(innings.partnerships.length, 1);
-  assert.equal(innings.partnerships[0].runs, 4, "the edited runs reach the stand");
-  assert.equal(innings.partnerships[0].balls, 3);
-
-  // Turning the 2nd ball into a wicket ends the stand there.
-  await edit(over.balls[1].ballNumber, { runs: 0, isWicket: true, wicketType: "bowled" });
   innings = await stored(match._id);
   assert.deepEqual(innings.partnerships.map((p) => [p.runs, p.balls, p.startedAt, p.endedAt ?? null]), [
     [4, 2, 1, 1],
     [0, 1, 2, null],
-  ]);
+  ], "the edited runs reach the stand the wicket ended");
+
+  await edit(over.balls[2].ballNumber, { runs: 1, isWide: true });
+  innings = await stored(match._id);
+  assert.deepEqual(innings.partnerships.map((p) => [p.runs, p.balls, p.startedAt, p.endedAt ?? null]), [
+    [4, 2, 1, 1],
+    [2, 0, 2, null],
+  ], "a wide with a run is 2 runs and no ball for the new pair");
   assert.equal(sum(innings.partnerships, "runs"), innings.runs);
   assert.equal(sum(innings.partnerships, "balls"), innings.balls);
 });
