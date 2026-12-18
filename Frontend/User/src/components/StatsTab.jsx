@@ -56,7 +56,7 @@ export default function StatsTab({ match, players }) {
             <ProjectedScoreWidget
               currentScore={inning1?.runs || 0}
               currentWickets={inning1?.wickets || 0}
-              currentOvers={(inning1?.overs || 0) + (inning1?.balls || 0) / 6}
+              currentBalls={inning1?.balls || 0}
               projectedScore={analytics?.inning1ProjectedScore || 0}
               rangeLow={analytics?.inning1ProjectedRangeLow || 0}
               rangeHigh={analytics?.inning1ProjectedRangeHigh || 0}
