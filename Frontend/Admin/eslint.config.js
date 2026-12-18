@@ -7,10 +7,14 @@ export default [
   // this ESLint 8 config cannot parse. They are run/tested directly by npm.
   { ignores: ['dist/**', 'scripts/**'] },
   {
+    // Without `files`, ESLint 8 only lints .js/.mjs/.cjs: every .jsx page and
+    // component was skipped, and `npm run lint` checked only the 38 .js files.
+    files: ['**/*.{js,jsx}'],
     languageOptions: {
       globals: { ...globals.browser },
-      ecmaVersion: 2020,
+      ecmaVersion: 'latest',
       sourceType: 'module',
+      parserOptions: { ecmaFeatures: { jsx: true } },
     },
     plugins: {
       'react-hooks': reactHooks,

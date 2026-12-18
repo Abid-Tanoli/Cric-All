@@ -19,9 +19,9 @@ const matchTypes = ['T6', 'T8', 'T10', 'T20', 'ODI', 'Test', 'Tape Ball'];
 
 const ManageMatches = () => {
     const dispatch = useDispatch();
-    const { matches, loading } = useSelector((state) => state.matches);
+    const { matches } = useSelector((state) => state.matches);
     const { teams } = useSelector((state) => state.teams);
-    const { register, handleSubmit, reset, setValue, watch } = useForm();
+    const { register, handleSubmit, reset, setValue } = useForm();
     const [editMode, setEditMode] = useState(false);
     const [currentMatch, setCurrentMatch] = useState(null);
     const [showXIModal, setShowXIModal] = useState(false);
@@ -30,9 +30,6 @@ const ManageMatches = () => {
     const [xiSearch, setXiSearch] = useState('');
     const { showToast } = useToast();
     const [confirmModal, setConfirmModal] = useState({ open: false, title: '', message: '', onConfirm: null, variant: 'danger' });
-
-    const team1Id = watch('team1');
-    const matchType = watch('matchType');
 
     useEffect(() => {
         dispatch(fetchMatches());
@@ -138,8 +135,6 @@ const ManageMatches = () => {
         setShowXIModal(false);
         dispatch(fetchMatches());
     };
-
-    const team1 = teams.find((t) => t._id === team1Id);
 
     return (
         <div className="min-w-0">
