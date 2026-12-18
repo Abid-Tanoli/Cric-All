@@ -1,10 +1,10 @@
 {
-  "shadow": 189,
-  "bigRadius": 132,
-  "fontBlack": 603,
-  "italic": 30,
+  "shadow": 172,
+  "bigRadius": 125,
+  "fontBlack": 576,
+  "italic": 28,
   "gradient": 2,
-  "nightBand": 44,
-  "oldColourNames": 1796,
+  "nightBand": 39,
+  "oldColourNames": 1670,
   "rawButtonInPages": 237
 }

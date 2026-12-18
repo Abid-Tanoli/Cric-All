@@ -44,6 +44,7 @@ Groups: **Added** (new), **Changed** (behaviour changed), **Fixed** (bug), **Sec
 - Sign-up as a club, school, company or foundation no longer makes a second club. The server used to create a bare copy at sign-up (typed "other", no team, category School by default) before the app opened the club form, so new owners ended up with two clubs of the same name. Sign-up now makes the account only, the redundant category picker is gone, and the club form opens with the name already filled in, so the one club gets its real type and first team
 
 ### Removed
+- User `components/Commentary.jsx`, `MatchTabs.jsx`, `MatchView.jsx` and `BqScoreboard.jsx` (1,140 lines): an older match view that no route or file used (the match page is `EnhancedMatchTabs`, and its Commentary tab is `CommentaryTab.jsx`). Its `Commentary` counted the overs twice after the first over, but no user could reach it. Design debt drops: card shadows 189 to 172, big radii 132 to 125, `font-black` 603 to 576, italics 30 to 28, Night Ink bands 44 to 39, old colour names 1,796 to 1,670.
 - Admin `pages/TeamProfile.jsx`: an old team page that no route or file used (Admin opens a team through its team detail and edit pages). Hand-made page buttons go from 242 to 237. ([#169](https://github.com/Abid-Tanoli/Cric-All/pull/169))
 
 ### Maintenance
