@@ -141,8 +141,8 @@ router.get("/:id/live-stats", optionalProtect, validateObjectId("id"), getMatchL
 router.get("/:id/summary", optionalProtect, validateObjectId("id"), getMatchSummary);
 router.get("/:id/partnerships", optionalProtect, validateObjectId("id"), getMatchPartnershipsSummary);
 router.get("/:id/squads", optionalProtect, validateObjectId("id"), getMatchSquads);
-router.get("/:id/partnerships/:inning", validateObjectId("id"), getMatchPartnerships);
-router.get("/:id/partnerships/:inning/active", validateObjectId("id"), getActivePartnership);
+router.get("/:id/partnerships/:inning", optionalProtect, validateObjectId("id"), getMatchPartnerships);
+router.get("/:id/partnerships/:inning/active", optionalProtect, validateObjectId("id"), getActivePartnership);
 router.get("/:id/wagon-wheel/:inning", validateObjectId("id"), getWagonWheelData);
 router.get("/:id/wagon-wheel/:inning/:batsmanId", validateObjectId("id"), validateObjectId("batsmanId"), getWagonWheelData);
 router.get("/:id/analytics", validateObjectId("id"), getMatchAnalytics);

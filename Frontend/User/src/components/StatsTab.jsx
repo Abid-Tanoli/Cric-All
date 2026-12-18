@@ -32,6 +32,9 @@ export default function StatsTab({ match, players }) {
   const inning1 = match.innings?.[0];
   const inning2 = match.innings?.[1];
   const isSecondInnings = match.currentInnings === 1;
+  // The wheel shows the current innings' stands, so it measures them against
+  // that innings' score.
+  const currentInningsRuns = match.innings?.[match.currentInnings || 0]?.runs || 0;
 
   if (loading) {
     return <div className="p-6 sm:p-8 text-center text-muted-foreground text-sm sm:text-sm">Loading stats...</div>;
@@ -97,7 +100,7 @@ export default function StatsTab({ match, players }) {
 
       <PartnershipWheel
         partnerships={partnerships}
-        totalScore={inning1?.runs || 0}
+        totalScore={currentInningsRuns}
       />
     </div>
   );

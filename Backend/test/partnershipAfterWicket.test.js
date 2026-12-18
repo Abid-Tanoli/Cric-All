@@ -8,6 +8,8 @@ import validate from "../src/middleware/validate.js";
 import { updateScoreSchema, revertLastBallSchema, editBallSchema } from "../src/validators/scoreValidators.js";
 import { updateScore, revertLastBall, editBall } from "../src/controllers/scoreController.js";
 import { getMatchPartnershipsSummary } from "../src/controllers/matchController.js";
+import { getMatchPartnerships, getActivePartnership } from "../src/controllers/analyticsController.js";
+import Partnership from "../src/models/Partnership.js";
 import { ScoringEngine } from "../src/services/scoring/ScoringEngine.js";
 import { __setAiCommentaryEnabledForTests } from "../src/services/aiCommentary.js";
 
@@ -274,8 +276,8 @@ test("a saved wicket keeps the ended stand closed, and the next pair's stand ope
 test("editing a ball keeps the saved stands in step with the balls", async () => {
   const match = await newMatch();
   await score(match._id, { runs: 0 });
-  await score(match._id, { runs: 0 });
-  await score(match._id, { runs: 0 });
+  await score(match._id, { isWicket: true, wicketType: "bowled", nextBatsmanId: String(ids.bat3) });
+  await score(match._id, { runs: 0, batsmanOnStrikeId: String(ids.bat3) });
 
   let innings = await stored(match._id);
   const over = innings.oversHistory[0];
@@ -287,19 +289,21 @@ test("editing a ball keeps the saved stands in step with the balls", async () =>
     assert.equal(res.statusCode, 200, JSON.stringify(res.body));
   };
 
+  // An edit cannot add or take away a wicket (Undo does that); it changes
+  // runs and extras on either side of one.
   await edit(over.balls[0].ballNumber, { runs: 4 });
-  innings = await stored(match._id);
-  assert.equal(innings.partnerships.length, 1);
-  assert.equal(innings.partnerships[0].runs, 4, "the edited runs reach the stand");
-  assert.equal(innings.partnerships[0].balls, 3);
-
-  // Turning the 2nd ball into a wicket ends the stand there.
-  await edit(over.balls[1].ballNumber, { runs: 0, isWicket: true, wicketType: "bowled" });
   innings = await stored(match._id);
   assert.deepEqual(innings.partnerships.map((p) => [p.runs, p.balls, p.startedAt, p.endedAt ?? null]), [
     [4, 2, 1, 1],
     [0, 1, 2, null],
-  ]);
+  ], "the edited runs reach the stand the wicket ended");
+
+  await edit(over.balls[2].ballNumber, { runs: 1, isWide: true });
+  innings = await stored(match._id);
+  assert.deepEqual(innings.partnerships.map((p) => [p.runs, p.balls, p.startedAt, p.endedAt ?? null]), [
+    [4, 2, 1, 1],
+    [2, 0, 2, null],
+  ], "a wide with a run is 2 runs and no ball for the new pair");
   assert.equal(sum(innings.partnerships, "runs"), innings.runs);
   assert.equal(sum(innings.partnerships, "balls"), innings.balls);
 });
@@ -322,4 +326,76 @@ test("the partnerships summary marks no stand current between a wicket and the n
 
   await score(match._id, { runs: 1, batsmanOnStrikeId: String(ids.bat3) });
   assert.deepEqual(await summary(), [[2, 2, false], [1, 1, true]]);
+});
+
+
+// The Analytics tab's partnership wheel reads these two routes. They used to
+// read the separate per-ball Partnership collection, which dropped the wicket
+// ball and each stand's first ball, so the wheel showed less than the
+// Partnerships tab.
+const analyticsStands = async (matchId, inning = "1") => {
+  const res = mockRes();
+  await getMatchPartnerships(mockReq({ params: { id: String(matchId), inning } }), res);
+  assert.equal(res.statusCode, 200, JSON.stringify(res.body));
+  return res.body.map((p) => [p.wicketNumber, p.runs, p.balls, p.isActive, String(p.batsman1Id), String(p.batsman2Id)]);
+};
+const activeStand = async (matchId) => {
+  const res = mockRes();
+  await getActivePartnership(mockReq({ params: { id: String(matchId), inning: "1" } }), res);
+  assert.equal(res.statusCode, 200, JSON.stringify(res.body));
+  return res.body;
+};
+
+test("the Analytics partnership routes give the same stands as the scorecard, wicket ball and first balls included", async () => {
+  const match = await newMatch();
+  const [b1, b2, b3] = [String(ids.bat1), String(ids.bat2), String(ids.bat3)];
+  await score(match._id, { runs: 4 });
+  await score(match._id, { runs: 1 });
+  // After the single bat2 is on strike, and is caught.
+  await score(match._id, {
+    isWicket: true, wicketType: "caught", batsmanOnStrikeId: b2, batsmanNonStrikeId: b1, nextBatsmanId: b3,
+  });
+
+  assert.deepEqual(await analyticsStands(match._id), [[1, 5, 3, false, b1, b2]], "the wicket ball counts in the stand it ends");
+  assert.deepEqual(await activeStand(match._id), {}, "no stand is active before the new pair faces a ball");
+
+  await score(match._id, { runs: 2, batsmanOnStrikeId: b3, batsmanNonStrikeId: b1 });
+  assert.deepEqual(await analyticsStands(match._id), [
+    [1, 5, 3, false, b1, b2],
+    [2, 2, 1, true, b3, b1],
+  ], "the new pair's first ball opens their stand");
+  const active = await activeStand(match._id);
+  assert.deepEqual([active.wicketNumber, active.runs, active.balls, active.isActive], [2, 2, 1, true]);
+
+  const innings = await stored(match._id);
+  const wheel = await analyticsStands(match._id);
+  assert.equal(sum(wheel.map(([, runs, balls]) => ({ runs, balls })), "runs"), innings.runs);
+  assert.equal(sum(wheel.map(([, runs, balls]) => ({ runs, balls })), "balls"), innings.balls);
+  assert.deepEqual(await analyticsStands(match._id, "2"), [], "an innings not started has no stands");
+});
+
+test("an old match with no stands of its own still gets them from the Partnership collection", async () => {
+  const match = await newMatch();
+  await Partnership.create([
+    { matchId: match._id, inning: 1, wicketNumber: 1, batsman1Id: ids.bat1, batsman2Id: ids.bat2, runs: 30, balls: 25, isActive: false },
+    { matchId: match._id, inning: 1, wicketNumber: 2, batsman1Id: ids.bat3, batsman2Id: ids.bat2, runs: 12, balls: 9, isActive: true },
+  ]);
+  const [b1, b2, b3] = [String(ids.bat1), String(ids.bat2), String(ids.bat3)];
+  assert.deepEqual(await analyticsStands(match._id), [
+    [1, 30, 25, false, b1, b2],
+    [2, 12, 9, true, b3, b2],
+  ]);
+  const active = await activeStand(match._id);
+  assert.deepEqual([active.wicketNumber, active.runs], [2, 12]);
+});
+
+test("the Analytics partnership routes hide a match request the other club has not accepted", async () => {
+  const match = await newMatch();
+  await score(match._id, { runs: 1 });
+  await Match.updateOne({ _id: match._id }, { $set: { "opponentRequest.status": "pending" } });
+  for (const handler of [getMatchPartnerships, getActivePartnership]) {
+    const res = mockRes();
+    await handler(mockReq({ params: { id: String(match._id), inning: "1" } }), res);
+    assert.equal(res.statusCode, 404, `${handler.name} should not show a private match`);
+  }
 });
