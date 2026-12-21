@@ -28,6 +28,7 @@ Groups: **Added** (new), **Changed** (behaviour changed), **Fixed** (bug), **Sec
 - Kit `Card` has a border and no shadow, on the tokens.css colours; kit `Badge` has `live`, `neutral` and `warning` variants and 14px text ([#143](https://github.com/Abid-Tanoli/Cric-All/pull/143)).
 
 ### Fixed
+- Live Stats in the scoring console: "Remaining Overs" counts down from the match's overs. In the first innings it showed the overs already bowled ("0.1" after one ball of a T20), and in a chase it could end in a long tail of digits ([#180](https://github.com/Abid-Tanoli/Cric-All/pull/180)).
 - Scoring console: the win bar shows the two teams in two colours (both halves were the same blue), and "Match Completed" no longer prints a bare "0" under the overs ([#180](https://github.com/Abid-Tanoli/Cric-All/pull/180)).
 - Admin Sync panel: the on/off settings look like switches again (they were stretched into blobs) and each has a name for screen readers. Blue buttons no longer turn yellow with pale text under the pointer ([#180](https://github.com/Abid-Tanoli/Cric-All/pull/180)).
 - Dialogs and sheets dim the page behind them again. Their backdrop class (`bg-overlay`) had no colour since design D4, so the page behind an open dialog stayed at full brightness; `tokens.css` now defines it ([#179](https://github.com/Abid-Tanoli/Cric-All/pull/179)).
