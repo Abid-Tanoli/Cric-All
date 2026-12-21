@@ -112,15 +112,12 @@ Facts: the VPS checkout (~/cric-all, deploy user abid, compose profile local-mon
 ```
 Task: switch on AdSense on the live site. The ad places were built in design D6 (#154); read docs/brand/07-DESIGN-ARCHITECTURE.md section 7 and the D6 row in section 9.
 
-Before anything, ask me:
-- Is the site approved in AdSense?
-- Player pages: plan 05 (M7) says no AdSense on scoring and on minors, but D6 puts Z2 and the rail unit on player pages, and school players can be minors. Do I keep ads on player pages, or remove them there (placements.js rule for /players/:id)?
+Before anything, ask me whether the site is approved in AdSense. Player pages (/players/:id) carry no ads: I decided that on 21 Dec, because many players are school-age. Do not add them back.
 
 Then:
-1. If I chose to remove them: a small PR that takes /players/:id out of the detail rule in Frontend/User/src/components/ads/placements.js, with tests. Ask before pushing.
-2. Tell me which display units to create in AdSense (HOME, MATCH, TEAM, LIST and the new RAIL 300x600) and to keep Auto ads (anchor, vignette) OFF.
-3. Walk me through setting VITE_ADS_ENABLED=true, VITE_ADSENSE_CLIENT and the five VITE_ADSENSE_SLOT_* values in the VPS root .env, then rebuilding user-frontend only (runbook "Routine deploy", backup first, one command at a time).
-4. Check on the live site at 360 and 1280: at most 3 units on a phone page, 2 plus the rail on desktop, none on forms, scoring, sign-in or empty pages, no ad at the top of a page, and Lighthouse mobile CLS below 0.1.
+1. Tell me which display units to create in AdSense (HOME, MATCH, TEAM, LIST and the new RAIL 300x600) and to keep Auto ads (anchor, vignette) OFF.
+2. Walk me through setting VITE_ADS_ENABLED=true, VITE_ADSENSE_CLIENT and the five VITE_ADSENSE_SLOT_* values in the VPS root .env, then rebuilding user-frontend only (runbook "Routine deploy", backup first, one command at a time).
+3. Check on the live site at 360 and 1280: at most 3 units on a phone page, 2 plus the rail on desktop, none on player pages, forms, scoring, sign-in or empty pages, no ad at the top of a page, and Lighthouse mobile CLS below 0.1.
 ```
 
 ### Prompt 7: D4 ka baaqi (ho gaya, 17-18 Dec)
@@ -145,8 +142,9 @@ Baaqi teen sawal Abid ke liye, ek ek kar ke, aur haan ke baghair kuch na hatayei
 - Ek match link Facebook Sharing Debugger mein ("Scrape Again"); WhatsApp par ek naya link bhej kar preview dekhein.
 - **5 users ke saath test:** [brand/06-USER-TEST-KIT.md](../brand/06-USER-TEST-KIT.md).
 - Google Search Console aur Bing Webmaster Tools mein dono sitemaps submit karein (robots.txt mein likhe hain).
-- **AdSense:** approval dekhein. Ads on karne se pehle: RAIL naam ka 300x600 display unit banayein, Auto ads (anchor, vignette) band rakhein, aur player pages ka faisla (Prompt 6).
-- **Faisle baqi:** player pages par ads (Prompt 6); player pages sitemap mein hon ya nahi (T5.2); madad ka WhatsApp number (PRD F4); database MongoDB ya Supabase.
+- **AdSense:** approval dekhein. Ads on karne se pehle: RAIL naam ka 300x600 display unit banayein, aur Auto ads (anchor, vignette) band rakhein.
+- **Player pages (21 Dec ka faisla):** sitemap se bahar, aur un par ads nahi. Wajah: kai khilari school ke hain aur app ko umar pakki nahi pata.
+- **Faisle baqi:** madad ka WhatsApp number (PRD F4); database MongoDB ya Supabase.
 - Pehle wali list: 8 clubs ka handover ([launch/CLUB-HANDOVER.md](../launch/CLUB-HANDOVER.md), password sirf phone par); social accounts ([launch/SOCIAL-LAUNCH-KIT.md](../launch/SOCIAL-LAUNCH-KIT.md)); T0.6 data safai (24 rows, pehle naya backup aur dobara haan); T0.9 (off-site backup ka restore test, SMTP, credentials).
 - Purane live users ke paas sign-up wali ghalti (#144 se pehle) se dohre club ho sakte hain: safai backup aur aap ki haan ke baad.
 

@@ -4,15 +4,15 @@
  *
  * Zones:
  * - Z1 list pages: between rows, first after the 6th row (12th card in a grid).
- * - Z2 detail pages (team, club, player, tournament): after the stat tiles.
+ * - Z2 detail pages (team, club, tournament): after the stat tiles.
  * - Z3 match page: under the open tab, below 1280px.
  * - Z4 one sticky unit in the right rail from 1280px (detail and match pages).
  * - Z5 Home: after the scores (right column on a desktop).
  * Owner pages get one unit at the end of the page.
  *
  * Never a top banner, anchor, vignette or popup, and nothing on scoring,
- * forms, settings, auth, error, offline or empty pages. Anything not listed in
- * RULES renders nothing.
+ * forms, settings, auth, error, offline or empty pages, or on a page about one
+ * player. Anything not listed in RULES renders nothing.
  */
 const clean = (value) => (value || '').trim()
 
@@ -54,6 +54,10 @@ export const DENYLIST = [
   // Forms, settings and account actions.
   /\/(?:settings|account|change-password|edit|create|new|form|forms)(?:\/|$)/i,
   /^\/my-players(?:\/|$)/,
+  // One player's page: many are school-age, and the app cannot tell which (the
+  // age group is "Open" unless someone sets it). Abid's decision, 21 Dec 2026;
+  // the sitemap leaves these pages out for the same reason.
+  /^\/players\/[^/]+/,
   // Auth flows.
   /^\/(?:login|register|auth|forgot-password|reset-password|verify-email|verify-phone)(?:\/|$)/,
   // Error/offline/404 and placeholder (empty) pages.
@@ -68,7 +72,7 @@ const RULES = [
   { pattern: /^\/(?:live|tournaments|series|teams|players|rankings)\/?$/, kind: 'list', slotKey: 'list' },
   { pattern: /^\/match(?:es)?\/[^/]+\/?$/, kind: 'match', slotKey: 'match', rail: true },
   {
-    pattern: new RegExp(`^\\/(?:teams\\/(?!${TEAM_FEEDS}(?:\\/|$))[^/]+|club\\/[^/]+|players\\/[^/]+)\\/?$`),
+    pattern: new RegExp(`^\\/(?:teams\\/(?!${TEAM_FEEDS}(?:\\/|$))[^/]+|club\\/[^/]+)\\/?$`),
     kind: 'detail',
     slotKey: 'team',
     rail: true,

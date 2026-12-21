@@ -76,7 +76,7 @@ Tri-series ki tareekh par tarteeb: [07-TRI-SERIES.md](07-TRI-SERIES.md) §3.
 | ID | Kaam | Branch | Mukammal jab | Size | Depend |
 |---|---|---|---|---|---|
 | T5.1 | Match/tournament share card + WhatsApp (R12) | `feat/share-match` | Crawler test | M | T0.9 |
-| T5.2 | Sitemap, meta, JSON-LD. Per-route meta, canonical aur Organization JSON-LD **MERGED** PR #110, noindex #111, `/news` meta #113, dynamic sitemap #114, **deploy 30 Nov**. Server meta (WhatsApp/Facebook preview) aur JSON-LD types: design D5 **MERGED** PR #152, deploy aur nginx (runbook §11) baqi. Player pages sitemap mein hon ya nahi: faisla baqi | `feat/seo-public` | Sirf public records | M | — |
+| T5.2 | Sitemap, meta, JSON-LD. Per-route meta, canonical aur Organization JSON-LD **MERGED** PR #110, noindex #111, `/news` meta #113, dynamic sitemap #114, **deploy 30 Nov**. Server meta (WhatsApp/Facebook preview) aur JSON-LD types: design D5 **MERGED** PR #152, deploy aur nginx (runbook §11) baqi. Player pages sitemap se bahar (faisla 21 Dec) | `feat/seo-public` | Sirf public records | M | — |
 | T5.3 | Madad `?`, audio, WhatsApp help (R13, R17) | `feat/help` | Har MUST screen par | M | F4 |
 | T5.4 | Scorer QR/link (R18) | `feat/scorer-invite` | 2 tap mein scorer lage | M | — |
 | T5.5 | Phone login (R16) | `feat/phone-login` | Code aaye, had lage | M | F3 |
@@ -95,7 +95,7 @@ Tri-series ki tareekh par tarteeb: [07-TRI-SERIES.md](07-TRI-SERIES.md) §3.
 
 ### M7 Kamai (baad mein)
 Sponsor org/overlay + report · Pro flags · AdSense sirf public (scoring aur minors par nahi) · payment demand sabit hone par.
-AdSense ki jagah design D6 (#154) mein ban gayi, ads band hain. D6 player pages par bhi ad rakhta hai; school ke khilari minors ho sakte hain, is liye ads on karne se pehle faisla: player pages par ads rahein ya hatein ([HANDOFF](HANDOFF.md) Prompt 6).
+AdSense ki jagah design D6 (#154) mein ban gayi, ads band hain. Player pages par ads nahi (faisla 21 Dec): school ke khilari minors ho sakte hain. Ads on karna [HANDOFF](HANDOFF.md) Prompt 6 hai.
 
 ### M8 Local browse (Cricinfo se seekh, [10-LOCAL-BROWSE.md](10-LOCAL-BROWSE.md))
 | ID | Kaam | Mukammal jab | Size | Depend |
