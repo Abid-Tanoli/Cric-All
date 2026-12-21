@@ -1,14 +1,13 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { normalizeStatus } from "./matchUtils";
+import { teamOfInnings } from "../../utils/matchHelpers";
 import { Badge } from "@shared/ui/shadcn";
 
 // The live colour always comes with the word Live; a break or the toss says so after it.
 const LIVE_LABEL = { live: "Live", innings_break: "Live · Innings break", toss_done: "Live · Toss done" };
 
-// A single fixture / result card. Deliberately mirrors the card the existing
-// public Series page renders so the hub looks unchanged to a returning visitor,
-// but reads only fields the match payload actually carries.
+// A single fixture / result card. Reads only fields the match payload actually carries.
 export function FixtureCard({ match }) {
   if (!match) return null;
   const status = normalizeStatus(match.status);
@@ -43,7 +42,7 @@ export function FixtureCard({ match }) {
         {innings.length > 0 ? (
           <div className="space-y-2">
             {innings.slice(0, 2).map((inn, idx) => {
-              const team = typeof inn.team === "object" ? inn.team : teams[idx] || {};
+              const team = teamOfInnings(match, inn, idx) || {};
               const balls = Number(inn.balls) || 0;
               // A live match can hold the second side's innings before it bats.
               const started = Number(inn.runs) > 0 || Number(inn.wickets) > 0 || balls > 0;

@@ -1,26 +1,30 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { api } from "../../services/api";
 import { initSocket } from "../../services/socket";
+import { isMissing, loadSeriesOrEvent } from "./seriesOrEvent";
 
 // ---------------------------------------------------------------------------
 // useTournamentHub
 // ---------------------------------------------------------------------------
 //
 // Loads everything the public tournament hub needs. The route is
-// `/series/:seriesId`, which historically accepted a tournament id (or, for
-// Series/Event records, a slug). This hook resolves the entity first:
+// `/series/:seriesId`, and the id or slug can name a tournament, an Event or an
+// older Series. This hook resolves the entity first:
 //
 //   1. an ObjectId is looked up directly at `GET /tournaments/:id`;
 //   2. anything else is treated as a slug and resolved through
-//      `GET /tournaments/:slug/content`, which echoes the real id.
+//      `GET /tournaments/:slug/content`, which echoes the real id;
+//   3. when there is no such tournament, `GET /series/:id` answers for an Event
+//      or a Series (seriesOrEvent.js), shown in the same page and tabs;
+//   4. some old links carry a match id: status "match", and the page redirects.
 //
-// If neither resolves, the caller falls back to the legacy <Series /> page so
-// that existing `/series/<id>` links for other entity types keep working.
+// Statuses: loading, ready, match, notFound (no such record) and error (the
+// server could not be reached, so the page offers a retry).
 
 const OBJECT_ID = /^[a-f0-9]{24}$/i;
 export const isObjectId = (value) => OBJECT_ID.test(String(value || ""));
 
-/** Shape returned when the entity is not a tournament, or on a hard failure. */
+/** Shape returned while loading, when nothing matches, or on a hard failure. */
 const baseState = {
   status: "loading",
   error: null,
@@ -41,6 +45,9 @@ const baseState = {
 export default function useTournamentHub(seriesId) {
   const [state, setState] = useState(baseState);
   const requestId = useRef(0);
+  // The link already known to be an Event or a Series: a live refresh then goes
+  // straight to it instead of asking for a tournament first on every ball.
+  const seriesOrEventId = useRef(null);
 
   const load = useCallback(async () => {
     if (!seriesId || seriesId === "undefined" || seriesId === "null") {
@@ -53,7 +60,32 @@ export default function useTournamentHub(seriesId) {
 
     const get = (url) => api.get(url, { timeout: 10000 }).then((r) => r.data);
 
+    // Not a tournament: an Event, a Series, or an old link that holds a match id.
+    const loadOther = async () => {
+      try {
+        const loaded = await loadSeriesOrEvent(get, seriesId);
+        seriesOrEventId.current = seriesId;
+        if (stillCurrent()) setState({ ...baseState, ...loaded, status: "ready", loadedFor: seriesId });
+        return;
+      } catch (error) {
+        if (!isMissing(error)) throw error;
+      }
+      let match = null;
+      if (isObjectId(seriesId)) {
+        match = await get(`/matches/${seriesId}`).catch((error) => {
+          if (isMissing(error)) return null;
+          throw error;
+        });
+      }
+      if (stillCurrent()) setState({ ...baseState, status: match?._id ? "match" : "notFound", id: match?._id || null });
+    };
+
     try {
+      if (seriesOrEventId.current === seriesId) {
+        await loadOther();
+        return;
+      }
+
       // ---- Resolve the id (id or slug) --------------------------------
       let id = isObjectId(seriesId) ? seriesId : null;
       let content = null;
@@ -62,13 +94,12 @@ export default function useTournamentHub(seriesId) {
         try {
           content = await get(`/tournaments/${seriesId}/content`);
           id = content?.tournamentId || null;
-        } catch {
-          if (stillCurrent()) setState({ ...baseState, status: "notFound" });
-          return;
+        } catch (error) {
+          if (!isMissing(error)) throw error;
         }
       }
       if (!id) {
-        if (stillCurrent()) setState({ ...baseState, status: "notFound" });
+        await loadOther();
         return;
       }
 
@@ -82,9 +113,10 @@ export default function useTournamentHub(seriesId) {
         get(`/tournaments/${id}/sponsors`),
       ]);
 
+      if (docResult.status === "rejected" && !isMissing(docResult.reason)) throw docResult.reason;
       const tournament = docResult.status === "fulfilled" ? docResult.value : null;
       if (!tournament) {
-        if (stillCurrent()) setState({ ...baseState, status: "notFound" });
+        await loadOther();
         return;
       }
 
@@ -116,6 +148,7 @@ export default function useTournamentHub(seriesId) {
 
       setState({
         status: "ready",
+        loadedFor: seriesId,
         error: null,
         id,
         tournament,
@@ -137,7 +170,12 @@ export default function useTournamentHub(seriesId) {
       });
     } catch (error) {
       if (stillCurrent()) {
-        setState({ ...baseState, status: "error", error: error?.message || "Failed to load tournament" });
+        // A refresh that fails during live scoring keeps the page the visitor is reading.
+        setState((previous) =>
+          previous.status === "ready" && previous.loadedFor === seriesId
+            ? previous
+            : { ...baseState, status: "error", error: error?.message || "Failed to load tournament" },
+        );
       }
     }
   }, [seriesId]);

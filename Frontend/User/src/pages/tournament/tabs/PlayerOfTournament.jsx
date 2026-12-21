@@ -120,7 +120,7 @@ export default function PlayerOfTournament({ data, officialAwards, stats = {} })
         <p className="text-sm text-muted-foreground mt-1">
           Impact ranking, not just runs or wickets · {isCompleted ? "Final ranking" : "provisional until the Final is completed"}
         </p>
-        <p className="text-sm text-primary-foreground mt-2 max-w-3xl">
+        <p className="text-sm text-muted-foreground mt-2 max-w-3xl">
           Points reward runs, wickets, fielding and your share of the team&apos;s runs and
           wickets, with extra credit for finishing an unbeaten chase and for winning.
         </p>

@@ -243,7 +243,7 @@ export default function TableTab({ standings = [], bracket = null, tournament })
               </thead>
               <tbody className="divide-y divide-border">
                 {standings.map((entry, idx) => (
-                  <tr key={entry.team?._id || idx} className={idx < 4 ? "bg-success/30" : "hover:bg-background"}>
+                  <tr key={entry.team?._id || idx} className={idx < 4 ? "bg-success/5" : "hover:bg-background"}>
                     <td className="px-4 py-4 font-bold text-muted-foreground">{idx + 1}</td>
                     <td className="px-4 py-4">
                       <Link to={`/teams/${entry.team?._id}`} className="flex items-center gap-3 hover:text-link">
