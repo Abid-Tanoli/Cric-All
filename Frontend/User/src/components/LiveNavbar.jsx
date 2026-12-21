@@ -46,8 +46,8 @@ const LiveNavbar = () => {
   const isActive = (path) => location.pathname === path;
 
   return (
-    <div className="sticky top-0 z-50 bg-cric-card shadow-md">
-      <div className="bg-cric-accent text-cric-on-accent">
+    <div className="sticky top-0 z-50 bg-card shadow-md">
+      <div className="bg-link text-link-foreground">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3">
           <Link to="/" className="text-2xl font-black tracking-tight text-white">CricAll</Link>
           <input
@@ -58,19 +58,19 @@ const LiveNavbar = () => {
         </div>
       </div>
 
-      <div className="border-b border-cric-border">
+      <div className="border-b border-border">
         <div className="mx-auto flex max-w-7xl items-center gap-1 overflow-x-auto px-4">
           {items.map((item) => (
             <Link
               key={item.key}
               to={item.path}
               className={`relative flex items-center gap-2 whitespace-nowrap px-4 py-3 text-sm font-black capitalize transition-all ${
-                isActive(item.path) ? 'text-cric-text' : 'text-cric-muted hover:text-cric-text'
+                isActive(item.path) ? 'text-foreground' : 'text-muted-foreground hover:text-foreground'
               }`}
             >
               <span className={`h-2 w-2 rounded-full ${item.accent}`} />
               <span>{item.label}</span>
-              {isActive(item.path) && <div className="absolute bottom-0 left-0 right-0 h-1 rounded-t bg-cric-accent" />}
+              {isActive(item.path) && <div className="absolute bottom-0 left-0 right-0 h-1 rounded-t bg-link" />}
             </Link>
           ))}
 
@@ -80,30 +80,30 @@ const LiveNavbar = () => {
               onMouseEnter={() => setShowSeriesDropdown(true)}
               onMouseLeave={() => setShowSeriesDropdown(false)}
             >
-              <button className="flex items-center gap-2 px-4 py-3 text-sm font-black capitalize text-cric-muted hover:text-cric-text">
+              <button className="flex items-center gap-2 px-4 py-3 text-sm font-black capitalize text-muted-foreground hover:text-foreground">
                 <span className="h-2 w-2 rounded-full bg-primary" />
                 <span>{trendingSeries[0]?.name || 'Trending'}</span>
                 <span className="text-sm">v</span>
               </button>
 
               {showSeriesDropdown && (
-                <div className="absolute left-0 top-full z-50 w-64 rounded-lg border border-cric-border bg-cric-card py-2 shadow-xl">
+                <div className="absolute left-0 top-full z-50 w-64 rounded-lg border border-border bg-card py-2 shadow-xl">
                   {trendingSeries.map((series) => (
                     <Link
                       key={series._id}
                       to={`/series/${series._id}`}
-                      className="flex items-center gap-3 px-4 py-3 transition-colors hover:bg-cric-bg"
+                      className="flex items-center gap-3 px-4 py-3 transition-colors hover:bg-background"
                     >
                       {series.logo ? (
                         <img src={series.logo} alt={series.name} className="h-8 w-8 rounded object-cover" />
                       ) : (
-                        <div className="flex h-8 w-8 items-center justify-center rounded bg-cric-border text-sm font-bold text-cric-text">
+                        <div className="flex h-8 w-8 items-center justify-center rounded bg-border text-sm font-bold text-foreground">
                           {series.name?.charAt(0)}
                         </div>
                       )}
                       <div>
-                        <p className="text-sm font-bold text-cric-text">{series.name}</p>
-                        <p className="text-sm capitalize text-cric-muted">{series.eventType} - {series.status}</p>
+                        <p className="text-sm font-bold text-foreground">{series.name}</p>
+                        <p className="text-sm capitalize text-muted-foreground">{series.eventType} - {series.status}</p>
                       </div>
                     </Link>
                   ))}
@@ -115,14 +115,14 @@ const LiveNavbar = () => {
       </div>
 
       {runningSeries.length > 0 && (
-        <div className="border-b border-cric-border bg-cric-bg">
+        <div className="border-b border-border bg-background">
           <div className="mx-auto flex max-w-7xl items-center gap-4 overflow-x-auto px-4 py-2">
-            <span className="whitespace-nowrap text-sm font-bold text-cric-accent">Live Series:</span>
+            <span className="whitespace-nowrap text-sm font-bold text-link">Live Series:</span>
             {runningSeries.map((series) => (
               <Link
                 key={series._id}
                 to={`/series/${series._id}`}
-                className="whitespace-nowrap rounded-full border border-cric-border bg-cric-card px-3 py-1 text-sm font-bold text-cric-text transition-colors hover:bg-cric-bg"
+                className="whitespace-nowrap rounded-full border border-border bg-card px-3 py-1 text-sm font-bold text-foreground transition-colors hover:bg-background"
               >
                 {series.shortName || series.name}
               </Link>

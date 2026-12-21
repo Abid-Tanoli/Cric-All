@@ -71,7 +71,7 @@ export default React.memo(function ShotTypePicker({ isOpen, onClose, onSelect, c
                   onClick={() => handleSelect(shot)}
                   className={`group flex items-center gap-4 rounded-xl border-2 p-4 text-left transition-all ${
                     isSelected
-                      ? "border-link bg-link/10 shadow-cric-accent/10"
+                      ? "border-link bg-link/10 shadow-link/10"
                       : "border-border/50 bg-black/[0.03] hover:border-link/40 hover:bg-link/[0.03] dark:bg-white/[0.03]"
                   }`}
                 >

@@ -208,7 +208,7 @@ function AppShell() {
       <AppHeader />
       <PageBackBar />
       <main className="flex-1">
-        <Suspense fallback={<div className="flex items-center justify-center min-h-screen bg-cric-bg"><div className="w-10 h-10 border-4 border-cric-accent border-t-transparent rounded-full animate-spin" /></div>}>
+        <Suspense fallback={<div className="flex items-center justify-center min-h-screen bg-background"><div className="w-10 h-10 border-4 border-link border-t-transparent rounded-full animate-spin" /></div>}>
           <Routes>
             <Route path="/" element={<ErrorBoundary><Home /></ErrorBoundary>} />
             <Route path="/login" element={<ErrorBoundary><AuthPage initialMode="login" /></ErrorBoundary>} />

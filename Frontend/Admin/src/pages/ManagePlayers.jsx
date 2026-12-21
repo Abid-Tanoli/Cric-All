@@ -164,7 +164,7 @@ export default function ManagePlayers() {
               setEditingId(null);
               setEditingData({});
             }}
-            className="px-6 py-3 rounded-lg font-semibold text-sm shadow-cric-accent/40 transition-colors inline-flex items-center justify-center gap-2 min-h-11 border border-border bg-card text-foreground hover:bg-accent"
+            className="px-6 py-3 rounded-lg font-semibold text-sm shadow-link/40 transition-colors inline-flex items-center justify-center gap-2 min-h-11 border border-border bg-card text-foreground hover:bg-accent"
           >
             Assign Entry
           </button>

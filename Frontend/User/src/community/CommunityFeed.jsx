@@ -89,7 +89,7 @@ export default function CommunityFeed() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-6 sm:py-8">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-xl font-black text-cric-text">Community</h1>
+        <h1 className="text-xl font-black text-foreground">Community</h1>
         <Link to="/community/new" className={primaryButton}>
           Share a post
         </Link>
@@ -116,7 +116,7 @@ export default function CommunityFeed() {
       </div>
 
       {!loading && posts.length === 0 && !error ? (
-        <p className="mt-8 text-center text-sm font-bold text-cric-muted" data-testid="feed-empty">
+        <p className="mt-8 text-center text-sm font-bold text-muted-foreground" data-testid="feed-empty">
           No posts yet. Be the first to share something!
         </p>
       ) : null}
@@ -139,7 +139,7 @@ export default function CommunityFeed() {
 function FeedSpinner() {
   return (
     <div className="flex min-h-[40vh] items-center justify-center">
-      <div className="h-10 w-10 animate-spin rounded-full border-4 border-cric-accent border-t-transparent" />
+      <div className="h-10 w-10 animate-spin rounded-full border-4 border-link border-t-transparent" />
     </div>
   );
 }

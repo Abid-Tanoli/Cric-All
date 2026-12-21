@@ -12,8 +12,8 @@
    - Light is the default (sunlight on a ground). `.dark` on <html> switches.
    - Every text pair here is at least 4.5:1, field edges and focus rings 3:1
      (designTokens.test.js and readableUiTheme.test.js check them).
-   - The older `--ui-*` and `--cric-*` names in theme.css point at these, so
-     pages that still use them take the new colours. */
+   - The `--ui-*` names in theme.css point at these; they serve only the
+     `.ui-*` component rules there. */
 
 :root {
   /* Type (self-hosted through Fontsource, imported in each app's main.jsx):
@@ -224,6 +224,7 @@
   --color-live-foreground: var(--live-foreground);
   --color-disabled: var(--disabled);
   --color-disabled-foreground: var(--disabled-foreground);
+  --color-overlay: var(--overlay);
 
   --color-ball-dot: var(--ball-dot);
   --color-ball-dot-foreground: var(--ball-dot-foreground);

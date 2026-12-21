@@ -24,7 +24,7 @@ const PaginationComponent = ({ currentPage, totalPages, onPageChange }) => {
       <button
         onClick={() => onPageChange(currentPage - 1)}
         disabled={currentPage === 1}
-        className="px-3 py-2 rounded-lg border border-cric-border text-sm font-medium disabled:opacity-50 disabled:cursor-not-allowed hover:bg-cric-bg"
+        className="px-3 py-2 rounded-lg border border-border text-sm font-medium disabled:opacity-50 disabled:cursor-not-allowed hover:bg-background"
       >
         Prev
       </button>
@@ -35,8 +35,8 @@ const PaginationComponent = ({ currentPage, totalPages, onPageChange }) => {
           onClick={() => onPageChange(page)}
           className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
             page === currentPage
-              ? "bg-cric-accent text-cric-on-accent"
-              : "border border-cric-border hover:bg-cric-bg"
+              ? "bg-link text-link-foreground"
+              : "border border-border hover:bg-background"
           }`}
         >
           {page}
@@ -46,7 +46,7 @@ const PaginationComponent = ({ currentPage, totalPages, onPageChange }) => {
       <button
         onClick={() => onPageChange(currentPage + 1)}
         disabled={currentPage === totalPages}
-        className="px-3 py-2 rounded-lg border border-cric-border text-sm font-medium disabled:opacity-50 disabled:cursor-not-allowed hover:bg-cric-bg"
+        className="px-3 py-2 rounded-lg border border-border text-sm font-medium disabled:opacity-50 disabled:cursor-not-allowed hover:bg-background"
       >
         Next
       </button>

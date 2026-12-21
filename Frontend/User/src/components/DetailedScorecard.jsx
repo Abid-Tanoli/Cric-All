@@ -137,7 +137,7 @@ const DetailedScorecard = ({ match }) => {
   };
 
   if (!match || !match.innings || match.innings.length === 0) {
-    return <div className="text-center py-10 text-cric-muted">No innings data available.</div>;
+    return <div className="text-center py-10 text-muted-foreground">No innings data available.</div>;
   }
 
   const scorecardRef = useRef(null);
@@ -152,16 +152,16 @@ const DetailedScorecard = ({ match }) => {
       {/* Match Summary Card */}
       <div ref={scorecardRef} className="space-y-6">
       {match.summary && (
-        <div className="bg-cric-card rounded-xl shadow-lg overflow-hidden">
+        <div className="bg-card rounded-xl shadow-lg overflow-hidden">
           <div className="bg-night text-white px-6 py-4">
             <h3 className="text-lg font-bold">Match Summary</h3>
           </div>
           <div className="p-4 grid grid-cols-2 md:grid-cols-4 gap-4">
             {matchSummary.inningsSummaries.map((inn, idx) => (
-              <div key={idx} className="bg-cric-bg rounded-lg p-3">
-                <p className="text-sm text-cric-muted font-semibold capitalize">{inn.team}</p>
-                <p className="text-2xl font-black text-cric-accent dark:text-white">{inn.score}</p>
-                <p className="text-sm text-cric-muted">({(typeof inn.balls === 'number') ? `${Math.floor(inn.balls/6)}.${inn.balls%6}` : inn.overs} ov)</p>
+              <div key={idx} className="bg-background rounded-lg p-3">
+                <p className="text-sm text-muted-foreground font-semibold capitalize">{inn.team}</p>
+                <p className="text-2xl font-black text-link dark:text-white">{inn.score}</p>
+                <p className="text-sm text-muted-foreground">({(typeof inn.balls === 'number') ? `${Math.floor(inn.balls/6)}.${inn.balls%6}` : inn.overs} ov)</p>
                 {inn.powerplay && (
                   <p className="text-sm text-link mt-1 font-semibold">PP: {inn.powerplay}</p>
                 )}
@@ -170,12 +170,12 @@ const DetailedScorecard = ({ match }) => {
           </div>
           <div className="grid grid-cols-2 gap-4 px-4 pb-4">
             {matchSummary.highestScore && (
-              <div className="bg-cric-bg rounded-lg p-3 border border-cric-border">
-                <p className="text-sm text-cric-accent font-semibold">Highest Score</p>
-                <p className="text-lg font-black text-cric-accent dark:text-white">
+              <div className="bg-background rounded-lg p-3 border border-border">
+                <p className="text-sm text-link font-semibold">Highest Score</p>
+                <p className="text-lg font-black text-link dark:text-white">
                   {matchSummary.highestScore.name} {matchSummary.highestScore.runs}
                 </p>
-                <p className="text-sm text-cric-muted">
+                <p className="text-sm text-muted-foreground">
                   ({matchSummary.highestScore.balls}b, {matchSummary.highestScore.fours || 0}x4, {matchSummary.highestScore.sixes || 0}x6)
                 </p>
               </div>
@@ -183,10 +183,10 @@ const DetailedScorecard = ({ match }) => {
             {matchSummary.bestBowling && (
               <div className="bg-success/10 rounded-lg p-3 border border-success/40">
                 <p className="text-sm text-success font-semibold">Best Bowling</p>
-                <p className="text-lg font-black text-cric-accent dark:text-white">
+                <p className="text-lg font-black text-link dark:text-white">
                   {matchSummary.bestBowling.name} {matchSummary.bestBowling.wickets}/{matchSummary.bestBowling.runs}
                 </p>
-                <p className="text-sm text-cric-muted">({matchSummary.bestBowling.overs} ov)</p>
+                <p className="text-sm text-muted-foreground">({matchSummary.bestBowling.overs} ov)</p>
               </div>
             )}
           </div>
@@ -203,7 +203,7 @@ const DetailedScorecard = ({ match }) => {
         const isAllOut = innings.wickets >= 10 || innings.declared;
 
         return (
-          <div key={inningsIdx} className="bg-cric-card rounded-xl shadow-lg overflow-hidden">
+          <div key={inningsIdx} className="bg-card rounded-xl shadow-lg overflow-hidden">
             {/* Innings Header */}
             <div className="bg-night text-white px-6 py-4">
               <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
@@ -230,24 +230,24 @@ const DetailedScorecard = ({ match }) => {
             {/* Batting Table */}
             {innings.batting && innings.batting.length > 0 && (
               <div className="px-4 py-5">
-                <h4 className="text-sm font-bold text-cric-muted capitalize mb-3 flex items-center gap-2">
-                  <span className="w-3 h-3 bg-cric-accent rounded-full inline-block"></span>
+                <h4 className="text-sm font-bold text-muted-foreground capitalize mb-3 flex items-center gap-2">
+                  <span className="w-3 h-3 bg-link rounded-full inline-block"></span>
                   Batting
                 </h4>
                 <div className="overflow-x-auto">
                   <table className="w-full text-sm">
                     <thead>
-                      <tr className="border-b-2 border-cric-border">
-                        <th className="text-left py-2.5 pr-3 text-sm font-semibold text-cric-muted">Batter</th>
-                        <th className="text-center py-2.5 px-2 text-sm font-semibold text-cric-muted w-10">R</th>
-                        <th className="text-center py-2.5 px-2 text-sm font-semibold text-cric-muted w-10">B</th>
-                        <th className="text-center py-2.5 px-2 text-sm font-semibold text-cric-muted w-10">4s</th>
-                        <th className="text-center py-2.5 px-2 text-sm font-semibold text-cric-muted w-10">6s</th>
-                        <th className="text-center py-2.5 px-2 text-sm font-semibold text-cric-muted w-10">Chart</th>
-                        <th className="text-center py-2.5 px-2 text-sm font-semibold text-cric-muted w-14">SR</th>
+                      <tr className="border-b-2 border-border">
+                        <th className="text-left py-2.5 pr-3 text-sm font-semibold text-muted-foreground">Batter</th>
+                        <th className="text-center py-2.5 px-2 text-sm font-semibold text-muted-foreground w-10">R</th>
+                        <th className="text-center py-2.5 px-2 text-sm font-semibold text-muted-foreground w-10">B</th>
+                        <th className="text-center py-2.5 px-2 text-sm font-semibold text-muted-foreground w-10">4s</th>
+                        <th className="text-center py-2.5 px-2 text-sm font-semibold text-muted-foreground w-10">6s</th>
+                        <th className="text-center py-2.5 px-2 text-sm font-semibold text-muted-foreground w-10">Chart</th>
+                        <th className="text-center py-2.5 px-2 text-sm font-semibold text-muted-foreground w-14">SR</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-cric-border">
+                    <tbody className="divide-y divide-border">
                       {innings.batting.map((bat, idx) => {
                         const playerName = bat.player?.name || bat.player?.fullName || 'Unknown';
                         const playerId = bat.player?._id || bat.player;
@@ -258,7 +258,7 @@ const DetailedScorecard = ({ match }) => {
 
                         return (
                           <Fragment key={idx}>
-                            <tr className="hover:bg-cric-bg transition-colors">
+                            <tr className="hover:bg-background transition-colors">
                               <td className="py-2.5 pr-3">
                                 <div className="flex items-center gap-1.5">
                                   {isNotOut && (
@@ -266,7 +266,7 @@ const DetailedScorecard = ({ match }) => {
                                   )}
                                   <a
                                     href={`/players/${playerId}`}
-                                    className={`font-semibold hover:text-cric-accent hover:underline transition-colors ${isNotOut ? 'text-cric-accent' : 'text-cric-text'}`}
+                                    className={`font-semibold hover:text-link hover:underline transition-colors ${isNotOut ? 'text-link' : 'text-foreground'}`}
                                     onClick={(e) => e.preventDefault()}
                                   >
                                     {playerName}
@@ -274,22 +274,22 @@ const DetailedScorecard = ({ match }) => {
                                   </a>
                                 </div>
                                 {dismissal && status === 'out' && (
-                                  <div className="text-sm text-cric-muted mt-0.5 ml-3">
+                                  <div className="text-sm text-muted-foreground mt-0.5 ml-3">
                                     {dismissal}
                                   </div>
                                 )}
                                 {status === 'yet_to_bat' && (
-                                  <div className="text-sm text-cric-muted mt-0.5 ml-3 italic">yet to bat</div>
+                                  <div className="text-sm text-muted-foreground mt-0.5 ml-3 italic">yet to bat</div>
                                 )}
                               </td>
-                              <td className="text-center py-2.5 px-2 font-bold text-cric-text dark:text-white">{bat.runs}</td>
-                              <td className="text-center py-2.5 px-2 text-cric-muted">{bat.balls || '—'}</td>
-                              <td className="text-center py-2.5 px-2 text-cric-accent font-medium">{bat.fours || 0}</td>
+                              <td className="text-center py-2.5 px-2 font-bold text-foreground dark:text-white">{bat.runs}</td>
+                              <td className="text-center py-2.5 px-2 text-muted-foreground">{bat.balls || '—'}</td>
+                              <td className="text-center py-2.5 px-2 text-link font-medium">{bat.fours || 0}</td>
                               <td className="text-center py-2.5 px-2 text-ball-six-text font-medium">{bat.sixes || 0}</td>
-                              <td className="text-center py-2.5 px-2 text-cric-muted">
+                              <td className="text-center py-2.5 px-2 text-muted-foreground">
                                 <button 
                                   onClick={() => setSelectedPlayerForWheel(selectedPlayerForWheel === playerId ? null : playerId)}
-                                                className={`p-1.5 rounded-lg transition-all ${selectedPlayerForWheel === playerId ? 'bg-cric-accent text-cric-on-accent shadow-lg' : 'bg-cric-bg text-cric-muted hover:bg-cric-bg hover:text-cric-accent'}`}
+                                                className={`p-1.5 rounded-lg transition-all ${selectedPlayerForWheel === playerId ? 'bg-link text-link-foreground shadow-lg' : 'bg-background text-muted-foreground hover:bg-background hover:text-link'}`}
                                   title="View Wagon Wheel"
                                 >
                                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
@@ -297,10 +297,10 @@ const DetailedScorecard = ({ match }) => {
                                   </svg>
                                 </button>
                               </td>
-                              <td className="text-center py-2.5 px-2 text-cric-muted">{sr}</td>
+                              <td className="text-center py-2.5 px-2 text-muted-foreground">{sr}</td>
                             </tr>
                             {selectedPlayerForWheel === playerId && (
-                              <tr className="bg-cric-bg/50">
+                              <tr className="bg-background/50">
                                 <td colSpan="8" className="p-4 sm:p-8 animate-in fade-in slide-in-from-top-4 duration-500">
                                   <div className="max-w-4xl mx-auto">
                                     <WagonWheel 
@@ -320,23 +320,23 @@ const DetailedScorecard = ({ match }) => {
 
                 {/* Extras */}
                 {innings.extras && (innings.extras.total > 0 || innings.extras.wides > 0 || innings.extras.noBalls > 0 || innings.extras.byes > 0 || innings.extras.legByes > 0) && (
-                  <div className="mt-4 bg-cric-bg rounded-lg p-3">
+                  <div className="mt-4 bg-background rounded-lg p-3">
                     <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
-                      <span className="font-semibold text-cric-text">Extras</span>
-                      <span className="font-bold text-cric-accent dark:text-white text-lg">{innings.extras.total || 0}</span>
-                      <div className="flex flex-wrap gap-3 text-sm text-cric-muted">
-                        {innings.extras.byes > 0 && <span>Byes <b className="text-cric-text">{innings.extras.byes}</b></span>}
-                        {innings.extras.legByes > 0 && <span>Leg Byes <b className="text-cric-text">{innings.extras.legByes}</b></span>}
-                        {innings.extras.noBalls > 0 && <span>No Balls <b className="text-cric-text">{innings.extras.noBalls}</b></span>}
-                        {innings.extras.wides > 0 && <span>Wides <b className="text-cric-text">{innings.extras.wides}</b></span>}
-                        {innings.extras.penalties > 0 && <span>Penalties <b className="text-cric-text">{innings.extras.penalties}</b></span>}
+                      <span className="font-semibold text-foreground">Extras</span>
+                      <span className="font-bold text-link dark:text-white text-lg">{innings.extras.total || 0}</span>
+                      <div className="flex flex-wrap gap-3 text-sm text-muted-foreground">
+                        {innings.extras.byes > 0 && <span>Byes <b className="text-foreground">{innings.extras.byes}</b></span>}
+                        {innings.extras.legByes > 0 && <span>Leg Byes <b className="text-foreground">{innings.extras.legByes}</b></span>}
+                        {innings.extras.noBalls > 0 && <span>No Balls <b className="text-foreground">{innings.extras.noBalls}</b></span>}
+                        {innings.extras.wides > 0 && <span>Wides <b className="text-foreground">{innings.extras.wides}</b></span>}
+                        {innings.extras.penalties > 0 && <span>Penalties <b className="text-foreground">{innings.extras.penalties}</b></span>}
                       </div>
                     </div>
                   </div>
                 )}
 
                 {/* Total */}
-                <div className="mt-3 text-sm font-bold text-cric-text border-t border-cric-border pt-3">
+                <div className="mt-3 text-sm font-bold text-foreground border-t border-border pt-3">
                   Total: {innings.runs}/{innings.wickets} ({formatOvers(innings.balls)} ov{innings.wickets === 10 ? ', all out' : innings.declared ? ', declared' : ''})
                 </div>
               </div>
@@ -344,17 +344,17 @@ const DetailedScorecard = ({ match }) => {
 
             {/* Fall of Wickets */}
             {innings.fallOfWickets && innings.fallOfWickets.length > 0 && (
-              <div className="border-t border-cric-border px-4 py-4 bg-muted/70">
-                <h4 className="text-sm font-bold text-cric-muted mb-3">Fall of Wickets</h4>
+              <div className="border-t border-border px-4 py-4 bg-muted/70">
+                <h4 className="text-sm font-bold text-muted-foreground mb-3">Fall of Wickets</h4>
                 <div className="flex flex-wrap gap-2">
                   {innings.fallOfWickets.map((fow, idx) => {
                     const playerName = fow.player?.name || fow.playerName || '';
                     const oversStr = formatOverFigure(fow.overs);
                     return (
-                      <div key={idx} className="bg-cric-card px-3 py-2 rounded-lg text-sm shadow-sm border border-cric-border">
-                        <span className="font-bold text-cric-accent dark:text-white">{fow.wickets}/{fow.runs}</span>
+                      <div key={idx} className="bg-card px-3 py-2 rounded-lg text-sm shadow-sm border border-border">
+                        <span className="font-bold text-link dark:text-white">{fow.wickets}/{fow.runs}</span>
                         {playerName && (
-                          <span className="text-cric-muted ml-1">
+                          <span className="text-muted-foreground ml-1">
                             ({playerName}{oversStr ? `, ${oversStr} ov` : ''})
                           </span>
                         )}
@@ -367,27 +367,27 @@ const DetailedScorecard = ({ match }) => {
 
             {/* Bowling Table */}
             {innings.bowling && innings.bowling.length > 0 && (
-              <div className="border-t border-cric-border px-4 py-5">
-                <h4 className="text-sm font-bold text-cric-muted capitalize mb-3 flex items-center gap-2">
+              <div className="border-t border-border px-4 py-5">
+                <h4 className="text-sm font-bold text-muted-foreground capitalize mb-3 flex items-center gap-2">
                   <span className="w-3 h-3 bg-destructive rounded-full inline-block"></span>
                   Bowling
                 </h4>
                 <div className="overflow-x-auto">
                   <table className="w-full text-sm">
                     <thead>
-                      <tr className="border-b-2 border-cric-border">
-                        <th className="text-left py-2.5 pr-3 text-sm font-semibold text-cric-muted">Bowler</th>
-                        <th className="text-center py-2.5 px-2 text-sm font-semibold text-cric-muted w-12">O</th>
-                        <th className="text-center py-2.5 px-2 text-sm font-semibold text-cric-muted w-10">M</th>
-                        <th className="text-center py-2.5 px-2 text-sm font-semibold text-cric-muted w-10">R</th>
-                        <th className="text-center py-2.5 px-2 text-sm font-semibold text-cric-muted w-10">W</th>
-                        <th className="text-center py-2.5 px-2 text-sm font-semibold text-cric-muted w-10">0s</th>
-                        <th className="text-center py-2.5 px-2 text-sm font-semibold text-cric-muted w-10">WD</th>
-                        <th className="text-center py-2.5 px-2 text-sm font-semibold text-cric-muted w-10">NB</th>
-                        <th className="text-center py-2.5 px-2 text-sm font-semibold text-cric-muted w-14">Econ</th>
+                      <tr className="border-b-2 border-border">
+                        <th className="text-left py-2.5 pr-3 text-sm font-semibold text-muted-foreground">Bowler</th>
+                        <th className="text-center py-2.5 px-2 text-sm font-semibold text-muted-foreground w-12">O</th>
+                        <th className="text-center py-2.5 px-2 text-sm font-semibold text-muted-foreground w-10">M</th>
+                        <th className="text-center py-2.5 px-2 text-sm font-semibold text-muted-foreground w-10">R</th>
+                        <th className="text-center py-2.5 px-2 text-sm font-semibold text-muted-foreground w-10">W</th>
+                        <th className="text-center py-2.5 px-2 text-sm font-semibold text-muted-foreground w-10">0s</th>
+                        <th className="text-center py-2.5 px-2 text-sm font-semibold text-muted-foreground w-10">WD</th>
+                        <th className="text-center py-2.5 px-2 text-sm font-semibold text-muted-foreground w-10">NB</th>
+                        <th className="text-center py-2.5 px-2 text-sm font-semibold text-muted-foreground w-14">Econ</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-cric-border">
+                    <tbody className="divide-y divide-border">
                       {innings.bowling.map((bowl, idx) => {
                         const bowlerName = bowl.player?.name || bowl.player?.fullName || 'Unknown';
                         const bowlerId = bowl.player?._id || bowl.player;
@@ -398,24 +398,24 @@ const DetailedScorecard = ({ match }) => {
                         const economy = actualOvers > 0 ? (bowl.runs / actualOvers).toFixed(2) : '0.00';
 
                         return (
-                          <tr key={idx} className="hover:bg-cric-bg transition-colors">
+                          <tr key={idx} className="hover:bg-background transition-colors">
                             <td className="py-2.5 pr-3">
                               <a
                                 href={`/players/${bowlerId}`}
-                                className="font-semibold text-cric-text dark:text-white hover:text-cric-accent hover:underline transition-colors"
+                                className="font-semibold text-foreground dark:text-white hover:text-link hover:underline transition-colors"
                                 onClick={(e) => e.preventDefault()}
                               >
                                 {bowlerName}
                               </a>
                             </td>
-                            <td className="text-center py-2.5 px-2 text-cric-muted">{oversStr}</td>
-                            <td className="text-center py-2.5 px-2 text-cric-muted">{bowl.maidens || 0}</td>
-                            <td className="text-center py-2.5 px-2 text-cric-muted">{bowl.runs}</td>
+                            <td className="text-center py-2.5 px-2 text-muted-foreground">{oversStr}</td>
+                            <td className="text-center py-2.5 px-2 text-muted-foreground">{bowl.maidens || 0}</td>
+                            <td className="text-center py-2.5 px-2 text-muted-foreground">{bowl.runs}</td>
                             <td className="text-center py-2.5 px-2 font-bold text-destructive">{bowl.wickets}</td>
-                            <td className="text-center py-2.5 px-2 text-cric-muted">{bowl.dotBalls || 0}</td>
-                            <td className="text-center py-2.5 px-2 text-cric-muted">{bowl.wides || 0}</td>
-                            <td className="text-center py-2.5 px-2 text-cric-muted">{bowl.noBalls || 0}</td>
-                            <td className="text-center py-2.5 px-2 text-cric-muted">{economy}</td>
+                            <td className="text-center py-2.5 px-2 text-muted-foreground">{bowl.dotBalls || 0}</td>
+                            <td className="text-center py-2.5 px-2 text-muted-foreground">{bowl.wides || 0}</td>
+                            <td className="text-center py-2.5 px-2 text-muted-foreground">{bowl.noBalls || 0}</td>
+                            <td className="text-center py-2.5 px-2 text-muted-foreground">{economy}</td>
                           </tr>
                         );
                       })}
@@ -427,8 +427,8 @@ const DetailedScorecard = ({ match }) => {
 
             {/* Yet to Bat */}
             {yetToBat && yetToBat.length > 0 && !isAllOut && (
-              <div className="border-t border-cric-border px-4 py-4 bg-muted/70">
-                <h4 className="text-sm font-bold text-cric-muted capitalize mb-3 flex items-center gap-2">
+              <div className="border-t border-border px-4 py-4 bg-muted/70">
+                <h4 className="text-sm font-bold text-muted-foreground capitalize mb-3 flex items-center gap-2">
                   <span className="text-base"><Icon name="ban" /></span>
                   Yet to Bat
                 </h4>
@@ -440,7 +440,7 @@ const DetailedScorecard = ({ match }) => {
                       <a
                         key={idx}
                         href={`/players/${playerId}`}
-                        className="bg-cric-card px-3 py-1.5 rounded-lg text-sm text-cric-text border border-cric-border hover:border-link/30 hover:text-cric-accent transition-colors"
+                        className="bg-card px-3 py-1.5 rounded-lg text-sm text-foreground border border-border hover:border-link/30 hover:text-link transition-colors"
                         onClick={(e) => e.preventDefault()}
                       >
                         {name}
@@ -453,11 +453,11 @@ const DetailedScorecard = ({ match }) => {
 
             {/* Did Not Bat */}
             {didNotBat && didNotBat.length > 0 && isAllOut && (
-              <div className="border-t border-cric-border px-4 py-4 bg-muted/70">
-                <h4 className="text-sm font-bold text-cric-muted mb-3">Did Not Bat</h4>
+              <div className="border-t border-border px-4 py-4 bg-muted/70">
+                <h4 className="text-sm font-bold text-muted-foreground mb-3">Did Not Bat</h4>
                 <div className="flex flex-wrap gap-2">
                   {didNotBat.map((player, idx) => (
-                    <span key={idx} className="bg-cric-card px-3 py-1.5 rounded-lg text-sm text-cric-muted border border-cric-border">
+                    <span key={idx} className="bg-card px-3 py-1.5 rounded-lg text-sm text-muted-foreground border border-border">
                       {player?.name || player?.fullName || 'Player'}
                     </span>
                   ))}
@@ -467,19 +467,19 @@ const DetailedScorecard = ({ match }) => {
 
             {/* Partnership (for live innings) */}
             {innings.partnerships && innings.partnerships.length > 0 && match.status === 'live' && (
-              <div className="border-t border-cric-border px-4 py-4 bg-link/50">
-                <h4 className="text-sm font-bold text-cric-muted mb-2">Current Partnership</h4>
+              <div className="border-t border-border px-4 py-4 bg-link/50">
+                <h4 className="text-sm font-bold text-muted-foreground mb-2">Current Partnership</h4>
                 {(() => {
                   const current = innings.partnerships[innings.partnerships.length - 1];
                   const b1 = innings.batting?.find(b => (b.player?._id || b.player) === (current.batsman1?._id || current.batsman1));
                   const b2 = innings.batting?.find(b => (b.player?._id || b.player) === (current.batsman2?._id || current.batsman2));
                   return (
                     <div className="flex flex-wrap gap-4 text-sm">
-                      <span className="font-bold text-cric-accent dark:text-white">
+                      <span className="font-bold text-link dark:text-white">
                         {current.runs} runs ({current.balls} balls)
                       </span>
-                      {b1 && <span className="text-cric-muted">{b1.player?.name}: {b1.runs} ({b1.balls}b)</span>}
-                      {b2 && <span className="text-cric-muted">{b2.player?.name}: {b2.runs} ({b2.balls}b)</span>}
+                      {b1 && <span className="text-muted-foreground">{b1.player?.name}: {b1.runs} ({b1.balls}b)</span>}
+                      {b2 && <span className="text-muted-foreground">{b2.player?.name}: {b2.runs} ({b2.balls}b)</span>}
                     </div>
                   );
                 })()}

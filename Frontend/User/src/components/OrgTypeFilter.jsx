@@ -33,13 +33,13 @@ export default function OrgTypeFilter({
   };
 
   return (
-    <label className={`flex flex-col gap-1 text-sm font-black capitalize text-cric-muted ${className}`}>
+    <label className={`flex flex-col gap-1 text-sm font-black capitalize text-muted-foreground ${className}`}>
       {label}
       <select
         aria-label={ariaLabel}
         value={value}
         onChange={change}
-        className="w-full rounded-xl border border-cric-border bg-cric-bg px-4 py-3 text-sm font-bold text-cric-text outline-none focus:border-cric-accent"
+        className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm font-bold text-foreground outline-none focus:border-link"
       >
         <option value={ALL}>All types</option>
         {options.map((option) => (
