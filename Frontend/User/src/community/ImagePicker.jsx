@@ -112,7 +112,7 @@ export default function ImagePicker({ value = [], onChange, max = MAX_IMAGES, di
               onClick={() => removeAt(index)}
               disabled={disabled}
               aria-label="Remove image"
-              className="absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full bg-destructive text-sm font-black text-destructive-foreground shadow disabled:opacity-60"
+              className="absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full bg-destructive text-sm font-bold text-destructive-foreground disabled:opacity-60"
             >
               ×
             </button>
@@ -121,7 +121,7 @@ export default function ImagePicker({ value = [], onChange, max = MAX_IMAGES, di
 
         {canAdd ? (
           <label
-            className={`flex h-20 w-20 cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-border bg-background text-center text-sm font-black capitalize text-muted-foreground ${
+            className={`flex h-20 w-20 cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-border bg-background text-center text-sm font-bold capitalize text-muted-foreground ${
               disabled || uploading ? "opacity-60" : "hover:border-link"
             }`}
           >

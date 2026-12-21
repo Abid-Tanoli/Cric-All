@@ -7,16 +7,16 @@ export default function SeriesCard({ series }) {
   return (
     <Link
       to={`/international/series/${series.id}`}
-      className="group block overflow-hidden rounded-2xl bg-card shadow-sm ring-1 ring-border transition hover:-translate-y-0.5 hover:shadow-xl"
+      className="group block overflow-hidden rounded-xl bg-card hover:bg-accent ring-1 ring-border transition"
     >
-      <div className="bg-night p-5 text-white">
-        <p className="text-sm font-bold text-primary">
+      <div className="border-b border-border p-5">
+        <p className="text-sm font-bold text-link">
           {series.category ? `${series.category} series` : "Live Series"}
         </p>
-        <h3 className="mt-3 line-clamp-2 min-h-[3.5rem] text-xl font-black capitalize leading-tight group-hover:text-primary">
+        <h3 className="mt-3 line-clamp-2 min-h-[3.5rem] text-xl font-bold capitalize leading-tight text-foreground group-hover:text-link">
           {series.name}
         </h3>
-        <p className="mt-3 text-sm font-bold text-night-muted">
+        <p className="mt-3 text-sm font-bold text-muted-foreground">
           {formatDate(series.startDate)} - {formatDate(series.endDate)}
         </p>
       </div>
@@ -33,8 +33,8 @@ export default function SeriesCard({ series }) {
 function Metric({ label, value }) {
   return (
     <div className="p-3">
-      <p className="text-lg font-black text-link">{value}</p>
-      <p className="text-sm font-black capitalize text-muted-foreground">{label}</p>
+      <p className="text-lg font-bold text-link">{value}</p>
+      <p className="text-sm font-bold capitalize text-muted-foreground">{label}</p>
     </div>
   );
 }

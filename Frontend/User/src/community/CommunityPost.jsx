@@ -191,7 +191,7 @@ export default function CommunityPost() {
     return (
       <div className="mx-auto max-w-2xl px-4 py-16">
         <Banner kind="error">{error}</Banner>
-        <Link to="/community" className="mt-4 inline-block text-sm font-black capitalize text-link">
+        <Link to="/community" className="mt-4 inline-block text-sm font-bold capitalize text-link">
           ← Back to community
         </Link>
       </div>
@@ -205,7 +205,7 @@ export default function CommunityPost() {
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-6 sm:py-8">
-      <Link to="/community" className="text-sm font-black capitalize text-muted-foreground hover:text-link">
+      <Link to="/community" className="text-sm font-bold capitalize text-muted-foreground hover:text-link">
         ← Back to community
       </Link>
 
@@ -223,7 +223,7 @@ export default function CommunityPost() {
       <article className={`mt-4 ${card}`} data-testid="post-detail">
         {editing ? (
           <>
-            <h2 className="mb-4 text-lg font-black text-foreground">Edit post</h2>
+            <h2 className="mb-4 text-lg font-bold text-foreground">Edit post</h2>
             <PostForm
               mode="edit"
               initial={post}
@@ -238,7 +238,7 @@ export default function CommunityPost() {
           <>
             <header className="flex flex-wrap items-start justify-between gap-3">
               <div className="min-w-0">
-                <p className="text-sm font-black text-foreground">{authorName || "Community member"}</p>
+                <p className="text-sm font-bold text-foreground">{authorName || "Community member"}</p>
                 <p className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-bold capitalize text-muted-foreground">
                   <span>{post.kind}</span>
                   {teamId ? (
@@ -269,7 +269,7 @@ export default function CommunityPost() {
               ) : null}
             </header>
 
-            {post.title ? <h1 className="mt-4 text-xl font-black text-foreground leading-snug">{post.title}</h1> : null}
+            {post.title ? <h1 className="mt-4 text-xl font-bold text-foreground leading-snug">{post.title}</h1> : null}
             {post.body ? (
               <p className="mt-3 whitespace-pre-wrap break-words text-sm leading-relaxed text-foreground">{post.body}</p>
             ) : null}
@@ -315,7 +315,7 @@ export default function CommunityPost() {
                 onClick={handleLike}
                 disabled={likePending}
                 aria-pressed={Boolean(post.likedByMe)}
-                className={`min-h-[40px] rounded-lg px-4 text-sm font-black capitalize transition ${
+                className={`min-h-[40px] rounded-lg px-4 text-sm font-bold capitalize transition ${
                   post.likedByMe ? "bg-link text-link-foreground" : "border border-border text-muted-foreground hover:text-link"
                 }`}
               >
@@ -325,7 +325,7 @@ export default function CommunityPost() {
               <button
                 type="button"
                 onClick={() => setReportOpen((v) => !v)}
-                className="min-h-[40px] rounded-lg px-3 text-sm font-black capitalize text-muted-foreground hover:text-destructive"
+                className="min-h-[40px] rounded-lg px-3 text-sm font-bold capitalize text-muted-foreground hover:text-destructive"
               >
                 Report
               </button>
@@ -368,7 +368,7 @@ export default function CommunityPost() {
       {error && post ? <div className="mt-4"><Banner kind="error">{error}</Banner></div> : null}
 
       <section className="mt-6">
-        <h2 className="text-sm font-black text-foreground">Comments</h2>
+        <h2 className="text-sm font-bold text-foreground">Comments</h2>
 
         <form onSubmit={handleComment} className="mt-3">
           <label className={label} htmlFor="new-comment">Add a comment</label>
@@ -398,12 +398,12 @@ export default function CommunityPost() {
             return (
               <div key={comment._id} className="rounded-xl border border-border bg-card p-4">
                 <div className="flex items-start justify-between gap-3">
-                  <p className="text-sm font-black text-foreground">{commentAuthor}</p>
+                  <p className="text-sm font-bold text-foreground">{commentAuthor}</p>
                   <span className="text-sm font-bold capitalize text-muted-foreground">{timeAgo(comment.createdAt)}</span>
                 </div>
                 <p className="mt-2 whitespace-pre-wrap break-words text-sm text-foreground">{comment.body}</p>
                 {mineComment ? (
-                  <button type="button" onClick={() => handleDeleteComment(comment._id)} className="mt-2 text-sm font-black capitalize text-destructive hover:underline">
+                  <button type="button" onClick={() => handleDeleteComment(comment._id)} className="mt-2 text-sm font-bold capitalize text-destructive hover:underline">
                     Delete
                   </button>
                 ) : null}

@@ -144,7 +144,7 @@ export function DetailTabs({
               onClick={() => onValueChange?.(tab.value)}
               className={cn(
                 TAB,
-                'min-h-12 data-[state=active]:border-link data-[state=active]:bg-transparent data-[state=active]:text-link data-[state=active]:shadow-none',
+                'min-h-12 data-[state=active]:border-link data-[state=active]:bg-transparent data-[state=active]:text-link data-[state=active]:ring-0',
                 placement(index, phoneCount, tabletCount).row,
               )}
             >

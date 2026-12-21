@@ -57,7 +57,7 @@ function AwardCard({ title, kind, player, rows }) {
   const content = (
     <>
       <div className="flex items-center justify-between gap-2">
-        <span className="text-sm font-black capitalize text-warning">
+        <span className="text-sm font-bold capitalize text-warning">
           {official ? "Official award" : "Top by stats"}
         </span>
         <span aria-hidden="true" className="text-xl text-warning"><Icon name="trophy" /></span>
@@ -72,19 +72,19 @@ function AwardCard({ title, kind, player, rows }) {
         ) : (
           <div
             aria-label={`${player.name || "Player"} avatar`}
-            className="flex h-24 w-24 shrink-0 items-center justify-center rounded-full border-4 border-warning bg-warning/15 text-2xl font-black text-warning"
+            className="flex h-24 w-24 shrink-0 items-center justify-center rounded-full border-4 border-warning bg-warning/15 text-2xl font-bold text-warning"
           >
             {initials(player.name)}
           </div>
         )}
         <div className="min-w-0">
-          <h3 className="break-words text-base font-black text-foreground">{title}</h3>
+          <h3 className="break-words text-base font-bold text-foreground">{title}</h3>
           <p className="mt-1 break-words text-sm font-bold text-foreground">{player.name}</p>
           {player.team && <p className="mt-0.5 break-words text-sm text-muted-foreground">{player.team}</p>}
         </div>
       </div>
       {player.citation && (
-        <p className="mt-3 rounded-lg bg-warning/10 px-2 py-1 text-sm font-semibold italic text-warning">
+        <p className="mt-3 rounded-lg bg-warning/10 px-2 py-1 text-sm font-semibold text-warning">
           &ldquo;{player.citation}&rdquo;
         </p>
       )}
@@ -92,7 +92,7 @@ function AwardCard({ title, kind, player, rows }) {
     </>
   );
 
-  const className = "block min-w-0 rounded-xl border border-warning/70 bg-card p-4 shadow-sm transition-colors hover:border-warning";
+  const className = "block min-w-0 rounded-xl border border-warning/70 bg-card p-4 transition-colors hover:border-warning";
   return player.playerId ? (
     <Link to={`/players/${player.playerId}`} className={className} data-testid={`award-card-${kind}`}>
       {content}
@@ -192,7 +192,7 @@ export default function TournamentAwardsShowcase({ stats = {}, showDerived = fal
 
   return (
     <section className="min-w-0" aria-label="Tournament awards" data-testid="tournament-awards-showcase">
-      <h2 className="mb-4 text-lg font-black tracking-tight text-foreground">Tournament Awards</h2>
+      <h2 className="mb-4 text-lg font-bold tracking-tight text-foreground">Tournament Awards</h2>
       <div className="grid min-w-0 grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
         {awards.map((award) => (
           <AwardCard

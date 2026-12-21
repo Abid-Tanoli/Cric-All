@@ -54,8 +54,8 @@ const HeadToHead = ({ batsmanId, bowlerId }) => {
 
   return (
     <div className="bg-card rounded-xl border border-border overflow-hidden">
-      <div className="bg-night px-6 py-4">
-        <h3 className="text-lg font-black text-white capitalize tracking-tight">
+      <div className="border-b border-border bg-muted px-6 py-4">
+        <h3 className="text-lg font-bold text-foreground capitalize tracking-tight">
           Head-to-Head
         </h3>
       </div>
@@ -64,14 +64,14 @@ const HeadToHead = ({ batsmanId, bowlerId }) => {
         {/* Players */}
         <div className="flex items-center justify-between">
           <div className="text-center flex-1">
-            <p className="text-sm font-black text-foreground capitalize truncate">{batsman.name}</p>
+            <p className="text-sm font-bold text-foreground capitalize truncate">{batsman.name}</p>
             <p className="text-sm font-bold text-muted-foreground">Batter</p>
           </div>
           <div className="px-4">
-            <span className="text-sm font-black text-link">VS</span>
+            <span className="text-sm font-bold text-link">VS</span>
           </div>
           <div className="text-center flex-1">
-            <p className="text-sm font-black text-foreground capitalize truncate">{bowler.name}</p>
+            <p className="text-sm font-bold text-foreground capitalize truncate">{bowler.name}</p>
             <p className="text-sm font-bold text-muted-foreground">Bowler</p>
           </div>
         </div>
@@ -79,15 +79,15 @@ const HeadToHead = ({ batsmanId, bowlerId }) => {
         {/* Stats Grid */}
         <div className="grid grid-cols-3 gap-3">
           <div className="bg-background rounded-lg p-3 text-center">
-            <p className="text-xl font-black text-foreground">{ballsFaced}</p>
+            <p className="text-xl font-bold text-foreground">{ballsFaced}</p>
             <p className="text-sm font-bold text-muted-foreground mt-1">Balls</p>
           </div>
           <div className="bg-background rounded-lg p-3 text-center">
-            <p className="text-xl font-black text-foreground">{runsScored}</p>
+            <p className="text-xl font-bold text-foreground">{runsScored}</p>
             <p className="text-sm font-bold text-muted-foreground mt-1">Runs</p>
           </div>
           <div className="bg-background rounded-lg p-3 text-center">
-            <p className="text-xl font-black text-destructive">{dismissals}</p>
+            <p className="text-xl font-bold text-destructive">{dismissals}</p>
             <p className="text-sm font-bold text-muted-foreground mt-1">Dismissals</p>
           </div>
         </div>
@@ -97,29 +97,29 @@ const HeadToHead = ({ batsmanId, bowlerId }) => {
           <div className="space-y-3">
             <div className="flex justify-between items-center border-b border-border pb-1">
               <span className="text-sm font-bold text-muted-foreground">Strike Rate</span>
-              <span className="text-sm font-black text-foreground">{strikeRate}</span>
+              <span className="text-sm font-bold text-foreground">{strikeRate}</span>
             </div>
             <div className="flex justify-between items-center border-b border-border pb-1">
               <span className="text-sm font-bold text-muted-foreground">Average</span>
-              <span className="text-sm font-black text-foreground">{average}</span>
+              <span className="text-sm font-bold text-foreground">{average}</span>
             </div>
             <div className="flex justify-between items-center border-b border-border pb-1">
               <span className="text-sm font-bold text-muted-foreground">Boundary %</span>
-              <span className="text-sm font-black text-foreground">{boundaryPercent}%</span>
+              <span className="text-sm font-bold text-foreground">{boundaryPercent}%</span>
             </div>
           </div>
           <div className="space-y-3">
             <div className="flex justify-between items-center border-b border-border pb-1">
               <span className="text-sm font-bold text-muted-foreground">4s</span>
-              <span className="text-sm font-black text-link">{fours}</span>
+              <span className="text-sm font-bold text-link">{fours}</span>
             </div>
             <div className="flex justify-between items-center border-b border-border pb-1">
               <span className="text-sm font-bold text-muted-foreground">6s</span>
-              <span className="text-sm font-black text-ball-six-text">{sixes}</span>
+              <span className="text-sm font-bold text-ball-six-text">{sixes}</span>
             </div>
             <div className="flex justify-between items-center border-b border-border pb-1">
               <span className="text-sm font-bold text-muted-foreground">Dot Ball %</span>
-              <span className="text-sm font-black text-foreground">{dotPercent}%</span>
+              <span className="text-sm font-bold text-foreground">{dotPercent}%</span>
             </div>
           </div>
         </div>

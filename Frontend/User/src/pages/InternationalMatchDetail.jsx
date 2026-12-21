@@ -70,7 +70,7 @@ const normalizeImage = (value) => value || '';
 function EmptyState({ title, detail }) {
   return (
     <div className="rounded-lg border border-dashed border-border bg-card px-6 py-14 text-center">
-      <p className="text-base font-black text-link dark:text-white">{title}</p>
+      <p className="text-base font-bold text-link dark:text-white">{title}</p>
       {detail && <p className="mx-auto mt-2 max-w-2xl text-sm font-semibold leading-6 text-muted-foreground">{detail}</p>}
     </div>
   );
@@ -102,13 +102,13 @@ function ScoreStrip({ scores, teams }) {
   return (
     <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
       {scoreRows.map((score, index) => (
-        <div key={`${scoreTeam(score)}-${index}`} className="rounded-lg border border-border bg-card p-4 shadow-sm">
+        <div key={`${scoreTeam(score)}-${index}`} className="rounded-lg border border-border bg-card p-4">
           <div className="flex items-center justify-between gap-4">
             <div>
-              <p className="text-sm font-black text-muted-foreground">Team</p>
-              <h3 className="mt-1 text-lg font-black text-link dark:text-white">{scoreTeam(score)}</h3>
+              <p className="text-sm font-bold text-muted-foreground">Team</p>
+              <h3 className="mt-1 text-lg font-bold text-link dark:text-white">{scoreTeam(score)}</h3>
             </div>
-            <p className="text-right text-2xl font-black text-link dark:text-white">{getScoreLine(score)}</p>
+            <p className="text-right text-2xl font-bold text-link dark:text-white">{getScoreLine(score)}</p>
           </div>
         </div>
       ))}
@@ -196,12 +196,12 @@ export default function InternationalMatchDetail() {
     <div className="space-y-5">
       <ScoreStrip scores={scores} teams={teams} />
 
-      <section className="rounded-lg border border-border bg-card p-5 shadow-sm">
-        <p className="text-sm font-black text-muted-foreground">Match Status</p>
-        <h2 className="mt-2 text-xl font-black text-link dark:text-white">
+      <section className="rounded-lg border border-border bg-card p-5">
+        <p className="text-sm font-bold text-muted-foreground">Match Status</p>
+        <h2 className="mt-2 text-xl font-bold text-link dark:text-white">
           {matchData.status || stats.status || liveScore.status || 'Live status will appear from the original API'}
         </h2>
-        {liveScore.runRate && <p className="mt-2 text-sm font-black text-link">Run Rate: {liveScore.runRate}</p>}
+        {liveScore.runRate && <p className="mt-2 text-sm font-bold text-link">Run Rate: {liveScore.runRate}</p>}
         <p className="mt-2 text-sm font-semibold text-muted-foreground">
           {matchData.venue || 'Venue TBD'} {matchData.dateTimeGMT || matchData.date ? `- ${formatDate(matchData.dateTimeGMT || matchData.date)}` : ''}
         </p>
@@ -210,30 +210,30 @@ export default function InternationalMatchDetail() {
       {(asArray(liveScore.batsmen).length > 0 || asArray(liveScore.bowlers).length > 0) && (
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
           {asArray(liveScore.batsmen).length > 0 && (
-            <section className="rounded-lg border border-border bg-card p-5 shadow-sm">
-              <h2 className="mb-4 text-lg font-black text-link dark:text-white">Current Batting</h2>
+            <section className="rounded-lg border border-border bg-card p-5">
+              <h2 className="mb-4 text-lg font-bold text-link dark:text-white">Current Batting</h2>
               {asArray(liveScore.batsmen).map((batter, index) => (
                 <div key={`${batter.name}-${index}`} className="flex items-center justify-between border-b border-border py-3 last:border-0">
                   <div>
-                    <p className="font-black text-foreground">{batter.name}{batter.isStriker ? ' *' : ''}</p>
+                    <p className="font-bold text-foreground">{batter.name}{batter.isStriker ? ' *' : ''}</p>
                     <p className="text-sm font-bold text-muted-foreground">SR {batter.sr || '-'}</p>
                   </div>
-                  <p className="text-xl font-black text-link dark:text-white">{batter.runs}<span className="text-sm text-muted-foreground"> ({batter.balls})</span></p>
+                  <p className="text-xl font-bold text-link dark:text-white">{batter.runs}<span className="text-sm text-muted-foreground"> ({batter.balls})</span></p>
                 </div>
               ))}
             </section>
           )}
 
           {asArray(liveScore.bowlers).length > 0 && (
-            <section className="rounded-lg border border-border bg-card p-5 shadow-sm">
-              <h2 className="mb-4 text-lg font-black text-link dark:text-white">Current Bowling</h2>
+            <section className="rounded-lg border border-border bg-card p-5">
+              <h2 className="mb-4 text-lg font-bold text-link dark:text-white">Current Bowling</h2>
               {asArray(liveScore.bowlers).map((bowler, index) => (
                 <div key={`${bowler.name}-${index}`} className="flex items-center justify-between border-b border-border py-3 last:border-0">
                   <div>
-                    <p className="font-black text-foreground">{bowler.name}</p>
+                    <p className="font-bold text-foreground">{bowler.name}</p>
                     <p className="text-sm font-bold text-muted-foreground">{bowler.overs} ov, eco {bowler.economy || '-'}</p>
                   </div>
-                  <p className="text-xl font-black text-link dark:text-white">{bowler.wickets}<span className="text-sm text-muted-foreground">/{bowler.runs}</span></p>
+                  <p className="text-xl font-bold text-link dark:text-white">{bowler.wickets}<span className="text-sm text-muted-foreground">/{bowler.runs}</span></p>
                 </div>
               ))}
             </section>
@@ -242,10 +242,10 @@ export default function InternationalMatchDetail() {
       )}
 
       {latestComment ? (
-        <section className="rounded-lg border border-border bg-card p-5 shadow-sm">
+        <section className="rounded-lg border border-border bg-card p-5">
           <div className="mb-3 flex items-center justify-between gap-3">
-            <p className="text-sm font-black text-muted-foreground">Latest Ball</p>
-            {latestComment.over && <span className="rounded-full bg-link px-3 py-1 text-sm font-black text-link-foreground">{latestComment.over}</span>}
+            <p className="text-sm font-bold text-muted-foreground">Latest Ball</p>
+            {latestComment.over && <span className="rounded-full bg-link px-3 py-1 text-sm font-bold text-link-foreground">{latestComment.over}</span>}
           </div>
           <p className="text-base font-bold leading-7 text-foreground">{latestComment.text}</p>
         </section>
@@ -266,14 +266,14 @@ export default function InternationalMatchDetail() {
           const batting = getBatting(inningsData);
           const bowling = getBowling(inningsData);
           return (
-            <section key={`${inningsData.inning || index}`} className="rounded-lg border border-border bg-card p-5 shadow-sm">
+            <section key={`${inningsData.inning || index}`} className="rounded-lg border border-border bg-card p-5">
               <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
                 <div>
-                  <p className="text-sm font-black text-muted-foreground">Innings</p>
-                  <h2 className="mt-1 text-xl font-black text-link dark:text-white">{inningsData.inning || scoreTeam(inningsData)}</h2>
+                  <p className="text-sm font-bold text-muted-foreground">Innings</p>
+                  <h2 className="mt-1 text-xl font-bold text-link dark:text-white">{inningsData.inning || scoreTeam(inningsData)}</h2>
                 </div>
                 {(inningsData.r !== undefined || inningsData.runs !== undefined) && (
-                  <p className="text-lg font-black text-link dark:text-white">
+                  <p className="text-lg font-bold text-link dark:text-white">
                     {inningsData.r ?? inningsData.runs}/{inningsData.w ?? inningsData.wickets} ({inningsData.o ?? inningsData.overs} ov)
                   </p>
                 )}
@@ -283,22 +283,22 @@ export default function InternationalMatchDetail() {
                 <table className="w-full min-w-[620px] text-sm">
                   <thead>
                     <tr className="border-b-2 border-border">
-                      <th className="py-2 pr-3 text-left text-sm font-black text-muted-foreground">Batter</th>
-                      <th className="px-3 py-2 text-right text-sm font-black text-muted-foreground">R</th>
-                      <th className="px-3 py-2 text-right text-sm font-black text-muted-foreground">B</th>
-                      <th className="px-3 py-2 text-right text-sm font-black text-muted-foreground">4s</th>
-                      <th className="px-3 py-2 text-right text-sm font-black text-muted-foreground">6s</th>
-                      <th className="py-2 pl-3 text-right text-sm font-black text-muted-foreground">SR</th>
+                      <th className="py-2 pr-3 text-left text-sm font-bold text-muted-foreground">Batter</th>
+                      <th className="px-3 py-2 text-right text-sm font-bold text-muted-foreground">R</th>
+                      <th className="px-3 py-2 text-right text-sm font-bold text-muted-foreground">B</th>
+                      <th className="px-3 py-2 text-right text-sm font-bold text-muted-foreground">4s</th>
+                      <th className="px-3 py-2 text-right text-sm font-bold text-muted-foreground">6s</th>
+                      <th className="py-2 pl-3 text-right text-sm font-bold text-muted-foreground">SR</th>
                     </tr>
                   </thead>
                   <tbody>
                     {batting.map((batter, batterIndex) => (
                       <tr key={`${playerName(batter, 'batsman')}-${batterIndex}`} className="border-b border-border last:border-0">
                         <td className="py-3 pr-3">
-                          <div className="font-black text-foreground">{playerName(batter, 'batsman')}</div>
+                          <div className="font-bold text-foreground">{playerName(batter, 'batsman')}</div>
                           <div className="text-sm font-semibold text-muted-foreground">{batter.dismissal || batter.outDesc || 'not out'}</div>
                         </td>
-                        <td className="px-3 py-3 text-right font-black text-link dark:text-white">{batter.r ?? batter.runs ?? 0}</td>
+                        <td className="px-3 py-3 text-right font-bold text-link dark:text-white">{batter.r ?? batter.runs ?? 0}</td>
                         <td className="px-3 py-3 text-right font-semibold text-muted-foreground">{batter.b ?? batter.balls ?? 0}</td>
                         <td className="px-3 py-3 text-right font-semibold text-muted-foreground">{batter.fours ?? batter['4s'] ?? 0}</td>
                         <td className="px-3 py-3 text-right font-semibold text-muted-foreground">{batter.sixes ?? batter['6s'] ?? 0}</td>
@@ -314,22 +314,22 @@ export default function InternationalMatchDetail() {
                   <table className="w-full min-w-[560px] text-sm">
                     <thead>
                       <tr className="border-b-2 border-border">
-                        <th className="py-2 pr-3 text-left text-sm font-black text-muted-foreground">Bowler</th>
-                        <th className="px-3 py-2 text-right text-sm font-black text-muted-foreground">O</th>
-                        <th className="px-3 py-2 text-right text-sm font-black text-muted-foreground">M</th>
-                        <th className="px-3 py-2 text-right text-sm font-black text-muted-foreground">R</th>
-                        <th className="px-3 py-2 text-right text-sm font-black text-muted-foreground">W</th>
-                        <th className="py-2 pl-3 text-right text-sm font-black text-muted-foreground">Eco</th>
+                        <th className="py-2 pr-3 text-left text-sm font-bold text-muted-foreground">Bowler</th>
+                        <th className="px-3 py-2 text-right text-sm font-bold text-muted-foreground">O</th>
+                        <th className="px-3 py-2 text-right text-sm font-bold text-muted-foreground">M</th>
+                        <th className="px-3 py-2 text-right text-sm font-bold text-muted-foreground">R</th>
+                        <th className="px-3 py-2 text-right text-sm font-bold text-muted-foreground">W</th>
+                        <th className="py-2 pl-3 text-right text-sm font-bold text-muted-foreground">Eco</th>
                       </tr>
                     </thead>
                     <tbody>
                       {bowling.map((bowler, bowlerIndex) => (
                         <tr key={`${playerName(bowler, 'bowler')}-${bowlerIndex}`} className="border-b border-border last:border-0">
-                          <td className="py-3 pr-3 font-black text-foreground">{playerName(bowler, 'bowler')}</td>
+                          <td className="py-3 pr-3 font-bold text-foreground">{playerName(bowler, 'bowler')}</td>
                           <td className="px-3 py-3 text-right font-semibold text-muted-foreground">{bowler.o ?? bowler.overs ?? 0}</td>
                           <td className="px-3 py-3 text-right font-semibold text-muted-foreground">{bowler.m ?? bowler.maidens ?? 0}</td>
                           <td className="px-3 py-3 text-right font-semibold text-muted-foreground">{bowler.r ?? bowler.runs ?? 0}</td>
-                          <td className="px-3 py-3 text-right font-black text-link dark:text-white">{bowler.w ?? bowler.wickets ?? 0}</td>
+                          <td className="px-3 py-3 text-right font-bold text-link dark:text-white">{bowler.w ?? bowler.wickets ?? 0}</td>
                           <td className="py-3 pl-3 text-right font-semibold text-muted-foreground">{bowler.eco ?? '-'}</td>
                         </tr>
                       ))}
@@ -348,11 +348,11 @@ export default function InternationalMatchDetail() {
     commentary.length ? (
       <div className="space-y-3">
         {commentary.map((item, index) => (
-          <article key={item.id || index} className="rounded-lg border border-border bg-card p-4 shadow-sm">
+          <article key={item.id || index} className="rounded-lg border border-border bg-card p-4">
             <div className="flex gap-4">
-              <div className="w-16 shrink-0 text-sm font-black text-link dark:text-white">{item.over || item.ball || '-'}</div>
+              <div className="w-16 shrink-0 text-sm font-bold text-link dark:text-white">{item.over || item.ball || '-'}</div>
               <div>
-                {item.event && item.event !== 'NONE' && <p className="mb-1 text-sm font-black capitalize text-link">{item.event}</p>}
+                {item.event && item.event !== 'NONE' && <p className="mb-1 text-sm font-bold capitalize text-link">{item.event}</p>}
                 <p className="text-sm font-semibold leading-6 text-foreground">{item.text}</p>
               </div>
             </div>
@@ -368,42 +368,42 @@ export default function InternationalMatchDetail() {
     <div className="space-y-5">
       <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
         {asArray(stats.inningsSummary).map((item, index) => (
-          <div key={`${item.team}-${index}`} className="rounded-lg border border-border bg-card p-4 shadow-sm">
-            <p className="text-sm font-black capitalize text-muted-foreground">{item.team}</p>
-            <p className="mt-2 text-2xl font-black text-link dark:text-white">{item.runs}/{item.wickets}</p>
+          <div key={`${item.team}-${index}`} className="rounded-lg border border-border bg-card p-4">
+            <p className="text-sm font-bold capitalize text-muted-foreground">{item.team}</p>
+            <p className="mt-2 text-2xl font-bold text-link dark:text-white">{item.runs}/{item.wickets}</p>
             <p className="text-sm font-bold text-muted-foreground">{item.overs} overs</p>
           </div>
         ))}
-        <div className="rounded-lg border border-border bg-card p-4 shadow-sm">
-          <p className="text-sm font-black text-muted-foreground">Overs Tracked</p>
-          <p className="mt-2 text-2xl font-black text-link dark:text-white">{stats.oversCount || 0}</p>
+        <div className="rounded-lg border border-border bg-card p-4">
+          <p className="text-sm font-bold text-muted-foreground">Overs Tracked</p>
+          <p className="mt-2 text-2xl font-bold text-link dark:text-white">{stats.oversCount || 0}</p>
           <p className="text-sm font-bold text-muted-foreground">from original feed</p>
         </div>
       </div>
 
       {asArray(stats.topBatters).length || asArray(stats.topBowlers).length ? (
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-          <section className="rounded-lg border border-border bg-card p-5 shadow-sm">
-            <h2 className="mb-4 text-lg font-black text-link dark:text-white">Top Batters</h2>
+          <section className="rounded-lg border border-border bg-card p-5">
+            <h2 className="mb-4 text-lg font-bold text-link dark:text-white">Top Batters</h2>
             {asArray(stats.topBatters).map(player => (
               <div key={`${player.name}-${player.team}`} className="flex items-center justify-between border-b border-border py-3 last:border-0">
                 <div>
-                  <p className="font-black text-foreground">{player.name}</p>
+                  <p className="font-bold text-foreground">{player.name}</p>
                   <p className="text-sm font-bold text-muted-foreground">{player.team}</p>
                 </div>
-                <p className="text-lg font-black text-link dark:text-white">{player.runs} <span className="text-sm text-muted-foreground">({player.balls})</span></p>
+                <p className="text-lg font-bold text-link dark:text-white">{player.runs} <span className="text-sm text-muted-foreground">({player.balls})</span></p>
               </div>
             ))}
           </section>
-          <section className="rounded-lg border border-border bg-card p-5 shadow-sm">
-            <h2 className="mb-4 text-lg font-black text-link dark:text-white">Top Bowlers</h2>
+          <section className="rounded-lg border border-border bg-card p-5">
+            <h2 className="mb-4 text-lg font-bold text-link dark:text-white">Top Bowlers</h2>
             {asArray(stats.topBowlers).map(player => (
               <div key={`${player.name}-${player.overs}`} className="flex items-center justify-between border-b border-border py-3 last:border-0">
                 <div>
-                  <p className="font-black text-foreground">{player.name}</p>
+                  <p className="font-bold text-foreground">{player.name}</p>
                   <p className="text-sm font-bold text-muted-foreground">{player.overs} ov, eco {player.eco || '-'}</p>
                 </div>
-                <p className="text-lg font-black text-link dark:text-white">{player.wickets}/{player.runs}</p>
+                <p className="text-lg font-bold text-link dark:text-white">{player.wickets}/{player.runs}</p>
               </div>
             ))}
           </section>
@@ -418,15 +418,15 @@ export default function InternationalMatchDetail() {
     overs.length ? (
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         {overs.map((over, index) => (
-          <article key={over.id || index} className="rounded-lg border border-border bg-card p-4 shadow-sm">
+          <article key={over.id || index} className="rounded-lg border border-border bg-card p-4">
             <div className="mb-3 flex items-center justify-between">
-              <h2 className="text-base font-black text-link dark:text-white">Over {over.over}</h2>
-              {(over.runs !== '' || over.wickets !== '') && <p className="text-sm font-black text-muted-foreground">{over.runs} runs {over.wickets !== '' ? `${over.wickets} wkts` : ''}</p>}
+              <h2 className="text-base font-bold text-link dark:text-white">Over {over.over}</h2>
+              {(over.runs !== '' || over.wickets !== '') && <p className="text-sm font-bold text-muted-foreground">{over.runs} runs {over.wickets !== '' ? `${over.wickets} wkts` : ''}</p>}
             </div>
             {over.bowler && <p className="mb-3 text-sm font-bold text-muted-foreground">Bowler: {over.bowler}</p>}
             <div className="flex flex-wrap gap-2">
               {asArray(over.balls).length ? asArray(over.balls).map((ball, ballIndex) => (
-                <span key={ball.id || ballIndex} className="grid h-9 min-w-9 place-items-center rounded-full bg-background px-3 text-sm font-black text-link">
+                <span key={ball.id || ballIndex} className="grid h-9 min-w-9 place-items-center rounded-full bg-background px-3 text-sm font-bold text-link">
                   {ball.value || ball}
                 </span>
               )) : <p className="text-sm font-semibold text-muted-foreground">{over.summary || 'Over details from API'}</p>}
@@ -443,18 +443,18 @@ export default function InternationalMatchDetail() {
     playingXI.length ? (
       <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
         {playingXI.map(team => (
-          <section key={team.teamName} className="rounded-lg border border-border bg-card p-5 shadow-sm">
-            <h2 className="mb-4 text-lg font-black text-link dark:text-white">{team.teamName}</h2>
+          <section key={team.teamName} className="rounded-lg border border-border bg-card p-5">
+            <h2 className="mb-4 text-lg font-bold text-link dark:text-white">{team.teamName}</h2>
             <div className="space-y-2">
               {asArray(team.players).map((player, index) => (
                 <div key={`${team.teamName}-${player.id || player.name}-${index}`} className="flex items-center gap-3 border-b border-border py-2 last:border-0">
                   {normalizeImage(player.image) ? (
                     <img src={player.image} alt={player.name} className="h-9 w-9 rounded-full object-cover" />
                   ) : (
-                    <div className="grid h-9 w-9 place-items-center rounded-full bg-background text-sm font-black text-muted-foreground">{player.name?.[0] || 'P'}</div>
+                    <div className="grid h-9 w-9 place-items-center rounded-full bg-background text-sm font-bold text-muted-foreground">{player.name?.[0] || 'P'}</div>
                   )}
                   <div>
-                    <p className="font-black text-foreground">{player.name}</p>
+                    <p className="font-bold text-foreground">{player.name}</p>
                     {(player.role || player.captain || player.keeper) && (
                       <p className="text-sm font-bold text-muted-foreground">
                         {[player.role, player.captain ? 'C' : '', player.keeper ? 'WK' : ''].filter(Boolean).join(' - ')}
@@ -476,10 +476,10 @@ export default function InternationalMatchDetail() {
     photos.length ? (
       <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
         {photos.map((photo, index) => (
-          <a key={photo.id || index} href={photo.url || '#'} target={photo.url ? '_blank' : undefined} rel="noreferrer" className="overflow-hidden rounded-lg border border-border bg-card shadow-sm transition hover:shadow-lg">
+          <a key={photo.id || index} href={photo.url || '#'} target={photo.url ? '_blank' : undefined} rel="noreferrer" className="overflow-hidden rounded-lg border border-border bg-card hover:bg-accent transition">
             {photo.image && <img src={photo.image} alt={photo.title} className="h-44 w-full object-cover" />}
             <div className="p-4">
-              <h2 className="line-clamp-2 text-sm font-black text-link dark:text-white">{photo.title}</h2>
+              <h2 className="line-clamp-2 text-sm font-bold text-link dark:text-white">{photo.title}</h2>
               {photo.publishedAt && <p className="mt-2 text-sm font-bold text-muted-foreground">{formatDate(photo.publishedAt)}</p>}
             </div>
           </a>
@@ -494,12 +494,12 @@ export default function InternationalMatchDetail() {
     news.length ? (
       <div className="space-y-4">
         {news.map((article, index) => (
-          <a key={article.id || index} href={article.url || '#'} target={article.url ? '_blank' : undefined} rel="noreferrer" className="grid gap-4 rounded-lg border border-border bg-card p-4 shadow-sm transition hover:shadow-lg md:grid-cols-[160px_1fr]">
+          <a key={article.id || index} href={article.url || '#'} target={article.url ? '_blank' : undefined} rel="noreferrer" className="grid gap-4 rounded-lg border border-border bg-card hover:bg-accent p-4 transition md:grid-cols-[160px_1fr]">
             {article.image && <img src={article.image} alt={article.title} className="h-28 w-full rounded-md object-cover" />}
             <div>
-              <h2 className="text-base font-black text-link dark:text-white">{article.title}</h2>
+              <h2 className="text-base font-bold text-link dark:text-white">{article.title}</h2>
               {article.description && <p className="mt-2 line-clamp-2 text-sm font-semibold leading-6 text-muted-foreground">{article.description}</p>}
-              <p className="mt-2 text-sm font-black capitalize text-muted-foreground">{article.source || 'Original API'}</p>
+              <p className="mt-2 text-sm font-bold capitalize text-muted-foreground">{article.source || 'Original API'}</p>
             </div>
           </a>
         ))}
@@ -513,12 +513,12 @@ export default function InternationalMatchDetail() {
     videos.length ? (
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         {videos.map((video, index) => (
-          <a key={video.videoId || index} href={video.watchUrl || '#'} target={video.watchUrl ? '_blank' : undefined} rel="noreferrer" className="overflow-hidden rounded-lg border border-border bg-card shadow-sm transition hover:shadow-lg">
+          <a key={video.videoId || index} href={video.watchUrl || '#'} target={video.watchUrl ? '_blank' : undefined} rel="noreferrer" className="overflow-hidden rounded-lg border border-border bg-card hover:bg-accent transition">
             {video.thumbnail && <img src={video.thumbnail} alt={video.title} className="h-48 w-full object-cover" />}
             <div className="p-4">
-              <h2 className="line-clamp-2 text-base font-black text-link dark:text-white">{video.title}</h2>
+              <h2 className="line-clamp-2 text-base font-bold text-link dark:text-white">{video.title}</h2>
               {video.description && <p className="mt-2 line-clamp-2 text-sm font-semibold text-muted-foreground">{video.description}</p>}
-              <p className="mt-3 text-sm font-black capitalize text-muted-foreground">{video.source || 'Original API'}</p>
+              <p className="mt-3 text-sm font-bold capitalize text-muted-foreground">{video.source || 'Original API'}</p>
             </div>
           </a>
         ))}
@@ -568,13 +568,13 @@ export default function InternationalMatchDetail() {
     <div className="min-h-screen bg-background">
       <main className="mx-auto max-w-6xl px-4 py-7">
         <div className="mb-5 flex items-center justify-between gap-4">
-          <Link to="/international" className="text-sm font-black capitalize text-link hover:text-link">
+          <Link to="/international" className="text-sm font-bold capitalize text-link hover:text-link">
             Back to International
           </Link>
           <button
             type="button"
             onClick={fetchData}
-            className="rounded-lg bg-link px-4 py-2 text-sm font-black capitalize text-link-foreground shadow-sm transition hover:bg-link"
+            className="rounded-lg bg-link px-4 py-2 text-sm font-bold capitalize text-link-foreground transition hover:bg-link"
           >
             Refresh
           </button>
@@ -582,20 +582,20 @@ export default function InternationalMatchDetail() {
 
         <ApiWarning status={apiStatus} />
 
-        <section className="mb-5 rounded-lg border border-border bg-card p-5 shadow-sm">
+        <section className="mb-5 rounded-lg border border-border bg-card p-5">
           <div className="mb-4 flex flex-wrap items-center gap-3">
-            <span className={`rounded-full px-3 py-1 text-sm font-black capitalize ${stateClass(matchData)}`}>
+            <span className={`rounded-full px-3 py-1 text-sm font-bold capitalize ${stateClass(matchData)}`}>
               {stateLabel(matchData)}
             </span>
-            {matchData.matchType && <span className="text-sm font-black capitalize text-muted-foreground">{matchData.matchType}</span>}
+            {matchData.matchType && <span className="text-sm font-bold capitalize text-muted-foreground">{matchData.matchType}</span>}
           </div>
-          <h1 className="text-2xl font-black text-link dark:text-white lg:text-3xl">
+          <h1 className="text-2xl font-bold text-link dark:text-white lg:text-3xl">
             {matchData.name || 'International match centre'}
           </h1>
           <p className="mt-2 text-sm font-semibold leading-6 text-muted-foreground">
             {[matchData.venue, matchData.series?.name, formatDate(matchData.dateTimeGMT || matchData.date)].filter(Boolean).join(' - ')}
           </p>
-          {matchData.status && <p className="mt-3 text-base font-black text-foreground">{matchData.status}</p>}
+          {matchData.status && <p className="mt-3 text-base font-bold text-foreground">{matchData.status}</p>}
         </section>
 
         <div className="mb-6 overflow-x-auto">
@@ -606,9 +606,9 @@ export default function InternationalMatchDetail() {
                 <button
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`flex h-11 items-center gap-2 rounded-lg px-4 text-sm font-black capitalize transition-all ${
+                  className={`flex h-11 items-center gap-2 rounded-lg px-4 text-sm font-bold capitalize transition-all ${
                     activeTab === tab.id
-                      ? 'bg-link text-link-foreground shadow-lg'
+                      ? 'bg-link text-link-foreground'
                       : 'border border-border bg-card text-muted-foreground hover:text-link'
                   }`}
                   type="button"

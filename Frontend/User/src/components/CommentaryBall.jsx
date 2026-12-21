@@ -32,14 +32,14 @@ export default function CommentaryBall({ delivery, useAiCommentary = false, comp
         </p>
 
         {dismissal && (
-          <p className="mt-1 text-sm font-black leading-snug text-destructive sm:text-sm">
+          <p className="mt-1 text-sm font-bold leading-snug text-destructive sm:text-sm">
             {dismissal}
           </p>
         )}
 
         {note && (
           <div className="mt-1 flex items-start gap-1.5">
-            <p className="text-sm italic leading-snug text-muted-foreground sm:text-sm">{note}</p>
+            <p className="text-sm leading-snug text-muted-foreground sm:text-sm">{note}</p>
             {ball?.isAi && (
               <span className="shrink-0 rounded border border-link/30 px-1 py-0.5 text-sm font-bold capitalize text-link">
                 AI

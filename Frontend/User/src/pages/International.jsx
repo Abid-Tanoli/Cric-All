@@ -116,10 +116,10 @@ export default function International() {
   const renderApiOverview = () => {
     const topMatch = groupedMatches.live[0] || groupedMatches.upcoming[0] || groupedMatches.results[0];
     return (
-      <section className="mb-8 overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
-        <div className="bg-night px-5 py-4 text-night-foreground">
-          <p className="text-sm font-black capitalize text-night-muted">{providerLabel}</p>
-          <h2 className="mt-1 text-2xl font-black tracking-tight">Real cricket data</h2>
+      <section className="mb-8 overflow-hidden rounded-xl border border-border bg-card">
+        <div className="border-b border-border px-5 py-4 text-foreground">
+          <p className="text-sm font-bold capitalize text-muted-foreground">{providerLabel}</p>
+          <h2 className="mt-1 text-2xl font-bold tracking-tight">Real cricket data</h2>
         </div>
         <div className="grid gap-0 lg:grid-cols-[1fr_1.2fr]">
           <div className="grid grid-cols-2 gap-3 border-b border-border p-5 lg:border-b-0 lg:border-r">
@@ -132,16 +132,16 @@ export default function International() {
               ['Highlights', highlights.length],
             ].map(([label, value]) => (
               <div key={label} className="rounded-xl bg-background p-4">
-                <p className="text-2xl font-black text-link dark:text-white">{value}</p>
-                <p className="mt-1 text-sm font-black capitalize text-muted-foreground">{label}</p>
+                <p className="text-2xl font-bold text-link dark:text-white">{value}</p>
+                <p className="mt-1 text-sm font-bold capitalize text-muted-foreground">{label}</p>
               </div>
             ))}
           </div>
           <div className="p-5">
             {topMatch ? (
               <Link to={`/international/match/${getMatchId(topMatch)}`} className="block rounded-xl border border-border p-4 transition hover:border-link/30 hover:bg-background">
-                <p className="text-sm font-black capitalize text-link">{getMatchState(topMatch)} match</p>
-                <h3 className="mt-2 text-xl font-black text-link dark:text-white">{topMatch.name}</h3>
+                <p className="text-sm font-bold capitalize text-link">{getMatchState(topMatch)} match</p>
+                <h3 className="mt-2 text-xl font-bold text-link dark:text-white">{topMatch.name}</h3>
                 <p className="mt-2 text-sm font-bold text-muted-foreground">{topMatch.series?.name || topMatch.description || providerLabel}</p>
                 <p className="mt-2 text-sm font-semibold text-muted-foreground">{topMatch.status}</p>
                 <p className="mt-1 text-sm font-semibold text-muted-foreground">{formatDate(topMatch.dateTimeGMT || topMatch.date)}{topMatch.venue ? ` - ${topMatch.venue}` : ''}</p>
@@ -160,13 +160,13 @@ export default function International() {
   const renderMatchGrid = (matchList, emptyTitle, emptySubtitle) => (
     <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
       {matchList.length === 0 ? (
-        <div className="col-span-full rounded-2xl border border-dashed border-border bg-card px-6 py-16 text-center text-muted-foreground">
-          <p className="text-lg font-black">{emptyTitle}</p>
+        <div className="col-span-full rounded-xl border border-dashed border-border bg-card px-6 py-16 text-center text-muted-foreground">
+          <p className="text-lg font-bold">{emptyTitle}</p>
           {apiWarning ? (
             <div className="mx-auto mt-4 max-w-2xl rounded-xl border border-warning/40 bg-warning-soft p-4 text-warning">
-              <p className="text-sm font-black capitalize">{providerLabel} issue</p>
+              <p className="text-sm font-bold capitalize">{providerLabel} issue</p>
               <p className="mt-2 text-sm font-bold">{apiWarning}</p>
-              <p className="mt-1 text-sm font-semibold">Data tabhi ayega jab API source reachable ho ya working base URL set ho.</p>
+              <p className="mt-1 text-sm font-semibold">Scores show here again once the data provider answers.</p>
             </div>
           ) : emptySubtitle && <p className="mt-1 text-sm">{emptySubtitle}</p>}
         </div>
@@ -175,10 +175,10 @@ export default function International() {
           <Link
             key={getMatchId(match)}
             to={`/international/match/${getMatchId(match)}`}
-            className="group rounded-2xl border border-border bg-card p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-xl"
+            className="group rounded-xl border border-border bg-card hover:bg-accent p-5 transition-all"
           >
             <div className="mb-3 flex items-center justify-between gap-3">
-              <span className={`rounded-full px-3 py-1 text-sm font-black capitalize ${
+              <span className={`rounded-full px-3 py-1 text-sm font-bold capitalize ${
                 getMatchState(match) === 'live'
                   ? 'bg-destructive text-destructive-foreground'
                   : getMatchState(match) === 'result'
@@ -189,13 +189,13 @@ export default function International() {
               </span>
               <span className="text-sm font-bold capitalize text-muted-foreground">{match.matchType || match.type || 'Match'}</span>
             </div>
-            <h3 className="mb-3 line-clamp-2 text-lg font-black text-link transition-colors group-hover:text-link dark:text-white">
+            <h3 className="mb-3 line-clamp-2 text-lg font-bold text-link transition-colors group-hover:text-link dark:text-white">
               {match.name}
             </h3>
             {asArray(match.score).map((score, index) => (
               <div key={`${scoreTeam(score)}-${index}`} className="flex justify-between border-b border-border py-1 text-sm last:border-0">
                 <span className="font-bold text-foreground">{scoreTeam(score)}</span>
-                <span className="font-black text-link dark:text-white">{scoreLine(score)}</span>
+                <span className="font-bold text-link dark:text-white">{scoreLine(score)}</span>
               </div>
             ))}
             <p className="mt-3 text-sm font-semibold text-muted-foreground">{formatDate(match.dateTimeGMT || match.date)}</p>
@@ -210,8 +210,8 @@ export default function International() {
   const renderSeries = () => (
     <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
       {series.length === 0 ? (
-        <div className="col-span-full rounded-2xl border border-dashed border-border bg-card px-6 py-16 text-center text-muted-foreground">
-          <p className="text-lg font-black">No series data available</p>
+        <div className="col-span-full rounded-xl border border-dashed border-border bg-card px-6 py-16 text-center text-muted-foreground">
+          <p className="text-lg font-bold">No series data available</p>
           <p className="mt-1 text-sm">Add a supported live cricket API key to load live series.</p>
         </div>
       ) : (
@@ -221,10 +221,10 @@ export default function International() {
             <Link
               key={item.id}
               to={`/international/series/${item.id}`}
-              className="group rounded-2xl border border-border bg-card p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-xl"
+              className="group rounded-xl border border-border bg-card hover:bg-accent p-5 transition-all"
             >
-              <p className="text-sm font-black text-muted-foreground">Series/Tournament</p>
-              <h3 className="mt-2 line-clamp-2 text-lg font-black text-link transition-colors group-hover:text-link dark:text-white">{item.name}</h3>
+              <p className="text-sm font-bold text-muted-foreground">Series/Tournament</p>
+              <h3 className="mt-2 line-clamp-2 text-lg font-bold text-link transition-colors group-hover:text-link dark:text-white">{item.name}</h3>
               <p className="mt-3 text-sm font-semibold text-muted-foreground">
                 {formatSeriesDate(item, 'startDate')} - {formatSeriesDate(item, 'endDate')}
               </p>
@@ -239,8 +239,8 @@ export default function International() {
   const renderHighlights = () => (
     <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
       {highlights.length === 0 ? (
-        <div className="col-span-full rounded-2xl border border-dashed border-border bg-card px-6 py-16 text-center text-muted-foreground">
-          <p className="text-lg font-black">No highlights available</p>
+        <div className="col-span-full rounded-xl border border-dashed border-border bg-card px-6 py-16 text-center text-muted-foreground">
+          <p className="text-lg font-bold">No highlights available</p>
         </div>
       ) : (
         highlights.map(video => (
@@ -249,17 +249,17 @@ export default function International() {
             href={video.watchUrl}
             target="_blank"
             rel="noreferrer"
-            className="group overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-xl"
+            className="group overflow-hidden rounded-xl border border-border bg-card hover:bg-accent transition-all"
           >
             {video.thumbnail ? (
               <img src={video.thumbnail} alt={video.title} className="h-44 w-full object-cover" />
             ) : (
               <div className="flex h-44 items-center justify-center bg-link px-5 text-center text-link-foreground">
-                <span className="text-sm font-black">Open highlights</span>
+                <span className="text-sm font-bold">Open highlights</span>
               </div>
             )}
             <div className="p-4">
-              <h4 className="line-clamp-2 text-sm font-black text-link group-hover:text-link dark:text-white">{video.title}</h4>
+              <h4 className="line-clamp-2 text-sm font-bold text-link group-hover:text-link dark:text-white">{video.title}</h4>
               <p className="mt-1 text-sm font-semibold text-muted-foreground">{video.matchName || video.channelName}</p>
               {video.matchDate && <p className="mt-1 text-sm font-bold capitalize text-muted-foreground">{formatDate(video.matchDate)}</p>}
             </div>
@@ -272,8 +272,8 @@ export default function International() {
   const renderNews = () => (
     <div className="space-y-4">
       {news.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-border bg-card px-6 py-16 text-center text-muted-foreground">
-          <p className="text-lg font-black">No news available</p>
+        <div className="rounded-xl border border-dashed border-border bg-card px-6 py-16 text-center text-muted-foreground">
+          <p className="text-lg font-bold">No news available</p>
         </div>
       ) : (
         news.map((article, index) => (
@@ -282,12 +282,12 @@ export default function International() {
             href={article.link}
             target="_blank"
             rel="noreferrer"
-            className="flex gap-4 overflow-hidden rounded-2xl border border-border bg-card p-5 shadow-sm transition-all hover:shadow-lg"
+            className="flex gap-4 overflow-hidden rounded-xl border border-border bg-card hover:bg-accent p-5 transition-all"
           >
             {article.image && <img src={article.image} alt="" className="h-24 w-24 flex-shrink-0 rounded-xl object-cover" />}
             <div className="min-w-0 flex-1">
-              <p className="text-sm font-black capitalize text-link">{article.source}</p>
-              <h4 className="mt-1 line-clamp-2 text-base font-black text-link dark:text-white">{article.title}</h4>
+              <p className="text-sm font-bold capitalize text-link">{article.source}</p>
+              <h4 className="mt-1 line-clamp-2 text-base font-bold text-link dark:text-white">{article.title}</h4>
               <p className="mt-1 line-clamp-2 text-sm text-muted-foreground">{article.description}</p>
             </div>
           </a>
@@ -302,13 +302,13 @@ export default function International() {
     return (
       <div className="min-h-screen bg-background">
         <main className="mx-auto max-w-3xl px-4 py-16 text-center">
-          <h1 className="text-3xl font-black text-link dark:text-white">International cricket is not available right now</h1>
+          <h1 className="text-3xl font-bold text-link dark:text-white">International cricket is not available right now</h1>
           <p className="mt-3 text-sm font-semibold text-muted-foreground">
             Live international scores come from an external data provider that is not configured on this site yet. CricAll's own tournaments, teams, players and scores keep working as usual.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Link to="/" className="rounded-xl bg-link px-5 py-2.5 text-sm font-black text-link-foreground hover:bg-primary/90">Home</Link>
-            <Link to="/live" className="rounded-xl border border-border px-5 py-2.5 text-sm font-black text-muted-foreground hover:text-foreground">Live scores</Link>
+            <Link to="/" className="rounded-xl bg-link px-5 py-2.5 text-sm font-bold text-link-foreground hover:bg-link/90">Home</Link>
+            <Link to="/live" className="rounded-xl border border-border px-5 py-2.5 text-sm font-bold text-muted-foreground hover:text-foreground">Live scores</Link>
           </div>
         </main>
       </div>
@@ -320,12 +320,12 @@ export default function International() {
       <main className="mx-auto max-w-7xl px-4 py-8">
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h1 className="text-3xl font-black text-link dark:text-white lg:text-4xl">International Cricket</h1>
+            <h1 className="text-3xl font-bold text-link dark:text-white lg:text-4xl">International Cricket</h1>
             <p className="mt-1 text-sm font-semibold text-muted-foreground">Live scores, ODI fixtures, series, highlights and cricket news.</p>
           </div>
           <button
             onClick={fetchData}
-            className="rounded-xl bg-link px-5 py-2.5 text-sm font-black capitalize text-link-foreground transition-all hover:bg-link/90"
+            className="rounded-xl bg-link px-5 py-2.5 text-sm font-bold capitalize text-link-foreground transition-all hover:bg-link/90"
           >
             Refresh
           </button>
@@ -334,8 +334,8 @@ export default function International() {
         {renderApiOverview()}
 
         {apiWarning && (
-          <div className="mb-8 rounded-2xl border border-warning/40 bg-warning-soft p-5 text-warning">
-            <p className="text-sm font-black capitalize">{providerLabel} unavailable</p>
+          <div className="mb-8 rounded-xl border border-warning/40 bg-warning-soft p-5 text-warning">
+            <p className="text-sm font-bold capitalize">{providerLabel} unavailable</p>
             <p className="mt-2 text-sm font-bold">{apiWarning}</p>
             <p className="mt-1 text-sm font-semibold">CricAll is not showing fallback/demo cricket data here.</p>
           </div>
@@ -346,9 +346,9 @@ export default function International() {
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`whitespace-nowrap rounded-xl px-5 py-2.5 text-sm font-black capitalize transition-all ${
+              className={`whitespace-nowrap rounded-xl px-5 py-2.5 text-sm font-bold capitalize transition-all ${
                 activeTab === tab.id
-                  ? 'bg-link text-link-foreground shadow-lg'
+                  ? 'bg-link text-link-foreground'
                   : 'border border-border bg-card text-muted-foreground hover:text-link'
               }`}
             >

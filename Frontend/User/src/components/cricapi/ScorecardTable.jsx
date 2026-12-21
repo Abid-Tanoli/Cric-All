@@ -4,7 +4,7 @@ const valueOf = (value, fallback = "-") => value ?? fallback;
 
 export default function ScorecardTable({ scorecard = [] }) {
   if (!scorecard.length) {
-    return <p className="rounded-2xl bg-card p-8 text-center text-sm font-bold text-muted-foreground ring-1 ring-border">Scorecard is not available yet.</p>;
+    return <p className="rounded-xl bg-card p-8 text-center text-sm font-bold text-muted-foreground ring-1 ring-border">Scorecard is not available yet.</p>;
   }
 
   return (
@@ -16,9 +16,9 @@ export default function ScorecardTable({ scorecard = [] }) {
         const totals = innings.totals || innings.total || {};
 
         return (
-          <section key={innings.inning || index} className="overflow-hidden rounded-2xl bg-card shadow-sm ring-1 ring-border">
+          <section key={innings.inning || index} className="overflow-hidden rounded-xl bg-card ring-1 ring-border">
             <div className="bg-link px-4 py-3 text-link-foreground">
-              <h3 className="text-base font-black">{innings.inning || innings.team || `Innings ${index + 1}`}</h3>
+              <h3 className="text-base font-bold">{innings.inning || innings.team || `Innings ${index + 1}`}</h3>
               <p className="text-sm font-bold text-link">
                 {valueOf(totals.R || totals.runs || innings.runs, 0)}/{valueOf(totals.W || totals.wickets || innings.wickets, 0)}
                 {totals.O || innings.overs ? ` (${totals.O || innings.overs} ov)` : ""}
@@ -42,9 +42,9 @@ export default function ScorecardTable({ scorecard = [] }) {
                 <tbody className="divide-y divide-border">
                   {batting.map((row, rowIndex) => (
                     <tr key={row.name || row.batsman?.name || rowIndex}>
-                      <td className="px-4 py-3 font-black text-foreground">{row.name || row.batsman?.name || "Batter"}</td>
+                      <td className="px-4 py-3 font-bold text-foreground">{row.name || row.batsman?.name || "Batter"}</td>
                       <td className="px-4 py-3 text-muted-foreground">{row["dismissal"] || row.howOut || row.outDesc || "not out"}</td>
-                      <td className="px-2 py-3 text-right font-black">{valueOf(row.r || row.runs, 0)}</td>
+                      <td className="px-2 py-3 text-right font-bold">{valueOf(row.r || row.runs, 0)}</td>
                       <td className="px-2 py-3 text-right">{valueOf(row.b || row.balls, 0)}</td>
                       <td className="px-2 py-3 text-right">{valueOf(row["4s"] || row.fours, 0)}</td>
                       <td className="px-2 py-3 text-right">{valueOf(row["6s"] || row.sixes, 0)}</td>
@@ -77,11 +77,11 @@ export default function ScorecardTable({ scorecard = [] }) {
                 <tbody className="divide-y divide-border">
                   {bowling.map((row, rowIndex) => (
                     <tr key={row.name || row.bowler?.name || rowIndex}>
-                      <td className="px-4 py-3 font-black text-foreground">{row.name || row.bowler?.name || "Bowler"}</td>
+                      <td className="px-4 py-3 font-bold text-foreground">{row.name || row.bowler?.name || "Bowler"}</td>
                       <td className="px-2 py-3 text-right">{valueOf(row.o || row.overs, "0")}</td>
                       <td className="px-2 py-3 text-right">{valueOf(row.m || row.maidens, 0)}</td>
                       <td className="px-2 py-3 text-right">{valueOf(row.r || row.runs, 0)}</td>
-                      <td className="px-2 py-3 text-right font-black">{valueOf(row.w || row.wickets, 0)}</td>
+                      <td className="px-2 py-3 text-right font-bold">{valueOf(row.w || row.wickets, 0)}</td>
                       <td className="px-2 py-3 text-right">{valueOf(row.eco || row.economy, "0.00")}</td>
                       <td className="px-2 py-3 text-right">{valueOf(row.wd || row.wides, 0)}</td>
                       <td className="px-4 py-3 text-right">{valueOf(row.nb || row.noBalls, 0)}</td>
@@ -98,5 +98,5 @@ export default function ScorecardTable({ scorecard = [] }) {
 }
 
 function TableTitle({ title }) {
-  return <h4 className="border-t border-border px-4 py-3 text-sm font-black capitalize text-muted-foreground">{title}</h4>;
+  return <h4 className="border-t border-border px-4 py-3 text-sm font-bold capitalize text-muted-foreground">{title}</h4>;
 }

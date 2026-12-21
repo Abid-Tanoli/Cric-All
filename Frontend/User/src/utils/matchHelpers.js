@@ -285,7 +285,7 @@ export const ballClass = (ball) => {
   if (ball?.isWide || ball?.isNoBall) return "bg-primary text-primary-foreground";
   if (ball?.runs === 6) return "bg-ball-six text-ball-six-foreground";
   if (ball?.runs === 4) return "bg-link text-link-foreground";
-  if ((ball?.runs || 0) > 0) return "bg-night text-night-foreground";
+  if ((ball?.runs || 0) > 0) return "bg-ball-run text-ball-run-foreground";
   return "bg-border text-muted-foreground";
 };
 

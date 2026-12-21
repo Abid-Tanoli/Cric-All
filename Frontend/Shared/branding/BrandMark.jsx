@@ -57,7 +57,7 @@ export default function BrandMark({ full = false, size = 28, chip = false, alt =
   }
   return (
     <span
-      className="inline-flex shrink-0 items-center justify-center rounded-lg bg-brand-tile p-1 shadow-sm ring-1 ring-white/10"
+      className="inline-flex shrink-0 items-center justify-center rounded-lg bg-brand-tile p-1 ring-1 ring-white/10"
       style={full ? { height: size + 8 } : { width: size + 8, height: size + 8 }}
     >
       {image}

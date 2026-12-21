@@ -20,7 +20,7 @@ function BallBadge({ ball, small = false }) {
         : isWicket
             ? "bg-destructive text-destructive-foreground"
             : isSix ? "bg-ball-six text-ball-six-foreground"
-                : isFour ? "bg-link text-link-foreground shadow-link/40"
+                : isFour ? "bg-link text-link-foreground"
                     : (isWide || isNoBall || isLegBye || isBye) ? "bg-primary text-primary-foreground"
                         : "bg-white/10 text-muted-foreground shadow-white/5";
 
@@ -215,7 +215,7 @@ export function EditBallModal({ ball, overNum, ballNum, displayBallNum, onSave, 
 
     return (
         <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 overflow-y-auto">
-            <div className="bg-card text-card-foreground rounded-[2.5rem] border border-border p-8 w-full max-w-lg my-auto">
+            <div className="bg-card text-card-foreground rounded-xl border border-border p-8 w-full max-w-lg my-auto">
                 <div className="flex justify-between items-center mb-6">
                     <h3 className="text-2xl font-bold font-raj capitalize text-foreground">
                         Edit Ball {overNum}.{displayBallNum || ballNum}

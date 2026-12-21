@@ -144,10 +144,10 @@ const CommentaryFeed = ({ match, live = true }) => {
   const reversedOvers = [...groupedByOver].reverse();
 
   return (
-    <div className="bg-card rounded-lg shadow-lg overflow-hidden">
+    <div className="bg-card border border-border rounded-lg overflow-hidden">
       {/* Header */}
-      <div className="bg-night px-6 py-4">
-        <h3 className="font-bold text-white text-lg"><Icon name="radio" /> Ball-by-Ball Commentary</h3>
+      <div className="border-b border-border bg-muted px-6 py-4">
+        <h3 className="font-bold text-foreground text-lg"><Icon name="radio" /> Ball-by-Ball Commentary</h3>
         {live && (
           <div className="flex items-center gap-2 mt-1">
             <span className="w-2 h-2 bg-success rounded-full animate-pulse"></span>
@@ -164,7 +164,7 @@ const CommentaryFeed = ({ match, live = true }) => {
             <div className="bg-background px-4 py-3 sticky top-0 z-10">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <span className="text-lg font-black text-foreground dark:text-white">
+                  <span className="text-lg font-bold text-foreground dark:text-white">
                     Over {over.overNumber + 1}
                   </span>
                   {over.balls[0]?.bowler && (
@@ -214,17 +214,17 @@ const CommentaryFeed = ({ match, live = true }) => {
                         </p>
                         <div className="flex gap-2 mt-1">
                           {ball.wicketCancelled && (
-                            <span className="inline-flex items-center px-2 py-0.5 rounded text-sm font-black bg-destructive/20 text-destructive">Wicket cancelled</span>
+                            <span className="inline-flex items-center px-2 py-0.5 rounded text-sm font-bold bg-destructive/20 text-destructive">Wicket cancelled</span>
                           )}
                           {ball.freeHitNext && (
-                            <span className="inline-flex items-center px-2 py-0.5 rounded text-sm font-black bg-link/10 text-link">Free Hit next</span>
+                            <span className="inline-flex items-center px-2 py-0.5 rounded text-sm font-bold bg-link/10 text-link">Free Hit next</span>
                           )}
                         </div>
                         {(ball.vividCommentary || ball.commentary) && (
                           <p className="text-sm text-muted-foreground mt-1 leading-relaxed">
                             {ball.vividCommentary || ball.commentary}
                             {ball.isAi && (
-                              <span className="ml-2 inline-flex items-center px-1.5 py-0.5 rounded text-sm font-black bg-muted text-link capitalize border border-link/30">
+                              <span className="ml-2 inline-flex items-center px-1.5 py-0.5 rounded text-sm font-bold bg-muted text-link capitalize border border-link/30">
                                 AI
                               </span>
                             )}

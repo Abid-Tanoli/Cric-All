@@ -86,7 +86,7 @@ export default function TeamEdit() {
 
       {saving && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50" role="status" aria-live="polite">
-          <div className="flex items-center gap-4 rounded-xl border border-border bg-card p-6 shadow-lg">
+          <div className="flex items-center gap-4 rounded-xl border border-border bg-card p-6">
             <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-foreground" />
             <span className="font-bold text-foreground">Saving...</span>
           </div>

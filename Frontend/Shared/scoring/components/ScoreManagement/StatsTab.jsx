@@ -7,7 +7,7 @@ const sum = (arr, fn) => arr.reduce((s, i) => s + (fn(i) || 0), 0);
 export default React.memo(function StatsTab({ innings, strikerStats, nonStrikerStats, activeBowlerStats, totalOvers }) {
     if (!innings) {
         return (
-            <div className="flex items-center justify-center min-h-[300px] bg-black/10 dark:bg-white/5 rounded-[2.5rem] border border-white/5">
+            <div className="flex items-center justify-center min-h-[300px] bg-black/10 dark:bg-white/5 rounded-xl border border-border">
                 <div className="text-center p-8">
                     <div className="text-4xl mb-4 opacity-30"><Icon name="chart" /></div>
                     <p className="text-sm font-bold text-muted-foreground">No innings data yet</p>
@@ -46,7 +46,7 @@ export default React.memo(function StatsTab({ innings, strikerStats, nonStrikerS
 
     const runRate = innings.runRate || 0;
     const reqRunRate = innings.requiredRunRate || 0;
-    const remainingOvers = totalOvers ? Math.max(0, totalOvers - (innings.balls / 6)) : 0;
+    const remainingBalls = totalOvers ? Math.max(0, Math.round(totalOvers * 6) - (innings.balls || 0)) : null;
 
     return (
         <div className="space-y-6 animate-fadeIn">
@@ -73,7 +73,7 @@ export default React.memo(function StatsTab({ innings, strikerStats, nonStrikerS
                 <div className="bg-black/[0.03] dark:bg-white/[0.03] rounded-xl p-5 border border-border/50">
                     <p className="text-sm font-bold text-muted-foreground mb-1">Remaining Overs</p>
                     <p className="text-3xl font-bold text-foreground">
-                        {innings.target && totalOvers ? formatOvers(remainingOvers * 6) : formatOvers(innings.balls)}
+                        {remainingBalls === null ? "—" : formatOvers(remainingBalls)}
                     </p>
                 </div>
             </div>

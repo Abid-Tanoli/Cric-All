@@ -186,7 +186,7 @@ export default function Live() {
             <button
               key={tab.key}
               onClick={() => setActiveTab(tab.key)}
-              className={`px-6 py-4 text-sm font-black capitalize transition-all relative whitespace-nowrap ${activeTab === tab.key ? 'text-foreground' : 'text-muted-foreground hover:text-foreground'}`}
+              className={`px-6 py-4 text-sm font-bold capitalize transition-all relative whitespace-nowrap ${activeTab === tab.key ? 'text-foreground' : 'text-muted-foreground hover:text-foreground'}`}
             >
               {tab.label}
               {activeTab === tab.key && <div className="absolute bottom-0 left-0 right-0 h-1 bg-link rounded-t" />}
@@ -214,7 +214,7 @@ export default function Live() {
         {/* YESTERDAY - RESULTS */}
         {showResults && (
           <div className="mb-10">
-            <h2 className="text-xl font-black text-foreground capitalize tracking-tight mb-4 flex items-center gap-2">
+            <h2 className="text-xl font-bold text-foreground capitalize tracking-tight mb-4 flex items-center gap-2">
               <span className="w-2 h-6 bg-success rounded-full"></span>
               Results
             </h2>
@@ -223,7 +223,7 @@ export default function Live() {
                 <Link
                   key={match._id}
                   to={`/match/${match._id}`}
-                  className="block bg-card rounded-xl shadow-md overflow-hidden border border-border hover:shadow-lg transition-all"
+                  className="block bg-card hover:bg-accent rounded-xl overflow-hidden border border-border transition-all"
                 >
                   <div className="p-5">
                     <div className="flex items-center justify-between mb-4">
@@ -243,7 +243,7 @@ export default function Live() {
                               {team.logo && <img src={team.logo} alt={team.name} className="w-8 h-8 rounded-full object-cover" />}
                               <span className="font-bold text-base text-foreground">{team.shortName || team.name}</span>
                             </div>
-                            <span className="font-black text-base text-foreground">
+                            <span className="font-bold text-base text-foreground">
                               {inn.runs || 0}/{inn.wickets || 0} <span className="text-sm text-muted-foreground font-bold">({inn.overs || 0}.{(inn.balls || 0) % 6} ov)</span>
                             </span>
                           </div>
@@ -272,7 +272,7 @@ export default function Live() {
         {/* LIVE MATCHES */}
         {showLive && (
           <div className="mb-10">
-            <h2 className="text-xl font-black text-foreground capitalize tracking-tight mb-4 flex items-center gap-2">
+            <h2 className="text-xl font-bold text-foreground capitalize tracking-tight mb-4 flex items-center gap-2">
               <span className="w-2 h-6 bg-destructive rounded-full animate-pulse"></span>
               Live Now
             </h2>
@@ -281,7 +281,7 @@ export default function Live() {
                 <Link
                   key={match._id}
                   to={`/match/${match._id}`}
-                  className="block bg-card rounded-xl shadow-lg overflow-hidden border-2 border-destructive hover:shadow-xl transition-all"
+                  className="block bg-card hover:bg-accent rounded-xl overflow-hidden border-2 border-destructive transition-all"
                 >
                   <div className="p-5">
                     <div className="flex items-center justify-between mb-4">
@@ -307,7 +307,7 @@ export default function Live() {
                               <span className="font-bold text-base text-foreground">{team.shortName || team.name}</span>
                               {isBatting && <span className="text-success text-sm">*</span>}
                             </div>
-                            <span className="font-black text-base text-foreground">
+                            <span className="font-bold text-base text-foreground">
                               {inn.runs || 0}/{inn.wickets || 0} <span className="text-sm text-muted-foreground font-bold">({inn.overs || 0}.{(inn.balls || 0) % 6} ov)</span>
                             </span>
                           </div>
@@ -336,7 +336,7 @@ export default function Live() {
         {/* TODAY - UPCOMING */}
         {showTodayUpcoming && (
           <div className="mb-10">
-            <h2 className="text-xl font-black text-foreground capitalize tracking-tight mb-4 flex items-center gap-2">
+            <h2 className="text-xl font-bold text-foreground capitalize tracking-tight mb-4 flex items-center gap-2">
               <span className="w-2 h-6 bg-link rounded-full"></span>
               Today's Upcoming
             </h2>
@@ -345,7 +345,7 @@ export default function Live() {
                 <Link
                   key={match._id}
                   to={`/match/${match._id}`}
-                  className="block bg-card rounded-xl shadow-md border border-border hover:shadow-lg transition-all"
+                  className="block bg-card hover:bg-accent rounded-xl border border-border transition-all"
                 >
                   <div className="p-5">
                     <div className="flex items-center justify-between mb-3">
@@ -363,7 +363,7 @@ export default function Live() {
                           <span className="font-bold text-sm text-foreground text-center">{team.shortName || team.name}</span>
                         </div>
                       ))}
-                      <span className="text-3xl font-black text-muted-foreground">VS</span>
+                      <span className="text-3xl font-bold text-muted-foreground">VS</span>
                     </div>
                     <p className="text-center text-sm text-muted-foreground font-bold mt-2">
                       {match.venue || 'Venue TBA'}
@@ -378,7 +378,7 @@ export default function Live() {
         {/* TOMORROW */}
         {showTomorrow && (
           <div className="mb-10">
-            <h2 className="text-xl font-black text-foreground capitalize tracking-tight mb-4 flex items-center gap-2">
+            <h2 className="text-xl font-bold text-foreground capitalize tracking-tight mb-4 flex items-center gap-2">
               <span className="w-2 h-6 bg-muted-foreground rounded-full"></span>
               Tomorrow
             </h2>
@@ -386,7 +386,7 @@ export default function Live() {
               {tomorrowMatches.map(match => (
                 <div
                   key={match._id}
-                  className="bg-card rounded-xl shadow-md border border-border p-5"
+                  className="bg-card rounded-xl border border-border p-5"
                 >
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-4">
@@ -410,8 +410,8 @@ export default function Live() {
 
         {/* NO MATCHES (or none for this tab): never leave the page blank */}
         {nothingToShow && (
-          <div className="text-center py-20 bg-card rounded-2xl border border-border">
-            <p className="text-sm font-black text-muted-foreground capitalize">
+          <div className="text-center py-20 bg-card rounded-xl border border-border">
+            <p className="text-sm font-bold text-muted-foreground capitalize">
               {matches.length === 0 ? "No matches available" : EMPTY_TEXT[activeTab]}
             </p>
             {matches.length === 0 ? (

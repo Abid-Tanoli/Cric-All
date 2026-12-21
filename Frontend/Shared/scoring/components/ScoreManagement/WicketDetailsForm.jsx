@@ -1,7 +1,7 @@
 import React from 'react';
 import { WICKET_TYPES, CROSSING_WICKET_TYPES } from './constants';
 
-const inputClass = 'w-full p-3 sm:p-6 bg-background border border-border rounded-xl sm:rounded-xl text-foreground font-bold outline-none focus:border-ring';
+const inputClass = 'w-full p-3 sm:p-6 bg-background border border-border rounded-xl text-foreground font-bold outline-none focus:border-ring';
 const labelClass = 'text-sm font-bold capitalize text-muted-foreground pl-2';
 
 export default function WicketDetailsForm({
@@ -42,7 +42,7 @@ export default function WicketDetailsForm({
         <div className="space-y-8">
             <div className="grid grid-cols-2 md:grid-cols-3 gap-2 sm:gap-4">
                 {WICKET_TYPES.map(type => (
-                    <button key={type} onClick={() => setSelectedWicket(type)} className={`score-touch-btn p-3 sm:p-6 rounded-xl sm:rounded-xl border-2 font-bold capitalize text-sm sm:text-sm transition-colors ${selectedWicket === type ? 'bg-destructive border-destructive text-destructive-foreground shadow-lg' : 'bg-black/5 dark:bg-white/2 border-border text-muted-foreground hover:border-border/80'}`}>
+                    <button key={type} onClick={() => setSelectedWicket(type)} className={`score-touch-btn p-3 sm:p-6 rounded-xl border-2 font-bold capitalize text-sm sm:text-sm transition-colors ${selectedWicket === type ? 'bg-destructive border-destructive text-destructive-foreground' : 'bg-black/5 dark:bg-white/2 border-border text-muted-foreground hover:border-border/80'}`}>
                         {type}
                     </button>
                 ))}
@@ -99,7 +99,7 @@ export default function WicketDetailsForm({
                         </select>
                     </div>
                     <div className="md:col-span-2">
-                        <label htmlFor="wicket-did-cross" className="flex items-center gap-3 p-3 sm:p-5 bg-background border border-border rounded-xl sm:rounded-xl cursor-pointer">
+                        <label htmlFor="wicket-did-cross" className="flex items-center gap-3 p-3 sm:p-5 bg-background border border-border rounded-xl cursor-pointer">
                             <input
                                 id="wicket-did-cross"
                                 type="checkbox"
@@ -115,7 +115,7 @@ export default function WicketDetailsForm({
 
             <button
                 onClick={confirm}
-                className="score-touch-btn w-full py-4 sm:py-8 rounded-xl sm:rounded-[2rem] bg-destructive text-destructive-foreground font-bold font-raj text-base sm:text-2xl capitalize transition-colors mt-4 sm:mt-8"
+                className="score-touch-btn w-full py-4 sm:py-8 rounded-xl bg-destructive text-destructive-foreground font-bold font-raj text-base sm:text-2xl capitalize transition-colors mt-4 sm:mt-8"
             >
                 Confirm Wicket Details
             </button>
