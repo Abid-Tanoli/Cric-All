@@ -57,9 +57,6 @@
 .dark .hover\:bg-gray-100:hover,
 .dark .hover\:bg-slate-100:hover { background-color: color-mix(in srgb, var(--card) 85%, white) !important; }
 
-.dark .shadow-sm,
-.dark .shadow,
-.dark .shadow-md { box-shadow: 0 1px 3px 0 rgba(0,0,0,0.3); }
 .dark .shadow-lg { box-shadow: 0 4px 12px 0 rgba(0,0,0,0.4); }
 .dark .shadow-xl { box-shadow: 0 6px 16px 0 rgba(0,0,0,0.5); }
 

@@ -176,7 +176,7 @@ export default function ManageScore({ matchId, tabId }) {
         if (isValidMatchId && loadTimeout) {
             return (
                 <div className="p-4 sm:p-8 max-w-[1200px] mx-auto min-h-screen bg-background transition-colors duration-300 text-center">
-                    <div className="bg-card rounded-[2rem] sm:rounded-[2.5rem] p-6 sm:p-12 border border-border max-w-md mx-auto">
+                    <div className="bg-card rounded-xl p-6 sm:p-12 border border-border max-w-md mx-auto">
                         <div className="w-16 h-16 mx-auto mb-6 bg-destructive/10 rounded-full flex items-center justify-center">
                             <svg className="w-8 h-8 text-destructive" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5.636 5.636a9 9 0 1012.728 0M12 9v4m0 4h.01" />
@@ -212,7 +212,7 @@ export default function ManageScore({ matchId, tabId }) {
             <div className="p-4 sm:p-8 max-w-[1200px] mx-auto min-h-screen bg-background transition-colors duration-300">
                 <h1 className="text-2xl sm:text-3xl font-bold text-foreground mb-6 sm:mb-8">Select Match to Score</h1>
                 {matches.length === 0 && !loading && (
-                    <div className="bg-card rounded-[2rem] sm:rounded-[2.5rem] p-6 sm:p-12 border border-border text-center">
+                    <div className="bg-card rounded-xl p-6 sm:p-12 border border-border text-center">
                         <div className="w-16 h-16 mx-auto mb-6 bg-link/10 rounded-full flex items-center justify-center">
                             <svg className="w-8 h-8 text-link" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -289,7 +289,7 @@ export default function ManageScore({ matchId, tabId }) {
     if (isUpcoming) {
         return (
             <div className="p-4 sm:p-8 max-w-[1200px] mx-auto min-h-screen bg-background transition-colors duration-300">
-                <div className="bg-card rounded-[2rem] sm:rounded-[2.5rem] p-6 sm:p-12 border border-border max-w-2xl mx-auto text-center">
+                <div className="bg-card rounded-xl p-6 sm:p-12 border border-border max-w-2xl mx-auto text-center">
                     <div className="w-16 h-16 sm:w-20 sm:h-20 mx-auto mb-4 sm:mb-6 bg-warning/10 rounded-full flex items-center justify-center">
                         <svg className="w-8 h-8 sm:w-10 sm:h-10 text-warning" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
@@ -320,7 +320,7 @@ export default function ManageScore({ matchId, tabId }) {
                     <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center">
                         <button
                             onClick={() => navigate(adapters.buildScoreListPath())}
-                            className="px-6 py-3 bg-link text-link-foreground font-bold rounded-xl hover:bg-primary/90 transition-colors capitalize text-sm"
+                            className="px-6 py-3 bg-link text-link-foreground font-bold rounded-xl hover:bg-link/90 transition-colors capitalize text-sm"
                         >
                             Back to Match List
                         </button>
@@ -349,7 +349,7 @@ export default function ManageScore({ matchId, tabId }) {
             .some((over) => over.balls?.length > 0);
         return (
             <div className="p-4 sm:p-8 max-w-[1200px] mx-auto min-h-screen bg-background transition-colors duration-300">
-                <div className="bg-card rounded-[2rem] sm:rounded-[2.5rem] p-6 sm:p-12 border border-border max-w-2xl mx-auto text-center">
+                <div className="bg-card rounded-xl p-6 sm:p-12 border border-border max-w-2xl mx-auto text-center">
                     <div className="w-16 h-16 sm:w-20 sm:h-20 mx-auto mb-4 sm:mb-6 bg-success/10 rounded-full flex items-center justify-center">
                         <svg className="w-8 h-8 sm:w-10 sm:h-10 text-success" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -375,14 +375,14 @@ export default function ManageScore({ matchId, tabId }) {
                                 </p>
                                 <p className="text-3xl sm:text-4xl font-bold text-foreground">{inn.runs}/{inn.wickets}</p>
                                 <p className="text-sm font-bold text-muted-foreground">Overs {formatOvers(inn.balls)}</p>
-                                {inn.runRate && <p className="text-sm font-bold text-muted-foreground">RR: {inn.runRate.toFixed(2)}</p>}
+                                {inn.runRate > 0 && <p className="text-sm font-bold text-muted-foreground">RR: {inn.runRate.toFixed(2)}</p>}
                             </div>
                         ))}
                     </div>
                     <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center">
                         <button
                             onClick={() => navigate(adapters.buildScoreListPath())}
-                            className="px-6 py-3 bg-link text-link-foreground font-bold rounded-xl hover:bg-primary/90 transition-colors capitalize text-sm"
+                            className="px-6 py-3 bg-link text-link-foreground font-bold rounded-xl hover:bg-link/90 transition-colors capitalize text-sm"
                         >
                             Back to Match List
                         </button>
@@ -705,7 +705,7 @@ export default function ManageScore({ matchId, tabId }) {
                             to={buildScorePath(selectedMatch._id, tab.id)}
                             end={tab.id === 'live'}
                             onClick={() => setView('live')}
-                            className={() => `flex-1 flex items-center justify-center gap-1 sm:gap-2 py-2.5 sm:py-4 px-2 sm:px-6 rounded-full transition-colors whitespace-nowrap ${activeTab === tab.id ? 'bg-link text-link-foreground shadow-lg shadow-link/20' : 'text-muted-foreground hover:text-foreground hover:bg-black/5 dark:hover:bg-white/5'}`}
+                            className={() => `flex-1 flex items-center justify-center gap-1 sm:gap-2 py-2.5 sm:py-4 px-2 sm:px-6 rounded-full transition-colors whitespace-nowrap ${activeTab === tab.id ? 'bg-link text-link-foreground' : 'text-muted-foreground hover:text-foreground hover:bg-black/5 dark:hover:bg-white/5'}`}
                         >
                             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d={tab.icon} />
@@ -716,7 +716,7 @@ export default function ManageScore({ matchId, tabId }) {
                 </div>
 
                 {/* Tab Content Area */}
-                <div className="flex-1 bg-card rounded-[1.5rem] sm:rounded-[2rem] lg:rounded-[3.5rem] border border-border p-2 sm:p-4 md:p-8 overflow-y-auto no-scrollbar min-h-[300px] sm:min-h-[400px] lg:min-h-[600px]">
+                <div className="flex-1 bg-card rounded-xl border border-border p-2 sm:p-4 md:p-8 overflow-y-auto no-scrollbar min-h-[300px] sm:min-h-[400px] lg:min-h-[600px]">
                     {activeTab === 'live' && (
                         <LiveTab
                             battingXI={battingXI}
@@ -800,7 +800,7 @@ export default function ManageScore({ matchId, tabId }) {
                                                 const is6 = b.runs === 6 && !b.isWide && !b.isNoBall && !b.isWicket;
                                                 const notation = isW ? 'W' : b.isWide ? `${b.runs}wd` : b.isNoBall ? `${b.runs}nb` : b.isBye ? `${b.runs}b` : b.isLegBye ? `${b.runs}lb` : b.runs === 0 ? '\u2022' : String(b.runs);
                                                 return (
-                                                    <div key={b._id || `${overKey}-${bi}`} className={`w-9 h-9 rounded-lg flex items-center justify-center text-sm font-bold shrink-0 shadow-sm ${
+                                                    <div key={b._id || `${overKey}-${bi}`} className={`w-9 h-9 rounded-lg flex items-center justify-center text-sm font-bold shrink-0 ${
                                                         isW ? 'bg-destructive text-destructive-foreground' :
                                                         is6 ? 'bg-ball-six text-ball-six-foreground' :
                                                         is4 ? 'bg-link text-link-foreground' :
@@ -963,7 +963,7 @@ export default function ManageScore({ matchId, tabId }) {
             {/* Selection Modals */}
             {showSelectionModal && (
                 <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/50 dark:bg-black/90 backdrop-blur-sm">
-                    <div className="bg-card w-full max-w-4xl max-h-[92vh] rounded-t-xl sm:rounded-[2rem] lg:rounded-[3.5rem] border border-border overflow-y-auto animate-zoomIn">
+                    <div className="bg-card w-full max-w-4xl max-h-[92vh] rounded-t-xl sm:rounded-xl border border-border overflow-y-auto animate-zoomIn">
                         <div className="p-4 sm:p-8 md:p-12">
                             <div className="flex justify-between items-start gap-3 mb-4 sm:mb-8 md:mb-12">
                                 <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold font-raj capitalize text-foreground leading-none break-words">
@@ -1001,7 +1001,7 @@ export default function ManageScore({ matchId, tabId }) {
                                         const isOut = stats?.isOut || stats?.isRetired;
                                         return (!stats || stats.isRetiredHurt) && !isOut;
                                     }).map(p => (
-                                        <button key={p._id} onClick={() => setRole(p._id, showSelectionModal)} className="score-touch-btn p-4 sm:p-8 rounded-xl sm:rounded-[2rem] bg-black/5 dark:bg-white/5 border border-border hover:border-link hover:bg-link/5 transition-colors text-left min-w-0">
+                                        <button key={p._id} onClick={() => setRole(p._id, showSelectionModal)} className="score-touch-btn p-4 sm:p-8 rounded-xl bg-black/5 dark:bg-white/5 border border-border hover:border-link hover:bg-link/5 transition-colors text-left min-w-0">
                                             <div className="text-base sm:text-xl font-bold text-foreground">{p.name}</div>
                                             <div className="text-sm font-bold text-muted-foreground capitalize mt-2 select-none">
                                                 {curInn?.batting?.find(b => String(b.player?._id || b.player) === String(p._id))?.isRetiredHurt ? 'Return Retired Hurt' : 'Select Batter'}

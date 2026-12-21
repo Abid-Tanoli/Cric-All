@@ -172,21 +172,16 @@ Har PR: tests, build, 360/768/1280 light + dark screenshots, `03-UI-UX.md` §9, 
 
 D5 baaqi marhalon se alag files chhoota hai, is liye D1 ke saath chal sakta hai.
 
-**Halat (18 Dec 2026):**
+**Halat (21 Dec 2026):**
 - D0 se D6 tak sab merge ho chuke (#143, #145, #147, #149, #150, #152, #154). Saath mein #156 (detail pages load par nahi hilte) aur D4 ka baaqi kaam (#163, #164, #166, #167, #169, #170) bhi.
 - Koi deploy nahi hua, kyunki VPS band hai.
-- §10 ke paimane abhi poore nahi.
-- Ratchet ke numbers:
-  - shadow 164
-  - bigRadius 114
-  - `font-black` 493
-  - italic 28
-  - gradient 2
-  - Night band 37
-  - purane colour naam 1,462
-  - page ke hath bane buttons 237
+- Ratchet neeche aa gaya (teen PR: purani Home aur Series files, colour naam, phir type aur surfaces). Ginti ab:
+  - bigRadius, `font-black`, italic, gradient, purane colour naam: 0
+  - shadow 20: sab tairne wali cheezein (menu, dialog, sheet, toast, install banner) aur un ki dark mode CSS
+  - Night band 6: Home hero, match score band, wagon wheel ka ground, aur live score ka toast (3). Toast ka rang Abid ka faisla hai
+  - page ke hath bane buttons 224 (paimana nahi, sirf neeche ja sakti hai)
 - Lighthouse aur axe deploy ke baad live par naapne hain. 5 users ka test baaqi hai.
-- Agla kaam [HANDOFF](../product/HANDOFF.md) Prompt 8 (ratchet neeche) hai. Ads on karna Prompt 6 hai.
+- Ads on karna [HANDOFF](../product/HANDOFF.md) Prompt 6 hai.
 
 ## 10. Kaise pata chalega ke theek ho gaya
 

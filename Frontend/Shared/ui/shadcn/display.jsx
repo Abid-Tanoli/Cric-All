@@ -51,7 +51,7 @@ export function TabsTrigger({ className, ...props }) {
     <TabsPrimitive.Trigger
       data-slot="tabs-trigger"
       className={cn(
-        `inline-flex min-h-11 shrink-0 items-center justify-center whitespace-nowrap rounded-md px-3 font-semibold text-muted-foreground transition-colors hover:text-foreground disabled:opacity-50 data-[state=active]:bg-card data-[state=active]:text-foreground data-[state=active]:shadow-sm ${focusRing}`,
+        `inline-flex min-h-11 shrink-0 items-center justify-center whitespace-nowrap rounded-md px-3 font-semibold text-muted-foreground transition-colors hover:text-foreground disabled:opacity-50 data-[state=active]:bg-card data-[state=active]:text-foreground data-[state=active]:ring-1 data-[state=active]:ring-border ${focusRing}`,
         className,
       )}
       {...props}

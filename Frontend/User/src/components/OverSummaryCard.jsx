@@ -8,15 +8,15 @@ export default function OverSummaryCard({ entry }) {
   if (!entry) return null;
 
   return (
-    <section className="my-2 rounded-xl border border-border bg-background p-3 shadow-sm sm:my-3 sm:p-4">
+    <section className="my-2 rounded-xl border border-border bg-background p-3 sm:my-3 sm:p-4">
       <header className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
         <div className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-0.5">
-          <h4 className="text-sm font-black capitalize text-link sm:text-sm">
+          <h4 className="text-sm font-bold capitalize text-link sm:text-sm">
             {entry.title}
           </h4>
-          <span className="text-sm font-black text-foreground sm:text-sm">{entry.runsText}</span>
+          <span className="text-sm font-bold text-foreground sm:text-sm">{entry.runsText}</span>
         </div>
-        <span className="rounded-md bg-card px-2 py-0.5 text-sm font-black tabular-nums text-foreground ring-1 ring-border sm:text-sm">
+        <span className="rounded-md bg-card px-2 py-0.5 text-sm font-bold tabular-nums text-foreground ring-1 ring-border sm:text-sm">
           {entry.scoreText}
         </span>
       </header>
@@ -41,7 +41,7 @@ export default function OverSummaryCard({ entry }) {
         <div className="mt-3 grid gap-3 border-t border-border pt-2.5 sm:grid-cols-2">
           {entry.batters.length > 0 && (
             <div>
-              <p className="text-sm font-black capitalize text-muted-foreground">
+              <p className="text-sm font-bold capitalize text-muted-foreground">
                 At the crease
               </p>
               <ul className="mt-1 space-y-1">
@@ -65,7 +65,7 @@ export default function OverSummaryCard({ entry }) {
 
           {entry.bowlers.length > 0 && (
             <div>
-              <p className="text-sm font-black capitalize text-muted-foreground">
+              <p className="text-sm font-bold capitalize text-muted-foreground">
                 Bowling
               </p>
               <ul className="mt-1 space-y-1">

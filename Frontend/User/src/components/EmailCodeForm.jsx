@@ -133,7 +133,7 @@ export default function EmailCodeForm({ email: initialEmail = '', onVerified, co
           <button
             type="submit"
             disabled={busy || !/^\d{6}$/.test(code)}
-            className="rounded-lg bg-link px-6 py-3 text-sm font-bold capitalize text-link-foreground transition hover:bg-primary/90 disabled:opacity-60"
+            className="rounded-lg bg-link px-6 py-3 text-sm font-bold capitalize text-link-foreground transition hover:bg-link/90 disabled:opacity-60"
           >
             {busy ? 'Verifying...' : 'Verify email'}
           </button>

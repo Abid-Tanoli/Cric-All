@@ -55,7 +55,7 @@ function IosInstallGuide({ onClose }) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="cricall-install-title"
-        className="w-full max-w-sm rounded-2xl border border-border bg-card p-5 shadow-2xl"
+        className="w-full max-w-sm rounded-xl border border-border bg-card p-5 shadow-xl"
         onClick={(event) => event.stopPropagation()}
       >
         <h2
@@ -69,7 +69,7 @@ function IosInstallGuide({ onClose }) {
         </p>
         <ol className="mt-4 space-y-3 text-sm text-foreground">
           <li className="flex items-start gap-3">
-            <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-link/15 text-sm font-black text-link">
+            <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-link/15 text-sm font-bold text-link">
               1
             </span>
             <span className="flex items-center gap-2">
@@ -77,13 +77,13 @@ function IosInstallGuide({ onClose }) {
             </span>
           </li>
           <li className="flex items-start gap-3">
-            <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-link/15 text-sm font-black text-link">
+            <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-link/15 text-sm font-bold text-link">
               2
             </span>
             <span>Scroll down and tap &quot;Add to Home Screen&quot;.</span>
           </li>
           <li className="flex items-start gap-3">
-            <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-link/15 text-sm font-black text-link">
+            <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-link/15 text-sm font-bold text-link">
               3
             </span>
             <span>Tap &quot;Add&quot; — CricAll opens like an app.</span>

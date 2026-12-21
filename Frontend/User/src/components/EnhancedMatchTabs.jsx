@@ -70,7 +70,7 @@ const moreLabelClass = (index) =>
 
 // Underlined tab look (scoreboard style) on the kit Tabs trigger.
 const TAB_CLASS =
-  "rounded-none border-b-2 border-transparent px-2 sm:px-3 hover:text-foreground data-[state=active]:border-link data-[state=active]:bg-transparent data-[state=active]:text-link data-[state=active]:shadow-none";
+  "rounded-none border-b-2 border-transparent px-2 sm:px-3 hover:text-foreground data-[state=active]:border-link data-[state=active]:bg-transparent data-[state=active]:text-link data-[state=active]:ring-0";
 
 const EnhancedMatchTabs = ({ match, matchId, afterContent = null, railAd = null }) => {
   // A manually entered (paper) match has no ball-by-ball timeline, so the

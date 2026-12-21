@@ -152,15 +152,15 @@ const DetailedScorecard = ({ match }) => {
       {/* Match Summary Card */}
       <div ref={scorecardRef} className="space-y-6">
       {match.summary && (
-        <div className="bg-card rounded-xl shadow-lg overflow-hidden">
-          <div className="bg-night text-white px-6 py-4">
+        <div className="bg-card border border-border rounded-xl overflow-hidden">
+          <div className="border-b border-border bg-muted text-foreground px-6 py-4">
             <h3 className="text-lg font-bold">Match Summary</h3>
           </div>
           <div className="p-4 grid grid-cols-2 md:grid-cols-4 gap-4">
             {matchSummary.inningsSummaries.map((inn, idx) => (
               <div key={idx} className="bg-background rounded-lg p-3">
                 <p className="text-sm text-muted-foreground font-semibold capitalize">{inn.team}</p>
-                <p className="text-2xl font-black text-link dark:text-white">{inn.score}</p>
+                <p className="text-2xl font-bold text-link dark:text-white">{inn.score}</p>
                 <p className="text-sm text-muted-foreground">({(typeof inn.balls === 'number') ? `${Math.floor(inn.balls/6)}.${inn.balls%6}` : inn.overs} ov)</p>
                 {inn.powerplay && (
                   <p className="text-sm text-link mt-1 font-semibold">PP: {inn.powerplay}</p>
@@ -172,7 +172,7 @@ const DetailedScorecard = ({ match }) => {
             {matchSummary.highestScore && (
               <div className="bg-background rounded-lg p-3 border border-border">
                 <p className="text-sm text-link font-semibold">Highest Score</p>
-                <p className="text-lg font-black text-link dark:text-white">
+                <p className="text-lg font-bold text-link dark:text-white">
                   {matchSummary.highestScore.name} {matchSummary.highestScore.runs}
                 </p>
                 <p className="text-sm text-muted-foreground">
@@ -183,7 +183,7 @@ const DetailedScorecard = ({ match }) => {
             {matchSummary.bestBowling && (
               <div className="bg-success/10 rounded-lg p-3 border border-success/40">
                 <p className="text-sm text-success font-semibold">Best Bowling</p>
-                <p className="text-lg font-black text-link dark:text-white">
+                <p className="text-lg font-bold text-link dark:text-white">
                   {matchSummary.bestBowling.name} {matchSummary.bestBowling.wickets}/{matchSummary.bestBowling.runs}
                 </p>
                 <p className="text-sm text-muted-foreground">({matchSummary.bestBowling.overs} ov)</p>
@@ -203,23 +203,23 @@ const DetailedScorecard = ({ match }) => {
         const isAllOut = innings.wickets >= 10 || innings.declared;
 
         return (
-          <div key={inningsIdx} className="bg-card rounded-xl shadow-lg overflow-hidden">
+          <div key={inningsIdx} className="bg-card border border-border rounded-xl overflow-hidden">
             {/* Innings Header */}
-            <div className="bg-night text-white px-6 py-4">
+            <div className="border-b border-border bg-muted text-foreground px-6 py-4">
               <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
                 <div>
                   <h3 className="text-lg font-bold">
                     {getTeamName(innings.team)} Innings
                   </h3>
-                  <p className="text-sm text-night-muted">
+                  <p className="text-sm text-muted-foreground">
                     {inningsIdx === 0 ? '1st' : inningsIdx === 1 ? '2nd' : inningsIdx === 2 ? '3rd' : `${inningsIdx + 1}th`} Innings
                     {innings.declared && ' (Declared)'}
                     {innings.status === 'innings-break' && ' • Innings Break'}
                   </p>
                 </div>
                 <div className="text-right">
-                  <div className="text-3xl font-black">{innings.runs}/{innings.wickets}</div>
-                  <div className="text-sm text-night-muted">
+                  <div className="text-3xl font-bold">{innings.runs}/{innings.wickets}</div>
+                  <div className="text-sm text-muted-foreground">
                     ({formatOvers(innings.balls)} ov, RR: {runRate})
                     {innings.target && ` • Target: ${innings.target}`}
                   </div>
@@ -279,7 +279,7 @@ const DetailedScorecard = ({ match }) => {
                                   </div>
                                 )}
                                 {status === 'yet_to_bat' && (
-                                  <div className="text-sm text-muted-foreground mt-0.5 ml-3 italic">yet to bat</div>
+                                  <div className="text-sm text-muted-foreground mt-0.5 ml-3">yet to bat</div>
                                 )}
                               </td>
                               <td className="text-center py-2.5 px-2 font-bold text-foreground dark:text-white">{bat.runs}</td>
@@ -289,7 +289,7 @@ const DetailedScorecard = ({ match }) => {
                               <td className="text-center py-2.5 px-2 text-muted-foreground">
                                 <button 
                                   onClick={() => setSelectedPlayerForWheel(selectedPlayerForWheel === playerId ? null : playerId)}
-                                                className={`p-1.5 rounded-lg transition-all ${selectedPlayerForWheel === playerId ? 'bg-link text-link-foreground shadow-lg' : 'bg-background text-muted-foreground hover:bg-background hover:text-link'}`}
+                                                className={`p-1.5 rounded-lg transition-all ${selectedPlayerForWheel === playerId ? 'bg-link text-link-foreground' : 'bg-background text-muted-foreground hover:bg-background hover:text-link'}`}
                                   title="View Wagon Wheel"
                                 >
                                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
@@ -351,7 +351,7 @@ const DetailedScorecard = ({ match }) => {
                     const playerName = fow.player?.name || fow.playerName || '';
                     const oversStr = formatOverFigure(fow.overs);
                     return (
-                      <div key={idx} className="bg-card px-3 py-2 rounded-lg text-sm shadow-sm border border-border">
+                      <div key={idx} className="bg-card px-3 py-2 rounded-lg text-sm border border-border">
                         <span className="font-bold text-link dark:text-white">{fow.wickets}/{fow.runs}</span>
                         {playerName && (
                           <span className="text-muted-foreground ml-1">
@@ -493,7 +493,7 @@ const DetailedScorecard = ({ match }) => {
       {match.result?.description && match.status === 'completed' && (
         <div className="bg-success/10 border-2 border-success/40 rounded-xl p-6 text-center">
           <p className="text-sm text-success font-semibold mb-2">Result</p>
-          <p className="text-xl font-black text-success">
+          <p className="text-xl font-bold text-success">
             {match.result.description}
           </p>
           {match.manOfMatch && (

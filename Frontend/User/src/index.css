@@ -356,10 +356,7 @@ img {
 .dark .ring-gray-200,
 .dark .ring-slate-200 { --tw-ring-color: var(--border); }
 
-/* Shadow - subtle adjustment for dark */
-.dark .shadow-sm,
-.dark .shadow,
-.dark .shadow-md { box-shadow: 0 1px 3px 0 rgba(0,0,0,0.3); }
+/* Shadow (floating things only: menus, dialogs, toasts) - stronger on dark */
 .dark .shadow-lg { box-shadow: 0 4px 12px 0 rgba(0,0,0,0.4); }
 
 /* Known hardcoded brand colors */

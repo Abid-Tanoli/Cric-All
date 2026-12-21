@@ -109,7 +109,7 @@ const RightSidebarControls = React.memo(({
                         aria-pressed={useAICommentary}
                         title="Toggle AI commentary"
                     >
-                        <span className={`absolute top-1.5 h-8 w-8 rounded-full bg-white shadow-lg transition-colors ${useAICommentary ? 'left-7' : 'left-1'}`} />
+                        <span className={`absolute top-1.5 h-8 w-8 rounded-full bg-white border border-border transition-colors ${useAICommentary ? 'left-7' : 'left-1'}`} />
                     </button>
                 </div>
                 {!useAICommentary && (
@@ -266,7 +266,7 @@ const RightSidebarControls = React.memo(({
                                 key={value}
                                 type="button"
                                 onClick={() => setBallMovement?.(value)}
-                                className={`score-touch-btn rounded-xl px-3 py-2 text-sm font-bold capitalize transition-colors ${ballMovement === value ? 'shadow-lg bg-link text-link-foreground' : 'bg-black/5 text-muted-foreground hover:text-foreground dark:bg-white/5'}`}
+                                className={`score-touch-btn rounded-xl px-3 py-2 text-sm font-bold capitalize transition-colors ${ballMovement === value ? 'bg-link text-link-foreground' : 'bg-black/5 text-muted-foreground hover:text-foreground dark:bg-white/5'}`}
                             >
                                 {label}
                             </button>
@@ -278,7 +278,7 @@ const RightSidebarControls = React.memo(({
             <div className="sticky bottom-0 z-10 grid grid-cols-2 gap-2 rounded-xl bg-card/95 pt-2 backdrop-blur">
                 <button
                     onClick={() => setShowSelectionModal('wicket')}
-                    className={`score-run-btn min-h-[64px] rounded-xl font-bold capitalize transition-colors active:scale-95 ${selectedWicket ? 'bg-destructive text-destructive-foreground shadow-xl' : 'border-2 border-destructive/20 bg-destructive/10 font-raj text-base italic text-destructive hover:bg-destructive/20'}`}
+                    className={`score-run-btn min-h-[64px] rounded-xl font-bold capitalize transition-colors active:scale-95 ${selectedWicket ? 'bg-destructive text-destructive-foreground' : 'border-2 border-destructive/20 bg-destructive/10 font-raj text-base text-destructive hover:bg-destructive/20'}`}
                 >
                     {selectedWicket ? `OUT: ${selectedWicket}` : 'Wicket'}
                 </button>

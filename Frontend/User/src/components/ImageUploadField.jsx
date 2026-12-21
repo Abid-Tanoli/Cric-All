@@ -74,7 +74,7 @@ export default function ImageUploadField({
 
   return (
     <div>
-      <span className="mb-1 block text-sm font-black capitalize text-muted-foreground">{label}</span>
+      <span className="mb-1 block text-sm font-bold capitalize text-muted-foreground">{label}</span>
       <div className="flex flex-wrap items-center gap-3">
         {value ? (
           <div className="relative">
@@ -88,14 +88,14 @@ export default function ImageUploadField({
               onClick={remove}
               disabled={disabled || uploading}
               aria-label={`Remove ${label.toLowerCase()}`}
-              className="absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full bg-destructive text-sm font-black text-destructive-foreground shadow disabled:opacity-60"
+              className="absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full bg-destructive text-sm font-bold text-destructive-foreground disabled:opacity-60"
             >
               ×
             </button>
           </div>
         ) : null}
         <label
-          className={`flex min-h-16 cursor-pointer items-center rounded-xl border border-dashed border-border bg-background px-3 text-sm font-black capitalize text-muted-foreground ${
+          className={`flex min-h-16 cursor-pointer items-center rounded-xl border border-dashed border-border bg-background px-3 text-sm font-bold capitalize text-muted-foreground ${
             disabled || uploading ? "opacity-60" : "hover:border-link"
           }`}
         >

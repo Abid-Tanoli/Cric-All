@@ -46,10 +46,10 @@ const LiveNavbar = () => {
   const isActive = (path) => location.pathname === path;
 
   return (
-    <div className="sticky top-0 z-50 bg-card shadow-md">
+    <div className="sticky top-0 z-50 border-b border-border bg-card">
       <div className="bg-link text-link-foreground">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3">
-          <Link to="/" className="text-2xl font-black tracking-tight text-white">CricAll</Link>
+          <Link to="/" className="text-2xl font-bold tracking-tight text-white">CricAll</Link>
           <input
             type="text"
             placeholder="Search matches, teams, players..."
@@ -64,7 +64,7 @@ const LiveNavbar = () => {
             <Link
               key={item.key}
               to={item.path}
-              className={`relative flex items-center gap-2 whitespace-nowrap px-4 py-3 text-sm font-black capitalize transition-all ${
+              className={`relative flex items-center gap-2 whitespace-nowrap px-4 py-3 text-sm font-bold capitalize transition-all ${
                 isActive(item.path) ? 'text-foreground' : 'text-muted-foreground hover:text-foreground'
               }`}
             >
@@ -80,7 +80,7 @@ const LiveNavbar = () => {
               onMouseEnter={() => setShowSeriesDropdown(true)}
               onMouseLeave={() => setShowSeriesDropdown(false)}
             >
-              <button className="flex items-center gap-2 px-4 py-3 text-sm font-black capitalize text-muted-foreground hover:text-foreground">
+              <button className="flex items-center gap-2 px-4 py-3 text-sm font-bold capitalize text-muted-foreground hover:text-foreground">
                 <span className="h-2 w-2 rounded-full bg-primary" />
                 <span>{trendingSeries[0]?.name || 'Trending'}</span>
                 <span className="text-sm">v</span>

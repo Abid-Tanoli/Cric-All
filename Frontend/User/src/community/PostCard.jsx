@@ -35,11 +35,11 @@ export default function PostCard({ post, compact = false, onLike, likePending, c
   return (
     <article
       data-testid="post-card"
-      className="rounded-2xl border border-border bg-card p-4 sm:p-5 shadow-sm"
+      className="rounded-xl border border-border bg-card p-4 sm:p-5"
     >
       <header className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-sm font-black text-foreground truncate" data-testid="post-author">
+          <p className="text-sm font-bold text-foreground truncate" data-testid="post-author">
             {hiddenAuthor ? "Community member" : authorName || "Community member"}
           </p>
           <p className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-bold capitalize text-muted-foreground">
@@ -69,14 +69,14 @@ export default function PostCard({ post, compact = false, onLike, likePending, c
           </p>
         </div>
         {post.status && post.status !== "published" ? (
-          <span className="shrink-0 rounded-full border border-warning/40 bg-warning-soft px-2.5 py-1 text-sm font-black capitalize text-warning">
+          <span className="shrink-0 rounded-full border border-warning/40 bg-warning-soft px-2.5 py-1 text-sm font-bold capitalize text-warning">
             {post.status}
           </span>
         ) : null}
       </header>
 
       {post.title ? (
-        <h3 className="mt-3 text-base font-black text-foreground leading-snug">{post.title}</h3>
+        <h3 className="mt-3 text-base font-bold text-foreground leading-snug">{post.title}</h3>
       ) : null}
 
       {excerpt ? (
@@ -119,7 +119,7 @@ export default function PostCard({ post, compact = false, onLike, likePending, c
           href={post.videoUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-3 inline-flex items-center gap-2 rounded-xl border border-border bg-background px-4 py-3 text-sm font-black capitalize text-link"
+          className="mt-3 inline-flex items-center gap-2 rounded-xl border border-border bg-background px-4 py-3 text-sm font-bold capitalize text-link"
         >
           Watch on Instagram <Icon name="external" />
         </a>
@@ -140,7 +140,7 @@ export default function PostCard({ post, compact = false, onLike, likePending, c
           onClick={() => onLike?.(post)}
           disabled={likePending || !onLike}
           aria-pressed={Boolean(post.likedByMe)}
-          className={`min-h-[40px] rounded-lg px-3 text-sm font-black capitalize transition ${
+          className={`min-h-[40px] rounded-lg px-3 text-sm font-bold capitalize transition ${
             post.likedByMe
               ? "bg-link text-link-foreground"
               : "text-muted-foreground hover:text-link disabled:opacity-60"
@@ -150,7 +150,7 @@ export default function PostCard({ post, compact = false, onLike, likePending, c
         </button>
         <Link
           to={`/community/post/${post._id}`}
-          className="min-h-[40px] flex items-center px-1 text-sm font-black capitalize text-muted-foreground hover:text-link"
+          className="min-h-[40px] flex items-center px-1 text-sm font-bold capitalize text-muted-foreground hover:text-link"
         >
           Comments {post.commentCount ?? 0}
         </Link>

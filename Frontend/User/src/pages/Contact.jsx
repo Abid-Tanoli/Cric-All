@@ -8,14 +8,14 @@ export default function Contact() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <div className="mx-auto max-w-3xl px-4 py-10 sm:py-14">
-        <h1 className="text-3xl font-black font-raj sm:text-4xl">Contact CricAll</h1>
+        <h1 className="text-3xl font-bold font-raj sm:text-4xl">Contact CricAll</h1>
         <p className="mt-2 text-sm text-muted-foreground">
           Questions about CricAll? This page has the current contact details.
         </p>
 
         <div className="mt-8 space-y-7 text-sm leading-relaxed sm:text-base">
           <section>
-            <h2 className="mb-2 text-lg font-black">Email</h2>
+            <h2 className="mb-2 text-lg font-bold">Email</h2>
             {contactEmail ? (
               <p className="text-muted-foreground">
                 Write to{" "}
@@ -39,7 +39,7 @@ export default function Contact() {
           </section>
 
           <section>
-            <h2 className="mb-2 text-lg font-black">What to contact us about</h2>
+            <h2 className="mb-2 text-lg font-bold">What to contact us about</h2>
             <ul className="list-disc space-y-2 pl-5 text-muted-foreground">
               <li>Club onboarding and adding a new tournament</li>
               <li>Account and login issues</li>
@@ -49,7 +49,7 @@ export default function Contact() {
           </section>
 
           <section>
-            <h2 className="mb-2 text-lg font-black">Related pages</h2>
+            <h2 className="mb-2 text-lg font-bold">Related pages</h2>
             <p className="text-muted-foreground">
               Read our{" "}
               <Link className="font-bold text-link underline" to="/about">
