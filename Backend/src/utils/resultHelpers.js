@@ -19,6 +19,16 @@ export function computeChaseState(match, innings) {
   return { runsNeeded, ballsRemaining: left, requiredRunRate };
 }
 
+/**
+ * How far ahead the side batting second is: above 0 it has won, below 0 it is
+ * short by that many runs, 0 is level. Counted against its target, because a
+ * match cut short has a lower one than the first innings' runs plus one.
+ */
+export function chaseLead(first, second) {
+  const level = Number(second?.target) > 0 ? Number(second.target) - 1 : Number(first?.runs || 0);
+  return Number(second?.runs || 0) - level;
+}
+
 const teamName = (innings, fallback) =>
   innings?.team?.name || innings?.team?.shortName || fallback;
 
@@ -29,8 +39,9 @@ export function buildMatchResult({ innings1, innings2, match, maxWickets = 10, s
   const second = innings2;
   const firstName = teamName(first, "Team 1");
   const secondName = teamName(second, "Team 2");
+  const lead = chaseLead(first, second);
 
-  if (Number(second.runs || 0) > Number(first.runs || 0)) {
+  if (lead > 0) {
     const wicketsLeft = Math.max(0, Number(maxWickets || 10) - Number(second.wickets || 0));
     const wicketsWord = wicketsLeft === 1 ? "wicket" : "wickets";
     const left = ballsRemaining(match, second);
@@ -42,8 +53,8 @@ export function buildMatchResult({ innings1, innings2, match, maxWickets = 10, s
     };
   }
 
-  if (Number(first.runs || 0) > Number(second.runs || 0)) {
-    const runMargin = Number(first.runs || 0) - Number(second.runs || 0);
+  if (lead < 0) {
+    const runMargin = -lead;
     return {
       winner: first.team,
       margin: `${runMargin} runs`,

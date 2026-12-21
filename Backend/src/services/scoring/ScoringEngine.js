@@ -160,10 +160,7 @@ class ScoringEngine {
 
     this._updatePowerplay(innings);
     this._updateRunRate(innings);
-    this._checkTarget(innings, inningsIndex);
-
-    const inningsComplete = this._checkInningsComplete(innings, inningsIndex);
-    if (inningsComplete) this._endInnings(innings, inningsIndex);
+    const inningsComplete = this.endInningsIfOver(inningsIndex);
 
     const eventType = this._getBallEventType(ballRecord, ballType);
     this.events.push({ type: 'ballEvent', event: eventType, ball: ballRecord });
@@ -592,6 +589,26 @@ class ScoringEngine {
     if (!this.format.oversFromMatch) return null;
     const overs = Number(this.match.totalOvers);
     return Number.isInteger(overs) && overs > 0 ? overs : null;
+  }
+
+  /** Ends the innings, and the match with it, when it is over. */
+  endInningsIfOver(inningsIndex) {
+    const innings = this.match.innings[inningsIndex];
+    this._checkTarget(innings, inningsIndex);
+    const isOver = this._checkInningsComplete(innings, inningsIndex);
+    if (isOver) this._endInnings(innings, inningsIndex);
+    return isOver;
+  }
+
+  /**
+   * Whether the innings is over by its figures alone, whatever its saved
+   * status. One with more balls than its overs allow is not a finished innings.
+   */
+  isInningsOver(inningsIndex) {
+    const innings = { ...this.match.innings[inningsIndex], status: 'live' };
+    const overs = this._oversLimit();
+    if (overs !== null && innings.balls > overs * 6) return false;
+    return this._checkInningsComplete(innings, inningsIndex);
   }
 
   _checkInningsComplete(innings, inningsIndex) {

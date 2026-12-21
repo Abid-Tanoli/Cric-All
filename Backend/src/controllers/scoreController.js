@@ -21,6 +21,7 @@ import { computeBallAccounting, isMaidenOver } from "../services/scoring/ballAcc
 import { strikeAfterEdit, STRIKER_ONLY_DISMISSALS } from "../services/scoring/strike.js";
 import { moveToOtherBatter, shotsByBall, layOutShots, syncDeliveries } from "../services/scoring/ballEdits.js";
 import { rebuildPartnerships } from "../services/scoring/partnerships.js";
+import { resultFigures, settleResultAfterEdit } from "../services/scoring/editResult.js";
 import { inningsOrderProblem, laterInningsProblem } from "../services/scoring/inningsOrder.js";
 
 // Match-level AI commentary is opt-in. Documents saved before the field existed
@@ -1443,6 +1444,19 @@ export const revertLastBall = async (req, res) => {
       match.status = "live";
       match.currentInnings = inningsIndex;
       if (matchWasEnded) match.result = null;
+      if (matchWasEnded && inningsIndex > 1) {
+        // Still a super over. Without this, ending it again went back to the
+        // main match's tie.
+        const superOverNumber = Math.floor((inningsIndex - 2) / 2) + 1;
+        match.result = {
+          winner: null,
+          resultType: "super_over",
+          description: `Super Over ${superOverNumber}: ${inningsIndex % 2 ? "2nd" : "1st"} Innings in progress`,
+        };
+        match.tieResolution = "super_over";
+        const superOver = match.superOvers?.find((so) => so.superOverNumber === superOverNumber);
+        if (superOver) superOver.result = undefined;
+      }
       if (inningsIndex === 0) {
         // The end of the first innings auto-set a target and advanced the match.
         innings.target = 0;
@@ -1906,10 +1920,12 @@ export const editBall = async (req, res) => {
   }
   try {
     let { inningsIndex, overNumber, ballNumber, runs = 0, isWide = false, isNoBall = false, isBye = false, isLegBye = false, isWicket = false, wicketType = '', commentary: manualSummary, vividCommentary: manualVivid } = req.body;
-    const match = await Match.findById(matchId);
+    // The teams' names are for the result, if the edit ends the match.
+    const match = await Match.findById(matchId).populate("innings.team", "name shortName");
     if (!match) return res.status(404).json({ message: 'Match not found' });
     const innings = match.innings[inningsIndex];
     if (!innings) return res.status(400).json({ message: 'Invalid innings index' });
+    const figuresBefore = resultFigures(match);
     const over = innings.oversHistory.find(o => o.overNumber === overNumber);
     if (!over) return res.status(404).json({ message: 'Over not found' });
     const ballIdx = over.balls.findIndex(b => b.ballNumber === ballNumber);
@@ -2098,6 +2114,14 @@ export const editBall = async (req, res) => {
     layOutShots(innings, pairIds, shots);
     const totOvFloat = innings.overs + (innings.balls % 6) / 6;
     innings.runRate = totOvFloat > 0 ? (innings.runs / totOvFloat).toFixed(2) : 0;
+
+    // Another score can finish the innings or the match, or take away a result
+    // that already stands. Nothing is saved yet, so a refused edit leaves the
+    // match as it was.
+    const { refused, inningsEnded } = runsDelta || legalDelta
+      ? settleResultAfterEdit(match, inningsIndex, figuresBefore)
+      : { refused: null, inningsEnded: false };
+    if (refused) return res.status(409).json(refused);
     await match.save({ validateModifiedOnly: true });
 
     try {
@@ -2116,14 +2140,28 @@ export const editBall = async (req, res) => {
       : null;
 
     try { const io = getIO(); io.to(`match-${matchId}`).emit('match:ballEdited', { matchId, inningsIndex, overNumber, ballNumber }); io.emit('match:updated', match); } catch (err) { console.error("Socket emit error (ballEdited):", err.message); }
-    // The scorer should look up from the screen when the strike has moved.
+    if (inningsEnded) {
+      // The same news a ball that ends the innings sends.
+      const endedIndex = figuresBefore.currentInnings;
+      const { runs: endedRuns, wickets } = match.innings[endedIndex];
+      const ended = { inningsIndex: endedIndex, runs: endedRuns, wickets };
+      if (match.status === "completed") emitMatchEnd(matchId, { ...ended, result: match.result });
+      else emitInningsEnd(matchId, ended);
+    }
+    // The scorer should look up from the screen when the strike has moved, and
+    // when the edit has finished the innings.
     const strikeChanged = creaseSwaps || moved.length > 0;
-    const message = creaseSwaps && innings.status !== "completed"
-      ? "Ball updated. The strike has changed: check who is facing."
-      : moved.length
-        ? `Ball updated. ${moved.length} later ${moved.length === 1 ? "ball" : "balls"} moved to the other batter.`
-        : "Ball updated successfully";
-    res.status(200).json({ match, message, strikeChanged, postMatch });
+    let message = "Ball updated successfully";
+    if (inningsEnded) {
+      message = match.status === "completed"
+        ? `Ball updated. The match is over: ${match.result.description}.`
+        : "Ball updated. The innings is over.";
+    } else if (creaseSwaps && innings.status !== "completed") {
+      message = "Ball updated. The strike has changed: check who is facing.";
+    } else if (moved.length) {
+      message = `Ball updated. ${moved.length} later ${moved.length === 1 ? "ball" : "balls"} moved to the other batter.`;
+    }
+    res.status(200).json({ match, message, strikeChanged, inningsEnded, postMatch });
 
     // Fire off async task to regenerate commentary for the edited ball only when
     // this match has AI commentary on and no manual summary was provided.
