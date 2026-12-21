@@ -159,11 +159,21 @@ const WICKET_CHOICES = [
 ];
 const WICKET_ALIASES = { "run out": "runOut", run_out: "runOut", "hit wicket": "hitWicket", hit_wicket: "hitWicket" };
 const wicketChoice = (type) => WICKET_ALIASES[String(type || "").toLowerCase()] || type || "";
+const playerId = (player) => String(player?._id || player || "");
+// The non-striker can be run out, but only the batter on strike can be caught,
+// bowled and so on (the server refuses that in an edit too).
+const isNonStrikerOut = (ball) => !!ball.isWicket && !!playerId(ball.dismissedPlayer)
+    && playerId(ball.dismissedPlayer) !== playerId(ball.batsmanOnStrike);
 // A rarer way out (retired out, obstructing the field) stays a choice, so an
 // edit to the runs does not lose it.
-const wicketOptions = (current) => (current && !WICKET_CHOICES.some((c) => c.value === current)
-    ? [...WICKET_CHOICES, { value: current, label: current }]
-    : WICKET_CHOICES);
+const wicketOptions = (current, nonStrikerOut) => {
+    const choices = nonStrikerOut
+        ? WICKET_CHOICES.filter((c) => c.value === "runOut" || c.value === current)
+        : WICKET_CHOICES;
+    return current && !choices.some((c) => c.value === current)
+        ? [...choices, { value: current, label: current }]
+        : choices;
+};
 
 export function EditBallModal({ ball, overNum, ballNum, displayBallNum, onSave, onClose }) {
     const initialRuns = ball.isWide
@@ -175,7 +185,9 @@ export function EditBallModal({ ball, overNum, ballNum, displayBallNum, onSave, 
     const [extra, setExtra] = useState(ball.isWide ? "WIDE" : ball.isNoBall ? "NO BALL" : ball.isBye ? "BYE" : ball.isLegBye ? "LEG BYE" : "");
     // A wicket stays a wicket here: Undo adds or takes one away (the server
     // refuses it in an edit), so only how a batter was out can change.
-    const [wicket, setWicket] = useState(ball.isWicket ? wicketChoice(ball.wicketType) : "");
+    const savedWicket = ball.isWicket ? wicketChoice(ball.wicketType) : "";
+    const [wicket, setWicket] = useState(savedWicket);
+    const nonStrikerOut = isNonStrikerOut(ball);
     const [commentary, setCommentary] = useState(ball.commentary ?? "");
     const [vividCommentary, setVividCommentary] = useState(ball.vividCommentary ?? "");
     const [saving, setSaving] = useState(false);
@@ -236,15 +248,18 @@ export function EditBallModal({ ball, overNum, ballNum, displayBallNum, onSave, 
                             <>
                                 <label className="text-sm font-bold text-muted-foreground mb-2 block">Wicket</label>
                                 <select aria-label="Wicket" value={wicket} onChange={e => setWicket(e.target.value)} className="w-full bg-background border border-input rounded-xl p-3 text-foreground font-bold outline-none">
-                                    {wicketOptions(wicket).map(w => <option key={w.value} value={w.value} className="bg-card">{w.label}</option>)}
+                                    {wicketOptions(savedWicket, nonStrikerOut).map(w => <option key={w.value} value={w.value} className="bg-card">{w.label}</option>)}
                                 </select>
                             </>
                         ) : (
                             <p className="text-sm font-bold text-muted-foreground mb-2">Wicket</p>
                         )}
                         <p className="mt-2 text-sm text-muted-foreground">
+                            {nonStrikerOut && "The non-striker was out, so this cannot be caught, bowled, LBW, stumped or hit wicket. "}
                             {ball.isWicket
-                                ? "To take this wicket away, undo back to this ball and score it again."
+                                ? nonStrikerOut
+                                    ? "To change who was out or take the wicket away, undo back to this ball and score it again."
+                                    : "To take this wicket away, undo back to this ball and score it again."
                                 : "No wicket. To add a wicket, undo back to this ball and score it again."}
                         </p>
                     </div>

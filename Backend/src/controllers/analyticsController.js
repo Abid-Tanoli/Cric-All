@@ -11,9 +11,9 @@ import { isPrivateDraft } from "./matchController.js";
 
 // The stands of one innings, in the shape these routes have always sent (the
 // Partnership collection's fields). They come from the match's own stands,
-// which scoring, undo and edit keep right (#161). The per-ball Partnership
-// collection dropped the wicket ball and each stand's first ball, so it is
-// read only for an old match that has no stands of its own.
+// which scoring, undo and edit keep right (#161). The separate Partnership
+// collection dropped the wicket ball and each stand's first ball, so scoring no
+// longer writes it. It is read only for an old match with no stands of its own.
 const STAND_FIELDS = "manualDraft isDraft opponentRequest.status innings.partnerships";
 
 async function inningsStands(req) {

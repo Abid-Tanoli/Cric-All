@@ -184,7 +184,9 @@ function mapOversHistory(engineOvers, deliveryData) {
       balls,
       runsScored: ov.runsScored || 0,
       wickets: ov.wickets || 0,
-      maidenOver: ov.isMaiden || false,
+      // The engine marks only the over it just completed (`isMaiden`); an
+      // earlier one is read back with `maidenOver`.
+      maidenOver: ov.isMaiden || ov.maidenOver || false,
       summary: ov.summary || '',
     };
   });
