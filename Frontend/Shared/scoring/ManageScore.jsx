@@ -22,6 +22,7 @@ import { getInningsBreakData } from './utils/inningsBreak';
 import { getLastOverBowlerId, isNextBowlerRequired } from './utils/nextBowler';
 import { useScoringAdapters } from './ScoringAdapters';
 import ShareButton from '@shared/components/ShareButton';
+import { Button } from '@shared/ui/shadcn';
 import { usePwaUpdateHold } from '@shared/pwa/PwaUpdatePrompt';
 
 export default function ManageScore({ matchId, tabId }) {
@@ -343,6 +344,9 @@ export default function ManageScore({ matchId, tabId }) {
     }
 
     if (isCompleted) {
+        // A match entered as a finished scorecard has no balls to undo.
+        const canUndoLastBall = (selectedMatch.innings?.[selectedMatch.currentInnings]?.oversHistory || [])
+            .some((over) => over.balls?.length > 0);
         return (
             <div className="p-4 sm:p-8 max-w-[1200px] mx-auto min-h-screen bg-background transition-colors duration-300">
                 <div className="bg-card rounded-xl p-6 sm:p-12 border border-border max-w-2xl mx-auto text-center">
@@ -404,7 +408,26 @@ export default function ManageScore({ matchId, tabId }) {
                             />
                         )}
                     </div>
+                    {canUndoLastBall && (
+                        <div className="mt-6 border-t border-border pt-6">
+                            <Button variant="outline" size="lg" className="w-full sm:w-auto" onClick={() => handleRevert()} disabled={reverting}>
+                                {reverting ? 'Undoing…' : 'Undo last ball'}
+                            </Button>
+                            <p className="mt-2 text-sm text-muted-foreground">
+                                If the match ended on a mistake, undo opens it again so you can correct the score.
+                            </p>
+                        </div>
+                    )}
                 </div>
+                {adapters.ConfirmModal && <adapters.ConfirmModal
+                    open={confirmModal.open}
+                    title={confirmModal.title}
+                    message={confirmModal.message}
+                    confirmLabel={confirmModal.confirmLabel}
+                    variant={confirmModal.variant}
+                    onConfirm={confirmModal.onConfirm}
+                    onCancel={() => setConfirmModal({ open: false })}
+                />}
             </div>
         );
     }

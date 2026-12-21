@@ -650,7 +650,10 @@ export default function useMatchScoring({ matchId, tabId }) {
 
     const handleRevert = (inningsIndex = selectedMatch?.currentInnings) => {
         if (!selectedMatch) return;
-        setConfirmModal({ open: true, title: 'Undo Last Ball', message: 'Are you sure you want to undo the last ball? All associated stats will be reversed.', confirmLabel: 'Undo', variant: 'danger', onConfirm: async () => { setConfirmModal({ open: false }); doRevert(inningsIndex); } });
+        const message = selectedMatch.status === 'completed'
+            ? 'This match is over. Undoing its last ball opens it again and takes the result back until you finish it. Undo the last ball?'
+            : 'Are you sure you want to undo the last ball? All associated stats will be reversed.';
+        setConfirmModal({ open: true, title: 'Undo Last Ball', message, confirmLabel: 'Undo', variant: 'danger', onConfirm: async () => { setConfirmModal({ open: false }); doRevert(inningsIndex); } });
     };
 
     const doRevert = async (inningsIndex = selectedMatch?.currentInnings) => {
@@ -708,9 +711,9 @@ export default function useMatchScoring({ matchId, tabId }) {
             );
             setSelectedMatch(res.data.match);
             setToast('Ball updated successfully!');
-            // An odd run more or less puts the other batter on strike: the
-            // scorer has to see that before the next ball.
-            if (res.data.strikeChanged) showToast(res.data.message, 'info');
+            // The scorer has to see it when an edit puts the other batter on
+            // strike, or finishes the innings or the match.
+            if (res.data.strikeChanged || res.data.inningsEnded) showToast(res.data.message, 'info');
         } catch (err) {
             showToast(err.response?.data?.message || err.message, 'error');
         }

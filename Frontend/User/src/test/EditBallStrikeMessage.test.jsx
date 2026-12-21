@@ -4,8 +4,9 @@ import { renderHook, act, waitFor } from "@testing-library/react";
 import { ScoringAdaptersProvider } from "@shared/scoring/ScoringAdapters";
 import useMatchScoring from "@shared/scoring/hooks/useMatchScoring";
 
-// An edit that adds or takes away an odd run puts the other batter on strike
-// (21 Dec 2026). The scorer is told, because the next ball goes to that batter.
+// An edit that adds or takes away an odd run puts the other batter on strike,
+// and one that takes a chase to its target ends the match (21 Dec 2026). The
+// scorer is told, because the next ball goes to another batter or to nobody.
 
 const MATCH_ID = "m-edit-1";
 const match = {
@@ -59,7 +60,12 @@ describe("after a ball is edited", () => {
     expect(await editWith({ strikeChanged: true, message })).toHaveBeenCalledWith(message, "info");
   });
 
-  it("says nothing about the strike when it has not", async () => {
-    expect(await editWith({ strikeChanged: false, message: "Ball updated successfully" })).not.toHaveBeenCalled();
+  it("tells the scorer when the edit has ended the match", async () => {
+    const message = "Ball updated. The match is over: Beta won by 9 wickets (4 balls remaining).";
+    expect(await editWith({ strikeChanged: false, inningsEnded: true, message })).toHaveBeenCalledWith(message, "info");
+  });
+
+  it("says nothing more when neither has happened", async () => {
+    expect(await editWith({ strikeChanged: false, inningsEnded: false, message: "Ball updated successfully" })).not.toHaveBeenCalled();
   });
 });
