@@ -32,7 +32,6 @@ describe('ads placements (design D6)', () => {
       ['/matches/123', 'match', 'slot-match'],
       ['/teams/42', 'detail', 'slot-team'],
       ['/club/crescent-club', 'detail', 'slot-team'],
-      ['/players/42', 'detail', 'slot-team'],
       ['/series/abc', 'detail', 'slot-list'],
       ['/series/abc/points-table', 'detail', 'slot-list'],
     ]
@@ -43,12 +42,27 @@ describe('ads placements (design D6)', () => {
 
   it('has a rail unit (Z4) on detail and match pages only', async () => {
     const { getPlacement } = await loadPlacements()
-    for (const path of ['/match/1', '/teams/42', '/club/abc', '/players/9', '/series/abc']) {
+    for (const path of ['/match/1', '/teams/42', '/club/abc', '/series/abc']) {
       expect(getPlacement(path, 'rail'), path).toMatchObject({ slot: 'slot-rail', zone: 'rail' })
     }
     for (const path of ['/', '/live', '/teams', '/rankings', '/organization']) {
       expect(getPlacement(path, 'rail'), path).toBeNull()
     }
+  })
+
+  // Abid, 21 Dec 2026: many players are school-age and the app cannot tell who
+  // is (the age group is "Open" unless someone sets it), so no page about one
+  // player carries ads. The Players list keeps its own.
+  it('puts no unit on a player page', async () => {
+    const { getPlacement, isDenylisted } = await loadPlacements()
+    for (const path of ['/players/42', '/players/42/', '/players/6b28ff3567def9a8325914e3', '/compare/1/2']) {
+      for (const zone of ['content', 'rail', 'route']) {
+        expect(getPlacement(path, zone), `${path} ${zone}`).toBeNull()
+      }
+    }
+    expect(isDenylisted('/players/42')).toBe(true)
+    expect(isDenylisted('/players')).toBe(false)
+    expect(isDenylisted('/players/')).toBe(false)
   })
 
   it('gives owner pages one unit from the app shell and nothing in their content', async () => {

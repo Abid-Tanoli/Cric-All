@@ -125,9 +125,9 @@ Ek dev-only page `/_kit` sab patterns 360/768/1280 par dikhaye, taake naya page 
 | Zone | Phone (<640) | Tablet (640-1023) | Desktop (≥1024) | Pages |
 |---|---|---|---|---|
 | Z1 list ke beech | Pehla 6th row ke baad, phir har ~2 screen (takreeban 1,500px) ke baad; 300x250 | 728x90 | 728x90 | List pages (A) |
-| Z2 detail ke andar | Stat tiles ke baad, 300x250 | 728x90 | 728x90 | Team, club, player, series (B) |
+| Z2 detail ke andar | Stat tiles ke baad, 300x250 | 728x90 | 728x90 | Team, club, series (B) |
 | Z3 match | Pehli innings ke scorecard ke baad, 300x250 | 728x90 | Rail mein (Z4) | Match (C) |
-| Z4 desktop rail | nahi | nahi | 1280+ par daayen ek hi unit: 300x600 (na bhare to 300x250), header ke neeche sticky | B aur C |
+| Z4 desktop rail | nahi | nahi | 1280+ par daayen ek hi unit: 300x600 (na bhare to 300x250), header ke neeche sticky | B (player ke siwa) aur C |
 | Z5 Home | Latest results ke baad, 300x250 | 728x90 | Daayen column mein 300x250 | Home |
 
 **Qaide:**
@@ -135,6 +135,7 @@ Ek dev-only page `/_kit` sab patterns 360/768/1280 par dikhaye, taake naya page 
 - Ad aur kisi button ya link ke beech kam az kam 24px (galti se click AdSense policy ke khilaf hai). 100px wala margin hata kar 24-32px.
 - "Advertisement" label 14px, muted.
 - Score band, BottomNav aur sticky Submit bar ke saath ya upar kabhi nahi. Anchor aur vignette (Auto ads) band: phone par anchor ad BottomNav ko dhak deta hai.
+- Player page par ad nahi (Abid, 21 Dec 2026): kai khilari school ke bache hain aur app ko umar pakki nahi pata.
 - Khali page (empty state, error, 404) par ad nahi (policy: content ke baghair ad nahi).
 - Ginti (faisla 3): phone par content ki lambai ke hisaab se, har ~2 screen ke baad ek, max 3 (chhote page par 1). Tablet aur desktop par max 2 in-content + rail. Owner pages 1. Forms, scoring, auth aur khali pages 0.
 - Page ke upar banner, anchor, vignette aur popup kabhi nahi: pehli screen sirf content.
