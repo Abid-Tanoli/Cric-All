@@ -90,7 +90,7 @@ describe("/summary page", () => {
       </MemoryRouter>,
     );
 
-    const card = async (name) => (await screen.findByRole("heading", { level: 3, name })).parentElement.parentElement.textContent;
+    const card = async (name) => (await screen.findByRole("heading", { level: 2, name })).closest("section").textContent;
     expect(await card("Khan Associates")).toContain("235/10");
     expect(await card("Baldia Zalmi")).toContain("232/10");
   });

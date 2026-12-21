@@ -63,7 +63,7 @@ export function DialogContent({ className, children, showClose = true, ...props 
         data-slot="dialog-content"
         className={cn(
           // Bottom sheet on phones, centred dialog from 640px.
-          'fixed inset-x-0 bottom-0 z-[116] flex max-h-[90dvh] flex-col gap-4 overflow-y-auto rounded-t-2xl border border-border bg-card p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] text-foreground shadow-xl outline-none',
+          'fixed inset-x-0 bottom-0 z-[116] flex max-h-[90dvh] flex-col gap-4 overflow-y-auto rounded-t-xl border border-border bg-card p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] text-foreground shadow-xl outline-none',
           'sm:inset-x-auto sm:bottom-auto sm:left-1/2 sm:top-1/2 sm:w-full sm:max-w-lg sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-ui',
           className,
         )}
@@ -101,7 +101,7 @@ const sheetVariants = cva(
       side: {
         right: 'inset-y-0 right-0 h-full w-[85vw] max-w-sm border-l',
         left: 'inset-y-0 left-0 h-full w-[85vw] max-w-sm border-r',
-        bottom: 'inset-x-0 bottom-0 max-h-[90dvh] rounded-t-2xl border-t pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))]',
+        bottom: 'inset-x-0 bottom-0 max-h-[90dvh] rounded-t-xl border-t pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))]',
         top: 'inset-x-0 top-0 max-h-[90dvh] border-b',
       },
     },

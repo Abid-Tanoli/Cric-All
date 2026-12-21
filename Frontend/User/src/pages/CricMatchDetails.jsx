@@ -1,13 +1,21 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
-import { Link, useLocation, useParams } from "react-router-dom";
+import { useLocation, useParams } from "react-router-dom";
 import Loader from "../components/cricapi/Loader";
 import ErrorState from "../components/cricapi/ErrorState";
 import ScorecardTable from "../components/cricapi/ScorecardTable";
 import SquadList from "../components/cricapi/SquadList";
 import LiveScoreCard from "../components/cricapi/LiveScoreCard";
 import { getMatchPoints, getMatchScorecard, getMatchSquad, searchPlayers } from "../services/cricApi";
+import { DetailTabs, PageHeader } from "@shared/ui/patterns";
 
 const TABS = ["overview", "scorecard", "squads", "points", "players"];
+const TAB_ITEMS = [
+  { value: "overview", label: "Overview" },
+  { value: "scorecard", label: "Scorecard" },
+  { value: "squads", label: "Squads" },
+  { value: "points", label: "Points" },
+  { value: "players", label: "Players" },
+];
 
 export default function CricMatchDetails() {
   const { matchId } = useParams();
@@ -69,36 +77,14 @@ export default function CricMatchDetails() {
   const pointsRows = useMemo(() => Array.isArray(points?.points) ? points.points : [], [points]);
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="page-container pb-8">
+      <PageHeader
+        title={match?.name || "Match details"}
+        description={match ? [match.matchType || "Match", match.venue].filter(Boolean).join(" · ") : undefined}
+      />
 
-      <section className="bg-night py-8 text-white">
-        <div className="mx-auto max-w-7xl px-4">
-          <Link to="/series" className="text-sm font-black text-night-muted hover:text-white">Back to series</Link>
-          <h1 className="mt-4 text-3xl font-black capitalize tracking-tight">{match?.name || "Match Details"}</h1>
-          {match && (
-            <p className="mt-2 text-sm font-semibold text-night-muted">
-              {match.matchType || "Match"} {match.venue ? `- ${match.venue}` : ""}
-            </p>
-          )}
-        </div>
-      </section>
-
-      <nav className="sticky top-0 z-30 border-b border-border bg-card/95 backdrop-blur">
-        <div className="mx-auto flex max-w-7xl gap-2 overflow-x-auto px-4 py-2">
-          {TABS.map((tab) => (
-            <button
-              key={tab}
-              type="button"
-              onClick={() => setActiveTab(tab)}
-              className={`whitespace-nowrap rounded-xl px-4 py-2 text-sm font-black capitalize ${activeTab === tab ? "bg-link text-link-foreground" : "text-muted-foreground hover:bg-background"}`}
-            >
-              {tab}
-            </button>
-          ))}
-        </div>
-      </nav>
-
-      <main className="mx-auto max-w-7xl px-4 py-8">
+      <DetailTabs label="Match sections" tabs={TAB_ITEMS} value={activeTab} onValueChange={setActiveTab}>
+      <div className="pt-4">
         {loading ? (
           <Loader label="Loading match details..." />
         ) : error ? (
@@ -113,13 +99,13 @@ export default function CricMatchDetails() {
                   <InfoTile label="Date" value={match?.date ? new Date(match.date).toLocaleString() : "TBC"} />
                   <InfoTile label="Venue" value={match?.venue || "Venue TBA"} />
                 </div>
-                <div className="rounded-2xl bg-card p-5 shadow-sm ring-1 ring-border">
-                  <h2 className="mb-3 text-sm font-black text-muted-foreground">Scores</h2>
+                <div className="rounded-xl bg-card p-5 ring-1 ring-border">
+                  <h2 className="mb-3 text-sm font-bold text-muted-foreground">Scores</h2>
                   <div className="space-y-2">
                     {scoreRows.length ? scoreRows.map((score, index) => (
                       <div key={`${score.team}-${index}`} className="flex justify-between rounded-xl bg-background px-4 py-3">
-                        <span className="font-black text-foreground">{score.team || `Innings ${index + 1}`}</span>
-                        <span className="font-black text-foreground">{score.runs}/{score.wickets} ({score.overs})</span>
+                        <span className="font-bold text-foreground">{score.team || `Innings ${index + 1}`}</span>
+                        <span className="font-bold text-foreground">{score.runs}/{score.wickets} ({score.overs})</span>
                       </div>
                     )) : <p className="text-sm font-bold text-muted-foreground">No score available yet.</p>}
                   </div>
@@ -131,8 +117,8 @@ export default function CricMatchDetails() {
             {activeTab === "squads" && <SquadList squads={squads?.squads || []} />}
 
             {activeTab === "points" && (
-              <div className="rounded-2xl bg-card p-5 shadow-sm ring-1 ring-border">
-                <h2 className="mb-4 text-sm font-black text-muted-foreground">Fantasy / Match Points</h2>
+              <div className="rounded-xl bg-card p-5 ring-1 ring-border">
+                <h2 className="mb-4 text-sm font-bold text-muted-foreground">Fantasy / Match Points</h2>
                 {pointsRows.length ? (
                   <div className="overflow-x-auto">
                     <pre className="rounded-xl bg-background p-4 text-sm text-foreground">{JSON.stringify(pointsRows, null, 2)}</pre>
@@ -144,8 +130,8 @@ export default function CricMatchDetails() {
             )}
 
             {activeTab === "players" && (
-              <div className="rounded-2xl bg-card p-5 shadow-sm ring-1 ring-border">
-                <label className="mb-2 block text-sm font-black text-muted-foreground">Player Search</label>
+              <div className="rounded-xl bg-card p-5 ring-1 ring-border">
+                <label className="mb-2 block text-sm font-bold text-muted-foreground">Player Search</label>
                 <input
                   value={playerSearch}
                   onChange={(event) => setPlayerSearch(event.target.value)}
@@ -155,7 +141,7 @@ export default function CricMatchDetails() {
                 <div className="mt-4 divide-y divide-border">
                   {players.map((player) => (
                     <div key={player.id || player.name} className="flex justify-between py-3">
-                      <span className="font-black text-foreground">{player.name}</span>
+                      <span className="font-bold text-foreground">{player.name}</span>
                       <span className="text-sm font-bold text-muted-foreground">{player.country || "CricAll"}</span>
                     </div>
                   ))}
@@ -165,16 +151,17 @@ export default function CricMatchDetails() {
             )}
           </>
         )}
-      </main>
+      </div>
+      </DetailTabs>
     </div>
   );
 }
 
 function InfoTile({ label, value }) {
   return (
-    <div className="rounded-2xl bg-card p-5 shadow-sm ring-1 ring-border">
-      <p className="text-sm font-black capitalize text-muted-foreground">{label}</p>
-      <p className="mt-2 text-sm font-black text-link">{value}</p>
+    <div className="rounded-xl bg-card p-5 ring-1 ring-border">
+      <p className="text-sm font-bold capitalize text-muted-foreground">{label}</p>
+      <p className="mt-2 text-sm font-bold text-link">{value}</p>
     </div>
   );
 }

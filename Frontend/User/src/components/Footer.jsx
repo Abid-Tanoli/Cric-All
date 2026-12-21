@@ -15,7 +15,7 @@ export default function Footer() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6 sm:gap-8">
           <div className="col-span-2 sm:col-span-1">
-            <Link to="/" className="inline-flex items-center gap-2 text-xl font-black font-raj italic text-foreground tracking-tighter">
+            <Link to="/" className="inline-flex items-center gap-2 text-xl font-bold font-raj text-foreground tracking-tighter">
               <BrandMark size={24} chip />
               <span>CricAll<span className="text-link">.</span></span>
             </Link>
@@ -24,7 +24,7 @@ export default function Footer() {
             </p>
           </div>
           <div>
-            <h2 className="text-sm font-black text-muted-foreground mb-3">Matches</h2>
+            <h2 className="text-sm font-bold text-muted-foreground mb-3">Matches</h2>
             <ul className="space-y-2">
               <li><Link to="/live" className="text-sm sm:text-sm text-foreground hover:text-link transition-colors">Live Scores</Link></li>
               <li><Link to="/series" className="text-sm sm:text-sm text-foreground hover:text-link transition-colors">Series</Link></li>
@@ -34,7 +34,7 @@ export default function Footer() {
             </ul>
           </div>
           <div>
-            <h2 className="text-sm font-black text-muted-foreground mb-3">Teams</h2>
+            <h2 className="text-sm font-bold text-muted-foreground mb-3">Teams</h2>
             <ul className="space-y-2">
               <li><Link to="/teams" className="text-sm sm:text-sm text-foreground hover:text-link transition-colors">All Teams</Link></li>
               {showInternational && (
@@ -44,7 +44,7 @@ export default function Footer() {
             </ul>
           </div>
           <div>
-            <h2 className="text-sm font-black text-muted-foreground mb-3">More</h2>
+            <h2 className="text-sm font-bold text-muted-foreground mb-3">More</h2>
             <ul className="space-y-2">
               <li><Link to="/players" className="text-sm sm:text-sm text-foreground hover:text-link transition-colors">Players</Link></li>
               <li><Link to="/rankings" className="text-sm sm:text-sm text-foreground hover:text-link transition-colors">Rankings</Link></li>

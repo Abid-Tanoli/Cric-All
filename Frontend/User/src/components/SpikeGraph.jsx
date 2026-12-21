@@ -50,17 +50,17 @@ const SpikeGraph = ({ shots = [], playerName = "Batsman" }) => {
   const totalBalls = shots.length;
 
   return (
-    <div className="bg-white rounded-2xl shadow-sm border border-border overflow-hidden">
+    <div className="bg-white rounded-xl border border-border overflow-hidden">
       <div className="px-5 py-3.5 bg-muted border-b border-border">
         <div className="flex items-center justify-between">
           <div>
-            <h3 className="text-sm font-black text-muted-foreground">Productive Shots</h3>
-            <h2 className="text-lg font-black text-foreground mt-0.5">{playerName}</h2>
+            <h3 className="text-sm font-bold text-muted-foreground">Productive Shots</h3>
+            <h2 className="text-lg font-bold text-foreground mt-0.5">{playerName}</h2>
           </div>
           <div className="flex items-center gap-4 text-sm">
-            <div><span className="font-black text-foreground">{totalRuns}</span> <span className="text-muted-foreground font-bold">runs</span></div>
-            <div><span className="font-black text-foreground">{totalBalls}</span> <span className="text-muted-foreground font-bold">balls</span></div>
-            <div><span className="font-black text-foreground">{totalBalls ? ((totalRuns / totalBalls) * 100).toFixed(1) : '0.0'}</span> <span className="text-muted-foreground font-bold">SR</span></div>
+            <div><span className="font-bold text-foreground">{totalRuns}</span> <span className="text-muted-foreground font-bold">runs</span></div>
+            <div><span className="font-bold text-foreground">{totalBalls}</span> <span className="text-muted-foreground font-bold">balls</span></div>
+            <div><span className="font-bold text-foreground">{totalBalls ? ((totalRuns / totalBalls) * 100).toFixed(1) : '0.0'}</span> <span className="text-muted-foreground font-bold">SR</span></div>
           </div>
         </div>
       </div>
@@ -92,7 +92,7 @@ const SpikeGraph = ({ shots = [], playerName = "Batsman" }) => {
                 >
                   {/* Score overlay */}
                   {st.runs > 0 && (
-                    <div className="absolute -top-5 left-1/2 -translate-x-1/2 text-sm font-black text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
+                    <div className="absolute -top-5 left-1/2 -translate-x-1/2 text-sm font-bold text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
                       {st.runs} runs
                     </div>
                   )}
@@ -130,7 +130,7 @@ const SpikeGraph = ({ shots = [], playerName = "Batsman" }) => {
               const st = zoneStats[zone.label];
               return (
                 <div key={zone.label} className="bg-muted rounded-lg p-2 text-center">
-                  <p className="text-lg font-black text-muted-foreground">{st.runs}</p>
+                  <p className="text-lg font-bold text-muted-foreground">{st.runs}</p>
                   <p className="text-sm font-bold text-muted-foreground capitalize">{zone.label}</p>
                   <p className="text-sm text-muted-foreground">{st.count} balls{st.boundaries > 0 ? ` • ${st.boundaries}×4` : ''}{st.sixes > 0 ? ` • ${st.sixes}×6` : ''}</p>
                 </div>

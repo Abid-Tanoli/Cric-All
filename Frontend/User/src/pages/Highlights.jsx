@@ -63,7 +63,7 @@ export default function Highlights() {
   return (
     <div className="min-h-screen bg-background">
       <div className="max-w-7xl mx-auto px-4 py-8">
-        <h1 className="text-3xl lg:text-4xl font-black text-link dark:text-white mb-8">
+        <h1 className="text-3xl lg:text-4xl font-bold text-link dark:text-white mb-8">
           <Icon name="video" /> Cricket Highlights
         </h1>
 
@@ -77,7 +77,7 @@ export default function Highlights() {
           />
           <button
             type="submit"
-            className="bg-link hover:bg-foreground text-link-foreground text-sm font-black capitalize px-6 py-3 rounded-xl transition-all"
+            className="bg-link hover:bg-foreground text-link-foreground text-sm font-bold capitalize px-6 py-3 rounded-xl transition-all"
           >
             Search
           </button>
@@ -88,9 +88,9 @@ export default function Highlights() {
             <button
               key={f.id}
               onClick={() => setActiveFilter(f.id)}
-              className={`px-5 py-2.5 rounded-xl text-sm font-black capitalize whitespace-nowrap transition-all ${
+              className={`px-5 py-2.5 rounded-xl text-sm font-bold capitalize whitespace-nowrap transition-all ${
                 activeFilter === f.id
-                  ? 'bg-link text-link-foreground shadow-lg'
+                  ? 'bg-link text-link-foreground'
                   : 'bg-card text-muted-foreground hover:text-link border border-border'
               }`}
             >
@@ -119,12 +119,12 @@ export default function Highlights() {
                   href={video.watchUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="bg-card rounded-2xl shadow border border-border overflow-hidden hover:shadow-xl transition-all group"
+                  className="bg-card hover:bg-accent rounded-xl border border-border overflow-hidden transition-all group"
                 >
                   <div className="relative">
                     <img src={video.thumbnail} alt={video.title} className="w-full h-48 object-cover" />
                     <div className="absolute inset-0 bg-black/30 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                      <span className="text-white text-5xl drop-shadow-lg"><Icon name="play" /></span>
+                      <span className="flex size-14 items-center justify-center rounded-full bg-primary text-2xl text-primary-foreground"><Icon name="play" /></span>
                     </div>
                   </div>
                   <div className="p-4">

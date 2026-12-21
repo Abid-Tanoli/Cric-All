@@ -42,7 +42,7 @@ const LiveScoringPanel = React.memo(({
             )}
 
             <div className="grid grid-cols-1 @2xl:grid-cols-2 gap-6">
-                <div className="bg-black/5 dark:bg-black/20 rounded-xl sm:rounded-[2.5rem] p-4 @2xl:p-8 border border-border">
+                <div className="bg-black/5 dark:bg-black/20 rounded-xl p-4 @2xl:p-8 border border-border">
                     <h3 className="text-sm font-bold text-muted-foreground mb-6">Current Batters</h3>
                     <div className="space-y-6">
                         <div className={`flex flex-col gap-3 @sm:flex-row @sm:justify-between @sm:items-center transition-opacity duration-500 ${isStrikerOut ? 'grayscale' : ''}`}>
@@ -94,7 +94,7 @@ const LiveScoringPanel = React.memo(({
                     </div>
                 </div>
 
-                <div className="bg-black/5 dark:bg-black/20 rounded-xl sm:rounded-[2.5rem] p-4 @2xl:p-8 border border-border">
+                <div className="bg-black/5 dark:bg-black/20 rounded-xl p-4 @2xl:p-8 border border-border">
                     <h3 className="text-sm font-bold text-muted-foreground mb-6">Active Bowler</h3>
                     <div className="flex flex-col gap-3 @sm:flex-row @sm:justify-between @sm:items-center">
                         <div className="min-w-0">
@@ -119,21 +119,21 @@ const LiveScoringPanel = React.memo(({
                             <span>{selectedMatch?.teams?.[1]?.name || 'Team B'} {Math.round(winProb.team2)}%</span>
                         </div>
                         <div className="h-1.5 w-full bg-black/10 dark:bg-white/5 rounded-full overflow-hidden flex">
-                            <div className="h-full bg-link" style={{ width: `${winProb.team1}%` }} />
-                            <div className="h-full bg-link" style={{ width: `${winProb.team2}%` }} />
+                            <div className="h-full bg-chart-1" style={{ width: `${winProb.team1}%` }} />
+                            <div className="h-full bg-chart-2" style={{ width: `${winProb.team2}%` }} />
                         </div>
                     </div>
                 </div>
             </div>
 
-            <div className="bg-black/5 dark:bg-black/20 rounded-xl sm:rounded-[2.5rem] p-4 @2xl:p-8 border border-border overflow-hidden">
+            <div className="bg-black/5 dark:bg-black/20 rounded-xl p-4 @2xl:p-8 border border-border overflow-hidden">
                 <div className="flex items-center justify-between mb-6">
                     <h3 className="text-sm font-bold text-muted-foreground">Recent Balls</h3>
                 </div>
                 <RecentBallsStrip history={formattedHistory} />
             </div>
 
-            <div className="bg-black/5 rounded-xl sm:rounded-[2.5rem] p-4 @2xl:p-8 border border-black/5">
+            <div className="bg-black/5 rounded-xl p-4 @2xl:p-8 border border-black/5">
                 <h3 className="text-sm font-bold text-muted-foreground mb-6">Last Ball Analysis</h3>
                 {lastBall ? (
                     <div className="space-y-4">

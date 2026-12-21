@@ -99,7 +99,7 @@ export default function LiveMatchView() {
       <div className="text-foreground">
         
         {/* TOP NAVBAR */}
-        <div className="sticky top-0 z-50 bg-background border-b border-border shadow-md">
+        <div className="sticky top-0 z-50 bg-background border-b border-border">
           <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
             <div className="flex items-center gap-6">
               <Link to="/admin/live" className="text-2xl font-bold font-display text-foreground flex items-center gap-2 hover:opacity-80">

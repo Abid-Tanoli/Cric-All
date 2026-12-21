@@ -154,14 +154,14 @@ export default function Register({ onSuccess, onCancel, embedded = false }) {
   return (
     <div className={embedded ? "w-full" : "fixed inset-0 z-[80] flex items-center justify-center bg-foreground/70 px-4 py-8 backdrop-blur-sm"}>
       <div className="max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-xl border border-border bg-card">
-        <div className="bg-night px-6 py-5 text-night-foreground">
+        <div className="border-b border-border px-6 py-5 text-foreground">
           <div className="flex items-start justify-between gap-4">
             <div className="flex items-start gap-3">
               <BrandMark full size={32} chip />
               <div>
-                <p className="text-sm font-bold text-night-muted">Join CricAll</p>
+                <p className="text-sm font-bold text-muted-foreground">Join CricAll</p>
                 <h3 className="mt-1 text-2xl font-bold">Choose how you want to join</h3>
-                <p className="mt-2 max-w-2xl text-sm font-semibold text-night-muted">
+                <p className="mt-2 max-w-2xl text-sm font-semibold text-muted-foreground">
                   CricAll provides the platform. Create your account with an email address or phone number, verify your email, and manage your cricket from one place.
                 </p>
               </div>
@@ -170,7 +170,7 @@ export default function Register({ onSuccess, onCancel, embedded = false }) {
               <button
                 type="button"
                 onClick={onCancel}
-                className="rounded-lg bg-white/10 px-3 py-2 text-sm font-bold capitalize text-white hover:bg-white/20"
+                className="rounded-lg border border-border bg-card px-3 py-2 text-sm font-bold capitalize text-foreground hover:bg-accent"
               >
                 Close
               </button>
@@ -208,7 +208,7 @@ export default function Register({ onSuccess, onCancel, embedded = false }) {
                   type="button"
                   onClick={finishSignup}
                   disabled={Boolean(postSignup.user.email) && postSignup.user.emailVerified !== true}
-                  className="rounded-lg bg-link px-8 py-3 text-sm font-bold capitalize text-link-foreground transition hover:bg-primary/90 disabled:opacity-60"
+                  className="rounded-lg bg-link px-8 py-3 text-sm font-bold capitalize text-link-foreground transition hover:bg-link/90 disabled:opacity-60"
                 >
                   Continue
                 </button>
@@ -354,7 +354,7 @@ export default function Register({ onSuccess, onCancel, embedded = false }) {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="rounded-lg bg-link px-6 py-3 text-sm font-bold capitalize text-link-foreground transition hover:bg-primary/90 disabled:opacity-60"
+                  className="rounded-lg bg-link px-6 py-3 text-sm font-bold capitalize text-link-foreground transition hover:bg-link/90 disabled:opacity-60"
                 >
                   {loading ? 'Registering...' : 'Create Account'}
                 </button>

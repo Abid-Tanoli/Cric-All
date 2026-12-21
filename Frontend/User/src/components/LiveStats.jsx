@@ -82,9 +82,9 @@ export default function LiveStats({ matchId }) {
 
 function StatsTable({ title, columns, rows, empty }) {
   return (
-    <div className="overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-border">
+    <div className="overflow-hidden rounded-xl bg-white ring-1 ring-border">
       <div className="border-b border-border bg-muted px-4 py-3">
-        <h3 className="text-sm font-black capitalize text-muted-foreground">{title}</h3>
+        <h3 className="text-sm font-bold capitalize text-muted-foreground">{title}</h3>
       </div>
       <div className="overflow-x-auto">
         <table className="w-full min-w-[620px] text-left text-sm">
@@ -99,7 +99,7 @@ function StatsTable({ title, columns, rows, empty }) {
             {rows.length ? rows.map((row, index) => (
               <tr key={`${row[0]}-${index}`}>
                 {row.map((cell, cellIndex) => (
-                  <td key={cellIndex} className={`px-4 py-3 ${cellIndex === 0 ? "font-black text-foreground" : "text-right tabular-nums text-muted-foreground"}`}>
+                  <td key={cellIndex} className={`px-4 py-3 ${cellIndex === 0 ? "font-bold text-foreground" : "text-right tabular-nums text-muted-foreground"}`}>
                     {cell}
                   </td>
                 ))}

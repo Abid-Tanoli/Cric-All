@@ -6,14 +6,14 @@ export default function About() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <div className="mx-auto max-w-3xl px-4 py-10 sm:py-14">
-        <h1 className="text-3xl font-black font-raj sm:text-4xl">About CricAll</h1>
+        <h1 className="text-3xl font-bold font-raj sm:text-4xl">About CricAll</h1>
         <p className="mt-2 text-sm text-muted-foreground">
           Live scoring and match tracking for local cricket in Pakistan.
         </p>
 
         <div className="mt-8 space-y-7 text-sm leading-relaxed sm:text-base">
           <section>
-            <h2 className="mb-2 text-lg font-black">What CricAll is</h2>
+            <h2 className="mb-2 text-lg font-bold">What CricAll is</h2>
             <p className="text-muted-foreground">
               CricAll is a live scoring and match-tracking platform for local
               cricket clubs and tournaments in Pakistan. It gives clubs, schools,
@@ -25,7 +25,7 @@ export default function About() {
           </section>
 
           <section>
-            <h2 className="mb-2 text-lg font-black">Who it is for</h2>
+            <h2 className="mb-2 text-lg font-bold">Who it is for</h2>
             <p className="text-muted-foreground">
               CricAll is for the people who make local cricket work. Clubs use
               it to keep their teams and matches in one place. Players can find
@@ -36,7 +36,7 @@ export default function About() {
           </section>
 
           <section>
-            <h2 className="mb-2 text-lg font-black">How it works</h2>
+            <h2 className="mb-2 text-lg font-bold">How it works</h2>
             <ol className="list-decimal space-y-2 pl-5 text-muted-foreground">
               <li>An organization or club is added on CricAll and creates its teams.</li>
               <li>The club sets up a match or tournament with fixtures and teams.</li>
@@ -46,7 +46,7 @@ export default function About() {
           </section>
 
           <section>
-            <h2 className="mb-2 text-lg font-black">Our aim</h2>
+            <h2 className="mb-2 text-lg font-bold">Our aim</h2>
             <p className="text-muted-foreground">
               The aim is simple: make local cricket easier to follow and easier
               to record. We do not publish invented scores or claims. The

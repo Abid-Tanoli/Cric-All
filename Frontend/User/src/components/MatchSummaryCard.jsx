@@ -1,6 +1,8 @@
 import { useRef } from "react";
 import { toPng } from "html-to-image";
 import { inningsOfTeam } from "../utils/matchHelpers";
+import { Button } from "@shared/ui/shadcn";
+import { Icon } from "@shared/ui/icons";
 
 const MatchSummaryCard = ({ match }) => {
   const cardRef = useRef(null);
@@ -20,7 +22,7 @@ const MatchSummaryCard = ({ match }) => {
       const dataUrl = await toPng(cardRef.current, {
         quality: 1,
         pixelRatio: 2,
-        backgroundColor: "var(--link)",
+        backgroundColor: "#14213d",
       });
       const link = document.createElement("a");
       link.download = `match-summary-${match._id || "card"}.png`;
@@ -48,7 +50,8 @@ const MatchSummaryCard = ({ match }) => {
 
   return (
     <div>
-      {/* Hidden card for image export */}
+      {/* The image that gets exported: always 600px wide, so on a phone it scrolls in this box. */}
+      <div className="overflow-x-auto rounded-xl">
       <div
         ref={cardRef}
         style={{
@@ -191,26 +194,16 @@ const MatchSummaryCard = ({ match }) => {
         </div>
       </div>
 
+      </div>
+
       {/* Action buttons */}
-      <div className="flex gap-3 mt-4">
-        <button
-          onClick={handleShare}
-          className="px-6 py-3 bg-link text-link-foreground rounded-2xl font-black capitalize text-sm hover:bg-link/90 transition-all shadow-xl shadow-link/20 flex items-center gap-2"
-        >
-          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
-          </svg>
-          Share Match Card
-        </button>
-        <button
-          onClick={handleDownload}
-          className="px-6 py-3 bg-card text-foreground rounded-2xl font-black text-sm hover:bg-accent transition-all border border-border flex items-center gap-2"
-        >
-          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-          </svg>
-          Download Image
-        </button>
+      <div className="mt-4 flex flex-wrap gap-3">
+        <Button variant="outline" onClick={handleShare}>
+          <Icon name="share" /> Share match card
+        </Button>
+        <Button variant="outline" onClick={handleDownload}>
+          <Icon name="download" /> Download image
+        </Button>
       </div>
     </div>
   );

@@ -4,6 +4,24 @@ import { api } from "../services/api";
 import { useToast } from "../components/Toast";
 import { Icon } from "@shared/ui/icons";
 
+/** On/off setting. The button is 44px high for the thumb; the track inside it is the part that shows. */
+function SettingSwitch({ label, on, ...props }) {
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={on}
+      aria-label={label}
+      className="inline-flex min-h-11 w-12 shrink-0 items-center rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
+      {...props}
+    >
+      <span className={`flex h-7 w-12 items-center rounded-full p-0.5 transition-colors duration-200 ${on ? "bg-success" : "bg-input"}`}>
+        <span className={`size-6 rounded-full bg-card transition-transform duration-200 ${on ? "translate-x-5" : "translate-x-0"}`} />
+      </span>
+    </button>
+  );
+}
+
 export default function SyncPanel() {
   const [seriesList, setSeriesList] = useState([]);
   const [syncLog, setSyncLog] = useState([]);
@@ -192,23 +210,13 @@ export default function SyncPanel() {
               {settingsLoading ? (
                 <div className="w-12 h-7 bg-border rounded-full animate-pulse" />
               ) : (
-                <button
-                  type="button"
-                  role="switch"
-                  aria-checked={Boolean(externalApi?.syncEnabled)}
+                <SettingSwitch
+                  label="External cricket API sync"
+                  on={Boolean(externalApi?.syncEnabled)}
                   disabled={!isSuperAdmin || settingsSaving}
                   title={isSuperAdmin ? "Toggle external cricket API sync" : "Only super admin can change this."}
                   onClick={() => handleToggleExternalApi(!externalApi?.syncEnabled)}
-                  className={`relative w-12 h-7 rounded-full transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-ring disabled:opacity-50 disabled:cursor-not-allowed ${
-                    externalApi?.syncEnabled ? "bg-success" : "bg-border"
-                  }`}
-                >
-                  <span
-                    className={`absolute top-0.5 left-0.5 w-6 h-6 bg-white rounded-full shadow transition-transform duration-200 ${
-                      externalApi?.syncEnabled ? "translate-x-5" : "translate-x-0"
-                    }`}
-                  />
-                </button>
+                />
               )}
             </div>
             {settingsSaving && (
@@ -248,23 +256,13 @@ export default function SyncPanel() {
               {settingsLoading ? (
                 <div className="w-12 h-7 bg-border rounded-full animate-pulse shrink-0" />
               ) : (
-                <button
-                  type="button"
-                  role="switch"
-                  aria-checked={Boolean(platform?.requireOrgApproval)}
+                <SettingSwitch
+                  label="Organization approval"
+                  on={Boolean(platform?.requireOrgApproval)}
                   disabled={!isSuperAdmin || settingsSaving}
                   title={isSuperAdmin ? "Toggle organization approval" : "Only super admin can change this."}
                   onClick={() => savePlatformSetting("requireOrgApproval", !platform?.requireOrgApproval)}
-                  className={`relative w-12 h-7 rounded-full shrink-0 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-ring disabled:opacity-50 disabled:cursor-not-allowed ${
-                    platform?.requireOrgApproval ? "bg-success" : "bg-border"
-                  }`}
-                >
-                  <span
-                    className={`absolute top-0.5 left-0.5 w-6 h-6 bg-white rounded-full shadow transition-transform duration-200 ${
-                      platform?.requireOrgApproval ? "translate-x-5" : "translate-x-0"
-                    }`}
-                  />
-                </button>
+                />
               )}
             </div>
             {platform && (
@@ -296,23 +294,13 @@ export default function SyncPanel() {
               {settingsLoading ? (
                 <div className="w-12 h-7 bg-border rounded-full animate-pulse shrink-0" />
               ) : (
-                <button
-                  type="button"
-                  role="switch"
-                  aria-checked={Boolean(platform?.aiCommentaryEnabled)}
+                <SettingSwitch
+                  label="AI commentary"
+                  on={Boolean(platform?.aiCommentaryEnabled)}
                   disabled={!isSuperAdmin || settingsSaving}
                   title={isSuperAdmin ? "Toggle AI commentary" : "Only super admin can change this."}
                   onClick={() => savePlatformSetting("aiCommentaryEnabled", !platform?.aiCommentaryEnabled)}
-                  className={`relative w-12 h-7 rounded-full shrink-0 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-ring disabled:opacity-50 disabled:cursor-not-allowed ${
-                    platform?.aiCommentaryEnabled ? "bg-success" : "bg-border"
-                  }`}
-                >
-                  <span
-                    className={`absolute top-0.5 left-0.5 w-6 h-6 bg-white rounded-full shadow transition-transform duration-200 ${
-                      platform?.aiCommentaryEnabled ? "translate-x-5" : "translate-x-0"
-                    }`}
-                  />
-                </button>
+                />
               )}
             </div>
             {platform && (
@@ -344,23 +332,13 @@ export default function SyncPanel() {
               {settingsLoading ? (
                 <div className="w-12 h-7 bg-border rounded-full animate-pulse shrink-0" />
               ) : (
-                <button
-                  type="button"
-                  role="switch"
-                  aria-checked={Boolean(platform?.enableSuperSub)}
+                <SettingSwitch
+                  label="12th Man rule"
+                  on={Boolean(platform?.enableSuperSub)}
                   disabled={!isSuperAdmin || settingsSaving}
                   title={isSuperAdmin ? "Toggle the 12th Man rule" : "Only super admin can change this."}
                   onClick={() => savePlatformSetting("enableSuperSub", !platform?.enableSuperSub)}
-                  className={`relative w-12 h-7 rounded-full shrink-0 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-ring disabled:opacity-50 disabled:cursor-not-allowed ${
-                    platform?.enableSuperSub ? "bg-success" : "bg-border"
-                  }`}
-                >
-                  <span
-                    className={`absolute top-0.5 left-0.5 w-6 h-6 bg-white rounded-full shadow transition-transform duration-200 ${
-                      platform?.enableSuperSub ? "translate-x-5" : "translate-x-0"
-                    }`}
-                  />
-                </button>
+                />
               )}
             </div>
             {platform && (

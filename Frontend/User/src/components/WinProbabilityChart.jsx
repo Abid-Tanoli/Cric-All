@@ -11,9 +11,9 @@ const WinProbabilityChart = ({ winProbHistory = [], currentBattingProb = 50, cur
   const currentOver = latestEntry?.over || 0;
 
   return (
-    <div className="bg-card rounded-3xl p-6 border border-border">
+    <div className="bg-card rounded-xl p-6 border border-border">
       <div className="flex justify-between items-center mb-4">
-        <h3 className="text-link text-sm font-black">Win Probability</h3>
+        <h3 className="text-link text-sm font-bold">Win Probability</h3>
         <span className="text-sm text-muted-foreground">Over {currentOver}</span>
       </div>
 
@@ -22,22 +22,22 @@ const WinProbabilityChart = ({ winProbHistory = [], currentBattingProb = 50, cur
           <div className="w-16 text-sm text-muted-foreground font-medium">{battingTeamName}</div>
           <div className="flex-1 h-6 bg-muted rounded-full overflow-hidden">
             <div 
-              className="h-full bg-night transition-all duration-500"
+              className="h-full bg-chart-1 transition-all duration-500"
               style={{ width: `${currentBattingProb}%` }}
             />
           </div>
-          <div className="w-10 text-right text-sm font-black text-success">{currentBattingProb}%</div>
+          <div className="w-10 text-right text-sm font-bold tabular-nums text-foreground">{currentBattingProb}%</div>
         </div>
 
         <div className="flex items-center gap-3">
           <div className="w-16 text-sm text-muted-foreground font-medium">{bowlingTeamName}</div>
           <div className="flex-1 h-6 bg-muted rounded-full overflow-hidden">
             <div 
-              className="h-full bg-night transition-all duration-500"
+              className="h-full bg-chart-2 transition-all duration-500"
               style={{ width: `${currentBowlingProb}%` }}
             />
           </div>
-          <div className="w-10 text-right text-sm font-black text-destructive">{currentBowlingProb}%</div>
+          <div className="w-10 text-right text-sm font-bold tabular-nums text-foreground">{currentBowlingProb}%</div>
         </div>
       </div>
 

@@ -8,7 +8,7 @@ export default function Privacy() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <div className="mx-auto max-w-3xl px-4 py-10 sm:py-14">
-        <h1 className="text-3xl font-black font-raj sm:text-4xl">Privacy Policy</h1>
+        <h1 className="text-3xl font-bold font-raj sm:text-4xl">Privacy Policy</h1>
         <p className="mt-2 text-sm text-muted-foreground">
           Last updated: {new Date().getFullYear()}. This page explains, in simple
           English, what CricAll does with your information.
@@ -16,7 +16,7 @@ export default function Privacy() {
 
         <div className="mt-8 space-y-7 text-sm leading-relaxed sm:text-base">
           <section>
-            <h2 className="mb-2 text-lg font-black">Information we use</h2>
+            <h2 className="mb-2 text-lg font-bold">Information we use</h2>
             <p className="text-muted-foreground">
               We keep basic account details you give us, such as your name, email
               address, and the teams or organizations you belong to. We also
@@ -27,7 +27,7 @@ export default function Privacy() {
           </section>
 
           <section id="ads">
-            <h2 className="mb-2 text-lg font-black">Google AdSense and cookies</h2>
+            <h2 className="mb-2 text-lg font-bold">Google AdSense and cookies</h2>
             <p className="text-muted-foreground">
               We use Google AdSense to show advertisements. AdSense and its
               partners use cookies and similar technologies to choose ads, measure
@@ -52,7 +52,7 @@ export default function Privacy() {
           </section>
 
           <section id="terms">
-            <h2 className="mb-2 text-lg font-black">Terms of use</h2>
+            <h2 className="mb-2 text-lg font-bold">Terms of use</h2>
             <p className="text-muted-foreground">
               Use CricAll only for lawful purposes. Do not try to break the site,
               copy someone else's account, or post content you do not have the
@@ -63,7 +63,7 @@ export default function Privacy() {
           </section>
 
           <section id="contact">
-            <h2 className="mb-2 text-lg font-black">Contact</h2>
+            <h2 className="mb-2 text-lg font-bold">Contact</h2>
             {contactEmail ? (
               <p className="text-muted-foreground">
                 Questions about this page or your data? Write to{" "}

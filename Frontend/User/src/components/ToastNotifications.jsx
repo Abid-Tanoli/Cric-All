@@ -68,7 +68,7 @@ const ToastNotifications = ({ events = [] }) => {
           <div className="flex items-center gap-3">
             <span className="text-lg"><Icon name={getIcon(toast.type)} /></span>
             <div>
-              <p className="font-black text-sm capitalize">{toast.message || toast.type}</p>
+              <p className="font-bold text-sm capitalize">{toast.message || toast.type}</p>
               {toast.player && (
                 <p className="text-sm opacity-90">{toast.player}</p>
               )}

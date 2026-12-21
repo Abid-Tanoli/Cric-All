@@ -216,7 +216,7 @@ export default function PostForm({ mode = "create", initial = null, onCreated, o
               type="button"
               onClick={() => setKind(k)}
               aria-pressed={kind === k}
-              className={`min-h-[40px] rounded-lg border px-4 text-sm font-black capitalize transition ${
+              className={`min-h-[40px] rounded-lg border px-4 text-sm font-bold capitalize transition ${
                 kind === k
                   ? "border-link bg-link text-link-foreground"
                   : "border-border bg-background text-muted-foreground hover:text-foreground"

@@ -89,7 +89,7 @@ export default function CommunityFeed() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-6 sm:py-8">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-xl font-black text-foreground">Community</h1>
+        <h1 className="text-xl font-bold text-foreground">Community</h1>
         <Link to="/community/new" className={primaryButton}>
           Share a post
         </Link>

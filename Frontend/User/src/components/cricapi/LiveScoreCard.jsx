@@ -5,14 +5,14 @@ export default function LiveScoreCard({ match }) {
   return (
     <Link
       to={`/cricket/match/${match.id}`}
-      className="block rounded-2xl border-2 border-destructive bg-card p-5 shadow-sm transition hover:shadow-xl"
+      className="block rounded-xl border-2 border-destructive bg-card hover:bg-accent p-5 transition"
     >
       <div className="mb-4 flex items-start justify-between gap-3">
         <div>
-          <p className="text-sm font-black capitalize text-muted-foreground">{match.matchType || "Match"}</p>
-          <h3 className="mt-1 text-base font-black text-link">{match.name}</h3>
+          <p className="text-sm font-bold capitalize text-muted-foreground">{match.matchType || "Match"}</p>
+          <h3 className="mt-1 text-base font-bold text-link">{match.name}</h3>
         </div>
-        <span className="inline-flex items-center gap-1 rounded-full bg-destructive px-3 py-1 text-sm font-black capitalize text-destructive-foreground">
+        <span className="inline-flex items-center gap-1 rounded-full bg-destructive px-3 py-1 text-sm font-bold capitalize text-destructive-foreground">
           <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-white" />
           Live
         </span>
@@ -22,10 +22,10 @@ export default function LiveScoreCard({ match }) {
         {match.score.length ? match.score.map((score, index) => (
           <div key={`${score.team}-${index}`} className="flex items-center justify-between rounded-xl bg-background px-3 py-2">
             <div>
-              <p className="text-sm font-black text-foreground">{score.team || `Innings ${index + 1}`}</p>
+              <p className="text-sm font-bold text-foreground">{score.team || `Innings ${index + 1}`}</p>
               {score.inning && <p className="text-sm font-bold text-muted-foreground">{score.inning}</p>}
             </div>
-            <p className="text-lg font-black tabular-nums text-foreground">
+            <p className="text-lg font-bold tabular-nums text-foreground">
               {score.runs}/{score.wickets} <span className="text-sm text-muted-foreground">({score.overs})</span>
             </p>
           </div>

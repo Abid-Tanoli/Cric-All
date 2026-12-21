@@ -23,24 +23,24 @@ const ProjectedScoreWidget = ({
   const runRate = currentBalls > 0 ? ((currentScore * 6) / currentBalls).toFixed(2) : "0.00";
 
   return (
-    <div className="bg-card rounded-3xl p-6 border border-border">
+    <div className="bg-card rounded-xl p-6 border border-border">
       <div className="flex justify-between items-start mb-4">
         <div>
-          <h3 className="text-link text-sm font-black mb-2">Projected Score</h3>
+          <h3 className="text-link text-sm font-bold mb-2">Projected Score</h3>
           <p className="text-muted-foreground text-sm tabular-nums">
             {currentScore}/{currentWickets} ({oversText} ov)
           </p>
         </div>
         <div className="text-right">
           <span className="text-sm text-muted-foreground">CRR</span>
-          <p className="text-xl font-black text-foreground">{runRate}</p>
+          <p className="text-xl font-bold text-foreground">{runRate}</p>
         </div>
       </div>
 
-      <div className="bg-muted rounded-2xl p-4 mb-4 border border-link/30">
+      <div className="bg-muted rounded-xl p-4 mb-4 border border-link/30">
         <div className="text-center">
-          <span className="text-sm text-muted-foreground font-black">Projected Final</span>
-          <div className="text-4xl font-black text-foreground mt-1 tracking-tighter">
+          <span className="text-sm text-muted-foreground font-bold">Projected Final</span>
+          <div className="text-4xl font-bold text-foreground mt-1 tracking-tighter">
             {rangeLow} - {rangeHigh}
           </div>
         </div>
@@ -48,16 +48,16 @@ const ProjectedScoreWidget = ({
 
       <div className="grid grid-cols-3 gap-3 text-center">
         <div className="bg-success/10 rounded-xl p-3 border border-success/20">
-          <div className="text-sm text-muted-foreground font-black">Best</div>
-          <div className="text-lg font-black text-success">{rangeHigh}</div>
+          <div className="text-sm text-muted-foreground font-bold">Best</div>
+          <div className="text-lg font-bold text-success">{rangeHigh}</div>
         </div>
         <div className="bg-link/10 rounded-xl p-3 border border-link/20">
-          <div className="text-sm text-muted-foreground font-black">Likely</div>
-          <div className="text-lg font-black text-link">{projectedScore}</div>
+          <div className="text-sm text-muted-foreground font-bold">Likely</div>
+          <div className="text-lg font-bold text-link">{projectedScore}</div>
         </div>
         <div className="bg-destructive/10 rounded-xl p-3 border border-destructive/20">
-          <div className="text-sm text-muted-foreground font-black">Worst</div>
-          <div className="text-lg font-black text-destructive">{rangeLow}</div>
+          <div className="text-sm text-muted-foreground font-bold">Worst</div>
+          <div className="text-lg font-bold text-destructive">{rangeLow}</div>
         </div>
       </div>
 

@@ -88,20 +88,20 @@ export default function SeriesLiveCommentary({ seriesId }) {
 
   if (!isLive) {
     return (
-      <div className="bg-card rounded-xl shadow-sm border border-border p-6 text-center">
+      <div className="bg-card rounded-xl border border-border p-6 text-center">
         <p className="text-muted-foreground font-bold text-sm">Match not live</p>
       </div>
     );
   }
 
   return (
-    <div className="bg-card rounded-xl shadow-sm border border-border overflow-hidden">
+    <div className="bg-card rounded-xl border border-border overflow-hidden">
       <div className="bg-link px-6 py-4 flex items-center gap-3">
         <span className="relative flex h-3 w-3">
           <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-success opacity-75" />
           <span className="relative inline-flex rounded-full h-3 w-3 bg-success" />
         </span>
-        <h3 className="text-link-foreground font-black text-sm">Live commentary</h3>
+        <h3 className="text-link-foreground font-bold text-sm">Live commentary</h3>
       </div>
 
       <div className="p-4 space-y-3">
@@ -123,7 +123,7 @@ export default function SeriesLiveCommentary({ seriesId }) {
                   <span className="text-sm font-bold text-muted-foreground capitalize">
                     {item.over}
                   </span>
-                  <span className={`inline-block px-2 py-0.5 rounded-full text-sm font-black ${badge.class}`}>
+                  <span className={`inline-block px-2 py-0.5 rounded-full text-sm font-bold ${badge.class}`}>
                     {badge.marker} {badge.label}
                   </span>
                 </div>

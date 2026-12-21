@@ -1,10 +1,11 @@
 import React, { useCallback, useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import MatchCard from "../components/cricapi/MatchCard";
 import LiveScoreCard from "../components/cricapi/LiveScoreCard";
 import Loader from "../components/cricapi/Loader";
 import ErrorState from "../components/cricapi/ErrorState";
 import { getSeriesInfo } from "../services/cricApi";
+import { EmptyState, PageHeader } from "@shared/ui/patterns";
 
 const formatDate = (value) => value ? new Date(value).toLocaleDateString() : "TBC";
 
@@ -38,38 +39,28 @@ export default function CricSeriesDetails() {
   const upcomingMatches = matches.filter((match) => !match.matchStarted && !match.matchEnded);
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="page-container pb-8">
+      <PageHeader
+        title={series?.name || "Series details"}
+        description={
+          series
+            ? [`${formatDate(series.startDate)} - ${formatDate(series.endDate)}`, `ODI ${series.odi}`, `T20 ${series.t20}`, `Test ${series.test}`].join(" · ")
+            : undefined
+        }
+      />
 
-      <section className="bg-night py-8 text-white">
-        <div className="mx-auto max-w-7xl px-4">
-          <Link to="/series" className="text-sm font-black text-night-muted hover:text-white">Back to series</Link>
-          <h1 className="mt-4 text-3xl font-black capitalize tracking-tight">{series?.name || "Series Details"}</h1>
-          {series && (
-            <div className="mt-3 flex flex-wrap gap-2 text-sm font-bold text-night-muted">
-              <span className="rounded-full bg-white/10 px-3 py-1">{formatDate(series.startDate)} - {formatDate(series.endDate)}</span>
-              <span className="rounded-full bg-white/10 px-3 py-1">ODI {series.odi}</span>
-              <span className="rounded-full bg-white/10 px-3 py-1">T20 {series.t20}</span>
-              <span className="rounded-full bg-white/10 px-3 py-1">Test {series.test}</span>
-            </div>
-          )}
-        </div>
-      </section>
-
-      <main className="mx-auto max-w-7xl space-y-8 px-4 py-8">
+      <div className="space-y-8">
         {loading ? (
           <Loader label="Loading series matches..." />
         ) : error ? (
           <ErrorState message={error} onRetry={loadSeries} />
         ) : matches.length === 0 ? (
-          <div className="rounded-2xl bg-card p-12 text-center shadow-sm ring-1 ring-border">
-            <h2 className="text-xl font-black text-link">No matches found</h2>
-            <p className="mt-2 text-sm font-semibold text-muted-foreground">The live data provider did not return fixtures for this series yet.</p>
-          </div>
+          <EmptyState icon="calendar" title="No matches found" description="The live data provider has no fixtures for this series yet." />
         ) : (
           <>
             {liveMatches.length > 0 && (
               <section>
-                <h2 className="mb-4 flex items-center gap-2 text-xl font-black capitalize tracking-tight text-link">
+                <h2 className="mb-4 flex items-center gap-2 font-display text-title-section font-semibold text-foreground">
                   <span className="h-6 w-2 rounded-full bg-destructive" />
                   Live Matches
                 </h2>
@@ -80,7 +71,7 @@ export default function CricSeriesDetails() {
             )}
 
             <section>
-              <h2 className="mb-4 text-xl font-black tracking-tight text-link">All Series Matches</h2>
+              <h2 className="mb-4 font-display text-title-section font-semibold text-foreground">All Series Matches</h2>
               <div className="grid gap-4 md:grid-cols-2">
                 {matches.map((match) => <MatchCard key={match.id} match={match} />)}
               </div>
@@ -88,7 +79,7 @@ export default function CricSeriesDetails() {
 
             {completedMatches.length > 0 && (
               <section>
-                <h2 className="mb-4 text-xl font-black tracking-tight text-link">Results</h2>
+                <h2 className="mb-4 font-display text-title-section font-semibold text-foreground">Results</h2>
                 <div className="grid gap-4 md:grid-cols-2">
                   {completedMatches.map((match) => <MatchCard key={`result-${match.id}`} match={match} />)}
                 </div>
@@ -97,7 +88,7 @@ export default function CricSeriesDetails() {
 
             {upcomingMatches.length > 0 && (
               <section>
-                <h2 className="mb-4 text-xl font-black tracking-tight text-link">Upcoming Fixtures</h2>
+                <h2 className="mb-4 font-display text-title-section font-semibold text-foreground">Upcoming Fixtures</h2>
                 <div className="grid gap-4 md:grid-cols-2">
                   {upcomingMatches.map((match) => <MatchCard key={`upcoming-${match.id}`} match={match} />)}
                 </div>
@@ -105,7 +96,7 @@ export default function CricSeriesDetails() {
             )}
           </>
         )}
-      </main>
+      </div>
     </div>
   );
 }

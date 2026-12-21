@@ -78,7 +78,7 @@ export default function MoreSheet({ open, onOpenChange, user, onLogout }) {
             aria-hidden="true"
             className={`relative h-7 w-12 shrink-0 rounded-full transition-colors ${dark ? "bg-primary" : "bg-input"}`}
           >
-            <span className={`absolute top-1 size-5 rounded-full bg-card shadow transition-transform ${dark ? "translate-x-6" : "translate-x-1"}`} />
+            <span className={`absolute top-1 size-5 rounded-full bg-card border border-border transition-transform ${dark ? "translate-x-6" : "translate-x-1"}`} />
           </span>
         </button>
 

@@ -85,12 +85,12 @@ export default function LiveCommentary({ matchId, match }) {
   }, [feed.length]);
 
   return (
-    <div className="bg-card rounded-xl shadow-sm border border-border overflow-hidden">
-      <div className="bg-night px-6 py-4 flex items-center gap-3">
+    <div className="bg-card rounded-xl border border-border overflow-hidden">
+      <div className="border-b border-border bg-muted px-6 py-4 flex items-center gap-3">
         <span className="text-2xl"><Icon name="mic" /></span>
         <div>
-          <h3 className="text-night-foreground font-black text-sm">Live commentary</h3>
-          <p className="text-sm text-night-muted capitalize font-bold">
+          <h3 className="text-foreground font-bold text-sm">Live commentary</h3>
+          <p className="text-sm text-muted-foreground capitalize font-bold">
             {feed.length} balls recorded
           </p>
         </div>
@@ -119,10 +119,10 @@ export default function LiveCommentary({ matchId, match }) {
                 }`}
               >
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-sm font-black text-muted-foreground capitalize">
+                  <span className="text-sm font-bold text-muted-foreground capitalize">
                     {item.over}
                   </span>
-                  <span className={`inline-block px-3 py-1 rounded-full text-sm font-black ${badge.class}`}>
+                  <span className={`inline-block px-3 py-1 rounded-full text-sm font-bold ${badge.class}`}>
                     <Icon name={badge.icon} /> {badge.label}
                   </span>
                 </div>

@@ -35,7 +35,7 @@ export function ToastProvider({ children }) {
         {toasts.map(toast => (
           <div
             key={toast.id}
-            className={`px-4 py-3 rounded-xl border-2 shadow-md animate-slide-in-right cursor-pointer ${styleMap[toast.type] || styleMap.info}`}
+            className={`px-4 py-3 rounded-xl border-2 shadow-lg animate-slide-in-right cursor-pointer ${styleMap[toast.type] || styleMap.info}`}
             onClick={() => removeToast(toast.id)}
           >
             <p className="font-bold text-sm">{toast.message}</p>

@@ -104,7 +104,7 @@ export default function HandlerDashboard() {
             </div>
             <button
               onClick={() => setShowForm(v => !v)}
-              className="rounded-lg bg-link px-6 py-3 text-sm font-bold capitalize text-link-foreground transition hover:bg-primary/90"
+              className="rounded-lg bg-link px-6 py-3 text-sm font-bold capitalize text-link-foreground transition hover:bg-link/90"
             >
               {showForm ? "Cancel Request" : "+ Request Team / Tournament"}
             </button>
@@ -226,7 +226,7 @@ export default function HandlerDashboard() {
               <button
                 type="submit"
                 disabled={submitting || !name.trim()}
-                className="rounded-lg bg-link px-6 py-3 text-sm font-bold capitalize text-link-foreground transition hover:bg-primary/90 disabled:opacity-60"
+                className="rounded-lg bg-link px-6 py-3 text-sm font-bold capitalize text-link-foreground transition hover:bg-link/90 disabled:opacity-60"
               >
                 {submitting ? "Submitting..." : "Submit Request"}
               </button>

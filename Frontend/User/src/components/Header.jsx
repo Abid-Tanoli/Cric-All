@@ -311,7 +311,7 @@ function LegacyHeader({ user, hasOrg, onShowLogin, onShowRegister, onLogout }) {
   const headerRef = useHeaderHeightVar();
 
   return (
-    <header ref={headerRef} className="pwa-safe-top bg-card border-b border-border sticky top-0 z-50 shadow-sm">
+    <header ref={headerRef} className="pwa-safe-top bg-card border-b border-border sticky top-0 z-50">
       {needsVerification(flags, user) && <VerifyBanner user={user} />}
       <div className="page-container py-2 lg:py-3 flex flex-wrap justify-between items-center gap-x-3 gap-y-2">
         <Link

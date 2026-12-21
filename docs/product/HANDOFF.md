@@ -55,7 +55,7 @@ Repo root ki untracked files `player-name-cleanup*.csv` (agar is PC par hon) na 
 ## 3. Aage ka plan
 1. **VPS on hone par deploy:** **Prompt 2**. Kabhi Sunday ya match ke din nahi.
 2. Deploy ke baad phone par jaanch: §5.
-3. Server band rehne tak code: **Prompt 8** (design ratchet neeche).
+3. Server band rehne tak: Prompt 8 ke baaqi teen sawal, aur §5 ke faisle.
 4. AdSense approve ho jaye aur aap faisla kar lein: **Prompt 6** (ads on).
 
 Har nayi Claude chat mein pehle **Prompt 0** paste karein, phir kaam wala prompt.
@@ -132,15 +132,13 @@ Is ki koi zaroorat nahi:
   - Ratchet `rawButtonInPages` waisa hi hai: ginti sirf neeche ja sakti hai, naya code kit Button istemal kare.
   - Jab koi page kisi aur wajah se chhua jaye, us ke buttons wahin badal sakte hain.
 
-### Prompt 8: design ratchet neeche (plan §10)
+### Prompt 8: design ratchet neeche: ho gaya (21 Dec)
+Teen PR, isi tarteeb mein: purani Home aur Series files (#178), colour naam (#179), type aur surfaces (#180). Ab ka hisaab [07-DESIGN-ARCHITECTURE.md](../brand/07-DESIGN-ARCHITECTURE.md) §9 ki "Halat" mein hai. Ginti sirf neeche ja sakti hai; test khud rokta hai.
 
-```
-Task: bring the design ratchet toward the targets in docs/brand/07-DESIGN-ARCHITECTURE.md section 10. On 18 Dec the counts (Frontend/User/src/test/designGuard.baseline.json) were: shadow 164, bigRadius 114, fontBlack 493, italic 28, gradient 2, nightBand 37, oldColourNames 1462, rawButtonInPages 237. The target is 0 for card shadows, big radii, font-black, italics and gradients. Hand-made page buttons are not a target: I dropped that task on 17 Dec, so never propose a PR whose main goal is moving Admin buttons to the kit Button. Their count may still only go down.
-
-Run node scripts/designCounts.mjs in Frontend/User and show me which files hold most of each count. Propose small PRs by area (for example Admin modals, scoring screens, organization pages), biggest win first, and wait for my pick. Use the kit and the patterns, never a new one-off style. Each PR: tests in both apps, build, lint, browser check at 360 and 1280 in light and dark, node scripts/designCounts.mjs --write, CHANGELOG line, ask before pushing.
-
-The old Series.jsx and the old Home layout are gone (#178). Ask me before removing the rest of the old layout behind VITE_SIMPLE_UI=false (LegacyHeader, the old Live page and the nine-tab club dashboard).
-```
+Baaqi teen sawal Abid ke liye, ek ek kar ke, aur haan ke baghair kuch na hatayein:
+- `VITE_SIMPLE_UI=false` ke peeche purana layout (LegacyHeader, purana Live page, nau tab wala club dashboard).
+- Woh files jo kisi page se nahi khulti. Misalein: User ke `CommentaryFeed`, `DetailedScorecard`, `HeadToHead`, `LiveCommentary`, `MatchCard`, `UmpirePanel`; Admin ke `ManageMatches`, `EventSquadModal`, `TossManager`. Hatane se pehle dobara jaanchein ke koi import nahi.
+- Live score ke toast (`ToastNotifications.jsx`) ka gehra neela rang rakhna hai ya halka karna.
 
 ## 5. Sirf aap ke kaam
 - **Deploy ke baad phone par** (cache saaf kar ke): naye pages 360 par; pehle se khule tab mein "A new version is ready" banner; Admin mein sign in kar ke sidebar aur scoring mein neeche chipki Wicket/Submit patti; dhoop mein sasta Android (peele button par Night Ink text).
@@ -154,7 +152,6 @@ The old Series.jsx and the old Home layout are gone (#178). Ask me before removi
 
 ## 6. Baqi code ka kaam
 - **Design plan §10 ke paimane abhi poore nahi:**
-  - Ratchet ke numbers 0 nahi (Prompt 8). Hath bane buttons is mein nahi.
   - Lighthouse phone (Accessibility 95+, SEO 100, Best practices 95+, CLS 0.1 se kam, ads ke saath) aur axe "0 serious" live par deploy ke baad naapne hain.
   - 5 users ka test.
 - 28 Nov se ab tak ke deploy wale tasks ki live jaanch (plan 05 mein "Live jaanch baqi"); jaanch ke baad row [COMPLETED.md](COMPLETED.md) mein.

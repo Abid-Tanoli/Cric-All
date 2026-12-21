@@ -111,7 +111,7 @@ export default function Login({ onSuccess, onCancel, embedded = false }) {
             <button
               type="submit"
               disabled={loading}
-              className="flex-1 py-3 bg-link hover:bg-primary/90 disabled:opacity-50 text-link-foreground font-bold text-sm capitalize rounded-xl transition-colors"
+              className="flex-1 py-3 bg-link hover:bg-link/90 disabled:opacity-50 text-link-foreground font-bold text-sm capitalize rounded-xl transition-colors"
             >
               {loading ? 'Logging in...' : 'Login'}
             </button>

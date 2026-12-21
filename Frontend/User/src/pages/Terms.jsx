@@ -6,7 +6,7 @@ export default function Terms() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <div className="mx-auto max-w-3xl px-4 py-10 sm:py-14">
-        <h1 className="text-3xl font-black font-raj sm:text-4xl">Terms of Use</h1>
+        <h1 className="text-3xl font-bold font-raj sm:text-4xl">Terms of Use</h1>
         <p className="mt-2 text-sm text-muted-foreground">
           Last updated: {new Date().getFullYear()}. These terms explain the
           basic rules for using CricAll.
@@ -14,7 +14,7 @@ export default function Terms() {
 
         <div className="mt-8 space-y-7 text-sm leading-relaxed sm:text-base">
           <section>
-            <h2 className="mb-2 text-lg font-black">Acceptable use</h2>
+            <h2 className="mb-2 text-lg font-bold">Acceptable use</h2>
             <p className="text-muted-foreground">
               Use CricAll only for lawful purposes. Do not try to break the
               site, copy another person&apos;s account, or post content you do
@@ -23,7 +23,7 @@ export default function Terms() {
           </section>
 
           <section>
-            <h2 className="mb-2 text-lg font-black">Content ownership</h2>
+            <h2 className="mb-2 text-lg font-bold">Content ownership</h2>
             <p className="text-muted-foreground">
               Clubs and organizations keep ownership of the team details,
               scorecards and stories they add. By adding them to CricAll, you
@@ -32,7 +32,7 @@ export default function Terms() {
           </section>
 
           <section>
-            <h2 className="mb-2 text-lg font-black">Accuracy of scores</h2>
+            <h2 className="mb-2 text-lg font-bold">Accuracy of scores</h2>
             <p className="text-muted-foreground">
               Scores are entered by the people running or scoring a match. We
               try to keep them accurate, but we cannot promise that every score
@@ -41,7 +41,7 @@ export default function Terms() {
           </section>
 
           <section>
-            <h2 className="mb-2 text-lg font-black">Liability limit</h2>
+            <h2 className="mb-2 text-lg font-bold">Liability limit</h2>
             <p className="text-muted-foreground">
               CricAll is provided as it is. To the extent allowed by law, we are
               not responsible for loss that comes from using the site or from
@@ -50,7 +50,7 @@ export default function Terms() {
           </section>
 
           <section>
-            <h2 className="mb-2 text-lg font-black">Changes</h2>
+            <h2 className="mb-2 text-lg font-bold">Changes</h2>
             <p className="text-muted-foreground">
               We may change or stop parts of the service. If you have a question
               about these terms, please use our{" "}

@@ -58,12 +58,12 @@ export default function PostsTab({ kind, subjectId, subjectName }) {
   return (
     <div>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h3 className="text-sm font-black capitalize text-muted-foreground">
+        <h3 className="text-sm font-bold capitalize text-muted-foreground">
           Posts{subjectName ? ` about ${subjectName}` : ""}
         </h3>
         <Link
           to={`/community/new`}
-          className="min-h-[40px] flex items-center rounded-lg bg-link px-5 text-sm font-black capitalize text-link-foreground"
+          className="min-h-[40px] flex items-center rounded-lg bg-link px-5 text-sm font-bold capitalize text-link-foreground"
         >
           Post
         </Link>
