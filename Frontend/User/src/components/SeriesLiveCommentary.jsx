@@ -88,25 +88,25 @@ export default function SeriesLiveCommentary({ seriesId }) {
 
   if (!isLive) {
     return (
-      <div className="bg-cric-card rounded-xl shadow-sm border border-cric-border p-6 text-center">
-        <p className="text-cric-muted font-bold text-sm">Match not live</p>
+      <div className="bg-card rounded-xl shadow-sm border border-border p-6 text-center">
+        <p className="text-muted-foreground font-bold text-sm">Match not live</p>
       </div>
     );
   }
 
   return (
-    <div className="bg-cric-card rounded-xl shadow-sm border border-cric-border overflow-hidden">
-      <div className="bg-cric-accent px-6 py-4 flex items-center gap-3">
+    <div className="bg-card rounded-xl shadow-sm border border-border overflow-hidden">
+      <div className="bg-link px-6 py-4 flex items-center gap-3">
         <span className="relative flex h-3 w-3">
           <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-success opacity-75" />
           <span className="relative inline-flex rounded-full h-3 w-3 bg-success" />
         </span>
-        <h3 className="text-cric-on-accent font-black text-sm">Live commentary</h3>
+        <h3 className="text-link-foreground font-black text-sm">Live commentary</h3>
       </div>
 
       <div className="p-4 space-y-3">
         {feed.length === 0 ? (
-          <p className="text-cric-muted text-sm font-bold capitalize text-center py-4">
+          <p className="text-muted-foreground text-sm font-bold capitalize text-center py-4">
             Waiting for first ball...
           </p>
         ) : (
@@ -116,22 +116,22 @@ export default function SeriesLiveCommentary({ seriesId }) {
               <div
                 key={item.id || idx}
                 className={`p-3 rounded-lg border text-sm ${
-                  item.isWicket ? "bg-destructive/10 border-destructive/40" : "bg-cric-bg border-cric-border"
+                  item.isWicket ? "bg-destructive/10 border-destructive/40" : "bg-background border-border"
                 }`}
               >
                 <div className="flex items-center justify-between mb-1">
-                  <span className="text-sm font-bold text-cric-muted capitalize">
+                  <span className="text-sm font-bold text-muted-foreground capitalize">
                     {item.over}
                   </span>
                   <span className={`inline-block px-2 py-0.5 rounded-full text-sm font-black ${badge.class}`}>
                     {badge.marker} {badge.label}
                   </span>
                 </div>
-                <p className="text-sm font-bold text-cric-text">
+                <p className="text-sm font-bold text-foreground">
                   {item.bowlerName} to {item.batsmanName}
                 </p>
                 {item.commentary && (
-                  <p className="text-sm text-cric-muted mt-0.5">{item.commentary}</p>
+                  <p className="text-sm text-muted-foreground mt-0.5">{item.commentary}</p>
                 )}
               </div>
             );

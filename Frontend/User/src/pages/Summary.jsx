@@ -80,7 +80,7 @@ export default function Summary() {
             <h1 className="text-5xl md:text-7xl font-black font-raj capitalize italic tracking-tighter text-foreground leading-none">
                 Match <span className="text-link">Summary</span>
             </h1>
-            <p className="text-cric-muted font-bold mt-4 capitalize">{match.venue} • {new Date(match.startAt).toLocaleDateString()}</p>
+            <p className="text-muted-foreground font-bold mt-4 capitalize">{match.venue} • {new Date(match.startAt).toLocaleDateString()}</p>
         </div>
       </div>
 
@@ -119,27 +119,27 @@ export default function Summary() {
                 <h3 className="text-xl font-black font-raj text-foreground capitalize italic tracking-tight">
                     {teamOfInnings(match, inn, idx)?.name}
                 </h3>
-                <div className="text-sm font-bold text-cric-muted capitalize">{inn.status}</div>
+                <div className="text-sm font-bold text-muted-foreground capitalize">{inn.status}</div>
               </div>
               <div className="p-10 space-y-10">
                 <div className="flex justify-between items-end">
                     <div>
                         <div className="text-7xl font-black font-raj text-foreground leading-none">{inn.runs}/{inn.wickets}</div>
-                        <div className="text-sm font-bold text-cric-muted mt-2 capitalize">{inn.overs}.{inn.balls % 6} Overs</div>
+                        <div className="text-sm font-bold text-muted-foreground mt-2 capitalize">{inn.overs}.{inn.balls % 6} Overs</div>
                     </div>
                     <div className="text-right">
-                        <div className="text-sm font-black text-cric-muted mb-1">Innings RR</div>
+                        <div className="text-sm font-black text-muted-foreground mb-1">Innings RR</div>
                         <div className="text-3xl font-black font-raj text-link italic">{(inn.runs / (inn.balls/6 || 1)).toFixed(2)}</div>
                     </div>
                 </div>
 
                 {/* Top Batter */}
                 <div className="space-y-4">
-                    <div className="text-sm font-black text-cric-muted">Top Performer</div>
+                    <div className="text-sm font-black text-muted-foreground">Top Performer</div>
                     {inn.batting?.sort((a,b)=>b.runs-a.runs).slice(0, 1).map((b, i) => (
                         <div key={i} className="flex justify-between items-center bg-white/2 p-6 rounded-3xl border border-border">
                             <div className="font-black font-raj text-2xl text-foreground capitalize italic">{b.player?.name}</div>
-                            <div className="text-3xl font-black font-raj text-link">{b.runs}<span className="text-sm text-cric-muted ml-1">({b.balls})</span></div>
+                            <div className="text-3xl font-black font-raj text-link">{b.runs}<span className="text-sm text-muted-foreground ml-1">({b.balls})</span></div>
                         </div>
                     ))}
                 </div>
@@ -158,7 +158,7 @@ export default function Summary() {
                         <div className="w-12 h-12 bg-link/10 rounded-2xl flex items-center justify-center mx-auto text-link font-black group-hover:bg-link group-hover:text-link-foreground transition-all">#{idx+1}</div>
                         <div className="font-black font-raj text-xl text-foreground capitalize italic truncate">{p.playerName}</div>
                         <div className="text-2xl font-black font-raj text-link">{p.points.toFixed(0)}</div>
-                        <div className="text-sm font-bold text-cric-muted">Impact Pts</div>
+                        <div className="text-sm font-bold text-muted-foreground">Impact Pts</div>
                     </div>
                 ))}
               </div>
@@ -176,7 +176,7 @@ export default function Summary() {
           <Link to={`/match/${matchId}`} className="px-10 py-5 bg-primary text-primary-foreground rounded-2xl font-black capitalize text-sm hover:bg-primary/90 transition-all shadow-xl text-center">
             View Live Dashboard
           </Link>
-          <Link to="/" className="px-10 py-5 bg-white/5 text-cric-muted rounded-2xl font-black capitalize text-sm hover:bg-white/10 transition-all border border-border text-center">
+          <Link to="/" className="px-10 py-5 bg-white/5 text-muted-foreground rounded-2xl font-black capitalize text-sm hover:bg-white/10 transition-all border border-border text-center">
             Return to Tournament
           </Link>
         </div>

@@ -173,31 +173,11 @@ describe("readable UI section in theme.css", () => {
     }
   });
 
-  it("points the older --cric-* page colours at the route B tokens", () => {
-    const pick = (tokens) =>
-      Object.fromEntries(
-        Object.keys(tokens)
-          .filter((k) => k.startsWith("--cric-"))
-          .map((k) => [k, resolve(`var(${k})`, tokens).toLowerCase()]),
-      );
-    expect(pick(lightTokens)).toEqual({
-      "--cric-bg": "#f7f9fc",
-      "--cric-card": "#ffffff",
-      "--cric-accent": "#1f4fd1",
-      "--cric-on-accent": "#ffffff",
-      "--cric-text": "#14213d",
-      "--cric-muted": "#4f5b72",
-      "--cric-border": "#dfe4ee",
-    });
-    expect(pick(darkTokens)).toEqual({
-      "--cric-bg": "#0e1729",
-      "--cric-card": "#16213a",
-      "--cric-accent": "#8fb0ff",
-      "--cric-on-accent": "#14213d",
-      "--cric-text": "#eef2f8",
-      "--cric-muted": "#b3bdd0",
-      "--cric-border": "#2a3758",
-    });
+  it("no longer defines the older cric-* and ui-* colour classes", () => {
+    for (const tokens of [lightTokens, darkTokens]) {
+      expect(Object.keys(tokens).filter((k) => /^--(cric-|color-(cric|ui)-)/.test(k))).toEqual([]);
+    }
+    expect(css).not.toMatch(/--color-(cric|ui)-/);
   });
 });
 

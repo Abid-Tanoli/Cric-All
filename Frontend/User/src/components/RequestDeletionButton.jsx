@@ -8,7 +8,7 @@ export default function RequestDeletionButton({
   targetId,
   subject,
   // Kit outline Button in the danger colour (IssueReportButton renders it).
-  className = "text-ui-danger hover:text-ui-danger",
+  className = "text-destructive hover:text-destructive",
   onCreated,
 }) {
   return (

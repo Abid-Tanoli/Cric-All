@@ -91,16 +91,16 @@ const PlayerComparison = () => {
     }
 
     return (
-      <tr key={stat.key} className="border-b border-cric-border/50 hover:bg-cric-bg/50">
-        <td className="py-2.5 pr-3 text-sm font-bold text-cric-muted capitalize">{stat.label}</td>
-        <td className={`py-2.5 px-3 text-center font-black ${better === "p1" ? "text-success" : "text-cric-text"}`}>{val1}</td>
-        <td className={`py-2.5 px-3 text-center font-black ${better === "p2" ? "text-success" : "text-cric-text"}`}>{val2}</td>
+      <tr key={stat.key} className="border-b border-border/50 hover:bg-background/50">
+        <td className="py-2.5 pr-3 text-sm font-bold text-muted-foreground capitalize">{stat.label}</td>
+        <td className={`py-2.5 px-3 text-center font-black ${better === "p1" ? "text-success" : "text-foreground"}`}>{val1}</td>
+        <td className={`py-2.5 px-3 text-center font-black ${better === "p2" ? "text-success" : "text-foreground"}`}>{val2}</td>
       </tr>
     );
   };
 
   return (
-    <div className="min-h-screen bg-cric-bg text-cric-text font-sans">
+    <div className="min-h-screen bg-background text-foreground font-sans">
 
       <div className="bg-night text-white">
         <div className="max-w-7xl mx-auto px-4 py-8">
@@ -111,7 +111,7 @@ const PlayerComparison = () => {
             <span className="text-sm font-bold">Back to Players</span>
           </Link>
           <h1 className="text-4xl md:text-5xl font-black capitalize tracking-tighter italic">
-            Player <span className="text-cric-accent">Comparison</span>
+            Player <span className="text-link">Comparison</span>
           </h1>
           <p className="text-white/60 text-sm font-bold mt-2">Compare two players side by side</p>
         </div>
@@ -121,38 +121,38 @@ const PlayerComparison = () => {
       <div className="max-w-7xl mx-auto px-4 py-8">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
           {/* Player 1 */}
-          <div className="bg-cric-card rounded-xl border border-cric-border p-6">
-            <h3 className="text-sm font-black text-cric-muted mb-4">Player 1</h3>
+          <div className="bg-card rounded-xl border border-border p-6">
+            <h3 className="text-sm font-black text-muted-foreground mb-4">Player 1</h3>
             <input
               type="text"
               placeholder="Search player..."
               value={search1}
               onChange={(e) => { setSearch1(e.target.value); handleSearch(e.target.value, setResults1); }}
-              className="w-full bg-cric-bg border border-cric-border rounded-lg px-4 py-2.5 text-sm font-bold text-cric-text placeholder-cric-muted/50 focus:outline-none focus:border-cric-accent mb-2"
+              className="w-full bg-background border border-border rounded-lg px-4 py-2.5 text-sm font-bold text-foreground placeholder-muted-foreground/50 focus:outline-none focus:border-link mb-2"
             />
             {results1.length > 0 && (
-              <div className="bg-cric-card border border-cric-border rounded-lg overflow-hidden shadow-lg">
+              <div className="bg-card border border-border rounded-lg overflow-hidden shadow-lg">
                 {results1.map((p) => (
                   <button
                     key={p._id}
                     onClick={() => selectPlayer(p, setPlayer1, setSearch1, setResults1)}
-                    className="w-full text-left px-4 py-2.5 hover:bg-cric-bg text-sm font-bold text-cric-text border-b border-cric-border/50 last:border-b-0 transition-colors"
+                    className="w-full text-left px-4 py-2.5 hover:bg-background text-sm font-bold text-foreground border-b border-border/50 last:border-b-0 transition-colors"
                   >
                     {p.name}
-                    {p.team?.name && <span className="text-cric-muted font-normal ml-2">({p.team.name})</span>}
+                    {p.team?.name && <span className="text-muted-foreground font-normal ml-2">({p.team.name})</span>}
                   </button>
                 ))}
               </div>
             )}
             {player1 && (
-              <div className="mt-4 bg-cric-bg rounded-lg p-4">
+              <div className="mt-4 bg-background rounded-lg p-4">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 bg-cric-accent rounded-full flex items-center justify-center text-cric-on-accent font-black text-sm">
+                  <div className="w-10 h-10 bg-link rounded-full flex items-center justify-center text-link-foreground font-black text-sm">
                     {player1.name?.charAt(0)}
                   </div>
                   <div>
-                    <p className="font-black text-cric-text">{player1.name}</p>
-                    <p className="text-sm font-bold text-cric-muted capitalize">{player1.playingRole || player1.role || "Player"}</p>
+                    <p className="font-black text-foreground">{player1.name}</p>
+                    <p className="text-sm font-bold text-muted-foreground capitalize">{player1.playingRole || player1.role || "Player"}</p>
                   </div>
                 </div>
               </div>
@@ -160,38 +160,38 @@ const PlayerComparison = () => {
           </div>
 
           {/* Player 2 */}
-          <div className="bg-cric-card rounded-xl border border-cric-border p-6">
-            <h3 className="text-sm font-black text-cric-muted mb-4">Player 2</h3>
+          <div className="bg-card rounded-xl border border-border p-6">
+            <h3 className="text-sm font-black text-muted-foreground mb-4">Player 2</h3>
             <input
               type="text"
               placeholder="Search player..."
               value={search2}
               onChange={(e) => { setSearch2(e.target.value); handleSearch(e.target.value, setResults2); }}
-              className="w-full bg-cric-bg border border-cric-border rounded-lg px-4 py-2.5 text-sm font-bold text-cric-text placeholder-cric-muted/50 focus:outline-none focus:border-cric-accent mb-2"
+              className="w-full bg-background border border-border rounded-lg px-4 py-2.5 text-sm font-bold text-foreground placeholder-muted-foreground/50 focus:outline-none focus:border-link mb-2"
             />
             {results2.length > 0 && (
-              <div className="bg-cric-card border border-cric-border rounded-lg overflow-hidden shadow-lg">
+              <div className="bg-card border border-border rounded-lg overflow-hidden shadow-lg">
                 {results2.map((p) => (
                   <button
                     key={p._id}
                     onClick={() => selectPlayer(p, setPlayer2, setSearch2, setResults2)}
-                    className="w-full text-left px-4 py-2.5 hover:bg-cric-bg text-sm font-bold text-cric-text border-b border-cric-border/50 last:border-b-0 transition-colors"
+                    className="w-full text-left px-4 py-2.5 hover:bg-background text-sm font-bold text-foreground border-b border-border/50 last:border-b-0 transition-colors"
                   >
                     {p.name}
-                    {p.team?.name && <span className="text-cric-muted font-normal ml-2">({p.team.name})</span>}
+                    {p.team?.name && <span className="text-muted-foreground font-normal ml-2">({p.team.name})</span>}
                   </button>
                 ))}
               </div>
             )}
             {player2 && (
-              <div className="mt-4 bg-cric-bg rounded-lg p-4">
+              <div className="mt-4 bg-background rounded-lg p-4">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 bg-cric-accent rounded-full flex items-center justify-center text-cric-on-accent font-black text-sm">
+                  <div className="w-10 h-10 bg-link rounded-full flex items-center justify-center text-link-foreground font-black text-sm">
                     {player2.name?.charAt(0)}
                   </div>
                   <div>
-                    <p className="font-black text-cric-text">{player2.name}</p>
-                    <p className="text-sm font-bold text-cric-muted capitalize">{player2.playingRole || player2.role || "Player"}</p>
+                    <p className="font-black text-foreground">{player2.name}</p>
+                    <p className="text-sm font-bold text-muted-foreground capitalize">{player2.playingRole || player2.role || "Player"}</p>
                   </div>
                 </div>
               </div>
@@ -213,20 +213,20 @@ const PlayerComparison = () => {
               if (!hasAny) return null;
 
               return (
-                <div key={category.key} className="bg-cric-card rounded-xl border border-cric-border overflow-hidden">
-                  <div className="bg-cric-accent px-6 py-4">
-                    <h3 className="text-lg font-black text-cric-on-accent capitalize tracking-tight">{category.label}</h3>
+                <div key={category.key} className="bg-card rounded-xl border border-border overflow-hidden">
+                  <div className="bg-link px-6 py-4">
+                    <h3 className="text-lg font-black text-link-foreground capitalize tracking-tight">{category.label}</h3>
                   </div>
                   <div className="overflow-x-auto">
                     <table className="w-full text-sm">
                       <thead>
-                        <tr className="text-sm font-black capitalize text-cric-muted bg-cric-bg">
+                        <tr className="text-sm font-black capitalize text-muted-foreground bg-background">
                           <th className="py-3 px-4 text-left">Stat</th>
                           <th className="py-3 px-3 text-center">{player1.name}</th>
                           <th className="py-3 px-3 text-center">{player2.name}</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-cric-border/50">
+                      <tbody className="divide-y divide-border/50">
                         {category.stats.map((stat) => statRow(stat, p1Stats, p2Stats))}
                       </tbody>
                     </table>
@@ -240,13 +240,13 @@ const PlayerComparison = () => {
         {/* No Selection State */}
         {(!player1 || !player2) && (
           <div className="text-center py-16">
-            <svg className="w-16 h-16 mx-auto text-cric-muted/30 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg className="w-16 h-16 mx-auto text-muted-foreground/30 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
             </svg>
-            <p className="text-cric-muted font-black capitalize text-sm mb-2">
+            <p className="text-muted-foreground font-black capitalize text-sm mb-2">
               {!player1 && !player2 ? "Search and select two players above" : "Select the second player to compare"}
             </p>
-            <p className="text-cric-muted/60 text-sm font-bold">Compare batting, bowling, and fielding stats side by side</p>
+            <p className="text-muted-foreground/60 text-sm font-bold">Compare batting, bowling, and fielding stats side by side</p>
           </div>
         )}
       </div>

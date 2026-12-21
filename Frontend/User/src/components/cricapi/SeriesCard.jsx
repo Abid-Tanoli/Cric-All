@@ -7,7 +7,7 @@ export default function SeriesCard({ series }) {
   return (
     <Link
       to={`/international/series/${series.id}`}
-      className="group block overflow-hidden rounded-2xl bg-cric-card shadow-sm ring-1 ring-cric-border transition hover:-translate-y-0.5 hover:shadow-xl"
+      className="group block overflow-hidden rounded-2xl bg-card shadow-sm ring-1 ring-border transition hover:-translate-y-0.5 hover:shadow-xl"
     >
       <div className="bg-night p-5 text-white">
         <p className="text-sm font-bold text-primary">
@@ -20,7 +20,7 @@ export default function SeriesCard({ series }) {
           {formatDate(series.startDate)} - {formatDate(series.endDate)}
         </p>
       </div>
-      <div className="grid grid-cols-4 divide-x divide-cric-border text-center">
+      <div className="grid grid-cols-4 divide-x divide-border text-center">
         <Metric label="ODI" value={series.odi} />
         <Metric label="T20" value={series.t20} />
         <Metric label="Test" value={series.test} />
@@ -33,8 +33,8 @@ export default function SeriesCard({ series }) {
 function Metric({ label, value }) {
   return (
     <div className="p-3">
-      <p className="text-lg font-black text-cric-accent">{value}</p>
-      <p className="text-sm font-black capitalize text-cric-muted">{label}</p>
+      <p className="text-lg font-black text-link">{value}</p>
+      <p className="text-sm font-black capitalize text-muted-foreground">{label}</p>
     </div>
   );
 }

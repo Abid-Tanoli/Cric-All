@@ -78,9 +78,9 @@ function AwardCard({ title, kind, player, rows }) {
           </div>
         )}
         <div className="min-w-0">
-          <h3 className="break-words text-base font-black text-cric-text">{title}</h3>
-          <p className="mt-1 break-words text-sm font-bold text-cric-text">{player.name}</p>
-          {player.team && <p className="mt-0.5 break-words text-sm text-cric-muted">{player.team}</p>}
+          <h3 className="break-words text-base font-black text-foreground">{title}</h3>
+          <p className="mt-1 break-words text-sm font-bold text-foreground">{player.name}</p>
+          {player.team && <p className="mt-0.5 break-words text-sm text-muted-foreground">{player.team}</p>}
         </div>
       </div>
       {player.citation && (
@@ -88,11 +88,11 @@ function AwardCard({ title, kind, player, rows }) {
           &ldquo;{player.citation}&rdquo;
         </p>
       )}
-      {summary && <p className="mt-3 text-sm font-semibold text-cric-muted">{summary}</p>}
+      {summary && <p className="mt-3 text-sm font-semibold text-muted-foreground">{summary}</p>}
     </>
   );
 
-  const className = "block min-w-0 rounded-xl border border-warning/70 bg-cric-card p-4 shadow-sm transition-colors hover:border-warning";
+  const className = "block min-w-0 rounded-xl border border-warning/70 bg-card p-4 shadow-sm transition-colors hover:border-warning";
   return player.playerId ? (
     <Link to={`/players/${player.playerId}`} className={className} data-testid={`award-card-${kind}`}>
       {content}
@@ -192,7 +192,7 @@ export default function TournamentAwardsShowcase({ stats = {}, showDerived = fal
 
   return (
     <section className="min-w-0" aria-label="Tournament awards" data-testid="tournament-awards-showcase">
-      <h2 className="mb-4 text-lg font-black tracking-tight text-cric-text">Tournament Awards</h2>
+      <h2 className="mb-4 text-lg font-black tracking-tight text-foreground">Tournament Awards</h2>
       <div className="grid min-w-0 grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
         {awards.map((award) => (
           <AwardCard

@@ -27,7 +27,7 @@ export default function LeagueTeams() {
   };
 
   return (
-    <div className="min-h-screen bg-cric-bg text-cric-text font-sans">
+    <div className="min-h-screen bg-background text-foreground font-sans">
       {/* Hero */}
       <div className="bg-night text-night-foreground py-12 relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 relative">
@@ -48,13 +48,13 @@ export default function LeagueTeams() {
           <div className="text-center py-20">
             <div className="text-5xl mb-4"><Icon name="warning" /></div>
             <p className="text-lg font-black text-destructive mb-2">Failed to load leagues</p>
-            <p className="text-cric-muted text-sm mb-4">{error}</p>
+            <p className="text-muted-foreground text-sm mb-4">{error}</p>
             <button onClick={fetchLeagues} className="px-6 py-3 bg-success text-success-foreground rounded-xl font-black text-sm capitalize hover:bg-success/90 transition-all">
               Try Again
             </button>
           </div>
         ) : leagues.length === 0 ? (
-          <div className="text-center py-20 text-cric-muted">
+          <div className="text-center py-20 text-muted-foreground">
             <div className="text-5xl mb-4"><Icon name="trophy" /></div>
             <p className="font-black text-sm">No leagues registered yet</p>
           </div>
@@ -64,11 +64,11 @@ export default function LeagueTeams() {
               <div
                 key={league._id}
                 onClick={() => navigate(`/teams/leagues/${league._id}`)}
-                className="group bg-cric-card rounded-2xl shadow-sm hover:shadow-2xl border border-cric-border overflow-hidden transition-all duration-300 cursor-pointer transform hover:-translate-y-1"
+                className="group bg-card rounded-2xl shadow-sm hover:shadow-2xl border border-border overflow-hidden transition-all duration-300 cursor-pointer transform hover:-translate-y-1"
               >
                 <div className="p-6">
                   <div className="flex items-center gap-4 mb-4">
-                    <div className="w-16 h-16 bg-cric-bg rounded-xl flex items-center justify-center p-2 group-hover:scale-110 transition-transform">
+                    <div className="w-16 h-16 bg-background rounded-xl flex items-center justify-center p-2 group-hover:scale-110 transition-transform">
                       {league.logo ? (
                         <img src={league.logo} alt={league.name} className="w-full h-full object-contain" />
                       ) : (
@@ -78,23 +78,23 @@ export default function LeagueTeams() {
                       )}
                     </div>
                     <div>
-                      <h3 className="text-lg font-black text-cric-text dark:text-white capitalize tracking-tighter">{league.name}</h3>
+                      <h3 className="text-lg font-black text-foreground dark:text-white capitalize tracking-tighter">{league.name}</h3>
                       <span className="text-sm font-black text-success bg-success/5 px-2 py-0.5 rounded-full">League</span>
                     </div>
                   </div>
 
                   <div className="grid grid-cols-2 gap-3 text-sm border-t pt-4">
                     <div>
-                      <span className="text-cric-muted">Teams</span>
+                      <span className="text-muted-foreground">Teams</span>
                       <p className="font-bold">{league.teams?.length || 0}</p>
                     </div>
                     <div>
-                      <span className="text-cric-muted">Format</span>
+                      <span className="text-muted-foreground">Format</span>
                       <p className="font-bold">{league.format || "T20"}</p>
                     </div>
                   </div>
 
-                  <div className="mt-4 py-3 bg-cric-bg group-hover:bg-success/90 group-hover:text-success-foreground text-cric-text text-center rounded-xl font-black text-sm capitalize transition-all">
+                  <div className="mt-4 py-3 bg-background group-hover:bg-success/90 group-hover:text-success-foreground text-foreground text-center rounded-xl font-black text-sm capitalize transition-all">
                     View League Details →
                   </div>
                 </div>

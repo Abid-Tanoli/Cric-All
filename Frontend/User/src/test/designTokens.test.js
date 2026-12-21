@@ -151,10 +151,6 @@ const TEXT_PAIRS = [
   ["--sidebar-foreground", "--sidebar"],
   ["--sidebar-primary-foreground", "--sidebar-primary"],
   ["--sidebar-accent-foreground", "--sidebar-accent"],
-  // Older page names: accent fills carry on-accent text.
-  ["--cric-on-accent", "--cric-accent"],
-  ["--cric-accent", "--cric-card"],
-  ["--cric-accent", "--cric-bg"],
 ];
 
 // Non-text: field edges, focus rings and the two team colours in charts, 3:1 (1.4.11).
@@ -226,7 +222,7 @@ describe("design tokens: Tape Ball rules", () => {
   });
 
   it("never uses Tape Yellow as accent text, ring or field edge (1.62:1 on white)", () => {
-    for (const name of ["--link", "--ring", "--input", "--ui-accent", "--ui-focus", "--cric-accent"]) {
+    for (const name of ["--link", "--ring", "--input", "--ui-accent", "--ui-focus"]) {
       expect(resolve(`var(${name})`, themes.light).toLowerCase(), name).not.toBe("#ffc20e");
     }
   });

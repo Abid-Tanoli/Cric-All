@@ -9,9 +9,9 @@ export function Toaster(props) {
       closeButton
       toastOptions={{
         style: {
-          background: 'var(--ui-surface)',
-          color: 'var(--ui-text)',
-          border: '1px solid var(--ui-divider)',
+          background: 'var(--card)',
+          color: 'var(--foreground)',
+          border: '1px solid var(--border)',
           borderRadius: 'var(--ui-radius)',
           fontSize: 'var(--ui-font-size-body)',
         },

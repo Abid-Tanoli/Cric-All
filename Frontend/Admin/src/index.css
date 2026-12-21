@@ -23,26 +23,26 @@
 .animate-slide-in-right { animation: slide-in-right 0.3s ease-out; }
 
 /* ─── DARK MODE GLOBAL OVERRIDES ─── */
-.dark .bg-white { background-color: var(--cric-card); }
+.dark .bg-white { background-color: var(--card); }
 .dark .bg-gray-50,
-.dark .bg-slate-50 { background-color: var(--cric-bg); }
+.dark .bg-slate-50 { background-color: var(--background); }
 .dark .bg-gray-100,
-.dark .bg-slate-100 { background-color: color-mix(in srgb, var(--cric-card) 90%, transparent); }
+.dark .bg-slate-100 { background-color: color-mix(in srgb, var(--card) 90%, transparent); }
 .dark .bg-gray-200,
-.dark .bg-slate-200 { background-color: var(--cric-border); }
+.dark .bg-slate-200 { background-color: var(--border); }
 
 .dark .text-gray-900,
 .dark .text-slate-900,
 .dark .text-gray-800,
 .dark .text-slate-800,
 .dark .text-gray-700,
-.dark .text-slate-700 { color: var(--cric-text); }
+.dark .text-slate-700 { color: var(--foreground); }
 .dark .text-gray-600,
 .dark .text-slate-600,
 .dark .text-gray-500,
-.dark .text-slate-500 { color: var(--cric-muted); }
+.dark .text-slate-500 { color: var(--muted-foreground); }
 .dark .text-gray-400,
-.dark .text-slate-400 { color: color-mix(in srgb, var(--cric-muted) 80%, transparent); }
+.dark .text-slate-400 { color: color-mix(in srgb, var(--muted-foreground) 80%, transparent); }
 
 
 .dark .border-gray-100,
@@ -50,12 +50,12 @@
 .dark .border-gray-200,
 .dark .border-slate-200,
 .dark .border-gray-300,
-.dark .border-slate-300 { border-color: var(--cric-border); }
+.dark .border-slate-300 { border-color: var(--border); }
 
 .dark .hover\:bg-gray-50:hover,
-.dark .hover\:bg-slate-50:hover { background-color: color-mix(in srgb, var(--cric-card) 95%, white) !important; }
+.dark .hover\:bg-slate-50:hover { background-color: color-mix(in srgb, var(--card) 95%, white) !important; }
 .dark .hover\:bg-gray-100:hover,
-.dark .hover\:bg-slate-100:hover { background-color: color-mix(in srgb, var(--cric-card) 85%, white) !important; }
+.dark .hover\:bg-slate-100:hover { background-color: color-mix(in srgb, var(--card) 85%, white) !important; }
 
 .dark .shadow-sm,
 .dark .shadow,
@@ -63,18 +63,18 @@
 .dark .shadow-lg { box-shadow: 0 4px 12px 0 rgba(0,0,0,0.4); }
 .dark .shadow-xl { box-shadow: 0 6px 16px 0 rgba(0,0,0,0.5); }
 
-.dark .bg-\[\#031d44\] { background-color: var(--cric-card); }
-.dark .text-\[\#031d44\] { color: var(--cric-text); }
-.dark .bg-\[\#07172f\] { background-color: var(--cric-card); }
-.dark .bg-\[\#f8fafc\] { background-color: var(--cric-bg); }
+.dark .bg-\[\#031d44\] { background-color: var(--card); }
+.dark .text-\[\#031d44\] { color: var(--foreground); }
+.dark .bg-\[\#07172f\] { background-color: var(--card); }
+.dark .bg-\[\#f8fafc\] { background-color: var(--background); }
 
 .dark .divide-gray-100,
 .dark .divide-slate-100,
-.dark .divide-slate-200 > :not([hidden]) ~ :not([hidden]) { border-color: var(--cric-border); }
+.dark .divide-slate-200 > :not([hidden]) ~ :not([hidden]) { border-color: var(--border); }
 
-.dark .text-black { color: var(--cric-text); }
+.dark .text-black { color: var(--foreground); }
 .dark .text-slate-950,
-.dark .text-gray-950 { color: var(--cric-text); }
+.dark .text-gray-950 { color: var(--foreground); }
 
 /* ─── LIVE SCORING MOBILE CONTROLS ─── */
 .score-touch-btn,
