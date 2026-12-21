@@ -4,9 +4,14 @@ import Event from '../models/Event.js';
 import Team from '../models/Team.js';
 import mongoose from 'mongoose';
 import {
+  PUBLIC_MATCH_FILTER,
   filterHiddenTeams,
   hiddenTeamIds,
+  isDraftMatchDoc,
+  isUnconfirmedRequest,
+  matchHiddenTeamIds,
   reservedNamesMongoClause,
+  stripHiddenTeamRefs,
 } from '../utils/publicProjection.js';
 import {
   FIELDING_DISMISSALS,
@@ -71,6 +76,8 @@ const findSeriesOrEvent = async (id) => {
   return null;
 };
 
+// These endpoints are public, so drafts, unaccepted match requests and matches
+// with a hidden team stay out, the same as on the tournament and match lists.
 const getSeriesMatches = async (id, entity) => {
   const idsToMatch = [id, entity?._id, entity?.slug, entity?.name].filter(Boolean).map(String);
   const or = [
@@ -82,7 +89,9 @@ const getSeriesMatches = async (id, entity) => {
     or.push({ event: entity._id });
   }
 
-  return matchPopulate(Match.find({ $or: or })).sort({ startAt: 1 });
+  const hidden = new Set(await matchHiddenTeamIds());
+  const matches = await matchPopulate(Match.find({ ...PUBLIC_MATCH_FILTER, $or: or })).sort({ startAt: 1 });
+  return filterHiddenMatches(matches, hidden);
 };
 
 const groupMatchesByStatus = (matches) => {
@@ -371,7 +380,7 @@ export const getSeriesById = async (req, res) => {
         .populate('matches')
         .populate('pointsTable.team', 'name shortName logo');
       if (event) {
-        const matches = await Match.find({ $or: [{ event: event._id }, { tournament: event._id }] })
+        const matches = await Match.find({ ...PUBLIC_MATCH_FILTER, $or: [{ event: event._id }, { tournament: event._id }] })
           .populate('teams', 'name shortName logo')
           .populate('result.winner', 'name')
           .sort({ startAt: 1 });
@@ -383,7 +392,9 @@ export const getSeriesById = async (req, res) => {
           matchType: event.format || event.category?.name || 'T20',
           format: event.format,
           teams: event.teams || [],
-          matches: matches.length ? matches : event.matches || [],
+          matches: matches.length
+            ? matches
+            : (event.matches || []).filter((match) => !isDraftMatchDoc(match) && !isUnconfirmedRequest(match)),
           pointsTable: event.pointsTable || [],
           status: event.status,
           startDate: event.startDate,
@@ -398,7 +409,7 @@ export const getSeriesById = async (req, res) => {
       return res.status(404).json({ message: 'Series not found' });
     }
     
-    const matches = await Match.find({ series: series._id })
+    const matches = await Match.find({ ...PUBLIC_MATCH_FILTER, series: series._id })
       .populate('teams', 'name shortName logo')
       .populate('result.winner', 'name')
       .sort({ startAt: 1 });
@@ -456,11 +467,13 @@ export const getSeriesSquadsById = async (req, res) => {
     if (!found) return res.status(404).json({ message: 'Series not found' });
 
     const matches = await getSeriesMatches(req.params.id, found.entity);
-    const squads = await aggregateSeriesSquads(found.entity, matches);
+    const { teams } = await aggregateSeriesSquads(found.entity, matches);
+    // A private side's players are not public, even when its match is (a guest side).
+    const hidden = new Set(await hiddenTeamIds());
 
     res.json({
       seriesId: found.entity._id,
-      ...squads
+      teams: teams.filter((entry) => !hidden.has(idOf(entry.team)))
     });
   } catch (error) {
     res.status(500).json({ message: error.message });
