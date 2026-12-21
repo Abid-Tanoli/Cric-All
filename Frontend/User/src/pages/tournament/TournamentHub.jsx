@@ -1,4 +1,4 @@
-import React, { lazy, Suspense, useMemo } from "react";
+import React, { useMemo } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import useTournamentHub from "./useTournamentHub";
 import { resolveTabs } from "./registry";
@@ -7,8 +7,8 @@ import ShareButton from "../../components/ShareButton";
 import { locationLine } from "../../../../Shared/utils/locationDisplay.js";
 import TournamentChampionHero from "../../components/TournamentChampionHero";
 import SponsorStrip from "../../components/SponsorStrip";
-import { Badge } from "@shared/ui/shadcn";
-import { DetailLayout, DetailTabs, EntityHeader } from "@shared/ui/patterns";
+import { Badge, Button } from "@shared/ui/shadcn";
+import { DetailLayout, DetailTabs, EmptyState, EntityHeader, ErrorState } from "@shared/ui/patterns";
 import HomeTab from "./tabs/HomeTab";
 import FixturesTab from "./tabs/FixturesTab";
 import TableTab from "./tabs/TableTab";
@@ -19,11 +19,6 @@ import VideosTab from "./tabs/VideosTab";
 import ArticlesTab from "./tabs/ArticlesTab";
 import ArticleDetail from "./tabs/ArticleDetail";
 import AdSlot from "../../components/ads/AdSlot";
-
-// The legacy page is kept verbatim. If `/series/:id` turns out to be a Series,
-// Event or Match rather than a Tournament, the hub hands the URL straight to it
-// so every existing shared link keeps working.
-const LegacySeries = lazy(() => import("../Series"));
 
 // Tabs that render a right sidebar. Photos / Videos / Articles use the full
 // width, matching the "Home/Fixtures/Table/Stats/Teams" sidebar rule.
@@ -61,11 +56,20 @@ function StatusBadge({ status }) {
   return <Badge variant={badge.variant}>{badge.label}</Badge>;
 }
 
-function FallbackToSeries() {
+function NotFound() {
   return (
-    <Suspense fallback={<Spinner />}>
-      <LegacySeries />
-    </Suspense>
+    <div className="page-container py-10">
+      <EmptyState
+        icon="search"
+        title="Tournament not found"
+        description="The link may be old, or the tournament was removed."
+        action={
+          <Button asChild>
+            <Link to="/tournaments">See all tournaments</Link>
+          </Button>
+        }
+      />
+    </div>
   );
 }
 
@@ -100,7 +104,15 @@ export default function TournamentHub() {
   );
 
   if (status === "loading") return <Spinner />;
-  if (status !== "ready" || !tournament) return <FallbackToSeries />;
+  if (status === "match") return <Navigate to={`/match/${hub.id}`} replace />;
+  if (status === "error") {
+    return (
+      <div className="page-container py-10">
+        <ErrorState title="This tournament did not load" onRetry={hub.reload} />
+      </div>
+    );
+  }
+  if (status !== "ready" || !tournament) return <NotFound />;
 
   const overview = content?.overview || {};
   // The content endpoint derives this from the fixtures. "live" means a match
@@ -143,7 +155,7 @@ export default function TournamentHub() {
   const meta = [
     tournament.type ? String(tournament.type).replace("-", " ").replace(/^./, (c) => c.toUpperCase()) : null,
     overview.format || tournament.format || null,
-    { label: `${counts.matches} matches`, icon: "ball" },
+    { label: `${counts.matches} ${counts.matches === 1 ? "match" : "matches"}`, icon: "ball" },
   ].filter(Boolean);
   const showBanner = Boolean(overview.bannerImage) && overview.bannerImage !== tournament.logo;
   const content_ = slug ? (

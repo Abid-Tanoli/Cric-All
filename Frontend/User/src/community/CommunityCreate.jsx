@@ -14,7 +14,7 @@ export default function CommunityCreate() {
   if (status === "ready" && !enabled) {
     return (
       <div className="mx-auto max-w-2xl px-4 py-16 text-center">
-        <p className="text-sm font-bold text-cric-muted">
+        <p className="text-sm font-bold text-muted-foreground">
           Community is switched off right now. You cannot post until an admin turns it back on.
         </p>
       </div>
@@ -24,10 +24,10 @@ export default function CommunityCreate() {
   return (
     <RequireAuth message="Sign in to share a post with the community.">
       <div className="mx-auto max-w-2xl px-4 py-6 sm:py-8">
-        <Link to="/community" className="text-sm font-black capitalize text-cric-muted hover:text-cric-accent">
+        <Link to="/community" className="text-sm font-black capitalize text-muted-foreground hover:text-link">
           ← Back to community
         </Link>
-        <h1 className="mt-3 text-xl font-black text-cric-text">New post</h1>
+        <h1 className="mt-3 text-xl font-black text-foreground">New post</h1>
         <div className={`mt-4 ${card}`}>
           <PostForm
             mode="create"

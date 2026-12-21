@@ -851,7 +851,7 @@ export function ScorerAssignmentPanel({ orgId, match, onClose, onSaved }) {
                         <label className="flex min-h-11 cursor-pointer items-center gap-3 rounded-ui border border-border bg-background px-3 py-2 text-sm text-foreground has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring">
                           <input
                             type="checkbox"
-                            className="size-5 shrink-0 accent-[var(--ui-primary)]"
+                            className="size-5 shrink-0 accent-[var(--primary)]"
                             aria-label={`assign ${row.user.name}`}
                             checked={selected.includes(userId)}
                             onChange={() => toggle(userId)}

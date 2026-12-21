@@ -10,7 +10,7 @@ const ThemeToggle = () => {
       variant="outline"
       size="icon"
       onClick={toggleTheme}
-      className="rounded-full border-ui-divider text-ui-muted hover:text-ui-text [&_svg]:size-5"
+      className="rounded-full border-border text-muted-foreground hover:text-foreground [&_svg]:size-5"
       title={theme === 'light' ? "Switch to Dark Mode" : "Switch to Light Mode"}
       aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
     >

@@ -71,7 +71,7 @@ Qaida: `pages/` mein `shadow-*`, `rounded-2xl/3xl`, `font-black`, `italic`, grad
 
 | Scale | Values | Kahan |
 |---|---|---|
-| Rang | tokens.css ke naam (skill ki table). `cric-*` / `ui-*` alias chalte rahenge, naye kaam mein nahi; codemod se dheere dheere badlenge | Sab |
+| Rang | tokens.css ke naam (skill ki table). Purane `cric-*` / `ui-*` naam 21 Dec 2026 ko codemod se khatam (#179): ab un ki koi CSS nahi banti | Sab |
 | Surface | Sirf 3: `background` (page), `card` (card), `muted` (halka bhara: track, hover). Night band sirf Home hero aur match score band | Sab |
 | Elevation | 0 = border (har card, tile, list) · 1 = `shadow-md` sirf menu, popover, sticky bottom bar, toast · 2 = `shadow-lg` sirf dialog aur sheet | Sab |
 | Radius | 8px `rounded-lg`: button, input, select, tab · 12px `rounded-xl`: card, tile, tasveer · `rounded-full`: badge, avatar, segmented track | Sab |

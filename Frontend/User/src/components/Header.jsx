@@ -278,7 +278,7 @@ function SimpleHeader({ user, onShowLogin, onShowRegister, onLogout, liveNow = f
 /** One link in the old header (VITE_SIMPLE_UI=false). */
 function LegacyNavLink({ to, active, className, children, ...props }) {
   return (
-    <Button asChild size="sm" variant={active ? "default" : "ghost"} className={cn(!active && "text-ui-muted hover:text-ui-text", className)}>
+    <Button asChild size="sm" variant={active ? "default" : "ghost"} className={cn(!active && "text-muted-foreground hover:text-foreground", className)}>
       <Link to={to} aria-current={active ? "page" : undefined} {...props}>
         {children}
       </Link>
@@ -311,12 +311,12 @@ function LegacyHeader({ user, hasOrg, onShowLogin, onShowRegister, onLogout }) {
   const headerRef = useHeaderHeightVar();
 
   return (
-    <header ref={headerRef} className="pwa-safe-top bg-ui-surface border-b border-ui-divider sticky top-0 z-50 shadow-sm">
+    <header ref={headerRef} className="pwa-safe-top bg-card border-b border-border sticky top-0 z-50 shadow-sm">
       {needsVerification(flags, user) && <VerifyBanner user={user} />}
       <div className="page-container py-2 lg:py-3 flex flex-wrap justify-between items-center gap-x-3 gap-y-2">
         <Link
           to="/"
-          className="inline-flex min-h-11 items-center gap-2 rounded-ui outline-none focus-visible:ring-2 focus-visible:ring-ui-focus focus-visible:ring-offset-2 focus-visible:ring-offset-ui-bg"
+          className="inline-flex min-h-11 items-center gap-2 rounded-ui outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           onClick={closeMobile}
         >
           <Wordmark withEmblemOnTablet />
@@ -350,8 +350,8 @@ function LegacyHeader({ user, hasOrg, onShowLogin, onShowRegister, onLogout }) {
                 {orgLink.label}
               </LegacyNavLink>
               <div className="max-w-[10rem] px-2 text-right">
-                <div className="truncate text-sm font-semibold text-ui-text">{user.name}</div>
-                <div className="text-sm text-ui-muted capitalize">{user.role || "user"}</div>
+                <div className="truncate text-sm font-semibold text-foreground">{user.name}</div>
+                <div className="text-sm text-muted-foreground capitalize">{user.role || "user"}</div>
               </div>
               <LegacyNavLink to="/account" active={isAccountActive} onClick={closeMobile}>
                 Account
@@ -368,7 +368,7 @@ function LegacyHeader({ user, hasOrg, onShowLogin, onShowRegister, onLogout }) {
             variant="ghost"
             size="icon"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden text-ui-muted hover:text-ui-text [&_svg]:size-6"
+            className="lg:hidden text-muted-foreground hover:text-foreground [&_svg]:size-6"
             aria-label="Toggle menu"
             aria-expanded={mobileMenuOpen}
           >
@@ -379,8 +379,8 @@ function LegacyHeader({ user, hasOrg, onShowLogin, onShowRegister, onLogout }) {
 
       {mobileMenuOpen && (
         <>
-          <div className="fixed inset-0 bg-ui-overlay z-40 lg:hidden" onClick={closeMobile} />
-          <div className="pwa-drawer lg:hidden fixed left-0 right-0 z-50 bg-ui-surface border-b border-ui-divider shadow-xl overflow-y-auto">
+          <div className="fixed inset-0 bg-overlay z-40 lg:hidden" onClick={closeMobile} />
+          <div className="pwa-drawer lg:hidden fixed left-0 right-0 z-50 bg-card border-b border-border shadow-xl overflow-y-auto">
             <nav className="flex flex-col p-4 gap-1">
               {navItems.map((item) => (
                 <LegacyNavLink key={item.name} to={item.path} active={location.pathname === item.path} onClick={closeMobile} className="justify-start">
@@ -388,13 +388,13 @@ function LegacyHeader({ user, hasOrg, onShowLogin, onShowRegister, onLogout }) {
                 </LegacyNavLink>
               ))}
             </nav>
-            <div className="border-t border-ui-divider p-4">
+            <div className="border-t border-border p-4">
               <InstallAppButton variant="menu" />
               {user ? (
                 <div className="space-y-3">
                   <div className="text-center">
-                    <div className="text-sm font-semibold text-ui-text">{user.name}</div>
-                    <div className="text-sm text-ui-muted capitalize">{user.role || "user"}</div>
+                    <div className="text-sm font-semibold text-foreground">{user.name}</div>
+                    <div className="text-sm text-muted-foreground capitalize">{user.role || "user"}</div>
                   </div>
                   {isHandler && (
                     <Button asChild variant={drawerLink(isDashboardActive)} className="w-full">

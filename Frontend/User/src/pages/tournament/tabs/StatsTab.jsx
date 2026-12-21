@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import BoundaryMeter from "../../../components/BoundaryMeter";
+import TournamentAwardsShowcase from "../../../components/TournamentAwardsShowcase";
 import PlayerOfTournament from "./PlayerOfTournament";
 import { Icon } from "@shared/ui/icons";
 
@@ -85,7 +86,11 @@ export default function StatsTab({ stats = {} }) {
 
   return (
     <div className="space-y-8">
-      <PlayerOfTournament data={stats.playerOfTournament} officialAwards={stats.officialAwards} stats={stats} />
+      {stats.playerOfTournament === null ? (
+        <TournamentAwardsShowcase stats={stats} showDerived />
+      ) : (
+        <PlayerOfTournament data={stats.playerOfTournament} officialAwards={stats.officialAwards} stats={stats} />
+      )}
 
       {!empty && <BoundaryMeter stats={boundaryMeter} />}
 
@@ -128,7 +133,7 @@ export default function StatsTab({ stats = {} }) {
           <>
             <td className="px-4 py-3 text-center" title="Matches played">{s.matches || 0}</td>
             <td className="px-4 py-3 text-center">{s.oversText ?? "-"}</td>
-            <td className="px-4 py-3 text-center font-bold text-success bg-success/50">{s.wickets || 0}</td>
+            <td className="px-4 py-3 text-center font-bold text-success bg-success/5">{s.wickets || 0}</td>
             <td className="px-4 py-3 text-center font-bold">{s.bestFigures || "-"}</td>
             <td className="px-4 py-3 text-center">{s.average ?? "-"}</td>
             <td className="px-4 py-3 text-center">{s.economy ?? "-"}</td>
@@ -157,69 +162,72 @@ export default function StatsTab({ stats = {} }) {
         )}
       />
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <Section
-          title="Highest Scores"
-          icon="rocket"
-          columns={["Mat", "Runs", "Balls", "4s", "6s"]}
-          rows={(stats.highestScores || []).slice(0, 10)}
-          empty="No innings recorded yet"
-          render={(s) => (
-            <>
-              <td className="px-4 py-3 text-center" title="Matches played">{s.matches || 0}</td>
-              <td className="px-4 py-3 text-center font-bold">{s.runs}{s.notOut ? "*" : ""}</td>
-              <td className="px-4 py-3 text-center">{s.balls || 0}</td>
-              <td className="px-4 py-3 text-center">{s.fours || 0}</td>
-              <td className="px-4 py-3 text-center">{s.sixes || 0}</td>
-            </>
-          )}
-        />
-        <Section
-          title="Best Bowling"
-          icon="target"
-          columns={["Mat", "Figures", "Runs", "Overs"]}
-          rows={(stats.bestBowling || []).slice(0, 10)}
-          empty="No spells recorded yet"
-          render={(s) => (
-            <>
-              <td className="px-4 py-3 text-center" title="Matches played">{s.matches || 0}</td>
-              <td className="px-4 py-3 text-center font-bold">{s.figures}</td>
-              <td className="px-4 py-3 text-center">{s.runs || 0}</td>
-              <td className="px-4 py-3 text-center">{Math.floor((s.balls || 0) / 6)}.{s.balls % 6}</td>
-            </>
-          )}
-        />
-        <Section
-          title="Best Strike Rate"
-          icon="zap"
-          columns={["Mat", "SR", "Runs", "Balls"]}
-          rows={stats.bestStrikeRates}
-          empty="No qualified batting yet"
-          render={(s) => (
-            <>
-              <td className="px-4 py-3 text-center" title="Matches played">{s.matches || 0}</td>
-              <td className="px-4 py-3 text-center font-bold">{s.strikeRate}</td>
-              <td className="px-4 py-3 text-center">{s.runs || 0}</td>
-              <td className="px-4 py-3 text-center">{s.balls || 0}</td>
-            </>
-          )}
-        />
-        <Section
-          title="Best Economy"
-          icon="snow"
-          columns={["Mat", "Econ", "Overs", "Wkts"]}
-          rows={stats.bestEconomy}
-          empty="No qualified bowling yet"
-          render={(s) => (
-            <>
-              <td className="px-4 py-3 text-center" title="Matches played">{s.matches || 0}</td>
-              <td className="px-4 py-3 text-center font-bold">{s.economy}</td>
-              <td className="px-4 py-3 text-center">{s.oversText ?? "-"}</td>
-              <td className="px-4 py-3 text-center">{s.wickets || 0}</td>
-            </>
-          )}
-        />
-      </div>
+      {/* An Event or an older Series has no innings-by-innings lists, only the totals above. */}
+      {stats.highestScores && (
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <Section
+            title="Highest Scores"
+            icon="rocket"
+            columns={["Mat", "Runs", "Balls", "4s", "6s"]}
+            rows={(stats.highestScores || []).slice(0, 10)}
+            empty="No innings recorded yet"
+            render={(s) => (
+              <>
+                <td className="px-4 py-3 text-center" title="Matches played">{s.matches || 0}</td>
+                <td className="px-4 py-3 text-center font-bold">{s.runs}{s.notOut ? "*" : ""}</td>
+                <td className="px-4 py-3 text-center">{s.balls || 0}</td>
+                <td className="px-4 py-3 text-center">{s.fours || 0}</td>
+                <td className="px-4 py-3 text-center">{s.sixes || 0}</td>
+              </>
+            )}
+          />
+          <Section
+            title="Best Bowling"
+            icon="target"
+            columns={["Mat", "Figures", "Runs", "Overs"]}
+            rows={(stats.bestBowling || []).slice(0, 10)}
+            empty="No spells recorded yet"
+            render={(s) => (
+              <>
+                <td className="px-4 py-3 text-center" title="Matches played">{s.matches || 0}</td>
+                <td className="px-4 py-3 text-center font-bold">{s.figures}</td>
+                <td className="px-4 py-3 text-center">{s.runs || 0}</td>
+                <td className="px-4 py-3 text-center">{Math.floor((s.balls || 0) / 6)}.{s.balls % 6}</td>
+              </>
+            )}
+          />
+          <Section
+            title="Best Strike Rate"
+            icon="zap"
+            columns={["Mat", "SR", "Runs", "Balls"]}
+            rows={stats.bestStrikeRates}
+            empty="No qualified batting yet"
+            render={(s) => (
+              <>
+                <td className="px-4 py-3 text-center" title="Matches played">{s.matches || 0}</td>
+                <td className="px-4 py-3 text-center font-bold">{s.strikeRate}</td>
+                <td className="px-4 py-3 text-center">{s.runs || 0}</td>
+                <td className="px-4 py-3 text-center">{s.balls || 0}</td>
+              </>
+            )}
+          />
+          <Section
+            title="Best Economy"
+            icon="snow"
+            columns={["Mat", "Econ", "Overs", "Wkts"]}
+            rows={stats.bestEconomy}
+            empty="No qualified bowling yet"
+            render={(s) => (
+              <>
+                <td className="px-4 py-3 text-center" title="Matches played">{s.matches || 0}</td>
+                <td className="px-4 py-3 text-center font-bold">{s.economy}</td>
+                <td className="px-4 py-3 text-center">{s.oversText ?? "-"}</td>
+                <td className="px-4 py-3 text-center">{s.wickets || 0}</td>
+              </>
+            )}
+          />
+        </div>
+      )}
 
       {(stats.teamStats || []).length > 0 && (
         <div className="bg-card rounded-xl overflow-hidden border border-border">

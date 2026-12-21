@@ -705,7 +705,7 @@ export default function ManageScore({ matchId, tabId }) {
                             to={buildScorePath(selectedMatch._id, tab.id)}
                             end={tab.id === 'live'}
                             onClick={() => setView('live')}
-                            className={() => `flex-1 flex items-center justify-center gap-1 sm:gap-2 py-2.5 sm:py-4 px-2 sm:px-6 rounded-full transition-colors whitespace-nowrap ${activeTab === tab.id ? 'bg-link text-link-foreground shadow-lg shadow-cric-accent/20' : 'text-muted-foreground hover:text-foreground hover:bg-black/5 dark:hover:bg-white/5'}`}
+                            className={() => `flex-1 flex items-center justify-center gap-1 sm:gap-2 py-2.5 sm:py-4 px-2 sm:px-6 rounded-full transition-colors whitespace-nowrap ${activeTab === tab.id ? 'bg-link text-link-foreground shadow-lg shadow-link/20' : 'text-muted-foreground hover:text-foreground hover:bg-black/5 dark:hover:bg-white/5'}`}
                         >
                             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d={tab.icon} />

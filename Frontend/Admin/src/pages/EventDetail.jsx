@@ -351,7 +351,7 @@ export default function EventDetail() {
                                             {(event.pointsTable || event.points || [])
                                                 .sort((a, b) => (b.points || 0) - (a.points || 0) || (b.netRunRate || 0) - (a.netRunRate || 0))
                                                 .map((row, idx) => (
-                                                    <tr key={idx} className={`${idx < 4 ? 'bg-success/30' : 'hover:bg-accent'} transition-colors`}>
+                                                    <tr key={idx} className={`${idx < 4 ? 'bg-success/5' : 'hover:bg-accent'} transition-colors`}>
                                                         <td className="px-4 py-4 font-bold text-muted-foreground">{idx + 1}</td>
                                                         <td className="px-4 py-4">
                                                             <div className="flex items-center gap-3">

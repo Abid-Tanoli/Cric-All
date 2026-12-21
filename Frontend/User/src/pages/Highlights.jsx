@@ -63,7 +63,7 @@ export default function Highlights() {
   return (
     <div className="min-h-screen bg-background">
       <div className="max-w-7xl mx-auto px-4 py-8">
-        <h1 className="text-3xl lg:text-4xl font-black text-cric-accent dark:text-white mb-8">
+        <h1 className="text-3xl lg:text-4xl font-black text-link dark:text-white mb-8">
           <Icon name="video" /> Cricket Highlights
         </h1>
 
@@ -73,11 +73,11 @@ export default function Highlights() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search highlights... (e.g., Pakistan vs Australia)"
-            className="flex-1 bg-cric-card border border-cric-border rounded-xl px-5 py-3 text-sm font-bold text-cric-accent placeholder:text-cric-muted focus:outline-none focus:ring-2 focus:ring-cric-accent"
+            className="flex-1 bg-card border border-border rounded-xl px-5 py-3 text-sm font-bold text-link placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-link"
           />
           <button
             type="submit"
-            className="bg-cric-accent hover:bg-cric-text text-cric-on-accent text-sm font-black capitalize px-6 py-3 rounded-xl transition-all"
+            className="bg-link hover:bg-foreground text-link-foreground text-sm font-black capitalize px-6 py-3 rounded-xl transition-all"
           >
             Search
           </button>
@@ -90,8 +90,8 @@ export default function Highlights() {
               onClick={() => setActiveFilter(f.id)}
               className={`px-5 py-2.5 rounded-xl text-sm font-black capitalize whitespace-nowrap transition-all ${
                 activeFilter === f.id
-                  ? 'bg-cric-accent text-cric-on-accent shadow-lg'
-                  : 'bg-cric-card text-cric-muted hover:text-cric-accent border border-cric-border'
+                  ? 'bg-link text-link-foreground shadow-lg'
+                  : 'bg-card text-muted-foreground hover:text-link border border-border'
               }`}
             >
               {f.label}
@@ -101,13 +101,13 @@ export default function Highlights() {
 
         {loading ? (
           <div className="text-center py-20">
-            <div className="inline-block w-8 h-8 border-4 border-cric-accent border-t-transparent rounded-full animate-spin" />
-            <p className="text-cric-muted mt-4 text-sm font-bold">Loading highlights...</p>
+            <div className="inline-block w-8 h-8 border-4 border-link border-t-transparent rounded-full animate-spin" />
+            <p className="text-muted-foreground mt-4 text-sm font-bold">Loading highlights...</p>
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {getFilteredVideos().length === 0 ? (
-              <div className="col-span-full text-center py-16 text-cric-muted">
+              <div className="col-span-full text-center py-16 text-muted-foreground">
                 <p className="text-4xl mb-4"><Icon name="video" /></p>
                 <p className="text-lg font-bold">No highlights found</p>
                 <p className="text-sm mt-1">Try a different search term</p>
@@ -119,7 +119,7 @@ export default function Highlights() {
                   href={video.watchUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="bg-cric-card rounded-2xl shadow border border-cric-border overflow-hidden hover:shadow-xl transition-all group"
+                  className="bg-card rounded-2xl shadow border border-border overflow-hidden hover:shadow-xl transition-all group"
                 >
                   <div className="relative">
                     <img src={video.thumbnail} alt={video.title} className="w-full h-48 object-cover" />
@@ -128,9 +128,9 @@ export default function Highlights() {
                     </div>
                   </div>
                   <div className="p-4">
-                    <h4 className="text-sm font-bold text-cric-accent dark:text-white line-clamp-2">{video.title}</h4>
-                    <p className="text-sm text-cric-muted mt-2">{video.channelName}</p>
-                    <p className="text-sm text-cric-muted mt-1">{new Date(video.publishedAt).toLocaleDateString()}</p>
+                    <h4 className="text-sm font-bold text-link dark:text-white line-clamp-2">{video.title}</h4>
+                    <p className="text-sm text-muted-foreground mt-2">{video.channelName}</p>
+                    <p className="text-sm text-muted-foreground mt-1">{new Date(video.publishedAt).toLocaleDateString()}</p>
                   </div>
                 </a>
               ))

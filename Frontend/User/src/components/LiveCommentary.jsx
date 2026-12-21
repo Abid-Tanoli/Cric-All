@@ -85,7 +85,7 @@ export default function LiveCommentary({ matchId, match }) {
   }, [feed.length]);
 
   return (
-    <div className="bg-cric-card rounded-xl shadow-sm border border-cric-border overflow-hidden">
+    <div className="bg-card rounded-xl shadow-sm border border-border overflow-hidden">
       <div className="bg-night px-6 py-4 flex items-center gap-3">
         <span className="text-2xl"><Icon name="mic" /></span>
         <div>
@@ -100,7 +100,7 @@ export default function LiveCommentary({ matchId, match }) {
         {feed.length === 0 ? (
           <div className="text-center py-12">
             <div className="text-4xl mb-3"><Icon name="mic" /></div>
-            <p className="text-cric-muted font-bold text-sm">Waiting for first ball...</p>
+            <p className="text-muted-foreground font-bold text-sm">Waiting for first ball...</p>
           </div>
         ) : (
           feed.slice(0, 30).map((item, idx) => {
@@ -115,11 +115,11 @@ export default function LiveCommentary({ matchId, match }) {
                       ? "bg-ball-six/15 border-ball-six"
                       : item.runs === 4
                         ? "bg-link/10 border-link/30"
-                        : "bg-cric-bg border-cric-border"
+                        : "bg-background border-border"
                 }`}
               >
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-sm font-black text-cric-muted capitalize">
+                  <span className="text-sm font-black text-muted-foreground capitalize">
                     {item.over}
                   </span>
                   <span className={`inline-block px-3 py-1 rounded-full text-sm font-black ${badge.class}`}>
@@ -127,22 +127,22 @@ export default function LiveCommentary({ matchId, match }) {
                   </span>
                 </div>
 
-                <p className="text-sm font-bold text-cric-text mb-1">
+                <p className="text-sm font-bold text-foreground mb-1">
                   {item.bowlerName} to {item.batsmanName}
                 </p>
 
                 {item.commentary ? (
-                  <p className="text-sm text-cric-muted leading-relaxed">
+                  <p className="text-sm text-muted-foreground leading-relaxed">
                     {item.commentary}
                   </p>
                 ) : (
-                  <p className="text-sm text-cric-muted">
+                  <p className="text-sm text-muted-foreground">
                     {item.isWicket ? "WICKET!" : `${item.runs} run${item.runs !== 1 ? "s" : ""}`}
                   </p>
                 )}
 
                 {item.fielderName && (
-                  <p className="text-sm text-cric-muted mt-1">
+                  <p className="text-sm text-muted-foreground mt-1">
                     <Icon name="glove" /> {item.fielderName}{item.fieldedByPosition ? ` at ${item.fieldedByPosition}` : ""} gives chase
                   </p>
                 )}

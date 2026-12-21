@@ -1,81 +1,38 @@
-import React, { useEffect, useState, useCallback, useMemo } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { useNavigate, Link } from "react-router-dom";
-import Register from "../components/Register";
 import { fetchMatches } from "../store/slices/matchesSlice";
 import { getStoredUser } from "../pages/auth/auth";
-import BlogGallery from "../components/BlogGallery";
 import { api } from "../services/api";
-import GlobalSearch from "../components/GlobalSearch";
 import { initSocket } from "../services/socket";
-import CreatePlayerProfile from "../components/CreatePlayerProfile";
-import { featureFlags } from "../config/features";
-import { useCricketProviderStatus, isProviderConfigured } from "../hooks/useCricketProviderStatus";
-import { teamShortName } from "../utils/teamDisplay";
-import { inningsOfTeam } from "../utils/matchHelpers";
-import AdSlot from "../components/ads/AdSlot";
 import SimpleHome from "./home/SimpleHome";
-import { Icon } from "@shared/ui/icons";
 
-const statusBadge = (match) => {
-  const s = match.status;
-  if (s === "live" || s === "in_progress")
-    return <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-destructive text-destructive-foreground font-bold text-sm capitalize"><span className="w-1.5 h-1.5 bg-white rounded-full animate-pulse" />Live</span>;
-  if (s === "innings-break")
-    return <span className="px-2 py-0.5 rounded bg-warning text-warning-foreground font-bold text-sm">Innings Break</span>;
-  if (s === "completed")
-    return <span className="px-2 py-0.5 rounded bg-success text-success-foreground font-bold text-sm">Result</span>;
-  if (s === "abandoned")
-    return <span className="px-2 py-0.5 rounded bg-muted text-muted-foreground font-bold text-sm">Abandoned</span>;
-  return <span className="px-2 py-0.5 rounded bg-link text-link-foreground font-bold text-sm capitalize">{s === "upcoming" ? "Today" : s.replace(/_/g, " ")}</span>;
-};
+const listOf = (data, key) => (Array.isArray(data) ? data : data?.[key] || []);
 
-const formatOvers = (balls = 0) => `${Math.floor(balls / 6)}.${balls % 6}`;
-
+/** The home route: loads the matches and tournaments, keeps the scores live, and hands them to SimpleHome. */
 export function Home() {
   const dispatch = useDispatch();
-  const navigate = useNavigate();
-
-  const matches = useSelector((state) => Array.isArray(state.matches.list) ? state.matches.list : []);
+  const matches = useSelector((state) => (Array.isArray(state.matches.list) ? state.matches.list : []));
   const matchesStatus = useSelector((state) => state.matches.status);
-
   const [series, setSeries] = useState([]);
-  const [seriesLoading, setSeriesLoading] = useState(true);
-  const [authUser, setAuthUser] = useState(null);
-  const [showRegister, setShowRegister] = useState(false);
-  const [showCreatePlayer, setShowCreatePlayer] = useState(false);
-  const [collapseCompleted, setCollapseCompleted] = useState(false);
-  // Quick links only advertise the international pages when a live provider
-  // exists on the server; otherwise they lead to an empty page.
-  const showInternational = isProviderConfigured(useCricketProviderStatus());
+  const [user] = useState(getStoredUser);
 
   // "idle" is the first render, before the fetch below starts: count it as loading so the
   // page does not flash "No matches yet" and then jump (layout shift, Marhala 7 Lighthouse).
-  const matchesLoading = matchesStatus === "loading" || matchesStatus === "idle";
+  const loading = matchesStatus === "loading" || matchesStatus === "idle";
 
   const loadSeries = useCallback(async () => {
+    const tournaments = async () =>
+      listOf((await api.get("/tournaments", { params: { limit: 20 }, timeout: 8000 })).data, "tournaments");
     try {
-      setSeriesLoading(true);
-      const res = await api.get("/events", { params: { limit: 20 }, timeout: 8000 });
-      let data = Array.isArray(res.data) ? res.data : (res.data?.events || []);
-      if (data.length === 0) {
-        const res2 = await api.get("/tournaments", { params: { limit: 20 }, timeout: 8000 });
-        data = Array.isArray(res2.data) ? res2.data : (res2.data?.tournaments || []);
-      }
-      setSeries(data);
+      const events = listOf((await api.get("/events", { params: { limit: 20 }, timeout: 8000 })).data, "events");
+      setSeries(events.length ? events : await tournaments());
     } catch {
-      try {
-        const res = await api.get("/tournaments", { params: { limit: 20 }, timeout: 8000 });
-        setSeries(Array.isArray(res.data) ? res.data : (res.data?.tournaments || []));
-      } catch {}
-    } finally {
-      setSeriesLoading(false);
+      // The section stays hidden when neither list loads.
+      setSeries(await tournaments().catch(() => []));
     }
   }, []);
 
   useEffect(() => {
-    const user = getStoredUser();
-    setAuthUser(user);
     dispatch(fetchMatches({ limit: 250 }));
     loadSeries();
     const socket = initSocket();
@@ -95,353 +52,6 @@ export function Home() {
     };
   }, [dispatch, loadSeries]);
 
-  const handleRegisterSuccess = (user) => { setAuthUser(user); setShowRegister(false); dispatch(fetchMatches({ limit: 250 })); };
-
-  const liveMatches = matches.filter(m => m.status === "live" || m.status === "in_progress" || m.status === "innings-break");
-  const upcomingMatches = matches.filter(m => m.status === "upcoming" || m.status === "scheduled" || m.status === "pending");
-  const completedMatches = matches.filter(m => m.status === "completed").slice(0, 10);
-  const abandonedMatches = matches.filter(m => m.status === "abandoned");
-  const featuredMatches = matches.filter(m => m.isFeatured);
-  const featuredSeries = series.filter(s => s.isFeatured);
-  const topSeries = featuredSeries.length > 0 ? featuredSeries : series;
-
-  const groupBySeries = useCallback((matchList) => {
-    const groups = {};
-    matchList.forEach(m => {
-      const key = m.tournament?._id || m.tournament?.name || m.tournament || m.series || "Other";
-      if (!groups[key]) groups[key] = { name: m.tournament?.name || m.series || "Other", key, matches: [] };
-      groups[key].matches.push(m);
-    });
-    return Object.values(groups);
-  }, []);
-
-  const liveGroups = useMemo(() => groupBySeries(liveMatches), [liveMatches, groupBySeries]);
-  const upcomingGroups = useMemo(() => groupBySeries(upcomingMatches), [upcomingMatches, groupBySeries]);
-  const completedGroups = useMemo(() => groupBySeries(completedMatches), [completedMatches, groupBySeries]);
-
-  const renderMatchCard = (m, isCompact) => (
-    <div
-      key={m._id}
-      onClick={() => navigate(`/match/${m._id}`)}
-      className={`cursor-pointer hover:bg-cric-accent/5 transition-all ${isCompact ? "px-3 py-2" : "px-4 py-3"} ${!isCompact ? "border-b border-cric-border/50 last:border-0" : ""}`}
-    >
-      {!isCompact && (
-        <div className="flex items-center justify-between mb-1.5">
-          <span className="text-sm font-bold text-cric-muted capitalize">{m.tournament?.name || m.matchType}</span>
-          {statusBadge(m)}
-        </div>
-      )}
-      <div className="space-y-1">
-        {(m.teams || []).map((team, idx) => {
-          const inn = inningsOfTeam(m, team, idx);
-          return (
-            <div key={team?._id || idx} className="flex items-center justify-between">
-              <div className="flex items-center gap-2 min-w-0 flex-1">
-                <div className="w-5 h-5 rounded-full bg-cric-muted/20 flex-shrink-0 flex items-center justify-center text-sm font-bold text-cric-muted overflow-hidden">
-                  {team?.logo ? <img src={team.logo} alt="" className="w-full h-full object-cover" /> : (team?.shortName || team?.name || "T")?.charAt(0)}
-                </div>
-                <span className="text-sm font-bold text-cric-text truncate">{teamShortName(team)}</span>
-              </div>
-              <span className="text-sm font-black tabular-nums text-cric-text ml-2">
-                {inn ? `${inn.runs || 0}/${inn.wickets ?? "-"}` : "-"}
-              </span>
-            </div>
-          );
-        })}
-      </div>
-      {!isCompact && m.result?.description && (
-        <p className="text-sm font-bold text-cric-accent mt-1.5 italic leading-tight">{m.result.description}</p>
-      )}
-      {!isCompact && (m.status === "upcoming" || m.status === "scheduled") && m.startAt && (
-        <p className="text-sm font-semibold text-cric-muted mt-1">
-          {new Date(m.startAt).toLocaleString(undefined, { weekday: "short", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })}
-        </p>
-      )}
-    </div>
-  );
-
-  const renderSeriesGroup = (group, compact) => (
-    <div key={group.name} className="bg-cric-card rounded-xl shadow-sm border border-cric-border overflow-hidden">
-      <div className="flex items-center justify-between px-4 py-2.5 bg-cric-bg/50 border-b border-cric-border">
-        {group.key && group.key !== "Other" ? (
-          <Link to={`/series/${group.key}`} className="text-sm font-black text-cric-text hover:text-cric-accent capitalize">{group.name}</Link>
-        ) : (
-          <span className="text-sm font-black text-cric-text capitalize">{group.name}</span>
-        )}
-        {group.key && group.key !== "Other" ? (
-          <Link to={`/series/${group.key}`} className="text-sm font-bold text-cric-accent hover:text-link">{group.matches.length > 1 ? `See all (${group.matches.length})` : "View"}</Link>
-        ) : (
-          <span className="text-sm font-bold text-cric-muted">{group.matches.length > 1 ? `See all (${group.matches.length})` : "View"}</span>
-        )}
-      </div>
-      <div className={compact ? "" : "divide-y divide-cric-border/30"}>
-        {group.matches.map(m => renderMatchCard(m, compact))}
-      </div>
-    </div>
-  );
-
-  // T8.4 (docs/product/10-LOCAL-BROWSE.md §3.1): with the simple UI a phone gets
-  // the Cricinfo-style Home. Same data and live refresh as below.
-  if (featureFlags().simpleUi) {
-    return <SimpleHome matches={matches} loading={matchesLoading} tournaments={topSeries} user={authUser} />;
-  }
-
-  return (
-    <div className="min-h-screen bg-cric-bg text-cric-text font-sans">
-
-      <div className="max-w-7xl mx-auto px-4 py-6">
-        {/* Series/Tournaments bar */}
-        {seriesLoading || series.length > 0 ? (
-          <div className="mb-6">
-            <div className="flex items-center justify-between mb-3">
-              <h2 className="text-sm font-black text-cric-muted">Featured Series</h2>
-              <Link to="/series" className="text-sm font-bold text-cric-accent hover:text-link">All Series →</Link>
-            </div>
-            <div className="flex gap-3 overflow-x-auto pb-2 no-scrollbar">
-              {seriesLoading ? (
-                Array.from({ length: 4 }).map((_, i) => (
-                  <div key={i} className="w-40 h-20 rounded-xl bg-cric-muted/20 animate-pulse flex-shrink-0" />
-                ))
-              ) : (
-                series.slice(0, 8).map(ev => (
-                  <Link key={ev._id} to={`/series/${ev.slug || ev._id}`} className="flex-shrink-0 group">
-                    <div className={`w-40 rounded-xl border p-3 hover:shadow-md transition-all ${ev.isFeatured ? "bg-cric-card border-cric-accent/40" : "bg-cric-card border-cric-border hover:border-cric-accent/30"}`}>
-                      <div className="flex items-center gap-2">
-                        <div className="w-8 h-8 rounded-lg bg-cric-bg flex items-center justify-center overflow-hidden flex-shrink-0">
-                          {ev.logo ? <img src={ev.logo} alt="" className="w-full h-full object-cover" /> : <span className="text-lg font-black text-cric-muted">{ev.name?.charAt(0)}</span>}
-                        </div>
-                        <div className="min-w-0">
-                          <p className="text-sm font-black text-cric-text capitalize truncate">{ev.shortName || ev.name}</p>
-                          <p className="text-sm font-bold text-cric-muted capitalize">{ev.eventType?.replace(/-/g, " ") || ev.format}{ev.isFeatured ? " ★" : ""}</p>
-                        </div>
-                      </div>
-                    </div>
-                  </Link>
-                ))
-              )}
-            </div>
-          </div>
-        ) : null}
-
-        {/* Search bar */}
-        <div className="mb-6">
-          <GlobalSearch />
-        </div>
-
-        {/* Main content: 2-column layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_360px] gap-6">
-
-            {/* Left column: Live/Upcoming/Results */}
-            <div className="space-y-6">
-
-              {/* Featured Matches */}
-              {featuredMatches.length > 0 && (
-                <section>
-                  <div className="flex items-center gap-2 mb-3">
-                    <span className="text-cric-accent text-sm">★</span>
-                    <h2 className="text-sm font-black font-raj text-cric-text">Featured Matches</h2>
-                  </div>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    {featuredMatches.slice(0, 5).map(m => (
-                      <div
-                        key={m._id}
-                        onClick={() => navigate(`/match/${m._id}`)}
-                        className="cursor-pointer bg-cric-card rounded-xl border border-cric-accent/30 border-l-4 border-l-cric-accent p-4 hover:shadow-md transition-all"
-                      >
-                        <div className="flex items-center justify-between mb-2">
-                          <span className="text-sm font-bold text-cric-muted capitalize truncate">{m.tournament?.name || m.matchType}</span>
-                          {statusBadge(m)}
-                        </div>
-                        {(m.teams || []).slice(0, 2).map((team, idx) => {
-                          const inn = inningsOfTeam(m, team, idx);
-                          return (
-                            <div key={team?._id || idx} className="flex items-center justify-between py-0.5">
-                              <span className="text-sm font-bold text-cric-text truncate">{teamShortName(team)}</span>
-                              <span className="text-sm font-black tabular-nums text-cric-text ml-2">{inn ? `${inn.runs || 0}/${inn.wickets ?? "-"}` : "-"}</span>
-                            </div>
-                          );
-                        })}
-                        {m.result?.description && <p className="text-sm font-bold text-cric-accent mt-1.5 italic leading-tight">{m.result.description}</p>}
-                        {(m.status === "upcoming" || m.status === "scheduled") && m.startAt && (
-                          <p className="text-sm font-semibold text-cric-muted mt-1">
-                            {new Date(m.startAt).toLocaleString(undefined, { weekday: "short", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })}
-                          </p>
-                        )}
-                      </div>
-                    ))}
-                  </div>
-                </section>
-              )}
-
-              {/* Live Matches */}
-              {liveGroups.length > 0 && (
-                <section>
-                  <div className="flex items-center gap-2 mb-3">
-                    <span className="w-2 h-2 bg-destructive rounded-full animate-pulse" />
-                    <h2 className="text-sm font-black font-raj text-cric-text">Live</h2>
-                  </div>
-                  <div className="space-y-4">
-                    {liveGroups.map(g => renderSeriesGroup(g, false))}
-                  </div>
-                </section>
-              )}
-
-              {/* AdSense unit between content sections (never above the fold). */}
-              <AdSlot />
-
-              {/* Today's / Upcoming Matches */}
-              {upcomingGroups.length > 0 && (
-                <section>
-                  <h2 className="text-sm font-black font-raj text-cric-text mb-3">Upcoming</h2>
-                  <div className="space-y-4">
-                    {upcomingGroups.map(g => renderSeriesGroup(g, false))}
-                  </div>
-                </section>
-              )}
-
-              {/* Loading skeleton */}
-              {matchesLoading && liveGroups.length === 0 && upcomingGroups.length === 0 && (
-                <div className="space-y-4">
-                  {Array.from({ length: 3 }).map((_, i) => (
-                    <div key={i} className="bg-cric-card rounded-xl shadow-sm border border-cric-border p-4 animate-pulse">
-                      <div className="h-3 bg-cric-muted/20 rounded w-1/3 mb-4" />
-                      <div className="space-y-3">
-                        <div className="flex justify-between"><div className="h-4 bg-cric-muted/20 rounded w-32" /><div className="h-4 bg-cric-muted/20 rounded w-16" /></div>
-                        <div className="flex justify-between"><div className="h-4 bg-cric-muted/20 rounded w-32" /><div className="h-4 bg-cric-muted/20 rounded w-16" /></div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )}
-
-              {/* No matches state */}
-              {!matchesLoading && liveGroups.length === 0 && upcomingGroups.length === 0 && completedGroups.length === 0 && (
-                <div className="bg-cric-card rounded-xl shadow-sm border border-cric-border p-12 text-center">
-                  <p className="text-4xl mb-4"><Icon name="bat" /></p>
-                  <p className="text-lg font-bold font-raj text-cric-muted">No matches available</p>
-                  <p className="text-sm text-cric-muted mt-1">Check back later for upcoming matches and live scores</p>
-                </div>
-              )}
-
-              {/* Completed Results */}
-              {completedGroups.length > 0 && (
-                <section>
-                  <div className="flex items-center justify-between mb-3">
-                    <h2 className="text-sm font-black font-raj text-cric-text">Recent Results</h2>
-                    <button onClick={() => setCollapseCompleted(!collapseCompleted)} className="text-sm font-bold text-cric-accent hover:text-link">
-                      {collapseCompleted ? "Show" : "Hide"}
-                    </button>
-                  </div>
-                  {!collapseCompleted && (
-                    <div className="space-y-4">
-                      {completedGroups.map(g => renderSeriesGroup(g, false))}
-                    </div>
-                  )}
-                </section>
-              )}
-
-              {/* Top Stories */}
-              {featureFlags().blogs && (
-                <section>
-                  <div className="flex items-center justify-between mb-3">
-                    <h2 className="text-sm font-black font-raj text-cric-text">Top Stories</h2>
-                    <Link to="/news" className="text-sm font-bold text-cric-accent hover:text-link">More News →</Link>
-                  </div>
-                  <BlogGallery category="General" />
-                </section>
-              )}
-
-            </div>
-
-            {/* Right sidebar */}
-            <div className="space-y-6">
-
-            {/* Quick Links */}
-            <div className="bg-cric-card rounded-xl border border-cric-border p-4">
-              <h3 className="text-sm font-black text-cric-muted mb-3">Quick Links</h3>
-              <div className="grid grid-cols-2 gap-2">
-                {[
-                  { label: "Live Scores", accent: "bg-destructive", path: "/live" },
-                  { label: "Rankings", accent: "bg-primary", path: "/rankings" },
-                  ...(showInternational ? [{ label: "International", accent: "bg-link", path: "/international" }] : []),
-                  { label: "Teams", accent: "bg-success", path: "/teams" },
-                  { label: "Players", accent: "bg-primary", path: "/players" },
-                  { label: "Series", accent: "bg-link", path: "/series" },
-                ].map(link => (
-                  <Link key={link.path} to={link.path} className="flex items-center gap-2 p-2 rounded-lg hover:bg-cric-bg transition-all">
-                    <span className={`h-7 w-7 rounded-lg ${link.accent} shadow-sm`} />
-                    <span className="text-sm font-bold text-cric-text capitalize tracking-tight">{link.label}</span>
-                  </Link>
-                ))}
-              </div>
-            </div>
-
-            <div className="bg-cric-card rounded-xl border border-cric-border p-4 text-cric-text">
-              <h3 className="text-sm font-black text-cric-muted mb-3">Join CricAll</h3>
-              <p className="text-sm font-bold leading-relaxed text-cric-text">
-                Players can create profiles. Clubs, schools, colleges, universities, companies and NGOs can register as organizations.
-              </p>
-              <p className="mt-2 text-sm font-semibold leading-relaxed text-cric-muted/80">
-                You manage your own teams, squads, playing XI, matches and tournaments. CricAll provides the scoring and ranking platform.
-              </p>
-              {authUser ? (
-                <button
-                  onClick={() => setShowCreatePlayer(true)}
-                  className="mt-4 w-full rounded-xl bg-cric-accent px-4 py-3 text-sm font-black capitalize text-cric-on-accent hover:bg-primary/90"
-                >
-                  Create Player Profile
-                </button>
-              ) : (
-                <button
-                  onClick={() => { setShowRegister(true); }}
-                  className="mt-4 w-full rounded-xl bg-cric-accent px-4 py-3 text-sm font-black capitalize text-cric-on-accent hover:bg-primary/90"
-                >
-                  Join as Player or Organization
-                </button>
-              )}
-            </div>
-
-            {/* Series sidebar */}
-            {series.length > 0 && (
-              <div className="bg-cric-card rounded-xl border border-cric-border p-4">
-                <h3 className="text-sm font-black text-cric-muted mb-3">Series & Tournaments</h3>
-                <div className="space-y-2">
-                  {series.slice(0, 5).map(ev => (
-                    <Link key={ev._id} to={`/series/${ev.slug || ev._id}`} className="flex items-center gap-3 p-2 rounded-lg hover:bg-cric-bg transition-all">
-                      <div className="w-8 h-8 rounded-lg bg-cric-bg flex items-center justify-center overflow-hidden flex-shrink-0">
-                        {ev.logo ? <img src={ev.logo} alt="" className="w-full h-full object-cover" /> : <span className="text-sm font-black text-cric-muted">{ev.name?.charAt(0)}</span>}
-                      </div>
-                      <div className="min-w-0">
-                        <p className="text-sm font-bold text-cric-text truncate">{ev.shortName || ev.name}</p>
-                        <p className="text-sm font-bold text-cric-muted capitalize">{ev.eventType?.replace(/-/g, " ") || ev.format} • {ev.status}</p>
-                      </div>
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {/* Abandoned matches */}
-            {abandonedMatches.length > 0 && (
-              <div className="bg-cric-card rounded-xl border border-cric-border p-4">
-                <h3 className="text-sm font-black text-cric-muted mb-3">Abandoned / Postponed</h3>
-                <div className="space-y-2">
-                  {abandonedMatches.slice(0, 3).map(m => (
-                    <div key={m._id} className="text-sm font-semibold text-cric-muted truncate">
-                      {m.teams?.map(t => t.shortName || t.name).join(" vs ")}
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-
-          </div>
-        </div>
-
-        {showRegister && <Register onSuccess={handleRegisterSuccess} onCancel={() => setShowRegister(false)} />}
-        {showCreatePlayer && <CreatePlayerProfile onSuccess={() => setShowCreatePlayer(false)} onCancel={() => setShowCreatePlayer(false)} />}
-      </div>
-    </div>
-    );
-  }
-
+  const featured = series.filter((entry) => entry.isFeatured);
+  return <SimpleHome matches={matches} loading={loading} tournaments={featured.length ? featured : series} user={user} />;
+}

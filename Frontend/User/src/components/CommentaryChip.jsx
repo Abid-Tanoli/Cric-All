@@ -2,9 +2,9 @@
 // end-of-over card all read the same tone from the shared builder.
 const TONE_CLASS = {
   wicket: "bg-destructive text-destructive-foreground",
-  boundary: "bg-cric-accent text-cric-on-accent",
-  extra: "bg-cric-bg text-cric-text ring-1 ring-cric-border",
-  normal: "bg-cric-bg text-cric-text ring-1 ring-cric-border",
+  boundary: "bg-link text-link-foreground",
+  extra: "bg-background text-foreground ring-1 ring-border",
+  normal: "bg-background text-foreground ring-1 ring-border",
 };
 
 export default function CommentaryChip({ chip, tone = "normal", className = "" }) {

@@ -43,7 +43,8 @@ export function featureFlags() {
     // while the platform has no real SMTP/SMS delivery configured.
     requireVerifiedAccount: readFlag(import.meta.env.VITE_REQUIRE_VERIFIED_ACCOUNT, true),
     // T2.3/T2.4 (03-UI-UX.md §5): the simple, phone-first navigation. ON by
-    // default; VITE_SIMPLE_UI=false brings back the previous layout.
+    // default; VITE_SIMPLE_UI=false brings back the previous menu, Matches page
+    // and club dashboard. Home has had only the new layout since Dec 2026.
     simpleUi: readFlag(import.meta.env.VITE_SIMPLE_UI, true),
   };
 }

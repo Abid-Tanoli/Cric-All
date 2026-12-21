@@ -86,7 +86,7 @@ export default function IssueReportButton({
               variant="outline"
               size="icon"
               onClick={() => setOpen(false)}
-              className="shrink-0 text-ui-muted"
+              className="shrink-0 text-muted-foreground"
               aria-label="Close report form"
             >
               ×
@@ -95,7 +95,7 @@ export default function IssueReportButton({
 
           {submitted ? (
             <div className="space-y-4">
-              <p role="status" className="rounded-ui border border-ui-success/30 bg-ui-success/10 p-4 text-sm font-semibold text-ui-success">
+              <p role="status" className="rounded-ui border border-success/30 bg-success/10 p-4 text-sm font-semibold text-success">
                 Report submitted. You can follow its status from My reports.
               </p>
               <Button variant="outline" onClick={() => setOpen(false)}>
@@ -105,7 +105,7 @@ export default function IssueReportButton({
           ) : (
             <form onSubmit={submit} className="space-y-4">
               {error ? (
-                <p role="alert" className="rounded-ui border border-ui-danger/30 bg-ui-danger/10 px-3 py-2 text-sm font-semibold text-ui-danger">
+                <p role="alert" className="rounded-ui border border-destructive/30 bg-destructive/10 px-3 py-2 text-sm font-semibold text-destructive">
                   {error}
                 </p>
               ) : null}

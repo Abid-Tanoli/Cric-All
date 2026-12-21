@@ -15,7 +15,7 @@ const UmpireSignalPanel = ({ onSignal, disabled }) => {
 
   return (
     <div className="bg-card rounded-3xl p-6 border border-border">
-      <h3 className="text-cric-accent text-sm font-black mb-4">Umpire Signals</h3>
+      <h3 className="text-link text-sm font-black mb-4">Umpire Signals</h3>
       
       <div className="grid grid-cols-4 gap-3">
         {signals.map((signal) => (
@@ -37,7 +37,7 @@ const UmpireSignalPanel = ({ onSignal, disabled }) => {
 const DRSReviewPanel = ({ reviewsRemaining = { batting: 2, bowling: 2 }, onReview, disabled }) => {
   return (
     <div className="bg-card rounded-3xl p-6 border border-border">
-      <h3 className="text-cric-accent text-sm font-black mb-4">DRS Reviews</h3>
+      <h3 className="text-link text-sm font-black mb-4">DRS Reviews</h3>
       
       <div className="space-y-4">
         <div className="flex items-center justify-between p-3 bg-muted rounded-xl">
@@ -86,7 +86,7 @@ const MatchRefereePanel = ({ matchStatus, onStatusChange, onAwardMOM }) => {
 
   return (
     <div className="bg-card rounded-3xl p-6 border border-border">
-      <h3 className="text-cric-accent text-sm font-black mb-4">Match Referee</h3>
+      <h3 className="text-link text-sm font-black mb-4">Match Referee</h3>
       
       <div className="space-y-4">
         <div>

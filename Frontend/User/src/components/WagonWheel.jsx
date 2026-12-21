@@ -34,16 +34,16 @@ const WagonWheel = ({ shots = [], playerName = "Batsman" }) => {
             {/* Header */}
             <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 mb-4 sm:mb-8">
                 <div>
-                    <h3 className="text-cric-accent text-sm font-black capitalize mb-1">
+                    <h3 className="text-link text-sm font-black capitalize mb-1">
                         Statistical Analysis
                     </h3>
                     <h2 className="text-foreground text-2xl font-black italic tracking-tighter capitalize">
-                        Wagon Wheel <span className="text-cric-muted font-normal not-italic mx-2">—</span> {playerName}
+                        Wagon Wheel <span className="text-muted-foreground font-normal not-italic mx-2">—</span> {playerName}
                     </h2>
                 </div>
                 <div className="text-right">
                     <div className="text-3xl font-black text-foreground italic tracking-tighter">
-                        {stats.totalRuns} <span className="text-sm text-cric-muted font-bold not-italic tracking-normal">Runs</span>
+                        {stats.totalRuns} <span className="text-sm text-muted-foreground font-bold not-italic tracking-normal">Runs</span>
                     </div>
                 </div>
             </div>
@@ -143,7 +143,7 @@ const WagonWheel = ({ shots = [], playerName = "Batsman" }) => {
                 <div className="space-y-8">
                     <div className="grid grid-cols-2 gap-4">
                         <div className="bg-muted rounded-2xl p-4 border border-border">
-                            <div className="text-sm font-black text-cric-muted mb-1">Off Side</div>
+                            <div className="text-sm font-black text-muted-foreground mb-1">Off Side</div>
                             <div className="text-2xl font-black text-foreground italic">{stats.offSide} <span className="text-sm text-link not-italic">runs</span></div>
                             <div className="w-full h-1 bg-border rounded-full mt-2">
                                 <div 
@@ -153,7 +153,7 @@ const WagonWheel = ({ shots = [], playerName = "Batsman" }) => {
                             </div>
                         </div>
                         <div className="bg-muted rounded-2xl p-4 border border-border">
-                            <div className="text-sm font-black text-cric-muted mb-1">Leg Side</div>
+                            <div className="text-sm font-black text-muted-foreground mb-1">Leg Side</div>
                             <div className="text-2xl font-black text-foreground italic">{stats.legSide} <span className="text-sm text-link not-italic">runs</span></div>
                             <div className="w-full h-1 bg-border rounded-full mt-2">
                                 <div 
@@ -189,7 +189,7 @@ const WagonWheel = ({ shots = [], playerName = "Batsman" }) => {
                     </div>
 
                     <div className="pt-6 border-t border-border">
-                        <p className="text-sm text-cric-muted leading-relaxed font-medium capitalize">
+                        <p className="text-sm text-muted-foreground leading-relaxed font-medium capitalize">
                             Visualization based on precise shot placement data collected via Scorer Pro Admin. Lines represent strike trajectory from pitch to field zone.
                         </p>
                     </div>

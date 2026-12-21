@@ -85,10 +85,10 @@ function FlagBox({ code }) {
 
 function Panel({ title, action, children }) {
   return (
-    <section className="rounded-lg border border-cric-border bg-cric-card shadow-sm">
-      <div className="flex items-center justify-between border-b border-cric-border px-4 py-3">
-        <h2 className="text-sm font-black text-cric-text">{title}</h2>
-        {action && <span className="text-sm font-bold text-cric-accent">{action}</span>}
+    <section className="rounded-lg border border-border bg-card shadow-sm">
+      <div className="flex items-center justify-between border-b border-border px-4 py-3">
+        <h2 className="text-sm font-black text-foreground">{title}</h2>
+        {action && <span className="text-sm font-bold text-link">{action}</span>}
       </div>
       {children}
     </section>
@@ -97,9 +97,9 @@ function Panel({ title, action, children }) {
 
 function ResultCard({ match, seriesName }) {
   return (
-    <Link to={`/international/match/${getMatchId(match)}`} className="block border-b border-cric-border px-4 py-4 last:border-0 hover:bg-cric-bg">
-      <p className="text-sm font-black text-cric-muted">Result</p>
-      <p className="mt-1 line-clamp-2 text-sm font-semibold text-cric-muted">{matchDescription(match, seriesName)}</p>
+    <Link to={`/international/match/${getMatchId(match)}`} className="block border-b border-border px-4 py-4 last:border-0 hover:bg-background">
+      <p className="text-sm font-black text-muted-foreground">Result</p>
+      <p className="mt-1 line-clamp-2 text-sm font-semibold text-muted-foreground">{matchDescription(match, seriesName)}</p>
       <div className="mt-4 space-y-3">
         {asArray(match.score).map((score, index) => {
           const code = teamCode(score, match, index);
@@ -107,14 +107,14 @@ function ResultCard({ match, seriesName }) {
             <div key={`${code}-${index}`} className="flex items-center justify-between gap-3">
               <div className="flex min-w-0 items-center gap-2">
                 <FlagBox code={code} />
-                <span className="text-sm font-black text-cric-text">{String(code).toUpperCase()}</span>
+                <span className="text-sm font-black text-foreground">{String(code).toUpperCase()}</span>
               </div>
-              <span className="text-right text-base font-black text-cric-text">{scoreLine(score)}</span>
+              <span className="text-right text-base font-black text-foreground">{scoreLine(score)}</span>
             </div>
           );
         })}
       </div>
-      <p className="mt-4 text-sm font-bold text-cric-text">{match.status}</p>
+      <p className="mt-4 text-sm font-bold text-foreground">{match.status}</p>
     </Link>
   );
 }
@@ -122,38 +122,38 @@ function ResultCard({ match, seriesName }) {
 function FixtureCard({ match, seriesName }) {
   const teams = asArray(match.teamInfo).length ? match.teamInfo : asArray(match.teams).map(team => ({ shortname: team, name: team }));
   return (
-    <Link to={`/international/match/${getMatchId(match)}`} className="block border-b border-cric-border px-4 py-4 last:border-0 hover:bg-cric-bg">
-      <p className="text-sm font-black text-cric-text">{match.startLabel || formatDate(match.dateTimeGMT || match.date, { hour: undefined })}</p>
-      <p className="mt-1 line-clamp-2 text-sm font-semibold text-cric-muted">{matchDescription(match, seriesName)}</p>
+    <Link to={`/international/match/${getMatchId(match)}`} className="block border-b border-border px-4 py-4 last:border-0 hover:bg-background">
+      <p className="text-sm font-black text-foreground">{match.startLabel || formatDate(match.dateTimeGMT || match.date, { hour: undefined })}</p>
+      <p className="mt-1 line-clamp-2 text-sm font-semibold text-muted-foreground">{matchDescription(match, seriesName)}</p>
       <div className="mt-4 space-y-3">
         {teams.map((team, index) => {
           const code = team.shortname || team.name || team;
           return (
             <div key={`${code}-${index}`} className="flex items-center gap-2">
               <FlagBox code={code} />
-              <span className="text-sm font-black text-cric-text">{String(code).slice(0, 3).toUpperCase()}</span>
+              <span className="text-sm font-black text-foreground">{String(code).slice(0, 3).toUpperCase()}</span>
             </div>
           );
         })}
       </div>
-      <p className="mt-4 text-sm font-bold text-cric-text">Match yet to begin</p>
+      <p className="mt-4 text-sm font-bold text-foreground">Match yet to begin</p>
     </Link>
   );
 }
 
 function EmptyPanelMessage({ children }) {
-  return <div className="px-4 py-8 text-sm font-bold text-cric-muted">{children}</div>;
+  return <div className="px-4 py-8 text-sm font-bold text-muted-foreground">{children}</div>;
 }
 
 function StatsPanel({ seriesName }) {
   return (
     <Panel title="Stats & Records" action="See All">
       <div className="px-4 py-4">
-        <p className="text-sm font-black capitalize leading-5 text-cric-text">{seriesName || 'Series records'}</p>
+        <p className="text-sm font-black capitalize leading-5 text-foreground">{seriesName || 'Series records'}</p>
         <div className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3">
           {statsLinks.map(item => (
-            <button key={item} className="text-left text-sm font-bold text-cric-text hover:text-cric-accent">
-              <span className="mr-2 text-cric-accent">&gt;</span>{item}
+            <button key={item} className="text-left text-sm font-bold text-foreground hover:text-link">
+              <span className="mr-2 text-link">&gt;</span>{item}
             </button>
           ))}
         </div>
@@ -165,17 +165,17 @@ function StatsPanel({ seriesName }) {
 function LeaderPanel({ title, rows }) {
   return (
     <Panel title={title} action="View full list">
-      <div className="divide-y divide-cric-border">
+      <div className="divide-y divide-border">
         {rows.length ? rows.map((row, index) => (
           <div key={`${row.name}-${index}`} className="flex items-center gap-3 px-4 py-4">
-            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-cric-bg text-sm font-black text-cric-muted">
+            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-background text-sm font-black text-muted-foreground">
               {row.name.split(' ').map(part => part[0]).join('').slice(0, 2)}
             </div>
             <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-black text-cric-text">{row.name} <span className="text-sm font-semibold text-cric-muted">{row.team}</span></p>
-              <p className="mt-1 text-sm font-semibold text-cric-muted">{row.detail}</p>
+              <p className="truncate text-sm font-black text-foreground">{row.name} <span className="text-sm font-semibold text-muted-foreground">{row.team}</span></p>
+              <p className="mt-1 text-sm font-semibold text-muted-foreground">{row.detail}</p>
             </div>
-            <span className="text-2xl font-black text-cric-text">{row.value || row.rating}</span>
+            <span className="text-2xl font-black text-foreground">{row.value || row.rating}</span>
           </div>
         )) : <EmptyPanelMessage>No leaderboard data available from the live provider yet.</EmptyPanelMessage>}
       </div>
@@ -186,7 +186,7 @@ function LeaderPanel({ title, rows }) {
 function FanRatingsPanel() {
   return (
     <Panel title="Tournament Fan Ratings">
-      <div className="divide-y divide-cric-border">
+      <div className="divide-y divide-border">
         <EmptyPanelMessage>Fan ratings will appear after users rate this series.</EmptyPanelMessage>
       </div>
     </Panel>
@@ -222,11 +222,11 @@ function StoryList({ highlights }) {
   return (
     <div className="space-y-4">
       {searchLinks.length ? searchLinks.map(item => (
-        <a key={item.watchUrl} href={item.watchUrl} target="_blank" rel="noreferrer" className="flex gap-4 rounded-lg border border-cric-border bg-cric-card p-4 shadow-sm hover:bg-cric-bg">
-          <div className="flex h-24 w-36 flex-shrink-0 items-center justify-center rounded bg-cric-accent px-3 text-center text-sm font-black text-cric-on-accent">Highlights</div>
+        <a key={item.watchUrl} href={item.watchUrl} target="_blank" rel="noreferrer" className="flex gap-4 rounded-lg border border-border bg-card p-4 shadow-sm hover:bg-background">
+          <div className="flex h-24 w-36 flex-shrink-0 items-center justify-center rounded bg-link px-3 text-center text-sm font-black text-link-foreground">Highlights</div>
           <div>
-            <h3 className="line-clamp-2 text-base font-black text-cric-text">{item.title}</h3>
-            <p className="mt-2 text-sm font-semibold text-cric-muted">{formatDate(item.matchDate || item.publishedAt)} - Open video</p>
+            <h3 className="line-clamp-2 text-base font-black text-foreground">{item.title}</h3>
+            <p className="mt-2 text-sm font-semibold text-muted-foreground">{formatDate(item.matchDate || item.publishedAt)} - Open video</p>
           </div>
         </a>
       )) : (
@@ -284,16 +284,16 @@ export default function InternationalSeriesDetail() {
   const renderFixturesAndResults = () => (
     <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
       <Panel title="Fixtures" action="View All Fixtures">
-        <div className="divide-y divide-cric-border">
+        <div className="divide-y divide-border">
           {fixtures.length ? fixtures.map(match => <FixtureCard key={getMatchId(match)} match={match} seriesName={info.name} />) : (
-            <div className="px-4 py-8 text-sm font-bold text-cric-muted">No upcoming fixtures.</div>
+            <div className="px-4 py-8 text-sm font-bold text-muted-foreground">No upcoming fixtures.</div>
           )}
         </div>
       </Panel>
       <Panel title="Results" action="View All Results">
-        <div className="divide-y divide-cric-border">
+        <div className="divide-y divide-border">
           {results.length ? results.map(match => <ResultCard key={getMatchId(match)} match={match} seriesName={info.name} />) : (
-            <div className="px-4 py-8 text-sm font-bold text-cric-muted">No results yet.</div>
+            <div className="px-4 py-8 text-sm font-bold text-muted-foreground">No results yet.</div>
           )}
         </div>
       </Panel>
@@ -321,9 +321,9 @@ export default function InternationalSeriesDetail() {
         <Panel key={team.teamName || team.name} title={team.teamName || team.name || 'Squad'}>
           <div className="grid grid-cols-1 gap-2 px-4 py-4 sm:grid-cols-2">
             {asArray(team.players || team.squad).map(player => (
-              <div key={player.name || player} className="rounded bg-cric-bg px-3 py-2 text-sm font-bold text-cric-text">
+              <div key={player.name || player} className="rounded bg-background px-3 py-2 text-sm font-bold text-foreground">
                 {player.name || player}
-                {player.role && <span className="ml-2 text-sm font-semibold text-cric-muted">{player.role}</span>}
+                {player.role && <span className="ml-2 text-sm font-semibold text-muted-foreground">{player.role}</span>}
               </div>
             ))}
           </div>
@@ -344,8 +344,8 @@ export default function InternationalSeriesDetail() {
             <div className="flex items-center gap-3">
               <FlagBox code={team.teamName || team.name} />
               <div>
-                <h2 className="text-xl font-black text-cric-text">{team.teamName || team.name}</h2>
-                <p className="text-sm font-semibold text-cric-muted">{asArray(team.players || team.squad).length} players in squad</p>
+                <h2 className="text-xl font-black text-foreground">{team.teamName || team.name}</h2>
+                <p className="text-sm font-semibold text-muted-foreground">{asArray(team.players || team.squad).length} players in squad</p>
               </div>
             </div>
           </div>
@@ -371,7 +371,7 @@ export default function InternationalSeriesDetail() {
       <FanRatingsPanel />
       <Panel title="Rate the series">
         <div className="px-4 py-8">
-          <p className="text-sm font-semibold text-cric-muted">Fan rating controls can be connected to user accounts later.</p>
+          <p className="text-sm font-semibold text-muted-foreground">Fan rating controls can be connected to user accounts later.</p>
         </div>
       </Panel>
     </div>
@@ -390,11 +390,11 @@ export default function InternationalSeriesDetail() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-cric-bg">
+      <div className="min-h-screen bg-background">
         <div className="flex min-h-[70vh] items-center justify-center">
           <div className="text-center">
-            <div className="inline-block h-8 w-8 animate-spin rounded-full border-4 border-cric-accent border-t-transparent" />
-            <p className="mt-4 text-sm font-bold text-cric-muted">Loading series...</p>
+            <div className="inline-block h-8 w-8 animate-spin rounded-full border-4 border-link border-t-transparent" />
+            <p className="mt-4 text-sm font-bold text-muted-foreground">Loading series...</p>
           </div>
         </div>
       </div>
@@ -405,12 +405,12 @@ export default function InternationalSeriesDetail() {
     const title = liveProviderMessage ? 'Live data unavailable' : 'Series not found';
     const body = liveProviderMessage || 'CricAll could not find this series from the current live data source.';
     return (
-      <div className="min-h-screen bg-cric-bg">
+      <div className="min-h-screen bg-background">
         <div className="flex min-h-[70vh] items-center justify-center">
           <div className="mx-auto max-w-lg px-4 text-center">
-            <p className="text-lg font-black text-cric-text">{title}</p>
-            <p className="mt-2 text-sm font-semibold leading-6 text-cric-muted">{body}</p>
-            <Link to="/international" className="mt-4 inline-block rounded-md bg-cric-accent px-4 py-2 text-sm font-black text-cric-on-accent">Back to International</Link>
+            <p className="text-lg font-black text-foreground">{title}</p>
+            <p className="mt-2 text-sm font-semibold leading-6 text-muted-foreground">{body}</p>
+            <Link to="/international" className="mt-4 inline-block rounded-md bg-link px-4 py-2 text-sm font-black text-link-foreground">Back to International</Link>
           </div>
         </div>
       </div>
@@ -418,15 +418,15 @@ export default function InternationalSeriesDetail() {
   }
 
   return (
-    <div className="min-h-screen bg-cric-bg text-cric-text">
+    <div className="min-h-screen bg-background text-foreground">
 
-      <div className="border-b border-cric-border bg-cric-card">
+      <div className="border-b border-border bg-card">
         <div className="mx-auto flex max-w-7xl gap-6 overflow-x-auto px-4 py-3">
           {navItems.map(item => (
             <button
               key={item}
               onClick={() => setActiveSection(item)}
-              className={`whitespace-nowrap text-sm font-bold ${activeSection === item ? 'text-cric-accent' : 'text-cric-muted hover:text-cric-text'}`}
+              className={`whitespace-nowrap text-sm font-bold ${activeSection === item ? 'text-link' : 'text-muted-foreground hover:text-foreground'}`}
             >
               {item}
             </button>
@@ -435,16 +435,16 @@ export default function InternationalSeriesDetail() {
       </div>
 
       <main className="mx-auto max-w-7xl px-4 py-6">
-        <div className="mb-5 text-sm font-semibold text-cric-muted">
-          <Link to="/international" className="hover:text-cric-accent">International</Link>
+        <div className="mb-5 text-sm font-semibold text-muted-foreground">
+          <Link to="/international" className="hover:text-link">International</Link>
           <span className="px-2">&gt;</span>
           <span>{info.name || 'Series detail'}</span>
         </div>
 
-        <div className="mb-6 rounded-lg border border-cric-border bg-cric-card px-4 py-3">
-          <p className="text-sm font-black text-cric-muted">Series Status</p>
-          <h1 className="mt-1 text-lg font-black text-cric-text">{info.name?.replace(' ODI Series', '') || 'Series detail'}</h1>
-          <p className="mt-1 text-sm font-semibold text-cric-muted">{seriesSummary(matches, info)}</p>
+        <div className="mb-6 rounded-lg border border-border bg-card px-4 py-3">
+          <p className="text-sm font-black text-muted-foreground">Series Status</p>
+          <h1 className="mt-1 text-lg font-black text-foreground">{info.name?.replace(' ODI Series', '') || 'Series detail'}</h1>
+          <p className="mt-1 text-sm font-semibold text-muted-foreground">{seriesSummary(matches, info)}</p>
         </div>
 
         {(liveProviderMessage || !matches.length) && (
@@ -460,21 +460,21 @@ export default function InternationalSeriesDetail() {
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-[290px_1fr_320px]">
           <aside className="space-y-5">
             <Panel title="Fixtures">
-              <div className="divide-y divide-cric-border">
+              <div className="divide-y divide-border">
                 {fixtures.length ? fixtures.map(match => <FixtureCard key={getMatchId(match)} match={match} seriesName={info.name} />) : (
                   <EmptyPanelMessage>No fixtures available from the live provider yet.</EmptyPanelMessage>
                 )}
               </div>
-              <div className="px-4 py-3 text-center text-sm font-bold text-cric-accent">View All Fixtures</div>
+              <div className="px-4 py-3 text-center text-sm font-bold text-link">View All Fixtures</div>
             </Panel>
 
             <Panel title="Results">
-              <div className="divide-y divide-cric-border">
+              <div className="divide-y divide-border">
                 {results.length ? results.map(match => <ResultCard key={getMatchId(match)} match={match} seriesName={info.name} />) : (
                   <EmptyPanelMessage>No results available from the live provider yet.</EmptyPanelMessage>
                 )}
               </div>
-              <div className="px-4 py-3 text-center text-sm font-bold text-cric-accent">View All Results</div>
+              <div className="px-4 py-3 text-center text-sm font-bold text-link">View All Results</div>
             </Panel>
 
             <StatsPanel seriesName={info.name} />
@@ -494,10 +494,10 @@ export default function InternationalSeriesDetail() {
               <div className="space-y-4 px-4 py-4">
                 {squad.length ? squad.map(team => (
                   <div key={team.teamName || team.name}>
-                    <p className="mb-2 text-sm font-black capitalize text-cric-muted">{team.teamName || team.name}</p>
+                    <p className="mb-2 text-sm font-black capitalize text-muted-foreground">{team.teamName || team.name}</p>
                     <div className="flex flex-wrap gap-2">
                       {asArray(team.players || team.squad).slice(0, 8).map(player => (
-                        <span key={player.name || player} className="rounded bg-cric-bg px-2 py-1 text-sm font-bold text-cric-text">{player.name || player}</span>
+                        <span key={player.name || player} className="rounded bg-background px-2 py-1 text-sm font-bold text-foreground">{player.name || player}</span>
                       ))}
                     </div>
                   </div>
@@ -507,11 +507,11 @@ export default function InternationalSeriesDetail() {
 
             {points.length > 0 && (
               <Panel title="Series Table">
-                <div className="divide-y divide-cric-border">
+                <div className="divide-y divide-border">
                   {points.map(row => (
                     <div key={row.teamName || row.team} className="flex justify-between px-4 py-3 text-sm">
                       <span className="font-black">{row.teamName || row.team}</span>
-                      <span className="font-bold text-cric-muted">{row.wins || row.won || 0}-{row.losses || row.lost || 0}</span>
+                      <span className="font-bold text-muted-foreground">{row.wins || row.won || 0}-{row.losses || row.lost || 0}</span>
                     </div>
                   ))}
                 </div>

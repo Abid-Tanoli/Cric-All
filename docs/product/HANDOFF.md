@@ -139,7 +139,7 @@ Task: bring the design ratchet toward the targets in docs/brand/07-DESIGN-ARCHIT
 
 Run node scripts/designCounts.mjs in Frontend/User and show me which files hold most of each count. Propose small PRs by area (for example Admin modals, scoring screens, organization pages), biggest win first, and wait for my pick. Use the kit and the patterns, never a new one-off style. Each PR: tests in both apps, build, lint, browser check at 360 and 1280 in light and dark, node scripts/designCounts.mjs --write, CHANGELOG line, ask before pushing.
 
-Ask me before deleting the legacy files: Frontend/User/src/pages/Series.jsx (the fallback when /series/:id is a Series, Event or Match) and the old Home.jsx behind the simpleUi flag.
+The old Series.jsx and the old Home layout are gone (#178). Ask me before removing the rest of the old layout behind VITE_SIMPLE_UI=false (LegacyHeader, the old Live page and the nine-tab club dashboard).
 ```
 
 ## 5. Sirf aap ke kaam
@@ -160,7 +160,7 @@ Ask me before deleting the legacy files: Frontend/User/src/pages/Series.jsx (the
 - 28 Nov se ab tak ke deploy wale tasks ki live jaanch (plan 05 mein "Live jaanch baqi"); jaanch ke baad row [COMPLETED.md](COMPLETED.md) mein.
 - T6.3 ka Event/Incubation hissa; T8.5 rankings level ke hisaab se; T1.8 socket scoring rooms ka faisla.
 - Footer mein social links (URLs milne par).
-- Purana `Series.jsx`, `simpleUi` flag ke peeche purana `Home.jsx`, aur `ToastNotifications` ka Night band: hatane se pehle poochhna.
+- `VITE_SIMPLE_UI=false` ka baaqi purana layout (LegacyHeader, purana Live page, 9 tabs wala club dashboard) aur `ToastNotifications` ka Night band: hatane se pehle poochhna. Purana `Series.jsx` aur `Home.jsx` ka layout #178 mein hat gaya.
 
 ## 7. Branches aur office PC ki safai
 **GitHub par (18 Dec):**

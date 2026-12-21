@@ -42,13 +42,13 @@ export default function DashboardEntry() {
   if (legacy) return <HandlerDashboard />;
   if (!handler) return <Navigate to="/organization" replace />;
   if (hasOrg === null) {
-    return <p className="px-4 py-8 text-center text-base text-[var(--ui-text-muted)]">Loading…</p>;
+    return <p className="px-4 py-8 text-center text-base text-[var(--muted-foreground)]">Loading…</p>;
   }
   if (hasOrg) return <Navigate to="/organization" replace />;
 
   return (
     <>
-      <div className="bg-cric-bg px-4 pt-6">
+      <div className="bg-background px-4 pt-6">
         <section className="ui-card mx-auto max-w-5xl">
           <h2 className="ui-card__title">Clubs now run from My club</h2>
           <p>

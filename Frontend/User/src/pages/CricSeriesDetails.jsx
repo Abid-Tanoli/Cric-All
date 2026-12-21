@@ -38,7 +38,7 @@ export default function CricSeriesDetails() {
   const upcomingMatches = matches.filter((match) => !match.matchStarted && !match.matchEnded);
 
   return (
-    <div className="min-h-screen bg-cric-bg">
+    <div className="min-h-screen bg-background">
 
       <section className="bg-night py-8 text-white">
         <div className="mx-auto max-w-7xl px-4">
@@ -61,15 +61,15 @@ export default function CricSeriesDetails() {
         ) : error ? (
           <ErrorState message={error} onRetry={loadSeries} />
         ) : matches.length === 0 ? (
-          <div className="rounded-2xl bg-cric-card p-12 text-center shadow-sm ring-1 ring-cric-border">
-            <h2 className="text-xl font-black text-cric-accent">No matches found</h2>
-            <p className="mt-2 text-sm font-semibold text-cric-muted">The live data provider did not return fixtures for this series yet.</p>
+          <div className="rounded-2xl bg-card p-12 text-center shadow-sm ring-1 ring-border">
+            <h2 className="text-xl font-black text-link">No matches found</h2>
+            <p className="mt-2 text-sm font-semibold text-muted-foreground">The live data provider did not return fixtures for this series yet.</p>
           </div>
         ) : (
           <>
             {liveMatches.length > 0 && (
               <section>
-                <h2 className="mb-4 flex items-center gap-2 text-xl font-black capitalize tracking-tight text-cric-accent">
+                <h2 className="mb-4 flex items-center gap-2 text-xl font-black capitalize tracking-tight text-link">
                   <span className="h-6 w-2 rounded-full bg-destructive" />
                   Live Matches
                 </h2>
@@ -80,7 +80,7 @@ export default function CricSeriesDetails() {
             )}
 
             <section>
-              <h2 className="mb-4 text-xl font-black tracking-tight text-cric-accent">All Series Matches</h2>
+              <h2 className="mb-4 text-xl font-black tracking-tight text-link">All Series Matches</h2>
               <div className="grid gap-4 md:grid-cols-2">
                 {matches.map((match) => <MatchCard key={match.id} match={match} />)}
               </div>
@@ -88,7 +88,7 @@ export default function CricSeriesDetails() {
 
             {completedMatches.length > 0 && (
               <section>
-                <h2 className="mb-4 text-xl font-black tracking-tight text-cric-accent">Results</h2>
+                <h2 className="mb-4 text-xl font-black tracking-tight text-link">Results</h2>
                 <div className="grid gap-4 md:grid-cols-2">
                   {completedMatches.map((match) => <MatchCard key={`result-${match.id}`} match={match} />)}
                 </div>
@@ -97,7 +97,7 @@ export default function CricSeriesDetails() {
 
             {upcomingMatches.length > 0 && (
               <section>
-                <h2 className="mb-4 text-xl font-black tracking-tight text-cric-accent">Upcoming Fixtures</h2>
+                <h2 className="mb-4 text-xl font-black tracking-tight text-link">Upcoming Fixtures</h2>
                 <div className="grid gap-4 md:grid-cols-2">
                   {upcomingMatches.map((match) => <MatchCard key={`upcoming-${match.id}`} match={match} />)}
                 </div>
