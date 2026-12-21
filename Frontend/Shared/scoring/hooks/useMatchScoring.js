@@ -708,6 +708,9 @@ export default function useMatchScoring({ matchId, tabId }) {
             );
             setSelectedMatch(res.data.match);
             setToast('Ball updated successfully!');
+            // An odd run more or less puts the other batter on strike: the
+            // scorer has to see that before the next ball.
+            if (res.data.strikeChanged) showToast(res.data.message, 'info');
         } catch (err) {
             showToast(err.response?.data?.message || err.message, 'error');
         }

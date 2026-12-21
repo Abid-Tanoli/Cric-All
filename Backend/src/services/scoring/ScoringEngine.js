@@ -1,4 +1,5 @@
-import { computeBallAccounting, NON_BOWLER_DISMISSALS } from './ballAccounting.js';
+import { computeBallAccounting, isMaidenOver, NON_BOWLER_DISMISSALS } from './ballAccounting.js';
+import { CROSSING_DISMISSALS, runsSwapStrike } from './strike.js';
 import { addBallToPartnerships, rebuildPartnerships } from './partnerships.js';
 import { buildMatchResult, buildNoResultResult } from '../../utils/resultHelpers.js';
 
@@ -24,10 +25,6 @@ const MATCH_STATES = [
 
 const DRS_CATEGORIES = ['lbw', 'caughtBehind', 'batPad', 'edgeDetection'];
 const DRS_REVIEWS_PER_INNINGS = 2;
-
-// Dismissals where the batters may have crossed before the wicket fell, so the
-// scorer can tell us which end the surviving batter finished at.
-const CROSSING_DISMISSALS = new Set(['runOut', 'obstructingField']);
 
 const POWERPLAY_RULES = {
   T20: [{ start: 0, end: 6, fieldersOutside: 2 }, { start: 6, end: 20, fieldersOutside: 5 }],
@@ -497,10 +494,7 @@ class ScoringEngine {
   _completeOver(innings, over) {
     over.isComplete = true;
     this.events.push({ type: 'overComplete', overNumber: over.overNumber, runs: over.runsScored, wickets: over.wickets });
-    // Persisted balls keep the runs off the bat in `runs` (there is no
-    // `batsmanRuns` column), so read whichever is present. Without the fallback
-    // an over re-read from the database could never be detected as a maiden.
-    const isMaiden = over.balls.every(b => (b.batsmanRuns ?? b.runs ?? 0) === 0 && !b.isWide && !b.isNoBall);
+    const isMaiden = isMaidenOver(over.balls);
     if (isMaiden) { over.isMaiden = true; this.events.push({ type: 'maiden', overNumber: over.overNumber }); }
     const bowler = innings.bowling?.find(b => String(b.player?._id || b.player) === String(over.bowler?._id || over.bowler));
     if (bowler && isMaiden) bowler.maidens = (bowler.maidens || 0) + 1;
@@ -511,18 +505,7 @@ class ScoringEngine {
   // ══════════════════════════════════════════════════════════════════════════════
 
   _updateStrikeRotation(innings, br) {
-    // Only runs that involve the batsmen physically crossing count for strike.
-    // Wides/No-Balls have a 1-run penalty that does NOT involve crossing.
-    let crossingRuns = br.batsmanRuns || 0;
-    if (br.isWide) {
-      crossingRuns = (br.extraRuns || 0) - 1;
-    } else if (!br.isNoBall) {
-      crossingRuns += (br.extraRuns || 0);
-    }
-
-    if (crossingRuns > 0 && crossingRuns % 2 === 1) {
-      this._swapNextStrike(br);
-    }
+    if (runsSwapStrike(br)) this._swapNextStrike(br);
   }
 
   _swapNextStrike(br) {

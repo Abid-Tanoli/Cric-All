@@ -44,6 +44,28 @@ describe("Edit ball: wickets", () => {
     expect(onSave.mock.calls[0][0]).toMatchObject({ isWicket: true, wicketType: "bowled" });
   });
 
+  it("offers only a run-out when the non-striker was out, and says why", async () => {
+    // The scoring screen has players as objects; an older ball may hold ids.
+    for (const id of [(p) => p, (p) => ({ _id: p, name: p })]) {
+      const { unmount } = render(
+        <EditBallModal
+          ball={{ runs: 0, isWicket: true, wicketType: "runOut", batsmanOnStrike: id("p1"), batsmanNonStrike: id("p2"), dismissedPlayer: "p2" }}
+          overNum={0} ballNum={1} displayBallNum={1} onSave={vi.fn()} onClose={() => {}}
+        />
+      );
+      const options = Array.from(screen.getByRole("combobox", { name: "Wicket" }).querySelectorAll("option")).map((o) => o.value);
+      expect(options).toEqual(["runOut"]);
+      expect(screen.getByText(/the non-striker was out, so this cannot be caught/i)).toHaveTextContent(/to change who was out .* undo back to this ball/i);
+      unmount();
+    }
+  });
+
+  it("offers every way out when the striker was run out", () => {
+    open({ runs: 0, isWicket: true, wicketType: "runOut", batsmanOnStrike: { _id: "p1" }, batsmanNonStrike: { _id: "p2" }, dismissedPlayer: "p1" });
+    expect(screen.getByRole("combobox", { name: "Wicket" }).querySelectorAll("option")).toHaveLength(6);
+    expect(screen.queryByText(/the non-striker was out/i)).toBeNull();
+  });
+
   it("shows a wicket saved under the older name as the same choice", () => {
     open({ runs: 0, isWicket: true, wicketType: "run out" });
     expect(screen.getByRole("combobox", { name: "Wicket" })).toHaveValue("runOut");

@@ -7,7 +7,6 @@ import Player from "../src/models/Player.js";
 import Team from "../src/models/Team.js";
 import Ball from "../src/models/Ball.js";
 import Delivery from "../src/models/Delivery.js";
-import Partnership from "../src/models/Partnership.js";
 import MatchAnalytics from "../src/models/MatchAnalytics.js";
 import { updateScore, revertLastBall } from "../src/controllers/scoreController.js";
 import { __setAiCommentaryEnabledForTests } from "../src/services/aiCommentary.js";
@@ -514,17 +513,14 @@ test("undo removes the per-ball documents so a re-score does not duplicate them"
   await score(match._id, 0, { runs: 4 });
   assert.equal(await Ball.countDocuments({ matchId: match._id }), 1);
   assert.equal(await Delivery.countDocuments({ matchId: match._id }), 1);
-  assert.equal(await Partnership.countDocuments({ matchId: match._id }), 1);
 
   await undo(match._id, 0);
   assert.equal(await Ball.countDocuments({ matchId: match._id }), 0, "Ball document must be removed");
   assert.equal(await Delivery.countDocuments({ matchId: match._id }), 0, "Delivery document must be removed");
-  assert.equal(await Partnership.countDocuments({ matchId: match._id }), 0, "empty partnership must be removed");
 
   await score(match._id, 0, { runs: 4 });
   assert.equal(await Ball.countDocuments({ matchId: match._id }), 1);
   assert.equal(await Delivery.countDocuments({ matchId: match._id }), 1);
-  assert.equal(await Partnership.countDocuments({ matchId: match._id }), 1);
 });
 
 test("undo rolls the analytics boundaries back with the ball", async () => {
