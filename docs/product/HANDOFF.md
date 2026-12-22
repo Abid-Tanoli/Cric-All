@@ -1,9 +1,9 @@
 # Handoff: agli baar kisi bhi PC se kya karna hai
 
-Tareekh: 18 Dec 2026 (Friday), #175 ke merge tak. Office PC se likha. Ghar ke PC par Claude ke paas office PC ki memory nahi hogi, is liye sab yahan hai. Har naye handoff par yeh file badal di jaye.
+Tareekh: 22 Dec 2026 (Tuesday), #182 ke merge tak, aur teen branches jo push ke intezaar mein hain. Office PC se likha. Ghar ke PC par Claude ke paas office PC ki memory nahi hogi, is liye sab yahan hai. Har naye handoff par yeh file badal di jaye.
 
 ## 1. Halat
-- **Master: `b557a12`** (#175). Design plan ke saare marhale (D0-D6) aur D4 ka baaqi kaam merge ho chuke. 8 Dec ke baad yeh sab merge hua, **koi deploy nahi hua** (VPS band hai):
+- **Master: `2b06fdc`** (#182). Design plan ke saare marhale (D0-D6), D4 ka baaqi kaam aur ratchet (Prompt 8) merge ho chuke. 8 Dec ke baad yeh sab merge hua, **koi deploy nahi hua** (VPS band hai; 22 Dec: payment ki wajah se):
   - #142: design plan (`docs/brand/07-DESIGN-ARCHITECTURE.md`) aur 23 purani files ki safai.
   - Design: D0 #143 (shared patterns, ratchet test), D1 #145 (list pages), D2 #147 (team, club, player, tournament pages), D3 #149 (match page, Home), D4 #150 (Admin aur forms, template E), D5 #152 (har public link ka apna title, description aur tasveer), D6 #154 (ads ki jagah, ads band), #155 (D6 ki CHANGELOG line ka link).
   - #156: player, team aur club page load hote waqt nahi hilte (CLS 0).
@@ -32,9 +32,20 @@ Tareekh: 18 Dec 2026 (Friday), #175 ke merge tak. Office PC se likha. Ghar ke PC
     - #172: CHANGELOG links.
     - Item 7 (Admin ke hath bane buttons) Abid ne 17 Dec ko **chhor diya**.
   - #174 aur #175: purana, bekaar match view (Commentary, MatchTabs, MatchView, BqScoreboard, InningsDashboard, OverTimeline, PlayingXI, Scoreboard, purana PointsTable page) hataya.
-- **Koi PR khula nahi (18 Dec).** Ek nayi branch `feat/team-add-players` par doosra session kaam kar raha hai.
+  - 18-21 Dec:
+    - #176: 18 Dec ka handoff.
+    - #177: ball edit ke baad strike aur maiden sahi.
+    - #181: edit ke baad chase ka natija, kam overs wale match ka jeetne wala, super over ka Undo; edit natija nahi badal sakta (409 `EDIT_RESULT_USE_UNDO`).
+    - Prompt 8, design ratchet: #178 (purani Home aur Series files), #179 (colour naam), #180 (type aur surfaces).
+    - #182: player pages par ads nahi, aur sitemap se bahar (Abid ka 21 Dec ka faisla).
+- **Push ke intezaar mein (22 Dec, har ek alag PR, kisi bhi tarteeb mein):**
+  - `feat/whatsapp-help` (#183 hona chahiye): mushkil screens par "?" (chhote qadam, ek Urdu line) aur "Ask on WhatsApp". Number code mein nahi: server ki root `.env` mein `VITE_HELP_WHATSAPP`; khali ho to WhatsApp button chhupa rehta hai.
+  - `fix/scoring-open-race` (#184): match kholte waqt live connection list se pehle aa jaye to setup ghalat qadam par khulta tha (aur live match setup par). Ab har baar sahi.
+  - `chore/leftovers-22-dec` (#185): yeh handoff, aur do e2e config files aur ek test comment mein bigra hua text.
+  - PR number badle to us branch ki CHANGELOG line ka link theek karein.
+- **Doosre sessions ka kaam:** `feat/team-add-players` (main checkout), `fix/edit-ball-free-hit-boundaries` (`.worktrees/edit-ball-2`).
 - **VPS par abhi `225036a`** (8 Dec, build `20261208.1010`). Yahi agle deploy ka **rollback point** hai.
-- Agla deploy teeno services ka hai: `backend`, `user-frontend`, `admin-frontend`. Koi migration nahi. `.env` mein kuch zaroori nahi: naye naam `SEO_SHELL_URL` aur `VITE_ADSENSE_SLOT_RAIL` khali chhorein, aur `VITE_ADS_ENABLED` `false` hi rahe. Deploy ke baad nginx ka ek baar ka kaam: [vps-deploy-runbook.md](../vps-deploy-runbook.md) §11 (D5 link previews).
+- Agla deploy teeno services ka hai: `backend`, `user-frontend`, `admin-frontend`. Koi migration nahi. `.env` mein kuch zaroori nahi: naye naam `SEO_SHELL_URL` aur `VITE_ADSENSE_SLOT_RAIL` khali chhorein, aur `VITE_ADS_ENABLED` `false` hi rahe. Madad ka number (`VITE_HELP_WHATSAPP`) tabhi likhein jab us par WhatsApp chal raha ho: [vps-deploy-runbook.md](../vps-deploy-runbook.md) §12. Deploy ke baad nginx ka ek baar ka kaam: [vps-deploy-runbook.md](../vps-deploy-runbook.md) §11 (D5 link previews).
 
 ## 2. Kisi bhi PC par pehle
 ```bash
@@ -43,7 +54,7 @@ git checkout master
 ```bash
 git pull origin master
 ```
-`git log --oneline -1` mein `b557a12` (ya naya) aana chahiye. Local test ke liye `Backend`, `Frontend/User` aur `Frontend/Admin` teeno mein `npm ci` karein (D0-D6 ke baad naye packages hain).
+`git log --oneline -1` mein `2b06fdc` (ya naya) aana chahiye. Local test ke liye `Backend`, `Frontend/User` aur `Frontend/Admin` teeno mein `npm ci` karein (D0-D6 ke baad naye packages hain).
 
 - Backend tests: `npm test`, ya ek file `npm run test:one -- test/<file>`. Yeh `isolateTestEnv` lagate hain, is liye `Backend/.env` ka asli database kabhi istemal nahi hota. Bare `node --test` na chalayein. MongoMemoryServer wale tests ko alag mongod nahi chahiye; baaqi ko chalta API + MongoDB chahiye (`.github/workflows/ci.yml` jaisa, `npm run start:test`).
 - Frontend: `npm test` (vitest), `npm run build`, `npm run lint`.
@@ -53,14 +64,14 @@ git pull origin master
 Repo root ki untracked files `player-name-cleanup*.csv` (agar is PC par hon) na commit karein na delete. Un mein khilariyon ke naam hain.
 
 ## 3. Aage ka plan
-1. **VPS on hone par deploy:** **Prompt 2**. Kabhi Sunday ya match ke din nahi.
+1. **VPS on hone par deploy** (22 Dec: payment ki wajah se band): **Prompt 2**. Kabhi Sunday ya match ke din nahi.
 2. Deploy ke baad phone par jaanch: §5.
-3. Server band rehne tak: Prompt 8 ke baaqi teen sawal, aur §5 ke faisle.
+3. Server band rehne tak: teen branches push aur merge (§1), Prompt 8 ke baaqi teen sawal, aur database ka faisla (§5).
 4. AdSense approve ho jaye aur aap faisla kar lein: **Prompt 6** (ads on).
 
 Har nayi Claude chat mein pehle **Prompt 0** paste karein, phir kaam wala prompt.
 
-**Ho chuke prompts:** Prompt 3 tournament consent (#153), Prompt 4 ek team wala tournament (#157), Prompt 5 scoring bugs (#158), Prompt 6 ads ki jagah D6 (#154), Prompt 7 D4 ka baaqi (#163, #164, #166, #167, #169, #170; item 7 chhor diya).
+**Ho chuke prompts:** Prompt 3 tournament consent (#153), Prompt 4 ek team wala tournament (#157), Prompt 5 scoring bugs (#158), Prompt 6 ads ki jagah D6 (#154), Prompt 7 D4 ka baaqi (#163, #164, #166, #167, #169, #170; item 7 chhor diya), Prompt 8 design ratchet (#178-#180).
 
 ## 4. Prompts
 
@@ -96,7 +107,7 @@ Reply "Tayyar" when you have read HANDOFF.md, then wait for the task.
 ```
 Help me deploy master to the VPS and switch on link previews (design D5). Today must not be a Sunday or a match day.
 
-Facts: the VPS checkout (~/cric-all, deploy user abid, compose profile local-mongo, host ports backend 5050, user 3300, admin 3301) is at 225036a, live build 20261208.1010. Since then #142 to #175 are merged (design D0-D6 and the D4 leftovers #163-#170, sign-up fix #144, innings guard #146, opponent club access #148, cross-club match request #151, tournament consent #153, detail page loading fix #156, one-team tournament #157, scoring and match page fixes #158, #160, #161, #165, #168, #171, #173, head-to-head em dash #162, unused code removed #169, #174, #175), plus anything merged after 18 Dec: check git log 225036a..origin/master. All three services changed: backend, user-frontend, admin-frontend. No migration. No .env change is needed: leave SEO_SHELL_URL and VITE_ADSENSE_SLOT_RAIL blank and keep VITE_ADS_ENABLED=false.
+Facts: the VPS checkout (~/cric-all, deploy user abid, compose profile local-mongo, host ports backend 5050, user 3300, admin 3301) is at 225036a, live build 20261208.1010. Since then #142 to #182 are merged (design D0-D6 and the D4 leftovers #163-#170, sign-up fix #144, innings guard #146, opponent club access #148, cross-club match request #151, tournament consent #153, detail page loading fix #156, one-team tournament #157, scoring and match page fixes #158, #160, #161, #165, #168, #171, #173, #177, #181, head-to-head em dash #162, unused code removed #169, #174, #175, design ratchet #178-#180, no ads on player pages #182), and probably the help button #183, the scoring open fix #184 and the 22 Dec leftovers #185: check git log 225036a..origin/master. All three services changed: backend, user-frontend, admin-frontend. No migration. No .env change is needed: leave SEO_SHELL_URL and VITE_ADSENSE_SLOT_RAIL blank and keep VITE_ADS_ENABLED=false. Add VITE_HELP_WHATSAPP only if I say WhatsApp is running on the help number (runbook section 12).
 
 1. Check that CI is green on the newest master commit (public API: https://api.github.com/repos/Abid-Tanoli/Cric-All/commits/master/check-runs). Stop if not.
 2. Walk me through "Routine deploy" in docs/vps-deploy-runbook.md, one command at a time. I run each one and paste you the output. Do not continue without the "Backup written" line. Note the rollback commit (should be 225036a). The rebuild step is: docker compose --profile local-mongo up -d --build backend user-frontend admin-frontend
@@ -134,7 +145,7 @@ Teen PR, isi tarteeb mein: purani Home aur Series files (#178), colour naam (#17
 
 Baaqi teen sawal Abid ke liye, ek ek kar ke, aur haan ke baghair kuch na hatayein:
 - `VITE_SIMPLE_UI=false` ke peeche purana layout (LegacyHeader, purana Live page, nau tab wala club dashboard).
-- Woh files jo kisi page se nahi khulti. Misalein: User ke `CommentaryFeed`, `DetailedScorecard`, `HeadToHead`, `LiveCommentary`, `MatchCard`, `UmpirePanel`; Admin ke `ManageMatches`, `EventSquadModal`, `TossManager`. Hatane se pehle dobara jaanchein ke koi import nahi.
+- Woh files jo kisi page se nahi khulti. 22 Dec ki ginti: **59 files, taqreeban 4,350 lines**. Admin 33 (in mein 18 sirf ek line ki files jo Shared ki taraf ishara karti hain, maslan `components/ScoreManagement/*`, `hooks/useMatchScoring.js`, `utils/nextBowler.js`; baaqi `ManageMatches`, `EventSquadModal`, `TossManager`, `PitchMap`, `ShotTypePicker` waghera), Shared 11 (`ui/BigButton`, `ui/Card`, `ui/Field`, `ui/Sheet`, `services/api`, `services/auth`, `index.js` waghera), User 15 (`CommentaryFeed`, `DetailedScorecard` + `ScorecardExport`, `HeadToHead`, `LiveCommentary`, `MatchCard`, `MatchList`, `UmpirePanel`, `useLiveMatch`, `heroColour` waghera). Ginti ka tareeqa: `User/src/main.jsx` aur `Admin/src/main.jsx` se har import (dynamic bhi) follow karein; `sw.js`, `Shared/branding/*` aur `ads/AdSlot.disabled.jsx` (vite config istemal karti hai) ginti se bahar. Kuch files ke tests hain; hatane wala PR un tests ko bhi hataye ya Shared wali file par le jaye. Hatane se pehle dobara jaanchein.
 - Live score ke toast (`ToastNotifications.jsx`) ka gehra neela rang rakhna hai ya halka karna.
 
 ## 5. Sirf aap ke kaam
@@ -144,7 +155,8 @@ Baaqi teen sawal Abid ke liye, ek ek kar ke, aur haan ke baghair kuch na hatayei
 - Google Search Console aur Bing Webmaster Tools mein dono sitemaps submit karein (robots.txt mein likhe hain).
 - **AdSense:** approval dekhein. Ads on karne se pehle: RAIL naam ka 300x600 display unit banayein, aur Auto ads (anchor, vignette) band rakhein.
 - **Player pages (21 Dec ka faisla):** sitemap se bahar, aur un par ads nahi. Wajah: kai khilari school ke hain aur app ko umar pakki nahi pata.
-- **Faisle baqi:** madad ka WhatsApp number (PRD F4); database MongoDB ya Supabase.
+- **Madad ka WhatsApp number (22 Dec):** aap naya number denge aur us par WhatsApp Business khud banayenge. Number code mein nahi jata: deploy ke waqt VPS ki root `.env` mein `VITE_HELP_WHATSAPP` ([runbook](../vps-deploy-runbook.md) §12). WhatsApp chalne se pehle na likhein, warna link error page kholega.
+- **Faisla baqi:** database MongoDB ya Supabase.
 - Pehle wali list: 8 clubs ka handover ([launch/CLUB-HANDOVER.md](../launch/CLUB-HANDOVER.md), password sirf phone par); social accounts ([launch/SOCIAL-LAUNCH-KIT.md](../launch/SOCIAL-LAUNCH-KIT.md)); T0.6 data safai (24 rows, pehle naya backup aur dobara haan); T0.9 (off-site backup ka restore test, SMTP, credentials).
 - Purane live users ke paas sign-up wali ghalti (#144 se pehle) se dohre club ho sakte hain: safai backup aur aap ki haan ke baad.
 
@@ -155,31 +167,29 @@ Baaqi teen sawal Abid ke liye, ek ek kar ke, aur haan ke baghair kuch na hatayei
 - 28 Nov se ab tak ke deploy wale tasks ki live jaanch (plan 05 mein "Live jaanch baqi"); jaanch ke baad row [COMPLETED.md](COMPLETED.md) mein.
 - T6.3 ka Event/Incubation hissa; T8.5 rankings level ke hisaab se; T1.8 socket scoring rooms ka faisla.
 - Footer mein social links (URLs milne par).
+- User app mein `npm run lint` par 82 purani ghaltiyan (74 errors, 22 Dec). CI lint nahi chalata; naya code kam se kam apni files saaf rakhe.
+- Madad: "?" ki sheet mein tasveerein aur Urdu awaaz (R17) baqi; Urdu lines ki tasdeeq ek Urdu parhne wale aur local scorer se ([09-URDU-COPY.md](09-URDU-COPY.md)).
 - `VITE_SIMPLE_UI=false` ka baaqi purana layout (LegacyHeader, purana Live page, 9 tabs wala club dashboard) aur `ToastNotifications` ka Night band: hatane se pehle poochhna. Purana `Series.jsx` aur `Home.jsx` ka layout #178 mein hat gaya.
 
 ## 7. Branches aur office PC ki safai
-**GitHub par (18 Dec):**
-- `master`, aur yeh handoff `docs/handoff-18-dec`.
-- Chal raha kaam: `feat/team-add-players`.
-- 17 Dec tak merge ho chuki branches hata di gayin. In mein D4 ke saare PR, #158-#162 aur dono purane handoff shamil hain.
-- Merge ho chuki, hatani hain (poochh kar):
-  - `chore/remove-more-unused-user-components` (#175)
-  - `chore/remove-unused-match-components` (#174)
-  - `fix/analytics-tab-display` (#173)
-  - `fix/commentary-crease-and-ball-numbers` (#168)
-  - `fix/partnership-leftovers` (#171)
+**GitHub par (22 Dec):**
+- `master`.
+- Push ke intezaar mein (abhi sirf office PC par): `feat/whatsapp-help`, `fix/scoring-open-race`, `chore/leftovers-22-dec`. Merge ke baad un ki branch aur worktree hatayein.
+- Doosre sessions: `feat/team-add-players`; `fix/edit-ball-chase-result` (#181 merge ho chuki; us session se ya poochh kar hatayein).
+- 21 Dec tak merge ho chuki baaqi branches (#178-#180, #182 samet) hata di gayin.
 
-**Rakhein (sirf reference):**
+**Rakhein (sirf reference, hatana ho to poochh kar):**
 - `fix/match-setup-squad` (`8a3fa36`): Oct ki adhoori tabdeeliyan, backup.
-- `feat/club-page-squad-media` aur `backup/club-page-wip` (`0ece069`): purana club page; D2 (#147) ne is ki jagah le li. `backup/club-page-wip` mein office worktree ki 6 bina-commit files bhi hain. Dono baad mein hataye ja sakte hain (poochh kar).
+- `fix/edit-ball-leftovers`: purani ball edit ki branch.
+- `feat/club-page-squad-media` aur `backup/club-page-wip` (`0ece069`): purana club page; D2 (#147) ne is ki jagah le li. `backup/club-page-wip` mein office worktree ki 6 bina-commit files bhi hain.
 
 **Office PC par (poochh kar):**
 - Worktrees:
+  - `.worktrees/whatsapp-help`, `.worktrees/scoring-race`, `.worktrees/leftovers`: in teen PR ke merge ke baad.
   - `.worktrees/club-page`: bina-commit files ab `backup/club-page-wip` mein hain.
   - `.worktrees/design-system`: chhor di gayi thi, push nahi hui.
-  - `.worktrees/handoff-18-dec`: yeh PR merge hone ke baad.
-  - Chalte sessions ki `.claude/worktrees/*`: woh sessions khud.
+  - `.worktrees/edit-ball-2` aur chalte sessions ki `.claude/worktrees/*`: woh sessions khud.
   - Hatane se pehle andar ke `node_modules` junctions nikalein, warna main checkout ki packages mit sakti hain.
 - Teen purane git stash (Oct-Nov, un ki jagah naya kaam aa chuka).
-- Main checkout abhi ek doosre session ki branch `feat/team-add-players` par hai. Us ka local `master` `74a6643` par hai: `git pull origin master` se aage karein.
+- Main checkout ek doosre session ki branch `feat/team-add-players` par hai. Us ka local `master` purana hai: `git pull origin master` se aage karein.
 - Main checkout mein untracked `.claude/launch.json` (sirf local preview ki settings).
