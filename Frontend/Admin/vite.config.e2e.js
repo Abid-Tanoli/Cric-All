@@ -17,7 +17,7 @@ export default defineConfig({
       manifest: {
         name: 'CricAll Admin',
         short_name: 'CricAll Admin',
-        description: 'CricAll admin console â€” live scoring and management',
+        description: 'CricAll admin console — live scoring and management',
         theme_color: '#0f172a',
         background_color: '#0f172a',
         display: 'standalone',

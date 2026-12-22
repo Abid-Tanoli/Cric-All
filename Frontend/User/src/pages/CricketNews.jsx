@@ -2,23 +2,34 @@ import { useState, useEffect } from 'react';
 import { api } from '../services/api';
 import { Icon } from "@shared/ui/icons";
 
+// The news list, or null when it could not be loaded (the page keeps what it shows).
+async function getNews() {
+  try {
+    const res = await api.get('/international/news?limit=50');
+    return res.data.data || [];
+  } catch (e) {
+    console.error('News fetch error:', e);
+    return null;
+  }
+}
+
 export default function CricketNews() {
   const [articles, setArticles] = useState([]);
   const [loading, setLoading] = useState(true);
   const [activeFilter, setActiveFilter] = useState('all');
 
+  // First load: `loading` already starts true, so it is only switched off.
   useEffect(() => {
-    fetchNews();
+    getNews().then((list) => {
+      if (list) setArticles(list);
+      setLoading(false);
+    });
   }, []);
 
   const fetchNews = async () => {
     setLoading(true);
-    try {
-      const res = await api.get('/international/news?limit=50');
-      setArticles(res.data.data || []);
-    } catch (e) {
-      console.error('News fetch error:', e);
-    }
+    const list = await getNews();
+    if (list) setArticles(list);
     setLoading(false);
   };
 

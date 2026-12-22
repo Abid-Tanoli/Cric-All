@@ -19,13 +19,6 @@ const zoneAngle = (angle) => {
   return ZONES[4];
 };
 
-const getBarColor = (runs) => {
-  if (runs >= 6) return 'var(--ball-six-text)';
-  if (runs >= 4) return 'var(--ball-four)';
-  if (runs >= 2) return 'var(--chart-3)';
-  return 'var(--muted-foreground)';
-};
-
 const SpikeGraph = ({ shots = [], playerName = "Batsman" }) => {
   const zoneStats = useMemo(() => {
     const stats = {};

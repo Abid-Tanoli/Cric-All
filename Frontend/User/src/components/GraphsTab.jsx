@@ -7,7 +7,7 @@ import WinProbabilityChart from "./WinProbabilityChart";
 import WagonZone from "./WagonZone";
 import ResponsiveGraphWrap from "./ResponsiveGraphWrap";
 
-export default function GraphsTab({ match, matchId, innings }) {
+export default function GraphsTab({ match, matchId }) {
   const [graphData, setGraphData] = useState(null);
   const [loading, setLoading] = useState(true);
 

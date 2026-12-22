@@ -53,7 +53,6 @@ export default function Summary() {
     if (!isMatchCompleted) return null;
     const allPlayers = [];
     match.innings?.forEach((innings) => {
-      const battingTeamId = innings.team?._id || innings.team;
       innings.batting?.forEach(bat => {
         const playerId = bat.player?._id || bat.player;
         let points = (bat.runs || 0) + (bat.fours || 0) * 2 + (bat.sixes || 0) * 3;

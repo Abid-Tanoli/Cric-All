@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useMemo, useCallback } from "react";
+import React, { useEffect, useState, useCallback } from "react";
 import { api } from "../services/api";
 import { Link, useSearchParams } from "react-router-dom";
 import LiveNavbar from "../components/LiveNavbar";
@@ -79,19 +79,6 @@ export default function Live() {
       socket.off("match:scoreUpdate");
     };
   }, [loadMatches]);
-
-  // Group matches by series/event
-  const groupedMatches = useMemo(() => {
-    const groups = {};
-    matches.forEach(match => {
-      const key = match.matchSubcategory || match.series || match.matchCategory || 'Other';
-      if (!groups[key]) {
-        groups[key] = { matches: [], type: match.eventType || 'match' };
-      }
-      groups[key].matches.push(match);
-    });
-    return groups;
-  }, [matches]);
 
   // Filter matches by date
   const today = new Date();

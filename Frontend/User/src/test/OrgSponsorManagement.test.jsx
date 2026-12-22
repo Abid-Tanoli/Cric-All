@@ -116,7 +116,9 @@ describe("organization sponsor management", () => {
     fireEvent.click(screen.getByRole("button", { name: "Upload logo" }));
 
     await waitFor(() => expect(uploadOrgSponsorLogo).toHaveBeenCalledWith(ORG_ID, TOURNAMENT_ID, file));
-    expect(screen.getByLabelText("Logo URL")).toHaveValue("/uploads/uploaded.png");
+    // The field is filled when the upload answers, a moment after the call: wait
+    // for it (asserting straight away failed on the slower CI runner).
+    await waitFor(() => expect(screen.getByLabelText("Logo URL")).toHaveValue("/uploads/uploaded.png"));
   });
 
   it("deactivates and reorders sponsors through the pinned org routes", async () => {

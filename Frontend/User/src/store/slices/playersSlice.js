@@ -48,7 +48,7 @@ const playersSlice = createSlice({
         state.list = Array.isArray(action.payload) ? action.payload : [];
       })
       .addCase(fetchPlayers.rejected, (state, action) => { state.status = "failed"; state.error = action.payload; })
-      .addCase(fetchPlayerById.fulfilled, (state, action) => { state.status = "succeeded"; });
+      .addCase(fetchPlayerById.fulfilled, (state) => { state.status = "succeeded"; });
   },
 });
 

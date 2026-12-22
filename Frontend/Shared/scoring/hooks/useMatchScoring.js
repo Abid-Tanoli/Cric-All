@@ -63,6 +63,12 @@ export default function useMatchScoring({ matchId, tabId }) {
     const [matches, setMatches] = useState([]);
     const [matchesLoaded, setMatchesLoaded] = useState(false);
     const [selectedMatch, setSelectedMatch] = useState(null);
+    // The match handleSelectMatch has opened. Only it checks that this screen
+    // may open the match, loads the squads and works out the setup step, so a
+    // live refresh must not put a match on screen before it has run: the
+    // connection often comes up before the match list, and the setup then
+    // stayed on step 1 (or a live match showed the setup instead of the pad).
+    const openedMatchIdRef = useRef('');
     const [matchSquads, setMatchSquads] = useState(null);
     const [matchSquadsLoading, setMatchSquadsLoading] = useState(false);
     const [matchSquadsError, setMatchSquadsError] = useState('');
@@ -119,7 +125,7 @@ export default function useMatchScoring({ matchId, tabId }) {
     }, [api, selectedMatch?._id, matchId, showToast]);
 
     const reloadMatch = useCallback(async (targetMatchId = matchId) => {
-        if (!targetMatchId) return;
+        if (!targetMatchId || openedMatchIdRef.current !== String(targetMatchId)) return;
         try {
             const res = await api.get(`/matches/${targetMatchId}`);
             setSelectedMatch(res.data);
@@ -342,7 +348,7 @@ export default function useMatchScoring({ matchId, tabId }) {
     }, []);
 
     useEffect(() => {
-        if (matchesLoaded && matchId && (!selectedMatch || String(selectedMatch._id) !== String(matchId))) {
+        if (matchesLoaded && matchId && openedMatchIdRef.current !== String(matchId)) {
             handleSelectMatch(matchId);
         }
     }, [matchId, matchesLoaded]);
@@ -385,6 +391,7 @@ export default function useMatchScoring({ matchId, tabId }) {
     const handleSelectMatch = async (id) => {
         try {
             if (adapters.isMatchAllowed && !matches.some((match) => adapters.isMatchAllowed(match) && String(match._id) === String(id))) {
+                openedMatchIdRef.current = '';
                 setSelectedMatch(null);
                 return;
             }
@@ -394,6 +401,7 @@ export default function useMatchScoring({ matchId, tabId }) {
             const headers = token ? { Authorization: `Bearer ${token}` } : {};
             const res = await axios.get(`${API_BASE_URL}/matches/${id}`, { headers });
             setSelectedMatch(res.data);
+            openedMatchIdRef.current = String(id);
             loadMatchSquads(id);
 
             const t1XI = res.data.playingXI?.find(p => (p.team?._id || p.team) === res.data.teams[0]?._id)?.players?.map(p => p._id || p) || [];

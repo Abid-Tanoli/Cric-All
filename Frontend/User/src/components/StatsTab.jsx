@@ -6,7 +6,7 @@ import BoundariesTracker from "./BoundariesTracker";
 import SpikeGraph from "./SpikeGraph";
 import PartnershipWheel from "./PartnershipWheel";
 
-export default function StatsTab({ match, players }) {
+export default function StatsTab({ match }) {
   const [analytics, setAnalytics] = useState(null);
   const [partnerships, setPartnerships] = useState([]);
   const [loading, setLoading] = useState(true);

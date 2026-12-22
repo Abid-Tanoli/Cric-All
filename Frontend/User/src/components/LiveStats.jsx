@@ -11,7 +11,7 @@ export default function LiveStats({ matchId }) {
       try {
         const res = await api.get(`/matches/${matchId}/live-stats`);
         if (mounted) setStats(res.data);
-      } catch (err) {
+      } catch {
         try {
           const fallback = await api.get(`/matches/${matchId}`);
           const match = fallback.data || {};
