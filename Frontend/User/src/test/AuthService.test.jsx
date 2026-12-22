@@ -93,7 +93,6 @@ describe("User Auth Service", () => {
   });
 
   it("handles Google login auth response format", () => {
-    const googleResponse = { credential: "google-token" };
     const apiResponse = { token: "jwt-from-google", user: { _id: "g1", name: "Google User", role: "viewer" } };
 
     localStorageMock.setItem("bq_token", apiResponse.token);

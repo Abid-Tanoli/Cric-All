@@ -3,7 +3,7 @@ import { useMemo } from 'react';
 // Team colours from the chart palette; they follow the theme.
 const COLORS = { bar1: 'var(--chart-1)', bar2: 'var(--chart-2)', wicket: 'var(--destructive)' };
 
-export default function ManhattanGraph({ match, innings = 0, compact = false }) {
+export default function ManhattanGraph({ match, compact = false }) {
   const inn1 = match?.innings?.[0];
   const inn2 = match?.innings?.[1];
   const team1Name = inn1?.team?.shortName || inn1?.team?.name || match?.teams?.[0]?.shortName || match?.teams?.[0]?.name || 'Team A';

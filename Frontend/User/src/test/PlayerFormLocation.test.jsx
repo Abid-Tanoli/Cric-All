@@ -15,7 +15,7 @@ const TREE = {
 };
 
 function mockTreeFetch() {
-  global.fetch = vi.fn(async (url) => {
+  globalThis.fetch = vi.fn(async (url) => {
     const parsed = new URL(String(url));
     const ids = parsed.searchParams.get("ids");
     if (ids) {

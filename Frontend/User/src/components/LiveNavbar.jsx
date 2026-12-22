@@ -24,24 +24,23 @@ const LiveNavbar = () => {
   const [showSeriesDropdown, setShowSeriesDropdown] = useState(false);
 
   useEffect(() => {
+    const loadNavigationData = async () => {
+      try {
+        const eventsRes = await api.get('/events', {
+          params: { limit: 20 },
+          timeout: 6000,
+        });
+        const events = Array.isArray(eventsRes.data) ? eventsRes.data : [];
+
+        setTrendingSeries(events.filter((event) => event.status === 'live' || event.eventType === 'league').slice(0, 5));
+        setRunningSeries(events.filter((event) => event.status === 'live'));
+      } catch {
+        setTrendingSeries([]);
+        setRunningSeries([]);
+      }
+    };
     loadNavigationData();
   }, []);
-
-  const loadNavigationData = async () => {
-    try {
-      const eventsRes = await api.get('/events', {
-        params: { limit: 20 },
-        timeout: 6000,
-      });
-      const events = Array.isArray(eventsRes.data) ? eventsRes.data : [];
-
-      setTrendingSeries(events.filter((event) => event.status === 'live' || event.eventType === 'league').slice(0, 5));
-      setRunningSeries(events.filter((event) => event.status === 'live'));
-    } catch (err) {
-      setTrendingSeries([]);
-      setRunningSeries([]);
-    }
-  };
 
   const isActive = (path) => location.pathname === path;
 

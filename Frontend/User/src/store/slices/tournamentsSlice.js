@@ -18,7 +18,7 @@ export const fetchTournaments = createAsyncThunk(
         return Array.isArray(res2.data) ? res2.data : (res2.data?.tournaments || []);
       }
       return data;
-    } catch (err) {
+    } catch {
       try {
         const res = await api.get("/tournaments");
         return Array.isArray(res.data) ? res.data : (res.data?.tournaments || []);

@@ -28,7 +28,9 @@ const MatchSummaryCard = ({ match }) => {
       link.download = `match-summary-${match._id || "card"}.png`;
       link.href = dataUrl;
       link.click();
-    } catch {}
+    } catch {
+      // The picture could not be drawn (old browser, a logo from another site). Nothing to tell the user: the card stays on screen.
+    }
   };
 
   const handleShare = async () => {
@@ -39,7 +41,9 @@ const MatchSummaryCard = ({ match }) => {
           text: result?.description || "Match summary",
           url: window.location.href,
         });
-      } catch {}
+      } catch {
+        // The user closed the share sheet.
+      }
     } else {
       handleDownload();
     }

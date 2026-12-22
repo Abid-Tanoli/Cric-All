@@ -63,7 +63,7 @@ const countryInput = () => screen.getByLabelText("Country");
 
 describe("LocationSelect", () => {
   beforeEach(() => {
-    global.fetch = mockTreeFetch();
+    globalThis.fetch = mockTreeFetch();
   });
   afterEach(() => {
     vi.restoreAllMocks();
@@ -154,7 +154,7 @@ function RouteProbe() {
 
 describe("LocationFilters", () => {
   beforeEach(() => {
-    global.fetch = mockTreeFetch();
+    globalThis.fetch = mockTreeFetch();
   });
 
   it("writes the chosen branch to the URL so the view is shareable", async () => {
