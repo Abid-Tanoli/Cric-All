@@ -1,9 +1,9 @@
 # Handoff: agli baar kisi bhi PC se kya karna hai
 
-Tareekh: 22 Dec 2026 (Tuesday), #182 ke merge tak, aur teen branches jo push ke intezaar mein hain. Office PC se likha. Ghar ke PC par Claude ke paas office PC ki memory nahi hogi, is liye sab yahan hai. Har naye handoff par yeh file badal di jaye.
+Tareekh: 22 Dec 2026 (Tuesday), #183 ke merge tak, aur chaar branches jo push ho chuki aur PR ke intezaar mein hain. Office PC se likha. Ghar ke PC par Claude ke paas office PC ki memory nahi hogi, is liye sab yahan hai. Har naye handoff par yeh file badal di jaye.
 
 ## 1. Halat
-- **Master: `2b06fdc`** (#182). Design plan ke saare marhale (D0-D6), D4 ka baaqi kaam aur ratchet (Prompt 8) merge ho chuke. 8 Dec ke baad yeh sab merge hua, **koi deploy nahi hua** (VPS band hai; 22 Dec: payment ki wajah se):
+- **Master: `f71dd11`** (#183). Design plan ke saare marhale (D0-D6), D4 ka baaqi kaam aur ratchet (Prompt 8) merge ho chuke. 8 Dec ke baad yeh sab merge hua, **koi deploy nahi hua** (VPS band hai; 22 Dec: payment ki wajah se):
   - #142: design plan (`docs/brand/07-DESIGN-ARCHITECTURE.md`) aur 23 purani files ki safai.
   - Design: D0 #143 (shared patterns, ratchet test), D1 #145 (list pages), D2 #147 (team, club, player, tournament pages), D3 #149 (match page, Home), D4 #150 (Admin aur forms, template E), D5 #152 (har public link ka apna title, description aur tasveer), D6 #154 (ads ki jagah, ads band), #155 (D6 ki CHANGELOG line ka link).
   - #156: player, team aur club page load hote waqt nahi hilte (CLS 0).
@@ -38,12 +38,14 @@ Tareekh: 22 Dec 2026 (Tuesday), #182 ke merge tak, aur teen branches jo push ke 
     - #181: edit ke baad chase ka natija, kam overs wale match ka jeetne wala, super over ka Undo; edit natija nahi badal sakta (409 `EDIT_RESULT_USE_UNDO`).
     - Prompt 8, design ratchet: #178 (purani Home aur Series files), #179 (colour naam), #180 (type aur surfaces).
     - #182: player pages par ads nahi, aur sitemap se bahar (Abid ka 21 Dec ka faisla).
-- **Push ke intezaar mein (22 Dec, har ek alag PR, kisi bhi tarteeb mein):**
-  - `feat/whatsapp-help` (#183 hona chahiye): mushkil screens par "?" (chhote qadam, ek Urdu line) aur "Ask on WhatsApp". Number code mein nahi: server ki root `.env` mein `VITE_HELP_WHATSAPP`; khali ho to WhatsApp button chhupa rehta hai.
-  - `fix/scoring-open-race` (#184): match kholte waqt live connection list se pehle aa jaye to setup ghalat qadam par khulta tha (aur live match setup par). Ab har baar sahi.
-  - `chore/leftovers-22-dec` (#185): yeh handoff, aur do e2e config files aur ek test comment mein bigra hua text.
+    - #183 (22 Dec, doosra session): ball edit free hit saath le jata hai; Analytics chauke aur chhakke scorecard se ginta hai.
+- **PR ke intezaar mein (22 Dec, GitHub par push ho chuki; isi tarteeb mein PR kholein to number yahi aayenge):**
+  - `feat/whatsapp-help` (#184): mushkil screens par "?" (chhote qadam, ek Urdu line) aur "Ask on WhatsApp". Number code mein nahi: server ki root `.env` mein `VITE_HELP_WHATSAPP`; khali ho to WhatsApp button chhupa rehta hai.
+  - `fix/scoring-open-race` (#185): match kholte waqt live connection list se pehle aa jaye to setup ghalat qadam par khulta tha (aur live match setup par). Ab har baar sahi.
+  - `chore/leftovers-22-dec` (#186): yeh handoff, aur do e2e config files aur ek test comment mein bigra hua text.
+  - `chore/lint-cleanup-a` (#187): User app ka lint 82 se 52; app ka kaam wahi.
   - PR number badle to us branch ki CHANGELOG line ka link theek karein.
-- **Doosre sessions ka kaam:** `feat/team-add-players` (main checkout), `fix/edit-ball-free-hit-boundaries` (`.worktrees/edit-ball-2`).
+- **Doosre session ka kaam:** `feat/team-add-players` (main checkout).
 - **VPS par abhi `225036a`** (8 Dec, build `20261208.1010`). Yahi agle deploy ka **rollback point** hai.
 - Agla deploy teeno services ka hai: `backend`, `user-frontend`, `admin-frontend`. Koi migration nahi. `.env` mein kuch zaroori nahi: naye naam `SEO_SHELL_URL` aur `VITE_ADSENSE_SLOT_RAIL` khali chhorein, aur `VITE_ADS_ENABLED` `false` hi rahe. Madad ka number (`VITE_HELP_WHATSAPP`) tabhi likhein jab us par WhatsApp chal raha ho: [vps-deploy-runbook.md](../vps-deploy-runbook.md) §12. Deploy ke baad nginx ka ek baar ka kaam: [vps-deploy-runbook.md](../vps-deploy-runbook.md) §11 (D5 link previews).
 
@@ -54,7 +56,7 @@ git checkout master
 ```bash
 git pull origin master
 ```
-`git log --oneline -1` mein `2b06fdc` (ya naya) aana chahiye. Local test ke liye `Backend`, `Frontend/User` aur `Frontend/Admin` teeno mein `npm ci` karein (D0-D6 ke baad naye packages hain).
+`git log --oneline -1` mein `f71dd11` (ya naya) aana chahiye. Local test ke liye `Backend`, `Frontend/User` aur `Frontend/Admin` teeno mein `npm ci` karein (D0-D6 ke baad naye packages hain).
 
 - Backend tests: `npm test`, ya ek file `npm run test:one -- test/<file>`. Yeh `isolateTestEnv` lagate hain, is liye `Backend/.env` ka asli database kabhi istemal nahi hota. Bare `node --test` na chalayein. MongoMemoryServer wale tests ko alag mongod nahi chahiye; baaqi ko chalta API + MongoDB chahiye (`.github/workflows/ci.yml` jaisa, `npm run start:test`).
 - Frontend: `npm test` (vitest), `npm run build`, `npm run lint`.
@@ -107,7 +109,7 @@ Reply "Tayyar" when you have read HANDOFF.md, then wait for the task.
 ```
 Help me deploy master to the VPS and switch on link previews (design D5). Today must not be a Sunday or a match day.
 
-Facts: the VPS checkout (~/cric-all, deploy user abid, compose profile local-mongo, host ports backend 5050, user 3300, admin 3301) is at 225036a, live build 20261208.1010. Since then #142 to #182 are merged (design D0-D6 and the D4 leftovers #163-#170, sign-up fix #144, innings guard #146, opponent club access #148, cross-club match request #151, tournament consent #153, detail page loading fix #156, one-team tournament #157, scoring and match page fixes #158, #160, #161, #165, #168, #171, #173, #177, #181, head-to-head em dash #162, unused code removed #169, #174, #175, design ratchet #178-#180, no ads on player pages #182), and probably the help button #183, the scoring open fix #184 and the 22 Dec leftovers #185: check git log 225036a..origin/master. All three services changed: backend, user-frontend, admin-frontend. No migration. No .env change is needed: leave SEO_SHELL_URL and VITE_ADSENSE_SLOT_RAIL blank and keep VITE_ADS_ENABLED=false. Add VITE_HELP_WHATSAPP only if I say WhatsApp is running on the help number (runbook section 12).
+Facts: the VPS checkout (~/cric-all, deploy user abid, compose profile local-mongo, host ports backend 5050, user 3300, admin 3301) is at 225036a, live build 20261208.1010. Since then #142 to #183 are merged (design D0-D6 and the D4 leftovers #163-#170, sign-up fix #144, innings guard #146, opponent club access #148, cross-club match request #151, tournament consent #153, detail page loading fix #156, one-team tournament #157, scoring and match page fixes #158, #160, #161, #165, #168, #171, #173, #177, #181, head-to-head em dash #162, unused code removed #169, #174, #175, design ratchet #178-#180, no ads on player pages #182, ball edit free hit #183), and probably the help button #184, the scoring open fix #185, the 22 Dec leftovers #186 and the lint cleanup #187: check git log 225036a..origin/master. All three services changed: backend, user-frontend, admin-frontend. No migration. No .env change is needed: leave SEO_SHELL_URL and VITE_ADSENSE_SLOT_RAIL blank and keep VITE_ADS_ENABLED=false. Add VITE_HELP_WHATSAPP only if I say WhatsApp is running on the help number (runbook section 12).
 
 1. Check that CI is green on the newest master commit (public API: https://api.github.com/repos/Abid-Tanoli/Cric-All/commits/master/check-runs). Stop if not.
 2. Walk me through "Routine deploy" in docs/vps-deploy-runbook.md, one command at a time. I run each one and paste you the output. Do not continue without the "Backup written" line. Note the rollback commit (should be 225036a). The rebuild step is: docker compose --profile local-mongo up -d --build backend user-frontend admin-frontend
@@ -167,14 +169,14 @@ Baaqi teen sawal Abid ke liye, ek ek kar ke, aur haan ke baghair kuch na hatayei
 - 28 Nov se ab tak ke deploy wale tasks ki live jaanch (plan 05 mein "Live jaanch baqi"); jaanch ke baad row [COMPLETED.md](COMPLETED.md) mein.
 - T6.3 ka Event/Incubation hissa; T8.5 rankings level ke hisaab se; T1.8 socket scoring rooms ka faisla.
 - Footer mein social links (URLs milne par).
-- User app mein `npm run lint` par 82 purani ghaltiyan (74 errors, 22 Dec). CI lint nahi chalata; naya code kam se kam apni files saaf rakhe.
+- User app ka lint (CI nahi chalata): 22 Dec ko 82 ghaltiyan; #187 ke baad 52. Baqi: PR B (28 jagah helper component ke saath ek file mein: alag `.js` file), PR C (9 effects jo state set karte hain aur 6 adhoori dependency lists: ek ek kar ke, tests ke saath; is mein scoring page aur Home bhi), 8 bekaar files ke saath chali jayengi. Ginti 0 hone par CI mein User aur Admin ka `npm run lint` (Admin pehle se 0). Naya code apni files saaf rakhe.
 - Madad: "?" ki sheet mein tasveerein aur Urdu awaaz (R17) baqi; Urdu lines ki tasdeeq ek Urdu parhne wale aur local scorer se ([09-URDU-COPY.md](09-URDU-COPY.md)).
 - `VITE_SIMPLE_UI=false` ka baaqi purana layout (LegacyHeader, purana Live page, 9 tabs wala club dashboard) aur `ToastNotifications` ka Night band: hatane se pehle poochhna. Purana `Series.jsx` aur `Home.jsx` ka layout #178 mein hat gaya.
 
 ## 7. Branches aur office PC ki safai
 **GitHub par (22 Dec):**
 - `master`.
-- Push ke intezaar mein (abhi sirf office PC par): `feat/whatsapp-help`, `fix/scoring-open-race`, `chore/leftovers-22-dec`. Merge ke baad un ki branch aur worktree hatayein.
+- PR ke intezaar mein: `feat/whatsapp-help`, `fix/scoring-open-race`, `chore/leftovers-22-dec`, `chore/lint-cleanup-a`. Merge ke baad un ki branch aur worktree hatayein.
 - Doosre sessions: `feat/team-add-players`; `fix/edit-ball-chase-result` (#181 merge ho chuki; us session se ya poochh kar hatayein).
 - 21 Dec tak merge ho chuki baaqi branches (#178-#180, #182 samet) hata di gayin.
 
@@ -185,10 +187,10 @@ Baaqi teen sawal Abid ke liye, ek ek kar ke, aur haan ke baghair kuch na hatayei
 
 **Office PC par (poochh kar):**
 - Worktrees:
-  - `.worktrees/whatsapp-help`, `.worktrees/scoring-race`, `.worktrees/leftovers`: in teen PR ke merge ke baad.
+  - `.worktrees/whatsapp-help`, `.worktrees/scoring-race`, `.worktrees/leftovers`, `.worktrees/lint-a`: in chaar PR ke merge ke baad.
   - `.worktrees/club-page`: bina-commit files ab `backup/club-page-wip` mein hain.
   - `.worktrees/design-system`: chhor di gayi thi, push nahi hui.
-  - `.worktrees/edit-ball-2` aur chalte sessions ki `.claude/worktrees/*`: woh sessions khud.
+  - Chalte sessions ki `.claude/worktrees/*`: woh sessions khud.
   - Hatane se pehle andar ke `node_modules` junctions nikalein, warna main checkout ki packages mit sakti hain.
 - Teen purane git stash (Oct-Nov, un ki jagah naya kaam aa chuka).
 - Main checkout ek doosre session ki branch `feat/team-add-players` par hai. Us ka local `master` purana hai: `git pull origin master` se aage karein.
