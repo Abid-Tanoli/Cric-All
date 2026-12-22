@@ -1,6 +1,7 @@
-import { computeBallAccounting, isMaidenOver, NON_BOWLER_DISMISSALS } from './ballAccounting.js';
+import { computeBallAccounting, isMaidenOver } from './ballAccounting.js';
 import { CROSSING_DISMISSALS, runsSwapStrike } from './strike.js';
 import { addBallToPartnerships, rebuildPartnerships } from './partnerships.js';
+import { dismissalRuleBroken, freeHitAfter } from './freeHit.js';
 import { buildMatchResult, buildNoResultResult } from '../../utils/resultHelpers.js';
 
 const FORMATS = {
@@ -142,15 +143,8 @@ class ScoringEngine {
 
     // A free hit survives wides and a chain of no-balls; it is only cleared by
     // a legal delivery (byes and leg-byes are legal deliveries too).
-    if (ballRecord.isNoBall) {
-      innings.isFreeHit = true;
-      innings.freeHitActive = true;
-    } else if (ballRecord.isWide) {
-      innings.isFreeHit = isFreeHit;
-    } else {
-      innings.isFreeHit = false;
-      innings.freeHitActive = false;
-    }
+    innings.isFreeHit = freeHitAfter(ballRecord, isFreeHit);
+    innings.freeHitActive = innings.isFreeHit;
 
     this._updateStrikeRotation(innings, ballRecord);
 
@@ -207,31 +201,15 @@ class ScoringEngine {
 
   _isValidDismissal(d, ballType, isFreeHit) {
     if (!d.isWicket) return false;
-    const wt = d.wicketType;
-
     // On a free hit (including one that has been extended by a wide or another
     // no-ball) only dismissals that do not depend on the ball beating the bat
-    // are possible.
-    if (ballType === 'noBall' || isFreeHit) {
-      if (NON_BOWLER_DISMISSALS.has(wt)) return true;
-      this.events.push({
-        type: 'invalidDismissal',
-        reason: isFreeHit && ballType !== 'noBall'
-          ? 'Free Hit - only run out/obstructing/hit twice allowed'
-          : 'No Ball - only run out/obstructing/hit twice allowed'
-      });
-      return false;
+    // are possible. Ball edits ask the same rule (freeHit.js).
+    const ball = { isNoBall: ballType === 'noBall', isWide: ballType === 'wide' };
+    const broken = dismissalRuleBroken(ball, d.wicketType, isFreeHit);
+    if (broken && (ball.isNoBall || ball.isWide || isFreeHit)) {
+      this.events.push({ type: 'invalidDismissal', reason: broken });
     }
-    if (ballType === 'wide') {
-      if (['runOut', 'stumped'].includes(wt)) return true;
-      this.events.push({ type: 'invalidDismissal', reason: 'Wide - only run out/stumped allowed' });
-      return false;
-    }
-    const validTypes = [
-      'bowled', 'caught', 'lbw', 'runOut', 'stumped', 'hitWicket',
-      'retiredOut', 'obstructingField', 'hitTwice', 'handledBall', 'timedOut'
-    ];
-    return validTypes.includes(wt);
+    return !broken;
   }
 
   // ══════════════════════════════════════════════════════════════════════════════
