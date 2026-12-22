@@ -8,18 +8,22 @@ function Panel({ children }) {
 }
 
 export default function ArticleDetail({ tournamentId, slug, basePath }) {
-  const [state, setState] = useState({ loading: true, error: null, article: null });
+  // The last answer and the article it is for; while that is not this
+  // article, the page is loading.
+  const [loaded, setLoaded] = useState({ key: null, error: null, article: null });
+  const key = `${tournamentId}/${slug}`;
+  const state = loaded.key === key ? { loading: false, ...loaded } : { loading: true, error: null, article: null };
 
   useEffect(() => {
     let cancelled = false;
-    setState({ loading: true, error: null, article: null });
+    const requestKey = `${tournamentId}/${slug}`;
     api
       .get(`/tournaments/${tournamentId}/articles/${slug}`, { timeout: 10000 })
       .then((res) => {
-        if (!cancelled) setState({ loading: false, error: null, article: res.data?.article || null });
+        if (!cancelled) setLoaded({ key: requestKey, error: null, article: res.data?.article || null });
       })
       .catch((error) => {
-        if (!cancelled) setState({ loading: false, error: error?.message || "Article not found", article: null });
+        if (!cancelled) setLoaded({ key: requestKey, error: error?.message || "Article not found", article: null });
       });
     return () => {
       cancelled = true;

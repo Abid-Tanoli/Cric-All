@@ -1,21 +1,31 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Icon } from "@shared/ui/icons";
 
+// Each new event shows for four seconds, at most the newest four at a time.
+// The match page only ever adds to `events`, so the toasts on screen are a
+// window over the end of that list; a timer per event moves the window's start
+// past it when its four seconds are up.
+const TOAST_MS = 4000;
+const MAX_TOASTS = 4;
+
 const ToastNotifications = ({ events = [] }) => {
-  const [visibleToasts, setVisibleToasts] = useState([]);
+  // Events already in the list when this opened are not news: only the last one shows.
+  const [shownFrom, setShownFrom] = useState(() => Math.max(events.length - 1, 0));
+  const timers = useRef([]);
 
   useEffect(() => {
-    if (events.length > 0) {
-      const newEvent = events[events.length - 1];
-      const id = Date.now();
-      
-      setVisibleToasts(prev => [...prev.slice(-3), { ...newEvent, id }]);
-      
-      setTimeout(() => {
-        setVisibleToasts(prev => prev.filter(t => t.id !== id));
-      }, 4000);
-    }
+    if (events.length === 0) return;
+    const index = events.length - 1;
+    timers.current.push(setTimeout(() => setShownFrom((from) => Math.max(from, index + 1)), TOAST_MS));
   }, [events]);
+
+  useEffect(() => {
+    const pending = timers.current;
+    return () => pending.forEach(clearTimeout);
+  }, []);
+
+  const start = Math.max(shownFrom, events.length - MAX_TOASTS);
+  const visibleToasts = events.slice(start).map((event, offset) => ({ ...event, id: start + offset }));
 
   const getToastStyle = (type) => {
     switch (type) {

@@ -3,6 +3,28 @@ import { Link, useParams } from 'react-router-dom';
 import { api } from '../services/api';
 
 const asArray = (value) => Array.isArray(value) ? value : [];
+
+/** A series' info, points table, squads and highlight links (each falls back when its request fails); null on an unexpected error. */
+async function loadSeriesDetail(seriesId) {
+  try {
+    const [infoRes, pointsRes, squadRes, highlightsRes] = await Promise.all([
+      api.get(`/international/series/${seriesId}`).catch(() => ({ data: { data: null } })),
+      api.get(`/international/series/${seriesId}/points`).catch(() => ({ data: { data: [] } })),
+      api.get(`/international/series/${seriesId}/squad`).catch(() => ({ data: { data: [] } })),
+      api.get(`/international/highlights?seriesId=${encodeURIComponent(seriesId)}`).catch(() => ({ data: { data: [] } })),
+    ]);
+    return {
+      seriesInfo: infoRes.data.data,
+      providerStatus: infoRes.data.providerStatus || null,
+      points: asArray(pointsRes.data.data),
+      squad: asArray(squadRes.data.data),
+      highlights: asArray(highlightsRes.data.data),
+    };
+  } catch (error) {
+    console.error('Series detail error:', error);
+    return null;
+  }
+}
 const getSeriesInfo = (series = {}) => series.info || series.series || series;
 const getSeriesMatches = (series = {}) => asArray(series.matchList || series.matches || series.matchInfo);
 const getMatchId = (match = {}) => match.id || match._id || match.matchId;
@@ -245,7 +267,9 @@ export default function InternationalSeriesDetail() {
   const [squad, setSquad] = useState([]);
   const [highlights, setHighlights] = useState([]);
   const [providerStatus, setProviderStatus] = useState(null);
-  const [loading, setLoading] = useState(true);
+  // The series the last answer is for; while that is not this series, it is loading.
+  const [loadedFor, setLoadedFor] = useState(null);
+  const loading = loadedFor !== seriesId;
   const [activeSection, setActiveSection] = useState('Home');
 
   const info = useMemo(() => getSeriesInfo(seriesInfo || {}), [seriesInfo]);
@@ -256,30 +280,22 @@ export default function InternationalSeriesDetail() {
   const liveProviderMessage = providerMessage(providerStatus);
 
   useEffect(() => {
-    fetchData();
+    let cancelled = false;
+    loadSeriesDetail(seriesId).then((result) => {
+      if (cancelled) return;
+      if (result) {
+        setSeriesInfo(result.seriesInfo);
+        setProviderStatus(result.providerStatus);
+        setPoints(result.points);
+        setSquad(result.squad);
+        setHighlights(result.highlights);
+      }
+      setLoadedFor(seriesId);
+    });
+    return () => {
+      cancelled = true;
+    };
   }, [seriesId]);
-
-  const fetchData = async () => {
-    setLoading(true);
-    try {
-      const [infoRes, pointsRes, squadRes, highlightsRes] = await Promise.all([
-        api.get(`/international/series/${seriesId}`).catch(() => ({ data: { data: null } })),
-        api.get(`/international/series/${seriesId}/points`).catch(() => ({ data: { data: [] } })),
-        api.get(`/international/series/${seriesId}/squad`).catch(() => ({ data: { data: [] } })),
-        api.get(`/international/highlights?seriesId=${encodeURIComponent(seriesId)}`).catch(() => ({ data: { data: [] } })),
-      ]);
-
-      setSeriesInfo(infoRes.data.data);
-      setProviderStatus(infoRes.data.providerStatus || null);
-      setPoints(asArray(pointsRes.data.data));
-      setSquad(asArray(squadRes.data.data));
-      setHighlights(asArray(highlightsRes.data.data));
-    } catch (error) {
-      console.error('Series detail error:', error);
-    } finally {
-      setLoading(false);
-    }
-  };
 
   const renderFixturesAndResults = () => (
     <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">

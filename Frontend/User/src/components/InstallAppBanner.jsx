@@ -36,13 +36,16 @@ export default function InstallAppBanner({ delayMs = 2500 }) {
 
   const installable = canInstall || needsManualGuide
 
+  // The banner shows delayMs after the page can offer an install. When the app
+  // gets installed or the offer goes away, the cleanup puts it away, so a later
+  // offer waits the full delay again.
   useEffect(() => {
-    if (installed || !installable || dismissedRecently()) {
-      setVisible(false)
-      return undefined
-    }
+    if (installed || !installable || dismissedRecently()) return undefined
     const timer = setTimeout(() => setVisible(true), delayMs)
-    return () => clearTimeout(timer)
+    return () => {
+      clearTimeout(timer)
+      setVisible(false)
+    }
   }, [installable, installed, delayMs])
 
   if (!visible || !installable) return null

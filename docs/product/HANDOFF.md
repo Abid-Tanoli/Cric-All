@@ -169,7 +169,7 @@ Baaqi teen sawal Abid ke liye, ek ek kar ke, aur haan ke baghair kuch na hatayei
 - 28 Nov se ab tak ke deploy wale tasks ki live jaanch (plan 05 mein "Live jaanch baqi"); jaanch ke baad row [COMPLETED.md](COMPLETED.md) mein.
 - T6.3 ka Event/Incubation hissa; T8.5 rankings level ke hisaab se; T1.8 socket scoring rooms ka faisla.
 - Footer mein social links (URLs milne par).
-- User app ka lint (CI nahi chalata): 22 Dec ko 82 ghaltiyan; #187 ke baad 52, #189 (helpers alag `.js` files mein) ke baad 24. Baqi: PR C (9 effects jo state set karte hain aur 6 adhoori dependency lists: ek ek kar ke, tests ke saath; is mein scoring page, Home aur `useMediaList` bhi), 1 warning PlayerForm mein (react-hook-form ka `watch`), 8 bekaar files ke saath chali jayengi. Ginti 0 hone par CI mein User aur Admin ka `npm run lint` (Admin pehle se 0). Naya code apni files saaf rakhe.
+- User app ka lint (CI nahi chalata): 22 Dec ko 82 ghaltiyan; #187 ke baad 52, #189 (helpers alag `.js` files mein) ke baad 24, #191 (effects aur dependency lists, 13 naye tests) ke baad 9. Baqi: 1 warning PlayerForm mein (react-hook-form ka `watch`, React compiler us component ko chhod deta hai), 8 bekaar files ke saath chali jayengi. Ginti 0 hone par CI mein User aur Admin ka `npm run lint` (Admin pehle se 0). Naya code apni files saaf rakhe.
 - Madad: "?" ki sheet mein tasveerein aur Urdu awaaz (R17) baqi; Urdu lines ki tasdeeq ek Urdu parhne wale aur local scorer se ([09-URDU-COPY.md](09-URDU-COPY.md)).
 - `VITE_SIMPLE_UI=false` ka baaqi purana layout (LegacyHeader, purana Live page, 9 tabs wala club dashboard) aur `ToastNotifications` ka Night band: hatane se pehle poochhna. Purana `Series.jsx` aur `Home.jsx` ka layout #178 mein hat gaya.
 

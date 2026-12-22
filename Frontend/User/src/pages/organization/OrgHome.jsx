@@ -30,24 +30,22 @@ export default function OrgHome({ org, access, onStartMatch, onOpen }) {
   const canScore = can(permissions, PERMISSIONS.SCORE_MATCH);
   const canTeams = can(permissions, PERMISSIONS.MANAGE_TEAMS);
 
-  const [matches, setMatches] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
+  // The last answer and the club it is for; while that is not this club, the
+  // list is loading.
+  const [loaded, setLoaded] = useState({ orgId: null, matches: [], error: "" });
+  const loading = loaded.orgId !== org._id;
+  const { matches, error } = loaded;
   const listTitleId = useId();
 
   useEffect(() => {
     let cancelled = false;
-    setLoading(true);
-    setError("");
-    listOrgMatches(org._id)
+    const orgId = org._id;
+    listOrgMatches(orgId)
       .then((res) => {
-        if (!cancelled) setMatches(matchesToShow(Array.isArray(res?.items) ? res.items : []));
+        if (!cancelled) setLoaded({ orgId, matches: matchesToShow(Array.isArray(res?.items) ? res.items : []), error: "" });
       })
       .catch((err) => {
-        if (!cancelled) setError(err.message || "Could not load your matches.");
-      })
-      .finally(() => {
-        if (!cancelled) setLoading(false);
+        if (!cancelled) setLoaded({ orgId, matches: [], error: err.message || "Could not load your matches." });
       });
     return () => {
       cancelled = true;

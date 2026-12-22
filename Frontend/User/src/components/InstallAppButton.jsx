@@ -115,10 +115,7 @@ export default function InstallAppButton({ variant = 'nav', className = '', labe
   const { canInstall, needsManualGuide, installed } = usePwaInstall()
   const [guideOpen, setGuideOpen] = useState(false)
 
-  useEffect(() => {
-    if (installed) setGuideOpen(false)
-  }, [installed])
-
+  // Installed: nothing to offer, and the iOS guide goes with the button.
   if (installed) return null
   if (!canInstall && !needsManualGuide) return null
 

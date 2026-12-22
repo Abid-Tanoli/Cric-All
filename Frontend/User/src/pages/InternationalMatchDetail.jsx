@@ -15,6 +15,21 @@ import { getSocket, initSocket } from '../services/socket';
 
 const asArray = (value) => Array.isArray(value) ? value : [];
 
+/** The match centre and the provider status (each null when its request fails); null on an unexpected error. */
+async function loadMatchCentre(matchId) {
+  try {
+    const [centerRes, statusRes] = await Promise.all([
+      api.get(`/international/match/${matchId}/center`).catch(() => ({ data: { data: null } })),
+      api.get('/international/status').catch(() => ({ data: { data: null } })),
+    ]);
+    const center = centerRes.data.data || null;
+    return { center, apiStatus: center?.apiStatus || statusRes.data.data || null };
+  } catch (error) {
+    console.error('Match centre error:', error);
+    return null;
+  }
+}
+
 const scoreTeam = (score = {}) => score.inning?.split(' Inning')[0] || score.team || score.teamName || 'Innings';
 const scoreRuns = (score = {}) => score.r ?? score.runs ?? '';
 const scoreWickets = (score = {}) => score.w ?? score.wickets ?? '';
@@ -121,7 +136,11 @@ export default function InternationalMatchDetail() {
   const [activeTab, setActiveTab] = useState('live');
   const [center, setCenter] = useState(null);
   const [apiStatus, setApiStatus] = useState(null);
-  const [loading, setLoading] = useState(true);
+  // Refresh asks again. The loading screen shows until the answer for this
+  // match and this refresh is in.
+  const [refreshCount, setRefreshCount] = useState(0);
+  const [loadedFor, setLoadedFor] = useState(null);
+  const loading = loadedFor !== `${matchId}#${refreshCount}`;
 
   const matchData = center?.match || center?.scorecard || {};
   const scorecard = center?.scorecard || {};
@@ -134,34 +153,28 @@ export default function InternationalMatchDetail() {
   const stats = center?.stats || {};
   const liveScore = center?.liveScore || scorecard.liveScore || {};
   const scores = asArray(scorecard.score || matchData.score);
-  const innings = useMemo(() => getInnings(scorecard), [scorecard]);
+  const innings = useMemo(() => getInnings(center?.scorecard || {}), [center?.scorecard]);
   const teams = asArray(matchData.teamInfo).length ? asArray(matchData.teamInfo) : asArray(matchData.teams);
   const latestComment = commentary[0];
 
   useEffect(() => {
-    fetchData();
-    const cleanupSocket = setupSocket();
-    return cleanupSocket;
-  }, [matchId]);
+    let cancelled = false;
+    const request = `${matchId}#${refreshCount}`;
+    loadMatchCentre(matchId).then((result) => {
+      if (cancelled) return;
+      if (result) {
+        setCenter(result.center);
+        setApiStatus(result.apiStatus);
+      }
+      setLoadedFor(request);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [matchId, refreshCount]);
 
-  const fetchData = async () => {
-    setLoading(true);
-    try {
-      const [centerRes, statusRes] = await Promise.all([
-        api.get(`/international/match/${matchId}/center`).catch(() => ({ data: { data: null } })),
-        api.get('/international/status').catch(() => ({ data: { data: null } })),
-      ]);
-      const nextCenter = centerRes.data.data || null;
-      setCenter(nextCenter);
-      setApiStatus(nextCenter?.apiStatus || statusRes.data.data || null);
-    } catch (error) {
-      console.error('Match centre error:', error);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const setupSocket = () => {
+  // Live score pushes for this match, separate from Refresh.
+  useEffect(() => {
     const socket = getSocket() || initSocket();
     const handleUpdate = ({ matchId: updatedId, score, status, scorecard: nextScorecard }) => {
       if (String(updatedId) !== String(matchId)) return;
@@ -178,7 +191,7 @@ export default function InternationalMatchDetail() {
       socket.emit("leave-match", matchId);
       socket.off('INTERNATIONAL_MATCH_UPDATE', handleUpdate);
     };
-  };
+  }, [matchId]);
 
   const tabs = [
     { id: 'live', label: 'Live', icon: FaRegClock },
@@ -573,7 +586,7 @@ export default function InternationalMatchDetail() {
           </Link>
           <button
             type="button"
-            onClick={fetchData}
+            onClick={() => setRefreshCount((count) => count + 1)}
             className="rounded-lg bg-link px-4 py-2 text-sm font-bold capitalize text-link-foreground transition hover:bg-link"
           >
             Refresh
