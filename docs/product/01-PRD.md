@@ -54,7 +54,7 @@ Aaj ka naap `03-UI-UX.md` §2 se. Naye paimane 5 asli logon ke test se ([08-TEST
 | R10 | Apni marzi ke overs (1–50) aur ball type | Owner UI se |
 | R11 | Data na mite | B4, B5 ke test pass |
 | R12 | WhatsApp par match bhejna | Link par sahi naam, score, tasveer |
-| R13 | Madad: har mushkil screen par "?" aur WhatsApp help | Number: FAISLA |
+| R13 | Madad: har mushkil screen par "?" aur WhatsApp help | "?" ban gaya (#184); number server ki `.env` mein (`VITE_HELP_WHATSAPP`), runbook §12 |
 
 ### 5.2 SHOULD
 | ID | Zaroorat |
@@ -102,7 +102,7 @@ Ab tak ke **saton mukammal matches manual** scorecard se aaye; koi match poora l
 | F1 | Tri-series: tareekh, overs, ball, single/double round, final? | Jald batayein; tarteeb isi par |
 | F2 | Zubaan | **TAY:** app English, Urdu sirf forms waghera mein |
 | F3 | Phone login: SMS ya WhatsApp code (kharcha) | Pehle email/Google rakhein, phir WhatsApp code |
-| F4 | Madad ka WhatsApp number | Alag number, zaati nahi |
+| F4 | Madad ka WhatsApp number | Alag number, zaati nahi. **Faisla 22 Dec 2026:** Abid naya number denge; us par WhatsApp (Business) baad mein banega. Number code mein nahi, server ki `.env` mein |
 | F5 | Bahar ki team | **TAY (26 Nov):** chhupi guest Team (`isGuest`, `isPublic:false`), owner merge abhi nahi |
 | F6 | Barish par points | 1–1 (tournament setting se) |
 | F7 | 11 se kam khilari ki ijazat | Haan, 2–11 |

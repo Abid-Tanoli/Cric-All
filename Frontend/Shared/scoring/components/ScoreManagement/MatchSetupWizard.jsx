@@ -1,6 +1,7 @@
 import React from 'react';
 import ImpactPlayerSetup from './ImpactPlayerSetup';
 import { useScoringAdapters } from '../../ScoringAdapters';
+import { HelpButton } from '../../../ui/patterns/HelpButton';
 
 const FORMATS = [
   { value: 'Tape Ball', label: 'Tape Ball', overs: 8, maxBowlerOvers: null, powerplayDefault: false, powerplayOvers: 2 },
@@ -181,7 +182,10 @@ const MatchSetupWizard = ({
                             }
                         </p>
                     </div>
-                    <button onClick={() => setSelectedMatch(null)} className="score-touch-btn text-sm font-bold text-muted-foreground hover:text-foreground border border-border px-4 sm:px-6 py-3 rounded-full self-start sm:self-auto">Exit Setup</button>
+                    <div className="flex items-center gap-2 self-start sm:self-auto">
+                        <HelpButton topic="matchSetup" />
+                        <button onClick={() => setSelectedMatch(null)} className="score-touch-btn text-sm font-bold text-muted-foreground hover:text-foreground border border-border px-4 sm:px-6 py-3 rounded-full">Exit Setup</button>
+                    </div>
                 </div>
 
                 {wizardStep === 1 && allowFormatEdit && (

@@ -24,6 +24,7 @@ import {
 import { formatDate, roleLabels } from "../../lib/orgUi";
 import { Banner, Field, cardSubtle, eyebrow, sectionTitle } from "./orgStyles";
 import { Button, Card, Dialog, DialogContent, DialogFooter, DialogTitle, Input, NativeSelect } from "@shared/ui/shadcn";
+import { HelpButton } from "@shared/ui/patterns";
 
 // "Custom" (T1.3): the owner types the overs; every other type fixes its own.
 const MATCH_TYPES = ["T10", "T20", "6 Overs", "8 Overs", "ODI", "Test", "Tape Ball", "Super Over", "Custom"];
@@ -1303,9 +1304,12 @@ export default function OrgMatches({ orgId, events = [], canManage = true, canSc
               Create your team under Teams first.
             </p>
           ) : canManage ? (
-            <Button type="button" onClick={() => setCreating((v) => !v)}>
-              {creating ? "Close" : "+ New fixture"}
-            </Button>
+            <div className="flex items-center gap-2">
+              <HelpButton topic="newMatch" />
+              <Button type="button" onClick={() => setCreating((v) => !v)}>
+                {creating ? "Close" : "+ New fixture"}
+              </Button>
+            </div>
           ) : null}
         </div>
 
