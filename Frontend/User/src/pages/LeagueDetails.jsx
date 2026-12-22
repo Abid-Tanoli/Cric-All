@@ -8,27 +8,33 @@ import { countLabel } from "../utils/countLabel";
 
 export default function LeagueDetails() {
   const { leagueId } = useParams();
-  const [league, setLeague] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  // Retry asks again. The last answer and the request it is for; while that
+  // is not this league and this try, the page is loading.
+  const [retryCount, setRetryCount] = useState(0);
+  const [loaded, setLoaded] = useState({ request: null, league: null, error: null });
+  const loading = loaded.request !== `${leagueId}#${retryCount}`;
+  const { league, error } = loaded;
   const [activeTab, setActiveTab] = useState("teams");
 
   useEffect(() => {
-    fetchLeague();
-  }, [leagueId]);
+    let cancelled = false;
+    const request = `${leagueId}#${retryCount}`;
+    api
+      .get(`/categories/leagues/${leagueId}`)
+      .then((res) => {
+        if (!cancelled) setLoaded({ request, league: res.data, error: null });
+      })
+      .catch((err) => {
+        if (!cancelled) {
+          setLoaded({ request, league: null, error: err.response?.data?.message || err.message || "Failed to load league" });
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [leagueId, retryCount]);
 
-  const fetchLeague = async () => {
-    setLoading(true);
-    setError(null);
-    try {
-      const res = await api.get(`/categories/leagues/${leagueId}`);
-      setLeague(res.data);
-    } catch (err) {
-      setError(err.response?.data?.message || err.message || "Failed to load league");
-    } finally {
-      setLoading(false);
-    }
-  };
+  const retry = () => setRetryCount((count) => count + 1);
 
   if (loading) {
     return (
@@ -42,7 +48,7 @@ export default function LeagueDetails() {
     return (
       <div className="page-container py-6">
         {error ? (
-          <ErrorState title="This league did not load" description={error} onRetry={fetchLeague} />
+          <ErrorState title="This league did not load" description={error} onRetry={retry} />
         ) : (
           <EmptyState
             icon="search"

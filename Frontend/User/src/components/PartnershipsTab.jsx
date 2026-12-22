@@ -6,38 +6,42 @@ export default function PartnershipsTab({ match, players }) {
   const [partnershipData, setPartnershipData] = useState([]);
   const [loading, setLoading] = useState(true);
   const allInnings = match?.innings || [];
+  // Loads once per match, and again when a new innings starts (the older
+  // per-innings route needs the count). A live update of the same innings
+  // does not reload.
+  const inningsCount = allInnings.length;
 
   useEffect(() => {
+    let cancelled = false;
+    const perInnings = () =>
+      Promise.all(
+        Array.from({ length: inningsCount }, (_, idx) =>
+          api.get(`/matches/${match._id}/partnerships/${idx + 1}`).then(r => r.data)
+        )
+      );
     const fetchAll = async () => {
       try {
         const res = await api.get(`/matches/${match._id}/partnerships`);
-        if (Array.isArray(res.data?.innings)) {
-          setPartnershipData(res.data.innings.map((inn) => inn.partnerships || []));
-        } else {
-          const results = await Promise.all(
-            allInnings.map((_, idx) =>
-              api.get(`/matches/${match._id}/partnerships/${idx + 1}`).then(r => r.data)
-            )
-          );
-          setPartnershipData(results);
-        }
+        const results = Array.isArray(res.data?.innings)
+          ? res.data.innings.map((inn) => inn.partnerships || [])
+          : await perInnings();
+        if (!cancelled) setPartnershipData(results);
       } catch {
         try {
-          const results = await Promise.all(
-            allInnings.map((_, idx) =>
-              api.get(`/matches/${match._id}/partnerships/${idx + 1}`).then(r => r.data)
-            )
-          );
-          setPartnershipData(results);
+          const results = await perInnings();
+          if (!cancelled) setPartnershipData(results);
         } catch (fallbackErr) {
           console.error("Failed to load partnerships:", fallbackErr);
         }
       } finally {
-        setLoading(false);
+        if (!cancelled) setLoading(false);
       }
     };
     fetchAll();
-  }, [match._id]);
+    return () => {
+      cancelled = true;
+    };
+  }, [match._id, inningsCount]);
 
   if (loading) return <div className="text-center text-muted-foreground py-6 sm:py-8 text-sm sm:text-sm">Loading partnerships...</div>;
 

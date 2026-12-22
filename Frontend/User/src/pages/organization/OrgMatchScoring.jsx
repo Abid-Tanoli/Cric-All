@@ -217,7 +217,7 @@ export default function OrgMatchScoring() {
     // Same create_match rule the reset routes enforce: a score_handler never sees it.
     allowReset: canSetup,
     ConfirmModal: ScoringConfirmModal,
-  }), [orgId, orgMatches, matchAllowed, canSetup, navigate]);
+  }), [orgId, orgMatches, matchAllowed, canSetup, navigate, showToast]);
 
   if (loading) {
     return <div className="flex min-h-[65vh] items-center justify-center bg-background text-sm font-bold text-muted-foreground">Checking match access…</div>;

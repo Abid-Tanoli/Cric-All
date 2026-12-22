@@ -34,12 +34,10 @@ export function useCricketProviderStatus() {
   const [status, setStatus] = useState(cached);
 
   useEffect(() => {
-    if (cached) {
-      setStatus(cached);
-      return undefined;
-    }
+    // The answer may have arrived (for another caller) after this first render:
+    // take the cached one then, without asking the server again.
     let cancelled = false;
-    load().then((value) => {
+    (cached ? Promise.resolve(cached) : load()).then((value) => {
       if (!cancelled) setStatus(value);
     });
     return () => {

@@ -14,17 +14,29 @@ const ZONES = [
 ];
 
 export default function WagonZone({ matchId, innings = 0 }) {
-  const [data, setData] = useState(null);
-  const [loading, setLoading] = useState(false);
+  // The last answer and the innings it is for; while that differs from the
+  // innings asked for, the zones are loading. A late answer for an innings the
+  // viewer has left is dropped.
+  const [loaded, setLoaded] = useState({ key: null, data: null });
   const [filter, setFilter] = useState('all');
+  const key = matchId ? `${matchId}/${innings + 1}` : null;
+  const loading = key !== null && loaded.key !== key;
+  const data = loaded.data;
 
   useEffect(() => {
-    if (!matchId) return;
-    setLoading(true);
+    if (!matchId) return undefined;
+    const requestKey = `${matchId}/${innings + 1}`;
+    let cancelled = false;
     api.get(`/matches/${matchId}/wagon-wheel/${innings + 1}`)
-      .then(res => setData(res.data))
-      .catch(() => setData([]))
-      .finally(() => setLoading(false));
+      .then(res => {
+        if (!cancelled) setLoaded({ key: requestKey, data: res.data });
+      })
+      .catch(() => {
+        if (!cancelled) setLoaded({ key: requestKey, data: [] });
+      });
+    return () => {
+      cancelled = true;
+    };
   }, [matchId, innings]);
 
   const zoneStats = useMemo(() => {
