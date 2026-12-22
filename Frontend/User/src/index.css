@@ -73,7 +73,7 @@
 /* ─── SCORE TABS ─── */
 .score-tabs {
   display: flex;
-  border-bottom: 2px solid var(--cric-border);
+  border-bottom: 2px solid var(--border);
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -187,7 +187,7 @@
 }
 .commentary-item {
   padding: 12px 16px;
-  border-bottom: 1px solid var(--cric-border);
+  border-bottom: 1px solid var(--border);
   font-size: 14px;
   line-height: 1.6;
 }
@@ -262,8 +262,8 @@ select.touch-target {
   max-width: 100%;
   min-width: 0;
   border-radius: 0.75rem;
-  border: 1px solid var(--cric-border);
-  background: var(--cric-card);
+  border: 1px solid var(--border);
+  background: var(--card);
   padding: 0.75rem 1rem;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
 }
@@ -310,13 +310,13 @@ img {
 
 /* ─── DARK MODE GLOBAL OVERRIDES ─── */
 /* Backgrounds */
-.dark .bg-white { background-color: var(--cric-card); }
+.dark .bg-white { background-color: var(--card); }
 .dark .bg-gray-50,
-.dark .bg-slate-50 { background-color: var(--cric-bg); }
+.dark .bg-slate-50 { background-color: var(--background); }
 .dark .bg-gray-100,
-.dark .bg-slate-100 { background-color: color-mix(in srgb, var(--cric-card) 90%, transparent); }
+.dark .bg-slate-100 { background-color: color-mix(in srgb, var(--card) 90%, transparent); }
 .dark .bg-gray-200,
-.dark .bg-slate-200 { background-color: var(--cric-border); }
+.dark .bg-slate-200 { background-color: var(--border); }
 
 /* Text colors */
 .dark .text-gray-900,
@@ -324,13 +324,13 @@ img {
 .dark .text-gray-800,
 .dark .text-slate-800,
 .dark .text-gray-700,
-.dark .text-slate-700 { color: var(--cric-text); }
+.dark .text-slate-700 { color: var(--foreground); }
 .dark .text-gray-600,
 .dark .text-slate-600,
 .dark .text-gray-500,
-.dark .text-slate-500 { color: var(--cric-muted); }
+.dark .text-slate-500 { color: var(--muted-foreground); }
 .dark .text-gray-400,
-.dark .text-slate-400 { color: color-mix(in srgb, var(--cric-muted) 80%, transparent); }
+.dark .text-slate-400 { color: color-mix(in srgb, var(--muted-foreground) 80%, transparent); }
 
 /* Borders */
 .dark .border-gray-100,
@@ -338,40 +338,37 @@ img {
 .dark .border-gray-200,
 .dark .border-slate-200,
 .dark .border-gray-300,
-.dark .border-slate-300 { border-color: var(--cric-border); }
+.dark .border-slate-300 { border-color: var(--border); }
 
 /* Divides */
 .dark .divide-gray-100,
 .dark .divide-slate-100,
 .dark .divide-gray-200,
-.dark .divide-slate-200 > :not([hidden]) ~ :not([hidden]) { border-color: var(--cric-border); }
+.dark .divide-slate-200 > :not([hidden]) ~ :not([hidden]) { border-color: var(--border); }
 
 /* Hover states */
 .dark .hover\:bg-gray-50:hover,
-.dark .hover\:bg-slate-50:hover { background-color: color-mix(in srgb, var(--cric-card) 95%, white); }
+.dark .hover\:bg-slate-50:hover { background-color: color-mix(in srgb, var(--card) 95%, white); }
 .dark .hover\:bg-gray-100:hover,
-.dark .hover\:bg-slate-100:hover { background-color: color-mix(in srgb, var(--cric-card) 85%, white); }
+.dark .hover\:bg-slate-100:hover { background-color: color-mix(in srgb, var(--card) 85%, white); }
 
 /* Ring / focus */
 .dark .ring-gray-200,
-.dark .ring-slate-200 { --tw-ring-color: var(--cric-border); }
+.dark .ring-slate-200 { --tw-ring-color: var(--border); }
 
-/* Shadow - subtle adjustment for dark */
-.dark .shadow-sm,
-.dark .shadow,
-.dark .shadow-md { box-shadow: 0 1px 3px 0 rgba(0,0,0,0.3); }
+/* Shadow (floating things only: menus, dialogs, toasts) - stronger on dark */
 .dark .shadow-lg { box-shadow: 0 4px 12px 0 rgba(0,0,0,0.4); }
 
 /* Known hardcoded brand colors */
-.dark .bg-\[\#031d44\] { background-color: var(--cric-card); }
-.dark .text-\[\#031d44\] { color: var(--cric-text); }
-.dark .bg-\[\#07172f\] { background-color: var(--cric-card); }
-.dark .bg-\[\#f0f2f5\] { background-color: var(--cric-bg); }
-.dark .bg-\[\#f8fafc\] { background-color: var(--cric-bg); }
+.dark .bg-\[\#031d44\] { background-color: var(--card); }
+.dark .text-\[\#031d44\] { color: var(--foreground); }
+.dark .bg-\[\#07172f\] { background-color: var(--card); }
+.dark .bg-\[\#f0f2f5\] { background-color: var(--background); }
+.dark .bg-\[\#f8fafc\] { background-color: var(--background); }
 
 /* Specific overrides for known components */
-.dark .mobile-nav-drawer { background: var(--cric-card); }
-.dark .modal-content { background: var(--cric-card); }
+.dark .mobile-nav-drawer { background: var(--card); }
+.dark .modal-content { background: var(--card); }
 
 /* ─── 320px MIN-WIDTH SAFEGUARDS ─── */
 @media (max-width: 360px) {

@@ -6,7 +6,7 @@ const TieResolutionModal = ({ isOpen, onResolve, matchResult }) => {
 
     return (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 animate-fadeIn bg-black/50">
-            <div className="bg-card rounded-[3rem] p-10 max-w-md w-full border border-white/20 animate-scaleUp">
+            <div className="bg-card rounded-xl p-10 max-w-md w-full border border-border animate-scaleUp">
                 <div className="text-center space-y-6">
                     <div className="w-20 h-20 bg-warning/10 rounded-full flex items-center justify-center mx-auto mb-6">
                         <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--warning)" strokeWidth="2.5">

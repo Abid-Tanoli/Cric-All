@@ -4,7 +4,7 @@ const valueOf = (value, fallback = "-") => value ?? fallback;
 
 export default function ScorecardTable({ scorecard = [] }) {
   if (!scorecard.length) {
-    return <p className="rounded-2xl bg-cric-card p-8 text-center text-sm font-bold text-cric-muted ring-1 ring-cric-border">Scorecard is not available yet.</p>;
+    return <p className="rounded-xl bg-card p-8 text-center text-sm font-bold text-muted-foreground ring-1 ring-border">Scorecard is not available yet.</p>;
   }
 
   return (
@@ -16,10 +16,10 @@ export default function ScorecardTable({ scorecard = [] }) {
         const totals = innings.totals || innings.total || {};
 
         return (
-          <section key={innings.inning || index} className="overflow-hidden rounded-2xl bg-cric-card shadow-sm ring-1 ring-cric-border">
-            <div className="bg-cric-accent px-4 py-3 text-cric-on-accent">
-              <h3 className="text-base font-black">{innings.inning || innings.team || `Innings ${index + 1}`}</h3>
-              <p className="text-sm font-bold text-cric-accent">
+          <section key={innings.inning || index} className="overflow-hidden rounded-xl bg-card ring-1 ring-border">
+            <div className="bg-link px-4 py-3 text-link-foreground">
+              <h3 className="text-base font-bold">{innings.inning || innings.team || `Innings ${index + 1}`}</h3>
+              <p className="text-sm font-bold text-link">
                 {valueOf(totals.R || totals.runs || innings.runs, 0)}/{valueOf(totals.W || totals.wickets || innings.wickets, 0)}
                 {totals.O || innings.overs ? ` (${totals.O || innings.overs} ov)` : ""}
               </p>
@@ -28,7 +28,7 @@ export default function ScorecardTable({ scorecard = [] }) {
             <TableTitle title="Batting" />
             <div className="overflow-x-auto">
               <table className="w-full min-w-[640px] text-sm">
-                <thead className="bg-cric-bg text-sm capitalize text-cric-muted">
+                <thead className="bg-background text-sm capitalize text-muted-foreground">
                   <tr>
                     <th className="px-4 py-3 text-left">Batter</th>
                     <th className="px-4 py-3 text-left">How Out</th>
@@ -39,12 +39,12 @@ export default function ScorecardTable({ scorecard = [] }) {
                     <th className="px-4 py-3 text-right">SR</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-cric-border">
+                <tbody className="divide-y divide-border">
                   {batting.map((row, rowIndex) => (
                     <tr key={row.name || row.batsman?.name || rowIndex}>
-                      <td className="px-4 py-3 font-black text-cric-text">{row.name || row.batsman?.name || "Batter"}</td>
-                      <td className="px-4 py-3 text-cric-muted">{row["dismissal"] || row.howOut || row.outDesc || "not out"}</td>
-                      <td className="px-2 py-3 text-right font-black">{valueOf(row.r || row.runs, 0)}</td>
+                      <td className="px-4 py-3 font-bold text-foreground">{row.name || row.batsman?.name || "Batter"}</td>
+                      <td className="px-4 py-3 text-muted-foreground">{row["dismissal"] || row.howOut || row.outDesc || "not out"}</td>
+                      <td className="px-2 py-3 text-right font-bold">{valueOf(row.r || row.runs, 0)}</td>
                       <td className="px-2 py-3 text-right">{valueOf(row.b || row.balls, 0)}</td>
                       <td className="px-2 py-3 text-right">{valueOf(row["4s"] || row.fours, 0)}</td>
                       <td className="px-2 py-3 text-right">{valueOf(row["6s"] || row.sixes, 0)}</td>
@@ -55,14 +55,14 @@ export default function ScorecardTable({ scorecard = [] }) {
               </table>
             </div>
 
-            <div className="border-t border-cric-border bg-cric-bg px-4 py-3 text-sm font-bold text-cric-text">
+            <div className="border-t border-border bg-background px-4 py-3 text-sm font-bold text-foreground">
               Extras: {typeof extras === "object" ? Object.entries(extras).map(([key, value]) => `${key}: ${value}`).join(", ") || "0" : extras || "0"}
             </div>
 
             <TableTitle title="Bowling" />
             <div className="overflow-x-auto">
               <table className="w-full min-w-[620px] text-sm">
-                <thead className="bg-cric-bg text-sm capitalize text-cric-muted">
+                <thead className="bg-background text-sm capitalize text-muted-foreground">
                   <tr>
                     <th className="px-4 py-3 text-left">Bowler</th>
                     <th className="px-2 py-3 text-right">O</th>
@@ -74,14 +74,14 @@ export default function ScorecardTable({ scorecard = [] }) {
                     <th className="px-4 py-3 text-right">NB</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-cric-border">
+                <tbody className="divide-y divide-border">
                   {bowling.map((row, rowIndex) => (
                     <tr key={row.name || row.bowler?.name || rowIndex}>
-                      <td className="px-4 py-3 font-black text-cric-text">{row.name || row.bowler?.name || "Bowler"}</td>
+                      <td className="px-4 py-3 font-bold text-foreground">{row.name || row.bowler?.name || "Bowler"}</td>
                       <td className="px-2 py-3 text-right">{valueOf(row.o || row.overs, "0")}</td>
                       <td className="px-2 py-3 text-right">{valueOf(row.m || row.maidens, 0)}</td>
                       <td className="px-2 py-3 text-right">{valueOf(row.r || row.runs, 0)}</td>
-                      <td className="px-2 py-3 text-right font-black">{valueOf(row.w || row.wickets, 0)}</td>
+                      <td className="px-2 py-3 text-right font-bold">{valueOf(row.w || row.wickets, 0)}</td>
                       <td className="px-2 py-3 text-right">{valueOf(row.eco || row.economy, "0.00")}</td>
                       <td className="px-2 py-3 text-right">{valueOf(row.wd || row.wides, 0)}</td>
                       <td className="px-4 py-3 text-right">{valueOf(row.nb || row.noBalls, 0)}</td>
@@ -98,5 +98,5 @@ export default function ScorecardTable({ scorecard = [] }) {
 }
 
 function TableTitle({ title }) {
-  return <h4 className="border-t border-cric-border px-4 py-3 text-sm font-black capitalize text-cric-muted">{title}</h4>;
+  return <h4 className="border-t border-border px-4 py-3 text-sm font-bold capitalize text-muted-foreground">{title}</h4>;
 }

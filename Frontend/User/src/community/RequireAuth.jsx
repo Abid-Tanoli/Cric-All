@@ -14,10 +14,10 @@ export default function RequireAuth({ children, message = "Please sign in to con
     const next = encodeURIComponent(location.pathname + location.search);
     return (
       <div className="mx-auto max-w-lg px-4 py-16 text-center">
-        <p className="text-sm font-bold text-cric-text">{message}</p>
+        <p className="text-sm font-bold text-foreground">{message}</p>
         <Link
           to={`/login?next=${next}`}
-          className="mt-4 inline-block rounded-lg bg-cric-accent px-6 py-3 text-sm font-black capitalize text-cric-on-accent"
+          className="mt-4 inline-block rounded-lg bg-link px-6 py-3 text-sm font-bold capitalize text-link-foreground"
         >
           Sign in
         </Link>

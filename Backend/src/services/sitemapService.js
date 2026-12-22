@@ -23,8 +23,9 @@ import {
 //   tournaments  getTournaments (not a fixture; dropped when every team is hidden)
 //   matches      getMatches for a guest (no drafts, no fixtures, no hidden team),
 //                started or finished only: an upcoming fixture has no scorecard yet
-// Players are left out: their pages are about individual people, some of them
-// school-age.
+// Players are left out (Abid, 21 Dec 2026): their pages are about individual
+// people, some of them school-age, and a player's age group is "Open" unless
+// someone sets it, so an "adults only" list would still name children.
 
 const CACHE_MS = 60 * 60 * 1000;
 const LIMIT_PER_KIND = 10000;

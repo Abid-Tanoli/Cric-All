@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import axios from 'axios';
-import { useSelector } from 'react-redux';
 import WagonWheel from '../components/ScoreManagement/WagonWheel';
 import PartnershipBuilder from '../components/ScoreManagement/PartnershipBuilder';
 import { API_BASE_URL } from '../services/api';
@@ -12,7 +11,6 @@ const TABS = ['Live', 'Scorecard', 'Commentary', 'Stats', 'Overs', 'Playing XI',
 
 export default function LiveMatchView() {
   const { id } = useParams();
-  const { token } = useSelector((state) => state.auth);
   
   const [activeTab, setActiveTab] = useState('Live');
   const [matchData, setMatchData] = useState(null);
@@ -101,7 +99,7 @@ export default function LiveMatchView() {
       <div className="text-foreground">
         
         {/* TOP NAVBAR */}
-        <div className="sticky top-0 z-50 bg-background border-b border-border shadow-md">
+        <div className="sticky top-0 z-50 bg-background border-b border-border">
           <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
             <div className="flex items-center gap-6">
               <Link to="/admin/live" className="text-2xl font-bold font-display text-foreground flex items-center gap-2 hover:opacity-80">
@@ -453,7 +451,7 @@ export default function LiveMatchView() {
             };
             return (
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                {matchData.teams.map((team, idx) => {
+                {matchData.teams.map((team) => {
                   const { players, meta } = getSquadForTeam(team._id);
                   const capId = meta?.captain?._id || meta?.captain;
                   const vcId = meta?.viceCaptain?._id || meta?.viceCaptain;

@@ -3,7 +3,7 @@ export default function ScoringConfirmModal({ open, title, message, confirmLabel
 
   const buttonClass = variant === "danger"
     ? "bg-destructive hover:bg-destructive/90 text-destructive-foreground"
-    : "bg-link hover:bg-primary/90 text-link-foreground";
+    : "bg-link hover:bg-link/90 text-link-foreground";
 
   return (
     <div className="fixed inset-0 z-[9998] flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">

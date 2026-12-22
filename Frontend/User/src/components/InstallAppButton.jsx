@@ -11,7 +11,7 @@ const VARIANTS = {
   menu: 'mb-3 w-full rounded-xl border border-border bg-card px-4 py-3 text-sm text-foreground hover:bg-accent',
   banner: 'shrink-0 rounded-xl bg-primary px-4 py-3 text-sm text-primary-foreground hover:bg-primary/90',
   footer:
-    'min-h-[44px] px-0 py-1 text-sm font-bold text-cric-text hover:text-cric-accent',
+    'min-h-[44px] px-0 py-1 text-sm font-bold text-foreground hover:text-link',
 }
 
 function InstallIcon({ className = 'h-4 w-4' }) {
@@ -25,7 +25,7 @@ function InstallIcon({ className = 'h-4 w-4' }) {
 
 function ShareIcon() {
   return (
-    <svg className="h-5 w-5 shrink-0 text-cric-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} aria-hidden="true">
+    <svg className="h-5 w-5 shrink-0 text-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} aria-hidden="true">
       <path strokeLinecap="round" strokeLinejoin="round" d="M12 3v10" />
       <path strokeLinecap="round" strokeLinejoin="round" d="m8.5 6.5 3.5-3.5 3.5 3.5" />
       <path strokeLinecap="round" strokeLinejoin="round" d="M8 10H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-2" />
@@ -55,21 +55,21 @@ function IosInstallGuide({ onClose }) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="cricall-install-title"
-        className="w-full max-w-sm rounded-2xl border border-cric-border bg-cric-card p-5 shadow-2xl"
+        className="w-full max-w-sm rounded-xl border border-border bg-card p-5 shadow-xl"
         onClick={(event) => event.stopPropagation()}
       >
         <h2
           id="cricall-install-title"
-          className="text-lg font-bold text-cric-text"
+          className="text-lg font-bold text-foreground"
         >
           Install CricAll
         </h2>
-        <p className="mt-2 text-sm leading-relaxed text-cric-muted">
+        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
           Add CricAll to your home screen for full-screen live scores.
         </p>
-        <ol className="mt-4 space-y-3 text-sm text-cric-text">
+        <ol className="mt-4 space-y-3 text-sm text-foreground">
           <li className="flex items-start gap-3">
-            <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-cric-accent/15 text-sm font-black text-cric-accent">
+            <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-link/15 text-sm font-bold text-link">
               1
             </span>
             <span className="flex items-center gap-2">
@@ -77,13 +77,13 @@ function IosInstallGuide({ onClose }) {
             </span>
           </li>
           <li className="flex items-start gap-3">
-            <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-cric-accent/15 text-sm font-black text-cric-accent">
+            <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-link/15 text-sm font-bold text-link">
               2
             </span>
             <span>Scroll down and tap &quot;Add to Home Screen&quot;.</span>
           </li>
           <li className="flex items-start gap-3">
-            <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-cric-accent/15 text-sm font-black text-cric-accent">
+            <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-link/15 text-sm font-bold text-link">
               3
             </span>
             <span>Tap &quot;Add&quot; — CricAll opens like an app.</span>

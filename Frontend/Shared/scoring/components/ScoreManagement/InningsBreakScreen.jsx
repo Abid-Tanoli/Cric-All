@@ -52,7 +52,7 @@ export default function InningsBreakScreen({
 
     return (
         <div className="min-h-[60vh] max-w-full overflow-x-hidden bg-background text-foreground">
-            <div className="sticky top-0 z-40 border-b border-border bg-card px-3 py-3 shadow-sm">
+            <div className="sticky top-0 z-40 border-b border-border bg-card px-3 py-3">
                 <div className="mx-auto flex max-w-5xl items-center justify-between gap-3">
                     <div className="min-w-0">
                         <p className="text-sm font-bold text-link">Innings break</p>

@@ -174,7 +174,7 @@ export default function CommunityPost() {
   if (configStatus === "loading" || loading) {
     return (
       <div className="flex min-h-[50vh] items-center justify-center">
-        <div className="h-10 w-10 animate-spin rounded-full border-4 border-cric-accent border-t-transparent" />
+        <div className="h-10 w-10 animate-spin rounded-full border-4 border-link border-t-transparent" />
       </div>
     );
   }
@@ -191,7 +191,7 @@ export default function CommunityPost() {
     return (
       <div className="mx-auto max-w-2xl px-4 py-16">
         <Banner kind="error">{error}</Banner>
-        <Link to="/community" className="mt-4 inline-block text-sm font-black capitalize text-cric-accent">
+        <Link to="/community" className="mt-4 inline-block text-sm font-bold capitalize text-link">
           ← Back to community
         </Link>
       </div>
@@ -205,7 +205,7 @@ export default function CommunityPost() {
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-6 sm:py-8">
-      <Link to="/community" className="text-sm font-black capitalize text-cric-muted hover:text-cric-accent">
+      <Link to="/community" className="text-sm font-bold capitalize text-muted-foreground hover:text-link">
         ← Back to community
       </Link>
 
@@ -223,7 +223,7 @@ export default function CommunityPost() {
       <article className={`mt-4 ${card}`} data-testid="post-detail">
         {editing ? (
           <>
-            <h2 className="mb-4 text-lg font-black text-cric-text">Edit post</h2>
+            <h2 className="mb-4 text-lg font-bold text-foreground">Edit post</h2>
             <PostForm
               mode="edit"
               initial={post}
@@ -238,19 +238,19 @@ export default function CommunityPost() {
           <>
             <header className="flex flex-wrap items-start justify-between gap-3">
               <div className="min-w-0">
-                <p className="text-sm font-black text-cric-text">{authorName || "Community member"}</p>
-                <p className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-bold capitalize text-cric-muted">
+                <p className="text-sm font-bold text-foreground">{authorName || "Community member"}</p>
+                <p className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-bold capitalize text-muted-foreground">
                   <span>{post.kind}</span>
                   {teamId ? (
                     <>
                       <span aria-hidden="true">·</span>
-                      <Link to={`/teams/${teamId}`} className="hover:text-cric-accent">{teamName || "Team"}</Link>
+                      <Link to={`/teams/${teamId}`} className="hover:text-link">{teamName || "Team"}</Link>
                     </>
                   ) : null}
                   {playerId ? (
                     <>
                       <span aria-hidden="true">·</span>
-                      <Link to={`/players/${playerId}`} className="hover:text-cric-accent">{playerName || "Player"}</Link>
+                      <Link to={`/players/${playerId}`} className="hover:text-link">{playerName || "Player"}</Link>
                     </>
                   ) : null}
                   <span aria-hidden="true">·</span>
@@ -269,9 +269,9 @@ export default function CommunityPost() {
               ) : null}
             </header>
 
-            {post.title ? <h1 className="mt-4 text-xl font-black text-cric-text leading-snug">{post.title}</h1> : null}
+            {post.title ? <h1 className="mt-4 text-xl font-bold text-foreground leading-snug">{post.title}</h1> : null}
             {post.body ? (
-              <p className="mt-3 whitespace-pre-wrap break-words text-sm leading-relaxed text-cric-text">{post.body}</p>
+              <p className="mt-3 whitespace-pre-wrap break-words text-sm leading-relaxed text-foreground">{post.body}</p>
             ) : null}
 
             {media.length > 0 ? (
@@ -282,14 +282,14 @@ export default function CommunityPost() {
                     src={toAbsoluteMediaUrl(item?.url)}
                     alt={item?.alt || post.title || "Community photo"}
                     loading="lazy"
-                    className={`w-full rounded-xl border border-cric-border object-cover ${media.length === 1 ? "max-h-[32rem]" : "h-40"}`}
+                    className={`w-full rounded-xl border border-border object-cover ${media.length === 1 ? "max-h-[32rem]" : "h-40"}`}
                   />
                 ))}
               </div>
             ) : null}
 
             {embed ? (
-              <div className="mt-4 aspect-video overflow-hidden rounded-xl border border-cric-border">
+              <div className="mt-4 aspect-video overflow-hidden rounded-xl border border-border">
                 <iframe
                   src={embed.src}
                   title={embed.title}
@@ -303,20 +303,20 @@ export default function CommunityPost() {
                 href={post.videoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-4 inline-block break-all text-sm font-bold text-cric-accent underline"
+                className="mt-4 inline-block break-all text-sm font-bold text-link underline"
               >
                 {post.videoUrl}
               </a>
             ) : null}
 
-            <footer className="mt-5 flex flex-wrap items-center gap-3 border-t border-cric-border pt-4">
+            <footer className="mt-5 flex flex-wrap items-center gap-3 border-t border-border pt-4">
               <button
                 type="button"
                 onClick={handleLike}
                 disabled={likePending}
                 aria-pressed={Boolean(post.likedByMe)}
-                className={`min-h-[40px] rounded-lg px-4 text-sm font-black capitalize transition ${
-                  post.likedByMe ? "bg-cric-accent text-cric-on-accent" : "border border-cric-border text-cric-muted hover:text-cric-accent"
+                className={`min-h-[40px] rounded-lg px-4 text-sm font-bold capitalize transition ${
+                  post.likedByMe ? "bg-link text-link-foreground" : "border border-border text-muted-foreground hover:text-link"
                 }`}
               >
                 <Icon name="heart" /> {post.likeCount ?? 0}
@@ -325,17 +325,17 @@ export default function CommunityPost() {
               <button
                 type="button"
                 onClick={() => setReportOpen((v) => !v)}
-                className="min-h-[40px] rounded-lg px-3 text-sm font-black capitalize text-cric-muted hover:text-destructive"
+                className="min-h-[40px] rounded-lg px-3 text-sm font-bold capitalize text-muted-foreground hover:text-destructive"
               >
                 Report
               </button>
-              <span className="ml-auto text-sm font-bold capitalize text-cric-muted">
+              <span className="ml-auto text-sm font-bold capitalize text-muted-foreground">
                 {post.commentCount ?? 0} comments · {post.shareCount ?? 0} shares
               </span>
             </footer>
 
             {reportOpen ? (
-              <form onSubmit={handleReport} className="mt-4 space-y-3 rounded-xl border border-cric-border bg-cric-bg p-4" data-testid="report-form">
+              <form onSubmit={handleReport} className="mt-4 space-y-3 rounded-xl border border-border bg-background p-4" data-testid="report-form">
                 {reportDone ? (
                   <Banner kind="success">Thanks — your report was sent to the moderators.</Banner>
                 ) : (
@@ -368,7 +368,7 @@ export default function CommunityPost() {
       {error && post ? <div className="mt-4"><Banner kind="error">{error}</Banner></div> : null}
 
       <section className="mt-6">
-        <h2 className="text-sm font-black text-cric-text">Comments</h2>
+        <h2 className="text-sm font-bold text-foreground">Comments</h2>
 
         <form onSubmit={handleComment} className="mt-3">
           <label className={label} htmlFor="new-comment">Add a comment</label>
@@ -385,7 +385,7 @@ export default function CommunityPost() {
             <button type="submit" disabled={commentSaving || !commentBody.trim()} className={primaryButton}>
               {commentSaving ? "Posting…" : "Comment"}
             </button>
-            <span className="text-sm font-semibold text-cric-muted">{MAX_COMMENT - commentBody.length} left</span>
+            <span className="text-sm font-semibold text-muted-foreground">{MAX_COMMENT - commentBody.length} left</span>
           </div>
         </form>
 
@@ -396,14 +396,14 @@ export default function CommunityPost() {
             const commentAuthor = comment.author?.name || comment.authorName || "Community member";
             const mineComment = me?._id && String(comment.author?._id || comment.author) === String(me._id);
             return (
-              <div key={comment._id} className="rounded-xl border border-cric-border bg-cric-card p-4">
+              <div key={comment._id} className="rounded-xl border border-border bg-card p-4">
                 <div className="flex items-start justify-between gap-3">
-                  <p className="text-sm font-black text-cric-text">{commentAuthor}</p>
-                  <span className="text-sm font-bold capitalize text-cric-muted">{timeAgo(comment.createdAt)}</span>
+                  <p className="text-sm font-bold text-foreground">{commentAuthor}</p>
+                  <span className="text-sm font-bold capitalize text-muted-foreground">{timeAgo(comment.createdAt)}</span>
                 </div>
-                <p className="mt-2 whitespace-pre-wrap break-words text-sm text-cric-text">{comment.body}</p>
+                <p className="mt-2 whitespace-pre-wrap break-words text-sm text-foreground">{comment.body}</p>
                 {mineComment ? (
-                  <button type="button" onClick={() => handleDeleteComment(comment._id)} className="mt-2 text-sm font-black capitalize text-destructive hover:underline">
+                  <button type="button" onClick={() => handleDeleteComment(comment._id)} className="mt-2 text-sm font-bold capitalize text-destructive hover:underline">
                     Delete
                   </button>
                 ) : null}
@@ -411,7 +411,7 @@ export default function CommunityPost() {
             );
           })}
           {!commentsLoading && comments.length === 0 ? (
-            <p className="text-center text-sm font-bold text-cric-muted">No comments yet.</p>
+            <p className="text-center text-sm font-bold text-muted-foreground">No comments yet.</p>
           ) : null}
         </div>
 
@@ -425,7 +425,7 @@ export default function CommunityPost() {
       </section>
 
       {postMode === "approval" ? (
-        <p className="mt-6 text-center text-sm font-bold capitalize text-cric-muted">
+        <p className="mt-6 text-center text-sm font-bold capitalize text-muted-foreground">
           This community is in approval mode — new posts are reviewed before going public.
         </p>
       ) : null}

@@ -11,7 +11,8 @@ import { cn } from '../shadcn/utils'
 /**
  * The frame of a form screen. `back` is the page's Back control (a
  * BackButton); `actions` go in the sticky bar at the end. With `onSubmit` the
- * body is a <form>, so Enter and the Submit button both send it.
+ * body is a <form>, so Enter and the Submit button both send it. `help` sits
+ * beside the title (a HelpButton).
  */
 export function FormPage({
   title,
@@ -23,6 +24,7 @@ export function FormPage({
   formProps,
   children,
   className,
+  help,
   titleAs: Title = 'h1',
 }) {
   const Body = onSubmit ? 'form' : 'div'
@@ -30,9 +32,12 @@ export function FormPage({
   return (
     <div data-slot="form-page" className={cn('mx-auto w-full min-w-0 max-w-[40rem]', className)}>
       {back ? <div className="mb-1">{back}</div> : null}
-      <header className="pb-4 pt-2">
-        <Title className="font-display text-title-page font-bold text-foreground">{title}</Title>
-        {description ? <p className="mt-1 text-muted-foreground">{description}</p> : null}
+      <header className="flex items-start justify-between gap-3 pb-4 pt-2">
+        <div className="min-w-0">
+          <Title className="font-display text-title-page font-bold text-foreground">{title}</Title>
+          {description ? <p className="mt-1 text-muted-foreground">{description}</p> : null}
+        </div>
+        {help}
       </header>
       <Body className="flex min-w-0 flex-col gap-6" {...bodyProps}>
         {children}

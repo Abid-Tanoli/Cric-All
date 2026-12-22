@@ -58,12 +58,12 @@ export default function PostsTab({ kind, subjectId, subjectName }) {
   return (
     <div>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h3 className="text-sm font-black capitalize text-cric-muted">
+        <h3 className="text-sm font-bold capitalize text-muted-foreground">
           Posts{subjectName ? ` about ${subjectName}` : ""}
         </h3>
         <Link
           to={`/community/new`}
-          className="min-h-[40px] flex items-center rounded-lg bg-cric-accent px-5 text-sm font-black capitalize text-cric-on-accent"
+          className="min-h-[40px] flex items-center rounded-lg bg-link px-5 text-sm font-bold capitalize text-link-foreground"
         >
           Post
         </Link>
@@ -80,7 +80,7 @@ export default function PostsTab({ kind, subjectId, subjectName }) {
       </div>
 
       {!loading && posts.length === 0 && !error ? (
-        <p className="mt-6 text-center text-sm font-bold text-cric-muted">
+        <p className="mt-6 text-center text-sm font-bold text-muted-foreground">
           No posts yet for this {kind === "player" ? "player" : "team"}.
         </p>
       ) : null}
@@ -95,7 +95,7 @@ export default function PostsTab({ kind, subjectId, subjectName }) {
 
       {loading && posts.length === 0 ? (
         <div className="mt-6 flex justify-center">
-          <div className="h-8 w-8 animate-spin rounded-full border-4 border-cric-accent border-t-transparent" />
+          <div className="h-8 w-8 animate-spin rounded-full border-4 border-link border-t-transparent" />
         </div>
       ) : null}
     </div>

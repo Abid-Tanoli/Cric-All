@@ -34,12 +34,12 @@ export default function CricketNews() {
       <div className="max-w-4xl mx-auto px-4 py-8">
         <div className="flex items-center justify-between mb-8">
           <div>
-            <h1 className="text-3xl lg:text-4xl font-black text-cric-accent dark:text-white">Cricket News</h1>
-            <p className="text-sm text-cric-muted mt-1">Latest cricket updates curated for CricAll.</p>
+            <h1 className="text-3xl lg:text-4xl font-bold text-link dark:text-white">Cricket News</h1>
+            <p className="text-sm text-muted-foreground mt-1">Latest cricket updates curated for CricAll.</p>
           </div>
           <button
             onClick={fetchNews}
-            className="bg-cric-accent hover:bg-cric-text text-cric-on-accent text-sm font-black capitalize px-5 py-2.5 rounded-xl transition-all"
+            className="bg-link hover:bg-foreground text-link-foreground text-sm font-bold capitalize px-5 py-2.5 rounded-xl transition-all"
           >
             Refresh
           </button>
@@ -50,10 +50,10 @@ export default function CricketNews() {
             <button
               key={source}
               onClick={() => setActiveFilter(source)}
-              className={`px-5 py-2.5 rounded-xl text-sm font-black capitalize whitespace-nowrap transition-all ${
+              className={`px-5 py-2.5 rounded-xl text-sm font-bold capitalize whitespace-nowrap transition-all ${
                 activeFilter === source
-                  ? 'bg-cric-accent text-cric-on-accent shadow-lg'
-                  : 'bg-cric-card text-cric-muted hover:text-cric-accent border border-cric-border'
+                  ? 'bg-link text-link-foreground'
+                  : 'bg-card text-muted-foreground hover:text-link border border-border'
               }`}
             >
               {source === 'all' ? 'All' : source}
@@ -63,13 +63,13 @@ export default function CricketNews() {
 
         {loading ? (
           <div className="text-center py-20">
-            <div className="inline-block w-8 h-8 border-4 border-cric-accent border-t-transparent rounded-full animate-spin" />
-            <p className="text-cric-muted mt-4 text-sm font-bold">Loading news...</p>
+            <div className="inline-block w-8 h-8 border-4 border-link border-t-transparent rounded-full animate-spin" />
+            <p className="text-muted-foreground mt-4 text-sm font-bold">Loading news...</p>
           </div>
         ) : (
           <div className="space-y-4">
             {getFilteredArticles().length === 0 ? (
-              <div className="text-center py-16 text-cric-muted">
+              <div className="text-center py-16 text-muted-foreground">
                 <p className="text-4xl mb-4"><Icon name="news" /></p>
                 <p className="text-lg font-bold">No news articles available</p>
               </div>
@@ -80,7 +80,7 @@ export default function CricketNews() {
                   href={article.link}
                   target="_blank"
                   rel="noreferrer"
-                  className="block bg-cric-card rounded-2xl shadow border border-cric-border overflow-hidden hover:shadow-xl transition-all group"
+                  className="block bg-card hover:bg-accent rounded-xl border border-border overflow-hidden transition-all group"
                 >
                   <div className="flex gap-5 p-6">
                     {article.image && (
@@ -93,20 +93,20 @@ export default function CricketNews() {
                     )}
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-3 mb-2">
-                        <span className="text-sm font-black capitalize text-link bg-link/10 px-3 py-1 rounded-full">
+                        <span className="text-sm font-bold capitalize text-link bg-link/10 px-3 py-1 rounded-full">
                           {article.source}
                         </span>
                         {article.pubDate && (
-                          <span className="text-sm text-cric-muted">
+                          <span className="text-sm text-muted-foreground">
                             {new Date(article.pubDate).toLocaleDateString()} - {new Date(article.pubDate).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                           </span>
                         )}
                       </div>
-                      <h3 className="text-lg font-bold text-cric-accent group-hover:text-link transition-colors line-clamp-2">
+                      <h3 className="text-lg font-bold text-link group-hover:text-link transition-colors line-clamp-2">
                         {article.title}
                       </h3>
                       {article.description && (
-                        <p className="text-sm text-cric-muted mt-2 line-clamp-3">{article.description}</p>
+                        <p className="text-sm text-muted-foreground mt-2 line-clamp-3">{article.description}</p>
                       )}
                       <span className="text-sm font-bold text-link mt-3 inline-block group-hover:underline">Read full story</span>
                     </div>

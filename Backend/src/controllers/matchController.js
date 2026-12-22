@@ -35,7 +35,7 @@ const normalStatus = (status = "upcoming") => (status === "innings-break" ? "inn
 // manual draft before it is published, or a match request another club has
 // not accepted (the two clubs see it through their own fixture lists).
 const canSeeDrafts = (req) => req?.principalType === "admin";
-const isPrivateDraft = (req, match) =>
+export const isPrivateDraft = (req, match) =>
   (isDraftMatchDoc(match) || isUnconfirmedRequest(match)) && !canSeeDrafts(req);
 const legalMatchStatuses = [
   "upcoming",

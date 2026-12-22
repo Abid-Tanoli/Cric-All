@@ -116,14 +116,6 @@ export default function ManagePlayers() {
     );
   };
 
-  const handleSelectAll = () => {
-    if (selectedPlayers.length === players.length) {
-      setSelectedPlayers([]);
-    } else {
-      setSelectedPlayers(players.map((p) => p._id));
-    }
-  };
-
   const handleBulkDelete = () => {
     if (selectedPlayers.length === 0) {
       showToast("Please select players to delete", 'warning');
@@ -172,7 +164,7 @@ export default function ManagePlayers() {
               setEditingId(null);
               setEditingData({});
             }}
-            className="px-6 py-3 rounded-lg font-semibold text-sm shadow-cric-accent/40 transition-colors inline-flex items-center justify-center gap-2 min-h-11 border border-border bg-card text-foreground hover:bg-accent"
+            className="px-6 py-3 rounded-lg font-semibold text-sm transition-colors inline-flex items-center justify-center gap-2 min-h-11 border border-border bg-card text-foreground hover:bg-accent"
           >
             Assign Entry
           </button>
@@ -293,7 +285,7 @@ export default function ManagePlayers() {
             {players.map((p) => (
               <div
                 key={p._id}
-                className={`bg-card rounded-xl shadow-xl border transition-all ${selectedPlayers.includes(p._id)
+                className={`bg-card rounded-xl border transition-all ${selectedPlayers.includes(p._id)
                     ? "border-link ring-2 ring-link/20"
                     : "border-border hover:border-border"
                   }`}

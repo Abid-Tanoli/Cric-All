@@ -14,11 +14,11 @@ export default function CommentaryBall({ delivery, useAiCommentary = false, comp
 
   return (
     <div
-      className={`grid grid-cols-[2.5rem_1.75rem_minmax(0,1fr)] items-start gap-2 border-b border-cric-border/60 px-1 sm:grid-cols-[3rem_2rem_minmax(0,1fr)] sm:gap-3 sm:px-2 ${
+      className={`grid grid-cols-[2.5rem_1.75rem_minmax(0,1fr)] items-start gap-2 border-b border-border/60 px-1 sm:grid-cols-[3rem_2rem_minmax(0,1fr)] sm:gap-3 sm:px-2 ${
         compact ? "py-2" : "min-h-[44px] py-2.5 sm:py-3"
       } last:border-b-0 ${wicket ? "bg-destructive/70" : ""}`}
     >
-      <span className="pt-1 text-sm font-bold tabular-nums text-cric-muted sm:text-sm">
+      <span className="pt-1 text-sm font-bold tabular-nums text-muted-foreground sm:text-sm">
         {label}
       </span>
       <CommentaryChip chip={chip} tone={tone} />
@@ -26,20 +26,20 @@ export default function CommentaryBall({ delivery, useAiCommentary = false, comp
         <p
           className={`${
             compact ? "text-sm sm:text-sm" : "text-sm sm:text-sm"
-          } font-semibold leading-snug text-cric-text`}
+          } font-semibold leading-snug text-foreground`}
         >
           {text}
         </p>
 
         {dismissal && (
-          <p className="mt-1 text-sm font-black leading-snug text-destructive sm:text-sm">
+          <p className="mt-1 text-sm font-bold leading-snug text-destructive sm:text-sm">
             {dismissal}
           </p>
         )}
 
         {note && (
           <div className="mt-1 flex items-start gap-1.5">
-            <p className="text-sm italic leading-snug text-cric-muted sm:text-sm">{note}</p>
+            <p className="text-sm leading-snug text-muted-foreground sm:text-sm">{note}</p>
             {ball?.isAi && (
               <span className="shrink-0 rounded border border-link/30 px-1 py-0.5 text-sm font-bold capitalize text-link">
                 AI

@@ -20,7 +20,7 @@ import { OrgTypeDetails, OrgTypePicker } from "./OrgTypeFields";
 import { fieldError, orgFormErrors } from "./orgFormErrors";
 import { Banner, Field } from "./orgStyles";
 import { Button, Input, NativeSelect, Textarea } from "@shared/ui/shadcn";
-import { FormPage, FormSection } from "@shared/ui/patterns";
+import { FormPage, FormSection, HelpButton } from "@shared/ui/patterns";
 import { Icon } from "@shared/ui/icons";
 
 const emptyForm = {
@@ -209,6 +209,7 @@ export default function CreateOrganization() {
         <FormPage
           title="Create an organization"
           description="Pick what you are registering. You can add teams and players next."
+          help={<HelpButton topic="createClub" />}
         >
           <RegistrationBranch onSelect={chooseBranch} />
         </FormPage>
@@ -284,6 +285,7 @@ export default function CreateOrganization() {
       <FormPage
         title="Create an organization"
         description="No admin approval needed: you become its owner and can invite members and create teams straight away."
+        help={<HelpButton topic="createClub" />}
         onSubmit={submit}
         actions={
           <>

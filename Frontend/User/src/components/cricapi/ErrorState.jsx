@@ -7,8 +7,8 @@ export default function ErrorState({ title = "Cricket API unavailable", message,
       : message || "The free cricket API may be rate limited right now. Cached or local CricAll data will still be used where available.";
 
   return (
-    <div className="rounded-2xl border border-warning/40 bg-warning-soft p-6 text-center">
-      <h3 className="text-base font-black text-warning">{title}</h3>
+    <div className="rounded-xl border border-warning/40 bg-warning-soft p-6 text-center">
+      <h3 className="text-base font-bold text-warning">{title}</h3>
       <p className="mx-auto mt-2 max-w-2xl text-sm font-semibold text-warning">{friendlyMessage}</p>
       {onRetry && (
         <button

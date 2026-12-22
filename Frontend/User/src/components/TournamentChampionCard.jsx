@@ -21,11 +21,11 @@ export default function TournamentChampionCard({ tournament, overview = {}, matc
     <section
       data-testid="tournament-champion-card"
       aria-label="Tournament champions"
-      className="min-w-0 overflow-hidden rounded-2xl border border-warning/70 bg-cric-card p-5 shadow-sm"
+      className="min-w-0 overflow-hidden rounded-xl border border-warning/70 bg-card p-5"
     >
       <div className="flex items-center gap-2 text-warning">
         <span aria-hidden="true" className="text-xl leading-none"><Icon name="trophy" /></span>
-        <h2 className="text-sm font-black">Champions</h2>
+        <h2 className="text-sm font-bold">Champions</h2>
       </div>
 
       <div className="mt-3 flex min-w-0 items-center gap-4">
@@ -38,7 +38,7 @@ export default function TournamentChampionCard({ tournament, overview = {}, matc
         ) : (
           <div
             aria-label={`${winner.name} logo`}
-            className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border-4 border-warning bg-warning/15 text-lg font-black text-warning"
+            className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border-4 border-warning bg-warning/15 text-lg font-bold text-warning"
           >
             {teamInitials(winner.name)}
           </div>
@@ -47,15 +47,15 @@ export default function TournamentChampionCard({ tournament, overview = {}, matc
           {winnerId ? (
             <Link
               to={`/teams/${winnerId}`}
-              className="block truncate text-xl font-black text-cric-text hover:text-cric-accent"
+              className="block truncate text-xl font-bold text-foreground hover:text-link"
             >
               {winner.name}
             </Link>
           ) : (
-            <p className="block truncate text-xl font-black text-cric-text">{winner.name}</p>
+            <p className="block truncate text-xl font-bold text-foreground">{winner.name}</p>
           )}
           {runnerUp && (
-            <p className="mt-1 break-words text-sm font-semibold text-cric-muted">
+            <p className="mt-1 break-words text-sm font-semibold text-muted-foreground">
               Runners-up: {runnerUp.name}
             </p>
           )}
@@ -67,12 +67,12 @@ export default function TournamentChampionCard({ tournament, overview = {}, matc
           <Link
             to={`/match/${resultId}`}
             data-testid="tournament-champion-result"
-            className="mt-4 block break-words text-sm font-bold text-cric-accent hover:underline"
+            className="mt-4 block break-words text-sm font-bold text-link hover:underline"
           >
             {result}
           </Link>
         ) : (
-          <p data-testid="tournament-champion-result" className="mt-4 break-words text-sm font-bold text-cric-accent">
+          <p data-testid="tournament-champion-result" className="mt-4 break-words text-sm font-bold text-link">
             {result}
           </p>
         )

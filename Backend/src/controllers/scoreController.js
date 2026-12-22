@@ -9,7 +9,6 @@ import CricketShot from "../models/CricketShot.js";
 import Ball from "../models/Ball.js";
 import { saveAndEmitCommentary } from "../services/commentaryService.js";
 import Delivery from "../models/Delivery.js";
-import Partnership from "../models/Partnership.js";
 import MatchAnalytics from "../models/MatchAnalytics.js";
 import { computeProjectedScore, computeWinProbability, updateMatchAnalytics } from "../services/analyticsService.js";
 import { getBallRunText } from "../utils/cricketHelpers.js";
@@ -18,8 +17,12 @@ import { normalizeWicketType, calculateWinProbability, populateFullMatch } from 
 import { computeChaseState } from "../utils/resultHelpers.js";
 import { getBowlerQuota, getBowlerBalls, isOverInProgress, currentOverNumber, previousCompletedOver, overBowlerMatches } from "../services/scoring/bowlerRules.js";
 import { ensureMatchInnings } from "../utils/matchInnings.js";
-import { computeBallAccounting } from "../services/scoring/ballAccounting.js";
+import { computeBallAccounting, isMaidenOver } from "../services/scoring/ballAccounting.js";
+import { strikeAfterEdit, STRIKER_ONLY_DISMISSALS } from "../services/scoring/strike.js";
+import { moveToOtherBatter, shotsByBall, layOutShots, syncDeliveries } from "../services/scoring/ballEdits.js";
 import { rebuildPartnerships } from "../services/scoring/partnerships.js";
+import { resultFigures, settleResultAfterEdit } from "../services/scoring/editResult.js";
+import { editedWicketProblem, freeHitsAfterEdit, isFreeHitBall } from "../services/scoring/freeHit.js";
 import { inningsOrderProblem, laterInningsProblem } from "../services/scoring/inningsOrder.js";
 
 // Match-level AI commentary is opt-in. Documents saved before the field existed
@@ -739,38 +742,6 @@ export const updateScore = async (req, res) => {
       }
     } catch (e) { console.log("Ball document creation error:", e.message); }
 
-    // Update/manage partnerships
-    try {
-      const activePartnership = await Partnership.findOne({ matchId: match._id, inning: inningsIndex + 1, isActive: true });
-      if (isWicket) {
-        if (activePartnership) {
-          activePartnership.isActive = false;
-          activePartnership.endScore = innings.runs;
-          await activePartnership.save();
-        }
-      } else {
-        if (!activePartnership) {
-          const newPartnership = new Partnership({
-            matchId: match._id,
-            inning: inningsIndex + 1,
-            wicketNumber: innings.wickets + 1,
-            batsman1Id: batsmanOnStrikeId,
-            batsman2Id: batsmanNonStrikeId,
-            runs: 0,
-            balls: 0,
-            startScore: innings.runs - batsmanRuns - extraRuns
-          });
-          await newPartnership.save();
-        } else {
-          activePartnership.runs += batsmanRuns + extraRuns;
-          if (!isWide && !isNoBall) activePartnership.balls += 1;
-          if (batsmanRuns === 4) activePartnership.fours += 1;
-          if (batsmanRuns === 6) activePartnership.sixes += 1;
-          await activePartnership.save();
-        }
-      }
-    } catch (e) { console.log("Partnership update error:", e.message); }
-
     // Update analytics
     try {
       await updateMatchAnalytics(match, inningsIndex, { isFour: batsmanRuns === 4 && !isWide && !isNoBall, isSix: batsmanRuns === 6 && !isWide && !isNoBall });
@@ -1414,7 +1385,9 @@ export const revertLastBall = async (req, res) => {
 
     // 6. Over state: the over is no longer complete, so it can no longer be a
     // maiden; give the bowler's maiden back and re-derive the over figures.
-    const wasMaiden = !!lastOver.maidenOver;
+    // Asked of the balls: matches scored before 21 Dec 2026 lost `maidenOver` on
+    // the next ball.
+    const wasMaiden = isMaidenOver([...lastOver.balls, ball]);
     if (wasMaiden && bowlerStats) bowlerStats.maidens = Math.max(0, (bowlerStats.maidens || 0) - 1);
     lastOver.maidenOver = false;
     lastOver.isComplete = false;
@@ -1472,6 +1445,19 @@ export const revertLastBall = async (req, res) => {
       match.status = "live";
       match.currentInnings = inningsIndex;
       if (matchWasEnded) match.result = null;
+      if (matchWasEnded && inningsIndex > 1) {
+        // Still a super over. Without this, ending it again went back to the
+        // main match's tie.
+        const superOverNumber = Math.floor((inningsIndex - 2) / 2) + 1;
+        match.result = {
+          winner: null,
+          resultType: "super_over",
+          description: `Super Over ${superOverNumber}: ${inningsIndex % 2 ? "2nd" : "1st"} Innings in progress`,
+        };
+        match.tieResolution = "super_over";
+        const superOver = match.superOvers?.find((so) => so.superOverNumber === superOverNumber);
+        if (superOver) superOver.result = undefined;
+      }
       if (inningsIndex === 0) {
         // The end of the first innings auto-set a target and advanced the match.
         innings.target = 0;
@@ -1524,7 +1510,7 @@ export const revertLastBall = async (req, res) => {
       : null;
 
     // 15. Roll back the per-ball documents so undo-then-rescore does not
-    // duplicate commentary / wagon-wheel / partnership / analytics rows.
+    // duplicate commentary / wagon-wheel / analytics rows.
     try {
       const latestDelivery = await Delivery.findOne({
         matchId: match._id,
@@ -1540,44 +1526,6 @@ export const revertLastBall = async (req, res) => {
       if (latestBallDoc) await Ball.deleteOne({ _id: latestBallDoc._id });
     } catch (docErr) {
       console.log("Revert document cleanup error:", docErr.message);
-    }
-
-    try {
-      const inningNum = inningsIndex + 1;
-      if (ball.isWicket) {
-        // The wicket closed the active partnership; reopen the one it closed.
-        const closed = await Partnership.findOne({
-          matchId: match._id,
-          inning: inningNum,
-          isActive: false,
-        }).sort({ updatedAt: -1, _id: -1 });
-        if (closed && Math.abs((closed.endScore || 0) - (innings.runs + acc.totalRuns)) < 1e-9) {
-          closed.isActive = true;
-          closed.endScore = 0;
-          await closed.save();
-        }
-      } else {
-        const active = await Partnership.findOne({
-          matchId: match._id,
-          inning: inningNum,
-          isActive: true,
-        }).sort({ updatedAt: -1, _id: -1 });
-        if (active) {
-          const hadContribution = (active.runs || 0) !== 0 || (active.balls || 0) !== 0
-            || (active.fours || 0) !== 0 || (active.sixes || 0) !== 0;
-          active.runs = Math.max(0, (active.runs || 0) - acc.totalRuns);
-          if (acc.isLegal) active.balls = Math.max(0, (active.balls || 0) - 1);
-          if (acc.batting.fours) active.fours = Math.max(0, (active.fours || 0) - 1);
-          if (acc.batting.sixes) active.sixes = Math.max(0, (active.sixes || 0) - 1);
-          if (!hadContribution) {
-            await Partnership.deleteOne({ _id: active._id });
-          } else {
-            await active.save();
-          }
-        }
-      }
-    } catch (partnershipErr) {
-      console.log("Revert partnership error:", partnershipErr.message);
     }
 
     try {
@@ -1965,50 +1913,66 @@ export const resetMatch = async (req, res) => {
   }
 };
 export const editBall = async (req, res) => {
+  const { matchId } = req.params;
+  // An edit writes who is on strike, as a ball and an undo do, so it takes its
+  // turn with them.
+  if (!acquireScoringLock(matchId)) {
+    return res.status(409).json({ message: "Another scoring update is already in progress for this match", code: "SCORING_IN_PROGRESS" });
+  }
   try {
-    const { matchId } = req.params;
     let { inningsIndex, overNumber, ballNumber, runs = 0, isWide = false, isNoBall = false, isBye = false, isLegBye = false, isWicket = false, wicketType = '', commentary: manualSummary, vividCommentary: manualVivid } = req.body;
-    const match = await Match.findById(matchId);
+    // The teams' names are for the result, if the edit ends the match.
+    const match = await Match.findById(matchId).populate("innings.team", "name shortName");
     if (!match) return res.status(404).json({ message: 'Match not found' });
     const innings = match.innings[inningsIndex];
     if (!innings) return res.status(400).json({ message: 'Invalid innings index' });
+    const figuresBefore = resultFigures(match);
     const over = innings.oversHistory.find(o => o.overNumber === overNumber);
     if (!over) return res.status(404).json({ message: 'Over not found' });
     const ballIdx = over.balls.findIndex(b => b.ballNumber === ballNumber);
     if (ballIdx === -1) return res.status(404).json({ message: 'Ball not found' });
     const oldBall = over.balls[ballIdx];
-    const oldBatsmanRuns = oldBall.runs || 0;
-    let oldExtraRuns = 0;
-    if (oldBall.isWide) oldExtraRuns = 1 + (oldBall.runs || 0);
-    else if (oldBall.isNoBall) oldExtraRuns = 1;
-    else if (oldBall.isBye || oldBall.isLegBye) oldExtraRuns = oldBall.runs || 0;
-    innings.runs = Math.max(0, innings.runs - oldBatsmanRuns - oldExtraRuns);
-    over.runsScored = Math.max(0, (over.runsScored || 0) - oldBatsmanRuns - oldExtraRuns);
-    if (oldBall.isWide) innings.extras.wides = Math.max(0, (innings.extras.wides || 0) - (1 + (oldBall.runs || 0)));
-    else if (oldBall.isNoBall) innings.extras.noBalls = Math.max(0, (innings.extras.noBalls || 0) - 1);
-    else if (oldBall.isBye) innings.extras.byes = Math.max(0, (innings.extras.byes || 0) - (oldBall.runs || 0));
-    else if (oldBall.isLegBye) innings.extras.legByes = Math.max(0, (innings.extras.legByes || 0) - (oldBall.runs || 0));
-    const oldBatId = (oldBall.batsmanOnStrike?._id || oldBall.batsmanOnStrike)?.toString();
-    const oldBowlId = (oldBall.bowler?._id || oldBall.bowler)?.toString();
-    // A no-ball is a ball the striker faced; a wide is not (QA 8 Dec 2026).
-    const oldBatStats = innings.batting.find(b => (b.player?._id || b.player)?.toString() === oldBatId);
-    if (oldBatStats && !oldBall.isWide) { oldBatStats.balls = Math.max(0, (oldBatStats.balls || 0) - 1); oldBatStats.runs = Math.max(0, (oldBatStats.runs || 0) - oldBatsmanRuns); if (oldBatsmanRuns === 4) oldBatStats.fours = Math.max(0, (oldBatStats.fours || 0) - 1); if (oldBatsmanRuns === 6) oldBatStats.sixes = Math.max(0, (oldBatStats.sixes || 0) - 1); }
-    const oldBowlStats = innings.bowling.find(b => (b.player?._id || b.player)?.toString() === oldBowlId);
-    if (oldBowlStats) { oldBowlStats.runs = Math.max(0, (oldBowlStats.runs || 0) - oldBatsmanRuns - oldExtraRuns); if (oldBall.isWide) oldBowlStats.wides = Math.max(0, (oldBowlStats.wides || 0) - 1); if (oldBall.isNoBall) oldBowlStats.noBalls = Math.max(0, (oldBowlStats.noBalls || 0) - 1); if (!oldBall.isWide && !oldBall.isNoBall) oldBowlStats.balls = Math.max(0, (oldBowlStats.balls || 0) - 1); }
-    if (oldBall.isWicket) { innings.wickets = Math.max(0, innings.wickets - 1); over.wickets = Math.max(0, (over.wickets || 0) - 1); if (oldBowlStats) oldBowlStats.wickets = Math.max(0, (oldBowlStats.wickets || 0) - 1); }
-    const newBatsmanRuns = (isBye || isLegBye) ? 0 : runs;
-    let newExtraRuns = 0;
-    if (isWide) newExtraRuns = 1 + runs; else if (isNoBall) newExtraRuns = 1; else if (isBye || isLegBye) newExtraRuns = runs;
-    innings.runs += newBatsmanRuns + newExtraRuns;
-    over.runsScored += newBatsmanRuns + newExtraRuns;
-    if (isWide) innings.extras.wides = (innings.extras.wides || 0) + 1 + runs;
-    else if (isNoBall) innings.extras.noBalls = (innings.extras.noBalls || 0) + 1;
-    else if (isBye) innings.extras.byes = (innings.extras.byes || 0) + runs;
-    else if (isLegBye) innings.extras.legByes = (innings.extras.legByes || 0) + runs;
-    innings.extras.total = (innings.extras.wides || 0) + (innings.extras.noBalls || 0) + (innings.extras.byes || 0) + (innings.extras.legByes || 0);
-    if (oldBatStats && !isWide) { oldBatStats.balls += 1; oldBatStats.runs += newBatsmanRuns; if (newBatsmanRuns === 4) oldBatStats.fours = (oldBatStats.fours || 0) + 1; if (newBatsmanRuns === 6) oldBatStats.sixes = (oldBatStats.sixes || 0) + 1; oldBatStats.strikeRate = oldBatStats.balls > 0 ? ((oldBatStats.runs / oldBatStats.balls) * 100).toFixed(2) : 0; }
-    if (oldBowlStats) { oldBowlStats.runs += newBatsmanRuns + newExtraRuns; if (isWide) oldBowlStats.wides = (oldBowlStats.wides || 0) + 1; if (isNoBall) oldBowlStats.noBalls = (oldBowlStats.noBalls || 0) + 1; if (!isWide && !isNoBall) oldBowlStats.balls = (oldBowlStats.balls || 0) + 1; oldBowlStats.overs = Math.floor(oldBowlStats.balls / 6); const bOv = oldBowlStats.overs + (oldBowlStats.balls % 6) / 6; oldBowlStats.economy = bOv > 0 ? (oldBowlStats.runs / bOv).toFixed(2) : 0; }
-    if (isWicket) { innings.wickets += 1; over.wickets = (over.wickets || 0) + 1; if (oldBowlStats) oldBowlStats.wickets = (oldBowlStats.wickets || 0) + 1; }
+    // An edit fixes a ball's runs, its extra or how a batter was out. Adding
+    // or taking away a wicket also changes who is out, the fall of wickets and
+    // who is at the crease, which only Undo and a fresh ball keep right
+    // (Abid, 17 Dec 2026).
+    if (!!isWicket !== !!oldBall.isWicket) {
+      return res.status(409).json({
+        code: "EDIT_WICKET_USE_UNDO",
+        message: oldBall.isWicket
+          ? "To take this wicket away, undo back to this ball and score it again."
+          : "To add a wicket, undo back to this ball and score it again.",
+      });
+    }
+    // Saved the way scoring saves it ("run out" becomes "runOut"), so the
+    // bowler's credit and the scorecard read it the same way.
+    const oldWicketType = normalizeWicketType(oldBall.wicketType || "");
+    wicketType = isWicket ? normalizeWicketType(wicketType || oldBall.wicketType || "") : "";
+    const idOf = (value) => String(value?._id || value || "");
+    // (Scoring saves the striker as the dismissed batter when the scorer names
+    // none, and so does this.)
+    const outIdOf = (b) => idOf(b.dismissedPlayer) || idOf(b.batsmanOnStrike);
+    // Only the striker can be caught, bowled and so on. For a run-out of the
+    // non-striker that would be another batter out, which is Undo's work too.
+    if (isWicket && wicketType !== oldWicketType && STRIKER_ONLY_DISMISSALS.has(wicketType)
+      && outIdOf(oldBall) !== idOf(oldBall.batsmanOnStrike)) {
+      return res.status(409).json({
+        code: "EDIT_WICKET_USE_UNDO",
+        message: "The non-striker was out on this ball, and only the batter on strike can be out that way. To change who was out, undo back to this ball and score it again.",
+      });
+    }
+    // Nor can a wicket stand on a ball it could not fall on: a batter bowled
+    // off a no-ball, or stumped on a free hit.
+    if (isWicket && (wicketType !== oldWicketType || !!isWide !== !!oldBall.isWide || !!isNoBall !== !!oldBall.isNoBall)) {
+      const onFreeHit = isFreeHitBall(innings, innings.oversHistory.indexOf(over), ballIdx);
+      const problem = editedWicketProblem({ isWicket, isWide, isNoBall }, wicketType, onFreeHit);
+      if (problem) return res.status(409).json(problem);
+    }
+
+    // The ball as scoring stores it: runs off the bat in `runs`, the extra's
+    // own runs in `extraRuns` (a wide's 1 included).
+    const newBatsmanRuns = (isWide || isBye || isLegBye) ? 0 : runs;
+    const newExtraRuns = isWide ? 1 + runs : isNoBall ? 1 : (isBye || isLegBye) ? runs : 0;
     let newNotation = '';
     if (isWicket) newNotation = 'W';
     else if (isWide) newNotation = `${1 + runs}w`;
@@ -2016,7 +1980,7 @@ export const editBall = async (req, res) => {
     else if (isBye) newNotation = `${runs}b`;
     else if (isLegBye) newNotation = `${runs}lb`;
     else newNotation = runs === 0 ? '•' : runs.toString();
-    over.balls[ballIdx] = {
+    const newBall = {
       ...((oldBall.toObject) ? oldBall.toObject() : oldBall),
       runs: newBatsmanRuns,
       isWide,
@@ -2024,15 +1988,129 @@ export const editBall = async (req, res) => {
       isBye,
       isLegBye,
       isWicket,
-      wicketType: isWicket ? wicketType : '',
+      wicketType,
       // The edited ball's own extras, so anything that replays the balls (the
       // partnerships below, a later undo) reads this delivery, not the old one.
       extraRuns: newExtraRuns,
+      extraType: isWide ? "wide" : isNoBall ? "no_ball" : isBye ? "bye" : isLegBye ? "leg_bye" : "",
       notation: newNotation,
       commentary: manualSummary !== undefined ? manualSummary : oldBall.commentary,
       vividCommentary: manualVivid !== undefined ? manualVivid : oldBall.vividCommentary,
       editedAt: new Date()
     };
+
+    // What a ball changes has one definition, the one scoring and Undo use:
+    // take the old ball's effect off and put the new ball's on. Working it
+    // out from `runs` alone left a bye's runs in the total, charged byes to
+    // the bowler, counted a wide's runs twice and never moved dot balls.
+    const oldAcc = computeBallAccounting(oldBall);
+    const newAcc = computeBallAccounting({ ...newBall, batsmanRuns: newBatsmanRuns });
+    const shift = (value, key, from, to) => Math.max(0, (value || 0) - (from[key] || 0) + (to[key] || 0));
+    const runsDelta = newAcc.totalRuns - oldAcc.totalRuns;
+    const legalDelta = (newAcc.isLegal ? 1 : 0) - (oldAcc.isLegal ? 1 : 0);
+    innings.runs = Math.max(0, (innings.runs || 0) + runsDelta);
+    over.runsScored = Math.max(0, (over.runsScored || 0) + runsDelta);
+    for (const key of ["wides", "noBalls", "byes", "legByes"]) {
+      innings.extras[key] = shift(innings.extras[key], key, oldAcc.extras, newAcc.extras);
+    }
+    innings.extras.total = (innings.extras.wides || 0) + (innings.extras.noBalls || 0) + (innings.extras.byes || 0) + (innings.extras.legByes || 0);
+
+    const oldBatId = (oldBall.batsmanOnStrike?._id || oldBall.batsmanOnStrike)?.toString();
+    const oldBowlId = (oldBall.bowler?._id || oldBall.bowler)?.toString();
+    const batStats = innings.batting.find(b => (b.player?._id || b.player)?.toString() === oldBatId);
+    if (batStats) {
+      for (const key of ["runs", "balls", "fours", "sixes", "dotBalls"]) {
+        batStats[key] = shift(batStats[key], key, oldAcc.batting, newAcc.batting);
+      }
+      batStats.strikeRate = batStats.balls > 0 ? ((batStats.runs / batStats.balls) * 100).toFixed(2) : 0;
+    }
+    const bowlStats = innings.bowling.find(b => (b.player?._id || b.player)?.toString() === oldBowlId);
+    if (bowlStats) {
+      for (const key of ["runs", "balls", "wides", "noBalls", "dotBalls", "wickets"]) {
+        bowlStats[key] = shift(bowlStats[key], key, oldAcc.bowling, newAcc.bowling);
+      }
+      bowlStats.overs = Math.floor(bowlStats.balls / 6);
+      const bOv = bowlStats.overs + (bowlStats.balls % 6) / 6;
+      bowlStats.economy = bOv > 0 ? (bowlStats.runs / bOv).toFixed(2) : 0;
+    }
+
+    // A new way out for the same batter: their card and the fall of wicket
+    // say how.
+    const fowPlayerOf = (f) => idOf(f.player);
+    if (isWicket && wicketType !== oldWicketType) {
+      const outId = outIdOf(oldBall);
+      const outBat = innings.batting.find(b => (b.player?._id || b.player)?.toString() === outId);
+      if (outBat) outBat.dismissalType = wicketType;
+      const fow = (innings.fallOfWickets || []).find(f => fowPlayerOf(f) === outId);
+      if (fow) fow.wicketType = wicketType;
+    }
+
+    // Every wicket from this ball on fell at a score, and on a ball of the
+    // over, that the edit has moved.
+    const overIdx = innings.oversHistory.indexOf(over);
+    if (runsDelta || legalDelta) {
+      const fallen = new Set();
+      innings.oversHistory.forEach((ov, oi) => (ov.balls || []).forEach((b, bi) => {
+        if (b.isWicket && (oi > overIdx || (oi === overIdx && bi >= ballIdx))) fallen.add(outIdOf(b));
+      }));
+      for (const fow of innings.fallOfWickets || []) {
+        if (!fallen.has(fowPlayerOf(fow))) continue;
+        if (fow.runs != null) fow.runs = Math.max(0, fow.runs + runsDelta);
+        if (legalDelta && fow.overs != null) {
+          const ballsAt = Math.max(0, Math.floor(fow.overs) * 6 + Math.round((fow.overs % 1) * 10) + legalDelta);
+          fow.overs = Number(`${Math.floor(ballsAt / 6)}.${ballsAt % 6}`);
+        }
+      }
+    }
+
+    // The two batters whose balls the edit can touch, and their shots so far.
+    const pairIds = [idOf(oldBall.batsmanOnStrike), idOf(oldBall.batsmanNonStrike)].filter(Boolean);
+    if (isWicket) {
+      // After a wicket the pair is the batter left and the one who came in.
+      const next = over.balls[ballIdx + 1] || innings.oversHistory[overIdx + 1]?.balls?.[0];
+      for (const id of [idOf(next?.batsmanOnStrike), idOf(next?.batsmanNonStrike)]) {
+        if (id && !pairIds.includes(id)) pairIds.push(id);
+      }
+    }
+    const shots = shotsByBall(innings, pairIds);
+    const wasMaiden = isMaidenOver(over.balls);
+
+    over.balls[ballIdx] = newBall;
+
+    // A no-ball gives the next ball a free hit, and a ball that is no longer
+    // one takes it away.
+    const freeHits = freeHitsAfterEdit(innings, overIdx, ballIdx);
+    if (freeHits.refused) return res.status(409).json(freeHits.refused);
+
+    // An odd run more or less puts the other batter on strike, so the balls
+    // after this one are theirs.
+    const { moved, creaseSwaps } = strikeAfterEdit(innings, overIdx, ballIdx, oldBall);
+    if (moved.length) {
+      const players = await Player.find({ _id: { $in: pairIds } }).select("name").lean();
+      moveToOtherBatter(innings, moved, Object.fromEntries(players.map((p) => [String(p._id), p.name])));
+    }
+    if (creaseSwaps) {
+      const striker = innings.onStrikeBatsman;
+      const other = idOf(innings.currentBatsman1) === idOf(striker) ? innings.currentBatsman2 : innings.currentBatsman1;
+      innings.onStrikeBatsman = other;
+      innings.currentBatsman1 = other;
+      innings.currentBatsman2 = striker;
+    }
+
+    // The over again: whether it is a maiden, and the line that sums it up. An
+    // edit of the ball's text alone leaves that line as it is.
+    const isMaiden = isMaidenOver(over.balls);
+    if (isMaiden !== wasMaiden) {
+      const overBowler = innings.bowling.find((b) => idOf(b.player) === idOf(over.bowler));
+      if (overBowler) overBowler.maidens = Math.max(0, (overBowler.maidens || 0) + (isMaiden ? 1 : -1));
+    }
+    over.maidenOver = isMaiden;
+    if (["runs", "extraRuns", "isWide", "isNoBall", "isBye", "isLegBye"].some((key) => (oldBall[key] || 0) !== (newBall[key] || 0))) {
+      const overIsDone = overIdx < innings.oversHistory.length - 1
+        || over.balls.filter((b) => !b.isWide && !b.isNoBall).length >= 6;
+      over.summary = overIsDone ? generateOverSummary(over) : "";
+    }
+
     innings.oversHistory.forEach(ov => {
       let legalBalls = 0;
       (ov.balls || []).forEach(b => {
@@ -2046,9 +2124,26 @@ export const editBall = async (req, res) => {
     // The edit can change a stand's runs or balls, or move where a wicket
     // ends one: replay the stands from the edited balls.
     innings.partnerships = rebuildPartnerships(innings.oversHistory);
+    layOutShots(innings, pairIds, shots);
     const totOvFloat = innings.overs + (innings.balls % 6) / 6;
     innings.runRate = totOvFloat > 0 ? (innings.runs / totOvFloat).toFixed(2) : 0;
+
+    // Another score can finish the innings or the match, or take away a result
+    // that already stands. Nothing is saved yet, so a refused edit leaves the
+    // match as it was.
+    const { refused, inningsEnded } = runsDelta || legalDelta
+      ? settleResultAfterEdit(match, inningsIndex, figuresBefore)
+      : { refused: null, inningsEnded: false };
+    if (refused) return res.status(409).json(refused);
     await match.save({ validateModifiedOnly: true });
+
+    try {
+      // The edited over, and each over a ball moved in.
+      await syncDeliveries(match._id, inningsIndex, innings.oversHistory.filter(
+        (ov) => ov === over || Array.from(ov.balls).some((b) => moved.includes(b))
+      ));
+    } catch (e) { console.log("Delivery sync error (edit):", e.message); }
+
     await populateFullMatch(match);
 
     // Editing a delivery in a completed match changes the result figures, so
@@ -2058,7 +2153,28 @@ export const editBall = async (req, res) => {
       : null;
 
     try { const io = getIO(); io.to(`match-${matchId}`).emit('match:ballEdited', { matchId, inningsIndex, overNumber, ballNumber }); io.emit('match:updated', match); } catch (err) { console.error("Socket emit error (ballEdited):", err.message); }
-    res.status(200).json({ match, message: 'Ball updated successfully', postMatch });
+    if (inningsEnded) {
+      // The same news a ball that ends the innings sends.
+      const endedIndex = figuresBefore.currentInnings;
+      const { runs: endedRuns, wickets } = match.innings[endedIndex];
+      const ended = { inningsIndex: endedIndex, runs: endedRuns, wickets };
+      if (match.status === "completed") emitMatchEnd(matchId, { ...ended, result: match.result });
+      else emitInningsEnd(matchId, ended);
+    }
+    // The scorer should look up from the screen when the strike has moved, and
+    // when the edit has finished the innings.
+    const strikeChanged = creaseSwaps || moved.length > 0;
+    let message = "Ball updated successfully";
+    if (inningsEnded) {
+      message = match.status === "completed"
+        ? `Ball updated. The match is over: ${match.result.description}.`
+        : "Ball updated. The innings is over.";
+    } else if (creaseSwaps && innings.status !== "completed") {
+      message = "Ball updated. The strike has changed: check who is facing.";
+    } else if (moved.length) {
+      message = `Ball updated. ${moved.length} later ${moved.length === 1 ? "ball" : "balls"} moved to the other batter.`;
+    }
+    res.status(200).json({ match, message, strikeChanged, inningsEnded, postMatch });
 
     // Fire off async task to regenerate commentary for the edited ball only when
     // this match has AI commentary on and no manual summary was provided.
@@ -2111,5 +2227,10 @@ export const editBall = async (req, res) => {
       });
     }
 
-  } catch (error) { console.error('Edit Ball Error:', error); res.status(400).json({ message: error.message }); }
+  } catch (error) {
+    console.error('Edit Ball Error:', error);
+    res.status(400).json({ message: error.message });
+  } finally {
+    releaseScoringLock(matchId);
+  }
 };

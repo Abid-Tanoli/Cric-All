@@ -44,7 +44,7 @@ const SuperOverSetupModal = ({ isOpen, onStart, selectedMatch, battingTeam, bowl
 
     return (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 animate-fadeIn overflow-y-auto bg-black/50">
-            <div className="bg-card rounded-[3rem] p-10 max-w-4xl w-full border border-white/10 my-8">
+            <div className="bg-card rounded-xl p-10 max-w-4xl w-full border border-border my-8">
                 <div className="flex justify-between items-start mb-8">
                     <div>
                         <h2 className="text-4xl font-bold text-foreground capitalize">Super Over {superOverNumber} Setup</h2>

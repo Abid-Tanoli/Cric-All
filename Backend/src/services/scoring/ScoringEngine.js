@@ -1,5 +1,7 @@
-import { computeBallAccounting, NON_BOWLER_DISMISSALS } from './ballAccounting.js';
+import { computeBallAccounting, isMaidenOver } from './ballAccounting.js';
+import { CROSSING_DISMISSALS, runsSwapStrike } from './strike.js';
 import { addBallToPartnerships, rebuildPartnerships } from './partnerships.js';
+import { dismissalRuleBroken, freeHitAfter } from './freeHit.js';
 import { buildMatchResult, buildNoResultResult } from '../../utils/resultHelpers.js';
 
 const FORMATS = {
@@ -24,10 +26,6 @@ const MATCH_STATES = [
 
 const DRS_CATEGORIES = ['lbw', 'caughtBehind', 'batPad', 'edgeDetection'];
 const DRS_REVIEWS_PER_INNINGS = 2;
-
-// Dismissals where the batters may have crossed before the wicket fell, so the
-// scorer can tell us which end the surviving batter finished at.
-const CROSSING_DISMISSALS = new Set(['runOut', 'obstructingField']);
 
 const POWERPLAY_RULES = {
   T20: [{ start: 0, end: 6, fieldersOutside: 2 }, { start: 6, end: 20, fieldersOutside: 5 }],
@@ -145,15 +143,8 @@ class ScoringEngine {
 
     // A free hit survives wides and a chain of no-balls; it is only cleared by
     // a legal delivery (byes and leg-byes are legal deliveries too).
-    if (ballRecord.isNoBall) {
-      innings.isFreeHit = true;
-      innings.freeHitActive = true;
-    } else if (ballRecord.isWide) {
-      innings.isFreeHit = isFreeHit;
-    } else {
-      innings.isFreeHit = false;
-      innings.freeHitActive = false;
-    }
+    innings.isFreeHit = freeHitAfter(ballRecord, isFreeHit);
+    innings.freeHitActive = innings.isFreeHit;
 
     this._updateStrikeRotation(innings, ballRecord);
 
@@ -163,10 +154,7 @@ class ScoringEngine {
 
     this._updatePowerplay(innings);
     this._updateRunRate(innings);
-    this._checkTarget(innings, inningsIndex);
-
-    const inningsComplete = this._checkInningsComplete(innings, inningsIndex);
-    if (inningsComplete) this._endInnings(innings, inningsIndex);
+    const inningsComplete = this.endInningsIfOver(inningsIndex);
 
     const eventType = this._getBallEventType(ballRecord, ballType);
     this.events.push({ type: 'ballEvent', event: eventType, ball: ballRecord });
@@ -213,31 +201,15 @@ class ScoringEngine {
 
   _isValidDismissal(d, ballType, isFreeHit) {
     if (!d.isWicket) return false;
-    const wt = d.wicketType;
-
     // On a free hit (including one that has been extended by a wide or another
     // no-ball) only dismissals that do not depend on the ball beating the bat
-    // are possible.
-    if (ballType === 'noBall' || isFreeHit) {
-      if (NON_BOWLER_DISMISSALS.has(wt)) return true;
-      this.events.push({
-        type: 'invalidDismissal',
-        reason: isFreeHit && ballType !== 'noBall'
-          ? 'Free Hit - only run out/obstructing/hit twice allowed'
-          : 'No Ball - only run out/obstructing/hit twice allowed'
-      });
-      return false;
+    // are possible. Ball edits ask the same rule (freeHit.js).
+    const ball = { isNoBall: ballType === 'noBall', isWide: ballType === 'wide' };
+    const broken = dismissalRuleBroken(ball, d.wicketType, isFreeHit);
+    if (broken && (ball.isNoBall || ball.isWide || isFreeHit)) {
+      this.events.push({ type: 'invalidDismissal', reason: broken });
     }
-    if (ballType === 'wide') {
-      if (['runOut', 'stumped'].includes(wt)) return true;
-      this.events.push({ type: 'invalidDismissal', reason: 'Wide - only run out/stumped allowed' });
-      return false;
-    }
-    const validTypes = [
-      'bowled', 'caught', 'lbw', 'runOut', 'stumped', 'hitWicket',
-      'retiredOut', 'obstructingField', 'hitTwice', 'handledBall', 'timedOut'
-    ];
-    return validTypes.includes(wt);
+    return !broken;
   }
 
   // ══════════════════════════════════════════════════════════════════════════════
@@ -497,10 +469,7 @@ class ScoringEngine {
   _completeOver(innings, over) {
     over.isComplete = true;
     this.events.push({ type: 'overComplete', overNumber: over.overNumber, runs: over.runsScored, wickets: over.wickets });
-    // Persisted balls keep the runs off the bat in `runs` (there is no
-    // `batsmanRuns` column), so read whichever is present. Without the fallback
-    // an over re-read from the database could never be detected as a maiden.
-    const isMaiden = over.balls.every(b => (b.batsmanRuns ?? b.runs ?? 0) === 0 && !b.isWide && !b.isNoBall);
+    const isMaiden = isMaidenOver(over.balls);
     if (isMaiden) { over.isMaiden = true; this.events.push({ type: 'maiden', overNumber: over.overNumber }); }
     const bowler = innings.bowling?.find(b => String(b.player?._id || b.player) === String(over.bowler?._id || over.bowler));
     if (bowler && isMaiden) bowler.maidens = (bowler.maidens || 0) + 1;
@@ -511,18 +480,7 @@ class ScoringEngine {
   // ══════════════════════════════════════════════════════════════════════════════
 
   _updateStrikeRotation(innings, br) {
-    // Only runs that involve the batsmen physically crossing count for strike.
-    // Wides/No-Balls have a 1-run penalty that does NOT involve crossing.
-    let crossingRuns = br.batsmanRuns || 0;
-    if (br.isWide) {
-      crossingRuns = (br.extraRuns || 0) - 1;
-    } else if (!br.isNoBall) {
-      crossingRuns += (br.extraRuns || 0);
-    }
-
-    if (crossingRuns > 0 && crossingRuns % 2 === 1) {
-      this._swapNextStrike(br);
-    }
+    if (runsSwapStrike(br)) this._swapNextStrike(br);
   }
 
   _swapNextStrike(br) {
@@ -609,6 +567,26 @@ class ScoringEngine {
     if (!this.format.oversFromMatch) return null;
     const overs = Number(this.match.totalOvers);
     return Number.isInteger(overs) && overs > 0 ? overs : null;
+  }
+
+  /** Ends the innings, and the match with it, when it is over. */
+  endInningsIfOver(inningsIndex) {
+    const innings = this.match.innings[inningsIndex];
+    this._checkTarget(innings, inningsIndex);
+    const isOver = this._checkInningsComplete(innings, inningsIndex);
+    if (isOver) this._endInnings(innings, inningsIndex);
+    return isOver;
+  }
+
+  /**
+   * Whether the innings is over by its figures alone, whatever its saved
+   * status. One with more balls than its overs allow is not a finished innings.
+   */
+  isInningsOver(inningsIndex) {
+    const innings = { ...this.match.innings[inningsIndex], status: 'live' };
+    const overs = this._oversLimit();
+    if (overs !== null && innings.balls > overs * 6) return false;
+    return this._checkInningsComplete(innings, inningsIndex);
   }
 
   _checkInningsComplete(innings, inningsIndex) {

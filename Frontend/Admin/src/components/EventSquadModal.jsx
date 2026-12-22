@@ -160,11 +160,6 @@ export default function EventSquadModal({ event, team, onClose, onSuccess }) {
     }
   };
 
-  const filteredSquad = teamPlayers.filter(p =>
-    selectedPlayers.includes(p._id) &&
-    p.name?.toLowerCase().includes(search.toLowerCase())
-  );
-
   const filteredAll = teamPlayers.filter(p =>
     p.name?.toLowerCase().includes(inPlayerSearch.toLowerCase())
   );

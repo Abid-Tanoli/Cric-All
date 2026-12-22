@@ -48,7 +48,7 @@ function SubTabs({ label, items, value, onChange }) {
             onClick={() => onChange(item.id)}
             className={`min-h-[48px] shrink-0 rounded-xl border px-4 text-base font-semibold ${
               active
-                ? "border-transparent bg-[var(--ui-primary)] text-[var(--ui-on-primary)]"
+                ? "border-transparent bg-[var(--primary)] text-[var(--primary-foreground)]"
                 : "border-border bg-card text-foreground"
             }`}
           >
@@ -111,7 +111,7 @@ export default function SimpleOrgDashboard({
               aria-current={active ? "page" : undefined}
               onClick={() => go(entry.id)}
               className={`min-h-[48px] rounded-xl px-2 text-base font-semibold ${
-                active ? "bg-[var(--ui-primary)] text-[var(--ui-on-primary)]" : "text-foreground"
+                active ? "bg-[var(--primary)] text-[var(--primary-foreground)]" : "text-foreground"
               }`}
             >
               {entry.label}
@@ -183,7 +183,7 @@ export default function SimpleOrgDashboard({
           <button
             type="button"
             onClick={() => go("more")}
-            className="min-h-[48px] text-base font-semibold text-[var(--ui-accent)] underline underline-offset-4"
+            className="min-h-[48px] text-base font-semibold text-[var(--link)] underline underline-offset-4"
           >
             ‹ More
           </button>

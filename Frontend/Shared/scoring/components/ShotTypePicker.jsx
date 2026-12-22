@@ -27,7 +27,7 @@ export default React.memo(function ShotTypePicker({ isOpen, onClose, onSelect, c
 
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm" onClick={onClose}>
-      <div className="bg-card w-full max-w-6xl max-h-[90vh] rounded-[2rem] border border-border overflow-hidden" onClick={e => e.stopPropagation()}>
+      <div className="bg-card w-full max-w-6xl max-h-[90vh] rounded-xl border border-border overflow-hidden" onClick={e => e.stopPropagation()}>
         <div className="sticky top-0 bg-card z-10 border-b border-border/30 px-8 pt-6 pb-5 flex items-center justify-between gap-4">
           <div>
             <h2 className="text-2xl font-bold text-foreground">Pick Shot</h2>
@@ -71,7 +71,7 @@ export default React.memo(function ShotTypePicker({ isOpen, onClose, onSelect, c
                   onClick={() => handleSelect(shot)}
                   className={`group flex items-center gap-4 rounded-xl border-2 p-4 text-left transition-all ${
                     isSelected
-                      ? "border-link bg-link/10 shadow-cric-accent/10"
+                      ? "border-link bg-link/10"
                       : "border-border/50 bg-black/[0.03] hover:border-link/40 hover:bg-link/[0.03] dark:bg-white/[0.03]"
                   }`}
                 >

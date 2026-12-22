@@ -85,4 +85,12 @@ export function computeBallAccounting(ball = {}) {
   };
 }
 
+// A maiden: a full over with nothing off the bat, no wide and no no-ball. Byes
+// and leg-byes are not the bowler's, so they do not spoil it. Scoring, Undo and
+// ball edits all ask this. A saved ball keeps its runs off the bat in `runs`.
+export function isMaidenOver(balls = []) {
+  return balls.length >= 6
+    && balls.every((b) => (b.batsmanRuns ?? b.runs ?? 0) === 0 && !b.isWide && !b.isNoBall);
+}
+
 export default computeBallAccounting;

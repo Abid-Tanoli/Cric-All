@@ -1,7 +1,10 @@
 import React, { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { api } from "../services/api";
-import { Icon } from "@shared/ui/icons";
+import LoadingWithTimeout from "../components/LoadingWithTimeout";
+import { Button } from "@shared/ui/shadcn";
+import { DetailTabs, EmptyState, EntityAvatar, EntityCard, EntityHeader, ErrorState } from "@shared/ui/patterns";
+import { countLabel } from "../utils/countLabel";
 
 export default function LeagueDetails() {
   const { leagueId } = useParams();
@@ -29,205 +32,125 @@ export default function LeagueDetails() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-cric-bg flex items-center justify-center">
-        <div className="w-12 h-12 border-4 border-success border-t-transparent rounded-full animate-spin" />
+      <div className="page-container py-6">
+        <LoadingWithTimeout label="Loading league..." />
       </div>
     );
   }
 
-  if (error) {
+  if (error || !league) {
     return (
-      <div className="min-h-screen bg-cric-bg flex items-center justify-center">
-        <div className="text-center">
-          <div className="text-5xl mb-4"><Icon name="warning" /></div>
-          <h2 className="text-2xl font-black text-cric-text dark:text-white mb-2">Failed to Load League</h2>
-          <p className="text-cric-muted text-sm mb-4">{error}</p>
-          <div className="flex gap-3 justify-center">
-            <button onClick={fetchLeague} className="px-6 py-3 bg-success text-success-foreground rounded-xl font-black text-sm capitalize hover:bg-success/90 transition-all">
-              Try Again
-            </button>
-            <Link to="/teams/leagues" className="px-6 py-3 bg-cric-card border border-cric-border rounded-xl font-black text-sm capitalize hover:bg-cric-border transition-all">
-              ← Back to Leagues
-            </Link>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  if (!league) {
-    return (
-      <div className="min-h-screen bg-cric-bg flex items-center justify-center">
-        <div className="text-center">
-          <h2 className="text-2xl font-black text-cric-text dark:text-white">League Not Found</h2>
-          <Link to="/teams/leagues" className="mt-4 inline-block text-success hover:underline">← Back to Leagues</Link>
-        </div>
+      <div className="page-container py-6">
+        {error ? (
+          <ErrorState title="This league did not load" description={error} onRetry={fetchLeague} />
+        ) : (
+          <EmptyState
+            icon="search"
+            title="League not found"
+            action={<Button asChild><Link to="/teams/leagues">See all leagues</Link></Button>}
+          />
+        )}
       </div>
     );
   }
 
   const tabs = [
-    { key: "teams", label: "Teams", count: league.totalTeams },
-    { key: "players", label: "Players", count: league.totalPlayers },
-    { key: "matches", label: "Matches", count: league.totalMatches },
-    { key: "media", label: "Blogs & Media", count: league.blogs?.length || 0 }
+    { value: "teams", label: "Teams" },
+    { value: "players", label: "Players" },
+    { value: "matches", label: "Matches" },
+    { value: "media", label: "Blogs and media" },
   ];
+  const players = (league.teams || [])
+    .flatMap((team) => (team.players || []).map((player) => ({ ...player, teamName: team.name })))
+    .slice(0, 24);
 
   return (
-    <div className="min-h-screen bg-cric-bg text-cric-text font-sans">
+    <div className="page-container space-y-4 pb-8 pt-4 sm:pt-6">
+      <EntityHeader
+        name={league.name}
+        logo={league.logo}
+        meta={[league.format, league.status, countLabel(league.totalTeams, "team"), countLabel(league.totalPlayers, "player")].filter(Boolean)}
+        description={league.description || "Professional cricket league"}
+      />
 
-      {/* Hero */}
-      <div className="bg-night text-night-foreground py-12">
-        <div className="max-w-7xl mx-auto px-4">
-          <Link to="/teams/leagues" className="text-night-muted hover:text-night-foreground text-sm font-bold mb-4 inline-block">← Back to leagues</Link>
-          <div className="flex items-center gap-6">
-            <div className="w-24 h-24 bg-white/20 rounded-2xl flex items-center justify-center p-3">
-              {league.logo ? (
-                <img src={league.logo} alt={league.name} className="w-full h-full object-contain" />
-              ) : (
-                <div className="w-full h-full bg-white/30 rounded-xl flex items-center justify-center font-black text-2xl">
-                  {league.shortName || league.name?.substring(0, 2).toUpperCase()}
-                </div>
-              )}
-            </div>
-            <div>
-              <h1 className="text-4xl font-black capitalize tracking-tighter italic">{league.name}</h1>
-              <p className="text-night-muted text-sm mt-1">{league.description || "Professional cricket league"}</p>
-              <div className="flex gap-4 mt-3">
-                <span className="text-sm font-bold bg-white/20 px-3 py-1 rounded-full">{league.format}</span>
-                <span className="text-sm font-bold bg-white/20 px-3 py-1 rounded-full">{league.status}</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Tabs */}
-      <div className="bg-cric-card border-b border-cric-border sticky top-0 z-40">
-        <div className="max-w-7xl mx-auto px-4">
-          <div className="flex overflow-x-auto">
-            {tabs.map(tab => (
-              <button
-                key={tab.key}
-                onClick={() => setActiveTab(tab.key)}
-                className={`px-6 py-4 text-sm font-semibold whitespace-nowrap ${
-                  activeTab === tab.key
-                    ? "border-b-2 border-success text-success"
-                    : "text-cric-muted hover:text-cric-text"
-                }`}
-              >
-                {tab.label} ({tab.count})
-              </button>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      {/* Content */}
-      <div className="max-w-7xl mx-auto px-4 py-8">
-        {activeTab === "teams" && (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {league.teams?.map(team => (
-              <div key={team._id} className="bg-cric-card rounded-xl border border-cric-border p-6">
-                <div className="flex items-center gap-4 mb-4">
-                  <div className="w-14 h-14 bg-cric-bg rounded-lg flex items-center justify-center p-2">
-                    {team.logo ? (
-                      <img src={team.logo} alt={team.name} className="w-full h-full object-contain" />
-                    ) : (
-                      <div className="w-full h-full bg-success rounded-lg flex items-center justify-center font-black text-success-foreground">
-                        {team.shortName || team.name?.substring(0, 2).toUpperCase()}
-                      </div>
-                    )}
-                  </div>
-                  <div>
-                    <h3 className="font-black text-cric-text dark:text-white">{team.name}</h3>
-                    <p className="text-sm text-cric-muted">{team.players?.length || 0} players</p>
-                  </div>
-                </div>
-                <div className="flex -space-x-2 overflow-hidden">
-                  {team.players?.slice(0, 6).map((p, i) => (
-                    <div key={i} className="w-8 h-8 rounded-full border-2 border-card bg-cric-bg flex items-center justify-center text-sm font-black text-cric-muted">
-                      {p.name?.charAt(0)}
-                    </div>
-                  ))}
-                </div>
-              </div>
-            ))}
-            {(!league.teams || league.teams.length === 0) && (
-              <div className="col-span-full text-center py-12 text-cric-muted">No teams in this league yet</div>
-            )}
-          </div>
-        )}
-
-        {activeTab === "players" && (
-          <div className="bg-cric-card rounded-xl border border-cric-border p-6">
-            <h3 className="font-black text-lg mb-4">All Players ({league.totalPlayers})</h3>
-            <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
-              {league.teams?.flatMap(team => 
-                team.players?.map(player => ({
-                  ...player,
-                  teamName: team.name
-                })) || []
-              ).slice(0, 24).map((player, idx) => (
-                <div key={idx} className="text-center p-3 bg-cric-bg rounded-lg">
-                  <div className="w-12 h-12 bg-success rounded-full flex items-center justify-center font-black text-success-foreground mx-auto mb-2">
-                    {player.name?.charAt(0)}
-                  </div>
-                  <p className="text-sm font-bold truncate">{player.name}</p>
-                  <p className="text-sm text-cric-muted">{player.role}</p>
-                  <p className="text-sm text-cric-muted truncate">{player.teamName}</p>
-                </div>
-              ))}
-            </div>
-            {(!league.totalPlayers || league.totalPlayers === 0) && (
-              <div className="text-center py-12 text-cric-muted">No players in this league yet</div>
-            )}
-          </div>
-        )}
-
-        {activeTab === "matches" && (
-          <div className="bg-cric-card rounded-xl border border-cric-border p-6">
-            <h3 className="font-black text-lg mb-4">Matches ({league.totalMatches})</h3>
-            {league.matches?.length > 0 ? (
-              <div className="space-y-3">
-                {league.matches.slice(0, 10).map((match, idx) => (
-                  <div key={idx} className="flex justify-between items-center p-4 bg-cric-bg rounded-lg">
-                    <div>
-                      <p className="font-bold text-sm">Match {idx + 1}</p>
-                      <p className="text-sm text-cric-muted">{match.status}</p>
-                    </div>
-                    <Link to={`/match/${match._id}`} className="text-success hover:underline text-sm font-bold">View →</Link>
-                  </div>
+      <DetailTabs label="League sections" tabs={tabs} value={activeTab} onValueChange={setActiveTab}>
+        <div className="pt-4">
+          {activeTab === "teams" ? (
+            league.teams?.length ? (
+              <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {league.teams.map((team) => (
+                  <li key={team._id} className="flex">
+                    <EntityCard
+                      title={team.name}
+                      logo={team.logo}
+                      meta={[{ icon: "users", label: countLabel(team.players?.length, "player") }]}
+                      className="w-full"
+                    />
+                  </li>
                 ))}
-              </div>
+              </ul>
             ) : (
-              <div className="text-center py-12 text-cric-muted">No matches scheduled yet</div>
-            )}
-          </div>
-        )}
+              <EmptyState icon="shield" title="No teams in this league yet" />
+            )
+          ) : null}
 
-        {activeTab === "media" && (
-          <div className="space-y-6">
-            {league.blogs?.length > 0 ? (
-              league.blogs.map((blog, idx) => (
-                <div key={idx} className="bg-cric-card rounded-xl border border-cric-border p-6">
-                  <h4 className="font-black text-lg mb-2">{blog.title}</h4>
-                  <p className="text-sm text-cric-muted">{blog.description || blog.content?.substring(0, 150)}...</p>
-                  <div className="flex gap-2 mt-3">
-                    {blog.tags?.map((tag, tIdx) => (
-                      <span key={tIdx} className="text-sm font-bold bg-success/5 text-success px-2 py-1 rounded-full capitalize">{tag}</span>
-                    ))}
-                  </div>
-                </div>
-              ))
+          {activeTab === "players" ? (
+            players.length ? (
+              <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                {players.map((player, index) => (
+                  <li key={player._id || index} className="flex items-center gap-3 rounded-xl border border-border bg-card p-4">
+                    <EntityAvatar src={player.imageUrl} name={player.name} size="sm" />
+                    <div className="min-w-0">
+                      <p className="truncate font-semibold text-foreground">{player.name}</p>
+                      <p className="truncate text-sm text-muted-foreground">
+                        {[player.role, player.teamName].filter(Boolean).join(" · ")}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
             ) : (
-              <div className="bg-cric-card rounded-xl border border-cric-border p-12 text-center">
-                <p className="text-cric-muted">No blogs or media content yet</p>
-              </div>
-            )}
-          </div>
-        )}
-      </div>
+              <EmptyState icon="users" title="No players in this league yet" />
+            )
+          ) : null}
+
+          {activeTab === "matches" ? (
+            league.matches?.length ? (
+              <ul className="divide-y divide-border overflow-hidden rounded-xl border border-border bg-card">
+                {league.matches.slice(0, 10).map((match, index) => (
+                  <li key={match._id || index}>
+                    <Link
+                      to={`/match/${match._id}`}
+                      className="flex min-h-12 items-center justify-between gap-3 px-4 py-3 outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+                    >
+                      <span className="font-semibold text-foreground">Match {index + 1}</span>
+                      <span className="text-sm capitalize text-muted-foreground">{match.status}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <EmptyState icon="calendar" title="No matches yet" />
+            )
+          ) : null}
+
+          {activeTab === "media" ? (
+            league.blogs?.length ? (
+              <ul className="space-y-4">
+                {league.blogs.map((blog, index) => (
+                  <li key={blog._id || index} className="rounded-xl border border-border bg-card p-4 sm:p-5">
+                    <h2 className="font-display text-title-card font-semibold text-foreground">{blog.title}</h2>
+                    <p className="mt-1 text-muted-foreground">{blog.description || `${blog.content?.substring(0, 150) || ""}...`}</p>
+                    {blog.tags?.length ? <p className="mt-2 text-sm text-muted-foreground">{blog.tags.join(" · ")}</p> : null}
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <EmptyState icon="news" title="No blogs or media yet" />
+            )
+          ) : null}
+        </div>
+      </DetailTabs>
     </div>
   );
 }

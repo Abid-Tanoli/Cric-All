@@ -20,7 +20,7 @@ function BallBadge({ ball, small = false }) {
         : isWicket
             ? "bg-destructive text-destructive-foreground"
             : isSix ? "bg-ball-six text-ball-six-foreground"
-                : isFour ? "bg-link text-link-foreground shadow-cric-accent/40"
+                : isFour ? "bg-link text-link-foreground"
                     : (isWide || isNoBall || isLegBye || isBye) ? "bg-primary text-primary-foreground"
                         : "bg-white/10 text-muted-foreground shadow-white/5";
 
@@ -147,7 +147,35 @@ function OverBlock({ over, balls, onEdit, showReadMore, onReadMore, allPlayers, 
 }
 
 // Edit Ball Modal
-function EditBallModal({ ball, overNum, ballNum, displayBallNum, onSave, onClose }) {
+// How a batter can be out, as scoring saves it. Older balls may hold the
+// spaced names ("run out"), which mean the same thing.
+const WICKET_CHOICES = [
+    { value: "bowled", label: "Bowled" },
+    { value: "caught", label: "Caught" },
+    { value: "lbw", label: "LBW" },
+    { value: "runOut", label: "Run out" },
+    { value: "stumped", label: "Stumped" },
+    { value: "hitWicket", label: "Hit wicket" },
+];
+const WICKET_ALIASES = { "run out": "runOut", run_out: "runOut", "hit wicket": "hitWicket", hit_wicket: "hitWicket" };
+const wicketChoice = (type) => WICKET_ALIASES[String(type || "").toLowerCase()] || type || "";
+const playerId = (player) => String(player?._id || player || "");
+// The non-striker can be run out, but only the batter on strike can be caught,
+// bowled and so on (the server refuses that in an edit too).
+const isNonStrikerOut = (ball) => !!ball.isWicket && !!playerId(ball.dismissedPlayer)
+    && playerId(ball.dismissedPlayer) !== playerId(ball.batsmanOnStrike);
+// A rarer way out (retired out, obstructing the field) stays a choice, so an
+// edit to the runs does not lose it.
+const wicketOptions = (current, nonStrikerOut) => {
+    const choices = nonStrikerOut
+        ? WICKET_CHOICES.filter((c) => c.value === "runOut" || c.value === current)
+        : WICKET_CHOICES;
+    return current && !choices.some((c) => c.value === current)
+        ? [...choices, { value: current, label: current }]
+        : choices;
+};
+
+export function EditBallModal({ ball, overNum, ballNum, displayBallNum, onSave, onClose }) {
     const initialRuns = ball.isWide
         ? Math.max(0, (ball.extraRuns || 1) - 1)
         : ball.isBye || ball.isLegBye
@@ -155,7 +183,11 @@ function EditBallModal({ ball, overNum, ballNum, displayBallNum, onSave, onClose
             : (ball.runs || 0);
     const [runs, setRuns] = useState(initialRuns);
     const [extra, setExtra] = useState(ball.isWide ? "WIDE" : ball.isNoBall ? "NO BALL" : ball.isBye ? "BYE" : ball.isLegBye ? "LEG BYE" : "");
-    const [wicket, setWicket] = useState(ball.isWicket ? (ball.wicketType || "") : "");
+    // A wicket stays a wicket here: Undo adds or takes one away (the server
+    // refuses it in an edit), so only how a batter was out can change.
+    const savedWicket = ball.isWicket ? wicketChoice(ball.wicketType) : "";
+    const [wicket, setWicket] = useState(savedWicket);
+    const nonStrikerOut = isNonStrikerOut(ball);
     const [commentary, setCommentary] = useState(ball.commentary ?? "");
     const [vividCommentary, setVividCommentary] = useState(ball.vividCommentary ?? "");
     const [saving, setSaving] = useState(false);
@@ -170,8 +202,8 @@ function EditBallModal({ ball, overNum, ballNum, displayBallNum, onSave, onClose
             isNoBall: extra === "NO BALL",
             isBye: extra === "BYE",
             isLegBye: extra === "LEG BYE",
-            isWicket: !!wicket,
-            wicketType: wicket,
+            isWicket: !!ball.isWicket,
+            wicketType: ball.isWicket ? wicket : "",
             wicketCancelled: false,
             freeHitNext: false,
             commentary,
@@ -183,7 +215,7 @@ function EditBallModal({ ball, overNum, ballNum, displayBallNum, onSave, onClose
 
     return (
         <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 overflow-y-auto">
-            <div className="bg-card text-card-foreground rounded-[2.5rem] border border-border p-8 w-full max-w-lg my-auto">
+            <div className="bg-card text-card-foreground rounded-xl border border-border p-8 w-full max-w-lg my-auto">
                 <div className="flex justify-between items-center mb-6">
                     <h3 className="text-2xl font-bold font-raj capitalize text-foreground">
                         Edit Ball {overNum}.{displayBallNum || ballNum}
@@ -210,12 +242,26 @@ function EditBallModal({ ball, overNum, ballNum, displayBallNum, onSave, onClose
                         </div>
                     </div>
 
-                    {/* Wicket */}
+                    {/* Wicket: how the batter was out; Undo adds or takes away a wicket */}
                     <div>
-                        <label className="text-sm font-bold text-muted-foreground mb-2 block">Wicket</label>
-                        <select aria-label="Wicket" value={wicket} onChange={e => setWicket(e.target.value)} className="w-full bg-background border border-input rounded-xl p-3 text-foreground font-bold outline-none capitalize">
-                            {["", "bowled", "caught", "lbw", "run out", "stumped", "hit wicket"].map(w => <option key={w} value={w} className="bg-card">{w || "No Wicket"}</option>)}
-                        </select>
+                        {ball.isWicket ? (
+                            <>
+                                <label className="text-sm font-bold text-muted-foreground mb-2 block">Wicket</label>
+                                <select aria-label="Wicket" value={wicket} onChange={e => setWicket(e.target.value)} className="w-full bg-background border border-input rounded-xl p-3 text-foreground font-bold outline-none">
+                                    {wicketOptions(savedWicket, nonStrikerOut).map(w => <option key={w.value} value={w.value} className="bg-card">{w.label}</option>)}
+                                </select>
+                            </>
+                        ) : (
+                            <p className="text-sm font-bold text-muted-foreground mb-2">Wicket</p>
+                        )}
+                        <p className="mt-2 text-sm text-muted-foreground">
+                            {nonStrikerOut && "The non-striker was out, so this cannot be caught, bowled, LBW, stumped or hit wicket. "}
+                            {ball.isWicket
+                                ? nonStrikerOut
+                                    ? "To change who was out or take the wicket away, undo back to this ball and score it again."
+                                    : "To take this wicket away, undo back to this ball and score it again."
+                                : "No wicket. To add a wicket, undo back to this ball and score it again."}
+                        </p>
                     </div>
 
                     {/* Commentary Fields */}

@@ -76,8 +76,9 @@ Tri-series ki tareekh par tarteeb: [07-TRI-SERIES.md](07-TRI-SERIES.md) §3.
 | ID | Kaam | Branch | Mukammal jab | Size | Depend |
 |---|---|---|---|---|---|
 | T5.1 | Match/tournament share card + WhatsApp (R12) | `feat/share-match` | Crawler test | M | T0.9 |
-| T5.2 | Sitemap, meta, JSON-LD. Per-route meta, canonical aur Organization JSON-LD **MERGED** PR #110, noindex #111, `/news` meta #113, dynamic sitemap #114, **deploy 30 Nov**. Server meta (WhatsApp/Facebook preview) aur JSON-LD types: design D5 **MERGED** PR #152, deploy aur nginx (runbook §11) baqi. Player pages sitemap mein hon ya nahi: faisla baqi | `feat/seo-public` | Sirf public records | M | — |
+| T5.2 | Sitemap, meta, JSON-LD. Per-route meta, canonical aur Organization JSON-LD **MERGED** PR #110, noindex #111, `/news` meta #113, dynamic sitemap #114, **deploy 30 Nov**. Server meta (WhatsApp/Facebook preview) aur JSON-LD types: design D5 **MERGED** PR #152, deploy aur nginx (runbook §11) baqi. Player pages sitemap se bahar (faisla 21 Dec) | `feat/seo-public` | Sirf public records | M | — |
 | T5.3 | Madad `?`, audio, WhatsApp help (R13, R17) | `feat/help` | Har MUST screen par | M | F4 |
+| | *22 Dec 2026:* "?" aur "Ask on WhatsApp" bane (`feat/whatsapp-help`, #184): club banana, Matches, match setup, scoring. Tasveerein aur Urdu awaaz (R17) baqi | | | | |
 | T5.4 | Scorer QR/link (R18) | `feat/scorer-invite` | 2 tap mein scorer lage | M | — |
 | T5.5 | Phone login (R16) | `feat/phone-login` | Code aaye, had lage | M | F3 |
 | T5.6 | Email notifications: **sirf email, push nahi** (R20) | `feat/email-notify` | Match shuru/khatam, scorer chuna gaya; 1 waqia = 1 email; unsubscribe | M | T0.9 (email test) |
@@ -95,7 +96,7 @@ Tri-series ki tareekh par tarteeb: [07-TRI-SERIES.md](07-TRI-SERIES.md) §3.
 
 ### M7 Kamai (baad mein)
 Sponsor org/overlay + report · Pro flags · AdSense sirf public (scoring aur minors par nahi) · payment demand sabit hone par.
-AdSense ki jagah design D6 (#154) mein ban gayi, ads band hain. D6 player pages par bhi ad rakhta hai; school ke khilari minors ho sakte hain, is liye ads on karne se pehle faisla: player pages par ads rahein ya hatein ([HANDOFF](HANDOFF.md) Prompt 6).
+AdSense ki jagah design D6 (#154) mein ban gayi, ads band hain. Player pages par ads nahi (faisla 21 Dec): school ke khilari minors ho sakte hain. Ads on karna [HANDOFF](HANDOFF.md) Prompt 6 hai.
 
 ### M8 Local browse (Cricinfo se seekh, [10-LOCAL-BROWSE.md](10-LOCAL-BROWSE.md))
 | ID | Kaam | Mukammal jab | Size | Depend |
@@ -190,3 +191,21 @@ Merge ke baad halat `TAYYAR → MERGED`; deploy aur jaanch ke baad row COMPLETED
 8-11 Dec: design plan [07-DESIGN-ARCHITECTURE.md](../brand/07-DESIGN-ARCHITECTURE.md) (#142, 23 purani files ki safai ke saath) aur us ke marhale D0 #143, D1 #145, D2 #147, D3 #149, D4 #150 MERGED. 8 Dec ki har org type wali QA ke gaps: #144 (sign-up par ek hi club), #146 (scoring innings ki tarteeb mein), #148 (club vs club fixture visiting club ko), #151 (doosre CricAll club ki team se match ki request) MERGED. Koi deploy nahi.
 
 12-15 Dec: D5 #152 (har public link ka apna title, description aur tasveer; T5.2 ka hissa), D6 #154 aur #155 (ads ki jagah har screen ke liye, ads band), #153 (tournament mein doosre club ki team sirf us ke accept par), #156 (player, team, club page load par nahi hilte), #157 (ek team wala club tournament bana sake) MERGED, CI hara. 16 Dec: #158 (scoring ke chhote bugs: tez tap, no-ball ball faced, FoW over, "c Fielder b Bowler", card par overs) #160 (crease par khade batters scorecard par) aur #161 (wicket ke baad partnership sahi jori ke neeche) MERGED, master `ce60039`. VPS band, is liye **deploy baqi** (rollback point `225036a`); deploy ke saath nginx ka ek baar ka kaam (runbook §11). Design plan ke §10 paimane (ratchet 0, Lighthouse, axe, 5 users) aur D4 ka baaqi: [HANDOFF](HANDOFF.md) Prompt 7 aur 8.
+
+16-18 Dec: yeh sab MERGED hua, CI hara, master `b557a12`. Deploy ab bhi baqi hai (VPS band).
+- **Scoring aur match page:**
+  - #162: head-to-head average mein asli em dash.
+  - #165: wicket ke baad koi stand "current" nahi.
+  - #168: commentary overs 0.1-0.6, naya batter crease par.
+  - #171: ball edit karne ke baad innings sahi. Wicket sirf Undo se; edit 409 `EDIT_WICKET_USE_UNDO` deta hai.
+  - #173: Analytics wheel ka Total light mode mein nazar aata hai.
+- **D4 ka baaqi:**
+  - #163: Members "Adding…".
+  - #164: roots API 400.
+  - #166: club dashboard kit par.
+  - #167: Account, My players, club settings template E par.
+  - #169: Admin `TeamProfile.jsx` hataya.
+  - #170: Admin lint `.jsx` bhi dekhta hai.
+  - #172: CHANGELOG links.
+  - Admin ke hath bane buttons wala kaam Abid ne 17 Dec ko chhor diya. Ratchet ab bhi ginti neeche hi jaane deta hai.
+- **Bekaar purana match view:** #174 aur #175 ne hataya.

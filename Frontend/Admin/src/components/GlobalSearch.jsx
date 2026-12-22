@@ -84,7 +84,7 @@ export default function GlobalSearch() {
             </div>
 
             {isOpen && (results.events.length > 0 || results.teams.length > 0 || results.players.length > 0) && (
-                <div className="absolute z-[100] mt-2 max-h-[70vh] w-full overflow-hidden overflow-y-auto rounded-xl border border-border bg-popover text-popover-foreground shadow-md">
+                <div className="absolute z-[100] mt-2 max-h-[70vh] w-full overflow-hidden overflow-y-auto rounded-xl border border-border bg-popover text-popover-foreground shadow-lg">
                     {results.events.length > 0 && (
                         <div>
                             <div className="bg-muted px-4 py-2 border-b border-border">

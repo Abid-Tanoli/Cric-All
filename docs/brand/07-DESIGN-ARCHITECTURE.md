@@ -71,7 +71,7 @@ Qaida: `pages/` mein `shadow-*`, `rounded-2xl/3xl`, `font-black`, `italic`, grad
 
 | Scale | Values | Kahan |
 |---|---|---|
-| Rang | tokens.css ke naam (skill ki table). `cric-*` / `ui-*` alias chalte rahenge, naye kaam mein nahi; codemod se dheere dheere badlenge | Sab |
+| Rang | tokens.css ke naam (skill ki table). Purane `cric-*` / `ui-*` naam 21 Dec 2026 ko codemod se khatam (#179): ab un ki koi CSS nahi banti | Sab |
 | Surface | Sirf 3: `background` (page), `card` (card), `muted` (halka bhara: track, hover). Night band sirf Home hero aur match score band | Sab |
 | Elevation | 0 = border (har card, tile, list) · 1 = `shadow-md` sirf menu, popover, sticky bottom bar, toast · 2 = `shadow-lg` sirf dialog aur sheet | Sab |
 | Radius | 8px `rounded-lg`: button, input, select, tab · 12px `rounded-xl`: card, tile, tasveer · `rounded-full`: badge, avatar, segmented track | Sab |
@@ -125,9 +125,9 @@ Ek dev-only page `/_kit` sab patterns 360/768/1280 par dikhaye, taake naya page 
 | Zone | Phone (<640) | Tablet (640-1023) | Desktop (≥1024) | Pages |
 |---|---|---|---|---|
 | Z1 list ke beech | Pehla 6th row ke baad, phir har ~2 screen (takreeban 1,500px) ke baad; 300x250 | 728x90 | 728x90 | List pages (A) |
-| Z2 detail ke andar | Stat tiles ke baad, 300x250 | 728x90 | 728x90 | Team, club, player, series (B) |
+| Z2 detail ke andar | Stat tiles ke baad, 300x250 | 728x90 | 728x90 | Team, club, series (B) |
 | Z3 match | Pehli innings ke scorecard ke baad, 300x250 | 728x90 | Rail mein (Z4) | Match (C) |
-| Z4 desktop rail | nahi | nahi | 1280+ par daayen ek hi unit: 300x600 (na bhare to 300x250), header ke neeche sticky | B aur C |
+| Z4 desktop rail | nahi | nahi | 1280+ par daayen ek hi unit: 300x600 (na bhare to 300x250), header ke neeche sticky | B (player ke siwa) aur C |
 | Z5 Home | Latest results ke baad, 300x250 | 728x90 | Daayen column mein 300x250 | Home |
 
 **Qaide:**
@@ -135,6 +135,7 @@ Ek dev-only page `/_kit` sab patterns 360/768/1280 par dikhaye, taake naya page 
 - Ad aur kisi button ya link ke beech kam az kam 24px (galti se click AdSense policy ke khilaf hai). 100px wala margin hata kar 24-32px.
 - "Advertisement" label 14px, muted.
 - Score band, BottomNav aur sticky Submit bar ke saath ya upar kabhi nahi. Anchor aur vignette (Auto ads) band: phone par anchor ad BottomNav ko dhak deta hai.
+- Player page par ad nahi (Abid, 21 Dec 2026): kai khilari school ke bache hain aur app ko umar pakki nahi pata.
 - Khali page (empty state, error, 404) par ad nahi (policy: content ke baghair ad nahi).
 - Ginti (faisla 3): phone par content ki lambai ke hisaab se, har ~2 screen ke baad ek, max 3 (chhote page par 1). Tablet aur desktop par max 2 in-content + rail. Owner pages 1. Forms, scoring, auth aur khali pages 0.
 - Page ke upar banner, anchor, vignette aur popup kabhi nahi: pehli screen sirf content.
@@ -172,11 +173,21 @@ Har PR: tests, build, 360/768/1280 light + dark screenshots, `03-UI-UX.md` §9, 
 
 D5 baaqi marhalon se alag files chhoota hai, is liye D1 ke saath chal sakta hai.
 
-**Halat (15 Dec 2026):** D0 se D6 tak sab merge (#143, #145, #147, #149, #150, #152, #154), saath mein #156 (detail pages load par nahi hilte). Koi deploy nahi: VPS band hai. §10 ke paimane abhi poore nahi. Ratchet: shadow 189, bigRadius 133, `font-black` 606, italic 30, gradient 2, Night band 44, purane colour naam 1,799, page ke hath bane buttons 253. Lighthouse aur axe deploy ke baad live par naapne hain. 5 users ka test baaqi hai. Agla kaam [HANDOFF](../product/HANDOFF.md) Prompt 7 (D4 ka baaqi) aur Prompt 8 (ratchet neeche); ads on karna Prompt 6.
+**Halat (21 Dec 2026):**
+- D0 se D6 tak sab merge ho chuke (#143, #145, #147, #149, #150, #152, #154). Saath mein #156 (detail pages load par nahi hilte) aur D4 ka baaqi kaam (#163, #164, #166, #167, #169, #170) bhi.
+- Koi deploy nahi hua, kyunki VPS band hai.
+- Ratchet neeche aa gaya (teen PR: purani Home aur Series files, colour naam, phir type aur surfaces). Ginti ab:
+  - bigRadius, `font-black`, italic, gradient, purane colour naam: 0
+  - shadow 20: sab tairne wali cheezein (menu, dialog, sheet, toast, install banner) aur un ki dark mode CSS
+  - Night band 6: Home hero, match score band, wagon wheel ka ground, aur live score ka toast (3). Toast ka rang Abid ka faisla hai
+  - page ke hath bane buttons 224 (paimana nahi, sirf neeche ja sakti hai)
+- Lighthouse aur axe deploy ke baad live par naapne hain. 5 users ka test baaqi hai.
+- Ads on karna [HANDOFF](../product/HANDOFF.md) Prompt 6 hai.
 
 ## 10. Kaise pata chalega ke theek ho gaya
 
-- Ratchet: cards par shadow 0, `rounded-2xl/3xl` 0, `font-black` 0, `italic` 0, gradient 0, `pages/` mein apna `<button>` 0.
+- Ratchet: cards par shadow 0, `rounded-2xl/3xl` 0, `font-black` 0, `italic` 0, gradient 0.
+- `pages/` mein apna `<button>`: koi naya nahi, aur ginti sirf neeche jaye. 0 ka target 17 Dec 2026 ko Abid ne hata diya. Admin ke purane buttons badalne ka alag kaam nahi hoga, sirf jab koi page kisi aur wajah se chhua jaye.
 - Lighthouse (phone): Accessibility 95+, SEO 100, Best practices 95+, CLS 0.1 se kam, ads ke saath.
 - axe: 0 serious.
 - Har page 360px par: sideways scroll nahi, main button pehli screen mein.

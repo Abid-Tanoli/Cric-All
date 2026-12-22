@@ -105,14 +105,14 @@ export default function ImagePicker({ value = [], onChange, max = MAX_IMAGES, di
             <SafeImage
               src={toAbsoluteMediaUrl(item?.url)}
               alt={item?.alt || "Attached image"}
-              className="h-20 w-20 rounded-xl border border-cric-border object-cover"
+              className="h-20 w-20 rounded-xl border border-border object-cover"
             />
             <button
               type="button"
               onClick={() => removeAt(index)}
               disabled={disabled}
               aria-label="Remove image"
-              className="absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full bg-destructive text-sm font-black text-destructive-foreground shadow disabled:opacity-60"
+              className="absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full bg-destructive text-sm font-bold text-destructive-foreground disabled:opacity-60"
             >
               ×
             </button>
@@ -121,8 +121,8 @@ export default function ImagePicker({ value = [], onChange, max = MAX_IMAGES, di
 
         {canAdd ? (
           <label
-            className={`flex h-20 w-20 cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-cric-border bg-cric-bg text-center text-sm font-black capitalize text-cric-muted ${
-              disabled || uploading ? "opacity-60" : "hover:border-cric-accent"
+            className={`flex h-20 w-20 cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-border bg-background text-center text-sm font-bold capitalize text-muted-foreground ${
+              disabled || uploading ? "opacity-60" : "hover:border-link"
             }`}
           >
             <span className="text-xl" aria-hidden="true">
@@ -142,7 +142,7 @@ export default function ImagePicker({ value = [], onChange, max = MAX_IMAGES, di
         ) : null}
       </div>
 
-      <p className="mt-2 text-sm font-semibold text-cric-muted">
+      <p className="mt-2 text-sm font-semibold text-muted-foreground">
         {value.length}/{max} images · JPG, PNG or WebP · up to 5 MB each
       </p>
       {error ? (

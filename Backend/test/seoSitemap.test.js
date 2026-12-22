@@ -16,6 +16,7 @@ import TeamOrganization from "../src/models/TeamOrganization.js";
 import Team from "../src/models/Team.js";
 import Tournament from "../src/models/Tournament.js";
 import Match from "../src/models/Match.js";
+import Player from "../src/models/Player.js";
 
 // The dynamic sitemap (GET /api/seo/sitemap.xml) may only name pages a guest
 // can already reach from the public lists: detail-by-id URLs stay reachable on
@@ -124,6 +125,15 @@ test("lists the club, team, tournament and match pages a guest can already open"
       `${SITE}/teams/${doc.teamB._id}`,
     ].sort(),
   );
+});
+
+test("names no player: a school-age player whose age group nobody set reads as Open", async () => {
+  const player = await Player.create({ name: "Hamza Ali", role: "Batsman", team: doc.teamA._id });
+  assert.equal(player.ageGroup, "Open");
+  clearSitemapCache();
+  const xml = renderSitemapXml(await publicSitemapEntries());
+  assert.ok(!xml.includes(String(player._id)));
+  assert.ok(!xml.includes("/players"));
 });
 
 test("leaves out private, closed, hidden-team, draft, fixture-named and upcoming records", async () => {

@@ -1,12 +1,12 @@
 import React from "react";
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { render, screen, fireEvent } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
-import { teamOfInnings } from "../utils/matchHelpers";
+import { inningsOfTeam, teamOfInnings } from "../utils/matchHelpers";
 import SummaryTab from "../components/SummaryTab";
 import MatchSummaryCard from "../components/MatchSummaryCard";
 import Summary from "../pages/Summary";
-import Series from "../pages/Series";
+import { FixtureCard } from "../pages/tournament/MatchList";
 import { api } from "../services/api";
 
 // Innings are stored in batting order; `teams` is the fixture order. These views
@@ -15,7 +15,6 @@ import { api } from "../services/api";
 
 vi.mock("../services/api", () => ({ api: { get: vi.fn() } }));
 vi.mock("../services/socket", () => ({ initSocket: () => ({ on: vi.fn(), off: vi.fn(), emit: vi.fn() }) }));
-vi.mock("../components/BlogGallery", () => ({ default: () => null }));
 
 const baldia = { _id: "bal", name: "Baldia Zalmi", shortName: "BAL" };
 const khan = { _id: "kha", name: "Khan Associates", shortName: "KHA" };
@@ -91,32 +90,51 @@ describe("/summary page", () => {
       </MemoryRouter>,
     );
 
-    const card = async (name) => (await screen.findByRole("heading", { level: 3, name })).parentElement.parentElement.textContent;
+    const card = async (name) => (await screen.findByRole("heading", { level: 2, name })).closest("section").textContent;
     expect(await card("Khan Associates")).toContain("235/10");
     expect(await card("Baldia Zalmi")).toContain("232/10");
   });
 });
 
-describe("series page results", () => {
-  it("credits each innings to the team that batted it", async () => {
-    api.get.mockImplementation((url) => {
-      if (url === "/series/s1") return Promise.resolve({ data: { _id: "s1", name: "Baldia Cup", matches: [match] } });
-      if (url === "/series/s1/matches") return Promise.resolve({ data: { live: [], completed: [match], upcoming: [] } });
-      if (url === "/matches/m1") return Promise.resolve({ data: match });
-      return Promise.reject(new Error(`not mocked: ${url}`));
-    });
+describe("inningsOfTeam", () => {
+  it("finds the innings by the team that batted it", () => {
+    expect(inningsOfTeam(match, baldia, 0)).toBe(match.innings[1]);
+    expect(inningsOfTeam(match, khan, 1)).toBe(match.innings[0]);
+  });
+
+  it("matches a team given only by id", () => {
+    const byId = { ...match, innings: [{ team: "kha", runs: 30 }, { team: "bal", runs: 0 }] };
+    expect(inningsOfTeam(byId, baldia, 0)).toBe(byId.innings[1]);
+  });
+
+  it("uses the position only when the innings do not name a team", () => {
+    const unnamed = { teams: [baldia, khan], innings: [{ runs: 30 }, { runs: 0 }] };
+    expect(inningsOfTeam(unnamed, baldia, 0)).toBe(unnamed.innings[0]);
+  });
+
+  it("returns nothing for a team that has not batted", () => {
+    const oneSide = { teams: [baldia, khan], innings: [{ team: khan, runs: 30 }] };
+    expect(inningsOfTeam(oneSide, baldia, 0)).toBeNull();
+  });
+});
+
+describe("tournament page results", () => {
+  const card = (fixture) =>
     render(
-      <MemoryRouter initialEntries={["/series/s1"]}>
-        <Routes>
-          <Route path="/series/:seriesId" element={<Series />} />
-        </Routes>
+      <MemoryRouter>
+        <FixtureCard match={fixture} />
       </MemoryRouter>,
     );
+  const row = (name) => screen.getByText(name).parentElement.parentElement.textContent;
 
-    fireEvent.click(await screen.findByRole("button", { name: "Fixtures & Results" }));
-    await screen.findByRole("heading", { name: /Results \(1\)/ });
+  it("credits each innings to the team that batted it", () => {
+    card(match);
+    expect(row("KHA")).toContain("235/10");
+    expect(row("BAL")).toContain("232/10");
+  });
 
-    const row = (name) => screen.getByText(name).parentElement.parentElement.textContent;
+  it("does the same when the innings names its team only by id", () => {
+    card({ ...match, innings: match.innings.map((innings) => ({ ...innings, team: innings.team._id })) });
     expect(row("KHA")).toContain("235/10");
     expect(row("BAL")).toContain("232/10");
   });

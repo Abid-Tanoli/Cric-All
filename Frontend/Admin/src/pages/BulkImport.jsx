@@ -1,9 +1,7 @@
 import React, { useState } from 'react';
 import api from '../services/api';
-import { useLocation } from 'react-router-dom';
 
 const BulkImport = () => {
-    const location = useLocation();
     const [activeTab, setActiveTab] = useState('players');
     const [file, setFile] = useState(null);
     const [uploading, setUploading] = useState(false);

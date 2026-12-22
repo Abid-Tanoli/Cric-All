@@ -1,6 +1,7 @@
 import React from 'react';
 import ImpactPlayerSetup from './ImpactPlayerSetup';
 import { useScoringAdapters } from '../../ScoringAdapters';
+import { HelpButton } from '../../../ui/patterns/HelpButton';
 
 const FORMATS = [
   { value: 'Tape Ball', label: 'Tape Ball', overs: 8, maxBowlerOvers: null, powerplayDefault: false, powerplayOvers: 2 },
@@ -167,7 +168,7 @@ const MatchSetupWizard = ({
 
     return (
         <div className="min-h-screen bg-background text-foreground transition-colors duration-300 flex flex-col items-center justify-center p-3 sm:p-6 lg:p-8 overflow-x-hidden">
-            <div className="w-full max-w-4xl bg-card rounded-xl sm:rounded-[2rem] lg:rounded-[4rem] border border-border p-4 sm:p-8 lg:p-16 relative overflow-hidden">
+            <div className="w-full max-w-4xl bg-card rounded-xl border border-border p-4 sm:p-8 lg:p-16 relative overflow-hidden">
                 <div className="absolute top-0 left-0 w-full h-2 bg-link"></div>
 
                 <div className="flex flex-col gap-4 sm:flex-row sm:justify-between sm:items-center mb-8 lg:mb-16">
@@ -181,7 +182,10 @@ const MatchSetupWizard = ({
                             }
                         </p>
                     </div>
-                    <button onClick={() => setSelectedMatch(null)} className="score-touch-btn text-sm font-bold text-muted-foreground hover:text-foreground border border-border px-4 sm:px-6 py-3 rounded-full self-start sm:self-auto">Exit Setup</button>
+                    <div className="flex items-center gap-2 self-start sm:self-auto">
+                        <HelpButton topic="matchSetup" />
+                        <button onClick={() => setSelectedMatch(null)} className="score-touch-btn text-sm font-bold text-muted-foreground hover:text-foreground border border-border px-4 sm:px-6 py-3 rounded-full">Exit Setup</button>
+                    </div>
                 </div>
 
                 {wizardStep === 1 && allowFormatEdit && (
@@ -312,7 +316,7 @@ const MatchSetupWizard = ({
                                 powerplayOvers: ppEnabled ? ppOvers : 0,
                             })}
                             disabled={!setupState.matchFormat}
-                            className={`score-touch-btn w-full py-4 sm:py-6 lg:py-8 rounded-xl sm:rounded-[2rem] lg:rounded-[2.5rem] font-bold font-raj text-lg sm:text-2xl italic tracking-tighter capitalize shadow-lg transition-all ${
+                            className={`score-touch-btn w-full py-4 sm:py-6 lg:py-8 rounded-xl font-bold font-raj text-lg sm:text-2xl tracking-tighter capitalize transition-all ${
                                 setupState.matchFormat
                                     ? 'bg-link text-link-foreground'
                                     : 'bg-black/10 text-muted-foreground cursor-not-allowed'
@@ -525,7 +529,7 @@ const MatchSetupWizard = ({
                             <button
                                 onClick={handleSavePlayingXI}
                                 disabled={!canSavePlayingXIs}
-                                className={`score-touch-btn w-full py-4 sm:py-6 lg:py-8 rounded-xl sm:rounded-[2rem] lg:rounded-[2.5rem] font-bold font-raj text-lg sm:text-2xl italic tracking-tighter capitalize transition-all ${
+                                className={`score-touch-btn w-full py-4 sm:py-6 lg:py-8 rounded-xl font-bold font-raj text-lg sm:text-2xl tracking-tighter capitalize transition-all ${
                                     canSavePlayingXIs
                                         ? 'bg-link text-link-foreground'
                                         : 'bg-black/10 text-muted-foreground cursor-not-allowed'
@@ -577,7 +581,7 @@ const MatchSetupWizard = ({
                             </div>
                         </div>
                         <div className="space-y-3">
-                            <button onClick={handleSaveToss} className="score-touch-btn w-full py-4 sm:py-6 lg:py-8 rounded-xl sm:rounded-[2rem] lg:rounded-[2.5rem] bg-link text-link-foreground font-bold font-raj text-lg sm:text-2xl transition-colors">Confirm Toss</button>
+                            <button onClick={handleSaveToss} className="score-touch-btn w-full py-4 sm:py-6 lg:py-8 rounded-xl bg-link text-link-foreground font-bold font-raj text-lg sm:text-2xl transition-colors">Confirm Toss</button>
                             <button
                                 onClick={() => setWizardStep?.(2)}
                                 className="score-touch-btn w-full py-3 rounded-xl border border-border text-sm font-bold capitalize text-muted-foreground hover:text-foreground"
@@ -613,7 +617,7 @@ const MatchSetupWizard = ({
                                 </select>
                             </div>
                         </div>
-                        <button onClick={handleSaveOpeners} className="score-touch-btn w-full py-4 sm:py-6 lg:py-8 rounded-xl sm:rounded-[2rem] lg:rounded-[2.5rem] bg-link text-link-foreground font-bold font-raj text-lg sm:text-2xl transition-colors">Start Live Scoring</button>
+                        <button onClick={handleSaveOpeners} className="score-touch-btn w-full py-4 sm:py-6 lg:py-8 rounded-xl bg-link text-link-foreground font-bold font-raj text-lg sm:text-2xl transition-colors">Start Live Scoring</button>
                         {onBackToBreak && (
                             <button
                                 type="button"

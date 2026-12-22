@@ -7,12 +7,56 @@ import Review from "../models/Review.js";
 import MatchOfficial from "../models/MatchOfficial.js";
 import { getIO, emitBallUpdate, emitMatchStatusChange, emitWicketAlert, emitMilestoneAlert, emitInningsComplete, emitDRSUpdate, emitUmpireSignal } from "../socket/socket.js";
 import { runPostMatchPipeline } from "../services/postMatch.js";
+import { isPrivateDraft } from "./matchController.js";
+import { inningsTotals } from "../services/tournamentStats.js";
+
+// An innings' fours and sixes as its scorecard has them, the same count the
+// tournament pages make. Scoring also keeps its own count, but a ball edit
+// never touched it, so it fell out of step (21 Dec 2026).
+function boundaryFigures(innings) {
+  const { fours, sixes } = inningsTotals(innings || {});
+  return { fours, sixes, totalBoundaries: fours + sixes, boundaryRuns: fours * 4 + sixes * 6 };
+}
+
+// The stands of one innings, in the shape these routes have always sent (the
+// Partnership collection's fields). They come from the match's own stands,
+// which scoring, undo and edit keep right (#161). The separate Partnership
+// collection dropped the wicket ball and each stand's first ball, so scoring no
+// longer writes it. It is read only for an old match with no stands of its own.
+const STAND_FIELDS = "manualDraft isDraft opponentRequest.status innings.partnerships";
+
+async function inningsStands(req) {
+  const { id, inning } = req.params;
+  const inningNo = parseInt(inning, 10);
+  const match = await Match.findById(id).select(STAND_FIELDS).lean();
+  if (match && isPrivateDraft(req, match)) return { hidden: true };
+  const stands = match?.innings?.[inningNo - 1]?.partnerships || [];
+  if (!stands.length) {
+    const stored = await Partnership.find({ matchId: id, inning: inningNo }).sort({ wicketNumber: 1 }).lean();
+    return { stands: stored };
+  }
+  return {
+    stands: stands.map((p, idx) => ({
+      _id: p._id,
+      matchId: match._id,
+      inning: inningNo,
+      // The same wicket number the Partnerships tab shows.
+      wicketNumber: p.wicket || p.endedAt || p.startedAt || idx + 1,
+      batsman1Id: p.batsman1 ?? null,
+      batsman2Id: p.batsman2 ?? null,
+      runs: p.runs || 0,
+      balls: p.balls || 0,
+      // Only the last stand can be open; a wicket closes it (endedAt).
+      isActive: idx === stands.length - 1 && !p.endedAt,
+    })),
+  };
+}
 
 export async function getMatchPartnerships(req, res) {
   try {
-    const { id, inning } = req.params;
-    const partnerships = await Partnership.find({ matchId: id, inning: parseInt(inning) }).sort({ wicketNumber: 1 });
-    res.json(partnerships);
+    const { hidden, stands } = await inningsStands(req);
+    if (hidden) return res.status(404).json({ message: "Match not found" });
+    res.json(stands);
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
@@ -20,9 +64,9 @@ export async function getMatchPartnerships(req, res) {
 
 export async function getActivePartnership(req, res) {
   try {
-    const { id, inning } = req.params;
-    const partnership = await Partnership.findOne({ matchId: id, inning: parseInt(inning), isActive: true });
-    res.json(partnership || {});
+    const { hidden, stands } = await inningsStands(req);
+    if (hidden) return res.status(404).json({ message: "Match not found" });
+    res.json(stands.find((p) => p.isActive) || {});
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
@@ -142,6 +186,13 @@ export async function getMatchAnalytics(req, res) {
         analytics.inning2Balls = inning2.balls || 0;
         analytics.inning2Target = inning2.target || 0;
       }
+      [inning1, inning2].forEach((inn, i) => {
+        const { fours, sixes, totalBoundaries, boundaryRuns } = boundaryFigures(inn);
+        analytics[`totalFoursInning${i + 1}`] = fours;
+        analytics[`totalSixesInning${i + 1}`] = sixes;
+        analytics[`totalBoundariesInning${i + 1}`] = totalBoundaries;
+        analytics[`boundaryRunsInning${i + 1}`] = boundaryRuns;
+      });
     }
     
     res.json(analytics);
@@ -158,29 +209,24 @@ export async function getMatchBoundaries(req, res) {
     const match = await Match.findById(id);
     const inning1 = match?.innings[0];
     const inning2 = match?.innings[1];
+    const [first, second] = [boundaryFigures(inning1), boundaryFigures(inning2)];
     
     res.json({
       inning1: {
-        fours: analytics?.totalFoursInning1 || 0,
-        sixes: analytics?.totalSixesInning1 || 0,
-        totalBoundaries: analytics?.totalBoundariesInning1 || 0,
-        boundaryRuns: analytics?.boundaryRunsInning1 || 0,
+        ...first,
         totalRuns: inning1?.runs || 0,
         dotBallPercent: analytics?.dotBallPercentInning1 || 0
       },
       inning2: {
-        fours: analytics?.totalFoursInning2 || 0,
-        sixes: analytics?.totalSixesInning2 || 0,
-        totalBoundaries: analytics?.totalBoundariesInning2 || 0,
-        boundaryRuns: analytics?.boundaryRunsInning2 || 0,
+        ...second,
         totalRuns: inning2?.runs || 0,
         dotBallPercent: analytics?.dotBallPercentInning2 || 0
       },
       total: {
-        fours: (analytics?.totalFoursInning1 || 0) + (analytics?.totalFoursInning2 || 0),
-        sixes: (analytics?.totalSixesInning1 || 0) + (analytics?.totalSixesInning2 || 0),
-        totalBoundaries: (analytics?.totalBoundariesInning1 || 0) + (analytics?.totalBoundariesInning2 || 0),
-        boundaryRuns: (analytics?.boundaryRunsInning1 || 0) + (analytics?.boundaryRunsInning2 || 0)
+        fours: first.fours + second.fours,
+        sixes: first.sixes + second.sixes,
+        totalBoundaries: first.totalBoundaries + second.totalBoundaries,
+        boundaryRuns: first.boundaryRuns + second.boundaryRuns
       }
     });
   } catch (err) {

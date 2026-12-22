@@ -66,6 +66,8 @@ services:
         # Public contact address for the User /contact page. Empty shows the
         # in-app "Report an issue" fallback instead of a broken mailto link.
         VITE_CONTACT_EMAIL: ${VITE_CONTACT_EMAIL:-}
+        # CricAll's help number for "Ask on WhatsApp". Empty hides the button.
+        VITE_HELP_WHATSAPP: ${VITE_HELP_WHATSAPP:-}
     container_name: cricall-user-frontend
     restart: unless-stopped
     ports:
