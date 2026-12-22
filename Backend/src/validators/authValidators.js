@@ -3,6 +3,7 @@ import { BATTING_POSITIONS } from "../constants/battingPositions.js";
 import { isValidPhone, normalizePhone } from "../utils/phone.js";
 import { isValidEmailSyntax, normalizeEmail } from "../utils/emailPolicy.js";
 import { locationLabels, locationRefs } from "./locationSchemas.js";
+import { BATTING_STYLES, BOWLING_STYLES, PLAYING_ROLES } from "./playerValidators.js";
 
 // Auth request validation.
 //
@@ -69,12 +70,16 @@ export const registerSchema = z
     // unexpected keys at the top level.
     playerProfile: z
       .object({
-        playingRole: z.string().max(60).optional(),
+        // Bound to the same enums the self-service player form and Player.js
+        // use, so a registration cannot store a role or style the rest of the
+        // app does not recognise. Optional (old clients may omit them); an
+        // unknown value is a 400 instead of a Mongoose validation error.
+        playingRole: z.enum(PLAYING_ROLES).optional(),
         // Optional, but if a client sends it, it must be a known value. An
         // empty string means "not set" and is dropped by the controller.
         battingPosition: z.enum(["", ...BATTING_POSITIONS]).optional(),
-        battingStyle: z.string().max(60).optional(),
-        bowlingStyle: z.string().max(60).optional(),
+        battingStyle: z.enum(BATTING_STYLES).optional(),
+        bowlingStyle: z.enum(BOWLING_STYLES).optional(),
         category: z.string().max(60).optional(),
         subCategory: z.string().max(60).optional(),
         ageGroup: z.string().max(30).optional(),

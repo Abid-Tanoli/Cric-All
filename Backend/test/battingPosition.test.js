@@ -24,6 +24,9 @@ import {
   createPlayerSchema,
   updatePlayerSchema,
   adminUpdatePlayerSchema,
+  PLAYING_ROLES,
+  BATTING_STYLES,
+  BOWLING_STYLES,
 } from "../src/validators/playerValidators.js";
 import { registerSchema } from "../src/validators/authValidators.js";
 import {
@@ -110,6 +113,83 @@ test("registration applies the same enum to playerProfile.battingPosition", () =
     playerProfile: { playingRole: "Batsman", battingPosition: "sweeper" },
   });
   assert.strictEqual(invalid.success, false);
+});
+
+test("registration applies the player form enums to playerProfile.playingRole", () => {
+  const base = {
+    name: "New Person",
+    email: "new-person-roles@openctest.dev",
+    password: "password-123",
+  };
+  for (const value of PLAYING_ROLES) {
+    const result = registerSchema.safeParse({
+      ...base,
+      playerProfile: { playingRole: value },
+    });
+    assert.strictEqual(result.success, true, value);
+  }
+
+  const invalid = registerSchema.safeParse({
+    ...base,
+    playerProfile: { playingRole: "Goalkeeper" },
+  });
+  assert.strictEqual(invalid.success, false);
+  assert.ok(
+    invalid.error.issues.some((issue) => issue.path.join(".") === "playerProfile.playingRole"),
+    "the error points at playingRole"
+  );
+});
+
+test("registration applies the player form enums to playerProfile.battingStyle", () => {
+  const base = {
+    name: "New Person",
+    email: "new-person-bat@openctest.dev",
+    password: "password-123",
+  };
+  for (const value of BATTING_STYLES) {
+    const result = registerSchema.safeParse({
+      ...base,
+      playerProfile: { battingStyle: value },
+    });
+    assert.strictEqual(result.success, true, value);
+  }
+
+  const invalid = registerSchema.safeParse({
+    ...base,
+    playerProfile: { battingStyle: "Ambidextrous" },
+  });
+  assert.strictEqual(invalid.success, false);
+  assert.ok(
+    invalid.error.issues.some((issue) => issue.path.join(".") === "playerProfile.battingStyle"),
+    "the error points at battingStyle"
+  );
+});
+
+test("registration applies the player form enums to playerProfile.bowlingStyle", () => {
+  const base = {
+    name: "New Person",
+    email: "new-person-bowl@openctest.dev",
+    password: "password-123",
+  };
+  for (const value of BOWLING_STYLES) {
+    const result = registerSchema.safeParse({
+      ...base,
+      playerProfile: { bowlingStyle: value },
+    });
+    assert.strictEqual(result.success, true, value);
+  }
+
+  for (const bad of ["Underarm", "Right-arm Fastish", "right-arm fast", ""]) {
+    const invalid = registerSchema.safeParse({
+      ...base,
+      playerProfile: { bowlingStyle: bad },
+    });
+    assert.strictEqual(invalid.success, false, bad);
+    assert.ok(
+      invalid.error.issues.some((issue) => issue.path.join(".") === "playerProfile.bowlingStyle"),
+      "the error points at bowlingStyle"
+    );
+  }
 });
 
 test("both public projections whitelist battingPosition", () => {
