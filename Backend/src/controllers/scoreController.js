@@ -22,6 +22,7 @@ import { strikeAfterEdit, STRIKER_ONLY_DISMISSALS } from "../services/scoring/st
 import { moveToOtherBatter, shotsByBall, layOutShots, syncDeliveries } from "../services/scoring/ballEdits.js";
 import { rebuildPartnerships } from "../services/scoring/partnerships.js";
 import { resultFigures, settleResultAfterEdit } from "../services/scoring/editResult.js";
+import { editedWicketProblem, freeHitsAfterEdit, isFreeHitBall } from "../services/scoring/freeHit.js";
 import { inningsOrderProblem, laterInningsProblem } from "../services/scoring/inningsOrder.js";
 
 // Match-level AI commentary is opt-in. Documents saved before the field existed
@@ -1960,6 +1961,13 @@ export const editBall = async (req, res) => {
         message: "The non-striker was out on this ball, and only the batter on strike can be out that way. To change who was out, undo back to this ball and score it again.",
       });
     }
+    // Nor can a wicket stand on a ball it could not fall on: a batter bowled
+    // off a no-ball, or stumped on a free hit.
+    if (isWicket && (wicketType !== oldWicketType || !!isWide !== !!oldBall.isWide || !!isNoBall !== !!oldBall.isNoBall)) {
+      const onFreeHit = isFreeHitBall(innings, innings.oversHistory.indexOf(over), ballIdx);
+      const problem = editedWicketProblem({ isWicket, isWide, isNoBall }, wicketType, onFreeHit);
+      if (problem) return res.status(409).json(problem);
+    }
 
     // The ball as scoring stores it: runs off the bat in `runs`, the extra's
     // own runs in `extraRuns` (a wide's 1 included).
@@ -2068,6 +2076,11 @@ export const editBall = async (req, res) => {
     const wasMaiden = isMaidenOver(over.balls);
 
     over.balls[ballIdx] = newBall;
+
+    // A no-ball gives the next ball a free hit, and a ball that is no longer
+    // one takes it away.
+    const freeHits = freeHitsAfterEdit(innings, overIdx, ballIdx);
+    if (freeHits.refused) return res.status(409).json(freeHits.refused);
 
     // An odd run more or less puts the other batter on strike, so the balls
     // after this one are theirs.

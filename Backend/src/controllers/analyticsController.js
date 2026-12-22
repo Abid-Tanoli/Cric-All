@@ -8,6 +8,15 @@ import MatchOfficial from "../models/MatchOfficial.js";
 import { getIO, emitBallUpdate, emitMatchStatusChange, emitWicketAlert, emitMilestoneAlert, emitInningsComplete, emitDRSUpdate, emitUmpireSignal } from "../socket/socket.js";
 import { runPostMatchPipeline } from "../services/postMatch.js";
 import { isPrivateDraft } from "./matchController.js";
+import { inningsTotals } from "../services/tournamentStats.js";
+
+// An innings' fours and sixes as its scorecard has them, the same count the
+// tournament pages make. Scoring also keeps its own count, but a ball edit
+// never touched it, so it fell out of step (21 Dec 2026).
+function boundaryFigures(innings) {
+  const { fours, sixes } = inningsTotals(innings || {});
+  return { fours, sixes, totalBoundaries: fours + sixes, boundaryRuns: fours * 4 + sixes * 6 };
+}
 
 // The stands of one innings, in the shape these routes have always sent (the
 // Partnership collection's fields). They come from the match's own stands,
@@ -177,6 +186,13 @@ export async function getMatchAnalytics(req, res) {
         analytics.inning2Balls = inning2.balls || 0;
         analytics.inning2Target = inning2.target || 0;
       }
+      [inning1, inning2].forEach((inn, i) => {
+        const { fours, sixes, totalBoundaries, boundaryRuns } = boundaryFigures(inn);
+        analytics[`totalFoursInning${i + 1}`] = fours;
+        analytics[`totalSixesInning${i + 1}`] = sixes;
+        analytics[`totalBoundariesInning${i + 1}`] = totalBoundaries;
+        analytics[`boundaryRunsInning${i + 1}`] = boundaryRuns;
+      });
     }
     
     res.json(analytics);
@@ -193,29 +209,24 @@ export async function getMatchBoundaries(req, res) {
     const match = await Match.findById(id);
     const inning1 = match?.innings[0];
     const inning2 = match?.innings[1];
+    const [first, second] = [boundaryFigures(inning1), boundaryFigures(inning2)];
     
     res.json({
       inning1: {
-        fours: analytics?.totalFoursInning1 || 0,
-        sixes: analytics?.totalSixesInning1 || 0,
-        totalBoundaries: analytics?.totalBoundariesInning1 || 0,
-        boundaryRuns: analytics?.boundaryRunsInning1 || 0,
+        ...first,
         totalRuns: inning1?.runs || 0,
         dotBallPercent: analytics?.dotBallPercentInning1 || 0
       },
       inning2: {
-        fours: analytics?.totalFoursInning2 || 0,
-        sixes: analytics?.totalSixesInning2 || 0,
-        totalBoundaries: analytics?.totalBoundariesInning2 || 0,
-        boundaryRuns: analytics?.boundaryRunsInning2 || 0,
+        ...second,
         totalRuns: inning2?.runs || 0,
         dotBallPercent: analytics?.dotBallPercentInning2 || 0
       },
       total: {
-        fours: (analytics?.totalFoursInning1 || 0) + (analytics?.totalFoursInning2 || 0),
-        sixes: (analytics?.totalSixesInning1 || 0) + (analytics?.totalSixesInning2 || 0),
-        totalBoundaries: (analytics?.totalBoundariesInning1 || 0) + (analytics?.totalBoundariesInning2 || 0),
-        boundaryRuns: (analytics?.boundaryRunsInning1 || 0) + (analytics?.boundaryRunsInning2 || 0)
+        fours: first.fours + second.fours,
+        sixes: first.sixes + second.sixes,
+        totalBoundaries: first.totalBoundaries + second.totalBoundaries,
+        boundaryRuns: first.boundaryRuns + second.boundaryRuns
       }
     });
   } catch (err) {
