@@ -1,23 +1,15 @@
 import React from "react";
 import { useSearchParams } from "react-router-dom";
-import OrgTypeFilter, { orgTypeFromSearchParams } from "./OrgTypeFilter";
+import OrgTypeFilter from "./OrgTypeFilter";
+import { orgTypeFromSearchParams } from "../utils/orgTypeParam";
 import { FilterSelect } from "./FilterBar";
+import { LEVELS } from "../utils/levelFilterLevels";
 import { isFeatureEnabled } from "../config/features";
 
 // T8.1 / docs/product/10-LOCAL-BROWSE.md §3.2: CricAll's local levels. Same
 // `?orgType=` URL value and API filter as OrgTypeFilter, so a shared link keeps
 // working. Brand refresh: one compact select in the page's FilterBar instead of
 // a block of pill chips.
-export const LEVELS = [
-  { value: "", label: "All" },
-  { value: "local_club", label: "Local clubs" },
-  { value: "registered_club", label: "Registered clubs" },
-  { value: "school", label: "Schools" },
-  { value: "college", label: "Colleges" },
-  { value: "university", label: "Universities" },
-  { value: "company", label: "Companies" },
-];
-
 /** The level select: "All levels" first, then the page's own options or LEVELS. */
 export function LevelSelect({ ariaLabel = "Level", options }) {
   const [searchParams, setSearchParams] = useSearchParams();

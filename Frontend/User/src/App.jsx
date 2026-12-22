@@ -3,7 +3,8 @@ import { BrowserRouter as Router, Routes, Route, useLocation } from "react-route
 import { ThemeProvider } from "./context/ThemeContext";
 import { CommunityConfigProvider } from "./community/CommunityConfigContext";
 import Header from "./components/Header";
-import BottomNav, { SCORING } from "./components/BottomNav";
+import BottomNav from "./components/BottomNav";
+import { SCORING } from "./utils/navPlaces";
 import NavRail from "./components/NavRail";
 import MoreSheet from "./components/MoreSheet";
 import { useHasLiveMatch } from "./hooks/useHasLiveMatch";

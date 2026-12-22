@@ -399,3 +399,7 @@ export const flattenCommentary = (match) => {
   allBalls.sort((a, b) => new Date(b.timestamp || 0) - new Date(a.timestamp || 0));
   return allBalls;
 };
+
+/** "Custom · 7 overs" for a Custom match, the type itself otherwise. */
+export const matchTypeLabel = (match) =>
+  match?.matchType === "Custom" && match.totalOvers ? `Custom · ${match.totalOvers} overs` : match?.matchType || "";

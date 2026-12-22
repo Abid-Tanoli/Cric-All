@@ -1,12 +1,12 @@
 import React from "react";
 import { ballChipText, ballChipTone } from "@shared/scoring/utils/plainCommentary";
 
-export const number = (value, fallback = 0) => {
+const number = (value, fallback = 0) => {
   const parsed = Number(value);
   return Number.isFinite(parsed) ? parsed : fallback;
 };
 
-export const ballRuns = (ball) => number(ball?.runs);
+const ballRuns = (ball) => number(ball?.runs);
 
 const deliverySequence = (ball, index) => {
   const candidates = [
@@ -22,7 +22,7 @@ const deliverySequence = (ball, index) => {
   return Number.isFinite(stamp) ? stamp : index;
 };
 
-export const orderedBallsForDisplay = (balls = []) =>
+const orderedBallsForDisplay = (balls = []) =>
   balls
     .map((ball, index) => ({ ball, index, sequence: deliverySequence(ball, index) }))
     .sort((a, b) => {
@@ -31,9 +31,9 @@ export const orderedBallsForDisplay = (balls = []) =>
     })
     .map((entry) => entry.ball);
 
-export const ballLabel = (ball) => ballChipText(ball);
+const ballLabel = (ball) => ballChipText(ball);
 
-export const ballClass = (ball) => {
+const ballClass = (ball) => {
   if (ball?.wicketCancelled) return "bg-primary text-primary-foreground ring-2 ring-destructive";
   const tone = ballChipTone(ball);
   if (tone === "wicket") return "bg-destructive text-destructive-foreground";
@@ -47,7 +47,7 @@ export const ballClass = (ball) => {
   return "bg-foreground text-card";
 };
 
-export const overRunsAndWickets = (over) => {
+const overRunsAndWickets = (over) => {
   const balls = over?.balls || [];
   const fallbackRuns = balls.reduce(
     (sum, ball) => sum + ballRuns(ball) + number(ball?.extraRuns) + number(ball?.penaltyRuns),
@@ -59,7 +59,7 @@ export const overRunsAndWickets = (over) => {
   };
 };
 
-export const groupHistoryByOver = (history = []) => {
+const groupHistoryByOver = (history = []) => {
   const overMap = new Map();
   history.forEach((ball) => {
     const overNumber = ball?.overNumber;
@@ -72,7 +72,7 @@ export const groupHistoryByOver = (history = []) => {
   return Array.from(overMap.values());
 };
 
-export const latestOversForDisplay = ({ overs = [], history = [] } = {}) => {
+const latestOversForDisplay = ({ overs = [], history = [] } = {}) => {
   const source = overs.length ? overs : groupHistoryByOver(history);
   return [...source]
     .sort((a, b) => number(b?.overNumber) - number(a?.overNumber))

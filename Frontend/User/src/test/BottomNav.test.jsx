@@ -2,7 +2,8 @@ import React from "react";
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import BottomNav, { opensKeyboard } from "../components/BottomNav";
+import BottomNav from "../components/BottomNav";
+import { opensKeyboard } from "../utils/navPlaces";
 
 const renderAt = (path, user = null) =>
   render(

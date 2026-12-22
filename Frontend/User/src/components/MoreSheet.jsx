@@ -4,7 +4,7 @@ import { Icon } from "@shared/ui/icons";
 import { Button, Dialog, DialogContent, DialogHeader, DialogTitle } from "@shared/ui/shadcn";
 import InstallAppButton from "./InstallAppButton";
 import { useBrowseSections } from "./siteSections";
-import { useTheme } from "../context/ThemeContext";
+import { useTheme } from "../context/useTheme";
 
 // "More" on phones and tablets (bottom bar / rail): the sections that are not
 // one of the five places, the theme, the account, and installing the app.

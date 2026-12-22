@@ -8,21 +8,8 @@ import { LOCATION_FILTER_LEVELS } from "../utils/locationFilterLevels";
 
 export { LOCATION_FILTER_LEVELS };
 
-/**
- * Reads the shareable location filters from the URL. Empty values are omitted,
- * so an unfiltered page sends exactly the same request it used to.
- */
-export function locationQueryFromSearchParams(searchParams) {
-  const query = {};
-  for (const level of LOCATION_FILTER_LEVELS) {
-    const value = searchParams.get(level);
-    if (value) query[level] = value;
-  }
-  return query;
-}
-
 /** True when the URL carries at least one location filter. */
-export function hasLocationFilter(searchParams) {
+function hasLocationFilter(searchParams) {
   return LOCATION_FILTER_LEVELS.some((level) => Boolean(searchParams.get(level)));
 }
 

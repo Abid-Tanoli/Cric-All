@@ -2,7 +2,8 @@ import React from 'react';
 import { describe, it, expect } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { MemoryRouter, useLocation, useSearchParams } from 'react-router-dom';
-import OrgTypeFilter, { orgTypeFromSearchParams } from '../components/OrgTypeFilter';
+import OrgTypeFilter from '../components/OrgTypeFilter';
+import { orgTypeFromSearchParams } from '../utils/orgTypeParam';
 
 function UrlProbe() {
   const location = useLocation();

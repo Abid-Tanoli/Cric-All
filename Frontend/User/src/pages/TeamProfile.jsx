@@ -12,12 +12,8 @@ import DetailPageSkeleton from '../components/DetailPageSkeleton';
 import { getMyOrgAccess, removeOrgTeamPlayers } from '../services/organizationApi';
 import { PERMISSIONS, can } from '../lib/orgUi';
 import { useStoredUser } from './auth/auth';
-import {
-  EMPTY_PERFORMERS,
-  PerformerCard,
-  TeamMatchRow,
-  formatDecimal,
-} from '../components/TeamOverviewCards';
+import { PerformerCard, TeamMatchRow } from '../components/TeamOverviewCards';
+import { EMPTY_PERFORMERS, formatDecimal } from '../utils/teamDisplay';
 import { Button } from '@shared/ui/shadcn';
 import AdSlot from '../components/ads/AdSlot';
 import {

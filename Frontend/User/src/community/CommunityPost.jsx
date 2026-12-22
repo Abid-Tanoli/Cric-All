@@ -23,7 +23,8 @@ import {
   sharePost,
   toggleLike,
 } from "../services/communityApi";
-import { Banner, card, dangerButton, input, label, primaryButton, secondaryButton } from "../pages/organization/orgStyles";
+import { Banner, card, input, label } from "../pages/organization/orgStyles";
+import { dangerButton, primaryButton, secondaryButton } from "../pages/organization/orgButtonClasses";
 import { Icon } from "@shared/ui/icons";
 
 // Full post view: body, media/video, like toggle, share menu, report, comments

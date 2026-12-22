@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { MatchForm, formatLabel } from "../pages/organization/OrgMatches";
+import { MatchForm } from "../pages/organization/OrgMatches";
+import { matchTypeLabel } from "../utils/matchHelpers";
 import { TournamentForm } from "../pages/organization/CompetitionForms";
 import { buildTournamentPayload, validateTournamentForm } from "../lib/orgCompetitions";
 import { createOrgMatch, updateOrgMatch } from "../services/organizationApi";
@@ -65,8 +66,8 @@ describe("Match form — custom overs", () => {
   });
 
   it("labels a Custom fixture with its overs", () => {
-    expect(formatLabel({ matchType: "Custom", totalOvers: 7 })).toBe("Custom · 7 overs");
-    expect(formatLabel({ matchType: "T20", totalOvers: 20 })).toBe("T20");
+    expect(matchTypeLabel({ matchType: "Custom", totalOvers: 7 })).toBe("Custom · 7 overs");
+    expect(matchTypeLabel({ matchType: "T20", totalOvers: 20 })).toBe("T20");
   });
 });
 

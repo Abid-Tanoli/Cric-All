@@ -11,7 +11,8 @@ import {
   friendlyWriteError,
 } from "./communityConfig";
 import ImagePicker from "./ImagePicker";
-import { Banner, input, label, primaryButton, secondaryButton } from "../pages/organization/orgStyles";
+import { Banner, input, label } from "../pages/organization/orgStyles";
+import { primaryButton, secondaryButton } from "../pages/organization/orgButtonClasses";
 
 // Create / edit a post.
 //

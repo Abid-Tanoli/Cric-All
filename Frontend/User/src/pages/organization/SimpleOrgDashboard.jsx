@@ -17,14 +17,14 @@ import OrgIssueReports from "./OrgIssueReports";
 // T2.4 / 03-UI-UX.md §5: the owner's 9 tabs become Home + 3 sections, phone
 // first. Every old screen is still reachable (Matches, Teams, or More) and each
 // keeps its own permission check.
-export const SECTIONS = [
+const SECTIONS = [
   { id: "home", label: "Home" },
   { id: "matches", label: "Matches" },
   { id: "teams", label: "Teams", permission: PERMISSIONS.MANAGE_TEAMS },
   { id: "more", label: "More" },
 ];
 
-export const MORE_ITEMS = [
+const MORE_ITEMS = [
   { id: "people", label: "People", hint: "Members and invitations" },
   { id: "details", label: "Club details", hint: "Name, logo, contact, privacy", permission: PERMISSIONS.MANAGE_ORG },
   { id: "reports", label: "My reports", hint: "Problems you reported", permission: PERMISSIONS.SCORE_MATCH },

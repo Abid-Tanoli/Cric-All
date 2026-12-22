@@ -2,9 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { battingPositionLabel } from "@shared/battingPositions.js";
 import { EntityCard } from "@shared/ui/patterns";
-
-// playingRole is the field the app saves; `role` is free text older records carry.
-export const playerRoleOf = (player) => player?.playingRole || player?.role || "";
+import { playerRoleOf } from "../lib/playerFields";
 
 /**
  * One player in the Players grid: the whole card opens the profile. Photo or

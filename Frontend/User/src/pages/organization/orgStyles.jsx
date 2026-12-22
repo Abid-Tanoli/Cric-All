@@ -10,7 +10,7 @@
 // out as a card, headings, alerts) and use the same --ui-* tokens.
 
 import { Children, cloneElement, isValidElement, useId } from "react";
-import { Input, Label, NativeSelect, Textarea, buttonVariants, cn } from "@shared/ui/shadcn";
+import { Input, Label, NativeSelect, Textarea, cn } from "@shared/ui/shadcn";
 
 export const card = "rounded-ui border border-border bg-card p-4 text-foreground sm:p-6";
 export const cardSubtle = "rounded-ui border border-border bg-background p-4";
@@ -25,12 +25,6 @@ export const label = "flex items-center gap-2 font-semibold text-foreground mb-1
 
 /** Extra classes for a kit Button that replaces a danger button. */
 export const dangerText = "text-destructive hover:text-destructive";
-
-// Button classes for pages that still render a plain <button> (Account, My
-// players, Community...): the kit Button look, allowed to wrap on a phone.
-export const primaryButton = cn(buttonVariants(), "whitespace-normal text-center");
-export const secondaryButton = cn(buttonVariants({ variant: "outline" }), "whitespace-normal text-center");
-export const dangerButton = cn(buttonVariants({ variant: "outline", size: "sm" }), "whitespace-normal text-center", dangerText);
 
 export const chip =
   "rounded-full border border-border bg-background px-3 py-1 text-sm font-bold capitalize text-muted-foreground";
@@ -145,5 +139,3 @@ export function Banner({ kind = "info", children }) {
   const cls = kind === "error" ? alertError : kind === "success" ? alertSuccess : alertInfo;
   return <div className={cls}>{children}</div>;
 }
-
-export default { card, cardSubtle, input, label, primaryButton, secondaryButton, dangerButton, chip };

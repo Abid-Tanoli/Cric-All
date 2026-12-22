@@ -13,4 +13,17 @@ export const teamShortName = (team) => {
   return teamInitials(team?.name);
 };
 
+// What the team and club pages show before (or without) a performers list.
+export const EMPTY_PERFORMERS = {
+  topRunScorer: null,
+  topWicketTaker: null,
+  bestStrikeRate: null,
+  bestPlayers: [],
+};
+
+/** A rate with two decimals; anything that is not a number shows 0.00. */
+export function formatDecimal(value) {
+  return Number.isFinite(Number(value)) ? Number(value).toFixed(2) : "0.00";
+}
+
 export default { teamInitials, teamShortName };

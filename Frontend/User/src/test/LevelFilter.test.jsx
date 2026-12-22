@@ -2,7 +2,8 @@ import React from "react";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter, useLocation } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import LevelFilter, { LEVELS } from "../components/LevelFilter";
+import LevelFilter from "../components/LevelFilter";
+import { LEVELS } from "../utils/levelFilterLevels";
 import Live from "../pages/Live";
 import { api } from "../services/api";
 
@@ -16,7 +17,7 @@ vi.mock("../services/api", () => ({ api: { get: vi.fn() } }));
 vi.mock("../services/socket", () => ({ initSocket: () => ({ on: vi.fn(), off: vi.fn() }) }));
 vi.mock("../components/LiveNavbar", () => ({ default: () => null }));
 vi.mock("../components/cricapi/LiveMatchesSection", () => ({ default: () => null }));
-vi.mock("../components/LocationFilters", () => ({ default: () => null, locationQueryFromSearchParams: () => ({}) }));
+vi.mock("../components/LocationFilters", () => ({ default: () => null }));
 
 function Url() {
   const { search } = useLocation();

@@ -11,7 +11,8 @@ import {
 } from "../services/organizationApi";
 import { useStoredUser, notifyMembershipChanged } from "./auth/auth";
 import { PERMISSIONS, can, formatDate, roleLabel } from "../lib/orgUi";
-import { Banner, card, eyebrow, primaryButton, secondaryButton } from "./organization/orgStyles";
+import { Banner, card, eyebrow } from "./organization/orgStyles";
+import { primaryButton, secondaryButton } from "./organization/orgButtonClasses";
 import IssueReportButton from "../components/IssueReportButton";
 import OrgOverview from "./organization/OrgOverview";
 import OrgMembers from "./organization/OrgMembers";

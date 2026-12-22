@@ -6,10 +6,7 @@ import Players from "../pages/Players";
 import { api } from "../services/api";
 
 vi.mock("../services/api", () => ({ api: { get: vi.fn() } }));
-vi.mock("../components/LocationFilters", () => ({
-  default: () => null,
-  locationQueryFromSearchParams: () => ({}),
-}));
+vi.mock("../components/LocationFilters", () => ({ default: () => null }));
 
 const player = { _id: "p1", name: "Imran Baloch", role: "Batsman" };
 

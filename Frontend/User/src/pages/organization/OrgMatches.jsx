@@ -25,6 +25,7 @@ import { formatDate, roleLabels } from "../../lib/orgUi";
 import { Banner, Field, cardSubtle, eyebrow, sectionTitle } from "./orgStyles";
 import { Button, Card, Dialog, DialogContent, DialogFooter, DialogTitle, Input, NativeSelect } from "@shared/ui/shadcn";
 import { HelpButton } from "@shared/ui/patterns";
+import { matchTypeLabel } from "../../utils/matchHelpers";
 
 // "Custom" (T1.3): the owner types the overs; every other type fixes its own.
 const MATCH_TYPES = ["T10", "T20", "6 Overs", "8 Overs", "ODI", "Test", "Tape Ball", "Super Over", "Custom"];
@@ -35,10 +36,6 @@ const BALL_TYPES = [
   { value: "tape", label: "Tape ball" },
   { value: "tennis", label: "Tennis ball" },
 ];
-
-/** "Custom · 7 overs" for a Custom match, the type itself otherwise. */
-export const formatLabel = (match) =>
-  match?.matchType === "Custom" && match.totalOvers ? `Custom · ${match.totalOvers} overs` : match?.matchType || "";
 
 const emptyMatch = {
   teamA: "", teamB: "", matchType: "T20", venue: "", startAt: "", eventId: "", useAiCommentary: false,
@@ -1398,7 +1395,7 @@ export default function OrgMatches({ orgId, events = [], canManage = true, canSc
                       {teamName(first)} v {teamName(second)}
                     </p>
                     <p className="mt-1 text-sm font-semibold text-muted-foreground">
-                      {formatLabel(match)}
+                      {matchTypeLabel(match)}
                       {match.venue ? ` · ${match.venue}` : ""}
                       {match.startAt ? ` · ${formatDate(match.startAt)}` : " · Date not set"}
                       {match.event ? ` · ${match.event.name}` : ""}
