@@ -898,3 +898,32 @@ sudo systemctl reload nginx
 
 The app works the same without this block; only link previews go back to the
 home page's title and picture.
+
+## 12. Help WhatsApp number (any time, one line)
+
+The "?" on hard screens has an "Ask on WhatsApp" button that stays hidden
+until the build knows CricAll's help number. The number is not a secret and is
+not in the code; it is a build value of `user-frontend`.
+
+1. Make sure WhatsApp (Business) is set up on that number first: a link to a
+   number without WhatsApp opens an error page.
+2. Edit `~/cric-all/.env` with the server's editor (`nano .env`) and add one
+   line. Any way of writing the number works; `0300-1234567` and
+   `+92 300 1234567` both become `923001234567`:
+
+   ```dotenv
+   VITE_HELP_WHATSAPP=<the help number>
+   ```
+
+3. Rebuild the User app only:
+
+   ```bash
+   docker compose --profile local-mongo up -d --build user-frontend
+   ```
+
+4. Check: open Create an organization, tap the "?" beside the title. The sheet
+   must show "Ask on WhatsApp", and the button must open a chat with the number.
+
+**To change or remove the number:** edit or empty that line and rebuild
+`user-frontend` the same way. An empty value hides the button again; the steps
+still show.

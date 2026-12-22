@@ -118,6 +118,16 @@
 | `net.stuck` | A ball was not saved. Get help | ایک گیند نہیں گئی۔ مدد لیں |
 | `net.otherDevice` | Someone else is scoring | کوئی اور اسکور کر رہا ہے |
 
+## Madad (`?` sheet)
+"?" ki sheet: English qadam [helpTopics.js](../../Frontend/Shared/ui/patterns/helpTopics.js) mein hain, neeche har screen ki ek Urdu line.
+| key | English | Urdu madad |
+|---|---|---|
+| `help.createClub` | Create your club | نام اور شہر لکھیں، پھر کلب بنائیں۔ |
+| `help.newMatch` | Add a match | اپنی ٹیم اور دوسری ٹیم چنیں، پھر اوور اور تاریخ لکھیں۔ |
+| `help.matchSetup` | Set up the match | دونوں ٹیمیں چنیں، ٹاس لکھیں، پھر اسکورنگ شروع کریں۔ |
+| `help.scoring` | Score a ball | ہر گیند کے رن دبائیں، پھر بھیجیں۔ غلطی ہو تو پچھلی گیند واپس لیں۔ |
+| `help.whatsapp` | Ask on WhatsApp | واٹس ایپ پر پوچھیں |
+
 ## Ghaltiyan (kya hua + kya karein)
 | code | English | Urdu madad |
 |---|---|---|
