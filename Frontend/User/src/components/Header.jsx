@@ -5,7 +5,7 @@ import InstallAppButton from "./InstallAppButton";
 import { resendVerification } from "../pages/auth/auth";
 import { featureFlags } from "../config/features";
 import { useBrowseSections } from "./siteSections";
-import { bottomNavTabs } from "./BottomNav";
+import { bottomNavTabs } from "../utils/navPlaces";
 import LiveDot, { LiveNowText } from "./LiveDot";
 import BrandMark from "@shared/branding/BrandMark";
 import { Icon } from "@shared/ui/icons";

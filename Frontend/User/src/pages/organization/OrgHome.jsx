@@ -12,7 +12,7 @@ const SHOWN = 5;
 const teamName = (team) => team?.shortName || team?.name || "TBD";
 
 /** Live matches first, then the next upcoming ones by start time. */
-export function matchesToShow(items = []) {
+function matchesToShow(items = []) {
   const live = items.filter((m) => IN_PLAY.has(m.status));
   const upcoming = items
     .filter((m) => m.status === "upcoming")

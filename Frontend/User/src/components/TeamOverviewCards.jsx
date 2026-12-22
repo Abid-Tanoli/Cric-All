@@ -13,23 +13,12 @@ import { formatOvers } from '../utils/matchHelpers';
 
 const idOf = (v) => v?._id || v?.id || v;
 
-export const EMPTY_PERFORMERS = {
-  topRunScorer: null,
-  topWicketTaker: null,
-  bestStrikeRate: null,
-  bestPlayers: [],
-};
-
 /** Date and time in the visitor's own locale; an undated fixture says so. */
-export function formatMatchWhen(startAt) {
+function formatMatchWhen(startAt) {
   if (!startAt) return 'Date to be confirmed';
   const when = new Date(startAt);
   if (Number.isNaN(when.getTime())) return 'Date to be confirmed';
   return when.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
-}
-
-export function formatDecimal(value) {
-  return Number.isFinite(Number(value)) ? Number(value).toFixed(2) : '0.00';
 }
 
 // A live match can hold an innings record for the side that has not batted

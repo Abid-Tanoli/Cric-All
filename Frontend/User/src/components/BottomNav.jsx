@@ -2,34 +2,11 @@ import React, { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Icon } from "@shared/ui/icons";
 import LiveDot, { LiveNowText } from "./LiveDot";
+import { SCORING, bottomNavTabs, opensKeyboard } from "../utils/navPlaces";
 
 // Brand refresh, plan step 3 (docs/brand/03-PLAN.md): one navigation model on
 // every screen size, the same five places everywhere. Phones (< 640px) get
 // this bottom bar; tablets get NavRail; desktops get the links in Header.
-
-// The live scoring screens use the whole screen; a tab bar there invites a
-// wrong tap in the middle of an over.
-export const SCORING = /^\/organization\/[^/]+\/matches\/[^/]+\/score(\/|$)/;
-
-/** A field that brings up the phone keyboard (the bar would sit on top of it). */
-export function opensKeyboard(el) {
-  if (!el || typeof el !== "object") return false;
-  if (el.isContentEditable || el.tagName === "TEXTAREA") return true;
-  if (el.tagName !== "INPUT") return false;
-  return /^(text|search|email|tel|url|number|password|date|time|datetime-local)?$/.test(el.type || "");
-}
-
-/** The four places. Signed out, "My club" is "Join". "More" is a fifth button, not a place. */
-export function bottomNavTabs(user) {
-  return [
-    { id: "home", label: "Home", to: "/", icon: "house", active: (path) => path === "/" },
-    { id: "matches", label: "Matches", to: "/live", icon: "ball", active: (path) => /^\/(live|match|matches|summary)(\/|$)/.test(path) },
-    { id: "tournaments", label: "Tournaments", to: "/tournaments", icon: "trophy", active: (path) => /^\/(tournaments|series)(\/|$)/.test(path) },
-    user
-      ? { id: "club", label: "My club", to: "/organization", icon: "users", active: (path) => /^\/organization(\/|$)/.test(path) }
-      : { id: "club", label: "Join", to: "/register", icon: "userPlus", active: (path) => path === "/register" || path === "/login" },
-  ];
-}
 
 // "Tournaments" is the longest label (about 82px at 14px); the columns give it
 // room and keep "More" narrow, so every label stays 14px at 360px wide.

@@ -2,7 +2,7 @@ import React from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Icon } from "@shared/ui/icons";
 import BrandMark from "@shared/branding/BrandMark";
-import { SCORING, bottomNavTabs } from "./BottomNav";
+import { SCORING, bottomNavTabs } from "../utils/navPlaces";
 import LiveDot, { LiveNowText } from "./LiveDot";
 
 // Tablets (640-1023px): the same five places as the phone's bottom bar, as a

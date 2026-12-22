@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { useMediaList } from "./PhotosTab";
+import { useMediaList } from "./useMediaList";
 
 function Panel({ children }) {
   return <div className="bg-card rounded-xl border border-border p-8 text-center">{children}</div>;

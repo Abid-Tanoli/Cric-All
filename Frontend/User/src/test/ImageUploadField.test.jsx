@@ -1,7 +1,8 @@
 import React from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
-import ImageUploadField, { imageUploadPath } from "../components/ImageUploadField.jsx";
+import ImageUploadField from "../components/ImageUploadField.jsx";
+import { imageUploadPath } from "../utils/imageUploadPath";
 
 const uploadOrgImage = vi.fn();
 const deleteOrgImage = vi.fn();

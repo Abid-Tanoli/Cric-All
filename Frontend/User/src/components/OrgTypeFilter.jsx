@@ -1,16 +1,9 @@
 import React from "react";
 import { useSearchParams } from "react-router-dom";
-import { ORG_TYPES, ORG_TYPE_VALUES } from "../../../Shared/orgTypes.js";
+import { ORG_TYPES } from "../../../Shared/orgTypes.js";
+import { orgTypeFromSearchParams } from "../utils/orgTypeParam";
 
 const ALL = "all";
-
-/** Read a validated orgType (single value or comma list) from the URL. */
-export function orgTypeFromSearchParams(searchParams) {
-  const raw = String(searchParams?.get?.("orgType") || "").trim();
-  if (!raw || raw.toLowerCase() === ALL) return "";
-  const values = raw.split(",").map((value) => value.trim()).filter((value) => ORG_TYPE_VALUES.includes(value));
-  return [...new Set(values)].join(",");
-}
 
 /**
  * The shared organization-type control. It is URL-persisted so a filtered view

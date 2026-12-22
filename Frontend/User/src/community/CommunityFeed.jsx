@@ -5,7 +5,8 @@ import PostCard from "./PostCard";
 import ShareMenu from "./ShareMenu";
 import { KINDS, friendlyWriteError } from "./communityConfig";
 import { getFeed, sharePost, toggleLike } from "../services/communityApi";
-import { Banner, primaryButton } from "../pages/organization/orgStyles";
+import { Banner } from "../pages/organization/orgStyles";
+import { primaryButton } from "../pages/organization/orgButtonClasses";
 import FilterBar, { FilterSelect } from "../components/FilterBar";
 
 // Public community feed with cursor pagination ("Load more") and a kind filter.

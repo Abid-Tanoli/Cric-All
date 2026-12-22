@@ -3,7 +3,8 @@ import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import { MemoryRouter, useLocation } from "react-router-dom";
 import LocationSelect from "../../../Shared/components/LocationSelect.jsx";
-import LocationFilters, { locationQueryFromSearchParams } from "../components/LocationFilters";
+import LocationFilters from "../components/LocationFilters";
+import { locationQueryFromSearchParams } from "../utils/locationFilterLevels";
 
 const TREE = {
   country: [{ _id: "pk", name: "Pakistan", type: "country" }],

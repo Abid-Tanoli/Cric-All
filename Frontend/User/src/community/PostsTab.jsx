@@ -5,7 +5,8 @@ import PostCard from "./PostCard";
 import ShareMenu from "./ShareMenu";
 import { friendlyWriteError } from "./communityConfig";
 import { getPlayerPosts, getTeamPosts, sharePost } from "../services/communityApi";
-import { Banner, secondaryButton } from "../pages/organization/orgStyles";
+import { Banner } from "../pages/organization/orgStyles";
+import { secondaryButton } from "../pages/organization/orgButtonClasses";
 
 // Posts tab for a team or player profile.
 //

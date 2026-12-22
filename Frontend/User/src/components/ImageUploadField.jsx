@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import SafeImage from "../../../Shared/components/SafeImage.jsx";
 import { API_BASE_URL } from "../../../Shared/config/env.js";
 import { deleteOrgImage, uploadOrgImage } from "../services/organizationApi";
+import { imageUploadPath } from "../utils/imageUploadPath";
 
 // Small reusable photo field for organization forms. The server does the real
 // validation (magic bytes, animated/pixel guards, resize and WebP encoding);
@@ -10,18 +11,6 @@ import { deleteOrgImage, uploadOrgImage } from "../services/organizationApi";
 
 const ACCEPT = "image/jpeg,image/png,image/webp";
 const MEDIA_ORIGIN = API_BASE_URL.replace(/\/api$/, "");
-
-export function imageUploadPath(data) {
-  const raw = String(data?.url || "");
-  if (raw.startsWith("/uploads/")) return raw;
-  try {
-    const parsed = new URL(raw);
-    if (parsed.pathname.startsWith("/uploads/")) return parsed.pathname;
-  } catch {
-    /* not a URL */
-  }
-  return "";
-}
 
 export default function ImageUploadField({
   orgId,

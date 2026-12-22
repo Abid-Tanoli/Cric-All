@@ -6,12 +6,8 @@ import NotFound from "./NotFound";
 import DetailPageSkeleton from "../components/DetailPageSkeleton";
 import { locationLine } from "../../../Shared/utils/locationDisplay.js";
 import { orgTypeIcon, orgTypeLabel, teamRoleLabel } from "../../../Shared/orgTypes.js";
-import {
-  EMPTY_PERFORMERS,
-  PerformerCard,
-  TeamMatchRow,
-  formatDecimal,
-} from "../components/TeamOverviewCards";
+import { PerformerCard, TeamMatchRow } from "../components/TeamOverviewCards";
+import { EMPTY_PERFORMERS, formatDecimal } from "../utils/teamDisplay";
 import { Button } from "@shared/ui/shadcn";
 import AdSlot from "../components/ads/AdSlot";
 import {

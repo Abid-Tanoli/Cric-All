@@ -68,6 +68,9 @@ export const PLAYER_CATEGORIES = [
 
 export const AGE_GROUPS = ["U-10", "U-13", "U-15", "U-17", "U-19", "Open"];
 
+// playingRole is the field the app saves; `role` is free text older records carry.
+export const playerRoleOf = (player) => player?.playingRole || player?.role || "";
+
 export default {
   PLAYING_ROLES,
   BATTING_STYLES,

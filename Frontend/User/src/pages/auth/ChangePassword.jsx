@@ -7,9 +7,8 @@ import {
   eyebrow,
   input,
   label,
-  primaryButton,
-  secondaryButton,
 } from "../organization/orgStyles";
+import { primaryButton, secondaryButton } from "../organization/orgButtonClasses";
 
 /**
  * Signed-in password change.

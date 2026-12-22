@@ -1,5 +1,5 @@
 import React from "react";
-import { useMediaList } from "./PhotosTab";
+import { useMediaList } from "./useMediaList";
 
 function embedUrl(media) {
   if (media.provider === "youtube" && media.videoId) {

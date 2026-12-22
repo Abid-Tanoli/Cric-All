@@ -6,7 +6,7 @@ import { api } from "../services/api";
 import SeriesCard from "../components/cricapi/SeriesCard";
 import Loader from "../components/cricapi/Loader";
 import ProviderErrorState from "../components/cricapi/ErrorState";
-import { orgTypeFromSearchParams } from "../components/OrgTypeFilter";
+import { orgTypeFromSearchParams } from "../utils/orgTypeParam";
 import LevelFilter from "../components/LevelFilter";
 import AgeFilter from "../components/AgeFilter";
 import { ClearFilters, FilterSelect } from "../components/FilterBar";

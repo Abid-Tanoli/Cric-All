@@ -18,7 +18,7 @@ vi.mock("../config/features", () => ({
 }));
 vi.mock("../services/api", () => ({ api: { get: vi.fn() } }));
 vi.mock("../services/cricApi", () => ({ getCricketProviderStatus: vi.fn(async () => ({ configured: false })) }));
-vi.mock("../components/LocationFilters", () => ({ default: () => null, locationQueryFromSearchParams: () => ({}) }));
+vi.mock("../components/LocationFilters", () => ({ default: () => null }));
 
 function Url() {
   const { search } = useLocation();

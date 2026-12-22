@@ -16,10 +16,7 @@ vi.mock("../services/api", () => ({ api: { get: vi.fn() } }));
 vi.mock("../services/socket", () => ({ initSocket: () => ({ on: vi.fn(), off: vi.fn() }) }));
 vi.mock("../components/LiveNavbar", () => ({ default: () => null }));
 vi.mock("../components/cricapi/LiveMatchesSection", () => ({ default: () => null }));
-vi.mock("../components/LocationFilters", () => ({
-  default: () => null,
-  locationQueryFromSearchParams: () => ({}),
-}));
+vi.mock("../components/LocationFilters", () => ({ default: () => null }));
 
 const daysFromNow = (days) => {
   const date = new Date();
