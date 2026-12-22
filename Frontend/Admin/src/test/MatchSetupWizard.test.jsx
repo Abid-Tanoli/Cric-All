@@ -6,7 +6,18 @@ vi.mock("../services/api", () => ({
   default: { put: vi.fn(), get: vi.fn() },
 }));
 
-import MatchSetupWizard from "../components/ScoreManagement/MatchSetupWizard";
+import api from "../services/api";
+import { ScoringAdaptersProvider } from "@shared/scoring/ScoringAdapters";
+import SharedMatchSetupWizard from "@shared/scoring/components/ScoreManagement/MatchSetupWizard";
+
+// The Admin scoring page gives the shared component these adapters.
+function MatchSetupWizard(props) {
+  return (
+    <ScoringAdaptersProvider value={{ api, allowFormatEdit: true, allowRuleEdit: true, allowSquadSetup: true }}>
+      <SharedMatchSetupWizard {...props} />
+    </ScoringAdaptersProvider>
+  );
+}
 
 const squadA = Array.from({ length: 19 }, (_, index) => ({
   _id: `a${index + 1}`,

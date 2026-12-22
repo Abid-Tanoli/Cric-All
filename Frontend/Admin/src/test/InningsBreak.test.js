@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   getInningsBreakData,
   shouldShowInningsBreak,
-} from '../utils/inningsBreak';
+} from '@shared/scoring/utils/inningsBreak';
 
 const finishedInnings = {
   team: 'teamA',

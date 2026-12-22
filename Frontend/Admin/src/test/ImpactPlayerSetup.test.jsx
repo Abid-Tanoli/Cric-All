@@ -6,9 +6,18 @@ import { render, screen } from "@testing-library/react";
 // shows a toast on success; both are mocked so the wording can be asserted.
 const { get, showToast } = vi.hoisted(() => ({ get: vi.fn(), showToast: vi.fn() }));
 vi.mock("../services/api", () => ({ default: { get } }));
-vi.mock("../components/Toast", () => ({ useToast: () => ({ showToast }) }));
+import api from "../services/api";
+import { ScoringAdaptersProvider } from "@shared/scoring/ScoringAdapters";
+import SharedImpactPlayerSetup from "@shared/scoring/components/ScoreManagement/ImpactPlayerSetup";
 
-import ImpactPlayerSetup from "../components/ScoreManagement/ImpactPlayerSetup";
+// The Admin scoring page gives the shared component these adapters.
+function ImpactPlayerSetup(props) {
+  return (
+    <ScoringAdaptersProvider value={{ api, showToast }}>
+      <SharedImpactPlayerSetup {...props} />
+    </ScoringAdaptersProvider>
+  );
+}
 
 const teamA = {
   _id: "t1",

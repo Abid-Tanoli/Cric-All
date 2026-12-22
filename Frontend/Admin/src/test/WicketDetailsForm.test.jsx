@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
-import WicketDetailsForm from '../components/ScoreManagement/WicketDetailsForm';
+import WicketDetailsForm from '@shared/scoring/components/ScoreManagement/WicketDetailsForm';
 
 const battingXI = [
   { _id: 'p1', name: 'Striker Sam' },

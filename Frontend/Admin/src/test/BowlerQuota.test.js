@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { getBowlerQuota, hasReachedBowlerQuota } from "../utils/bowlerQuota";
+import { getBowlerQuota, hasReachedBowlerQuota } from "@shared/scoring/utils/bowlerQuota";
 
 describe("Admin bowler quota display", () => {
   it("uses 4 overs for a 20-over T20 and 3 when the match overrides it", () => {

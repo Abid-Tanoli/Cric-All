@@ -55,8 +55,9 @@ h1, h2, h3, .font-raj {
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
 /* ─── Readable UI (T2.2) ───────────────────────────────────────────────────────
-   Opt-in tokens and classes for Frontend/Shared/ui (BigButton, Card, Field,
-   Sheet) and the shared kit. Only `.ui-*` classes and `--ui-*` tokens live
+   Opt-in tokens and `.ui-*` classes, first made for the old BigButton, Card,
+   Field and Sheet components (removed 22 Dec 2026; a few pages still use the
+   classes) and used by the shared kit. Only `.ui-*` classes and `--ui-*` tokens live
    here; the colour values come from tokens.css. Rules: 03-UI-UX.md sections
    4 and 9.
 
@@ -114,7 +115,7 @@ h1, h2, h3, .font-raj {
   --ui-radius: 12px;
 }
 
-/* BigButton: one primary per screen, the rest secondary. */
+/* Buttons: one primary per screen, the rest secondary. */
 .ui-button {
   display: inline-flex;
   align-items: center;

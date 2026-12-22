@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeBall, getScoringVisibility } from "../utils/scoringVisibility";
+import { describeBall, getScoringVisibility } from "@shared/scoring/utils/scoringVisibility";
 
 describe("getScoringVisibility", () => {
   it("hides analysis controls when AI commentary is off", () => {
