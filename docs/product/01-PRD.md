@@ -54,7 +54,7 @@ Aaj ka naap `03-UI-UX.md` §2 se. Naye paimane 5 asli logon ke test se ([08-TEST
 | R10 | Apni marzi ke overs (1–50) aur ball type | Owner UI se |
 | R11 | Data na mite | B4, B5 ke test pass |
 | R12 | WhatsApp par match bhejna | Link par sahi naam, score, tasveer |
-| R13 | Madad: har mushkil screen par "?" aur WhatsApp help | "?" ban gaya (#183); number server ki `.env` mein (`VITE_HELP_WHATSAPP`), runbook §12 |
+| R13 | Madad: har mushkil screen par "?" aur WhatsApp help | "?" ban gaya (#184); number server ki `.env` mein (`VITE_HELP_WHATSAPP`), runbook §12 |
 
 ### 5.2 SHOULD
 | ID | Zaroorat |

@@ -78,7 +78,7 @@ Tri-series ki tareekh par tarteeb: [07-TRI-SERIES.md](07-TRI-SERIES.md) §3.
 | T5.1 | Match/tournament share card + WhatsApp (R12) | `feat/share-match` | Crawler test | M | T0.9 |
 | T5.2 | Sitemap, meta, JSON-LD. Per-route meta, canonical aur Organization JSON-LD **MERGED** PR #110, noindex #111, `/news` meta #113, dynamic sitemap #114, **deploy 30 Nov**. Server meta (WhatsApp/Facebook preview) aur JSON-LD types: design D5 **MERGED** PR #152, deploy aur nginx (runbook §11) baqi. Player pages sitemap se bahar (faisla 21 Dec) | `feat/seo-public` | Sirf public records | M | — |
 | T5.3 | Madad `?`, audio, WhatsApp help (R13, R17) | `feat/help` | Har MUST screen par | M | F4 |
-| | *22 Dec 2026:* "?" aur "Ask on WhatsApp" bane (`feat/whatsapp-help`, #183): club banana, Matches, match setup, scoring. Tasveerein aur Urdu awaaz (R17) baqi | | | | |
+| | *22 Dec 2026:* "?" aur "Ask on WhatsApp" bane (`feat/whatsapp-help`, #184): club banana, Matches, match setup, scoring. Tasveerein aur Urdu awaaz (R17) baqi | | | | |
 | T5.4 | Scorer QR/link (R18) | `feat/scorer-invite` | 2 tap mein scorer lage | M | — |
 | T5.5 | Phone login (R16) | `feat/phone-login` | Code aaye, had lage | M | F3 |
 | T5.6 | Email notifications: **sirf email, push nahi** (R20) | `feat/email-notify` | Match shuru/khatam, scorer chuna gaya; 1 waqia = 1 email; unsubscribe | M | T0.9 (email test) |
