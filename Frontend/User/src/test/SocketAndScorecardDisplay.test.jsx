@@ -1,5 +1,5 @@
 import React from 'react'
-import { describe, it, expect, vi } from 'vitest'
+import { describe, it, expect } from 'vitest'
 import { render, screen, act } from '@testing-library/react'
 import SocketStatusIndicator from '../../../Shared/components/SocketStatusIndicator'
 import { getCrr, formatOverFigure } from '../utils/matchHelpers'

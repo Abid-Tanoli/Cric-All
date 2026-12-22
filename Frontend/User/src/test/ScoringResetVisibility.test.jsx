@@ -78,9 +78,11 @@ import ManageScore from "@shared/scoring/ManageScore";
 
 const adapters = (overrides = {}) => ({
   navigate: vi.fn(),
-  LinkComponent: ({ to, end, className, children, ...rest }) => (
-    <a href={to} className={typeof className === "function" ? className({}) : className} {...rest}>{children}</a>
-  ),
+  LinkComponent: (props) => {
+    // `end` is a NavLink prop; taking it out keeps it off the <a>.
+    const { to, end: _end, className, children, ...rest } = props;
+    return <a href={to} className={typeof className === "function" ? className({}) : className} {...rest}>{children}</a>;
+  },
   buildScorePath: (id, tab) => `/score/${id}/${tab || "live"}`,
   buildScoreListPath: () => "/score",
   buildEventsPath: () => "/events",

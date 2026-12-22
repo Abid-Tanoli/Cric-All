@@ -13,7 +13,7 @@ const ZONES = [
   { id: 'fine-leg', label: 'Fine Leg', angle: -50, color: '#eb6834' },
 ];
 
-export default function WagonZone({ matchId, match, innings = 0 }) {
+export default function WagonZone({ matchId, innings = 0 }) {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(false);
   const [filter, setFilter] = useState('all');

@@ -10,26 +10,25 @@ export default function Highlights() {
   const [loading, setLoading] = useState(true);
   const [activeFilter, setActiveFilter] = useState('all');
 
+  // First load. `loading` already starts true, so it is only switched off here.
   useEffect(() => {
+    const fetchAll = async () => {
+      try {
+        const [searchRes, iccRes, pcbRes] = await Promise.all([
+          api.get('/international/highlights?q=Pakistan').catch(() => ({ data: { data: [] } })),
+          api.get('/international/highlights/icc').catch(() => ({ data: { data: [] } })),
+          api.get('/international/highlights/pcb').catch(() => ({ data: { data: [] } })),
+        ]);
+        setVideos(searchRes.data.data || []);
+        setIccVideos(iccRes.data.data || []);
+        setPcbVideos(pcbRes.data.data || []);
+      } catch (e) {
+        console.error('Highlights fetch error:', e);
+      }
+      setLoading(false);
+    };
     fetchAll();
   }, []);
-
-  const fetchAll = async () => {
-    setLoading(true);
-    try {
-      const [searchRes, iccRes, pcbRes] = await Promise.all([
-        api.get('/international/highlights?q=Pakistan').catch(() => ({ data: { data: [] } })),
-        api.get('/international/highlights/icc').catch(() => ({ data: { data: [] } })),
-        api.get('/international/highlights/pcb').catch(() => ({ data: { data: [] } })),
-      ]);
-      setVideos(searchRes.data.data || []);
-      setIccVideos(iccRes.data.data || []);
-      setPcbVideos(pcbRes.data.data || []);
-    } catch (e) {
-      console.error('Highlights fetch error:', e);
-    }
-    setLoading(false);
-  };
 
   const handleSearch = async (e) => {
     e.preventDefault();

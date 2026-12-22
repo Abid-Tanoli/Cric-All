@@ -1,8 +1,8 @@
 import { useState, useEffect } from "react";
 import { api } from "../services/api";
-import { number, idOf, sameId, teamName, playerName, getTeamById, formatOvers, ordinal } from "../utils/matchHelpers";
+import { number, teamName, playerName, getTeamById, formatOvers, ordinal } from "../utils/matchHelpers";
 
-export default function PartnershipsTab({ match, innings, players }) {
+export default function PartnershipsTab({ match, players }) {
   const [partnershipData, setPartnershipData] = useState([]);
   const [loading, setLoading] = useState(true);
   const allInnings = match?.innings || [];
@@ -21,7 +21,7 @@ export default function PartnershipsTab({ match, innings, players }) {
           );
           setPartnershipData(results);
         }
-      } catch (err) {
+      } catch {
         try {
           const results = await Promise.all(
             allInnings.map((_, idx) =>

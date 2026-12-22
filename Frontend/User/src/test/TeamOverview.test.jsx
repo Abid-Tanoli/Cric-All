@@ -6,7 +6,7 @@
 // shows a sentence rather than a blank gap.
 import React from "react";
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import { render, screen, waitFor } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import { MemoryRouter, Routes, Route } from "react-router-dom";
 import TeamProfile from "../pages/TeamProfile";
 import { api } from "../services/api";
