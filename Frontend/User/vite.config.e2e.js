@@ -17,7 +17,7 @@ export default defineConfig({
       manifest: {
         name: 'CricAll',
         short_name: 'CricAll',
-        description: 'CricAll â€” live cricket scores, series and rankings',
+        description: 'CricAll — live cricket scores, series and rankings',
         theme_color: '#0f172a',
         background_color: '#0f172a',
         display: 'standalone',
@@ -33,7 +33,7 @@ export default defineConfig({
           {
             // Cache GET API responses with a NetworkFirst strategy so the last
             // successful response is shown when offline. Auth/login endpoints
-            // are excluded â€” login data must never be written to the cache.
+            // are excluded: login data must never be written to the cache.
             urlPattern: ({ url, request }) =>
               url.pathname.startsWith('/api') &&
               !url.pathname.startsWith('/api/auth') &&

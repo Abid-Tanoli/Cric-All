@@ -112,7 +112,7 @@ async function makeKnockout(admin) {
   const playerInA = await Player.create({ name: `OPENCODE_TEST Awards Batter ${counter}`, team: teamA._id });
   const playerInA2 = await Player.create({ name: `OPENCODE_TEST Awards All-rounder ${counter}`, team: teamA._id });
   const playerInB = await Player.create({ name: `OPENCODE_TEST Awards Bowler ${counter}`, team: teamB._id });
-  // Named in a squad but not on either team â€” the sort of stray id an award
+  // Named in a squad but not on either team: the sort of stray id an award
   // form must refuse.
   const outsider = await Player.create({ name: `OPENCODE_TEST Awards Outsider ${counter}`, team: teamC._id });
 
