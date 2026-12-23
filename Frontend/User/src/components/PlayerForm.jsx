@@ -1,5 +1,5 @@
 import React from "react";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { BATTING_POSITION_OPTIONS } from "@shared/battingPositions";
@@ -132,13 +132,15 @@ export default function PlayerForm({
   submitButtonText,
 }) {
   const schema = mode === "user" ? userSchema : adminSchema;
-  const { register, handleSubmit, setValue, watch, formState: { errors } } = useForm({
+  const { register, handleSubmit, setValue, control, formState: { errors } } = useForm({
     resolver: zodResolver(schema),
     defaultValues,
   });
 
-  const locationRefs = watch("locationRefs") || {};
-  const locationLabels = watch("locationLabels") || {};
+  // useWatch, not watch(): the React compiler cannot memoize around watch(),
+  // whose value changes without React knowing, so it would skip this form.
+  const locationRefs = useWatch({ control, name: "locationRefs" }) || {};
+  const locationLabels = useWatch({ control, name: "locationLabels" }) || {};
   const legacyCity = defaultValues?.address?.city || "";
   const legacyProvince = defaultValues?.address?.province || "";
 
