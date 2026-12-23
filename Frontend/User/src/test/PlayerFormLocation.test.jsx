@@ -52,6 +52,54 @@ describe("PlayerForm location integration", () => {
     expect(screen.getByPlaceholderText("District")).toHaveValue("");
   });
 
+  it("shows a saved place when editing, and hides the old address once a city is chosen", async () => {
+    mockTreeFetch();
+    render(
+      <PlayerForm
+        mode="admin"
+        onSubmit={vi.fn()}
+        defaultValues={{
+          address: { city: "Multan", province: "Punjab" },
+          locationRefs: { countryId: "pk", provinceId: "pb" },
+          locationLabels: { country: "Pakistan", province: "Punjab" },
+        }}
+      />
+    );
+
+    // The refs and labels the form starts with reach the place picker.
+    await waitFor(() => expect(screen.getByLabelText("Province / Territory")).toHaveValue("Punjab"));
+    expect(screen.getByText(/Saved address \(legacy\):/)).toHaveTextContent("Multan, Punjab");
+
+    // Picking a city updates the refs the form holds, so the picker and the
+    // old-address note follow without a reload.
+    fireEvent.change(screen.getByLabelText("District"), { target: { value: "Lahore" } });
+    await waitFor(() => expect(screen.getByPlaceholderText("District")).toHaveValue("Lahore"));
+    fireEvent.change(screen.getByLabelText("City / Tehsil"), { target: { value: "Lahore City" } });
+    await waitFor(() => expect(screen.queryByText(/Saved address \(legacy\):/)).toBeNull());
+    expect(screen.getByLabelText("City / Tehsil")).toHaveValue("Lahore City");
+  });
+
+  it("sends the chosen place with the form", async () => {
+    mockTreeFetch();
+    const onSubmit = vi.fn();
+    const { container } = render(<PlayerForm mode="admin" onSubmit={onSubmit} />);
+    const field = (name) => container.querySelector(`[name="${name}"]`);
+
+    fireEvent.change(screen.getByPlaceholderText("Enter full name"), { target: { value: "Ali Khan" } });
+    fireEvent.change(field("playingRole"), { target: { value: "Batsman" } });
+    fireEvent.change(field("battingStyle"), { target: { value: "Right-handed" } });
+    fireEvent.change(field("bowlingStyle"), { target: { value: field("bowlingStyle").options[1].value } });
+    fireEvent.change(screen.getByLabelText("Province / Territory"), { target: { value: "Punjab" } });
+    await waitFor(() => expect(screen.getByPlaceholderText("Province")).toHaveValue("Punjab"));
+
+    fireEvent.click(screen.getByRole("button", { name: "Enlist Player" }));
+    await waitFor(() => expect(onSubmit).toHaveBeenCalledTimes(1));
+    const data = onSubmit.mock.calls[0][0];
+    expect(data.locationRefs.provinceId).toBe("pb");
+    expect(data.locationLabels.province).toBe("Punjab");
+    expect(data.address.province).toBe("Punjab");
+  });
+
   it("defaults the country to Pakistan without the user choosing it", async () => {
     mockTreeFetch();
     render(<PlayerForm mode="user" onSubmit={vi.fn()} />);
