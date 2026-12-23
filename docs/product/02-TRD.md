@@ -41,7 +41,7 @@ Scoring UI **User aur Admin dono** `Frontend/Shared/scoring` se lete hain. Nayi 
 |---|---|
 | i18n library | **Nahi.** Zubaan badalne ka button nahi, poori app RTL nahi |
 | Lafz | Ek file `Frontend/Shared/copy/formHelp.js`: `{ key: { en, ur, example } }`, [09-URDU-COPY.md](09-URDU-COPY.md) se |
-| Component | `Shared/ui/Field.jsx`: English label, input, neeche `<span lang="ur" dir="rtl">` Urdu madad. Namoona: `Register.jsx:252`, `EmailCodeForm.jsx:110` |
+| Component | Kit ka `Label` aur `Input`, neeche kit ka `UrduHint` (`Shared/ui/shadcn/form.jsx`) ya `<span lang="ur" dir="rtl">` mein Urdu madad. Namoona: `Register.jsx:252`, `EmailCodeForm.jsx:110` |
 | Kahan | Register/login, club, team, khilari, match banana, tournament ki darkhwast, settings, tasdeeq (confirm), ghalti, net ki halat |
 | Kahan nahi | Header, bottom nav, Home, match page, scorecard, commentary, tournament hub, rankings, profiles, scoring pad, share cards, SEO |
 | Ghalti | Backend ka `code` → English jumla + Urdu line; code na mile to aam jumla |

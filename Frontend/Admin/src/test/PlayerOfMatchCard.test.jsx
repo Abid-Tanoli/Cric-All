@@ -8,7 +8,18 @@ import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 const { put } = vi.hoisted(() => ({ put: vi.fn() }));
 vi.mock("../services/api", () => ({ default: { put } }));
 
-import PlayerOfMatchCard from "../components/ScoreManagement/PlayerOfMatchCard";
+import api from "../services/api";
+import { ScoringAdaptersProvider } from "@shared/scoring/ScoringAdapters";
+import SharedPlayerOfMatchCard from "@shared/scoring/components/ScoreManagement/PlayerOfMatchCard";
+
+// The Admin scoring page gives the shared component these adapters.
+function PlayerOfMatchCard(props) {
+  return (
+    <ScoringAdaptersProvider value={{ api, showToast: props.showToast }}>
+      <SharedPlayerOfMatchCard {...props} />
+    </ScoringAdaptersProvider>
+  );
+}
 
 const match = (overrides = {}) => ({
   _id: "m1",

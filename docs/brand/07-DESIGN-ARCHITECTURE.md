@@ -180,7 +180,7 @@ D5 baaqi marhalon se alag files chhoota hai, is liye D1 ke saath chal sakta hai.
   - bigRadius, `font-black`, italic, gradient, purane colour naam: 0
   - shadow 20: sab tairne wali cheezein (menu, dialog, sheet, toast, install banner) aur un ki dark mode CSS
   - Night band 6: Home hero, match score band, wagon wheel ka ground, aur live score ka toast (3). Toast ka rang Abid ka faisla hai
-  - page ke hath bane buttons 224 (paimana nahi, sirf neeche ja sakti hai)
+  - page ke hath bane buttons 215 (#192 ke baad; paimana nahi, sirf neeche ja sakti hai)
 - Lighthouse aur axe deploy ke baad live par naapne hain. 5 users ka test baaqi hai.
 - Ads on karna [HANDOFF](../product/HANDOFF.md) Prompt 6 hai.
 

@@ -47,8 +47,8 @@ Tri-series ki tareekh par tarteeb: [07-TRI-SERIES.md](07-TRI-SERIES.md) §3.
 ### M2 Asaan bunyad
 | ID | Kaam | Branch | Files | Mukammal jab | Size | Depend |
 |---|---|---|---|---|---|---|
-| T2.1 | Forms mein Urdu madad (R1) | `feat/form-urdu-help` | TRD §3, 09; `Shared/ui/Field.jsx`, `Shared/copy/formHelp.js` | Har MUST form field par Urdu line; public pages aur scoring mein Urdu nahi | S | T2.2 |
-| T2.2 | Rang, text, button ke qaide (B24) | `feat/readable-ui` | **MERGED** PR #96 (`c15ee7e`, 28 Nov), **deploy 28 Nov**. `Shared/styles/theme.css` + naye `Shared/ui/{BigButton,Sheet,Card,Field}.jsx`. Screenshots baqi | Naye components par axe saaf; screenshots | M | — |
+| T2.1 | Forms mein Urdu madad (R1) | `feat/form-urdu-help` | TRD §3, 09; kit ka `UrduHint`, `Shared/copy/formHelp.js` | Har MUST form field par Urdu line; public pages aur scoring mein Urdu nahi | S | T2.2 |
+| T2.2 | Rang, text, button ke qaide (B24) | `feat/readable-ui` | **MERGED** PR #96 (`c15ee7e`, 28 Nov), **deploy 28 Nov**. `Shared/styles/theme.css` + naye `Shared/ui/{BigButton,Sheet,Card,Field}.jsx` (yeh chaar files baad mein kit ne le leen aur #192 mein hat gayin; `.ui-*` classes theme.css mein baqi). Screenshots baqi | Naye components par axe saaf; screenshots | M | — |
 | T2.3 | Bottom navigation, Home, flag `VITE_SIMPLE_UI` (R2) | `feat/simple-nav` | **MERGED** PR #115 (29 Nov), **deploy 30 Nov**. Live jaanch baqi. Neeche 4 buttons + header mein "More" sheet: `App.jsx`, `Header.jsx`, naye `BottomNav.jsx`, `siteSections.js`. Naya Home alag kaam T7.4 ([10-LOCAL-BROWSE](10-LOCAL-BROWSE.md)) | 03 §5; flag band = purana | M | T2.1, T2.2 |
 | T2.4 | Owner 9 tabs → 3 | `feat/simple-dashboard` | **MERGED** PR #112 (29 Nov), **deploy 30 Nov**. Live jaanch baqi. `MyOrganization.jsx`, naye `organization/{OrgHome,SimpleOrgDashboard}.jsx`; flag `simpleUi` (`VITE_SIMPLE_UI`) isi PR mein aaya, T2.3 bhi yahi istemal karega | Har purani cheez "More" mein milti hai; permissions wohi | M | T2.3 |
 | T2.5 | Lists halki (Teams, Series, Players) | `feat/simple-lists` | pages | 03 §6.9 | S | T2.2 |

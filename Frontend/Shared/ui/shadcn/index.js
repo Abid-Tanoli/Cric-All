@@ -7,8 +7,8 @@
  * and so on. Light by default, `.dark` on <html> switches. Every control is at
  * least 44px tall and has a visible keyboard focus ring.
  *
- * Migrate pages progressively; the older `Frontend/Shared/ui/*.jsx` (Card,
- * Sheet, Field, BigButton) keep working.
+ * The older Card, Sheet, Field and BigButton components were removed on
+ * 22 Dec 2026; a few pages still use their `.ui-*` classes from theme.css.
  */
 export { cn } from './utils'
 export { Button, buttonVariants } from './button'

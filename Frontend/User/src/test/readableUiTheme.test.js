@@ -273,7 +273,7 @@ describe("tap target tokens", () => {
     expect(px("--ui-gap")).toBe(8);
   });
 
-  it("BigButton and Field controls use them", () => {
+  it("the .ui-button and .ui-field classes use them", () => {
     expect(declared(".ui-button", "min-height")).toBeGreaterThanOrEqual(56);
     expect(declared(".ui-button", "min-width")).toBeGreaterThanOrEqual(48);
     expect(declared(".ui-button--pad", "min-height")).toBeGreaterThanOrEqual(64);

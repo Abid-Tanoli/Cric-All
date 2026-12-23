@@ -1,7 +1,7 @@
 import React from 'react'
 import { describe, it, expect } from 'vitest'
 import { render, screen } from '@testing-library/react'
-import StatsTab from '../components/ScoreManagement/StatsTab'
+import StatsTab from '@shared/scoring/components/ScoreManagement/StatsTab'
 
 describe('StatsTab', () => {
   it('renders empty state when no innings', () => {

@@ -145,9 +145,8 @@ Is ki koi zaroorat nahi:
 ### Prompt 8: design ratchet neeche: ho gaya (21 Dec)
 Teen PR, isi tarteeb mein: purani Home aur Series files (#178), colour naam (#179), type aur surfaces (#180). Ab ka hisaab [07-DESIGN-ARCHITECTURE.md](../brand/07-DESIGN-ARCHITECTURE.md) §9 ki "Halat" mein hai. Ginti sirf neeche ja sakti hai; test khud rokta hai.
 
-Baaqi teen sawal Abid ke liye, ek ek kar ke, aur haan ke baghair kuch na hatayein:
+Baaqi do sawal Abid ke liye, ek ek kar ke, aur haan ke baghair kuch na hatayein:
 - `VITE_SIMPLE_UI=false` ke peeche purana layout (LegacyHeader, purana Live page, nau tab wala club dashboard).
-- Woh files jo kisi page se nahi khulti. 22 Dec ki ginti: **59 files, taqreeban 4,350 lines**. Admin 33 (in mein 18 sirf ek line ki files jo Shared ki taraf ishara karti hain, maslan `components/ScoreManagement/*`, `hooks/useMatchScoring.js`, `utils/nextBowler.js`; baaqi `ManageMatches`, `EventSquadModal`, `TossManager`, `PitchMap`, `ShotTypePicker` waghera), Shared 11 (`ui/BigButton`, `ui/Card`, `ui/Field`, `ui/Sheet`, `services/api`, `services/auth`, `index.js` waghera), User 15 (`CommentaryFeed`, `DetailedScorecard` + `ScorecardExport`, `HeadToHead`, `LiveCommentary`, `MatchCard`, `MatchList`, `UmpirePanel`, `useLiveMatch`, `heroColour` waghera). Ginti ka tareeqa: `User/src/main.jsx` aur `Admin/src/main.jsx` se har import (dynamic bhi) follow karein; `sw.js`, `Shared/branding/*` aur `ads/AdSlot.disabled.jsx` (vite config istemal karti hai) ginti se bahar. Kuch files ke tests hain; hatane wala PR un tests ko bhi hataye ya Shared wali file par le jaye. Hatane se pehle dobara jaanchein.
 - Live score ke toast (`ToastNotifications.jsx`) ka gehra neela rang rakhna hai ya halka karna.
 
 ## 5. Sirf aap ke kaam
@@ -169,25 +168,22 @@ Baaqi teen sawal Abid ke liye, ek ek kar ke, aur haan ke baghair kuch na hatayei
 - 28 Nov se ab tak ke deploy wale tasks ki live jaanch (plan 05 mein "Live jaanch baqi"); jaanch ke baad row [COMPLETED.md](COMPLETED.md) mein.
 - T6.3 ka Event/Incubation hissa; T8.5 rankings level ke hisaab se; T1.8 socket scoring rooms ka faisla.
 - Footer mein social links (URLs milne par).
-- User app ka lint (CI nahi chalata): 22 Dec ko 82 ghaltiyan; #187 ke baad 52, #189 (helpers alag `.js` files mein) ke baad 24, #191 (effects aur dependency lists, 13 naye tests) ke baad 9. Baqi: 1 warning PlayerForm mein (react-hook-form ka `watch`, React compiler us component ko chhod deta hai), 8 bekaar files ke saath chali jayengi. Ginti 0 hone par CI mein User aur Admin ka `npm run lint` (Admin pehle se 0). Naya code apni files saaf rakhe.
+- User app ka lint (CI nahi chalata): 22 Dec ko 82 ghaltiyan; #187 ke baad 52, #189 (helpers alag `.js` files mein) ke baad 24, #191 (effects aur dependency lists, 13 naye tests) ke baad 9, #192 (59 bekaar files hatayin) ke baad 1. Baqi: 1 warning PlayerForm mein (react-hook-form ka `watch`, React compiler us component ko chhod deta hai). Agla qadam: CI mein User aur Admin ka `npm run lint` (dono mein 0 errors; Admin `--max-warnings 13`). Naya code apni files saaf rakhe.
 - Madad: "?" ki sheet mein tasveerein aur Urdu awaaz (R17) baqi; Urdu lines ki tasdeeq ek Urdu parhne wale aur local scorer se ([09-URDU-COPY.md](09-URDU-COPY.md)).
 - `VITE_SIMPLE_UI=false` ka baaqi purana layout (LegacyHeader, purana Live page, 9 tabs wala club dashboard) aur `ToastNotifications` ka Night band: hatane se pehle poochhna. Purana `Series.jsx` aur `Home.jsx` ka layout #178 mein hat gaya.
 
 ## 7. Branches aur office PC ki safai
 **GitHub par (22 Dec):**
 - `master`.
-- PR ke intezaar mein: `feat/whatsapp-help`, `fix/scoring-open-race`, `chore/leftovers-22-dec`, `chore/lint-cleanup-a`. Merge ke baad un ki branch aur worktree hatayein.
-- Doosre sessions: `feat/team-add-players`; `fix/edit-ball-chase-result` (#181 merge ho chuki; us session se ya poochh kar hatayein).
+- #181 se #191 tak ki branches (doosre sessions ki `feat/team-add-players` aur `fix/edit-ball-chase-result` samet) merge ho kar hat chuki, GitHub aur office PC dono se.
 - 21 Dec tak merge ho chuki baaqi branches (#178-#180, #182 samet) hata di gayin.
 
 **Rakhein (sirf reference, hatana ho to poochh kar):**
 - `fix/match-setup-squad` (`8a3fa36`): Oct ki adhoori tabdeeliyan, backup.
-- `fix/edit-ball-leftovers`: purani ball edit ki branch.
 - `feat/club-page-squad-media` aur `backup/club-page-wip` (`0ece069`): purana club page; D2 (#147) ne is ki jagah le li. `backup/club-page-wip` mein office worktree ki 6 bina-commit files bhi hain.
 
 **Office PC par (poochh kar):**
 - Worktrees:
-  - `.worktrees/whatsapp-help`, `.worktrees/scoring-race`, `.worktrees/leftovers`, `.worktrees/lint-a`: in chaar PR ke merge ke baad.
   - `.worktrees/club-page`: bina-commit files ab `backup/club-page-wip` mein hain.
   - `.worktrees/design-system`: chhor di gayi thi, push nahi hui.
   - Chalte sessions ki `.claude/worktrees/*`: woh sessions khud.

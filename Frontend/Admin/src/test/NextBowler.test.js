@@ -3,7 +3,7 @@ import {
   buildBowlerGroups,
   buildBowlerOptions,
   isNextBowlerRequired,
-} from "../utils/nextBowler";
+} from "@shared/scoring/utils/nextBowler";
 
 const bowlers = [
   { _id: "a", name: "A Bowler" },
