@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import api from '../../../services/api';
 import BattingPositionBadge from '@shared/components/BattingPositionBadge';
@@ -16,12 +16,7 @@ export default function TeamDetail() {
   const [freeAgents, setFreeAgents] = useState([]);
   const [assignPlayerId, setAssignPlayerId] = useState('');
 
-  useEffect(() => {
-    fetchTeam();
-    fetchFreeAgents();
-  }, [id]);
-
-  const fetchTeam = async () => {
+  const fetchTeam = useCallback(async () => {
     try {
       const res = await api.get(`/teams/${id}`);
       setProfile(res.data.data || res.data);
@@ -29,7 +24,7 @@ export default function TeamDetail() {
       console.error(e);
     }
     setLoading(false);
-  };
+  }, [id]);
 
   const fetchFreeAgents = async () => {
     try {
@@ -37,6 +32,11 @@ export default function TeamDetail() {
       setFreeAgents(Array.isArray(res.data) ? res.data : []);
     } catch (e) { console.error(e); }
   };
+
+  useEffect(() => {
+    fetchTeam();
+    fetchFreeAgents();
+  }, [fetchTeam]);
 
   const handleDelete = async () => {
     try {

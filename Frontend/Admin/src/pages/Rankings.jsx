@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import api from '../services/api';
 import { Icon } from "@shared/ui/icons";
@@ -16,11 +16,7 @@ export default function Rankings() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  useEffect(() => {
-    fetchRankings();
-  }, [activeTab]);
-
-  const fetchRankings = async () => {
+  const fetchRankings = useCallback(async () => {
     setLoading(true);
     setError(null);
     try {
@@ -32,7 +28,11 @@ export default function Rankings() {
       console.error(e);
     }
     setLoading(false);
-  };
+  }, [activeTab]);
+
+  useEffect(() => {
+    fetchRankings();
+  }, [fetchRankings]);
 
   const getRankBadge = (rank) => {
     // Gold, silver and bronze medals; the number is in the label for screen readers.

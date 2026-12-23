@@ -14,33 +14,38 @@ const EventSquadSelection = ({ event, team, onClose, onSuccess }) => {
     const [saving, setSaving] = useState(false);
     const { showToast } = useToast();
 
+    // The event and team come from the page's state, set when the picker opens,
+    // so this runs once per opening.
+    const teamId = team?._id;
+    const savedSquads = event?.eventSquads;
+
     useEffect(() => {
+        const fetchTeamPlayers = async () => {
+            try {
+                const res = await api.get(`/teams/${teamId}`);
+                setTeamPlayers(res.data.players || []);
+            } catch (err) {
+                console.error('Failed to fetch team players:', err);
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        const loadExistingSquad = () => {
+            if (savedSquads) {
+                const existingSquad = savedSquads.find(s => s.team === teamId);
+                if (existingSquad) {
+                    setSelectedPlayers(existingSquad.players || []);
+                    setCaptain(existingSquad.captain || '');
+                    setViceCaptain(existingSquad.viceCaptain || '');
+                    setWicketKeepers(existingSquad.wicketKeepers || []);
+                }
+            }
+        };
+
         fetchTeamPlayers();
         loadExistingSquad();
-    }, [team?._id]);
-
-    const fetchTeamPlayers = async () => {
-        try {
-            const res = await api.get(`/teams/${team._id}`);
-            setTeamPlayers(res.data.players || []);
-        } catch (err) {
-            console.error('Failed to fetch team players:', err);
-        } finally {
-            setLoading(false);
-        }
-    };
-
-    const loadExistingSquad = () => {
-        if (event?.eventSquads) {
-            const existingSquad = event.eventSquads.find(s => s.team === team._id);
-            if (existingSquad) {
-                setSelectedPlayers(existingSquad.players || []);
-                setCaptain(existingSquad.captain || '');
-                setViceCaptain(existingSquad.viceCaptain || '');
-                setWicketKeepers(existingSquad.wicketKeepers || []);
-            }
-        }
-    };
+    }, [teamId, savedSquads]);
 
     const togglePlayer = (playerId) => {
         setSelectedPlayers(prev => {

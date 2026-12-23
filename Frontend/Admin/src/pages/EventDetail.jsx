@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import api from '../services/api';
 import { Icon } from "@shared/ui/icons";
@@ -27,11 +27,7 @@ export default function EventDetail() {
     const [topRunScorers, setTopRunScorers] = useState([]);
     const [topWicketTakers, setTopWicketTakers] = useState([]);
 
-    useEffect(() => {
-        loadEventData();
-    }, [eventId]);
-
-    const loadEventData = async () => {
+    const loadEventData = useCallback(async () => {
         try {
             const eventRes = await api.get(`/events/${eventId}`);
             const eventData = eventRes.data;
@@ -57,7 +53,11 @@ export default function EventDetail() {
         } finally {
             setLoading(false);
         }
-    };
+    }, [eventId]);
+
+    useEffect(() => {
+        loadEventData();
+    }, [loadEventData]);
 
     const calculateBoundaries = (matchData) => {
         let totalSixes = 0;
