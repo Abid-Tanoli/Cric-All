@@ -13,12 +13,13 @@ const ROLE_COLORS = {
     "Wicket-Keeper": "bg-warning-soft text-warning-soft-foreground border-warning/40",
 };
 
+// Names from ICONS in Shared/ui/icons.jsx; an unknown name draws nothing.
 const ROLE_ICON = {
     Batsman: "bat",
     Bowler: "ball",
     "All-Rounder": "target",
-    "Batting-All-Rounder": "t",
-    "Bowling-All-Rounder": "all",
+    "Batting-All-Rounder": "target",
+    "Bowling-All-Rounder": "target",
     "Wicket-Keeper": "glove",
 };
 
