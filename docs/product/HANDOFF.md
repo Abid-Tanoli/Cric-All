@@ -1,9 +1,9 @@
 # Handoff: agli baar kisi bhi PC se kya karna hai
 
-Tareekh: 23 Dec 2026 (Wednesday), #196 ke merge tak; koi PR khula nahi. Office PC se likha. Ghar ke PC par Claude ke paas office PC ki memory nahi hogi, is liye sab yahan hai. Har naye handoff par yeh file badal di jaye.
+Tareekh: 23 Dec 2026 (Wednesday), #198 ke merge tak; koi PR khula nahi. Office PC se likha. Ghar ke PC par Claude ke paas office PC ki memory nahi hogi, is liye sab yahan hai. Har naye handoff par yeh file badal di jaye.
 
 ## 1. Halat
-- **Master: `e5d4b80`** (#196). Design plan ke saare marhale (D0-D6), D4 ka baaqi kaam, ratchet (Prompt 8) aur lint ki safai merge ho chuke. 8 Dec ke baad yeh sab merge hua, **koi deploy nahi hua** (VPS band hai; 22 Dec se payment ki wajah se):
+- **Master: `beee737`** (#198). Design plan ke saare marhale (D0-D6), D4 ka baaqi kaam, ratchet (Prompt 8) aur lint ki safai merge ho chuke. 8 Dec ke baad yeh sab merge hua, **koi deploy nahi hua** (VPS band hai; 22 Dec se payment ki wajah se):
   - #142: design plan (`docs/brand/07-DESIGN-ARCHITECTURE.md`) aur 23 purani files ki safai.
   - Design: D0 #143 (shared patterns, ratchet test), D1 #145 (list pages), D2 #147 (team, club, player, tournament pages), D3 #149 (match page, Home), D4 #150 (Admin aur forms, template E), D5 #152 (har public link ka apna title, description aur tasveer), D6 #154 (ads ki jagah, ads band), #155 (D6 ki CHANGELOG line ka link).
   - #156: player, team aur club page load hote waqt nahi hilte (CLS 0).
@@ -45,8 +45,8 @@ Tareekh: 23 Dec 2026 (Wednesday), #196 ke merge tak; koi PR khula nahi. Office P
     - #186: 22 Dec ka handoff; do e2e config files aur ek test comment mein bigra hua text theek.
     - #188 (doosra session): sign-up sirf wahi playing roles aur batting/bowling styles leta hai jo player form deta hai; anjaan value par 400.
     - #190 (doosra session): CHANGELOG ki [Unreleased] lines apne PR se linked.
-    - Lint ki safai: #187, #189, #191 (User lint 82 se 9, app ka kaam wahi, 13 naye tests), #192 (59 bekaar files, 4,353 lines, hatayin; lint 1), #193 (CI har PR par dono apps ka lint chalata hai), #195 (PlayerForm `useWatch`, User lint 0). Tafseel §6 mein.
-    - #194: 23 Dec ka handoff.
+    - Lint ki safai: #187, #189, #191 (User lint 82 se 9, app ka kaam wahi, 13 naye tests), #192 (59 bekaar files, 4,353 lines, hatayin; lint 1), #193 (CI har PR par dono apps ka lint chalata hai), #195 (PlayerForm `useWatch`, User lint 0), #198 (Admin lint 13 se 0, Admin ki had bhi 0). Tafseel §6 mein.
+    - #194, #197: 23 Dec ke handoff.
     - #196: sign-up ke player form ke label apne field se jure (screen reader label parhta hai, label par tap se field chunta hai); dono player forms mein ghalti apne field ke saath parhi jaati hai.
 - **Koi PR khula nahi, koi branch PR ke intezaar mein nahi** (23 Dec).
 - **VPS par abhi `225036a`** (8 Dec, build `20261208.1010`). Yahi agle deploy ka **rollback point** hai.
@@ -59,7 +59,7 @@ git checkout master
 ```bash
 git pull origin master
 ```
-`git log --oneline -1` mein `e5d4b80` (ya naya) aana chahiye. Local test ke liye `Backend`, `Frontend/User` aur `Frontend/Admin` teeno mein `npm ci` karein (D0-D6 ke baad naye packages hain).
+`git log --oneline -1` mein `beee737` (ya naya) aana chahiye. Local test ke liye `Backend`, `Frontend/User` aur `Frontend/Admin` teeno mein `npm ci` karein (D0-D6 ke baad naye packages hain).
 
 - Backend tests: `npm test`, ya ek file `npm run test:one -- test/<file>`. Yeh `isolateTestEnv` lagate hain, is liye `Backend/.env` ka asli database kabhi istemal nahi hota. Bare `node --test` na chalayein. MongoMemoryServer wale tests ko alag mongod nahi chahiye; baaqi ko chalta API + MongoDB chahiye (`.github/workflows/ci.yml` jaisa, `npm run start:test`).
 - Frontend: `npm test` (vitest), `npm run build`, `npm run lint`.
@@ -112,13 +112,13 @@ Reply "Tayyar" when you have read HANDOFF.md, then wait for the task.
 ```
 Help me deploy master to the VPS and switch on link previews (design D5). Today must not be a Sunday or a match day.
 
-Facts: the VPS checkout (~/cric-all, deploy user abid, compose profile local-mongo, host ports backend 5050, user 3300, admin 3301) is at 225036a, live build 20261208.1010. Since then #142 to #196 are merged (design D0-D6 and the D4 leftovers #163-#170, sign-up fix #144, innings guard #146, opponent club access #148, cross-club match request #151, tournament consent #153, detail page loading fix #156, one-team tournament #157, scoring and match page fixes #158, #160, #161, #165, #168, #171, #173, #177, #181, head-to-head em dash #162, unused code removed #169, #174, #175, design ratchet #178-#180, no ads on player pages #182, ball edit free hit #183, help button #184, scoring open fix #185, 22 Dec leftovers #186, sign-up role and style check #188, lint cleanup #187, #189 and #191, 59 unused files removed #192, CI lint #193, 23 Dec handoff #194, player form lint #195, player form labels and errors #196): check git log 225036a..origin/master for anything newer. All three services changed: backend, user-frontend, admin-frontend. No migration. No .env change is needed: leave SEO_SHELL_URL and VITE_ADSENSE_SLOT_RAIL blank and keep VITE_ADS_ENABLED=false. Add VITE_HELP_WHATSAPP only if I say WhatsApp is running on the help number (runbook section 12).
+Facts: the VPS checkout (~/cric-all, deploy user abid, compose profile local-mongo, host ports backend 5050, user 3300, admin 3301) is at 225036a, live build 20261208.1010. Since then #142 to #198 are merged (design D0-D6 and the D4 leftovers #163-#170, sign-up fix #144, innings guard #146, opponent club access #148, cross-club match request #151, tournament consent #153, detail page loading fix #156, one-team tournament #157, scoring and match page fixes #158, #160, #161, #165, #168, #171, #173, #177, #181, head-to-head em dash #162, unused code removed #169, #174, #175, design ratchet #178-#180, no ads on player pages #182, ball edit free hit #183, help button #184, scoring open fix #185, 22 Dec leftovers #186, sign-up role and style check #188, lint cleanup #187, #189 and #191, 59 unused files removed #192, CI lint #193, 23 Dec handoff #194, player form lint #195, player form labels and errors #196, handoff #197, Admin lint and toast provider file #198): check git log 225036a..origin/master for anything newer. All three services changed: backend, user-frontend, admin-frontend. No migration. No .env change is needed: leave SEO_SHELL_URL and VITE_ADSENSE_SLOT_RAIL blank and keep VITE_ADS_ENABLED=false. Add VITE_HELP_WHATSAPP only if I say WhatsApp is running on the help number (runbook section 12).
 
 1. Check that CI is green on the newest master commit (public API: https://api.github.com/repos/Abid-Tanoli/Cric-All/commits/master/check-runs). Stop if not.
 2. Walk me through "Routine deploy" in docs/vps-deploy-runbook.md, one command at a time. I run each one and paste you the output. Do not continue without the "Backup written" line. Note the rollback commit (should be 225036a). The rebuild step is: docker compose --profile local-mongo up -d --build backend user-frontend admin-frontend
 3. Check: https://api.cricall.online/api/health has dbConnected true; the build stamp on cricall.online and admin.cricall.online is new; docker compose logs backend has no errors.
 4. Then section 11 of the runbook (nginx, one time): back up the nginx file first, add the two location blocks, nginx -t, reload only if the test passes. Check with curl that a team page title is "<Team> – Cricket Team | CricAll" and the home page title is unchanged. Tell me how to test one match link in the Facebook Sharing Debugger.
-5. Live check of the new work (use a browser if you have one, otherwise give me a short list to check on my phone): sign-up as a club makes one club only; club vs club match request, accept and decline; tournament invite to another club's team, accept and decline; a one-team club starts a tournament; the visiting club sets its own XI; in a test match a no-ball adds a ball faced, a catch reads "c Fielder b Bowler", both batters show from the first ball, after a wicket the partnerships list the right pairs, the commentary counts the first over as 0.1 to 0.6, and editing a ball into a wicket is refused (wickets go through Undo); Account, My players and club settings save from the bar at the bottom; the "?" help button opens its sheet on the scoring and form screens, with no WhatsApp button while VITE_HELP_WHATSAPP is empty; on sign-up as a player, a tap on a field's label puts the cursor in that field and an empty submit shows each error under its field; list, detail, match, Home and Admin pages at 360, 768 and 1280 in light and dark; no ad boxes anywhere (ads are off); no page error in the console.
+5. Live check of the new work (use a browser if you have one, otherwise give me a short list to check on my phone): sign-up as a club makes one club only; club vs club match request, accept and decline; tournament invite to another club's team, accept and decline; a one-team club starts a tournament; the visiting club sets its own XI; in a test match a no-ball adds a ball faced, a catch reads "c Fielder b Bowler", both batters show from the first ball, after a wicket the partnerships list the right pairs, the commentary counts the first over as 0.1 to 0.6, and editing a ball into a wicket is refused (wickets go through Undo); Account, My players and club settings save from the bar at the bottom; the "?" help button opens its sheet on the scoring and form screens, with no WhatsApp button while VITE_HELP_WHATSAPP is empty; on sign-up as a player, a tap on a field's label puts the cursor in that field and an empty submit shows each error under its field; in Admin, the team, player, event and Rankings pages open normally and a save still shows its toast; list, detail, match, Home and Admin pages at 360, 768 and 1280 in light and dark; no ad boxes anywhere (ads are off); no page error in the console.
 6. If anything is broken: the rollback in the runbook (git checkout 225036a, rebuild the same services), and undo the nginx block from its backup.
 7. After a good deploy, make branch docs/deploy-<date> from origin/master: move the CHANGELOG [Unreleased] lines into a new "## <date>" section, update docs/product/HANDOFF.md section 1 (VPS commit, build stamp, new rollback point) and the "Live jaanch baqi" rows in docs/product/05-IMPLEMENTATION-PLAN.md. Ask before pushing, then give me the PR link, title and body.
 ```
@@ -178,7 +178,7 @@ Baaqi do sawal Abid ke liye, ek ek kar ke, aur haan ke baghair kuch na hatayein:
 ## 7. Branches aur office PC ki safai
 **GitHub par (23 Dec):**
 - `master`.
-- #181 se #196 tak ki branches (doosre sessions ki `feat/team-add-players` aur `fix/edit-ball-chase-result` samet) merge ho kar hat chuki, GitHub aur office PC dono se.
+- #181 se #198 tak ki branches (doosre sessions ki `feat/team-add-players` aur `fix/edit-ball-chase-result` samet) merge ho kar hat chuki, GitHub aur office PC dono se.
 - 21 Dec tak merge ho chuki baaqi branches (#178-#180, #182 samet) hata di gayin.
 
 **Rakhein (sirf reference, hatana ho to poochh kar):**
