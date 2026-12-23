@@ -95,7 +95,7 @@ Rules:
 8. Ask me before every push, merge, deploy, VPS command and live-data change. Show the exact command first and wait for my yes.
 9. I open every PR myself. After a push give me the compare link https://github.com/Abid-Tanoli/Cric-All/compare/master...<branch>?expand=1, a title and a body ready to paste. The next PR number is the highest in git ls-remote origin 'refs/pull/*/head' plus 1.
 10. Every PR adds one line to CHANGELOG.md under ## [Unreleased], in the right group, linking that PR number.
-11. Backend tests: npm test or npm run test:one -- test/<file>. Never bare node --test, never the real database in Backend/.env. Frontend: npm test, npm run build, npm run lint. CI on the PR is the final check.
+11. Backend tests: npm test or npm run test:one -- test/<file>. Never bare node --test, never the real database in Backend/.env. Frontend: npm test, npm run build, npm run lint. CI on the PR (lint, tests, build) is the final check.
 12. The database choice (MongoDB or Supabase) is not decided: no database migration work.
 13. Never commit or delete the untracked player-name-cleanup*.csv files in the repo root. Never put a password or secret in chat, a command line or a commit.
 14. Deploy: never on a Sunday or a match day; backup first, as in docs/vps-deploy-runbook.md "Routine deploy"; give me one command at a time.
@@ -168,7 +168,7 @@ Baaqi do sawal Abid ke liye, ek ek kar ke, aur haan ke baghair kuch na hatayein:
 - 28 Nov se ab tak ke deploy wale tasks ki live jaanch (plan 05 mein "Live jaanch baqi"); jaanch ke baad row [COMPLETED.md](COMPLETED.md) mein.
 - T6.3 ka Event/Incubation hissa; T8.5 rankings level ke hisaab se; T1.8 socket scoring rooms ka faisla.
 - Footer mein social links (URLs milne par).
-- User app ka lint (CI nahi chalata): 22 Dec ko 82 ghaltiyan; #187 ke baad 52, #189 (helpers alag `.js` files mein) ke baad 24, #191 (effects aur dependency lists, 13 naye tests) ke baad 9, #192 (59 bekaar files hatayin) ke baad 1. Baqi: 1 warning PlayerForm mein (react-hook-form ka `watch`, React compiler us component ko chhod deta hai). Agla qadam: CI mein User aur Admin ka `npm run lint` (dono mein 0 errors; Admin `--max-warnings 13`). Naya code apni files saaf rakhe.
+- User app ka lint: 22 Dec ko 82 ghaltiyan; #187 ke baad 52, #189 (helpers alag `.js` files mein) ke baad 24, #191 (effects aur dependency lists, 13 naye tests) ke baad 9, #192 (59 bekaar files hatayin) ke baad 1. Baqi: 1 warning PlayerForm mein (react-hook-form ka `watch`, React compiler us component ko chhod deta hai). #193 se CI har PR par User aur Admin ka `npm run lint` chalata hai: koi error ho, ya warnings had se zyada hon (User 1, Admin 13), to PR laal. Had sirf neeche ja sakti hai: warning theek karein to `package.json` mein had bhi kam karein.
 - Madad: "?" ki sheet mein tasveerein aur Urdu awaaz (R17) baqi; Urdu lines ki tasdeeq ek Urdu parhne wale aur local scorer se ([09-URDU-COPY.md](09-URDU-COPY.md)).
 - `VITE_SIMPLE_UI=false` ka baaqi purana layout (LegacyHeader, purana Live page, 9 tabs wala club dashboard) aur `ToastNotifications` ka Night band: hatane se pehle poochhna. Purana `Series.jsx` aur `Home.jsx` ka layout #178 mein hat gaya.
 

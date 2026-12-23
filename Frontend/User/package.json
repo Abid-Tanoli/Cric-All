@@ -8,7 +8,7 @@
     "predev": "npm run brand",
     "build": "vite build",
     "prebuild": "npm run brand:check && npm run brand",
-    "lint": "eslint .",
+    "lint": "eslint . --max-warnings 1",
     "preview": "vite preview",
     "brand": "node scripts/build-brand.mjs",
     "brand:check": "node scripts/check-brand.mjs",
