@@ -80,43 +80,67 @@ const bowlingStyles = [
 const categories = ["School", "College", "University", "Organization", "Business", "Industry", "Club", "International", "Other"];
 const ageGroups = ["U-10", "U-13", "U-15", "U-17", "U-19", "Open"];
 
+// FormField gives its control an id so the label is linked (screen readers read it, a tap focuses it).
+const FieldIdContext = React.createContext(undefined);
+
 function FormField({ label, children }) {
+  const id = React.useId();
   return (
     <div>
-      <label className="block text-sm font-bold capitalize text-muted-foreground mb-2">
+      <label htmlFor={id} className="block text-sm font-bold capitalize text-muted-foreground mb-2">
         {label}
       </label>
-      {children}
+      <FieldIdContext.Provider value={id}>{children}</FieldIdContext.Provider>
     </div>
   );
 }
 
+// An error is the field's description, so it is read out with the field.
+function useFieldIds(error) {
+  const id = React.useContext(FieldIdContext);
+  const ownId = React.useId();
+  return { id, errorId: error ? `${id || ownId}-error` : undefined };
+}
+
+function FieldError({ id, error }) {
+  if (!error) return null;
+  return <p id={id} className="mt-1 text-sm font-bold text-destructive">{error}</p>;
+}
+
 function Select({ register, name, children, error, ...props }) {
+  const { id, errorId } = useFieldIds(error);
   return (
     <>
       <select
+        id={id}
         {...register(name)}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={errorId}
         className="w-full p-3 bg-background border border-border rounded-xl focus:ring-2 focus:ring-link outline-none font-bold text-foreground transition-colors"
         {...props}
       >
         {children}
       </select>
-      {error && <p className="mt-1 text-sm font-bold text-destructive">{error}</p>}
+      <FieldError id={errorId} error={error} />
     </>
   );
 }
 
 function Input({ register, name, type = "text", placeholder, error, ...props }) {
+  const { id, errorId } = useFieldIds(error);
   return (
     <>
       <input
+        id={id}
         {...register(name)}
         type={type}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={errorId}
         className="w-full p-3 bg-background border border-border rounded-xl focus:ring-2 focus:ring-link outline-none font-bold text-foreground transition-colors"
         placeholder={placeholder}
         {...props}
       />
-      {error && <p className="mt-1 text-sm font-bold text-destructive">{error}</p>}
+      <FieldError id={errorId} error={error} />
     </>
   );
 }
