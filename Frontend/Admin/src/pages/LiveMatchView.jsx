@@ -17,18 +17,18 @@ export default function LiveMatchView() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
-  const fetchMatch = async () => {
-    try {
-      const res = await axios.get(`${API_BASE_URL}/matches/${id}`);
-      setMatchData(res.data);
-    } catch (err) {
-      setError('Failed to load match data');
-    } finally {
-      setLoading(false);
-    }
-  };
-
   useEffect(() => {
+    const fetchMatch = async () => {
+      try {
+        const res = await axios.get(`${API_BASE_URL}/matches/${id}`);
+        setMatchData(res.data);
+      } catch (err) {
+        setError('Failed to load match data');
+      } finally {
+        setLoading(false);
+      }
+    };
+
     fetchMatch();
     const interval = setInterval(fetchMatch, 5000); // Poll every 5s for live updates
     return () => clearInterval(interval);

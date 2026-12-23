@@ -11,6 +11,52 @@ import { DetailTabs, FormActions } from "@shared/ui/patterns";
 const CATEGORIES = ["School", "College", "University", "Organization", "Business", "Industry", "Club", "Corporate", "Academy", "International", "Other"];
 const AGE_GROUPS = ["U-10", "U-13", "U-15", "U-17", "U-19", "Open"];
 
+// The choices for the first level when editing: the other main organizations
+// of the same category. A main organization without a category has nothing to
+// list beside it, so it is shown alone; asking for roots without a category
+// used to send `?category=undefined`, which the API answered with a 500.
+async function rootOptionsFor(root) {
+  const category = root.category?._id || root.category;
+  if (!category) return [root];
+  try {
+    const res = await api.get('/organizations/roots', { params: { category } });
+    const roots = Array.isArray(res.data) ? res.data : [];
+    return roots.some(r => r._id === root._id) ? roots : [root, ...roots];
+  } catch (e) {
+    console.error(e);
+    return [root];
+  }
+}
+
+// The organization picker's levels for a team being edited: each level of the
+// saved organization's chain with its choices. Null when there is no chain or
+// the request fails.
+async function fetchOrgChainForEdit(orgId) {
+  try {
+    const res = await api.get(`/organizations/${orgId}/chain`);
+    const chain = Array.isArray(res.data) ? res.data : [];
+    if (chain.length === 0) return null;
+
+    const levels = [];
+    for (let i = 0; i < chain.length; i++) {
+      if (i === 0) {
+        const roots = await rootOptionsFor(chain[i]);
+        const selected = roots.find(r => r._id === chain[i]._id) || chain[i];
+        levels.push({ level: 0, orgs: roots, selected });
+      } else {
+        const childRes = await api.get(`/organizations/${chain[i - 1]._id}/children`);
+        const children = Array.isArray(childRes.data) ? childRes.data : [];
+        const selected = children.find(c => c._id === chain[i]._id) || chain[i];
+        levels.push({ level: i, orgs: children, selected });
+      }
+    }
+    return { levels, selectedId: chain[chain.length - 1]._id };
+  } catch (e) {
+    console.error(e);
+    return null;
+  }
+}
+
 export default function TeamForm({ editMode, currentTeam, onSave, onCancel }) {
   const { register, handleSubmit, setValue, watch } = useForm();
   const [activeTab, setActiveTab] = useState('basic');
@@ -47,7 +93,7 @@ export default function TeamForm({ editMode, currentTeam, onSave, onCancel }) {
     } else {
       setOrgChain([]);
     }
-  }, [selectedCategory, categories, editMode]);
+  }, [selectedCategory, categories, editMode, setValue]);
 
   useEffect(() => {
     if (editMode && currentTeam) {
@@ -91,7 +137,13 @@ export default function TeamForm({ editMode, currentTeam, onSave, onCancel }) {
       setValue('viceCaptain', currentTeam.viceCaptain?._id || currentTeam.viceCaptain || '');
 
       const orgId = currentTeam.organizationRef?._id || currentTeam.organizationRef;
-      if (orgId) loadOrgChainForEdit(orgId);
+      if (orgId) {
+        fetchOrgChainForEdit(orgId).then((found) => {
+          if (!found) return;
+          setOrgChain(found.levels);
+          setValue('organizationRef', found.selectedId);
+        });
+      }
     }
   }, [editMode, currentTeam, setValue, categories]);
 
@@ -104,47 +156,6 @@ export default function TeamForm({ editMode, currentTeam, onSave, onCancel }) {
       const res = await api.get('/organizations/roots', { params: { category: categoryId } });
       const roots = Array.isArray(res.data) ? res.data : [];
       setOrgChain(roots.length > 0 ? [{ level: 0, orgs: roots, selected: null }] : []);
-    } catch (e) { console.error(e); }
-  };
-
-  // The choices for the first level when editing: the other main organizations
-  // of the same category. A main organization without a category has nothing to
-  // list beside it, so it is shown alone; asking for roots without a category
-  // used to send `?category=undefined`, which the API answered with a 500.
-  const rootOptionsFor = async (root) => {
-    const category = root.category?._id || root.category;
-    if (!category) return [root];
-    try {
-      const res = await api.get('/organizations/roots', { params: { category } });
-      const roots = Array.isArray(res.data) ? res.data : [];
-      return roots.some(r => r._id === root._id) ? roots : [root, ...roots];
-    } catch (e) {
-      console.error(e);
-      return [root];
-    }
-  };
-
-  const loadOrgChainForEdit = async (orgId) => {
-    try {
-      const res = await api.get(`/organizations/${orgId}/chain`);
-      const chain = Array.isArray(res.data) ? res.data : [];
-      if (chain.length === 0) return;
-
-      const newChain = [];
-      for (let i = 0; i < chain.length; i++) {
-        if (i === 0) {
-          const roots = await rootOptionsFor(chain[i]);
-          const selected = roots.find(r => r._id === chain[i]._id) || chain[i];
-          newChain.push({ level: 0, orgs: roots, selected });
-        } else {
-          const childRes = await api.get(`/organizations/${chain[i - 1]._id}/children`);
-          const children = Array.isArray(childRes.data) ? childRes.data : [];
-          const selected = children.find(c => c._id === chain[i]._id) || chain[i];
-          newChain.push({ level: i, orgs: children, selected });
-        }
-      }
-      setOrgChain(newChain);
-      setValue('organizationRef', chain[chain.length - 1]._id);
     } catch (e) { console.error(e); }
   };
 

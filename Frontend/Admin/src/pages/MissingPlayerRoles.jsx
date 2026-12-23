@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import api from "../services/api";
 import ConfirmModal from "../components/ConfirmModal";
 import { useToast } from "../components/Toast";
@@ -36,7 +36,7 @@ export default function MissingPlayerRoles() {
   const [confirm, setConfirm] = useState({ open: false, updates: [] });
   const { showToast } = useToast();
 
-  const load = async () => {
+  const load = useCallback(async () => {
     setError("");
     try {
       const { data } = await api.get("/admin/players/missing-role", {
@@ -47,7 +47,7 @@ export default function MissingPlayerRoles() {
     } catch (err) {
       setError(errorText(err));
     }
-  };
+  }, [page, term, team]);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -59,7 +59,7 @@ export default function MissingPlayerRoles() {
 
   useEffect(() => {
     load();
-  }, [page, term, team]);
+  }, [load]);
 
   useEffect(() => {
     api

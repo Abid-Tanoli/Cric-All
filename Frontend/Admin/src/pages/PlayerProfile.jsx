@@ -29,19 +29,18 @@ export default function PlayerProfile() {
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
+        const fetchPlayer = async () => {
+            try {
+                const res = await api.get(`/players/${id}`);
+                setPlayer(res.data);
+            } catch (err) {
+                console.error(err);
+            } finally {
+                setLoading(false);
+            }
+        };
         fetchPlayer();
     }, [id]);
-
-    const fetchPlayer = async () => {
-        try {
-            const res = await api.get(`/players/${id}`);
-            setPlayer(res.data);
-        } catch (err) {
-            console.error(err);
-        } finally {
-            setLoading(false);
-        }
-    };
 
     if (loading) {
         return (

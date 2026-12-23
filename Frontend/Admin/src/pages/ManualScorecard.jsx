@@ -252,7 +252,7 @@ export default function ManualScorecard() {
   const [matchesError, setMatchesError] = useState("");
   const [loadingEdit, setLoadingEdit] = useState(false);
 
-  const teams = tournament?.teams || [];
+  const teams = useMemo(() => tournament?.teams || [], [tournament?.teams]);
   const teamOptions = useMemo(
     () => teams.map((team) => ({ value: String(team._id || team), label: team.name || team.shortName || "Team" })),
     [teams]

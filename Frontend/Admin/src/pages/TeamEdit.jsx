@@ -19,20 +19,19 @@ export default function TeamEdit() {
   const { showToast } = useToast();
 
   useEffect(() => {
+    const fetchTeam = async () => {
+      try {
+        const res = await api.get(`/teams/${id}`);
+        const data = res.data.data || res.data;
+        setTeam(data.team || data);
+      } catch (e) {
+        setError('Failed to load team');
+        console.error(e);
+      }
+      setLoading(false);
+    };
     fetchTeam();
   }, [id]);
-
-  const fetchTeam = async () => {
-    try {
-      const res = await api.get(`/teams/${id}`);
-      const data = res.data.data || res.data;
-      setTeam(data.team || data);
-    } catch (e) {
-      setError('Failed to load team');
-      console.error(e);
-    }
-    setLoading(false);
-  };
 
   const handleSave = async (formData) => {
     setSaving(true);

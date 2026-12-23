@@ -5,7 +5,7 @@ import { BrowserRouter } from "react-router-dom";
 import { GoogleOAuthProvider } from "@react-oauth/google";
 import App from "./App";
 import store from "./store/store";
-import { ToastProvider } from "./components/Toast";
+import { ToastProvider } from "./components/ToastProvider";
 import { setupPwa } from "./pwa/registerPwa";
 // Self-hosted fonts (docs/brand/04-FONT-SPIKE.md), before the app CSS.
 import "@fontsource-variable/atkinson-hyperlegible-next";

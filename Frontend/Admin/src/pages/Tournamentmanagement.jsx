@@ -36,6 +36,21 @@ const fmtDate = (value) => {
 
 const teamName = (t) => t?.name || t?.shortName || 'TBD';
 
+// The award forms before anything is saved. Every update copies the form, so
+// these are never changed in place.
+const AWARDS_FORM_BLANK = { winner: '', runnerUp: '', playerOfTournament: '', bestBatsman: '', bestBowler: '' };
+const OFFICIAL_AWARDS_FORM_BLANK = {
+    topPlayers: ['', '', ''],
+    bestBatsman: '',
+    bestBowler: '',
+    bestFielder: '',
+    emergingPlayer: '',
+    citations: { playerOfTournament: '', bestBatsman: '', bestBowler: '', bestFielder: '', emergingPlayer: '' },
+    customAwards: [],
+    note: '',
+    published: false,
+};
+
 export default function TournamentManagement() {
     const { showToast } = useToast();
     const [tournaments, setTournaments] = useState([]);
@@ -54,20 +69,8 @@ export default function TournamentManagement() {
     const [manual, setManual] = useState({ team1: '', team2: '', startTime: '', round: '', group: '', stage: '', stageLabel: '' });
     const [groupAssign, setGroupAssign] = useState({});
     const [filters, setFilters] = useState({ status: '', team: '' });
-    const awardsFormBlank = { winner: '', runnerUp: '', playerOfTournament: '', bestBatsman: '', bestBowler: '' };
-    const [awardsForm, setAwardsForm] = useState(awardsFormBlank);
-    const officialAwardsFormBlank = {
-        topPlayers: ['', '', ''],
-        bestBatsman: '',
-        bestBowler: '',
-        bestFielder: '',
-        emergingPlayer: '',
-        citations: { playerOfTournament: '', bestBatsman: '', bestBowler: '', bestFielder: '', emergingPlayer: '' },
-        customAwards: [],
-        note: '',
-        published: false,
-    };
-    const [officialAwardsForm, setOfficialAwardsForm] = useState(officialAwardsFormBlank);
+    const [awardsForm, setAwardsForm] = useState(AWARDS_FORM_BLANK);
+    const [officialAwardsForm, setOfficialAwardsForm] = useState(OFFICIAL_AWARDS_FORM_BLANK);
     const [awardSquads, setAwardSquads] = useState([]);
     const [awardStats, setAwardStats] = useState(null);
 
@@ -149,7 +152,7 @@ export default function TournamentManagement() {
             bestFielder: detail.officialAwards?.bestFielder?._id || '',
             emergingPlayer: detail.officialAwards?.emergingPlayer?._id || '',
             citations: {
-                ...officialAwardsFormBlank.citations,
+                ...OFFICIAL_AWARDS_FORM_BLANK.citations,
                 ...(detail.officialAwards?.citations || {}),
             },
             customAwards: (detail.officialAwards?.customAwards || []).map((award) => ({
