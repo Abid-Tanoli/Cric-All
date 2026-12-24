@@ -1,6 +1,6 @@
-# Deploy checklist: #141 se #202 ek saath
+# Deploy checklist: #141 se #203 ek saath
 
-Likha: 24 Dec 2026, master `dea055a` (#202). Yeh file sirf **is release ki khaas baatein** batati hai. Har command [vps-deploy-runbook.md](vps-deploy-runbook.md) mein hai; yahan us ka section likha hai.
+Likha: 24 Dec 2026, master `6dd49b4` (#203). Yeh file sirf **is release ki khaas baatein** batati hai. Har command [vps-deploy-runbook.md](vps-deploy-runbook.md) mein hai; yahan us ka section likha hai.
 
 **"verify nahi hua"** = kisi ne chala kar nahi dekha. VPS band hai (payment), is liye server ki har baat repo aur docs se li gayi hai.
 
@@ -9,7 +9,7 @@ Likha: 24 Dec 2026, master `dea055a` (#202). Yeh file sirf **is release ki khaas
 | Baat | Jawab |
 |---|---|
 | VPS par abhi | `225036a` (#140), build `20261208.1010`. Yahi **rollback point** hai |
-| Naya | #141 se #202: 62 PR, sab merge |
+| Naya | #141 se #203: 63 PR, sab merge |
 | Services | Teeno: `backend`, `user-frontend`, `admin-frontend` |
 | Migration | Koi nahi |
 | Lazmi naya env | Koi nahi (master tak). Baqi branches ke liye §3 |
@@ -26,7 +26,6 @@ In mein se jo merge ho, us ke mutabiq §3 aur §4 dekhein. Merge Abid karte hain
 | `chore/dependency-security` | npm ki security updates | Behtar hai ke deploy se pehle merge ho, lazmi nahi: public requests aur live scoring wale packages is mein hain. `proxy-addr` ki critical ghalti #202 ki default `TRUST_PROXY` list par nahi lagti (purana aur naya version chala kar milaya); list badlein to pehle yeh branch merge ho. #202 ke tests is ke saath bhi pass hain |
 | `fix/admin-forgot-password-email` | Admin ka reset link email se, log mein nahi | Abhi link sirf server ke log mein hota hai |
 | `fix/innings-break-batters` | Batting team ka khilari bowling na kar sake; purane matches ki read-only jaanch | #201 ka baqi hissa |
-| `claude/mystifying-maxwell-9af2bc` (doosra session, push nahi hui) | Scorer doosri innings ke batters chun sake | Us session se poochhein ke mukammal hai ya nahi |
 | `fix/e2e-ball-scenario` | Sirf test | Deploy par asar nahi |
 
 Merge ke baad: naye master commit par CI hari ho, aur §1 ka "Naya" hissa dobara dekhein.

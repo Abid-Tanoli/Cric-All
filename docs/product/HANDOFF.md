@@ -1,9 +1,9 @@
 # Handoff: agli baar kisi bhi PC se kya karna hai
 
-Tareekh: 24 Dec 2026 (Thursday), #202 ke merge tak; koi PR khula nahi. Office PC se likha. Ghar ke PC par Claude ke paas office PC ki memory nahi hogi, is liye sab yahan hai. Har naye handoff par yeh file badal di jaye.
+Tareekh: 24 Dec 2026 (Thursday), #203 ke merge tak; koi PR khula nahi. Office PC se likha. Ghar ke PC par Claude ke paas office PC ki memory nahi hogi, is liye sab yahan hai. Har naye handoff par yeh file badal di jaye.
 
 ## 1. Halat
-- **Master: `dea055a`** (#202). Design plan ke saare marhale (D0-D6), D4 ka baaqi kaam, ratchet (Prompt 8) aur lint ki safai merge ho chuke. 8 Dec ke baad yeh sab merge hua, **koi deploy nahi hua** (VPS band hai; 22 Dec se payment ki wajah se):
+- **Master: `6dd49b4`** (#203). Design plan ke saare marhale (D0-D6), D4 ka baaqi kaam, ratchet (Prompt 8) aur lint ki safai merge ho chuke. 8 Dec ke baad yeh sab merge hua, **koi deploy nahi hua** (VPS band hai; 22 Dec se payment ki wajah se):
   - #142: design plan (`docs/brand/07-DESIGN-ARCHITECTURE.md`) aur 23 purani files ki safai.
   - Design: D0 #143 (shared patterns, ratchet test), D1 #145 (list pages), D2 #147 (team, club, player, tournament pages), D3 #149 (match page, Home), D4 #150 (Admin aur forms, template E), D5 #152 (har public link ka apna title, description aur tasveer), D6 #154 (ads ki jagah, ads band), #155 (D6 ki CHANGELOG line ka link).
   - #156: player, team aur club page load hote waqt nahi hilte (CLS 0).
@@ -52,6 +52,8 @@ Tareekh: 24 Dec 2026 (Thursday), #202 ke merge tak; koi PR khula nahi. Office PC
     - #200: Admin ke player page par all-rounder ka icon wapas.
     - #201: innings break ke baad Live tab par sahi batters, aur server fielding team ke batter se ball nahi leta; khatam match par "Live" nahi aur dono teams ka score; super over mein batter sirf batting team ke.
     - #202: login aur password reset ki had har visitor ki alag, aur poore waqt tak.
+    - #203: scorer (jo manager na ho) bhi dono innings ke batters chun sakta hai.
+- **Baqi code ka kaam OpenCode karega:** tarteeb, aap ke faisle aur har kaam ka brief [OPENCODE-HANDOVER.md](../OPENCODE-HANDOVER.md) mein.
 - **PR ke intezaar mein (24 Dec):** `fix/innings-break-batters`, `fix/admin-forgot-password-email`, `chore/dependency-security`, `fix/e2e-ball-scenario`, `docs/deploy-checklist`. Kaunsi kis masle ki hai: [06-BUGS-AND-RISKS.md](06-BUGS-AND-RISKS.md) §5 aur §6.
 - **VPS par abhi `225036a`** (8 Dec, build `20261208.1010`). Yahi agle deploy ka **rollback point** hai.
 - Agla deploy teeno services ka hai: `backend`, `user-frontend`, `admin-frontend`. Koi migration nahi. `.env` mein kuch zaroori nahi: naye naam `SEO_SHELL_URL` aur `VITE_ADSENSE_SLOT_RAIL` khali chhorein, aur `VITE_ADS_ENABLED` `false` hi rahe. Madad ka number (`VITE_HELP_WHATSAPP`) tabhi likhein jab us par WhatsApp chal raha ho: [vps-deploy-runbook.md](../vps-deploy-runbook.md) §12. Deploy se **pehle** nginx ki ek jaanch: [vps-deploy-runbook.md](../vps-deploy-runbook.md) §13 (login ki limit). Deploy ke baad nginx ka ek baar ka kaam: [vps-deploy-runbook.md](../vps-deploy-runbook.md) §11 (D5 link previews).
@@ -63,7 +65,7 @@ git checkout master
 ```bash
 git pull origin master
 ```
-`git log --oneline -1` mein `dea055a` (ya naya) aana chahiye. Local test ke liye `Backend`, `Frontend/User` aur `Frontend/Admin` teeno mein `npm ci` karein (D0-D6 ke baad naye packages hain).
+`git log --oneline -1` mein `6dd49b4` (ya naya) aana chahiye. Local test ke liye `Backend`, `Frontend/User` aur `Frontend/Admin` teeno mein `npm ci` karein (D0-D6 ke baad naye packages hain).
 
 - Backend tests: `npm test`, ya ek file `npm run test:one -- test/<file>`. Yeh `isolateTestEnv` lagate hain, is liye `Backend/.env` ka asli database kabhi istemal nahi hota. Bare `node --test` na chalayein. MongoMemoryServer wale tests ko alag mongod nahi chahiye; baaqi ko chalta API + MongoDB chahiye (`.github/workflows/ci.yml` jaisa, `npm run start:test`).
 - Frontend: `npm test` (vitest), `npm run build`, `npm run lint`.
