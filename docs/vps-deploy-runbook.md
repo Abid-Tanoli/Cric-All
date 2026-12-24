@@ -438,6 +438,14 @@ credentials out of shell history, tickets and git. To roll back mail only, set
 `MAIL_DRIVER=console` in the root `.env` and recreate the backend container;
 no code change or redeploy is needed.
 
+The Admin app's "Forgot password" link goes out through the same mail settings,
+and points at `ADMIN_URL` from `Backend/.env` (for example
+`https://admin.cricall.online`). In production that link is never written to the
+log: without SMTP or without `ADMIN_URL` no link is sent, and the backend logs
+`mail.withheld` or `admin.reset.no_url` instead. So get `mail:test` above to say
+`OK` before you rely on it (`npm run admin:create` does not help a locked-out
+admin: it only makes the very first one).
+
 ### 8.1 Email verification on signup (6-digit code)
 
 Signup now issues a **6-digit numeric code**, not a link. The raw code is never

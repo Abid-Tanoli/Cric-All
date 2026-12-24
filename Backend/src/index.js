@@ -18,6 +18,7 @@ import liveMatchRoutes from "./routes/liveMatchRoutes.js";
 import errorHandler from "./middleware/errorHandler.js";
 import log from "./utils/logger.js";
 import { initSentry, sentryMiddleware, captureException } from "./utils/sentry.js";
+import { redactUrl } from "./utils/redactUrl.js";
 import tournamentRoutes from "./routes/tournamentRoutes.js";
 import tournamentContentRoutes from "./routes/tournamentContentRoutes.js";
 import eventRoutes from "./routes/eventRoutes.js";
@@ -100,7 +101,8 @@ app.use((req, res, next) => {
 
 app.use((req, res, next) => {
   if (process.env.LOG_REQUESTS === "true") {
-    log.info({ method: req.method, url: req.originalUrl }, `${req.method} ${req.originalUrl}`);
+    const url = redactUrl(req.originalUrl);
+    log.info({ method: req.method, url }, `${req.method} ${url}`);
   }
   next();
 });
