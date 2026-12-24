@@ -4,9 +4,10 @@ import { startTestDb, stopTestDb, mockReq, mockRes } from "./helpers/testDb.js";
 import Team from "../src/models/Team.js";
 import Player from "../src/models/Player.js";
 import Match from "../src/models/Match.js";
-import { updateScore, revertLastBall, startSuperOverInnings } from "../src/controllers/scoreController.js";
+import { updateScore, revertLastBall, setBowler, startSuperOverInnings } from "../src/controllers/scoreController.js";
 import { setOpeners } from "../src/controllers/matchController.js";
 import { __setAiCommentaryEnabledForTests } from "../src/services/aiCommentary.js";
+import { checkWrongTeamScorecards, wrongTeamRows } from "../src/scripts/checkWrongTeamScorecards.js";
 
 // Status check, 24 Dec 2026: the ball that ended innings 1 wrote its batters
 // into innings 2, so the public page showed the fielding side's players as
@@ -327,4 +328,106 @@ test("a match without saved line-ups scores as before", async () => {
   const match = await atTheBreak({}, { playingXI: [] });
   const res = await call(updateScore, match, ball(1, ids.b1, ids.b2, ids.aBowl));
   assert.equal(res.statusCode, 200, JSON.stringify(res.body));
+});
+
+// The same rule for the bowler: a player listed only for the batting team
+// cannot bowl to it.
+test("from the last ball of innings 1 into innings 2: both sides' players are checked", async () => {
+  const match = await newMatch();
+  assert.equal((await call(updateScore, match, ball(0, ids.a1, ids.a2, ids.bBowl))).statusCode, 200);
+
+  const openers = await call(setOpeners, match, {
+    inningsIndex: 1, batsman1Id: String(ids.b1), batsman2Id: String(ids.b2),
+  });
+  assert.equal(openers.statusCode, 200, JSON.stringify(openers.body));
+
+  // The bowler of innings 1 now bats; he cannot also bowl this innings.
+  const wrong = await call(updateScore, match, ball(1, ids.b1, ids.b2, ids.bBowl));
+  assert.equal(wrong.statusCode, 400, JSON.stringify(wrong.body));
+  assert.equal(wrong.body.code, "BOWLER_NOT_IN_BOWLING_TEAM");
+  assert.match(wrong.body.message, /OPENCODE_TEST_break_crease_a/, "names the bowling team");
+  let second = (await stored(match)).innings[1];
+  assert.equal(second.balls, 0);
+  assert.equal(second.bowling.length, 0);
+
+  const right = await call(updateScore, match, ball(1, ids.b1, ids.b2, ids.aBowl));
+  assert.equal(right.statusCode, 200, JSON.stringify(right.body));
+  second = (await stored(match)).innings[1];
+  assert.equal(second.balls, 1);
+  assert.deepEqual(second.bowling.map((row) => String(row.player)), [String(ids.aBowl)]);
+});
+
+test("choosing a bowler from the batting team is refused", async () => {
+  const match = await atTheBreak();
+
+  const wrong = await call(setBowler, match, { inningsIndex: 1, bowlerId: String(ids.bBowl) });
+  assert.equal(wrong.statusCode, 400, JSON.stringify(wrong.body));
+  assert.equal(wrong.body.code, "BOWLER_NOT_IN_BOWLING_TEAM");
+  assert.equal((await stored(match)).innings[1].currentBowler ?? null, null);
+
+  const right = await call(setBowler, match, { inningsIndex: 1, bowlerId: String(ids.aBowl) });
+  assert.equal(right.statusCode, 200, JSON.stringify(right.body));
+});
+
+test("a super over refuses a bowler of the side that bats in it", async () => {
+  const match = await newMatch({
+    status: "pending_tie_resolution",
+    tieResolution: "super_over",
+    currentInnings: 1,
+    innings: [
+      firstInnings(6, { status: "completed" }),
+      emptyInnings(ids.teamB, { runs: 6, balls: 6, target: 7, status: "completed" }),
+    ],
+  });
+
+  const res = await call(startSuperOverInnings, match, {
+    batsmenIds: [String(ids.b1), String(ids.b2)], bowlerId: String(ids.bBowl),
+  });
+
+  assert.equal(res.statusCode, 400, JSON.stringify(res.body));
+  assert.equal(res.body.code, "BOWLER_NOT_IN_BOWLING_TEAM");
+  assert.equal((await stored(match)).innings.length, 2, "no super over innings is added");
+});
+
+test("a bowler nobody listed, or listed for both sides, or in a match without line-ups, can bowl", async () => {
+  const [xiA, xiB] = bothXIs();
+  const cases = [
+    [await atTheBreak(), ids.guest1],
+    [await atTheBreak({}, { playingXI: [{ ...xiA, players: [...xiA.players, ids.b3] }, xiB] }), ids.b3],
+    [await atTheBreak({}, { playingXI: [] }), ids.b3],
+  ];
+  for (const [match, bowler] of cases) {
+    const res = await call(updateScore, match, ball(1, ids.b1, ids.b2, bowler));
+    assert.equal(res.statusCode, 200, JSON.stringify(res.body));
+  }
+});
+
+test("the read-only check lists saved rows of the wrong team, and nothing in a clean match", async () => {
+  const clean = await atTheBreak({
+    batting: [{ player: ids.b1, runs: 4, balls: 3 }],
+    bowling: [{ player: ids.aBowl, balls: 3, runs: 4 }],
+  });
+  assert.deepEqual(wrongTeamRows(await stored(clean)), []);
+
+  const mixed = await atTheBreak({
+    currentBatsman1: ids.a2,
+    batting: [{ player: ids.b1, runs: 4, balls: 3 }, { player: ids.a1, runs: 9, balls: 5 }],
+    bowling: [{ player: ids.bBowl, balls: 6, runs: 13 }],
+  });
+  assert.deepEqual(
+    wrongTeamRows(await stored(mixed)).map(({ innings, place, playerId }) => [innings, place, playerId]),
+    [[2, "batting", String(ids.a1)], [2, "at the crease", String(ids.a2)], [2, "bowling", String(ids.bBowl)]],
+  );
+});
+
+test("the read-only check reports a saved match by name and changes nothing", async () => {
+  const match = await atTheBreak({ batting: [{ player: ids.a1, runs: 9, balls: 5 }] });
+  const before = JSON.stringify(await stored(match));
+
+  const report = await checkWrongTeamScorecards();
+
+  const found = report.matches.find((entry) => entry.matchId === String(match._id));
+  assert.equal(found.teams, "OPENCODE_TEST_break_crease_a vs OPENCODE_TEST_break_crease_b");
+  assert.deepEqual(found.rows.map(({ player, figures }) => [player, figures]), [["OPENCODE_TEST_crease_a1", "9 (5)"]]);
+  assert.equal(JSON.stringify(await stored(match)), before);
 });
