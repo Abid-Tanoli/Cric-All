@@ -16,6 +16,8 @@
  *         charged to the bowler.
  *  L2.13  a legal delivery is one that is not a Wide or a No-ball - byes and
  *         leg-byes ARE legal deliveries.
+ *  L34    a No-ball is a ball the striker faced, though not one of the over;
+ *         only a Wide never reaches the striker.
  *  L2.14  six legal balls make an over; the ends change at the end of the over.
  *
  * Anything the server does that contradicts the above shows up as a divergence
@@ -168,10 +170,8 @@ export function createTally({
     // --- batter of the delivery -----------------------------------------
     const striker = batter(strikerId, d.batsmanOnStrikeName || strikerId);
     striker.runs += batRuns;
-    if (legal) {
-      striker.balls += 1;
-      if (batRuns === 0 && !validDismissal) striker.dots += 1;
-    }
+    if (type !== "wide") striker.balls += 1;
+    if (legal && batRuns === 0 && !validDismissal) striker.dots += 1;
     if (batRuns === 4) striker.fours += 1;
     if (batRuns === 6) striker.sixes += 1;
 

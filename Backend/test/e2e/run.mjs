@@ -168,9 +168,8 @@ async function main() {
     const target = Number(serverInn1?.target || snap1.runs + 1);
     log(`  innings 2: chasing ${target}`);
 
-    // The documented workflow between innings is end-innings -> start-next-innings.
-    // Scoring 120 balls on its own does NOT move the match on: updateScore only
-    // emits a `suggestion: "End innings?"` event, and start-next-innings rejects
+    // The last ball has already set the innings break. End innings, which the
+    // scorer may still press, must leave it there; start-next-innings rejects
     // anything that is not in an innings break.
     const closeI1 = await scorerApi.post(`/matches/${matchId}/end-innings`, { inningsIndex: 0 }, { expect: null });
     report.check(S, "end-innings closes innings 1 and sets the break", closeI1.status === 200 && String(closeI1.body?.match?.status || "").startsWith("innings"), `status=${closeI1.status} matchStatus=${closeI1.body?.match?.status}${closeI1.status >= 400 ? ` ${JSON.stringify(closeI1.body).slice(0, 180)}` : ""}`);
@@ -236,11 +235,9 @@ async function main() {
       recordAttribution(S, "innings 2", div2);
       report.note(S, `Chasing side: **${snap2.runs}/${snap2.wickets}** off ${snap2.balls} balls (target ${target}).`);
 
-      // Reaching the target by scoring does NOT settle the match. updateScore
-      // never writes match.result; it only emits a `suggestion: "End innings?"`
-      // socket event (scoreController.js:491-504). The result is computed
-      // exclusively by POST /:matchId/end-innings.
-      report.check(S, "scoring alone does not settle the match", after2.result?.resultType === undefined || after2.status === "live", `status=${after2.status} result="${JSON.stringify(after2.result || null)}" - expected, the result is only written by end-innings`);
+      // The ball that reaches the target completes the match and writes its
+      // result; end-innings after it must give the same answer.
+      report.check(S, "the winning ball settles the match", after2.status === "completed" && after2.result?.resultType === "normal", `status=${after2.status} result="${JSON.stringify(after2.result || null)}"`);
 
       const endRes = await scorerApi.post(`/matches/${matchId}/end-innings`, { inningsIndex: 1 }, { expect: null });
       report.check(S, "end-innings accepts the final innings", endRes.status === 200, `status=${endRes.status}${endRes.status >= 400 ? ` ${JSON.stringify(endRes.body).slice(0, 200)}` : ""}`);
