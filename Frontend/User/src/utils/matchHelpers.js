@@ -170,6 +170,27 @@ export const battingRowsWithCrease = (innings) => {
   return rows;
 };
 
+/**
+ * The match with nobody at the crease of an innings that has not begun when the
+ * pair saved there batted for the other side. Until 24 Dec 2026 the ball that
+ * ended an innings wrote its batters into the next one, and a match saved at
+ * its break still holds them.
+ */
+export const withOwnCrease = (match) => {
+  const all = match?.innings || [];
+  const batsForOtherSide = (innings, player) =>
+    all.some((other) => other !== innings && !sameId(other?.team, innings.team) && (other?.batting || []).some((row) => sameId(row.player, player)));
+  const wrong = all.map((innings) =>
+    Boolean(innings) && !startedInnings(innings) &&
+    [innings.onStrikeBatsman, innings.currentBatsman1, innings.currentBatsman2].some((player) => batsForOtherSide(innings, player)));
+  if (!wrong.includes(true)) return match;
+  return {
+    ...match,
+    innings: all.map((innings, index) =>
+      wrong[index] ? { ...innings, onStrikeBatsman: null, currentBatsman1: null, currentBatsman2: null } : innings),
+  };
+};
+
 export const currentInningsOf = (match) => {
   if (!match?.innings) return null;
   const idx = match.currentInnings;
@@ -237,14 +258,21 @@ export const getCrr = (innings) => {
   return ov > 0 ? (number(innings.runs) / ov).toFixed(2) : "0.00";
 };
 
-export const getTarget = (innings) => {
-  if (!innings) return null;
-  return innings.target || null;
-};
-
-export const getRrr = (innings) => {
-  if (!innings?.target) return null;
-  return innings.requiredRunRate?.toFixed(2) || "0.00";
+/**
+ * The chase in `innings`, or null when there is none: the target, the runs
+ * still needed, the balls left and the required rate, counted as the server
+ * counts them (Backend utils/resultHelpers.js). Only the side batting second
+ * chases: the engine also writes a target on the finished first innings, and
+ * the second innings of a Test is not a chase.
+ */
+export const chaseOf = (match, innings) => {
+  const target = number(innings?.target);
+  const index = (match?.innings || []).indexOf(innings);
+  if (target <= 0 || index % 2 !== 1 || match.matchType === "Test") return null;
+  const runsNeeded = Math.max(0, target - number(innings.runs));
+  const ballsLeft = Math.max(0, Math.round(number(match.totalOvers) * 6) - number(innings.balls));
+  const rrr = runsNeeded > 0 && ballsLeft > 0 ? ((runsNeeded / ballsLeft) * 6).toFixed(2) : null;
+  return { target, runsNeeded, ballsLeft, rrr };
 };
 
 export const getResultLine = (match) => {
