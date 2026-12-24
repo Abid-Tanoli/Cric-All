@@ -8,6 +8,7 @@ import cookieParser from "cookie-parser";
 import connectDB, { getDbState, isDbConnected } from "./utils/db.js";
 import { initSocket } from "./socket/socket.js";
 import { corsOrigin } from "./config/cors.js";
+import { applyTrustProxy } from "./config/trustProxy.js";
 
 import authRoutes from "./routes/authRoutes.js";
 import adminRoutes from "./routes/adminRoutes.js";
@@ -43,6 +44,7 @@ import { uploadsDir, ensureUploadsDir, cacheControlForUpload } from "./utils/pho
 initSentry();
 
 const app = express();
+applyTrustProxy(app);
 
 const dbReadyPromise = connectDB();
 

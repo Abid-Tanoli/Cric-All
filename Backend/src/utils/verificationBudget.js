@@ -1,4 +1,4 @@
-import { checkRateLimit, peekRateLimit } from "../middleware/rateLimiter.js";
+import { checkRateLimit, clientAddress, peekRateLimit } from "../middleware/rateLimiter.js";
 
 /**
  * Rolling-hour send budget for verification codes, per account AND per IP.
@@ -13,8 +13,7 @@ export function verificationSendLimit() {
   return Number.isFinite(configured) && configured > 0 ? configured : 10;
 }
 
-export const ipBucketKey = (req) =>
-  `email-verification:ip:${req?.ip || req?.connection?.remoteAddress || "unknown"}`;
+export const ipBucketKey = (req) => `email-verification:ip:${clientAddress(req)}`;
 
 export const userBucketKey = (userOrEmail) => {
   const id = typeof userOrEmail === "string"
