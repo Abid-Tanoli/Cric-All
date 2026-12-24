@@ -74,7 +74,7 @@
 | B29 | Admin ka "Forgot password" email nahi bhejta tha; link production ke log mein likha jata tha | CHALAYA | `fix/admin-forgot-password-email`. `ADMIN_URL` aur SMTP chahiye |
 | B30 | `npm audit` (live hissa): Backend 12 (3 critical), User 10, Admin 7 | CHALAYA | `chore/dependency-security`: 2, 6 aur 5 baqi, critical koi nahi. Baqi list neeche |
 | B31 | Purana ball-by-ball e2e scenario naye qaidon se nahi milta tha (no-ball ki ball, chase ka khatma) | CHALAYA | `fix/e2e-ball-scenario`, sirf test |
-| B32 | Models ke indexes server start par nahi bante (`db.js` ka `bufferCommands: false`), aur koi ghalti nahi dikhti. Email, phone, invitation aur community wale alag code se bante hain. Baqi `unique` indexes (jaise membership) VPS par na hon to dohri rows ruk nahi sakti | CHALAYA (khali database). VPS ki halat maloom nahi | NAYA |
+| B32 | Models ke indexes server start par nahi bante (`db.js` ka `bufferCommands: false`), aur koi ghalti nahi dikhti. Email, phone, invitation aur community wale alag code se bante hain. Baqi `unique` indexes (jaise membership) VPS par na hon to dohri rows ruk nahi sakti | CHALAYA (khali database). VPS ki halat maloom nahi | NAYA, OpenCode ko diya (24 Dec): [OPENCODE-HANDOVER.md](../OPENCODE-HANDOVER.md). `Tournament.name` par faisla Abid ka |
 
 ### npm: jo jaan boojh kar nahi badla
 

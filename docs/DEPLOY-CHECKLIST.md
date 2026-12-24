@@ -79,11 +79,11 @@ VPS ki asli nginx file mein kya hai: **verify nahi hua**.
 | `matches` | `opponentRequest.organization` + `opponentRequest.status` | Club ko aayi match requests (#151) |
 | `tournaments` | `teamInvites.organization` + `teamInvites.status` | Club ko aaye tournament invites (#153) |
 
-24 Dec ko asli server ek khali database par chala kar dekha: models ke indexes start par **nahi bante**. Wajah: `Backend/src/utils/db.js` ka `bufferCommands: false`; index banane wala qadam connection se pehle hi ruk jata hai aur koi ghalti nahi dikhati. Email, phone, invitation aur community ke indexes alag code se bante hain, wo theek hain.
+24 Dec ko asli server ek khali database par chala kar dekha: models ke indexes start par **nahi bante**. Wajah: `Backend/src/utils/db.js` ka `bufferCommands: false`; index banane wala qadam connection se pehle hi ruk jata hai aur koi ghalti nahi dikhati. Email, phone, invitation aur community ke indexes alag code se bante hain, magar dohri rows hon to community wale chupke se reh jate hain.
 
 - **Is deploy ko nahi rokta.** Yeh dono index sirf raftar ke liye hain, `unique` nahi. Chhote data par farq mehsoos nahi hona chahiye (naapa nahi).
 - Inhein banane ki koi script repo mein nahi, is liye yahan koi command nahi.
-- Purane indexes, khaas kar `unique` wale (membership, team ranking, slug), VPS par maujood hain ya nahi: **verify nahi hua**. Alag kaam: [06-BUGS-AND-RISKS.md](product/06-BUGS-AND-RISKS.md) B32.
+- Purane indexes, khaas kar `unique` wale (membership, team ranking, slug), VPS par maujood hain ya nahi: **verify nahi hua**. Alag kaam (B32), OpenCode ke liye: [OPENCODE-HANDOVER.md](OPENCODE-HANDOVER.md).
 
 ## 7. Tarteeb
 
