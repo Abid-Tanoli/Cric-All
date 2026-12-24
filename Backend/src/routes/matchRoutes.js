@@ -198,7 +198,9 @@ router.get("/:id/scorers", ...squad("id"), getMatchScorers);
 router.get("/:id/scorer-candidates", ...squad("id"), getMatchScorerCandidates);
 router.put("/:id/scorers", ...squad("id"), setMatchScorers);
 router.put("/:matchId/playing-xi", ...teamSquad("matchId"), setPlayingXI);
-router.put("/:matchId/openers", ...squad("matchId"), setOpeners);
+// Who is at the crease, not who plays: the scorer sets it at every innings
+// break, after a retirement and to put a wrong name right.
+router.put("/:matchId/openers", ...scoring("matchId"), setOpeners);
 router.put("/:matchId/format", ...adminOnly, validateObjectId("matchId"), async (req, res) => {
   try {
     const { matchId } = req.params;

@@ -23,9 +23,10 @@ import { visitingClubTeams } from "../services/visitingClubs.js";
 // different jobs:
 //
 //   SCORE_MATCH  ball-by-ball and the innings around it — /score, /field-click,
-//                /edit-ball, /end-innings, /toss, /status, /mom. This is what
-//                the `score_handler` role is for.
-//   CREATE_MATCH squad composition — /playing-xi, /openers, /squad15,
+//                /edit-ball, /end-innings, /openers (the batters at the
+//                crease), /toss, /status, /mom. This is what the
+//                `score_handler` role is for.
+//   CREATE_MATCH squad composition — /playing-xi, /squad15,
 //                /twelfth-man, /bowling-xi, /team-roles. This mirrors the
 //                org-scoped `PUT /organizations/:id/matches/:matchId/squads`,
 //                which has always been gated on CREATE_MATCH (see

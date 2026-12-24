@@ -1625,6 +1625,20 @@ export const setOpeners = async (req, res) => {
       return res.status(400).json({ message: "Invalid innings index" });
     }
 
+    // Same answers as a ball sent too late (updateScore).
+    if (["completed", "pending_tie_resolution"].includes(match.status)) {
+      return res.status(409).json({
+        message: `Cannot change the batters while match status is ${match.status}`,
+        code: "MATCH_NOT_SCORABLE",
+      });
+    }
+    if (innings.status === "completed") {
+      return res.status(409).json({
+        message: "This innings is over, so its batters cannot change.",
+        code: "INNINGS_COMPLETED",
+      });
+    }
+
     const batterProblem = wrongTeamBatterProblem(match, innings, [batsman1Id, batsman2Id]);
     if (batterProblem) {
       return res.status(400).json(batterProblem);
