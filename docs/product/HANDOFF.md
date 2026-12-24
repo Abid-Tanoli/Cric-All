@@ -1,9 +1,9 @@
 # Handoff: agli baar kisi bhi PC se kya karna hai
 
-Tareekh: 23 Dec 2026 (Wednesday), #198 ke merge tak; koi PR khula nahi. Office PC se likha. Ghar ke PC par Claude ke paas office PC ki memory nahi hogi, is liye sab yahan hai. Har naye handoff par yeh file badal di jaye.
+Tareekh: 24 Dec 2026 (Thursday), #201 ke merge tak; #202 khula. Office PC se likha. Ghar ke PC par Claude ke paas office PC ki memory nahi hogi, is liye sab yahan hai. Har naye handoff par yeh file badal di jaye.
 
 ## 1. Halat
-- **Master: `beee737`** (#198). Design plan ke saare marhale (D0-D6), D4 ka baaqi kaam, ratchet (Prompt 8) aur lint ki safai merge ho chuke. 8 Dec ke baad yeh sab merge hua, **koi deploy nahi hua** (VPS band hai; 22 Dec se payment ki wajah se):
+- **Master: `3e54b5d`** (#201). Design plan ke saare marhale (D0-D6), D4 ka baaqi kaam, ratchet (Prompt 8) aur lint ki safai merge ho chuke. 8 Dec ke baad yeh sab merge hua, **koi deploy nahi hua** (VPS band hai; 22 Dec se payment ki wajah se):
   - #142: design plan (`docs/brand/07-DESIGN-ARCHITECTURE.md`) aur 23 purani files ki safai.
   - Design: D0 #143 (shared patterns, ratchet test), D1 #145 (list pages), D2 #147 (team, club, player, tournament pages), D3 #149 (match page, Home), D4 #150 (Admin aur forms, template E), D5 #152 (har public link ka apna title, description aur tasveer), D6 #154 (ads ki jagah, ads band), #155 (D6 ki CHANGELOG line ka link).
   - #156: player, team aur club page load hote waqt nahi hilte (CLS 0).
@@ -46,9 +46,13 @@ Tareekh: 23 Dec 2026 (Wednesday), #198 ke merge tak; koi PR khula nahi. Office P
     - #188 (doosra session): sign-up sirf wahi playing roles aur batting/bowling styles leta hai jo player form deta hai; anjaan value par 400.
     - #190 (doosra session): CHANGELOG ki [Unreleased] lines apne PR se linked.
     - Lint ki safai: #187, #189, #191 (User lint 82 se 9, app ka kaam wahi, 13 naye tests), #192 (59 bekaar files, 4,353 lines, hatayin; lint 1), #193 (CI har PR par dono apps ka lint chalata hai), #195 (PlayerForm `useWatch`, User lint 0), #198 (Admin lint 13 se 0, Admin ki had bhi 0). Tafseel §6 mein.
-    - #194, #197: 23 Dec ke handoff.
+    - #194, #197, #199: 23 Dec ke handoff.
     - #196: sign-up ke player form ke label apne field se jure (screen reader label parhta hai, label par tap se field chunta hai); dono player forms mein ghalti apne field ke saath parhi jaati hai.
-- **Koi PR khula nahi, koi branch PR ke intezaar mein nahi** (23 Dec).
+  - 23-24 Dec:
+    - #200: Admin ke player page par all-rounder ka icon wapas.
+    - #201: innings break ke baad Live tab par sahi batters, aur server fielding team ke batter se ball nahi leta; khatam match par "Live" nahi aur dono teams ka score; super over mein batter sirf batting team ke.
+- **Khula PR:** #202 (`fix/rate-limits`): login ki had har visitor ki alag.
+- **PR ke intezaar mein (24 Dec):** `fix/innings-break-batters`, `fix/admin-forgot-password-email`, `chore/dependency-security`, `fix/e2e-ball-scenario`, `docs/deploy-checklist`. Kaunsi kis masle ki hai: [06-BUGS-AND-RISKS.md](06-BUGS-AND-RISKS.md) §5 aur §6.
 - **VPS par abhi `225036a`** (8 Dec, build `20261208.1010`). Yahi agle deploy ka **rollback point** hai.
 - Agla deploy teeno services ka hai: `backend`, `user-frontend`, `admin-frontend`. Koi migration nahi. `.env` mein kuch zaroori nahi: naye naam `SEO_SHELL_URL` aur `VITE_ADSENSE_SLOT_RAIL` khali chhorein, aur `VITE_ADS_ENABLED` `false` hi rahe. Madad ka number (`VITE_HELP_WHATSAPP`) tabhi likhein jab us par WhatsApp chal raha ho: [vps-deploy-runbook.md](../vps-deploy-runbook.md) §12. Deploy ke baad nginx ka ek baar ka kaam: [vps-deploy-runbook.md](../vps-deploy-runbook.md) §11 (D5 link previews).
 
@@ -59,7 +63,7 @@ git checkout master
 ```bash
 git pull origin master
 ```
-`git log --oneline -1` mein `beee737` (ya naya) aana chahiye. Local test ke liye `Backend`, `Frontend/User` aur `Frontend/Admin` teeno mein `npm ci` karein (D0-D6 ke baad naye packages hain).
+`git log --oneline -1` mein `3e54b5d` (ya naya) aana chahiye. Local test ke liye `Backend`, `Frontend/User` aur `Frontend/Admin` teeno mein `npm ci` karein (D0-D6 ke baad naye packages hain).
 
 - Backend tests: `npm test`, ya ek file `npm run test:one -- test/<file>`. Yeh `isolateTestEnv` lagate hain, is liye `Backend/.env` ka asli database kabhi istemal nahi hota. Bare `node --test` na chalayein. MongoMemoryServer wale tests ko alag mongod nahi chahiye; baaqi ko chalta API + MongoDB chahiye (`.github/workflows/ci.yml` jaisa, `npm run start:test`).
 - Frontend: `npm test` (vitest), `npm run build`, `npm run lint`.
@@ -69,7 +73,7 @@ git pull origin master
 Repo root ki untracked files `player-name-cleanup*.csv` (agar is PC par hon) na commit karein na delete. Un mein khilariyon ke naam hain.
 
 ## 3. Aage ka plan
-1. **VPS on hone par deploy** (22 Dec: payment ki wajah se band): **Prompt 2**. Kabhi Sunday ya match ke din nahi.
+1. **VPS on hone par deploy** (22 Dec: payment ki wajah se band): pehle [DEPLOY-CHECKLIST.md](../DEPLOY-CHECKLIST.md) (env, nginx, tarteeb, rollback, jaanch), phir **Prompt 2**. Kabhi Sunday ya match ke din nahi.
 2. Deploy ke baad phone par jaanch: §5.
 3. Server band rehne tak: Prompt 8 ke baaqi do sawal (§4) aur database ka faisla (§5). Chhota code ka kaam §6 mein.
 4. AdSense approve ho jaye aur aap faisla kar lein: **Prompt 6** (ads on).
@@ -110,9 +114,9 @@ Reply "Tayyar" when you have read HANDOFF.md, then wait for the task.
 ### Prompt 2: deploy + link previews
 
 ```
-Help me deploy master to the VPS and switch on link previews (design D5). Today must not be a Sunday or a match day.
+Help me deploy master to the VPS and switch on link previews (design D5). Today must not be a Sunday or a match day. First read docs/DEPLOY-CHECKLIST.md: it has the env, nginx, order, rollback and checks for this release, and wins where it differs from this prompt.
 
-Facts: the VPS checkout (~/cric-all, deploy user abid, compose profile local-mongo, host ports backend 5050, user 3300, admin 3301) is at 225036a, live build 20261208.1010. Since then #142 to #198 are merged (design D0-D6 and the D4 leftovers #163-#170, sign-up fix #144, innings guard #146, opponent club access #148, cross-club match request #151, tournament consent #153, detail page loading fix #156, one-team tournament #157, scoring and match page fixes #158, #160, #161, #165, #168, #171, #173, #177, #181, head-to-head em dash #162, unused code removed #169, #174, #175, design ratchet #178-#180, no ads on player pages #182, ball edit free hit #183, help button #184, scoring open fix #185, 22 Dec leftovers #186, sign-up role and style check #188, lint cleanup #187, #189 and #191, 59 unused files removed #192, CI lint #193, 23 Dec handoff #194, player form lint #195, player form labels and errors #196, handoff #197, Admin lint and toast provider file #198): check git log 225036a..origin/master for anything newer. All three services changed: backend, user-frontend, admin-frontend. No migration. No .env change is needed: leave SEO_SHELL_URL and VITE_ADSENSE_SLOT_RAIL blank and keep VITE_ADS_ENABLED=false. Add VITE_HELP_WHATSAPP only if I say WhatsApp is running on the help number (runbook section 12).
+Facts: the VPS checkout (~/cric-all, deploy user abid, compose profile local-mongo, host ports backend 5050, user 3300, admin 3301) is at 225036a, live build 20261208.1010. Since then #141 to #201 are merged (design D0-D6 and the D4 leftovers #163-#170, sign-up fix #144, innings guard #146, opponent club access #148, cross-club match request #151, tournament consent #153, detail page loading fix #156, one-team tournament #157, scoring and match page fixes #158, #160, #161, #165, #168, #171, #173, #177, #181, head-to-head em dash #162, unused code removed #169, #174, #175, design ratchet #178-#180, no ads on player pages #182, ball edit free hit #183, help button #184, scoring open fix #185, 22 Dec leftovers #186, sign-up role and style check #188, lint cleanup #187, #189 and #191, 59 unused files removed #192, CI lint #193, 23 Dec handoff #194, player form lint #195, player form labels and errors #196, handoff #197, Admin lint and toast provider file #198, handoff #199, Admin all-rounder icon #200, innings break batters and finished match label #201): check git log 225036a..origin/master for anything newer. All three services changed: backend, user-frontend, admin-frontend. No migration. No .env change is needed: leave SEO_SHELL_URL and VITE_ADSENSE_SLOT_RAIL blank and keep VITE_ADS_ENABLED=false. Add VITE_HELP_WHATSAPP only if I say WhatsApp is running on the help number (runbook section 12).
 
 1. Check that CI is green on the newest master commit (public API: https://api.github.com/repos/Abid-Tanoli/Cric-All/commits/master/check-runs). Stop if not.
 2. Walk me through "Routine deploy" in docs/vps-deploy-runbook.md, one command at a time. I run each one and paste you the output. Do not continue without the "Backup written" line. Note the rollback commit (should be 225036a). The rebuild step is: docker compose --profile local-mongo up -d --build backend user-frontend admin-frontend

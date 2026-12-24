@@ -55,8 +55,36 @@
 | K8 | Email spam/SPF/DKIM test baqi (chat ke mutabiq) | Asli inbox mein test |
 | K9 | Ek hi VPS | Backup, aur match ke din deploy band |
 
-## 5. Pending branches
+## 5. Pending branches (24 Dec)
 
 | Branch | Kya | Tests |
 |---|---|---|
-| — | Koi nahi: #86–#108 sab merge aur deploy (28 Nov) | — |
+| `fix/rate-limits` (#202, khula) | B28 | PR par CI |
+| `fix/innings-break-batters` | B26 ka baqi: bowler, aur read-only jaanch | 14 scoring files, 202 pass |
+| `fix/admin-forgot-password-email` | B29 | 5 files, 69 pass |
+| `chore/dependency-security` | B30 | Backend 1,267, User 958, Admin 201 pass; lint aur build theek |
+| `fix/e2e-ball-scenario` | B31 | Tally, report aur scenarios pass; asli e2e nahi chali |
+
+## 6. 24 Dec ki jaanch
+
+| ID | Masla | Saboot | Halat |
+|---|---|---|---|
+| B26 | Innings break ke baad Live tab pichhli innings ke batters dikhata tha, aur server fielding team ke batter ya batting team ke bowler se ball le leta tha | CHALAYA | Batters MERGED #201. Bowler: `fix/innings-break-batters`. Purane matches ki read-only jaanch: `checkWrongTeamScorecards.js`, VPS par chalani baqi |
+| B27 | Khatam match par "Live", aur sirf ek team ka score | CHALAYA | MERGED #201: match page, Home aur /live ek hi helper se (`matchRow.js`) |
+| B28 | nginx ke peeche sab visitors ki login ki had ek thi, aur 5 minute ki had pehle khul jati thi | CHALAYA | #202 khula |
+| B29 | Admin ka "Forgot password" email nahi bhejta tha; link production ke log mein likha jata tha | CHALAYA | `fix/admin-forgot-password-email`. `ADMIN_URL` aur SMTP chahiye |
+| B30 | `npm audit` (live hissa): Backend 12 (3 critical), User 10, Admin 7 | CHALAYA | `chore/dependency-security`: 2, 6 aur 5 baqi, critical koi nahi. Baqi list neeche |
+| B31 | Purana ball-by-ball e2e scenario naye qaidon se nahi milta tha (no-ball ki ball, chase ka khatma) | CHALAYA | `fix/e2e-ball-scenario`, sirf test |
+| B32 | Models ke indexes server start par nahi bante (`db.js` ka `bufferCommands: false`), aur koi ghalti nahi dikhti. Email, phone, invitation aur community wale alag code se bante hain. Baqi `unique` indexes (jaise membership) VPS par na hon to dohri rows ruk nahi sakti | CHALAYA (khali database). VPS ki halat maloom nahi | NAYA |
+
+### npm: jo jaan boojh kar nahi badla
+
+| Package | Kahan | Kyun nahi |
+|---|---|---|
+| `react-router` 6 → 7 | Admin | Major. Ghalat link se bahar bhejna aur bhari URL par atakna |
+| `zod` 3 → 4 | Admin | Major. Sirf Admin ke apne form jaanchta hai |
+| `xlsx` | Backend | npm par theek version nahi. Sirf Admin ka bulk import use karta hai; anjaan file na chalayein |
+| `vitest` → 5, `jsdom` → 31, `mongodb-memory-server` → 12, `vite-plugin-pwa` (npm purana 1.1.0 kehta hai) | Sirf tests aur build | Major, aur live site par nahi jate |
+| `react-router` 7 | User | Ghaltiyan sirf server-side rendering ki hain; hum nahi karte |
+| `ws`, `engine.io-client` | User, Admin | Browser apna WebSocket use karta hai |
+| `semver`, `terser`, `source-map-js`, `cross-spawn`, `fast-uri`, `serialize-javascript`, `follow-redirects` (Backend) | Andar ke tools | Sirf hamari apni files ya tests par chalte hain |
