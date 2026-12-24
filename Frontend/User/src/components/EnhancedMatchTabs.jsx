@@ -1,10 +1,10 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   PRIMARY_TABS, MORE_TABS, idOf, sameId, longTeamName,
-  number, formatOvers, collectPlayers, currentInningsOf, getTeamById,
-  getTarget, getRrr, getCrr, getResultLine, battingRowsWithCrease
+  number, collectPlayers, currentInningsOf, getTeamById,
+  chaseOf, getCrr, getResultLine, battingRowsWithCrease, withOwnCrease
 } from "../utils/matchHelpers";
-import { matchBandLabel, matchRowStatus } from "../utils/matchRow";
+import { isFinished, matchBandLabel, matchRowStatus } from "../utils/matchRow";
 import { currentPartnershipOf } from "@shared/scoring/utils/partnership";
 
 import SummaryTab from "./SummaryTab";
@@ -25,8 +25,9 @@ import MatchInfoTab from "./MatchInfoTab";
 import StatsTab from "./StatsTab";
 import WagonWheelTab from "./WagonWheelTab";
 import MatchMiniScore from "./MatchMiniScore";
+import MatchBandScore from "./MatchBandScore";
 import {
-  Badge, Button, Card, Tabs, TabsList, TabsTrigger, TabsContent,
+  Badge, Button, Tabs, TabsList, TabsTrigger, TabsContent,
   DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, cn,
 } from "@shared/ui/shadcn";
 
@@ -68,29 +69,41 @@ const moreActiveClass = (index) =>
 const moreLabelClass = (index) =>
   index < 3 ? "hidden" : index < 4 ? "hidden sm:inline md:hidden" : index < 6 ? "hidden sm:inline lg:hidden" : "hidden sm:inline";
 
+// The tabs a finished match leads with, last one first (see visiblePrimaryTabs).
+const FINISHED_FIRST = ["info", "commentary", "scorecard"];
+
 // Underlined tab look (scoreboard style) on the kit Tabs trigger.
 const TAB_CLASS =
   "rounded-none border-b-2 border-transparent px-2 sm:px-3 hover:text-foreground data-[state=active]:border-link data-[state=active]:bg-transparent data-[state=active]:text-link data-[state=active]:ring-0";
 
-const EnhancedMatchTabs = ({ match, matchId, afterContent = null, railAd = null }) => {
+const EnhancedMatchTabs = ({ match: savedMatch, matchId, afterContent = null, railAd = null }) => {
+  const match = useMemo(() => withOwnCrease(savedMatch), [savedMatch]);
   // A manually entered (paper) match has no ball-by-ball timeline, so the
   // live/commentary/overs tabs are hidden and the page opens on the scorecard.
   const isManual = match?.source === "manual";
-  const visiblePrimaryTabs = isManual
-    ? PRIMARY_TABS.filter((tab) => tab.id !== "live" && tab.id !== "commentary")
-    : PRIMARY_TABS;
+  // A match that is over has nothing live: it opens on the scorecard too.
+  const hasLiveTab = !isManual && !isFinished(match);
+  const defaultTab = hasLiveTab ? "live" : "scorecard";
+  const primaryTabs = PRIMARY_TABS.filter(
+    (tab) => (tab.id !== "live" || hasLiveTab) && (tab.id !== "commentary" || !isManual)
+  );
+  // Without Live a phone's first three are Scorecard, Commentary and Info
+  // (docs/product/03-UI-UX.md §6.8); "Partnerships" third was cut off at 360px.
+  const visiblePrimaryTabs = hasLiveTab || isManual
+    ? primaryTabs
+    : [...primaryTabs].sort((a, b) => FINISHED_FIRST.indexOf(b.id) - FINISHED_FIRST.indexOf(a.id));
   const visibleMoreTabs = isManual
     ? MORE_TABS.filter((tab) => tab.id !== "overs" && tab.id !== "live-stats")
     : MORE_TABS;
   const availableTabs = [...visiblePrimaryTabs, ...visibleMoreTabs];
 
-  const [activeTab, setActiveTab] = useState(isManual ? "scorecard" : "live");
+  const [activeTab, setActiveTab] = useState(defaultTab);
   const [selectedInnings, setSelectedInnings] = useState(0);
   const [visibleOvers, setVisibleOvers] = useState(5);
   const [moreOpen, setMoreOpen] = useState(false);
   const effectiveTab = availableTabs.some((tab) => tab.id === activeTab)
     ? activeTab
-    : (isManual ? "scorecard" : "live");
+    : defaultTab;
   const activeIndex = Math.max(0, availableTabs.findIndex((tab) => tab.id === effectiveTab));
   const activeLabel = availableTabs[activeIndex]?.label || "";
 
@@ -98,8 +111,7 @@ const EnhancedMatchTabs = ({ match, matchId, afterContent = null, railAd = null 
   const currentInnings = currentInningsOf(match);
   const battingTeam = getTeamById(match, currentInnings?.team);
   const bowlingTeam = (match?.teams || []).find((team) => !sameId(team, currentInnings?.team));
-  const target = getTarget(match);
-  const rrr = getRrr(match, currentInnings);
+  const chase = chaseOf(match, currentInnings);
   const selectedInningsData = match?.innings?.[selectedInnings] || currentInnings;
   const selectedBattingTeam = getTeamById(match, selectedInningsData?.team);
 
@@ -157,7 +169,7 @@ const EnhancedMatchTabs = ({ match, matchId, afterContent = null, railAd = null 
             <span className="min-w-0 truncate">{match.tournament?.name || match.matchType || "Live cricket"}</span>
             <MatchStatusBadge match={match} />
           </div>
-          <div className="mt-3 sm:mt-4 grid gap-3 lg:grid-cols-[1fr_auto] lg:items-end">
+          <div className="mt-3 sm:mt-4 grid grid-cols-1 gap-3 lg:grid-cols-[1fr_auto] lg:items-end">
             <div className="min-w-0">
               <h1 className="font-display text-title-page font-bold break-words">
                 {longTeamName(match.teams?.[0])} vs {longTeamName(match.teams?.[1])}
@@ -165,19 +177,7 @@ const EnhancedMatchTabs = ({ match, matchId, afterContent = null, railAd = null 
               <p className="mt-1 text-sm text-night-muted break-words">{match.venue || "Venue TBC"}</p>
               {getResultLine(match) && <p className="mt-1.5 text-sm font-semibold text-night-foreground">{getResultLine(match)}</p>}
             </div>
-            <Card className="match-score-card gap-0 border-transparent px-4 py-3 sm:px-4 sm:py-3 w-full sm:w-auto sm:min-w-[160px] lg:text-right">
-              <div className="text-sm font-semibold text-muted-foreground truncate">{longTeamName(battingTeam)}</div>
-              <div className="mt-1 font-display text-score-hero font-bold tabular-nums">
-                {number(currentInnings?.runs)}/{number(currentInnings?.wickets)}
-              </div>
-              <div className="text-sm font-semibold text-muted-foreground mt-1">
-                {formatOvers(currentInnings?.balls)} ov
-                {target > 0 && <span className="ml-1.5 text-link">T:{target}</span>}
-              </div>
-              {rrr && target > 0 && (
-                <div className="text-sm font-semibold text-muted-foreground mt-0.5">RRR {rrr}</div>
-              )}
-            </Card>
+            <MatchBandScore match={match} chase={chase} />
           </div>
         </div>
       </section>
@@ -227,8 +227,8 @@ const EnhancedMatchTabs = ({ match, matchId, afterContent = null, railAd = null 
           <MatchMiniScore
             match={match}
             currentInnings={currentInnings}
-            target={target}
-            rrr={rrr}
+            target={chase?.target}
+            rrr={chase?.rrr}
             className="absolute inset-x-0 top-full"
           />
         )}
@@ -240,19 +240,14 @@ const EnhancedMatchTabs = ({ match, matchId, afterContent = null, railAd = null 
             <section className="space-y-3 sm:space-y-4 min-w-0">
               <div className="match-card">
               <ScoreSummary
+                match={match}
                 innings={currentInnings}
                 battingTeam={battingTeam}
                 bowlingTeam={bowlingTeam}
                 crr={getCrr(currentInnings)}
-                rrr={rrr}
-                target={target}
+                chase={chase}
                 totalOvers={match.totalOvers}
                 partnership={currentPartnership}
-                striker={striker}
-                nonStriker={nonStriker}
-                bowler={bowler}
-                strikerId={strikerId}
-                players={players}
               />
               </div>
               <div className="match-card match-table-scroll">

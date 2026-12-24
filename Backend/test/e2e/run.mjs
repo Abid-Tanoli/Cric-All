@@ -178,6 +178,13 @@ async function main() {
     const startI2 = await scorerApi.post(`/matches/${matchId}/start-next-innings`, {}, { expect: null });
     report.check(S, "start-next-innings puts innings 2 live", startI2.status === 200, `status=${startI2.status}${startI2.status >= 400 ? ` ${JSON.stringify(startI2.body).slice(0, 180)}` : ""}`);
 
+    // The driver takes the server's opening pair as given, so a wrong pair would
+    // score the whole chase unnoticed (it did until 24 Dec 2026).
+    const beforeChase = (await fetchMatch(scorerApi, matchId)).innings?.[1];
+    const fielding = new Set(ctx.teams.a.players.map((p) => String(p.id)));
+    const atCrease = [beforeChase?.currentBatsman1, beforeChase?.currentBatsman2].filter(Boolean).map((p) => String(p._id || p));
+    report.check(S, "no batter of the fielding side opens innings 2", !atCrease.some((id) => fielding.has(id)), `at the crease: ${atCrease.map(nameOf).join(", ") || "nobody yet"}`);
+
     const chaseBowlers = ctx.teams.a.xi.slice(5, 10).map((p) => p.id);
     const chaseDriver = createInningsDriver({
       api: scorerApi,
@@ -422,7 +429,8 @@ async function main() {
     if (rt.status === 200) {
       const so = await scorerApi.post(
         `/matches/${matchId}/start-super-over`,
-        { batsmenIds: [ctx.teams.a.xi[0].id, ctx.teams.a.xi[1].id], bowlerId: ctx.teams.b.xi[5].id },
+        // Team B batted second in the match, so it bats first here.
+        { batsmenIds: [ctx.teams.b.xi[0].id, ctx.teams.b.xi[1].id], bowlerId: ctx.teams.a.xi[5].id },
         { expect: null },
       );
       report.check(S, "Super Over innings can be started", so.status === 200, `status=${so.status} ${JSON.stringify(so.body).slice(0, 200)}`);
@@ -435,10 +443,10 @@ async function main() {
           maxOvers: 1,
           maxWickets: 2,
           name: "super over",
-          bowlerIds: [ctx.teams.b.xi[5].id],
-          bowlerNames: { [ctx.teams.b.xi[5].id]: nameOf(ctx.teams.b.xi[5].id) },
-          batterPool: [ctx.teams.a.xi[0].id, ctx.teams.a.xi[1].id, ctx.teams.a.xi[2].id],
-          fielderPool: ctx.teams.b.xi.slice(0, 5).map((p) => p.id),
+          bowlerIds: [ctx.teams.a.xi[5].id],
+          bowlerNames: { [ctx.teams.a.xi[5].id]: nameOf(ctx.teams.a.xi[5].id) },
+          batterPool: [ctx.teams.b.xi[0].id, ctx.teams.b.xi[1].id, ctx.teams.b.xi[2].id],
+          fielderPool: ctx.teams.a.xi.slice(0, 5).map((p) => p.id),
         });
         await soDriver.send({ runs: 4 });
         await soDriver.send({ runs: 2 });

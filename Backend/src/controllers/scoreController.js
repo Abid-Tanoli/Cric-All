@@ -24,6 +24,7 @@ import { rebuildPartnerships } from "../services/scoring/partnerships.js";
 import { resultFigures, settleResultAfterEdit } from "../services/scoring/editResult.js";
 import { editedWicketProblem, freeHitsAfterEdit, isFreeHitBall } from "../services/scoring/freeHit.js";
 import { inningsOrderProblem, laterInningsProblem } from "../services/scoring/inningsOrder.js";
+import { wrongTeamBatterProblem } from "../services/scoring/battingTeam.js";
 
 // Match-level AI commentary is opt-in. Documents saved before the field existed
 // read as false and keep the deterministic commentary path.
@@ -214,7 +215,7 @@ export const updateScore = async (req, res) => {
         didCross: didCross !== undefined ? didCross : wicketDidCross,
       });
     } catch (engineErr) {
-      if (['SAME_BOWLER_CONSECUTIVE', 'BOWLER_QUOTA_REACHED', 'REPLACED_BOWLER_IN_OVER'].includes(engineErr.code)) {
+      if (['SAME_BOWLER_CONSECUTIVE', 'BOWLER_QUOTA_REACHED', 'REPLACED_BOWLER_IN_OVER', 'BATTER_NOT_IN_BATTING_TEAM'].includes(engineErr.code)) {
         return res.status(400).json({ message: engineErr.message, code: engineErr.code });
       }
       throw engineErr;
@@ -1016,6 +1017,9 @@ export const startSuperOverInnings = async (req, res) => {
       battingTeamId = team1Id; // Team that batted first in main match
       bowlingTeamId = team2Id;
     }
+
+    const batterProblem = wrongTeamBatterProblem(match, { team: battingTeamId }, batsmenIds);
+    if (batterProblem) return res.status(400).json(batterProblem);
 
     // Check bowler restriction for repeat Super Overs
     if (superOverNumber > 1 && isFirstInnOfSO) {

@@ -22,6 +22,7 @@ import { getPlatformSettings } from "../models/SystemSettings.js";
 import { recordAudit } from "../utils/audit.js";
 import { scoringClubIds, visitingClubTeams } from "../services/visitingClubs.js";
 import TeamOrganization from "../models/TeamOrganization.js";
+import { wrongTeamBatterProblem } from "../services/scoring/battingTeam.js";
 import { buildMatchInnings, ensureMatchInnings } from "../utils/matchInnings.js";
 import { updateTournamentPoints } from "../services/tournamentService.js";
 import { runPostMatchPipeline } from "../services/postMatch.js";
@@ -1622,6 +1623,11 @@ export const setOpeners = async (req, res) => {
     const innings = match.innings[inningsIndex];
     if (!innings) {
       return res.status(400).json({ message: "Invalid innings index" });
+    }
+
+    const batterProblem = wrongTeamBatterProblem(match, innings, [batsman1Id, batsman2Id]);
+    if (batterProblem) {
+      return res.status(400).json(batterProblem);
     }
 
     innings.currentBatsman1 = batsman1Id;
