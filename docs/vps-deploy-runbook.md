@@ -12,6 +12,8 @@ directory on the VPS, with Docker Compose and the `local-mongo` profile.
 - **Sections 6.1, 8 and 10** are reference: uploads, email, off-site backups.
 - **Section 11** is a one-time nginx change for link previews (design D5),
   done once after the release that adds `GET /api/seo/page`.
+- **Section 13** is a one-time nginx check for the login limits, done **before**
+  building the release that adds `TRUST_PROXY`.
 
 > **Secret handling:** never paste a real password into a command line, this
 > document, a commit, a chat, or a ticket. Type passwords only into an editor or
@@ -927,3 +929,64 @@ not in the code; it is a build value of `user-frontend`.
 **To change or remove the number:** edit or empty that line and rebuild
 `user-frontend` the same way. An empty value hides the button again; the steps
 still show.
+
+## 13. Visitor addresses for the login limits (nginx, check once)
+
+The limits on login, sign-up, password reset, verification codes and Community
+sharing count each visitor by address. The backend sits behind the host's nginx,
+so it reads the address from the `X-Forwarded-For` header, and believes that
+header only from a private address (`TRUST_PROXY` in `docker-compose.yml`; the
+host's nginx reaches the container from Docker's own network). No `.env` change
+is needed.
+
+nginx must add the visitor's real address to the header. If it does not, all
+visitors share one limit, and a caller can write the header themselves and get a
+fresh limit with every request. So do steps 1 and 2 **before** building the
+backend.
+
+1. List the proxy lines:
+
+   ```bash
+   sudo nginx -T 2>/dev/null | grep -nE "server_name|location|proxy_pass|X-Forwarded-For"
+   ```
+
+   Every block with `proxy_pass http://127.0.0.1:5050` (`api.cricall.online`)
+   needs this line. A block that has any `proxy_set_header` of its own does not
+   take the ones above it, so look inside the `location` itself:
+
+   ```nginx
+   proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+   ```
+
+   If it is missing: back the file up, add it, `sudo nginx -t`, then
+   `sudo systemctl reload nginx`, as in section 11.
+
+2. From another computer, check that the backend's own port is closed to the
+   outside. No answer is right; nginx does not need it open:
+
+   ```bash
+   curl -m 5 http://<server address>:5050/api/health
+   ```
+
+   If it answers, set `BACKEND_HOST_PORT=127.0.0.1:5050` in `~/cric-all/.env`
+   (first make sure no app address uses `:5050`). A firewall rule is not enough:
+   Docker opens its published ports past `ufw`.
+
+3. After the deploy, on the server, try 26 wrong logins, each with a made-up
+   address. This touches no account; it only uses up the server's own logins for
+   5 minutes:
+
+   ```bash
+   for i in $(seq 1 26); do curl -s -o /dev/null -w "%{http_code}\n" -H "X-Forwarded-For: 192.0.2.$i" -H "Content-Type: application/json" -d '{"email":"nobody@example.test","password":"Wrong-pass-1"}' https://api.cricall.online/api/auth/login; done | sort | uniq -c
+   ```
+
+   Expect `25 400` and `1 429`. With `26 400` the header is not added: go back
+   to step 1.
+
+4. Within those 5 minutes, log in on your phone or PC. It must work: every
+   visitor has their own limit. If it says "Too many requests", all visitors
+   still share one.
+
+**To undo:** put `TRUST_PROXY=false` in `~/cric-all/.env` and run
+`docker compose --profile local-mongo up -d backend`. All visitors then share
+one limit again.
