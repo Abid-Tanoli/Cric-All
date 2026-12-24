@@ -1,6 +1,7 @@
 import { ScoringEngine } from './ScoringEngine.js';
 import { getBallRunText } from '../../utils/cricketHelpers.js';
 import { getBowlerQuota, getBowlerBalls, currentOverNumber as getCurrentOverNumber } from './bowlerRules.js';
+import { wrongTeamBatterProblem } from './battingTeam.js';
 
 const getId = (value) => {
   if (!value) return "";
@@ -192,7 +193,7 @@ function mapOversHistory(engineOvers, deliveryData) {
   });
 }
 
-function applyEngineResultToMongoose(mongooseMatch, engineResult, deliveryData) {
+function applyEngineResultToMongoose(mongooseMatch, engineResult, deliveryData, inningsIndex) {
   const { match: engineMatch, ball } = engineResult;
 
   engineMatch.innings.forEach((engineInn, idx) => {
@@ -242,10 +243,14 @@ function applyEngineResultToMongoose(mongooseMatch, engineResult, deliveryData) 
 
   const ballRecord = ball;
   if (ballRecord) {
-    const innIdx = engineResult.match?.currentInnings ?? 0;
-    const mInn = mongooseMatch.innings[innIdx];
+    // The innings this ball was bowled in, not `currentInnings`: the ball that
+    // ends an innings has already moved that on to the next one, whose batters
+    // are the other team's.
+    const mInn = mongooseMatch.innings[inningsIndex];
     if (mInn) {
-      const { striker, nonStriker } = resolveNextBatters(ballRecord, deliveryData);
+      // Nobody comes in after the ball that ended the innings.
+      const incoming = mInn.status === 'completed' ? { ...deliveryData, nextBatsmanId: null } : deliveryData;
+      const { striker, nonStriker } = resolveNextBatters(ballRecord, incoming);
       assignActiveBatters(mInn, striker, nonStriker);
     }
   }
@@ -264,6 +269,15 @@ export function processDeliveryWithEngine(mongooseMatch, deliveryData) {
 
   const batsmanName = batsmanOnStrike?.name || deliveryData.batsmanOnStrikeName;
   const bowlerName = bowlerPlayer?.name || deliveryData.bowlerName;
+
+  const batterProblem = wrongTeamBatterProblem(mongooseMatch, innings, [
+    serverStriker,
+    serverNonStriker,
+    deliveryData.isWicket ? deliveryData.nextBatsmanId : null,
+  ]);
+  if (batterProblem) {
+    throw Object.assign(new Error(batterProblem.message), { code: batterProblem.code });
+  }
 
   // Check consecutive over rule before running engine
   if (!deliveryData.skipBowlerCheck) {
@@ -337,7 +351,7 @@ export function processDeliveryWithEngine(mongooseMatch, deliveryData) {
   const result = engine.processDelivery(delivery);
 
   // Apply computed results to Mongoose document
-  applyEngineResultToMongoose(mongooseMatch, result, deliveryData);
+  applyEngineResultToMongoose(mongooseMatch, result, deliveryData, inningsIndex);
 
   // Enrich the returned ball record
   const enrichedBall = enrichBallRecord(result.ball, deliveryData, batsmanName, bowlerName);

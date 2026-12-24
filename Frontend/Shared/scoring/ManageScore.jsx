@@ -19,6 +19,7 @@ import PlayerOfMatchCard from './components/ScoreManagement/PlayerOfMatchCard';
 import { formatMatchDate, formatMatchTime, teamShortName } from './utils/teamDisplay';
 import { getBowlerQuota } from './utils/bowlerQuota';
 import { getInningsBreakData } from './utils/inningsBreak';
+import { superOverSides } from './utils/superOver';
 import { getLastOverBowlerId, isNextBowlerRequired } from './utils/nextBowler';
 import { useScoringAdapters } from './ScoringAdapters';
 import ShareButton from '@shared/components/ShareButton';
@@ -142,6 +143,7 @@ export default function ManageScore({ matchId, tabId }) {
     const [addedBowlers, setAddedBowlers] = useState([]);
     const [showSecondInningsSetup, setShowSecondInningsSetup] = useState(false);
     const inningsBreakData = getInningsBreakData(selectedMatch);
+    const superOver = superOverSides(selectedMatch);
     const inningsBreakActive = Boolean(inningsBreakData);
     // Never offer an app update (which reloads) while a match is being scored.
     usePwaUpdateHold(Boolean(selectedMatch) && selectedMatch?.status !== 'completed');
@@ -921,26 +923,10 @@ export default function ManageScore({ matchId, tabId }) {
             <SuperOverSetupModal
                 isOpen={showSelectionModal === 'super_over_setup' || (selectedMatch.status === 'pending_tie_resolution' && selectedMatch.tieResolution === 'super_over')}
                 selectedMatch={selectedMatch}
-                battingTeam={(() => {
-                    const totalInnings = selectedMatch.innings.length;
-                    const isFirstInnOfSO = totalInnings % 2 === 0;
-                    return isFirstInnOfSO ? selectedMatch.teams[1] : selectedMatch.teams[0];
-                })()}
-                bowlingTeam={(() => {
-                    const totalInnings = selectedMatch.innings.length;
-                    const isFirstInnOfSO = totalInnings % 2 === 0;
-                    return isFirstInnOfSO ? selectedMatch.teams[0] : selectedMatch.teams[1];
-                })()}
-                battingXI={getSquad(
-                    (selectedMatch.innings.length % 2 === 0)
-                        ? (selectedMatch.teams[1]?._id || selectedMatch.teams[1])
-                        : (selectedMatch.teams[0]?._id || selectedMatch.teams[0])
-                )}
-                bowlingXI={getSquad(
-                    (selectedMatch.innings.length % 2 === 0)
-                        ? (selectedMatch.teams[0]?._id || selectedMatch.teams[0])
-                        : (selectedMatch.teams[1]?._id || selectedMatch.teams[1])
-                )}
+                battingTeam={superOver.battingTeam}
+                bowlingTeam={superOver.bowlingTeam}
+                battingXI={getSquad(superOver.battingTeam?._id || superOver.battingTeam)}
+                bowlingXI={getSquad(superOver.bowlingTeam?._id || superOver.bowlingTeam)}
                 onStart={handleStartSuperOver}
             />
 
