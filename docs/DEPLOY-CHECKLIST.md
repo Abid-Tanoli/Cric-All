@@ -1,6 +1,6 @@
-# Deploy checklist: #141 se #201 ek saath
+# Deploy checklist: #141 se #202 ek saath
 
-Likha: 24 Dec 2026, master `3e54b5d` (#201). Yeh file sirf **is release ki khaas baatein** batati hai. Har command [vps-deploy-runbook.md](vps-deploy-runbook.md) mein hai; yahan us ka section likha hai.
+Likha: 24 Dec 2026, master `dea055a` (#202). Yeh file sirf **is release ki khaas baatein** batati hai. Har command [vps-deploy-runbook.md](vps-deploy-runbook.md) mein hai; yahan us ka section likha hai.
 
 **"verify nahi hua"** = kisi ne chala kar nahi dekha. VPS band hai (payment), is liye server ki har baat repo aur docs se li gayi hai.
 
@@ -9,12 +9,12 @@ Likha: 24 Dec 2026, master `3e54b5d` (#201). Yeh file sirf **is release ki khaas
 | Baat | Jawab |
 |---|---|
 | VPS par abhi | `225036a` (#140), build `20261208.1010`. Yahi **rollback point** hai |
-| Naya | #141 se #201: 61 PR, sab merge |
+| Naya | #141 se #202: 62 PR, sab merge |
 | Services | Teeno: `backend`, `user-frontend`, `admin-frontend` |
 | Migration | Koi nahi |
-| Lazmi naya env | Koi nahi (master tak). Khuli branches ke liye §3 |
-| nginx | Ek dafa ka kaam, deploy ke **baad** (runbook §11). #202 merge ho to ek jaanch **pehle** bhi (§13) |
-| CI | `3e54b5d` par teeno check hari (24 Dec ko dekha) |
+| Lazmi naya env | Koi nahi (master tak). Baqi branches ke liye §3 |
+| nginx | Do kaam, ek ek dafa: login ki had ki jaanch deploy se **pehle** (runbook §13), link previews deploy ke **baad** (§11) |
+| CI | Deploy se pehle naye master commit par dekhein; teeno check hari hon |
 | Mana | Sunday ya match ka din; backup ke baghair |
 
 ## 2. Deploy se pehle kya merge ho
@@ -23,8 +23,7 @@ In mein se jo merge ho, us ke mutabiq §3 aur §4 dekhein. Merge Abid karte hain
 
 | Branch | Kya | Is release mein kyun |
 |---|---|---|
-| `fix/rate-limits` (#202, khula) | Login ki had har visitor ki alag | Is ke baghair poori site 5 minute mein kul 25 login kar sakti hai |
-| `chore/dependency-security` | npm ki security updates | **#202 ke saath jaye:** #202 proxy ke pate par bharosa karta hai, aur `proxy-addr` ki critical ghalti usi jaanch mein hai. Yeh branch use theek karti hai |
+| `chore/dependency-security` | npm ki security updates | **Deploy se pehle merge ho:** #202 (merge ho chuka) proxy ke pate par bharosa karta hai, aur `proxy-addr` ki critical ghalti usi jaanch mein hai. Yeh branch use theek karti hai; #202 ke tests is ke saath bhi pass hain |
 | `fix/admin-forgot-password-email` | Admin ka reset link email se, log mein nahi | Abhi link sirf server ke log mein hota hai |
 | `fix/innings-break-batters` | Batting team ka khilari bowling na kar sake; purane matches ki read-only jaanch | #201 ka baqi hissa |
 | `claude/mystifying-maxwell-9af2bc` (doosra session, push nahi hui) | Scorer doosri innings ke batters chun sake | Us session se poochhein ke mukammal hai ya nahi |
@@ -43,7 +42,8 @@ Root `.env` = `~/cric-all/.env`. Backend ki file = `~/cric-all/Backend/.env`. As
 | `VITE_ADSENSE_SLOT_RAIL` | root | Nahi, ads band hain | Kuch nahi dikhta |
 | `VITE_ADS_ENABLED` | root | `false` hi rahe | Band |
 | `VITE_ADS_PREVIEW` | — | Server par kabhi nahi | Band |
-| `TRUST_PROXY` | root | Sirf #202 ke saath, aur us mein bhi likhna zaroori nahi | Compose private ranges khud deta hai |
+| `TRUST_PROXY` | root | Nahi (#202) | Naam na likhein: Compose private ranges khud deta hai |
+| `BACKEND_HOST_PORT` | root | Sirf agar §13 ka qadam 2 dikhaye ke port 5050 bahar se khula hai: `127.0.0.1:5050` | Jo abhi hai wahi |
 | `ADMIN_URL` | Backend | `fix/admin-forgot-password-email` ke saath: Admin ka pata, `https://admin.cricall.online` | Reset email nahi jati; log mein `admin.reset.no_url` |
 | `MAIL_DRIVER=smtp` aur baqi `MAIL_*` | root | Wahi branch, aur sign-up ke code (runbook §8) | Production mein admin ka link kahin nahi likha jata; log mein `mail.withheld` |
 
@@ -55,9 +55,9 @@ Root `.env` = `~/cric-all/.env`. Backend ki file = `~/cric-all/Backend/.env`. As
 
 | Kya | Kab | Runbook | Shart |
 |---|---|---|---|
-| `X-Forwarded-For` ki jaanch, aur port 5050 bahar se band | Deploy se **pehle** | §13, qadam 1-2 | Sirf #202 merge ho to (§13 usi PR mein aata hai) |
+| `X-Forwarded-For` ki jaanch, aur port 5050 bahar se band | Deploy se **pehle** | §13, qadam 1-2 | Hamesha (ek dafa) |
 | Link previews ke do `location` blocks | Deploy ke **baad** | §11 | Hamesha (ek dafa) |
-| Login ki had ka test | Deploy ke **baad** | §13, qadam 3-4 | Sirf #202 ke saath |
+| Login ki had ka test | Deploy ke **baad** | §13, qadam 3-4 | Hamesha (ek dafa) |
 
 VPS ki asli nginx file mein kya hai: **verify nahi hua**.
 
@@ -89,7 +89,7 @@ VPS ki asli nginx file mein kya hai: **verify nahi hua**.
 
 - [ ] VPS chalu. Aaj Sunday ya match ka din nahi.
 - [ ] §2 ke faisle ho gaye; master par CI hari.
-- [ ] #202 merge hai to: runbook §13 ke qadam 1-2.
+- [ ] nginx ki pehli jaanch: runbook §13, qadam 1-2.
 - [ ] Backup, aur `Backup written` ki line dekhi (Routine deploy 1-2). Is ke baghair aage nahi.
 - [ ] Live commit note kiya: `225036a` hona chahiye (qadam 4).
 - [ ] `.env` mein sirf wo naam jo §3 ke mutabiq chahiye.
@@ -103,7 +103,7 @@ VPS ki asli nginx file mein kya hai: **verify nahi hua**.
 - [ ] Containers aur backend log (qadam 8-9).
 - [ ] §9 ki pehli jaanch.
 - [ ] nginx link previews: runbook §11.
-- [ ] #202 hai to: runbook §13 ke qadam 3-4.
+- [ ] Login ki had: runbook §13, qadam 3-4.
 - [ ] §9 ki baqi jaanch.
 - [ ] Docs: CHANGELOG ka `[Unreleased]` nayi tareekh mein, HANDOFF §1 ka naya commit aur rollback point.
 
@@ -152,14 +152,13 @@ Dono baatein code parh kar likhi hain; rollback chala kar **verify nahi hua**. D
 - [ ] 360, 768 aur 1280 par, light aur dark. Ads ka koi dabba nahi.
 
 **Sirf agar merge hua**
-- [ ] #202: runbook §13, qadam 3-4.
 - [ ] `fix/admin-forgot-password-email`: pehle `npm run mail:test` (runbook §8), phir Admin se "Forgot password": email aaye, link ek hi dafa chale, log mein link na ho.
 - [ ] `chore/dependency-security`: sign-up, tasveer upload, email aur live scoring ek ek dafa.
 
 ## 10. Jo verify nahi hua
 
 - VPS par kuch bhi: `.env`, nginx, disk ki jagah, purane indexes, backup ka timer.
-- 61 PR ek saath asli data par. Har PR ki CI alag alag hari thi.
+- 62 PR ek saath asli data par. Har PR ki CI alag alag hari thi.
 - Off-site backup ka restore test (T0.9).
 - Rollback `225036a` par, naye data ke saath.
 - Asli e2e (`npm run test:e2e`) is master par: 24 Dec ko local par nahi chalayi.

@@ -59,7 +59,6 @@
 
 | Branch | Kya | Tests |
 |---|---|---|
-| `fix/rate-limits` (#202, khula) | B28 | PR par CI |
 | `fix/innings-break-batters` | B26 ka baqi: bowler, aur read-only jaanch | 14 scoring files, 202 pass |
 | `fix/admin-forgot-password-email` | B29 | 5 files, 69 pass |
 | `chore/dependency-security` | B30 | Backend 1,267, User 958, Admin 201 pass; lint aur build theek |
@@ -71,7 +70,7 @@
 |---|---|---|---|
 | B26 | Innings break ke baad Live tab pichhli innings ke batters dikhata tha, aur server fielding team ke batter ya batting team ke bowler se ball le leta tha | CHALAYA | Batters MERGED #201. Bowler: `fix/innings-break-batters`. Purane matches ki read-only jaanch: `checkWrongTeamScorecards.js`, VPS par chalani baqi |
 | B27 | Khatam match par "Live", aur sirf ek team ka score | CHALAYA | MERGED #201: match page, Home aur /live ek hi helper se (`matchRow.js`) |
-| B28 | nginx ke peeche sab visitors ki login ki had ek thi, aur 5 minute ki had pehle khul jati thi | CHALAYA | #202 khula |
+| B28 | nginx ke peeche sab visitors ki login ki had ek thi, aur 5 minute ki had pehle khul jati thi | CHALAYA | MERGED #202, deploy baqi. nginx ki jaanch: runbook §13 |
 | B29 | Admin ka "Forgot password" email nahi bhejta tha; link production ke log mein likha jata tha | CHALAYA | `fix/admin-forgot-password-email`. `ADMIN_URL` aur SMTP chahiye |
 | B30 | `npm audit` (live hissa): Backend 12 (3 critical), User 10, Admin 7 | CHALAYA | `chore/dependency-security`: 2, 6 aur 5 baqi, critical koi nahi. Baqi list neeche |
 | B31 | Purana ball-by-ball e2e scenario naye qaidon se nahi milta tha (no-ball ki ball, chase ka khatma) | CHALAYA | `fix/e2e-ball-scenario`, sirf test |
