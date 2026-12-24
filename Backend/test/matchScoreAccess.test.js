@@ -155,7 +155,6 @@ const SCORING_PATHS = [
 // nothing about the guard. `assert.ok` below is what makes that guarantee.
 const squadRequests = (teamId, playerIds) => [
   ["PUT", "/playing-xi", { teamId, players: playerIds.slice(0, 11) }],
-  ["PUT", "/openers", { inningsIndex: 0, batsman1Id: playerIds[0], batsman2Id: playerIds[1] }],
   ["PUT", "/squad15", { teamId, players: playerIds.slice(0, 12), captain: playerIds[0], viceCaptain: playerIds[1], wicketKeepers: [playerIds[2]] }],
   ["PUT", "/twelfth-man", { teamId, playerId: playerIds[11] }],
   ["PUT", "/bowling-xi", { teamId, players: playerIds.slice(0, 11) }],
@@ -385,6 +384,125 @@ test("a removed membership loses scoring access", async () => {
 
   const after = await call("PUT", `/matches/${match._id}/toss`, generateToken(handler), { toss: {} });
   assert.strictEqual(after.status, 403, "a removed member must not keep scoring");
+});
+
+// ---------------------------------------------------------------------------
+// Who is at the crease is scoring, not squad selection (24 Dec 2026)
+// ---------------------------------------------------------------------------
+
+// `/openers` was gated on create_match with the squad routes. But the scorer
+// needs it all through a match: the openers of the next innings, the batter who
+// comes in for a retired one, and a wrong name put right. A score_handler was
+// left on an empty "Openers" step at the innings break.
+
+/** Innings 1 is over; innings 2 waits for its openers. */
+async function makeInningsBreakMatch(name) {
+  const owner = await makeUser();
+  const org = await makeOrg(owner, name);
+  const teams = [
+    await Team.create({ name: `${name} XI A`, organizationRef: org._id }),
+    await Team.create({ name: `${name} XI B`, organizationRef: org._id }),
+  ];
+  const chasers = await Player.create([1, 2, 3].map((n) => ({ name: `${name} Chaser ${n}`, team: teams[1]._id })));
+  const match = await Match.create({
+    title: "XI A vs XI B",
+    venue: "Ground",
+    matchType: "T20",
+    startAt: new Date(),
+    teams,
+    organizationRef: org._id,
+    organization: org.name,
+    status: "innings_break",
+    currentInnings: 1,
+    innings: [
+      { team: teams[0], status: "completed", runs: 47, wickets: 2, balls: 120 },
+      { team: teams[1], status: "upcoming", target: 48 },
+    ],
+  });
+  const batterIds = chasers.map((player) => String(player._id));
+  return { owner, org, match, batterIds, body: { inningsIndex: 1, batsman1Id: batterIds[0], batsman2Id: batterIds[1] } };
+}
+
+const creaseOf = async (matchId, index) => {
+  const innings = (await Match.findById(matchId).lean()).innings[index];
+  return [innings.currentBatsman1, innings.currentBatsman2, innings.onStrikeBatsman].map((id) => (id ? String(id) : null));
+};
+
+test("a score_handler sets the openers of the next innings, and changes a batter later", async () => {
+  const { org, match, batterIds, body } = await makeInningsBreakMatch("Openers Club");
+  const handler = await makeUser();
+  await addMember(org, handler, ["score_handler"]);
+  const token = generateToken(handler);
+
+  const openers = await call("PUT", `/matches/${match._id}/openers`, token, body);
+  assert.strictEqual(openers.status, 200, JSON.stringify(openers.body));
+  assert.deepStrictEqual(await creaseOf(match._id, 1), [batterIds[0], batterIds[1], batterIds[0]]);
+
+  const changed = await call("PUT", `/matches/${match._id}/openers`, token, { ...body, batsman2Id: batterIds[2] });
+  assert.strictEqual(changed.status, 200, JSON.stringify(changed.body));
+  assert.deepStrictEqual(await creaseOf(match._id, 1), [batterIds[0], batterIds[2], batterIds[0]]);
+});
+
+test("owner, admin and manager still set the openers", async () => {
+  const { owner, org, match, body } = await makeInningsBreakMatch("Openers Staff Club");
+  const users = [["owner", owner]];
+  for (const role of ["admin", "manager"]) {
+    const user = await makeUser();
+    await addMember(org, user, [role]);
+    users.push([role, user]);
+  }
+  for (const [role, user] of users) {
+    const res = await call("PUT", `/matches/${match._id}/openers`, generateToken(user), body);
+    assert.strictEqual(res.status, 200, `${role}: ${JSON.stringify(res.body)}`);
+  }
+});
+
+test("the openers stay closed to everyone who may not score this match", async () => {
+  const { org, match, body } = await makeInningsBreakMatch("Closed Openers Club");
+  const otherOwner = await makeUser();
+  const otherOrg = await makeOrg(otherOwner, "Other Openers Club");
+  const [social, captain, chosen, notChosen, foreignScorer] = await Promise.all([1, 2, 3, 4, 5].map(() => makeUser()));
+  await addMember(org, social, ["social_media_handler"]);
+  await addMember(org, captain, ["captain"]);
+  await addMember(org, chosen, ["score_handler"]);
+  await addMember(org, notChosen, ["score_handler"]);
+  await addMember(otherOrg, foreignScorer, ["score_handler"]);
+  await Match.updateOne({ _id: match._id }, { $set: { assignedScorers: [chosen._id] } });
+
+  for (const [user, code, label] of [
+    [social, "ORG_PERMISSION_DENIED", "social media handler"],
+    [captain, "ORG_PERMISSION_DENIED", "captain"],
+    [foreignScorer, "ORG_MEMBERSHIP_REQUIRED", "another club's scorer"],
+    [notChosen, "MATCH_SCORER_NOT_ASSIGNED", "a scorer the match was not given to"],
+  ]) {
+    const res = await call("PUT", `/matches/${match._id}/openers`, generateToken(user), body);
+    assert.strictEqual(res.status, 403, `${label}: ${JSON.stringify(res.body)}`);
+    assert.strictEqual(res.body.code, code, label);
+  }
+  assert.deepStrictEqual(await creaseOf(match._id, 1), [null, null, null], "nothing was saved");
+
+  const allowed = await call("PUT", `/matches/${match._id}/openers`, generateToken(chosen), body);
+  assert.strictEqual(allowed.status, 200, JSON.stringify(allowed.body));
+});
+
+test("the batters of a finished innings or match do not change", async () => {
+  const { owner, org, match, batterIds, body } = await makeInningsBreakMatch("Finished Openers Club");
+  const handler = await makeUser();
+  await addMember(org, handler, ["score_handler"]);
+
+  for (const user of [handler, owner]) {
+    const res = await call("PUT", `/matches/${match._id}/openers`, generateToken(user), { ...body, inningsIndex: 0 });
+    assert.strictEqual(res.status, 409, JSON.stringify(res.body));
+    assert.strictEqual(res.body.code, "INNINGS_COMPLETED");
+  }
+  assert.deepStrictEqual(await creaseOf(match._id, 0), [null, null, null]);
+  assert.strictEqual((await Match.findById(match._id).lean()).innings[0].battingOrder.length, 0);
+
+  await Match.updateOne({ _id: match._id }, { $set: { status: "completed" } });
+  const over = await call("PUT", `/matches/${match._id}/openers`, generateToken(handler), { ...body, batsman1Id: batterIds[2] });
+  assert.strictEqual(over.status, 409, JSON.stringify(over.body));
+  assert.strictEqual(over.body.code, "MATCH_NOT_SCORABLE");
+  assert.deepStrictEqual(await creaseOf(match._id, 1), [null, null, null]);
 });
 
 // ---------------------------------------------------------------------------

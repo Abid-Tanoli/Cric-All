@@ -595,7 +595,9 @@ const MatchSetupWizard = ({
                     </div>
                 )}
 
-                {wizardStep === 4 && allowSquadSetup && (
+                {/* Not behind allowSquadSetup: who is at the crease is the scorer's
+                    job, at an innings break and after a retirement. */}
+                {wizardStep === 4 && (
                     <div className="space-y-12">
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-12">
                             <div className="space-y-6">

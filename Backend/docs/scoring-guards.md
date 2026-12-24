@@ -28,6 +28,7 @@ Audit scope: every ball, score, innings, toss, and squad route found under
 | `PUT /matches/:id/status` | `protect` → verified email → score access | same |
 | `PUT /matches/:id/mom` | same | same |
 | `PUT /matches/:matchId/toss` | same | same |
+| `PUT /matches/:matchId/openers` | same | same; the batters at the crease (innings break, retirement, a wrong name put right). `create_match` until 24 Dec 2026 |
 | `POST /livematch/:matchId/ball` | `protect` → `requireVerifiedEmail` → `requireMatchScoreAccess` | same; this legacy alias was previously guarded only by `requireAdmin` and is now tenant-scoped |
 
 `requireMatchScoreAccess` rejects a missing membership and a member without
@@ -41,7 +42,6 @@ match in `completed` or `pending_tie_resolution` state with 409.
 | Route | Guard | Access rule |
 | --- | --- | --- |
 | `PUT /matches/:matchId/playing-xi` | `protect` → verified email → `requireMatchAccess(CREATE_MATCH)` | Platform admin, or active org member with `create_match` |
-| `PUT /matches/:matchId/openers` | same | same |
 | `PUT /matches/:matchId/squad15` | same | same |
 | `PUT /matches/:matchId/twelfth-man` | same | same |
 | `PUT /matches/:matchId/bowling-xi` | same | same |

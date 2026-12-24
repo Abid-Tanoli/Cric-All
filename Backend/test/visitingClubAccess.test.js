@@ -249,6 +249,28 @@ test("the host lists scorers from both clubs and may choose the visiting club's 
   assert.equal(owner.status, 403, JSON.stringify(owner.body));
 });
 
+test("the visiting scorer the host chose sets the batters, and nothing about the squads", async () => {
+  const { visit, match, matchId } = await setup();
+  const visitHandler = await addMember(visit, ["score_handler"]);
+  const token = generateToken(visitHandler);
+  const [first, second] = visit.players.map((p) => String(p._id));
+  const openers = { inningsIndex: 1, batsman1Id: first, batsman2Id: second };
+
+  const before = await call("PUT", `/matches/${matchId}/openers`, token, openers);
+  assert.equal(before.status, 403, JSON.stringify(before.body));
+  assert.equal(before.body.code, "MATCH_SCORER_NOT_ASSIGNED");
+
+  await Match.updateOne({ _id: match._id }, { $set: { assignedScorers: [visitHandler._id] } });
+  const after = await call("PUT", `/matches/${matchId}/openers`, token, openers);
+  assert.equal(after.status, 200, JSON.stringify(after.body));
+
+  const squadBody = { teamId: String(visit.team._id), players: visit.players.map((p) => String(p._id)) };
+  for (const path of ["playing-xi", "squad15", "bowling-xi", "team-roles", "twelfth-man", "super-sub"]) {
+    const res = await call("PUT", `/matches/${matchId}/${path}`, token, squadBody);
+    assert.equal(res.status, 403, `${path}: ${JSON.stringify(res.body)}`);
+  }
+});
+
 test("a scorer from a club with no team in the fixture cannot be chosen", async () => {
   const { host, matchId } = await setup();
   const stranger = await makeClub("OPENCODE_TEST_Stranger Hawks");

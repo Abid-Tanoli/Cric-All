@@ -980,7 +980,11 @@ export default function useMatchScoring({ matchId, tabId }) {
     };
 
     const handleSaveOpeners = async () => {
-        if (!setupState.strikerId || !setupState.nonStrikerId || !setupState.bowlerId) {
+        // Chosen means on the list this step shows. When the screen was open
+        // during the last innings, the state still holds that innings' players:
+        // the step shows "Select Striker..." and must not send them.
+        const isOn = (list, id) => Boolean(id) && list.some((player) => String(player?._id) === String(id));
+        if (!isOn(battingPlayingXI, setupState.strikerId) || !isOn(battingPlayingXI, setupState.nonStrikerId) || !isOn(bowlingPlayingXI, setupState.bowlerId)) {
             showToast("Please select Striker, Non-Striker, and Bowler.", 'warning');
             return;
         }

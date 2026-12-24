@@ -169,7 +169,7 @@ export default function OrgMatchScoring() {
 
   const permissions = access?.permissions || [];
   const canScore = can(permissions, PERMISSIONS.SCORE_MATCH);
-  // On an away fixture the host sets both XIs, the toss and the openers;
+  // On an away fixture the host sets both XIs, the toss and the first openers;
   // the visiting club's chosen scorer only scores.
   const awayFixture = orgMatches.find((item) => item.isAway && idOf(item) === String(matchId)) || null;
   const canSetup = can(permissions, PERMISSIONS.CREATE_MATCH) && !awayFixture;
@@ -272,7 +272,7 @@ export default function OrgMatchScoring() {
   const hasToss = Boolean(idOf(selected?.tossWinner));
   const currentInnings = selected?.innings?.[selected?.currentInnings || 0];
   const hasOpeners = Boolean(currentInnings?.currentBatsman1 && currentInnings?.currentBatsman2 && currentInnings?.currentBowler);
-  const setupNeeded = ["upcoming", "scheduled"].includes(selected?.status) && (!hasTwoXIs || !hasToss || !hasOpeners);
+  const setupNeeded = ["upcoming", "scheduled", "toss_done"].includes(selected?.status) && (!hasTwoXIs || !hasToss || !hasOpeners);
   if (!canSetup && setupNeeded) {
     return (
       <AccessMessage orgId={orgId} title="Match setup needed">
