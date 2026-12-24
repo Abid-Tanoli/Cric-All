@@ -23,7 +23,7 @@ In mein se jo merge ho, us ke mutabiq §3 aur §4 dekhein. Merge Abid karte hain
 
 | Branch | Kya | Is release mein kyun |
 |---|---|---|
-| `chore/dependency-security` | npm ki security updates | **Deploy se pehle merge ho:** #202 (merge ho chuka) proxy ke pate par bharosa karta hai, aur `proxy-addr` ki critical ghalti usi jaanch mein hai. Yeh branch use theek karti hai; #202 ke tests is ke saath bhi pass hain |
+| `chore/dependency-security` | npm ki security updates | Behtar hai ke deploy se pehle merge ho, lazmi nahi: public requests aur live scoring wale packages is mein hain. `proxy-addr` ki critical ghalti #202 ki default `TRUST_PROXY` list par nahi lagti (purana aur naya version chala kar milaya); list badlein to pehle yeh branch merge ho. #202 ke tests is ke saath bhi pass hain |
 | `fix/admin-forgot-password-email` | Admin ka reset link email se, log mein nahi | Abhi link sirf server ke log mein hota hai |
 | `fix/innings-break-batters` | Batting team ka khilari bowling na kar sake; purane matches ki read-only jaanch | #201 ka baqi hissa |
 | `claude/mystifying-maxwell-9af2bc` (doosra session, push nahi hui) | Scorer doosri innings ke batters chun sake | Us session se poochhein ke mukammal hai ya nahi |
