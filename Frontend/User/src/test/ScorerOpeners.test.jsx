@@ -138,6 +138,39 @@ describe("a scorer who may only score", () => {
     ]);
   });
 
+  it("must choose the next innings' players: the last innings' are never sent in their place", async () => {
+    // Opened while innings 1 was on, so the step still holds its batters and bowler.
+    openAs({
+      ...SCORER,
+      match: buildMatch({
+        status: "live",
+        currentInnings: 0,
+        innings: [
+          emptyInnings("A", { status: "live", balls: 5, currentBatsman1: "A-p1", onStrikeBatsman: "A-p1", currentBatsman2: "A-p2", currentBowler: "B-p11" }),
+          emptyInnings("B"),
+        ],
+      }),
+    });
+    const submit = await screen.findByRole("button", { name: "Submit ball" });
+    // The answer to this ball is the innings break.
+    server.match = buildMatch();
+    fireEvent.click(submit);
+    fireEvent.click(await screen.findByRole("button", { name: /start next innings/i }));
+    server.writes = [];
+
+    const start = screen.getByRole("button", { name: "Start Live Scoring" });
+    fireEvent.click(start);
+    expect(await screen.findByText("Please select Striker, Non-Striker, and Bowler.")).toBeInTheDocument();
+    choose("Striker", "B-p1");
+    choose("Non-striker", "B-p2");
+    fireEvent.click(start);
+    expect(server.writes).toEqual([]);
+
+    choose("Opening bowler", "A-p11");
+    fireEvent.click(start);
+    await waitFor(() => expect(server.writes.map(([path]) => path)).toEqual(["/openers", "/set-bowler", "/start-next-innings"]));
+  });
+
   it("can choose the batter who comes in for a retired one", async () => {
     openAs({
       ...SCORER,
