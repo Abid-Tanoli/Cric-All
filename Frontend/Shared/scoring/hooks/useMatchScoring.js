@@ -476,30 +476,31 @@ export default function useMatchScoring({ matchId, tabId }) {
         }
     };
 
-    const submitBall = async () => {
-        if (!selectedMatch) return;
+    const recordBall = async ({ runs = 0, extra = null, wicket = null, fielderId = '', commentary = '', shot = null }) => {
+        if (!selectedMatch) return { ok: false };
         const curInn = selectedMatch.innings[selectedMatch.currentInnings];
         if (isNextBowlerRequired(curInn)) {
             setShowNextBowlerModal(true);
             showToast("Select the next bowler to continue.", "warning");
-            return;
+            return { ok: false };
         }
         if (!curInn.onStrikeBatsman || !curInn.currentBowler) {
             showToast("Ensure players are selected", "warning");
-            return;
+            return { ok: false };
         }
 
         const strikerStats = curInn.batting.find(b => String(b.player?._id || b.player) === String(curInn.onStrikeBatsman?._id || curInn.onStrikeBatsman));
         if (strikerStats?.isOut || strikerStats?.isRetired || strikerStats?.isRetiredHurt) {
             showToast(`Striker ${strikerStats?.player?.name || ''} is already out/retired. Please select a new batsman first.`, 'warning');
             setShowSelectionModal('striker');
-            return;
+            return { ok: false };
         }
 
-        if (selectedWicket && !setupState.wicketNewBatter && curInn.wickets < 9 && selectedWicket !== 'retired hurt') {
+        const wicketType = wicket?.type || '';
+        if (wicketType && !wicket?.newBatterId && curInn.wickets < 9 && wicketType !== 'retired hurt') {
             showToast("Please select the next batsman in the Wicket Details modal.", 'warning');
             setShowSelectionModal('wicket');
-            return;
+            return { ok: false };
         }
 
         const batsmanOnStrike = curInn.onStrikeBatsman?._id || curInn.onStrikeBatsman;
@@ -509,33 +510,96 @@ export default function useMatchScoring({ matchId, tabId }) {
 
         // A run-out (or obstructing the field) can dismiss either batter, and
         // the scorer may have completed runs / crossed before the throw.
-        const crossingWicket = isCrossingWicket(selectedWicket);
-        const nonStrikerSelected = setupState.wicketDismissedPlayer === 'nonStriker'
-            || String(setupState.wicketDismissedPlayer) === String(batsmanNonStrike);
+        const crossingWicket = isCrossingWicket(wicketType);
+        const nonStrikerSelected = wicket?.dismissed === 'nonStriker'
+            || String(wicket?.dismissed) === String(batsmanNonStrike);
         const dismissedPlayerId = crossingWicket
             ? (nonStrikerSelected ? batsmanNonStrike : batsmanOnStrike)
             : undefined;
-        const ballRuns = crossingWicket ? Number(setupState.wicketRuns || 0) : selectedRuns;
+        const ballRuns = crossingWicket ? Number(wicket?.runs || 0) : runs;
 
         const ballData = {
             inningsIndex: selectedMatch.currentInnings,
             runs: ballRuns,
-            isWide: selectedExtra === 'WIDE',
-            isNoBall: selectedExtra === 'NO BALL',
-            isBye: selectedExtra === 'BYE',
-            isLegBye: selectedExtra === 'LEG BYE',
-            isWicket: !!selectedWicket,
-            wicketType: selectedWicket,
-            fielderId: setupState.wicketFielder || fieldedById || undefined,
+            isWide: extra === 'WIDE',
+            isNoBall: extra === 'NO BALL',
+            isBye: extra === 'BYE',
+            isLegBye: extra === 'LEG BYE',
+            isWicket: !!wicketType,
+            wicketType,
+            fielderId: fielderId || undefined,
             batsmanOnStrikeId: batsmanOnStrike,
             batsmanNonStrikeId: batsmanNonStrike,
             bowlerId: curInn.currentBowler?._id || curInn.currentBowler,
             ...(crossingWicket ? {
                 dismissedPlayerId,
-                didCross: !!setupState.wicketDidCross,
-                wicketDidCross: !!setupState.wicketDidCross
+                didCross: !!wicket?.didCross,
+                wicketDidCross: !!wicket?.didCross
             } : {}),
-            ...(useAICommentary ? {
+            ...(shot || {}),
+            commentaryText: useAICommentary ? commentary : (commentary || ""),
+            customCommentary: !useAICommentary,
+            nextBatsmanId: wicket?.newBatterId || undefined,
+        };
+
+        // "The same ball" is the same innings, runs, extra and wicket. Batter
+        // and bowler ids are left out: a socket refresh after a lost answer can
+        // already show the ball, with the strike changed.
+        const clientBallId = clientIdForTap(pendingBallRef, JSON.stringify([
+            selectedMatch._id, ballData.inningsIndex, ballData.runs,
+            ballData.isWide, ballData.isNoBall, ballData.isBye, ballData.isLegBye,
+            ballData.wicketType, ballData.dismissedPlayerId ?? null, ballData.nextBatsmanId ?? null,
+        ]));
+
+        try {
+            const res = await axios.post(`${API_BASE_URL}/matches/${selectedMatch._id}/score`, { ...ballData, clientBallId }, {
+                headers: { Authorization: `Bearer ${token}` }
+            });
+            settleClientId(pendingBallRef, clientBallId, true);
+            pendingUndoRef.current = null;
+
+            setToast(res.data.duplicate ? "Ball already recorded" : res.data.isOverComplete ? "Over Completed!" : "Ball Submitted");
+            setSelectedMatch(res.data.match);
+
+            if (res.data.shouldEndInnings) {
+                setToast("Innings should be ended!");
+            }
+
+            // The server already placed the incoming batter at the dismissed
+            // batter's end, so trust its strike/end assignment instead of
+            // forcing the new batter onto strike.
+            checkRoles(res.data.match);
+            return { ok: true, duplicate: !!res.data.duplicate, match: res.data.match };
+        } catch (err) {
+            settleClientId(pendingBallRef, clientBallId, false);
+            const error = err.response?.data?.message || err.message;
+            showToast(error, 'error');
+            return { ok: false, error };
+        }
+    };
+
+    const submitBall = async () => {
+        // What this ball was sent with, to tell later taps (the next ball) apart.
+        const tapsAtSend = { ...ballTapsRef.current };
+        const sentDetails = {
+            fieldPos, manualCommentary, activeGroundZone, pitchMapLine, pitchMapLength, pitchMapShot,
+            pitchMapClickPos, ballMovement, ballOutcome, fieldedById, fieldedByPosition,
+        };
+        const keepIfChanged = (sent, empty) => (current) => (current === sent ? empty : current);
+
+        const { ok } = await recordBall({
+            runs: selectedRuns,
+            extra: selectedExtra,
+            wicket: selectedWicket ? {
+                type: selectedWicket,
+                dismissed: setupState.wicketDismissedPlayer,
+                runs: setupState.wicketRuns,
+                didCross: setupState.wicketDidCross,
+                newBatterId: setupState.wicketNewBatter,
+            } : null,
+            fielderId: setupState.wicketFielder || fieldedById,
+            commentary: manualCommentary,
+            shot: useAICommentary ? {
                 fieldingZone: activeGroundZone?.direction || FIELD_POSITIONS.find(p => p.id === fieldPos)?.name || fieldPos,
                 shotPlacement: activeGroundZone ? { x: activeGroundZone.x, y: activeGroundZone.y, angle: activeGroundZone.angle, distance: activeGroundZone.distance, position: activeGroundZone.direction } : null,
                 shotType: pitchMapShot || activeGroundZone?.shotName || '',
@@ -551,79 +615,39 @@ export default function useMatchScoring({ matchId, tabId }) {
                 fieldedByPosition: fieldedByPosition,
                 fieldedById: fieldedById,
                 shotTypeName: pitchMapShot || ''
-            } : {}),
-            commentaryText: useAICommentary ? manualCommentary : (manualCommentary || ""),
-            customCommentary: !useAICommentary,
-            nextBatsmanId: setupState.wicketNewBatter || undefined,
-        };
+            } : null,
+        });
+        if (!ok) return;
 
-        // "The same ball" is the same innings, runs, extra and wicket. Batter
-        // and bowler ids are left out: a socket refresh after a lost answer can
-        // already show the ball, with the strike changed.
-        const clientBallId = clientIdForTap(pendingBallRef, JSON.stringify([
-            selectedMatch._id, ballData.inningsIndex, ballData.runs,
-            ballData.isWide, ballData.isNoBall, ballData.isBye, ballData.isLegBye,
-            ballData.wicketType, ballData.dismissedPlayerId ?? null, ballData.nextBatsmanId ?? null,
-        ]));
+        const tapsNow = ballTapsRef.current;
+        const wicketTappedSince = tapsNow.wicket !== tapsAtSend.wicket;
+        if (tapsNow.runs === tapsAtSend.runs) setSelectedRuns(0);
+        if (tapsNow.extra === tapsAtSend.extra) setSelectedExtra(null);
+        if (!wicketTappedSince) setSelectedWicket('');
+        setFieldPos(keepIfChanged(sentDetails.fieldPos, ''));
+        setManualCommentary(keepIfChanged(sentDetails.manualCommentary, ''));
+        setActiveGroundZone(keepIfChanged(sentDetails.activeGroundZone, null));
+        setPitchMapLine(keepIfChanged(sentDetails.pitchMapLine, ''));
+        setPitchMapLength(keepIfChanged(sentDetails.pitchMapLength, ''));
+        setPitchMapShot(keepIfChanged(sentDetails.pitchMapShot, ''));
+        setPitchMapClickPos(keepIfChanged(sentDetails.pitchMapClickPos, null));
+        setBallMovement(keepIfChanged(sentDetails.ballMovement, 'none'));
+        setBallOutcome(keepIfChanged(sentDetails.ballOutcome, 'played'));
+        setFieldedById(keepIfChanged(sentDetails.fieldedById, ''));
+        setFieldedByPosition(keepIfChanged(sentDetails.fieldedByPosition, ''));
 
-        // What this ball was sent with, to tell later taps (the next ball) apart.
-        const tapsAtSend = { ...ballTapsRef.current };
-        const sentDetails = {
-            fieldPos, manualCommentary, activeGroundZone, pitchMapLine, pitchMapLength, pitchMapShot,
-            pitchMapClickPos, ballMovement, ballOutcome, fieldedById, fieldedByPosition,
-        };
-        const keepIfChanged = (sent, empty) => (current) => (current === sent ? empty : current);
-
-        try {
-            const res = await axios.post(`${API_BASE_URL}/matches/${selectedMatch._id}/score`, { ...ballData, clientBallId }, {
-                headers: { Authorization: `Bearer ${token}` }
-            });
-            settleClientId(pendingBallRef, clientBallId, true);
-            pendingUndoRef.current = null;
-
-            setToast(res.data.duplicate ? "Ball already recorded" : res.data.isOverComplete ? "Over Completed!" : "Ball Submitted");
-            setSelectedMatch(res.data.match);
-            const tapsNow = ballTapsRef.current;
-            const wicketTappedSince = tapsNow.wicket !== tapsAtSend.wicket;
-            if (tapsNow.runs === tapsAtSend.runs) setSelectedRuns(0);
-            if (tapsNow.extra === tapsAtSend.extra) setSelectedExtra(null);
-            if (!wicketTappedSince) setSelectedWicket('');
-            setFieldPos(keepIfChanged(sentDetails.fieldPos, ''));
-            setManualCommentary(keepIfChanged(sentDetails.manualCommentary, ''));
-            setActiveGroundZone(keepIfChanged(sentDetails.activeGroundZone, null));
-            setPitchMapLine(keepIfChanged(sentDetails.pitchMapLine, ''));
-            setPitchMapLength(keepIfChanged(sentDetails.pitchMapLength, ''));
-            setPitchMapShot(keepIfChanged(sentDetails.pitchMapShot, ''));
-            setPitchMapClickPos(keepIfChanged(sentDetails.pitchMapClickPos, null));
-            setBallMovement(keepIfChanged(sentDetails.ballMovement, 'none'));
-            setBallOutcome(keepIfChanged(sentDetails.ballOutcome, 'played'));
-            setFieldedById(keepIfChanged(sentDetails.fieldedById, ''));
-            setFieldedByPosition(keepIfChanged(sentDetails.fieldedByPosition, ''));
-
-            if (res.data.shouldEndInnings) {
-                setToast("Innings should be ended!");
-            }
-
-            // The wicket details belong to this ball unless the scorer has
-            // already picked the next ball's wicket while it was saving.
-            if (selectedWicket && !wicketTappedSince) {
-                setSetupState(s => ({
-                    ...s,
-                    wicketDismissal: '',
-                    wicketFielder: '',
-                    wicketNewBatter: '',
-                    wicketDismissedPlayer: 'striker',
-                    wicketDidCross: false,
-                    wicketRuns: 0
-                }));
-            }
-            // The server already placed the incoming batter at the dismissed
-            // batter's end, so trust its strike/end assignment instead of
-            // forcing the new batter onto strike.
-            checkRoles(res.data.match);
-        } catch (err) {
-            settleClientId(pendingBallRef, clientBallId, false);
-            showToast(err.response?.data?.message || err.message, 'error');
+        // The wicket details belong to this ball unless the scorer has
+        // already picked the next ball's wicket while it was saving.
+        if (selectedWicket && !wicketTappedSince) {
+            setSetupState(s => ({
+                ...s,
+                wicketDismissal: '',
+                wicketFielder: '',
+                wicketNewBatter: '',
+                wicketDismissedPlayer: 'striker',
+                wicketDidCross: false,
+                wicketRuns: 0
+            }));
         }
     };
 
@@ -1202,6 +1226,7 @@ export default function useMatchScoring({ matchId, tabId }) {
         fetchMatches,
         handleSelectMatch,
         submitBall,
+        recordBall,
         handleEndInnings,
         handleStartNext,
         handleRevert,
