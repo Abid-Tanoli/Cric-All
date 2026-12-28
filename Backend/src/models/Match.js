@@ -343,6 +343,13 @@ const matchSchema = new mongoose.Schema(
       type: Number,
       default: null,
     },
+    // T4.3: how many players a side has (2-11). Older matches stay 11 a side.
+    playersPerSide: {
+      type: Number,
+      default: 11,
+      min: 2,
+      max: 11,
+    },
     // T1.3: what the match is played with. Null = not said.
     ballType: {
       type: String,

@@ -1,5 +1,6 @@
 import React from 'react';
 import { WICKET_TYPES, CROSSING_WICKET_TYPES } from './constants';
+import { allOutWickets } from '../../utils/sideSize';
 
 const inputClass = 'w-full p-3 sm:p-6 bg-background border border-border rounded-xl text-foreground font-bold outline-none focus:border-ring';
 const labelClass = 'text-sm font-bold capitalize text-muted-foreground pl-2';
@@ -12,6 +13,7 @@ export default function WicketDetailsForm({
     battingXI = [],
     bowlingXI = [],
     curInn,
+    match,
     strikerId,
     nonStrikerId,
     onConfirm,
@@ -31,7 +33,7 @@ export default function WicketDetailsForm({
     });
 
     const confirm = () => {
-        if (!setupState.wicketNewBatter && curInn?.wickets < 9 && selectedWicket !== 'retired hurt') {
+        if (!setupState.wicketNewBatter && curInn?.wickets < allOutWickets(match) - 1 && selectedWicket !== 'retired hurt') {
             showToast?.('Please select the next batsman before confirming.', 'warning');
             return;
         }

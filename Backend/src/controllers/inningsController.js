@@ -2,6 +2,7 @@ import Match from "../models/Match.js";
 import { getIO } from "../socket/socket.js";
 import { populateFullMatch } from "../utils/scoringHelpers.js";
 import { buildMatchResult } from "../utils/resultHelpers.js";
+import { allOutWickets } from "../utils/sideSize.js";
 import { runPostMatchPipeline } from "../services/postMatch.js";
 
 export const endInnings = async (req, res) => {
@@ -81,7 +82,7 @@ export const endInnings = async (req, res) => {
 
       const inn1 = match.innings[0];
       const inn2 = match.innings[1];
-      const maxWickets = match.matchType === "Super Over" ? 2 : 10;
+      const maxWickets = allOutWickets(match);
       const result = buildMatchResult({
         innings1: inn1,
         innings2: inn2,

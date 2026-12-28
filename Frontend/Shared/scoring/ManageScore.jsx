@@ -972,6 +972,7 @@ export default function ManageScore({ matchId, tabId }) {
                                     battingXI={battingXI}
                                     bowlingXI={bowlingXI}
                                     curInn={curInn}
+                                    match={selectedMatch}
                                     strikerId={strikerId}
                                     nonStrikerId={nonStrikerId}
                                     showToast={showToast}

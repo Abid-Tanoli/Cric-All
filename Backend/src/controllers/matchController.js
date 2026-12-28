@@ -24,6 +24,7 @@ import { scoringClubIds, visitingClubTeams } from "../services/visitingClubs.js"
 import TeamOrganization from "../models/TeamOrganization.js";
 import { wrongTeamBatterProblem } from "../services/scoring/battingTeam.js";
 import { buildMatchInnings, ensureMatchInnings } from "../utils/matchInnings.js";
+import { playersPerSide } from "../utils/sideSize.js";
 import { updateTournamentPoints } from "../services/tournamentService.js";
 import { runPostMatchPipeline } from "../services/postMatch.js";
 import { buildLocationFilterClauses } from "../services/locationService.js";
@@ -1498,21 +1499,22 @@ export const setPlayingXI = async (req, res) => {
     const { matchId } = req.params;
     const { teamId, players } = req.body;
 
-    if (!Array.isArray(players) || players.length !== 11) {
-      return res.status(400).json({
-        message: "Exactly 11 players required for Playing XI"
-      });
-    }
-
-    if (new Set(players.map(idOf)).size !== 11) {
-      return res.status(400).json({
-        message: "Each player may appear only once in the Playing XI"
-      });
-    }
-
     const match = await Match.findById(matchId);
     if (!match) {
       return res.status(404).json({ message: "Match not found" });
+    }
+
+    const sideSize = playersPerSide(match);
+    if (!Array.isArray(players) || players.length !== sideSize) {
+      return res.status(400).json({
+        message: `Exactly ${sideSize} players required for Playing XI`
+      });
+    }
+
+    if (new Set(players.map(idOf)).size !== sideSize) {
+      return res.status(400).json({
+        message: "Each player may appear only once in the Playing XI"
+      });
     }
 
     // Check if team is part of the match
@@ -1767,9 +1769,15 @@ export const setSquad15 = async (req, res) => {
     const { matchId } = req.params;
     const { teamId, players, captain, viceCaptain, wicketKeepers } = req.body;
 
-    if (!Array.isArray(players) || players.length < 11 || players.length > 20) {
+    const match = await Match.findById(matchId);
+    if (!match) {
+      return res.status(404).json({ message: "Match not found" });
+    }
+
+    const minSquadSize = playersPerSide(match);
+    if (!Array.isArray(players) || players.length < minSquadSize || players.length > 20) {
       return res.status(400).json({
-        message: "Squad size must be between 11 and 20 players"
+        message: `Squad size must be between ${minSquadSize} and 20 players`
       });
     }
 
@@ -1809,11 +1817,6 @@ export const setSquad15 = async (req, res) => {
         message: "Captain and vice-captain must be different players",
         code: "SQUAD_DUPLICATE_TEAM_ROLE",
       });
-    }
-
-    const match = await Match.findById(matchId);
-    if (!match) {
-      return res.status(404).json({ message: "Match not found" });
     }
 
     const isTeamInMatch = match.teams.some(
@@ -2240,9 +2243,15 @@ export const setBowlingXI = async (req, res) => {
     const { matchId } = req.params;
     const { teamId, players } = req.body;
 
-    if (!Array.isArray(players) || players.length < 1 || players.length > 11) {
+    const match = await Match.findById(matchId);
+    if (!match) {
+      return res.status(404).json({ message: "Match not found" });
+    }
+
+    const maxBowlers = playersPerSide(match);
+    if (!Array.isArray(players) || players.length < 1 || players.length > maxBowlers) {
       return res.status(400).json({
-        message: "Select 1-11 bowlers from Playing XI"
+        message: `Select 1-${maxBowlers} bowlers from Playing XI`
       });
     }
 
@@ -2251,11 +2260,6 @@ export const setBowlingXI = async (req, res) => {
         message: "Each bowler may appear only once in the Bowling XI",
         code: "BOWLING_XI_DUPLICATE_PLAYER",
       });
-    }
-
-    const match = await Match.findById(matchId);
-    if (!match) {
-      return res.status(404).json({ message: "Match not found" });
     }
 
     const isTeamInMatch = match.teams.some(

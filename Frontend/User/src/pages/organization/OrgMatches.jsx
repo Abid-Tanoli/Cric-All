@@ -25,6 +25,7 @@ import { formatDate, roleLabels } from "../../lib/orgUi";
 import { Banner, Field, cardSubtle, eyebrow, sectionTitle } from "./orgStyles";
 import { Button, Card, Dialog, DialogContent, DialogFooter, DialogTitle, Input, NativeSelect } from "@shared/ui/shadcn";
 import { HelpButton } from "@shared/ui/patterns";
+import { playersPerSide } from "@shared/scoring/utils/sideSize";
 import { matchTypeLabel } from "../../utils/matchHelpers";
 
 // "Custom" (T1.3): the owner types the overs; every other type fixes its own.
@@ -39,7 +40,7 @@ const BALL_TYPES = [
 
 const emptyMatch = {
   teamA: "", teamB: "", matchType: "T20", venue: "", startAt: "", eventId: "", useAiCommentary: false,
-  totalOvers: "", maxBowlerOvers: "", ballType: "",
+  totalOvers: "", maxBowlerOvers: "", ballType: "", playersPerSide: 11,
 };
 
 const wholeNumber = (value) => (value === "" || value == null ? null : Number(value));
@@ -48,8 +49,12 @@ const wholeNumber = (value) => (value === "" || value == null ? null : Number(va
 function oversProblem(form) {
   const overs = wholeNumber(form.totalOvers);
   const quota = wholeNumber(form.maxBowlerOvers);
+  const sideSize = wholeNumber(form.playersPerSide);
   if (form.matchType === "Custom" && (!Number.isInteger(overs) || overs < 1 || overs > 50)) {
     return "Enter the overs: a whole number from 1 to 50.";
+  }
+  if (sideSize !== null && (!Number.isInteger(sideSize) || sideSize < 2 || sideSize > 11)) {
+    return "Players a side must be a whole number from 2 to 11.";
   }
   if (quota !== null && (!Number.isInteger(quota) || quota < 1 || quota > 50)) {
     return "Max overs per bowler must be a whole number from 1 to 50.";
@@ -63,10 +68,12 @@ function oversProblem(form) {
 /** The overs keys the API accepts for this form (totalOvers only with Custom). */
 function oversPayload(form, { clear = false } = {}) {
   const quota = wholeNumber(form.maxBowlerOvers);
+  const sideSize = wholeNumber(form.playersPerSide);
   return {
     ...(form.matchType === "Custom" ? { totalOvers: wholeNumber(form.totalOvers) } : {}),
     ...(quota !== null ? { maxBowlerOvers: quota } : clear ? { maxBowlerOvers: null } : {}),
     ...(form.ballType ? { ballType: form.ballType } : clear ? { ballType: null } : {}),
+    playersPerSide: Number.isInteger(sideSize) && sideSize >= 2 && sideSize <= 11 ? sideSize : 11,
   };
 }
 
@@ -86,6 +93,15 @@ function OversFields({ form, set }) {
           {BALL_TYPES.map((ball) => (
             <option key={ball.value} value={ball.value}>
               {ball.label}
+            </option>
+          ))}
+        </NativeSelect>
+      </Field>
+      <Field label="Players a side">
+        <NativeSelect value={form.playersPerSide ?? 11} onChange={set("playersPerSide")}>
+          {Array.from({ length: 10 }, (_, index) => index + 2).map((count) => (
+            <option key={count} value={count}>
+              {count}
             </option>
           ))}
         </NativeSelect>
@@ -148,6 +164,7 @@ export function MatchSetup({ orgId, match, onClose, onSaved }) {
   const isAway = Boolean(match.isAway);
   const ownTeamIds = new Set((match.ownTeamIds || []).map(String));
   const editableTeams = isAway ? matchTeams.filter((team) => ownTeamIds.has(idOf(team))) : matchTeams;
+  const sideSize = playersPerSide(detail?.playersPerSide !== undefined ? detail : match);
 
   useEffect(() => {
     let alive = true;
@@ -237,7 +254,7 @@ export function MatchSetup({ orgId, match, onClose, onSaved }) {
           },
         };
       }
-      if (selected.xi.length >= 11) return prev;
+      if (selected.xi.length >= sideSize) return prev;
       return {
         ...prev,
         [teamId]: {
@@ -320,10 +337,10 @@ export function MatchSetup({ orgId, match, onClose, onSaved }) {
         });
         setSelection((prev) => {
           const current = prev[teamId] || EMPTY_SELECTION;
-          if (current.xi.length >= 11 || current.xi.includes(player._id)) return prev;
+          if (current.xi.length >= sideSize || current.xi.includes(player._id)) return prev;
           return { ...prev, [teamId]: { ...current, xi: [...current.xi, player._id] } };
         });
-        setNotice(`${player.name} added${selectionFor(teamId).xi.length < 11 ? " and selected." : "."}`);
+        setNotice(`${player.name} added${selectionFor(teamId).xi.length < sideSize ? " and selected." : "."}`);
       }
       setNewPlayer({ name: "", role: "", phone: "" });
       setAddFor(null);
@@ -337,11 +354,11 @@ export function MatchSetup({ orgId, match, onClose, onSaved }) {
   const save = async () => {
     const teamsToSave = editableTeams
       .map(idOf)
-      .filter((teamId) => selectionFor(teamId).xi.length === 11);
+      .filter((teamId) => selectionFor(teamId).xi.length === sideSize);
     const saveToss = !isAway && Boolean(toss.winner);
 
     if (!teamsToSave.length && !saveToss) {
-      setErr(isAway ? "Pick a full Playing XI (11 players) first." : "Pick a full Playing XI (11 players) or record the toss first.");
+      setErr(isAway ? `Pick a full Playing XI (${sideSize} players) first.` : `Pick a full Playing XI (${sideSize} players) or record the toss first.`);
       return;
     }
 
@@ -494,12 +511,12 @@ export function MatchSetup({ orgId, match, onClose, onSaved }) {
                 </div>
                 <span
                   className={`rounded-full px-3 py-1 text-sm font-bold capitalize ${
-                    current.xi.length === 11
+                    current.xi.length === sideSize
                       ? "bg-success/5 text-success"
                       : "bg-background text-muted-foreground"
                   }`}
                 >
-                  {current.xi.length}/11
+                  {current.xi.length}/{sideSize}
                 </span>
               </div>
 
@@ -902,6 +919,9 @@ export function MatchForm({ orgId, teams, events = [], initial, seriesId, defaul
   const [clubTeam, setClubTeam] = useState(null);
   const [form, setForm] = useState(() => {
     const start = { ...emptyMatch, opponentName: "", ...(defaults || {}), ...(initial || {}) };
+    if (start.playersPerSide === undefined || start.playersPerSide === null || start.playersPerSide === "") {
+      start.playersPerSide = 11;
+    }
     // Most local clubs have one team: pick it, and default the opponent to a
     // team that is not on CricAll, so the owner only types a name.
     if (!initial && !start.teamA && ownTeams.length === 1) start.teamA = String(ownTeams[0]._id);

@@ -15,6 +15,7 @@ import { getBallRunText } from "../utils/cricketHelpers.js";
 import { processDeliveryWithEngine, computeShouldEndInnings } from "../services/scoring/controllerAdapter.js";
 import { normalizeWicketType, calculateWinProbability, populateFullMatch } from "../utils/scoringHelpers.js";
 import { computeChaseState } from "../utils/resultHelpers.js";
+import { allOutWickets } from "../utils/sideSize.js";
 import { getBowlerQuota, getBowlerBalls, isOverInProgress, currentOverNumber, previousCompletedOver, overBowlerMatches } from "../services/scoring/bowlerRules.js";
 import { ensureMatchInnings } from "../utils/matchInnings.js";
 import { computeBallAccounting, isMaidenOver } from "../services/scoring/ballAccounting.js";
@@ -1565,7 +1566,7 @@ export const revertLastBall = async (req, res) => {
           analytics.inning1ProjectedRangeLow = (projection && projection.rangeLow) || 0;
           analytics.inning1ProjectedRangeHigh = (projection && projection.rangeHigh) || 0;
         } else if (inningsIndex === 1 && innings.target) {
-          const winProb = computeWinProbability(innings.target, innings.runs, innings.balls, totalBalls, innings.wickets);
+          const winProb = computeWinProbability(innings.target, innings.runs, innings.balls, totalBalls, innings.wickets, allOutWickets(match));
           analytics.inning2WinProbBattingTeam = winProb.battingTeam;
           analytics.inning2WinProbBowlingTeam = winProb.bowlingTeam;
         }

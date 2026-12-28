@@ -1,4 +1,5 @@
 import { parseOvers } from "../utils/overs.js";
+import { allOutWickets } from "../utils/sideSize.js";
 
 // One definition of net run rate for the tournament points table and the team
 // rankings, so the two boards can never disagree.
@@ -37,7 +38,7 @@ export function inningsBalls(innings) {
 /** Balls an innings counts for in NRR: the full quota when the side was bowled out. */
 export function chargedBalls(innings, match) {
   const quotaOvers = toNumber(match?.totalOvers, 0);
-  const allOutAt = match?.matchType === "Super Over" ? 2 : ALL_OUT_WICKETS;
+  const allOutAt = allOutWickets(match);
   if (quotaOvers > 0 && toNumber(innings?.wickets, 0) >= allOutAt) return quotaOvers * 6;
   return inningsBalls(innings);
 }

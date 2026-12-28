@@ -75,12 +75,13 @@ function Harness({
   matchSquadsLoading = false,
   matchSquadsError = "",
   onRetryLoadSquads = vi.fn(),
+  matchData = match,
 }) {
   const [setupState, setSetupState] = useState(initialSetup);
   return (
     <MatchSetupWizard
       wizardStep={2}
-      selectedMatch={match}
+      selectedMatch={matchData}
       setSelectedMatch={vi.fn()}
       setupState={setupState}
       setSetupState={setSetupState}
@@ -138,6 +139,24 @@ describe("MatchSetupWizard full squad picker", () => {
 
     fireEvent.click(save);
     expect(onSave).toHaveBeenCalledTimes(1);
+  });
+
+  it("turns Save on at six players and stops a seventh being picked for six a side", () => {
+    render(<Harness matchData={{ ...match, playersPerSide: 6 }} />);
+
+    expect(screen.getAllByText("0 / 6")).toHaveLength(2);
+    pickFirst(squadGroup("Sky Sports"), 6);
+    expect(screen.getByText("6 / 6")).toBeInTheDocument();
+
+    const seventh = within(squadGroup("Sky Sports")).getAllByRole("button")[6];
+    expect(seventh).toBeDisabled();
+    fireEvent.click(seventh);
+    expect(screen.getByText("6 / 6")).toBeInTheDocument();
+
+    const save = screen.getByRole("button", { name: /Save Playing XIs/i });
+    expect(save).toBeDisabled();
+    pickFirst(squadGroup("Young Star"), 6);
+    expect(save).toBeEnabled();
   });
 
   it("offers separate, exclusive 12th Man and Super Sub pickers outside the XI", () => {
