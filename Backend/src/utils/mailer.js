@@ -8,7 +8,8 @@ const log = logger.child({ service: "mailer" });
 //   smtp              — real delivery via a single pooled Nodemailer transport.
 //
 // Never log SMTP credentials, full recipient addresses in the SMTP path, or
-// message bodies outside of the explicit console driver.
+// message bodies outside of the explicit console driver. A `secret` message
+// (a key to an admin account) stays out of the log in production even there.
 const DEFAULT_DRIVER = "console";
 const REQUIRED_SMTP_VARS = ["MAIL_HOST", "MAIL_USER", "MAIL_PASS", "MAIL_FROM"];
 const SMTP_TIMEOUT_MS = 10_000;
@@ -135,10 +136,10 @@ function safeError(error, config) {
  * Send a mail. Always resolves — a mail failure is logged with the recipient
  * domain only and never thrown into the request path.
  *
- * @param {{to: string, subject: string, text: string, replyTo?: string, html?: string}} message
+ * @param {{to: string, subject: string, text: string, replyTo?: string, html?: string, secret?: boolean}} message
  * @returns {Promise<{driver: string, delivered: boolean, error?: string}>}
  */
-export async function sendMail({ to, subject, text, replyTo, html } = {}) {
+export async function sendMail({ to, subject, text, replyTo, html, secret = false } = {}) {
   if (!to) {
     log.warn({ event: "mail.skipped" }, "sendMail called without a recipient");
     return { driver: "none", delivered: false };
@@ -148,6 +149,14 @@ export async function sendMail({ to, subject, text, replyTo, html } = {}) {
   const safeTo = sanitizeHeaderValue(to);
   const safeSubject = sanitizeSubject(subject);
   const safeText = String(text ?? "");
+
+  if (config.driver === "console" && secret && process.env.NODE_ENV === "production") {
+    log.error(
+      { event: "mail.withheld", domain: recipientDomain(safeTo), subject: safeSubject },
+      "mail not sent: SMTP is not configured, and this message must not be written to the log",
+    );
+    return { driver: "none", delivered: false };
+  }
 
   if (config.driver === "console") {
     log.info(

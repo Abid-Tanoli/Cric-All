@@ -3,14 +3,20 @@ import { generateToken } from "../utils/jwt.js";
 import bcrypt from "bcryptjs";
 import { validatePasswordStrength } from "../utils/password.js";
 import logger from "../utils/logger.js";
+import { sendMailFireAndForget } from "../utils/mailer.js";
 import {
   generateResetToken,
   hashResetToken,
   getResetTokenExpiry,
-  isResetTokenExpired,
 } from "../utils/passwordReset.js";
 
-const adminFrontendUrl = process.env.ADMIN_URL || "http://localhost:5174";
+// Where the Admin app is, for links in emails. Null in production when it is
+// not configured: a localhost link in a real email helps nobody.
+function adminAppUrl() {
+  const configured = String(process.env.ADMIN_URL || "").split(",")[0].trim().replace(/\/+$/, "");
+  if (configured) return configured;
+  return process.env.NODE_ENV === "production" ? null : "http://localhost:5174";
+}
 
 // One response for every way registration can be closed. The caller must not be
 // able to tell "the flag is off" from "admins already exist" from "someone beat
@@ -144,27 +150,46 @@ export const getAdminProfile = async (req, res) => {
   }
 };
 
+async function sendResetLink(email) {
+  const appUrl = adminAppUrl();
+  if (!appUrl) {
+    logger.error({ event: "admin.reset.no_url" }, "ADMIN_URL is not set; admin reset links cannot be sent");
+    return;
+  }
+
+  const admin = await Admin.findOne({ email });
+  if (!admin) return;
+
+  const token = generateResetToken();
+  await Admin.updateOne(
+    { _id: admin._id },
+    { resetPasswordToken: hashResetToken(token), resetPasswordExpires: getResetTokenExpiry() },
+  );
+
+  sendMailFireAndForget({
+    to: admin.email,
+    subject: "Reset your CricAll Admin password",
+    text:
+      `Hello ${admin.name},\n\n` +
+      `Reset your CricAll Admin password using this link (valid for 30 minutes, works once):\n\n` +
+      `${appUrl}/admin/reset-password/${token}\n\n` +
+      `If you did not request this, you can ignore this message.\n`,
+    secret: true,
+  });
+}
+
 export const forgotPassword = async (req, res) => {
+  const email = req.body?.email;
+  if (!email || typeof email !== "string") return res.status(400).json({ message: "Email is required" });
+
+  // Answered before the lookup: neither the text, nor a failure, nor the time
+  // the mail server takes tells the caller whether this address is an admin's.
+  res.status(200).json({ message: "If an account exists for this email, a reset link has been sent" });
+
   try {
-    const { email } = req.body;
-    if (!email) return res.status(400).json({ message: "Email is required" });
-
-    const admin = await Admin.findOne({ email }).select("+resetPasswordToken");
-    if (admin) {
-      const token = generateResetToken();
-      admin.resetPasswordToken = hashResetToken(token);
-      admin.resetPasswordExpires = getResetTokenExpiry();
-      await admin.save();
-
-      // TODO: send via email once an email service is configured
-      console.log(`[Admin password reset] ${admin.email}: ${adminFrontendUrl}/admin/reset-password/${token}`);
-    }
-
-    // Always return the same generic success message so we don't leak
-    // which email addresses are registered.
-    res.status(200).json({ message: "If an account exists for this email, a reset link has been sent" });
+    await sendResetLink(email);
   } catch (err) {
-    return internalError(res, err, "admin request failed");
+    logger.error({ err, event: "admin.reset.failed" }, "admin password reset link failed");
   }
 };
 
@@ -180,18 +205,18 @@ export const resetPassword = async (req, res) => {
     const passwordError = validatePasswordStrength(password);
     if (passwordError) return res.status(400).json({ message: passwordError });
 
-    const hashedToken = hashResetToken(token);
-    const admin = await Admin.findOne({
-      resetPasswordToken: hashedToken,
-    }).select("+resetPasswordToken");
+    // Taking the token and clearing it is one write, so a link works once even
+    // when two requests arrive together. No expiry counts as expired.
+    const admin = await Admin.findOneAndUpdate(
+      { resetPasswordToken: hashResetToken(token), resetPasswordExpires: { $gt: new Date() } },
+      { $unset: { resetPasswordToken: "", resetPasswordExpires: "" } },
+    );
 
-    if (!admin || isResetTokenExpired(admin.resetPasswordExpires)) {
+    if (!admin) {
       return res.status(400).json({ message: "Password reset token is invalid or has expired" });
     }
 
     admin.password = password;
-    admin.resetPasswordToken = undefined;
-    admin.resetPasswordExpires = undefined;
     await admin.save();
 
     res.status(200).json({ message: "Password reset successfully. You can now sign in." });

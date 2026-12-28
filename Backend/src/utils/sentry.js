@@ -1,4 +1,5 @@
 import log from "./logger.js";
+import { redactUrl } from "./redactUrl.js";
 
 const DSN = process.env.SENTRY_DSN;
 const ENV = process.env.NODE_ENV || "development";
@@ -58,7 +59,7 @@ function buildEvent(err, req) {
 
   if (req) {
     event.request = {
-      url: req.originalUrl || req.url,
+      url: redactUrl(req.originalUrl || req.url),
       method: req.method,
       headers: sanitizeHeaders(req.headers),
       query_string: req.query,
