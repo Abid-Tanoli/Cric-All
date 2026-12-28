@@ -1,7 +1,7 @@
 import { ScoringEngine } from './ScoringEngine.js';
 import { getBallRunText } from '../../utils/cricketHelpers.js';
 import { getBowlerQuota, getBowlerBalls, currentOverNumber as getCurrentOverNumber } from './bowlerRules.js';
-import { wrongTeamBatterProblem } from './battingTeam.js';
+import { wrongTeamBatterProblem, wrongTeamBowlerProblem } from './battingTeam.js';
 
 const getId = (value) => {
   if (!value) return "";
@@ -270,13 +270,13 @@ export function processDeliveryWithEngine(mongooseMatch, deliveryData) {
   const batsmanName = batsmanOnStrike?.name || deliveryData.batsmanOnStrikeName;
   const bowlerName = bowlerPlayer?.name || deliveryData.bowlerName;
 
-  const batterProblem = wrongTeamBatterProblem(mongooseMatch, innings, [
+  const teamProblem = wrongTeamBatterProblem(mongooseMatch, innings, [
     serverStriker,
     serverNonStriker,
     deliveryData.isWicket ? deliveryData.nextBatsmanId : null,
-  ]);
-  if (batterProblem) {
-    throw Object.assign(new Error(batterProblem.message), { code: batterProblem.code });
+  ]) || wrongTeamBowlerProblem(mongooseMatch, innings, deliveryData.bowlerId);
+  if (teamProblem) {
+    throw Object.assign(new Error(teamProblem.message), { code: teamProblem.code });
   }
 
   // Check consecutive over rule before running engine
