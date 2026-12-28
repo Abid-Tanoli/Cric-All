@@ -11,6 +11,7 @@ import IssueReportButton from "../../components/IssueReportButton";
 import { initSocket, joinMatchRoom, leaveMatchRoom } from "../../services/socket";
 import { PERMISSIONS, can } from "../../lib/orgUi";
 import { Button } from "@shared/ui/shadcn";
+import { playersPerSide } from "@shared/scoring/utils/sideSize";
 
 const idOf = (value) => String(value?._id || value || "");
 
@@ -265,9 +266,10 @@ export default function OrgMatchScoring() {
   }
 
   const selected = matchDetail;
+  const sideSize = playersPerSide(selected);
   const hasTwoXIs = (selected?.teams || []).length === 2 && selected.teams.every((team) => {
     const xi = (selected.playingXI || []).find((entry) => idOf(entry.team) === idOf(team));
-    return (xi?.players || []).length === 11;
+    return (xi?.players || []).length === sideSize;
   });
   const hasToss = Boolean(idOf(selected?.tossWinner));
   const currentInnings = selected?.innings?.[selected?.currentInnings || 0];

@@ -3,6 +3,7 @@ import { CROSSING_DISMISSALS, runsSwapStrike } from './strike.js';
 import { addBallToPartnerships, rebuildPartnerships } from './partnerships.js';
 import { dismissalRuleBroken, freeHitAfter } from './freeHit.js';
 import { buildMatchResult, buildNoResultResult } from '../../utils/resultHelpers.js';
+import { allOutWickets } from '../../utils/sideSize.js';
 
 const FORMATS = {
   T20: { maxOvers: 20, maxWickets: 10, superOver: true, maxBowlerOvers: 4, powerplayEnabled: true, powerplayOvers: 6 },
@@ -37,7 +38,7 @@ class ScoringEngine {
     if (!match) throw new Error("Match data is required");
     this.match = match;
     const matchType = match.matchType === 'Super Over' ? 'Super Over' : (match.matchType || 'T20');
-    this.format = FORMATS[matchType] || FORMATS.T20;
+    this.format = { ...(FORMATS[matchType] || FORMATS.T20), maxWickets: allOutWickets(match) };
     this.events = [];
     this._initMatchState();
   }

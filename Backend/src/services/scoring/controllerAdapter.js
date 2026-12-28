@@ -2,6 +2,7 @@ import { ScoringEngine } from './ScoringEngine.js';
 import { getBallRunText } from '../../utils/cricketHelpers.js';
 import { getBowlerQuota, getBowlerBalls, currentOverNumber as getCurrentOverNumber } from './bowlerRules.js';
 import { wrongTeamBatterProblem, wrongTeamBowlerProblem } from './battingTeam.js';
+import { allOutWickets } from '../../utils/sideSize.js';
 
 const getId = (value) => {
   if (!value) return "";
@@ -399,7 +400,7 @@ export function processDeliveryWithEngine(mongooseMatch, deliveryData) {
 
 export function computeShouldEndInnings(innings, match, inningsIndex) {
   const isSuperOver = match.result?.resultType === 'super_over';
-  const wicketLimit = isSuperOver ? 2 : 10;
+  const wicketLimit = isSuperOver ? 2 : allOutWickets(match);
   const isTestMatch = match.matchType === 'Test';
 
   return (

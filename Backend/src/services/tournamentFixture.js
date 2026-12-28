@@ -192,6 +192,7 @@ export async function createTournamentFixture({
   stage: rawStage,
   stageLabel,
   title,
+  playersPerSide,
   dryRun = false,
 } = {}) {
   const stage = normalizeStage(rawStage);
@@ -199,6 +200,18 @@ export async function createTournamentFixture({
   // the save must agree, or a second draw of the same pair slips past the
   // duplicate guard.
   const effectiveRound = round != null && round !== "" ? round : (stage || 1);
+
+  let resolvedPlayersPerSide = 11;
+  if (playersPerSide !== undefined && playersPerSide !== null && playersPerSide !== "") {
+    resolvedPlayersPerSide = Number(playersPerSide);
+    if (!Number.isInteger(resolvedPlayersPerSide) || resolvedPlayersPerSide < 2 || resolvedPlayersPerSide > 11) {
+      throw new TournamentFixtureError(
+        400,
+        "Players a side must be a whole number from 2 to 11",
+        "INVALID_PLAYERS_PER_SIDE",
+      );
+    }
+  }
 
   const tournament = await Tournament.findById(tournamentId);
   if (!tournament) {
@@ -260,6 +273,7 @@ export async function createTournamentFixture({
     venue: venue || tournament.venue,
     matchType: resolvedMatchType,
     totalOvers: fixtureOvers(tournament, resolvedMatchType),
+    playersPerSide: resolvedPlayersPerSide,
     ballType: tournament.ballType || null,
     // "league" is not a valid matchCategory enum value - it used to make every
     // real manual create fail validation. Keep the enum-valid default and put

@@ -1,5 +1,6 @@
 import { number, idOf, sameId, teamName, longTeamName, playerName, getPlayingXI, getTossLine, statusLabel, formatOvers } from "../utils/matchHelpers";
 import { Badge } from "@shared/ui/shadcn";
+import { playersPerSide } from "@shared/scoring/utils/sideSize";
 import SquadSection from "./SquadSection";
 import BattingPositionBadge from "@shared/components/BattingPositionBadge";
 
@@ -22,7 +23,8 @@ export default function PlayingXITab({ match, players, squads }) {
     return team?.players || [];
   };
 
-  const hasAnnouncedXI = (match?.playingXI || []).some((entry) => (entry.players || []).length === 11);
+  const sideSize = playersPerSide(match);
+  const hasAnnouncedXI = (match?.playingXI || []).some((entry) => (entry.players || []).length === sideSize);
 
   return (
     <section className="space-y-3 sm:space-y-4">
@@ -39,7 +41,7 @@ export default function PlayingXITab({ match, players, squads }) {
         {(match?.teams || []).map((team) => {
           const teamId = idOf(team);
           const explicitXi = getPlayingXI(match, team);
-          const hasXI = explicitXi.length === 11;
+          const hasXI = explicitXi.length === sideSize;
           const squad = fullSquadForTeam(team);
           const displayPlayers = hasXI ? explicitXi : squad;
           const xiIds = new Set(explicitXi.map(idOf));

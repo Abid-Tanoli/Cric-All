@@ -4,6 +4,7 @@ import { useScoringAdapters } from '../ScoringAdapters';
 import { createScoringApi } from '../createScoringApi';
 import { isNextBowlerRequired } from '../utils/nextBowler';
 import { currentPartnershipOf } from '../utils/partnership';
+import { allOutWickets, playersPerSide } from '../utils/sideSize';
 
 const isIllegalDelivery = (ball) => !!(ball?.isWide || ball?.isNoBall);
 
@@ -454,9 +455,10 @@ export default function useMatchScoring({ matchId, tabId }) {
 
         const hasFormat = matchData.matchType && matchData.totalOvers > 0;
 
+        const sideSize = playersPerSide(matchData);
         const team1XI = matchData.playingXI?.find(p => (p.team?._id || p.team) === matchData.teams[0]?._id);
         const team2XI = matchData.playingXI?.find(p => (p.team?._id || p.team) === matchData.teams[1]?._id);
-        const hasPlayingXI = team1XI && team2XI && team1XI.players.length === 11 && team2XI.players.length === 11;
+        const hasPlayingXI = team1XI && team2XI && team1XI.players.length === sideSize && team2XI.players.length === sideSize;
 
         const hasToss = !!(matchData.tossWinner && matchData.tossDecision);
 
@@ -497,7 +499,7 @@ export default function useMatchScoring({ matchId, tabId }) {
         }
 
         const wicketType = wicket?.type || '';
-        if (wicketType && !wicket?.newBatterId && curInn.wickets < 9 && wicketType !== 'retired hurt') {
+        if (wicketType && !wicket?.newBatterId && curInn.wickets < allOutWickets(selectedMatch) - 1 && wicketType !== 'retired hurt') {
             showToast("Please select the next batsman in the Wicket Details modal.", 'warning');
             setShowSelectionModal('wicket');
             return { ok: false };
@@ -873,8 +875,9 @@ export default function useMatchScoring({ matchId, tabId }) {
     };
 
     const handleSavePlayingXI = async () => {
-        if (setupState.team1XI.length !== 11 || setupState.team2XI.length !== 11) {
-            showToast("Please select exactly 11 players for both teams.", 'warning');
+        const sideSize = playersPerSide(selectedMatch);
+        if (setupState.team1XI.length !== sideSize || setupState.team2XI.length !== sideSize) {
+            showToast(`Please select exactly ${sideSize} players for both teams.`, 'warning');
             return;
         }
 
@@ -969,15 +972,16 @@ export default function useMatchScoring({ matchId, tabId }) {
     };
 
     const handleContinueToToss = () => {
+        const sideSize = playersPerSide(selectedMatch);
         const bothSaved = [0, 1].every((index) => {
             const teamId = selectedMatch?.teams?.[index]?._id;
             const entry = (selectedMatch?.playingXI || []).find(
                 (row) => String(row.team?._id || row.team) === String(teamId)
             );
-            return entry?.players?.length === 11;
+            return entry?.players?.length === sideSize;
         });
         if (!bothSaved) {
-            showToast("Save exactly 11 players for both teams first.", 'warning');
+            showToast(`Save exactly ${sideSize} players for both teams first.`, 'warning');
             return;
         }
         setWizardStep(3);

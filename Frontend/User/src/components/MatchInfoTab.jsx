@@ -1,9 +1,11 @@
 import { idOf, longTeamName, playerName, formatDate, getTossLine, getPlayingXI, statusLabel } from "../utils/matchHelpers";
+import { playersPerSide } from "@shared/scoring/utils/sideSize";
 import InfoCard from "./InfoCard";
 import InfoRow from "./InfoRow";
 import BattingPositionBadge from "@shared/components/BattingPositionBadge";
 
 export default function MatchInfoTab({ match }) {
+  const sideSize = playersPerSide(match);
   const weather = match.weather?.condition
     ? `${match.weather.condition}${match.weather.temperature ? `, ${match.weather.temperature}C` : ""}`
     : "Not available";
@@ -30,7 +32,7 @@ export default function MatchInfoTab({ match }) {
       </InfoCard>
       {(match.teams || []).map((team) => {
         const playingXI = getPlayingXI(match, team);
-        const hasCompleteXI = playingXI.length === 11;
+        const hasCompleteXI = playingXI.length === sideSize;
         return (
           <InfoCard key={idOf(team)} list={false} title={`${longTeamName(team)} ${hasCompleteXI ? "Playing XI" : "Squad"}`}>
             {hasCompleteXI ? (

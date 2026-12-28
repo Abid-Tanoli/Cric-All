@@ -21,6 +21,7 @@ export function resultFigures(match) {
   return {
     matchType: match.matchType,
     totalOvers: match.totalOvers,
+    playersPerSide: match.playersPerSide,
     status: match.status,
     currentInnings: match.currentInnings,
     innings: match.innings.map(({ team, status, runs, wickets, balls, target }) => ({

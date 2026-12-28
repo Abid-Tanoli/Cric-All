@@ -45,6 +45,7 @@ const oversFields = {
   totalOvers: z.number().int().min(1).max(50).optional(),
   maxBowlerOvers: z.number().int().min(1).max(50).nullable().optional(),
   ballType: z.enum(BALL_TYPES).nullable().optional(),
+  playersPerSide: z.number().int().min(2).max(11).optional(),
 };
 
 function checkOvers(body, ctx) {

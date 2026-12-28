@@ -2,6 +2,7 @@ import React from 'react';
 import ImpactPlayerSetup from './ImpactPlayerSetup';
 import { useScoringAdapters } from '../../ScoringAdapters';
 import { HelpButton } from '../../../ui/patterns/HelpButton';
+import { playersPerSide } from '../../utils/sideSize';
 
 const FORMATS = [
   { value: 'Tape Ball', label: 'Tape Ball', overs: 8, maxBowlerOvers: null, powerplayDefault: false, powerplayOvers: 2 },
@@ -87,19 +88,20 @@ const MatchSetupWizard = ({
     const selectedByTeam = [setupState.team1XI || [], setupState.team2XI || []];
     const twelfthByTeam = [setupState.team1TwelfthMan || '', setupState.team2TwelfthMan || ''];
     const superSubByTeam = [setupState.team1SuperSub || '', setupState.team2SuperSub || ''];
+    const sideSize = playersPerSide(selectedMatch);
     const squadsForMatch = matchSquads?.matchId === idOf(selectedMatch?._id) ? matchSquads : null;
     const squadsReady = Boolean(
         squadsForMatch?.teams?.length &&
         teamIds.every((teamId) => {
             const row = squadsForMatch.teams.find((entry) => idOf(entry.team) === idOf(teamId));
-            return Array.isArray(row?.squad) && row.squad.length >= 11;
+            return Array.isArray(row?.squad) && row.squad.length >= sideSize;
         })
     );
-    const bothXIComplete = selectedByTeam.every((xi) => xi.length === 11);
+    const bothXIComplete = selectedByTeam.every((xi) => xi.length === sideSize);
     const savedXIComplete = [0, 1].every((index) => {
         const teamId = teamIds[index];
         const entry = (selectedMatch?.playingXI || []).find((row) => idOf(row.team) === idOf(teamId));
-        return (entry?.players || []).length === 11;
+        return (entry?.players || []).length === sideSize;
     });
     const selectedPlayersInSquads = squadsReady && teamIds.every((teamId, index) => {
         const row = squadsForMatch.teams.find((entry) => idOf(entry.team) === idOf(teamId));
@@ -140,7 +142,7 @@ const MatchSetupWizard = ({
     const togglePlayer = (index, playerId) => {
         const current = selectedByTeam[index];
         const isSelected = current.some((id) => idOf(id) === idOf(playerId));
-        if (!isSelected && current.length >= 11) return;
+        if (!isSelected && current.length >= sideSize) return;
         const nextXI = isSelected
             ? current.filter((id) => idOf(id) !== idOf(playerId))
             : [...current, playerId];
@@ -332,7 +334,7 @@ const MatchSetupWizard = ({
                         <div className="rounded-xl border border-border bg-background p-4 sm:p-5">
                             <p className="text-sm font-bold text-link">Full squad selection</p>
                             <p className="mt-2 text-sm sm:text-sm text-muted-foreground font-semibold">
-                                Pick exactly 11 players per team, then nominate a 12th Man and a Super Sub
+                                Pick exactly {sideSize} players per team, then nominate a 12th Man and a Super Sub
                                 from the remaining squad. The list below is the complete competition squad for this match.
                             </p>
                         </div>
@@ -346,7 +348,7 @@ const MatchSetupWizard = ({
                                     ? `Could not load the complete squads: ${matchSquadsError}`
                                     : matchSquadsLoading
                                         ? 'Loading the complete tournament/event squads...'
-                                        : 'Complete squads of at least 11 players per team are required. Player selection is disabled until they load.'}
+                                        : `Complete squads of at least ${sideSize} players per team are required. Player selection is disabled until they load.`}
                                 {!matchSquadsLoading && onRetryLoadSquads && (
                                     <button
                                         type="button"
@@ -376,7 +378,7 @@ const MatchSetupWizard = ({
                                 const remaining = squad.filter((player) => !selectedIds.has(idOf(player)));
                                 const twelfthOptions = remaining.filter((player) => idOf(player) !== superSubId);
                                 const superSubOptions = remaining.filter((player) => idOf(player) !== twelfthId);
-                                const canNominateTwelfth = selected.length === 11;
+                                const canNominateTwelfth = selected.length === sideSize;
                                 const sourceLabel = squadMeta?.squadSource === 'tournament'
                                     ? 'tournament'
                                     : squadMeta?.squadSource === 'event'
@@ -393,11 +395,11 @@ const MatchSetupWizard = ({
                                                 </p>
                                             </div>
                                             <span className={`shrink-0 rounded-full px-3 py-1 text-sm font-bold capitalize ${
-                                                selected.length === 11
+                                                selected.length === sideSize
                                                     ? 'bg-success/5 text-success'
                                                     : 'bg-warning-soft text-warning'
                                             }`}>
-                                                {selected.length} / 11
+                                                {selected.length} / {sideSize}
                                             </span>
                                         </div>
 
@@ -425,7 +427,7 @@ const MatchSetupWizard = ({
                                             {visibleSquad.map((player) => {
                                                 const playerId = idOf(player);
                                                 const isSelected = selectedIds.has(playerId);
-                                                const isDisabled = !isSelected && selected.length >= 11;
+                                                const isDisabled = !isSelected && selected.length >= sideSize;
                                                 return (
                                                     <button
                                                         type="button"
@@ -511,7 +513,7 @@ const MatchSetupWizard = ({
                                             <p className="text-sm font-bold text-muted-foreground">
                                                 {canNominateTwelfth
                                                     ? 'Both roles must be outside the XI and cannot be the same player. The 12th Man is the one used by the swap rule.'
-                                                    : 'Select exactly 11 players first — reserve roles must be outside the XI.'}
+                                                    : `Select exactly ${sideSize} players first — reserve roles must be outside the XI.`}
                                             </p>
                                         </div>
                                     </div>
@@ -541,7 +543,7 @@ const MatchSetupWizard = ({
                                 <p className="text-center text-sm font-bold capitalize text-warning">
                                     {!squadsReady
                                         ? 'Load both complete squads before saving.'
-                                        : 'Select exactly 11 players for both teams to continue.'}
+                                        : `Select exactly ${sideSize} players for both teams to continue.`}
                                 </p>
                             )}
                             {savedXIComplete && squadsReady && (

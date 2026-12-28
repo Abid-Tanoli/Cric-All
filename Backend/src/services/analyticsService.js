@@ -1,4 +1,5 @@
 import MatchAnalytics from "../models/MatchAnalytics.js";
+import { allOutWickets } from "../utils/sideSize.js";
 
 export function computeProjectedScore(currentRuns, currentBalls, totalBalls, wickets) {
   if (currentBalls === 0) return 0;
@@ -22,7 +23,7 @@ export function computeProjectedScore(currentRuns, currentBalls, totalBalls, wic
   };
 }
 
-export function computeWinProbability(target, currentRuns, currentBalls, totalBalls, wickets) {
+export function computeWinProbability(target, currentRuns, currentBalls, totalBalls, wickets, maxWickets = 10) {
   if (currentBalls >= totalBalls || currentRuns >= target) {
     return currentRuns >= target 
       ? { battingTeam: 100, bowlingTeam: 0 } 
@@ -33,10 +34,11 @@ export function computeWinProbability(target, currentRuns, currentBalls, totalBa
   const ballsRemaining = totalBalls - currentBalls;
   const requiredRate = ballsRemaining > 0 ? (runsNeeded / ballsRemaining) * 6 : 999;
   
-  const wicketsInHand = 10 - wickets;
+  const wicketLimit = Number(maxWickets) > 0 ? Number(maxWickets) : 10;
+  const wicketsInHand = wicketLimit - wickets;
   
   const rateRatio = requiredRate / 8.0;
-  const wicketFactor = Math.max(0.2, wicketsInHand / 10);
+  const wicketFactor = Math.max(0.2, wicketsInHand / wicketLimit);
   
   let chaseProb = (1 / (1 + Math.exp(2 * (rateRatio - 1)))) * wicketFactor;
   chaseProb = Math.max(0.02, Math.min(0.98, chaseProb));
@@ -84,7 +86,8 @@ export async function updateMatchAnalytics(match, inningIndex, delivery) {
         currentRuns, 
         currentBalls, 
         totalBalls, 
-        wickets
+        wickets,
+        allOutWickets(match)
       );
       
       analytics.inning2WinProbBattingTeam = winProb.battingTeam;

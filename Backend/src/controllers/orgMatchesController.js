@@ -15,6 +15,7 @@ import { sendMailFireAndForget } from "../utils/mailer.js";
 import { publicTeamClause } from "../utils/publicProjection.js";
 import { emitToAll } from "../socket/socket.js";
 import { buildMatchInnings } from "../utils/matchInnings.js";
+import { playersPerSide } from "../utils/sideSize.js";
 
 // Phase 6: fixtures and competitions an organization runs itself.
 //
@@ -321,7 +322,7 @@ function sendError(res, error, fallback) {
 const escapeRegex = (value) => String(value).trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 const MATCH_SUMMARY_FIELDS =
-  "title venue matchType totalOvers maxBowlerOvers ballType status startAt teams event organizationRef series seriesMatchNumber resultText statusText useAiCommentary opponentRequest";
+  "title venue matchType totalOvers maxBowlerOvers ballType playersPerSide status startAt teams event organizationRef series seriesMatchNumber resultText statusText useAiCommentary opponentRequest";
 
 /** The request part of a fixture summary, or null when it was never a request. */
 const requestSummary = (request) => {
@@ -343,6 +344,7 @@ const matchSummary = (match) => ({
   totalOvers: match.totalOvers ?? null,
   maxBowlerOvers: match.maxBowlerOvers ?? null,
   ballType: match.ballType ?? null,
+  playersPerSide: match.playersPerSide ?? 11,
   status: match.status,
   startAt: match.startAt,
   teams: (match.teams || []).map((team) => ({
@@ -440,7 +442,7 @@ export const createOrgMatch = async (req, res) => {
   try {
     const {
       title, venue, matchType, startAt, eventId, series, seriesMatchNumber, tournamentId, useAiCommentary,
-      totalOvers, maxBowlerOvers, ballType, guestOpponent,
+      totalOvers, maxBowlerOvers, ballType, playersPerSide: sideSize, guestOpponent,
     } = req.body;
     let teams = req.body.teams;
     let guest = null;
@@ -509,6 +511,7 @@ export const createOrgMatch = async (req, res) => {
       ...(totalOvers !== undefined ? { totalOvers } : {}),
       maxBowlerOvers: maxBowlerOvers ?? null,
       ballType: ballType ?? (matchType === "Tape Ball" ? "tape" : null),
+      ...(sideSize !== undefined ? { playersPerSide: sideSize } : {}),
       startAt,
       teams,
       event: eventId || null,
@@ -697,7 +700,7 @@ export const updateOrgMatch = async (req, res) => {
     const match = await Match.findOne({ _id: req.params.matchId, organizationRef: req.org._id });
     if (!match) return matchNotFound(res);
 
-    const { teams, status, series, seriesMatchNumber, ...rest } = req.body;
+    const { teams, status, series, seriesMatchNumber, playersPerSide: sideSize, ...rest } = req.body;
 
     // Changing the sides of a fixture is only sane before anybody has scored in
     // it: `innings` is seeded with the two team ids, so re-pointing the fixture
@@ -736,6 +739,16 @@ export const updateOrgMatch = async (req, res) => {
     }
     if (seriesMatchNumber !== undefined && match.series) {
       match.seriesMatchNumber = seriesMatchNumber;
+    }
+
+    if (sideSize !== undefined) {
+      if (sideSize !== playersPerSide(match) && hasRecordedScore(match)) {
+        return res.status(409).json({
+          message: "The number of players a side cannot be changed once the match has a score",
+          code: "MATCH_ALREADY_SCORED",
+        });
+      }
+      match.playersPerSide = sideSize;
     }
 
     if (status && status !== match.status) {

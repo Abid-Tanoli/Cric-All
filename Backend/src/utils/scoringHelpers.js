@@ -1,4 +1,5 @@
 import { getBallRunText } from "./cricketHelpers.js";
+import { allOutWickets } from "./sideSize.js";
 
 export const WICKET_TYPE_ALIASES = {
   "run out": "runOut",
@@ -53,7 +54,7 @@ export const calculateWinProbability = (match) => {
     if (ballsRemaining <= 0) return { team1: 100, team2: 0 };
 
     const rrr = (runsToGet / ballsRemaining) * 6;
-    const wicketsLeft = 10 - innings.wickets;
+    const wicketsLeft = allOutWickets(match) - innings.wickets;
 
     let p2 = 50 + (6 - rrr) * 5 + (wicketsLeft - 5) * 5;
     p2 = Math.max(5, Math.min(95, p2));
