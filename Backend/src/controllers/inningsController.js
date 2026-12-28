@@ -21,6 +21,15 @@ export const endInnings = async (req, res) => {
       return res.status(400).json({ message: "Invalid innings index" });
     }
 
+    // The next innings has already started, so this is a repeat of a request
+    // whose answer was lost. Ending it again would put the match back into the
+    // innings break.
+    const nextInnings = match.innings[inningsIndex + 1];
+    if (nextInnings && ["live", "completed"].includes(nextInnings.status)) {
+      await populateFullMatch(match);
+      return res.status(200).json({ match, message: "Innings already ended", duplicate: true, postMatch: null });
+    }
+
     const currentInnings = match.innings[inningsIndex];
     currentInnings.status = "completed";
 
@@ -207,6 +216,12 @@ export const startNextInnings = async (req, res) => {
     const match = await Match.findById(matchId);
     if (!match) {
       return res.status(404).json({ message: "Match not found" });
+    }
+
+    // A repeat of a start whose answer was lost.
+    if (match.status === "live" && match.currentInnings > 0 && match.innings[match.currentInnings]?.status === "live") {
+      await populateFullMatch(match);
+      return res.status(200).json({ match, message: "Innings already started", duplicate: true });
     }
 
     if (!["innings-break", "innings_break"].includes(match.status)) {
