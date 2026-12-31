@@ -46,6 +46,10 @@ export function featureFlags() {
     // default; VITE_SIMPLE_UI=false brings back the previous menu, Matches page
     // and club dashboard. Home has had only the new layout since Dec 2026.
     simpleUi: readFlag(import.meta.env.VITE_SIMPLE_UI, true),
+    // Brief 4 (T3.3): the one-tap scoring screen. OFF by default; set
+    // VITE_SIMPLE_SCORER=true before the build to show it. With it off, the
+    // scoring screen is exactly the previous pad.
+    simpleScorer: readFlag(import.meta.env.VITE_SIMPLE_SCORER),
   };
 }
 

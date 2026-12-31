@@ -188,6 +188,9 @@ function RouteMeta() {
 function AppShell() {
   const location = useLocation();
   const isOverlay = /^\/overlay(?:\/|$)/.test(location.pathname);
+  // Brief 4: with the one-tap scorer on, the scoring route is the whole screen;
+  // its own first row replaces the app header, back bar and bottom padding.
+  const bareScoring = isFeatureEnabled("simpleScorer") && SCORING.test(location.pathname);
   // Tablets: the rail is fixed on the left, so the page starts after it.
   const railed = isFeatureEnabled("simpleUi") && !SCORING.test(location.pathname);
 
@@ -203,11 +206,11 @@ function AppShell() {
   }
 
   return (
-    <div className={`flex flex-col min-h-screen pb-bottom-nav ${railed ? "sm:max-lg:pl-[100px]" : ""}`}>
-      <OfflineBanner />
-      <SocketStatusIndicator getSocket={getSocket} />
-      <AppHeader />
-      <PageBackBar />
+    <div className={`flex flex-col min-h-screen ${bareScoring ? "" : "pb-bottom-nav"} ${railed ? "sm:max-lg:pl-[100px]" : ""}`}>
+      {bareScoring ? null : <OfflineBanner />}
+      {bareScoring ? null : <SocketStatusIndicator getSocket={getSocket} />}
+      {bareScoring ? null : <AppHeader />}
+      {bareScoring ? null : <PageBackBar />}
       <main className="flex-1">
         <Suspense fallback={<div className="flex items-center justify-center min-h-screen bg-background"><div className="w-10 h-10 border-4 border-link border-t-transparent rounded-full animate-spin" /></div>}>
           <Routes>
@@ -280,11 +283,11 @@ function AppShell() {
             <Route path="*" element={<ErrorBoundary><NotFound /></ErrorBoundary>} />
           </Routes>
         </Suspense>
-        <RouteAds />
+        {bareScoring ? null : <RouteAds />}
       </main>
-      <Footer />
-      <InstallAppBanner />
-      <PwaUpdatePrompt bottomOffset="var(--cric-bottom-nav, 0px)" />
+      {bareScoring ? null : <Footer />}
+      {bareScoring ? null : <InstallAppBanner />}
+      {bareScoring ? null : <PwaUpdatePrompt bottomOffset="var(--cric-bottom-nav, 0px)" />}
     </div>
   );
 }
