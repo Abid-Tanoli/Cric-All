@@ -6,6 +6,9 @@ import { formatOvers } from '../components/ScoreManagement/constants';
 import RunPad from './RunPad';
 import ExtraSheet from './ExtraSheet';
 import LastBallBar from './LastBallBar';
+import OutSheet from './OutSheet';
+import BowlerSheet from './BowlerSheet';
+import BattersSheet from './BattersSheet';
 import { createTapGuard, optimisticScore, playerName, thisOverMarks, OVER_MARK_TONES } from './simplePad';
 
 const MENU_LINKS = [
@@ -35,7 +38,15 @@ export default function SimpleScorer({
   recordBall,
   undoLastBall,
   reverting = false,
-  onOut,
+  swapStrike,
+  nextBowlerRequired = false,
+  showNextBowler = false,
+  onSelectBowler,
+  onCloseBowler,
+  onBowlerCreated,
+  bowlerPool = [],
+  bowlerQuota = 0,
+  lastOverBowlerId = '',
   onEndInnings,
   onResetInnings,
   onResetMatch,
@@ -53,6 +64,8 @@ export default function SimpleScorer({
   const [pending, setPending] = useState(null);
   const [error, setError] = useState('');
   const [activeExtra, setActiveExtra] = useState(null);
+  const [outOpen, setOutOpen] = useState(false);
+  const [battersOpen, setBattersOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [lastBall, setLastBall] = useState(null);
 
@@ -74,6 +87,23 @@ export default function SimpleScorer({
   const need = Math.max(0, Number(target) - displayRuns);
   const ballsLeft = Math.max(0, (Number(totalOvers) || 0) * 6 - displayBalls);
 
+  const showSavedBall = (savedMatch, runs, extra) => {
+    const savedInn = savedMatch?.innings?.[savedMatch?.currentInnings ?? 0];
+    const savedOvers = savedInn?.oversHistory || [];
+    const savedOver = savedOvers[savedOvers.length - 1];
+    const savedBalls = savedOver?.balls || [];
+    const savedBall = savedBalls[savedBalls.length - 1] || {
+      runs,
+      isWide: extra === 'WIDE',
+      isNoBall: extra === 'NO BALL',
+      isBye: extra === 'BYE',
+      isLegBye: extra === 'LEG BYE',
+      batsmanOnStrike: curInn?.onStrikeBatsman?._id || curInn?.onStrikeBatsman,
+    };
+    ballSeqRef.current += 1;
+    setLastBall({ ball: savedBall, key: ballSeqRef.current });
+  };
+
   const record = async (runs, extra = null) => {
     if (savingRef.current) return;
     if (!guardRef.current.accept()) return;
@@ -87,21 +117,7 @@ export default function SimpleScorer({
     savingRef.current = false;
 
     if (result?.ok) {
-      const savedMatch = result.match;
-      const savedInn = savedMatch?.innings?.[savedMatch?.currentInnings ?? 0];
-      const savedOvers = savedInn?.oversHistory || [];
-      const savedOver = savedOvers[savedOvers.length - 1];
-      const savedBalls = savedOver?.balls || [];
-      const savedBall = savedBalls[savedBalls.length - 1] || {
-        runs,
-        isWide: extra === 'WIDE',
-        isNoBall: extra === 'NO BALL',
-        isBye: extra === 'BYE',
-        isLegBye: extra === 'LEG BYE',
-        batsmanOnStrike: curInn?.onStrikeBatsman?._id || curInn?.onStrikeBatsman,
-      };
-      ballSeqRef.current += 1;
-      setLastBall({ ball: savedBall, key: ballSeqRef.current });
+      showSavedBall(result.match, runs, extra);
       setPending(null);
       setSaving(false);
     } else {
@@ -109,6 +125,39 @@ export default function SimpleScorer({
       // clientBallId because the send failed.
       guardRef.current.reset();
       setPending(null);
+      setSaving(false);
+      if (result?.error) setError(result.error);
+    }
+  };
+
+  // OUT → how out → new batter. The last tap records the wicket with one
+  // recordBall call; the server decides strike and the incoming end.
+  const recordWicket = async (details) => {
+    if (savingRef.current) return;
+    if (!guardRef.current.accept()) return;
+    savingRef.current = true;
+    setSaving(true);
+    setError('');
+    const result = await recordBall({
+      runs: details.runs || 0,
+      extra: null,
+      wicket: {
+        type: details.type,
+        dismissed: details.dismissed,
+        runs: details.runs || 0,
+        didCross: details.didCross,
+        newBatterId: details.newBatterId,
+      },
+      fielderId: details.fielderId || '',
+    });
+    savingRef.current = false;
+
+    if (result?.ok) {
+      showSavedBall(result.match, details.runs || 0, null);
+      setOutOpen(false);
+      setSaving(false);
+    } else {
+      guardRef.current.reset();
       setSaving(false);
       if (result?.error) setError(result.error);
     }
@@ -123,7 +172,16 @@ export default function SimpleScorer({
 
   const handleOut = () => {
     if (savingRef.current) return;
-    onOut?.();
+    // The sheet itself spaces out the three taps; don't block the wicket
+    // against a previous ball tap or against a fixed clock.
+    guardRef.current.reset();
+    setOutOpen(true);
+  };
+
+  const handleSwapStrike = async () => {
+    if (savingRef.current) return;
+    setBattersOpen(false);
+    await swapStrike?.();
   };
 
   return (
@@ -184,23 +242,31 @@ export default function SimpleScorer({
           : `${bowlingTeam?.name || 'Bowling'} bowling`}
       </p>
 
-      {/* Row 4: striker and non-striker */}
+      {/* Row 4: striker and non-striker — tap either to correct the strike */}
       <div className="flex h-12 items-center gap-2">
-        <div className="min-w-0 flex-1 rounded-lg border border-border bg-card px-2 py-0.5">
-          <p className="truncate text-sm font-bold text-foreground">
+        <button
+          type="button"
+          className="min-h-12 min-w-0 flex-1 rounded-lg border border-border bg-card px-2 py-0.5 text-left"
+          onClick={() => setBattersOpen(true)}
+        >
+          <span className="block truncate text-sm font-bold text-foreground">
             <span className="text-link" aria-hidden="true">•</span> {strikerName || '—'}
             <span className="sr-only"> on strike</span>
-          </p>
-          <p className="text-sm font-bold tabular-nums text-muted-foreground">
+          </span>
+          <span className="block text-sm font-bold tabular-nums text-muted-foreground">
             {strikerStats?.runs || 0} ({strikerStats?.balls || 0})
-          </p>
-        </div>
-        <div className="min-w-0 flex-1 rounded-lg border border-border bg-card px-2 py-0.5">
-          <p className="truncate text-sm font-bold text-foreground">{nonStrikerName || '—'}</p>
-          <p className="text-sm font-bold tabular-nums text-muted-foreground">
+          </span>
+        </button>
+        <button
+          type="button"
+          className="min-h-12 min-w-0 flex-1 rounded-lg border border-border bg-card px-2 py-0.5 text-left"
+          onClick={() => setBattersOpen(true)}
+        >
+          <span className="block truncate text-sm font-bold text-foreground">{nonStrikerName || '—'}</span>
+          <span className="block text-sm font-bold tabular-nums text-muted-foreground">
             {nonStrikerStats?.runs || 0} ({nonStrikerStats?.balls || 0})
-          </p>
-        </div>
+          </span>
+        </button>
       </div>
 
       {/* Row 5: bowler figures */}
@@ -271,6 +337,45 @@ export default function SimpleScorer({
         extra={activeExtra}
         onClose={() => setActiveExtra(null)}
         onPick={(extra, runs) => record(runs, extra)}
+      />
+
+      <OutSheet
+        open={outOpen}
+        isFreeHit={Boolean(curInn?.isFreeHit)}
+        match={selectedMatch}
+        curInn={curInn}
+        battingXI={battingXI}
+        bowlingXI={bowlingXI}
+        strikerId={strikerId}
+        nonStrikerId={nonStrikerId}
+        onClose={() => setOutOpen(false)}
+        onConfirm={recordWicket}
+      />
+
+      <BowlerSheet
+        open={showNextBowler}
+        required={nextBowlerRequired}
+        curInn={curInn}
+        bowlers={bowlerPool}
+        quota={bowlerQuota}
+        totalOvers={totalOvers}
+        lastOverBowlerId={lastOverBowlerId}
+        onSelect={onSelectBowler}
+        onClose={onCloseBowler}
+        onPlayerCreated={onBowlerCreated}
+        createTeamPlayer={adapters.createTeamPlayer}
+        teamId={bowlingTeam?._id}
+        showToast={adapters.showToast}
+      />
+
+      <BattersSheet
+        open={battersOpen}
+        strikerName={strikerName}
+        nonStrikerName={nonStrikerName}
+        strikerStats={strikerStats}
+        nonStrikerStats={nonStrikerStats}
+        onClose={() => setBattersOpen(false)}
+        onSwapStrike={handleSwapStrike}
       />
 
       <Dialog open={menuOpen} onOpenChange={setMenuOpen}>
