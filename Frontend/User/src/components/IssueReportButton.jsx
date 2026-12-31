@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { createOrganizationIssue } from "../services/organizationApi";
 import {
   Button,
@@ -23,21 +23,41 @@ export default function IssueReportButton({
   className = "",
   size = "default",
   onCreated,
+  open: controlledOpen,
+  onOpenChange,
+  hideTrigger = false,
 }) {
-  const [open, setOpen] = useState(false);
+  const [innerOpen, setInnerOpen] = useState(false);
   const [subject, setSubject] = useState("");
   const [description, setDescription] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [submitted, setSubmitted] = useState(false);
 
+  const controlled = controlledOpen !== undefined;
+  const open = controlled ? controlledOpen : innerOpen;
+  const setOpen = (nextOpen) => {
+    if (!controlled) setInnerOpen(nextOpen);
+    onOpenChange?.(nextOpen);
+  };
+
   const openForm = () => {
     setSubject(initialSubject);
     setDescription("");
     setError("");
     setSubmitted(false);
+    setBusy(false);
     setOpen(true);
   };
+
+  useEffect(() => {
+    if (!open) return;
+    setSubject(initialSubject);
+    setDescription("");
+    setError("");
+    setSubmitted(false);
+    setBusy(false);
+  }, [open, initialSubject]);
 
   const submit = async (event) => {
     event.preventDefault();
@@ -66,9 +86,11 @@ export default function IssueReportButton({
 
   return (
     <>
-      <Button variant="outline" size={size} onClick={openForm} className={className}>
-        {label}
-      </Button>
+      {hideTrigger ? null : (
+        <Button variant="outline" size={size} onClick={openForm} className={className}>
+          {label}
+        </Button>
+      )}
       {/* Kit Dialog: bottom sheet on phones, centred from 640px; Escape, a tap
           outside and the phone Back button close it. */}
       <Dialog open={open} onOpenChange={setOpen}>

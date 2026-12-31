@@ -14,6 +14,7 @@ import WicketDetailsForm from './components/ScoreManagement/WicketDetailsForm';
 import ScoringMobileBar from './components/ScoringMobileBar';
 import ScoringScoreHeader from './components/ScoreManagement/ScoringScoreHeader';
 import NextBowlerModal from './components/ScoreManagement/NextBowlerModal';
+import SimpleScorer from './simple/SimpleScorer';
 import InningsBreakScreen from './components/ScoreManagement/InningsBreakScreen';
 import PlayerOfMatchCard from './components/ScoreManagement/PlayerOfMatchCard';
 import { formatMatchDate, formatMatchTime, teamShortName } from './utils/teamDisplay';
@@ -106,6 +107,8 @@ export default function ManageScore({ matchId, tabId }) {
         pitchMapBalls,
         handleSelectMatch,
         submitBall,
+        recordBall,
+        undoLastBall,
         handleEndInnings,
         handleStartNext,
         handleRevert,
@@ -142,6 +145,7 @@ export default function ManageScore({ matchId, tabId }) {
     const [view, setView] = useState(() => (tabId && tabId !== 'live' ? 'live' : 'score'));
     const [addedBowlers, setAddedBowlers] = useState([]);
     const [showSecondInningsSetup, setShowSecondInningsSetup] = useState(false);
+    const [forceFullPad, setForceFullPad] = useState(false);
     const inningsBreakData = getInningsBreakData(selectedMatch);
     const superOver = superOverSides(selectedMatch);
     const inningsBreakActive = Boolean(inningsBreakData);
@@ -548,20 +552,86 @@ export default function ManageScore({ matchId, tabId }) {
         ));
     };
 
+    // Brief 4: OUT opens today's wicket form until Brief 5; its Confirm records
+    // the ball here instead of the old Submit button doing it.
+    const handleSimpleWicketConfirm = async () => {
+        if (!selectedWicket) {
+            showToast?.('Choose how the batter was out.', 'warning');
+            return;
+        }
+        const result = await recordBall({
+            runs: 0,
+            extra: null,
+            wicket: {
+                type: selectedWicket,
+                dismissed: setupState.wicketDismissedPlayer,
+                runs: setupState.wicketRuns,
+                didCross: setupState.wicketDidCross,
+                newBatterId: setupState.wicketNewBatter,
+            },
+            fielderId: setupState.wicketFielder || '',
+        });
+        if (result?.ok) {
+            setShowSelectionModal('');
+            setSelectedWicket('');
+            setSetupState((state) => ({
+                ...state,
+                wicketDismissal: '',
+                wicketFielder: '',
+                wicketNewBatter: '',
+                wicketDismissedPlayer: 'striker',
+                wicketDidCross: false,
+                wicketRuns: 0,
+            }));
+        }
+    };
+
+    const simpleLive = Boolean(adapters.simpleScorer && activeTab === 'live' && !forceFullPad);
+
     return (
         // overflow-x-clip, not hidden: hidden makes this a scroll box and the
         // sticky Wicket / Submit bar would stop sticking to the screen bottom.
         <div className="min-h-[60vh] bg-background text-foreground transition-colors duration-300 max-w-full overflow-x-clip">
-            {!socketConnected && (
+            {!adapters.simpleScorer && !socketConnected && (
                 <div role="status" className="mx-auto mb-3 max-w-screen-xl rounded-xl border border-warning bg-warning-soft px-4 py-3 text-sm font-bold text-warning">
                     Live connection lost. Scores are saved only after confirmation; reconnecting automatically.
                 </div>
             )}
-            <ScoringMobileBar
-                view={view}
-                onViewChange={setView}
-            />
+            {!adapters.simpleScorer && (
+                <ScoringMobileBar
+                    view={view}
+                    onViewChange={setView}
+                />
+            )}
 
+            {simpleLive ? (
+                <SimpleScorer
+                    selectedMatch={selectedMatch}
+                    curInn={curInn}
+                    battingTeam={battingTeamTeam}
+                    bowlingTeam={bowlingTeamTeam}
+                    battingXI={battingXI}
+                    bowlingXI={bowlingXI}
+                    strikerId={strikerId}
+                    nonStrikerId={nonStrikerId}
+                    bowlerId={bowlerId}
+                    strikerStats={strikerStats}
+                    nonStrikerStats={nonStrikerStats}
+                    activeBowlerStats={activeBowlerStats}
+                    target={target}
+                    isInnings2={isInnings2}
+                    totalOvers={selectedMatch.totalOvers}
+                    socketConnected={socketConnected}
+                    recordBall={recordBall}
+                    undoLastBall={undoLastBall}
+                    reverting={reverting}
+                    onOut={() => setShowSelectionModal('wicket')}
+                    onEndInnings={handleEndInnings}
+                    onResetInnings={handleResetInnings}
+                    onResetMatch={handleResetMatch}
+                    onOpenFullPad={() => setForceFullPad(true)}
+                />
+            ) : (
             <div className="grid grid-cols-1 gap-3 xl:grid-cols-[minmax(0,430px)_minmax(0,1fr)] xl:gap-6">
                 {/* Step 4.6: a phone turned sideways shows the score and the pad side by side. */}
                 <div className={`${view === 'score' ? 'block phone-landscape:grid phone-landscape:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] phone-landscape:items-start phone-landscape:gap-3 phone-landscape:space-y-0' : 'hidden'} min-w-0 space-y-3 xl:block`}>
@@ -913,6 +983,7 @@ export default function ManageScore({ matchId, tabId }) {
                     )}
                 </div>
             </div>
+            )}
 
             {/* MODALS */}
             <TieResolutionModal
@@ -976,7 +1047,7 @@ export default function ManageScore({ matchId, tabId }) {
                                     strikerId={strikerId}
                                     nonStrikerId={nonStrikerId}
                                     showToast={showToast}
-                                    onConfirm={() => setShowSelectionModal('')}
+                                    onConfirm={adapters.simpleScorer ? handleSimpleWicketConfirm : () => setShowSelectionModal('')}
                                 />
                             )}
 

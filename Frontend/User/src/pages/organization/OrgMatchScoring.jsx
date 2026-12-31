@@ -10,6 +10,7 @@ import { api } from "../../services/api";
 import IssueReportButton from "../../components/IssueReportButton";
 import { initSocket, joinMatchRoom, leaveMatchRoom } from "../../services/socket";
 import { PERMISSIONS, can } from "../../lib/orgUi";
+import { isFeatureEnabled } from "../../config/features";
 import { Button } from "@shared/ui/shadcn";
 import { playersPerSide } from "@shared/scoring/utils/sideSize";
 
@@ -58,6 +59,7 @@ export default function OrgMatchScoring() {
   const [unconfirmedRequest, setUnconfirmedRequest] = useState(null);
   const [toasts, setToasts] = useState([]);
   const [overlayCopied, setOverlayCopied] = useState(false);
+  const [issueReportOpen, setIssueReportOpen] = useState(false);
 
   const showToast = useCallback((message, type = "info") => {
     const id = Date.now() + Math.random();
@@ -187,6 +189,7 @@ export default function OrgMatchScoring() {
     };
   }, [orgMatches, orgId]);
 
+  const simpleScorer = isFeatureEnabled("simpleScorer");
   const adapters = useMemo(() => ({
     api,
     apiBaseUrl: API_BASE_URL,
@@ -197,6 +200,9 @@ export default function OrgMatchScoring() {
     showToast,
     navigate,
     LinkComponent: NavLink,
+    simpleScorer,
+    copyOverlayLink,
+    openIssueReport: () => setIssueReportOpen(true),
     buildScorePath: (id, tabId) => {
       const route = TAB_ROUTE_BY_ID[tabId] || "";
       return `/organization/${orgId}/matches/${id}/score/${route || "live"}`;
@@ -218,7 +224,7 @@ export default function OrgMatchScoring() {
     // Same create_match rule the reset routes enforce: a score_handler never sees it.
     allowReset: canSetup,
     ConfirmModal: ScoringConfirmModal,
-  }), [orgId, orgMatches, matchAllowed, canSetup, navigate, showToast]);
+  }), [orgId, orgMatches, matchAllowed, canSetup, navigate, showToast, copyOverlayLink, simpleScorer]);
 
   if (loading) {
     return <div className="flex min-h-[65vh] items-center justify-center bg-background text-sm font-bold text-muted-foreground">Checking match access…</div>;
@@ -287,22 +293,34 @@ export default function OrgMatchScoring() {
 
   return (
     <ScoringAdaptersProvider value={adapters}>
-      <div className="min-h-screen max-w-full overflow-x-hidden bg-background">
-        <div className="flex flex-wrap justify-end gap-2 px-3 pt-3">
-          <Button
-            variant="outline"
-            onClick={copyOverlayLink}
-            title="Copy OBS browser source overlay link"
-          >
-            {overlayCopied ? "OBS link copied" : "Copy OBS overlay link"}
-          </Button>
+      <div className="min-h-screen max-w-full overflow-x-clip bg-background">
+        {simpleScorer ? (
           <IssueReportButton
             orgId={orgId}
             targetType="match"
             targetId={matchId}
             initialSubject={`Issue with ${selected?.title || "this match"}`}
+            hideTrigger
+            open={issueReportOpen}
+            onOpenChange={setIssueReportOpen}
           />
-        </div>
+        ) : (
+          <div className="flex flex-wrap justify-end gap-2 px-3 pt-3">
+            <Button
+              variant="outline"
+              onClick={copyOverlayLink}
+              title="Copy OBS browser source overlay link"
+            >
+              {overlayCopied ? "OBS link copied" : "Copy OBS overlay link"}
+            </Button>
+            <IssueReportButton
+              orgId={orgId}
+              targetType="match"
+              targetId={matchId}
+              initialSubject={`Issue with ${selected?.title || "this match"}`}
+            />
+          </div>
+        )}
         <SharedManageScore matchId={matchId} tabId={tab || "live"} />
         <div className="fixed right-3 top-3 z-[10000] flex max-w-sm flex-col gap-2" aria-live="polite">
           {toasts.map((toast) => (

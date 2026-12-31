@@ -1234,6 +1234,9 @@ export default function useMatchScoring({ matchId, tabId }) {
         handleEndInnings,
         handleStartNext,
         handleRevert,
+        // Brief 4: the one-tap screen's Undo is today's revert without the
+        // confirm box (finished-match Undo still asks on Match Completed).
+        undoLastBall: doRevert,
         handleRetire,
         handleGroundClick,
         handleEditBall,
