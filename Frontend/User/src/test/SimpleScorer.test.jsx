@@ -345,14 +345,14 @@ describe("one-tap scoring", () => {
     expect(scorePosts()[0].runs).toBe(4);
   });
 
-  it("OUT opens today's wicket form and its Confirm records the ball", async () => {
+  it("OUT records a bowled wicket in three taps without today's wicket form", async () => {
     const { scorePosts } = await openScorer();
     fireEvent.click(screen.getByRole("button", { name: "OUT" }));
+    const sheet = await screen.findByRole("dialog");
+    expect(screen.queryByText("DISMISSAL DETAILS")).toBeNull();
 
-    expect(await screen.findByText("DISMISSAL DETAILS")).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "bowled" }));
-    fireEvent.change(screen.getByLabelText("Next Batsman"), { target: { value: "A-p3" } });
-    fireEvent.click(screen.getByRole("button", { name: /confirm wicket details/i }));
+    fireEvent.click(within(sheet).getByRole("button", { name: "Bowled" }));
+    fireEvent.click(within(screen.getByRole("dialog")).getByRole("button", { name: "Lion 3" }));
 
     await waitFor(() => expect(scorePosts()).toHaveLength(1));
     expect(scorePosts()[0]).toMatchObject({
@@ -361,7 +361,7 @@ describe("one-tap scoring", () => {
       wicketType: "bowled",
       nextBatsmanId: "A-p3",
     });
-    await waitFor(() => expect(screen.queryByText("DISMISSAL DETAILS")).toBeNull());
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
   });
 
   it("the ... menu offers the match actions and Full scoring pad shows today's pad", async () => {

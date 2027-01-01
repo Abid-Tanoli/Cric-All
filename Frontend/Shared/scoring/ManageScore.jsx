@@ -118,6 +118,7 @@ export default function ManageScore({ matchId, tabId }) {
         handleResetInnings,
         handleResetMatch,
         setRole,
+        swapStrike,
         handleSaveFormat,
         handleSavePlayingXI,
         handleContinueToToss,
@@ -552,40 +553,6 @@ export default function ManageScore({ matchId, tabId }) {
         ));
     };
 
-    // Brief 4: OUT opens today's wicket form until Brief 5; its Confirm records
-    // the ball here instead of the old Submit button doing it.
-    const handleSimpleWicketConfirm = async () => {
-        if (!selectedWicket) {
-            showToast?.('Choose how the batter was out.', 'warning');
-            return;
-        }
-        const result = await recordBall({
-            runs: 0,
-            extra: null,
-            wicket: {
-                type: selectedWicket,
-                dismissed: setupState.wicketDismissedPlayer,
-                runs: setupState.wicketRuns,
-                didCross: setupState.wicketDidCross,
-                newBatterId: setupState.wicketNewBatter,
-            },
-            fielderId: setupState.wicketFielder || '',
-        });
-        if (result?.ok) {
-            setShowSelectionModal('');
-            setSelectedWicket('');
-            setSetupState((state) => ({
-                ...state,
-                wicketDismissal: '',
-                wicketFielder: '',
-                wicketNewBatter: '',
-                wicketDismissedPlayer: 'striker',
-                wicketDidCross: false,
-                wicketRuns: 0,
-            }));
-        }
-    };
-
     const simpleLive = Boolean(adapters.simpleScorer && activeTab === 'live' && !forceFullPad);
 
     return (
@@ -625,7 +592,15 @@ export default function ManageScore({ matchId, tabId }) {
                     recordBall={recordBall}
                     undoLastBall={undoLastBall}
                     reverting={reverting}
-                    onOut={() => setShowSelectionModal('wicket')}
+                    swapStrike={swapStrike}
+                    nextBowlerRequired={nextBowlerRequired}
+                    showNextBowler={showNextBowlerModal}
+                    onSelectBowler={handleNextBowlerSelect}
+                    onCloseBowler={() => setShowNextBowlerModal(false)}
+                    onBowlerCreated={handlePlayerCreated}
+                    bowlerPool={bowlerPool}
+                    bowlerQuota={quota}
+                    lastOverBowlerId={lastOverBowlerId}
                     onEndInnings={handleEndInnings}
                     onResetInnings={handleResetInnings}
                     onResetMatch={handleResetMatch}
@@ -1001,24 +976,26 @@ export default function ManageScore({ matchId, tabId }) {
                 onStart={handleStartSuperOver}
             />
 
-            <NextBowlerModal
-                open={showNextBowlerModal}
-                required={nextBowlerRequired}
-                curInn={curInn}
-                bowlers={bowlerPool}
-                quota={quota}
-                totalOvers={selectedMatch.totalOvers}
-                lastOverBowlerId={lastOverBowlerId}
-                onSelect={handleNextBowlerSelect}
-                onClose={() => setShowNextBowlerModal(false)}
-                onPlayerCreated={handlePlayerCreated}
-                createTeamPlayer={adapters.createTeamPlayer}
-                teamId={bowlingTeamTeam?._id}
-                showToast={showToast}
-            />
+            {!simpleLive && (
+                <NextBowlerModal
+                    open={showNextBowlerModal}
+                    required={nextBowlerRequired}
+                    curInn={curInn}
+                    bowlers={bowlerPool}
+                    quota={quota}
+                    totalOvers={selectedMatch.totalOvers}
+                    lastOverBowlerId={lastOverBowlerId}
+                    onSelect={handleNextBowlerSelect}
+                    onClose={() => setShowNextBowlerModal(false)}
+                    onPlayerCreated={handlePlayerCreated}
+                    createTeamPlayer={adapters.createTeamPlayer}
+                    teamId={bowlingTeamTeam?._id}
+                    showToast={showToast}
+                />
+            )}
 
-            {/* Selection Modals */}
-            {showSelectionModal && (
+            {/* Selection Modals: today's wicket form stays on the full pad only */}
+            {showSelectionModal && !simpleLive && (
                 <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/50 dark:bg-black/90 backdrop-blur-sm">
                     <div className="bg-card w-full max-w-4xl max-h-[92vh] rounded-t-xl sm:rounded-xl border border-border overflow-y-auto animate-zoomIn">
                         <div className="p-4 sm:p-8 md:p-12">
@@ -1047,7 +1024,7 @@ export default function ManageScore({ matchId, tabId }) {
                                     strikerId={strikerId}
                                     nonStrikerId={nonStrikerId}
                                     showToast={showToast}
-                                    onConfirm={adapters.simpleScorer ? handleSimpleWicketConfirm : () => setShowSelectionModal('')}
+                                    onConfirm={() => setShowSelectionModal('')}
                                 />
                             )}
 
