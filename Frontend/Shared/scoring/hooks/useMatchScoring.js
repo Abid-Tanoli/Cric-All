@@ -855,6 +855,32 @@ export default function useMatchScoring({ matchId, tabId }) {
         }
     };
 
+    // Brief 5: swap the two ends with one PUT /openers. Never use
+    // setRole(nonStrikerId, 'striker'): it sends the same id at both ends.
+    const swapStrike = async () => {
+        if (!selectedMatch) return { ok: false };
+        const inn = selectedMatch.innings[selectedMatch.currentInnings];
+        const striker = inn?.onStrikeBatsman?._id || inn?.onStrikeBatsman;
+        const bat1 = inn?.currentBatsman1?._id || inn?.currentBatsman1;
+        const bat2 = inn?.currentBatsman2?._id || inn?.currentBatsman2;
+        const nonStriker = String(bat1) === String(striker) ? bat2 : bat1;
+        if (!striker || !nonStriker) return { ok: false };
+        try {
+            await axios.put(`${API_BASE_URL}/matches/${selectedMatch._id}/openers`, {
+                inningsIndex: selectedMatch.currentInnings,
+                batsman1Id: nonStriker,
+                batsman2Id: striker,
+            }, { headers: { Authorization: `Bearer ${token}` } });
+            const res = await axios.get(`${API_BASE_URL}/matches/${selectedMatch._id}`);
+            setSelectedMatch(res.data);
+            checkRoles(res.data);
+            return { ok: true };
+        } catch (err) {
+            showToast("Failed to swap strike: " + (err.response?.data?.message || err.message), 'error');
+            return { ok: false };
+        }
+    };
+
     const handleSaveFormat = async (formatData) => {
         if (!formatData.matchFormat) {
             showToast("Please select a match format.", 'warning');
@@ -1243,6 +1269,7 @@ export default function useMatchScoring({ matchId, tabId }) {
         handleResetInnings,
         handleResetMatch,
         setRole,
+        swapStrike,
         handleSaveFormat,
         handleSavePlayingXI,
         handleContinueToToss,

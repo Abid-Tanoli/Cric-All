@@ -1,6 +1,7 @@
 import React from 'react';
 import { WICKET_TYPES, CROSSING_WICKET_TYPES } from './constants';
 import { allOutWickets } from '../../utils/sideSize';
+import { availableBatters as getAvailableBatters } from '../../utils/availableBatters';
 
 const inputClass = 'w-full p-3 sm:p-6 bg-background border border-border rounded-xl text-foreground font-bold outline-none focus:border-ring';
 const labelClass = 'text-sm font-bold capitalize text-muted-foreground pl-2';
@@ -24,13 +25,7 @@ export default function WicketDetailsForm({
     const strikerName = battingXI.find(p => String(p._id || p) === String(strikerId))?.name || 'Striker';
     const nonStrikerName = battingXI.find(p => String(p._id || p) === String(nonStrikerId))?.name || 'Non-Striker';
 
-    const availableBatters = battingXI.filter(p => {
-        const pId = p._id || p;
-        const stats = curInn?.batting?.find(b => String(b.player?._id || b.player) === String(pId));
-        const isCurrent = [String(strikerId), String(nonStrikerId)].includes(String(pId));
-        const isOut = stats?.isOut || stats?.isRetired;
-        return !isCurrent && (!stats || stats.isRetiredHurt) && !isOut;
-    });
+    const availableBatters = getAvailableBatters({ battingXI, curInn, strikerId, nonStrikerId });
 
     const confirm = () => {
         if (!setupState.wicketNewBatter && curInn?.wickets < allOutWickets(match) - 1 && selectedWicket !== 'retired hurt') {
